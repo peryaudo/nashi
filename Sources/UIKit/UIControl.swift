@@ -17,7 +17,6 @@ open class UIControl: UIView {
 @objc(UISwitch)
 open class UISwitch: UIControl {
     open var isOn = false
-
 }
 
 @MainActor
@@ -37,6 +36,10 @@ open class UISlider: UIControl {
 @objc(UISegmentedControl)
 open class UISegmentedControl: UIControl {
     open var selectedSegmentIndex = -1
-    open var numberOfSegments: Int { nashiUnimplemented("UISegmentedControl.numberOfSegments") }
-    open func titleForSegment(at segment: Int) -> String? { nashiUnimplemented("UISegmentedControl.titleForSegment(at:)") }
+    @_spi(NashiImplementation) public var segmentTitles: [String] = []
+    open var numberOfSegments: Int { segmentTitles.count }
+    open func titleForSegment(at segment: Int) -> String? {
+        guard segment >= 0, !segmentTitles.isEmpty else { return nil }
+        return segmentTitles[min(segment, segmentTitles.count - 1)]
+    }
 }

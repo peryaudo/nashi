@@ -339,7 +339,9 @@ divider orientation, state writes, missing picker tags, and the composed progres
 style with alternate ordinary inputs. The holdout source coverage is under
 `conformance/holdout/`.
 
-The final public area run reported 58 of 65 passing. The spacing and divider probes that previously required undeclared color members now compile with UIKit color initializers and pass. The remaining structural snapshot and ideal-width differences are recorded individually in the gaps file.
+The final public area run reported 59 of 65 passing. The spacing and divider probes that previously required undeclared color members now compile with UIKit color initializers and pass. The concrete UIKit controls and their state-dependent child views pass `composition_live_tree`. `composition_tree` differs at the progress image's vertical position. The remaining structural snapshot and ideal-width differences are recorded individually in the gaps file.
+
+The five added `SwiftUI/SystemFont` picker ideal-size probes pass under that area's tolerance. The oracle records `compiles: true` for `UIKit/UISegmentedControl/compile_members`. The standalone target run of that non-target area reports `no such module 'UIKit'`; `compile_uikit_controls` in this target area passes.
 
 The ideal segmented picker recordings also compare two and five options with
 uniform short titles, uniform longer titles, and a single longer title among

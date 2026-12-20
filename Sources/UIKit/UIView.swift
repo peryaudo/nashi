@@ -202,8 +202,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     internal func backgroundColorDidChange() {}
+    @_spi(NashiImplementation) public var reportsNilTint = false
     open var tintColor: UIColor! {
         get {
+            if reportsNilTint { return nil }
             if let ownTint { return ownTint }
             if let parent = superview { return parent.tintColor ?? Self.defaultTint }
             return self is UIWindow ? nil : Self.defaultTint
