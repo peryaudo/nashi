@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/List/compile_section_header",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46180cf87a7dd1c74ed6409bdcbe12a106c0ca77460df490db9951c6ea691f36"
+}

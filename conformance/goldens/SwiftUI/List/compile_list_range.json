@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/List/compile_list_range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "883aa9f3d57b1b998ae6cdbc10faab1a49c673b8058f65f1a874dd93d900a972"
+}

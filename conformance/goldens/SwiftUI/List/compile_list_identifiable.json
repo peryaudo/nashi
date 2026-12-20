@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/List/compile_list_identifiable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b942f43118e7bbf3dac4943aaad58e95aa6449543fa20f35ffbf4bbc5ea0b897"
+}

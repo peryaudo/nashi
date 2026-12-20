@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/List/compile_style_grouped",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "732a6991d06fd884e1e753e8afc60815ff76b29d9175c3e29f743513aedceeaa"
+}
