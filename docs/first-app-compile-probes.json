@@ -144,6 +144,8 @@
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_hidden", "reference": ".hidden()", "symbol": "Text.hidden()"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_ignoresSafeArea", "reference": ".ignoresSafeArea()", "symbol": "Text.ignoresSafeArea()"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_modelContainer", "reference": ".modelContainer(_:)", "symbol": "Text.modelContainer(_:)"},
+    {"probe": "SwiftUI/FirstAppInventory/compile_View_modelContainer_EmptyView", "reference": ".modelContainer(_:)", "symbol": "View.modelContainer(_:)", "targetProbe": "SwiftUI/FirstAppInventory/compile_View_modelContainer_EmptyView"},
+    {"probe": "SwiftUI/FirstAppInventory/compile_Scene_modelContainer", "reference": ".modelContainer(_:)", "symbol": "Scene.modelContainer(_:)", "targetProbe": "SwiftUI/FirstAppInventory/compile_Scene_modelContainer"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_modifier", "reference": ".modifier(_:)", "symbol": "Text.modifier(_:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_multilineTextAlignment", "reference": ".multilineTextAlignment(_:)", "symbol": "Text.multilineTextAlignment(_:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_navigationBarTitle", "reference": ".navigationBarTitle(_:)", "symbol": "Text.navigationBarTitle(_:)"},
