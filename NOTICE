@@ -352,3 +352,7 @@ System image codecs for ImageIO (ADR-0256):
   giflib 5.2.2 (libgif), copyright Eric S. Raymond, Gershon Elber and
   contributors, MIT; openbsd-reallocarray.c copyright Otto Moerbeek,
   ISC. See /usr/share/doc/libgif-dev/copyright.
+
+The official Swift toolchain also supplies FoundationMacros and its host plugin
+server for compilation (ADR-0265). FoundationMacros is part of swift-foundation
+under the Apache License, Version 2.0, with the Runtime Library Exception.

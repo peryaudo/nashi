@@ -67,6 +67,10 @@ final class ValueTypesTests: XCTestCase {
         try expectChecks(74, of: try FrameworkBuild.made().program("GradientCore", in: valueTypePrograms, with: [source]))
     }
 
+    func testPredicateMacroAndLocalizedExpressionEvaluateFirstAppExpressions() throws {
+        try expectChecks(13, of: try FrameworkBuild.made().program("Predicate", in: valueTypePrograms))
+    }
+
     func testGeometryValuesPassThroughObjectiveC() throws {
         try expectChecks(5, of: try FrameworkBuild.made().program("GeometryValues", in: valueTypePrograms))
     }

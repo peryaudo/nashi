@@ -52,7 +52,8 @@ availability, and the target checks that of iOS, so each is the iOS version that
 declarations (FOUNDATION_AVAILABILITY below). ICU is not built: the headers and the library
 (_FoundationICU, built of swift-foundation-icu) are copied from the official toolchain of the
 release toolchain/SWIFT_VERSION names, the one whose swiftc is <official-swiftc>, by default the
-first swiftc on PATH.
+first swiftc on PATH. Its host plugin server and FoundationMacros library
+also supply the external plugin path used by the target compiler and its clients.
 
 Code derived from another project lies in a directory of its own for each source
 repository, <third-party>/<name> for the names of DERIVED_DIRECTORIES, and is compiled into the
@@ -68,7 +69,7 @@ to swift-foundation add for the module Foundation.
 --value-types the value types are not built: the modules, the libraries and the C modules of them
 are taken as they are from <earlier>, the output directory of an earlier run, with the derived
 code in them (with neither --third-party nor --official-swiftc, which name what builds them);
-everything else is built.
+everything else is built, with host plugins from the official swiftc on PATH.
 
 That build is made by every run: nothing of an earlier one is kept. The C sources are compiled
 through ccache when it is installed, which shares one cache among all worktrees.
@@ -517,10 +518,27 @@ def official_unicode(official):
     return headers, library
 
 
+def stage_host_plugins(out, official):
+    # The compiler is built without SwiftSyntax. The matching official host
+    # plugin server loads the Foundation macro library out of process.
+    compiler = os.path.realpath(official or shutil.which("swiftc"))
+    usr = os.path.dirname(os.path.dirname(compiler))
+    server = os.path.join(usr, "bin", "swift-plugin-server")
+    plugins = os.path.join(usr, "lib", "swift", "host", "plugins")
+    if not os.path.isfile(server) or not os.access(server, os.X_OK):
+        raise NoToolchain("no executable plugin server at %s" % server)
+    if not os.path.isfile(os.path.join(plugins, "libFoundationMacros.so")):
+        raise NoToolchain("no FoundationMacros library in %s" % plugins)
+    os.symlink(server, os.path.join(out, "swift-plugin-server"))
+    os.symlink(plugins, os.path.join(out, "host-plugins"))
+
+
 def swift_resources(out):
     # Keep cached Clang modules with the staged headers they were built from.
     return ["-resource-dir", os.path.join(out, "lib", "swift"),
-            "-module-cache-path", os.path.join(out, "obj", "module-cache")]
+            "-module-cache-path", os.path.join(out, "obj", "module-cache"),
+            "-external-plugin-path", "%s#%s" % (os.path.realpath(os.path.join(out, "host-plugins")),
+                                                os.path.realpath(os.path.join(out, "swift-plugin-server")))]
 
 
 def build_objc4(out, clang, machine, threads, timeout):
@@ -828,7 +846,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
             raise Failed("--value-types %s holds no build of the value types" % earlier)
         if within(out, earlier) or within(earlier, out):
             raise Failed("--out %s and --value-types %s are one directory or one holds the other" % (out, earlier))
-    unicode = None if earlier is not None else official_unicode(official)
+    official_headers = official_unicode(official)
+    unicode = None if earlier is not None else official_headers
     third_party = os.path.abspath(third_party)
     derived = derived_sources(third_party)
     threads = allowed_threads()
@@ -866,6 +885,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     stage_headers(include, foundation_sources)
     if machine not in ASSEMBLY_NAMES:
         raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))
+    stage_host_plugins(out, official)
     build_objc4(out, clang, machine, threads, timeout)
 
     # A module that others compile against at any deployment version is built with library
@@ -956,7 +976,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
                                             ["-import-underlying-module", "-lBlocksRuntime", "-l_FoundationICU", "-lNashiPSL",
                                              "-Xcc", "-DNASHI_FOUNDATION_BUNDLE_INITIALIZER",
-                                             "-package-name", "SwiftFoundation", *ffi_libraries]), threads, list(steps)))
+                                             "-package-name", "SwiftFoundation", "-DNASHI_PREDICATE_LOCALIZED_SEARCH", *ffi_libraries]), threads, list(steps)))
     image_directory = os.path.join(SOURCES, "ImageIO")
     image_sources = [os.path.join(image_directory, name) for name in tree_files(image_directory, ".swift")]
     codec_flags = ["-I", os.path.join(image_directory, "Codecs")]
@@ -989,7 +1009,7 @@ def main():
     parser.add_argument("--swiftc", help="the swiftc of Nashi's toolchain (default: the one toolchain/build kept)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds each compiler may take")
     parser.add_argument("--third-party", help="the directory that holds swift-foundation, swift-collections and the derived code (default: ThirdParty/)")
-    parser.add_argument("--official-swiftc", help="the swiftc of the official toolchain, whose ICU is used (default: the first on PATH)")
+    parser.add_argument("--official-swiftc", help="the swiftc of the official toolchain, whose ICU and host plugins are used (default: the first on PATH)")
     parser.add_argument("--foundation", default=os.path.join(SOURCES, "Foundation"), help="the directory of the parts of Foundation (default: Sources/Foundation)")
     parser.add_argument("--value-types", help="the output directory of an earlier run, whose value types are taken instead of built")
     args = parser.parse_args()

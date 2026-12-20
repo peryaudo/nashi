@@ -194,10 +194,15 @@ final class FrameworkBuildTests: FrameworkTestCase {
         XCTAssertEqual(frameworks.flags.version, 1)
         XCTAssertTrue(frameworks.flags.triple.hasSuffix("-nashi-linux-gnu"), frameworks.flags.triple)
         let resources = built.appendingPathComponent("lib/swift")
+        let plugins = built.appendingPathComponent("host-plugins").resolvingSymlinksInPath()
+        let pluginServer = built.appendingPathComponent("swift-plugin-server").resolvingSymlinksInPath()
+        XCTAssertTrue(FileManager.default.fileExists(atPath: plugins.appendingPathComponent("libFoundationMacros.so").path))
+        XCTAssertTrue(FileManager.default.isExecutableFile(atPath: pluginServer.path))
         XCTAssertEqual(frameworks.flags.swiftc_flags, [
             "-I", built.appendingPathComponent("include").path,
             "-resource-dir", resources.path,
             "-module-cache-path", built.appendingPathComponent("obj/module-cache").path,
+            "-external-plugin-path", "\(plugins.path)#\(pluginServer.path)",
         ])
         let arch = try XCTUnwrap(frameworks.flags.triple.split(separator: "-").first)
         for file in ["libobjc.so", "libobjc.so.A", "\(arch)/libobjc.so", "\(arch)/libobjc.so.A", "\(arch)/objcrt.o"] {

@@ -1036,3 +1036,14 @@ date arithmetic by subtracting the month quotient before the day clamp. The orac
 regressions and century-boundary probe are recorded in `docs/spec/Foundation/Calendar.md`.
 
 Files changed: `Sources/FoundationEssentials/Calendar/Calendar_Gregorian.swift`.
+
+### `predicate-localized-search`
+
+Build the vendored localized-standard-contains expression in the Foundation overlay,
+where StringProtocol's locale-aware range search is implemented. The other localized
+comparison expression remains under the upstream framework condition. The pinned
+host toolchain supplies FoundationMacros through its external plugin server (ADR-0265).
+
+File removed: `Sources/FoundationInternationalization/Predicate/LocalizedString.swift`.
+
+Files added: `Sources/Foundation/PredicateLocalizedString.swift`.

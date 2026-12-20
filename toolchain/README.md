@@ -332,8 +332,9 @@ library builds no libdispatch of its own: it finds the host's as a CMake package
 
 Not built for the target: `Distributed`, `_Differentiation`, `_Volatile`, the `Runtime` module
 and the backtracer, the libraries of C++ interop (`Cxx`, `CxxStdlib`), the modules of the Swift
-project's tests. The compiler here is built without swift-syntax, so it has no macros: `@Observable`
-does not expand, and a source uses `ObservationRegistrar` itself.
+project's tests. The compiler here is built without swift-syntax. The Foundation
+framework build supplies the matching official toolchain's external plugin server
+for `#Predicate` (ADR-0265), through the client flags in `flags.json`.
 
 **The iOS version of the library.** A process of the target presents the pinned iOS version
 (patch 0014), and the libraries are built for that version (patch 0022). What their sources do

@@ -10,7 +10,11 @@
 //
 //===----------------------------------------------------------------------===//
 
-#if FOUNDATION_FRAMEWORK
+#if FOUNDATION_FRAMEWORK || NASHI_PREDICATE_LOCALIZED_SEARCH
+
+#if NASHI_PREDICATE_LOCALIZED_SEARCH
+import FoundationEssentials
+#endif
 
 @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
 extension PredicateExpressions {
@@ -32,7 +36,13 @@ extension PredicateExpressions {
         }
         
         public func evaluate(_ bindings: PredicateBindings) throws -> Output {
+#if NASHI_PREDICATE_LOCALIZED_SEARCH
+            try root.evaluate(bindings).range(of: other.evaluate(bindings),
+                                               options: [.caseInsensitive, .diacriticInsensitive],
+                                               locale: .current) != nil
+#else
             try root.evaluate(bindings).localizedStandardContains(try other.evaluate(bindings))
+#endif
         }
     }
     
@@ -76,6 +86,9 @@ extension PredicateExpressions.StringLocalizedStandardContains : Codable where R
 @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
 extension PredicateExpressions.StringLocalizedStandardContains : Sendable where Root : Sendable, Other : Sendable {}
 
+#endif
+
+#if FOUNDATION_FRAMEWORK
 @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
 extension PredicateExpressions {
     public struct StringLocalizedCompare<
