@@ -768,28 +768,44 @@ def unique_json_object(pairs):
 def network_fixtures(directory):
     # Input and session snapshot formats: docs/spec/NashiHost/NetworkStub.md.
     directory = directory_entry(directory.absolute())
-    manifest = regular_file(directory / "fixtures.json")
-    fixtures = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_json_object)
-    if not isinstance(fixtures, dict):
-        raise ValueError(f"{manifest}: expected a URL-to-response object")
+    scenario = directory.parent if directory.name == "fixtures" else directory
+    directory = directory_entry(scenario / "fixtures")
+    manifest = regular_file(scenario / "scenario.json")
+    document = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_json_object)
+    if not isinstance(document, dict) or not isinstance(document.get("fixtures"), list):
+        raise ValueError(f"{manifest}: expected a fixtures array")
     responses = {}
-    for url, fixture in fixtures.items():
-        if not url or not isinstance(fixture, dict) or set(fixture) != {"status", "headers", "body"}:
-            raise ValueError(f"invalid fixture for {url!r}")
-        status, headers, body = fixture["status"], fixture["headers"], fixture["body"]
+    for fixture in document["fixtures"]:
+        required = {"method", "url", "file", "contentType"}
+        if (not isinstance(fixture, dict) or not required <= fixture.keys()
+                or fixture.keys() - required - {"status", "headers"}
+                or any(not isinstance(fixture[key], str) or not fixture[key] for key in required)):
+            raise ValueError(f"invalid fixture entry in {manifest}")
+        method, url, body = fixture["method"], fixture["url"], fixture["file"]
+        status, headers = fixture.get("status", 200), fixture.get("headers", {})
         if type(status) is not int or not 100 <= status <= 599:
             raise ValueError(f"invalid fixture status for {url}")
         if not isinstance(headers, dict) or any(not isinstance(value, str) for value in headers.values()):
             raise ValueError(f"invalid fixture headers for {url}")
         if len({key.lower() for key in headers}) != len(headers):
             raise ValueError(f"duplicate fixture header for {url}")
+        if not any(key.lower() == "content-type" for key in headers):
+            headers = {**headers, "Content-Type": fixture["contentType"]}
         if not isinstance(body, str) or not body or Path(body).is_absolute() or ".." in Path(body).parts:
             raise ValueError(f"invalid fixture body path for {url}")
+        parts = Path(body).parts
+        if parts and parts[0] == "fixtures":
+            parts = parts[1:]
+        if not parts:
+            raise ValueError(f"invalid fixture body path for {url}")
         path = directory
-        for part in Path(body).parts[:-1]:
+        for part in parts[:-1]:
             path = directory_entry(path / part)
-        data = regular_file(directory / body).read_bytes()
-        responses[url] = {"status": status, "headers": headers,
+        data = regular_file(path / parts[-1]).read_bytes()
+        methods = responses.setdefault(url, {})
+        if method in methods:
+            raise ValueError(f"duplicate fixture for {method} {url}")
+        methods[method] = {"status": status, "headers": headers,
                           "body": base64.b64encode(data).decode("ascii")}
     return responses
 

@@ -55,27 +55,31 @@ class BuildTests(unittest.TestCase):
             command("install", "network-app", executable)
             fixtures = scratch / "fixtures"
             fixtures.mkdir()
-            manifest = fixtures / "fixtures.json"
+            manifest = scratch / "scenario.json"
             (fixtures / "text").write_text("fixture contents")
             (fixtures / ".binary").write_bytes(bytes([0, 255, 13, 10]))
-            responses = {
-                "https://first.invalid/items?q=one": {
-                    "status": 201, "headers": {"X-Fixture": "first"}, "body": "text"},
-                "https://second.invalid/image": {
-                    "status": 404, "headers": {"Content-Type": "application/octet-stream"}, "body": ".binary"},
-            }
-            manifest.write_text(json.dumps(responses))
+            responses = [
+                {"method": "GET", "url": "https://first.invalid/items?q=one",
+                 "file": "fixtures/text", "contentType": "text/plain",
+                 "status": 201, "headers": {"X-Fixture": "first"}},
+                {"method": "GET", "url": "https://second.invalid/image",
+                 "file": ".binary", "contentType": "application/octet-stream"},
+            ]
+            scenario = {"version": 1, "fixtures": responses, "steps": []}
+            manifest.write_text(json.dumps(scenario))
             session = command("run", "network-app", "--fixtures", fixtures, "--wait").stdout.strip()
             log = scratch / ".nashi/sessions" / session / "output.log"
             self.assertEqual(log.read_text(), "missing fixture: https://first.invalid/items?q=two\nfixture loads verified\n")
+            app_session = command("run", "network-app", "--fixtures", scratch, "--wait").stdout.strip()
+            self.assertEqual((scratch / ".nashi/sessions" / app_session / "output.log").read_text(), log.read_text())
 
             for invalid_status in (True, 99, 600, 200.0, float("nan"), float("inf")):
-                responses["https://first.invalid/items?q=one"]["status"] = invalid_status
-                manifest.write_text(json.dumps(responses))
+                responses[0]["status"] = invalid_status
+                manifest.write_text(json.dumps(scenario))
                 result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
                 self.assertIn("invalid fixture status for https://first.invalid/items?q=one", result.stderr)
-            responses["https://first.invalid/items?q=one"]["status"] = 201
-            manifest.write_text(json.dumps(responses))
+            responses[0]["status"] = 201
+            manifest.write_text(json.dumps(scenario))
             body = fixtures / "text"
             body.unlink()
             for kind in ("directory", "symlink", "fifo"):
@@ -99,8 +103,12 @@ class BuildTests(unittest.TestCase):
             manifest.write_text('{"https://first.invalid/": {}, "https://first.invalid/": {}}')
             result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
             self.assertIn("duplicate fixture key https://first.invalid/", result.stderr)
+            scenario["fixtures"] = [responses[1], responses[1]]
+            manifest.write_text(json.dumps(scenario))
+            result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
+            self.assertIn("duplicate fixture for GET https://second.invalid/image", result.stderr)
             self.assertEqual({path.name for path in (scratch / ".nashi/sessions").iterdir()},
-                             {session, "latest"})
+                             {session, app_session, "latest"})
 
     def test_session_requests(self):
         with tempfile.TemporaryDirectory(prefix="nashi-requests-") as scratch:

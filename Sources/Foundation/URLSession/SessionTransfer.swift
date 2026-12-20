@@ -1,26 +1,66 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import ObjectiveC
-import FoundationEssentials
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
 import Dispatch
 internal import NashiRuntime
 
-/// The session worker owns protocol instances, queued events, and delegate decisions.
-internal final class SessionTransfer: @unchecked Sendable {
-    // The launcher supplies a private, immutable snapshot (NetworkStub.md).
-    private struct Fixture: Decodable, Sendable {
+// The launcher supplies a private snapshot (NetworkStub.md).
+private enum NetworkFixtures {
+    struct Fixture: Decodable, Sendable {
         let status: Int
         let headers: [String: String]
         let body: Data
     }
 
-    private static let fixtures: Result<[String: Fixture], any Error>? = {
+    private static let fixtures: Result<[String: [String: Fixture]], any Error>? = {
         guard let path = ProcessInfo.processInfo.environment["NASHI_NETWORK_FIXTURES"] else { return nil }
         return Result {
             let data = try Data(contentsOf: URL(fileURLWithPath: path))
-            return try JSONDecoder().decode([String: Fixture].self, from: data)
+            return try JSONDecoder().decode([String: [String: Fixture]].self, from: data)
         }
     }()
+
+    static var enabled: Bool { fixtures != nil }
+
+    static func load(url: URL?, method: String) throws -> Fixture {
+        let name = url?.absoluteString ?? "<missing URL>"
+        let fixture: Fixture?
+        do {
+            fixture = try fixtures?.get()[name]?[method]
+        } catch {
+            throw failure(url: url, description: "Cannot read network fixtures for \(method) \(name): \(error)")
+        }
+        guard let fixture else {
+            throw failure(url: url, description: "No network fixture for \(method) \(name)")
+        }
+        return fixture
+    }
+
+    private static func failure(url: URL?, description: String) -> URLError {
+        var info: [String: Any] = [NSLocalizedDescriptionKey: description]
+        if let url {
+            info[NSURLErrorFailingURLErrorKey] = url
+            info[NSURLErrorFailingURLStringErrorKey] = url.absoluteString
+        }
+        return URLError(.resourceUnavailable, userInfo: info)
+    }
+}
+
+// FoundationEssentials exposes this dynamic hook for remote Data reads.
+extension Data {
+    @_dynamicReplacement(for: init(_contentsOfRemote:options:))
+    internal init(nashiContentsOfRemote url: URL, options: ReadingOptions) throws {
+        guard NetworkFixtures.enabled else {
+            try self.init(_contentsOfRemote: url, options: options)
+            return
+        }
+        self = try NetworkFixtures.load(url: url, method: "GET").body
+    }
+}
+
+/// The session worker owns protocol instances, queued events, and delegate decisions.
+internal final class SessionTransfer: @unchecked Sendable {
 
     enum Body {
         case request
@@ -104,7 +144,7 @@ internal final class SessionTransfer: @unchecked Sendable {
     }
 
     private func prepare(_ task: URLSessionTask) {
-        guard session.settings.identifier == nil || Self.fixtures != nil else {
+        guard session.settings.identifier == nil || NetworkFixtures.enabled else {
             nashiUnimplemented("URLSessionTask.resume()")
         }
         guard var request = task.currentRequest else {
@@ -151,22 +191,22 @@ internal final class SessionTransfer: @unchecked Sendable {
         }
         task.status.withLock { $0.currentRequest = request }
 
-        if let fixtures = Self.fixtures {
+        if NetworkFixtures.enabled {
             // Fixture mode owns all loads, including sessions with custom protocols.
             let url = request.url
-            let name = url?.absoluteString ?? "<missing URL>"
             do {
-                if let url, let fixture = try fixtures.get()[name],
+                let fixture = try NetworkFixtures.load(url: url, method: request.httpMethod ?? "GET")
+                if let url,
                    let response = HTTPURLResponse(url: url, statusCode: fixture.status,
-                                                  httpVersion: nil, headerFields: fixture.headers) {
+                                                  httpVersion: "HTTP/1.1", headerFields: fixture.headers) {
                     task.status.withLock { $0.expectedToSend = 0 }
                     pending.append(contentsOf: [.response(response, .notAllowed), .data(fixture.body), .finish])
                     drain()
                     return
                 }
-                failFixture(task, url: url, description: "No network fixture for \(name)")
+                complete(task, error: urlError(.badServerResponse, task: task))
             } catch {
-                failFixture(task, url: url, description: "Cannot read network fixtures for \(name): \(error)")
+                complete(task, error: error)
             }
             return
         }
@@ -187,15 +227,6 @@ internal final class SessionTransfer: @unchecked Sendable {
         self.client = client
         self.loader = loader
         loader.startLoading()
-    }
-
-    private func failFixture(_ task: URLSessionTask, url: URL?, description: String) {
-        var info: [String: Any] = [NSLocalizedDescriptionKey: description]
-        if let url {
-            info[NSURLErrorFailingURLErrorKey] = url
-            info[NSURLErrorFailingURLStringErrorKey] = url.absoluteString
-        }
-        complete(task, error: URLError(.resourceUnavailable, userInfo: info))
     }
 
     fileprivate func submit(_ event: Event, from client: SessionProtocolClient) {
