@@ -231,6 +231,59 @@ final class UIKitImportTests: XCTestCase {
         }
     }
 
+    func testFirstAppMacrosExpandAndCompileOnTarget() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-swift-version", "6"]
+        let source = #"""
+            import SwiftData
+            import SwiftUI
+
+            @Model final class Country {
+                @Attribute(.unique) var code: String
+                @Relationship(inverse: \City.country) var cities: [City] = []
+                @Transient var cachedName: String? = nil
+                init(code: String) { self.code = code }
+            }
+
+            @Model final class City {
+                var name: String
+                var country: Country?
+                init(name: String) { self.name = name }
+            }
+
+            @ModelActor actor CountryStore {
+                func context() -> ModelContext { modelContext }
+            }
+
+            func requireModel<T: PersistentModel>(_ model: T) -> T { model }
+            func requireActor<T: ModelActor>(_ actor: T) -> T { actor }
+            func createStore(_ container: ModelContainer) -> CountryStore {
+                requireActor(CountryStore(modelContainer: container))
+            }
+
+            #Preview("Countries") { fatalError("a preview body ran") }
+            #Preview(traits: .fixedLayout(width: 120, height: 80)) { EmptyView() }
+
+            let country = requireModel(Country(code: "FR"))
+            let city = requireModel(City(name: "Paris"))
+            country.cities.append(city)
+            city.country = country
+            country.cachedName = "France"
+            precondition(country.cities.first === city && city.country === country)
+            precondition(country.cachedName == "France")
+            print("macros expanded")
+            """#
+        let compiled = try build.compile(source, name: "first-app-macros", with: flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        guard compiled.ended.silentSuccess else { return }
+        let ran = try execute([compiled.program.path])
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled)
+        XCTAssertEqual(ran.output, "macros expanded\n")
+        XCTAssertEqual(ran.errors, "")
+    }
+
     func testUIKitReexportsQuartzCoreAndFoundation() throws {
         let build = try ModuleBuild.made()
         let source = """

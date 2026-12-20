@@ -520,8 +520,8 @@ def official_unicode(official):
 
 
 def stage_host_plugins(out, official, timeout):
-    # The target compiler is built without SwiftSyntax. Build the framework
-    # variant of Apple's macro with the pinned host compiler and SwiftSyntax.
+    # The target compiler is built without SwiftSyntax. Build host plugins
+    # with the pinned host compiler and SwiftSyntax.
     compiler = official or shutil.which("swiftc")
     usr = os.path.dirname(os.path.dirname(os.path.realpath(compiler)))
     server = os.path.join(usr, "bin", "swift-plugin-server")
@@ -530,11 +530,21 @@ def stage_host_plugins(out, official, timeout):
         raise NoToolchain("no executable plugin server at %s" % server)
     plugins = os.path.join(out, "host-plugins")
     os.mkdir(plugins)
-    sources = os.path.join(PINNED, "ThirdParty", "swift-foundation", "Sources", "FoundationMacros")
-    run([compiler, "-emit-library", "-parse-as-library", "-module-name", "FoundationMacros",
-         "-DFOUNDATION_MACROS_LIBRARY", "-DFOUNDATION_FRAMEWORK", "-I", host, "-L", host,
-         "-Xlinker", "-rpath", "-Xlinker", host, *regular_files(sources, ".swift"),
-         "-o", os.path.join(plugins, "libFoundationMacros.so")], timeout)
+    foundation = os.path.join(PINNED, "ThirdParty", "swift-foundation", "Sources", "FoundationMacros")
+    owned = os.path.join(SOURCES, "ObjCRuntime", "HostPlugins")
+    for module, sources, defines in (
+        ("FoundationMacros", foundation, ["-DFOUNDATION_MACROS_LIBRARY", "-DFOUNDATION_FRAMEWORK"]),
+        ("NashiSwiftDataMacros", os.path.join(owned, "NashiSwiftDataMacros"), []),
+        ("NashiSwiftUIMacros", os.path.join(owned, "NashiSwiftUIMacros"), []),
+    ):
+        run([compiler, "-emit-library", "-parse-as-library", "-module-name", module,
+             *defines, "-I", host, "-L", host, "-Xlinker", "-rpath", "-Xlinker", host,
+             *regular_files(sources, ".swift"), "-o", os.path.join(plugins, "lib%s.so" % module)], timeout)
+    # ObservationTracked is part of the official Swift toolchain.
+    observation = os.path.join(host, "plugins", "libObservationMacros.so")
+    if not os.path.isfile(observation):
+        raise NoToolchain("no Observation macro library at %s" % observation)
+    os.symlink(observation, os.path.join(plugins, "libObservationMacros.so"))
     os.symlink(server, os.path.join(out, "swift-plugin-server"))
 
 

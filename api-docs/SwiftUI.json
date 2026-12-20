@@ -10055,6 +10055,44 @@
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Optional",
       "note": "The page lists the conformance without a constraint; the pinned oracle confirms it in compile_constraints_Optional_View."
+    },
+    {
+      "name": "EmptyView.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_EmptyView",
+      "requirementOf": "View"
+    },
+    {
+      "name": "Never.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Never",
+      "requirementOf": "View"
     }
   ]
 }

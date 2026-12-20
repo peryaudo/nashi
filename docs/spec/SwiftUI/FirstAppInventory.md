@@ -302,3 +302,21 @@ The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired p
 - `#colorLiteral`, which the report lists as unresolved: an argument of `Color.init(_:)` there. Compiling
   `Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 1))` with `import SwiftUI` alone, and with UIKit too,
   would show what it needs.
+
+## Headless preview macros
+
+The two `Preview` declarations use the documented declaration macro signatures
+in the inventory. The Nashi host plugin expands them to an empty declaration
+list. The closure and traits have their documented types, and no preview code
+is executed by the headless target. The first-app inventory compile witnesses
+`compile_ownership_macro_Preview` and `compile_ownership_member_Preview_fixedLayout`
+record acceptance of the plain and trait forms on the oracle. Both filtered
+public runs currently fail at `import SwiftUI` on the host runner. The target
+integration test `testFirstAppMacrosExpandAndCompileOnTarget` compiled and ran
+with both macro forms, including a preview body that would trap if executed.
+
+The preview signature needs `View` and `ViewBuilder`. The minimal view-core
+witnesses for `EmptyView` and `Never` use `View.body`'s documented requirement.
+Their body implementations trap until view-core behavior is implemented. The
+conformance goldens for these types do not record `Body`'s exact type. A compile
+witness assigning each `Body.self` to `Never.Type` would establish it.

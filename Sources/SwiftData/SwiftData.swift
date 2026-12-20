@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // Declaration inventory: docs/spec/SwiftData/FirstAppInventory.md and api-docs/SwiftData.json.
 import Foundation
-import Observation
+@_exported import Observation
 internal import NashiRuntime
 
 @attached(member, conformances: Observable, PersistentModel, Sendable,
           names: named(_$backingData), named(persistentBackingData), named(schemaMetadata),
-          named(init), named(_$observationRegistrar), named(_SwiftDataNoType), named(access), named(withMutation))
+          named(init), named(_$observationRegistrar), named(_SwiftDataNoType), named(access), named(withMutation), named(shouldNotifyObservers))
 @attached(memberAttribute)
 @attached(extension, conformances: Observable, PersistentModel, Sendable)
 public macro Model() = #externalMacro(module: "NashiSwiftDataMacros", type: "ModelMacro")
@@ -31,9 +31,25 @@ public macro ModelActor() = #externalMacro(module: "NashiSwiftDataMacros", type:
 
 public protocol PersistentModel: AnyObject, Observable, Hashable, Identifiable, SendableMetatype {}
 
+extension PersistentModel {
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        nashiUnimplemented("PersistentModel.==(_:_:)")
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        nashiUnimplemented("PersistentModel.hash(into:)")
+    }
+}
+
 public protocol ModelActor: Actor {
     nonisolated var modelContainer: ModelContainer { get }
     var modelContext: ModelContext { get }
+}
+
+extension ModelActor {
+    public var modelContext: ModelContext {
+        nashiUnimplemented("ModelActor.modelContext")
+    }
 }
 
 public final class Schema {
@@ -105,7 +121,7 @@ extension ModelConfiguration: Hashable {
 
 extension ModelConfiguration: DataStoreConfiguration {}
 
-public class ModelContainer {
+public class ModelContainer: @unchecked Sendable {
     public init(for givenSchema: Schema, migrationPlan: (any SchemaMigrationPlan.Type)? = nil,
                 configurations: [ModelConfiguration]) throws {
         nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)")

@@ -228,3 +228,51 @@ The first-app report maps the syntactic attribute argument `.unique` to the docu
 `Schema.Attribute.Option.unique`. The target witness `compile_Schema_Attribute_Option_unique` passes
 independently of the `Attribute` macro expansion. The regenerated report shows 25 of the 27 SwiftData
 rows declared, with only `Query` and `Query.init(filter:sort:)` deferred.
+
+## Macro implementation
+
+The target compiler loads the Nashi host libraries `NashiSwiftDataMacros` and
+`NashiSwiftUIMacros` from the framework build's external plugin path. The model
+expansion explicitly adopts `Observable` and `PersistentModel` (which inherits
+`Observable`, `Hashable` and `Identifiable`) and uses the official Swift
+Observation toolchain macro to track stored mutable properties. The private
+`shouldNotifyObservers` member is the notification hook that this toolchain
+macro requires. The transient annotation excludes its property from
+that expansion. The attribute and relationship annotations have a peer role with
+no declarations of their own. Their persistence metadata and enforcement belong
+to `SwiftData/Store`, as do the equality and hash witnesses, the backing data and
+the model actor's context and executor. The actor expansion provides the
+container initializer and the `ModelActor` conformance. `ModelContainer` is
+marked `@unchecked Sendable` to support the documented nonisolated container
+requirement [mMA]. Its existing declaration holds no store state. The store
+implementation must preserve safe sharing, and a direct oracle compile witness
+for the conformance is still needed.
+
+The declared macro roles and protocol requirements are from [mM], [mA], [mR],
+[mT], [mMA] and the inventory's `PersistentModel` and `ModelActor` pages. The
+compile goldens for the seven macro witnesses establish acceptance of the
+annotations. They contain no values from the expanded models or actors. The
+filtered target run reported 44 PASS and 5 FAIL, including passes for all seven
+macro witnesses. The five remaining Query witnesses are in the gaps file.
+
+### Not probed (macros)
+
+- A mutable model with stored and transient properties passed to generic
+  `PersistentModel`, `Observable`, `Hashable`, `Identifiable` and `Sendable`
+  constraints separately. Record which constraints compile in Swift 6 mode.
+- Whether a transient property participates in observation: use
+  `withObservationTracking` on a normal attribute and a transient attribute
+  separately, change each, and record callback counts.
+- Equality and hashing of distinct unsaved model instances, and of one instance
+  before and after insertion and saving.
+- Whether `ModelContainer` satisfies `Sendable`, and whether an ordinary,
+  already-shared container can be passed to the synthesized actor initializer
+  in Swift 6 mode. Compile a generic `Sendable` constraint on `ModelContainer`
+  and an ordinary function that constructs the actor and uses the container
+  again.
+- The actor's initializer, executor and context on a container configured for
+  memory only. Record whether the context's container is the same instance and
+  whether repeated actor context reads yield the same object.
+- Whether assigning an equal value to a tracked property notifies observers:
+  track a `String` attribute, assign its existing value, and record the callback
+  count. Until this is measured, model setters notify on each assignment.

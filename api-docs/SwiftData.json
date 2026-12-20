@@ -184,6 +184,44 @@
       "membersTranscribed": false
     },
     {
+      "name": "PersistentModel.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Self, rhs: Self) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_macro_Model"
+    },
+    {
+      "name": "PersistentModel.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_macro_Model"
+    },
+    {
       "name": "ModelActor",
       "kind": "protocol",
       "declaration": "protocol ModelActor : Actor",
@@ -721,6 +759,24 @@
       "area": "SwiftData/Store",
       "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_ModelContainer",
       "membersTranscribed": false
+    },
+    {
+      "name": "ModelContainer:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ModelContainer : @unchecked Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer",
+      "area": "SwiftData/Store",
+      "note": "The nonisolated ModelActor.modelContainer requirement permits sharing the container across isolation domains. The exact Sendable conformance still needs a direct compile witness."
     },
     {
       "name": "ModelContainer.init(for:migrationPlan:configurations:)",
