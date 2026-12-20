@@ -15,7 +15,9 @@ import io
 import json
 import os
 import re
+import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -239,6 +241,51 @@ class Settles(unittest.TestCase):
         self.assertEqual([int(more) for _, more in checks], [11, 11])
         self.assertEqual(made.builds, 2 * (1 + 8 + 1))
         self.assertEqual([int(build) for build, _ in checks], [1, 11])
+
+    def test_merging_real_frontend_shares_can_change_probe_verdicts(self):
+        # A declaration collision is diagnosed in each primary separately, but only
+        # once when both declarations are primary in the same frontend.
+        made = runner.Runner(self.home, limiter=[])
+        compiler = shutil.which("swiftc")
+        self.assertIsNotNone(compiler)
+        bodies = ["func a() { missingA() }", "func b() { missingB() }\nfunc duplicated() {}",
+                  "func c() {}\nfunc duplicated() {}"]
+        probes = [runner.Probe("Mod/Area" + name + "/" + name, False, name,
+                               ("// SPDX-License-Identifier: Apache-2.0\n" + body + "\n").encode())
+                  for name, body in zip("abc", bodies)]
+        files = []
+        for probe in probes:
+            path = os.path.join(made.stage, *probe.staged_parts())
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            made.replace(path, probe.source)
+            files.append(path)
+        table = os.path.join(os.path.dirname(files[0]), "zz.swift")
+        made.replace(table, b"// SPDX-License-Identifier: Apache-2.0\n")
+        command = [compiler, "-frontend", "-c", "-diagnostic-style", "llvm", "-primary-file",
+                   *files, table, "-o", os.path.join(self.home, "a.o")]
+        build = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(build.returncode, 1, build.stderr)
+        blamed, stray = made.blame({"diagnostics": made.log_diagnostics(build.stderr)}, probes, table, [])
+        self.assertEqual(stray, [])
+        self.assertEqual(blamed, {"Mod/Areaa/a": "conformance/probes/Mod/Areaa/a.swift:2:12: error: cannot find 'missingA' in scope"})
+        log = os.path.join(self.home, "build.log")
+        made.replace(log, (runner.FAILED_FRONTEND + "\n" + shlex.join(command) + "\n" + build.stderr).encode())
+        results = []
+        for count in (3, 1):
+            with unittest.mock.patch.object(runner, "frontends", return_value=count):
+                checked = made.type_check({"log": log}, probes, table, [])
+            self.assertIsNotNone(checked)
+            results.append({**checked, **blamed})
+        duplicate = "conformance/probes/Mod/Area{0}/{0}.swift:3:6: error: invalid redeclaration of 'duplicated()'"
+        b_error = "conformance/probes/Mod/Areab/b.swift:2:12: error: cannot find 'missingB' in scope"
+        self.assertEqual(results[0], {**blamed, "Mod/Areab/b": duplicate.format("b") + "\n" + b_error,
+                                      "Mod/Areac/c": duplicate.format("c")})
+        self.assertEqual(results[1], {**blamed, "Mod/Areab/b": duplicate.format("b") + "\n" + b_error})
+        # The subsequent build of the merged share's remaining probe succeeds.
+        survivor = subprocess.run([compiler, "-frontend", "-c", "-primary-file", files[2], table,
+                                   "-o", os.path.join(self.home, "c.o")],
+                                  capture_output=True, text=True, timeout=30)
+        self.assertEqual(survivor.returncode, 0, survivor.stderr)
 
     def test_a_frontend_that_ends_with_another_status_ends_the_run_and_its_output_is_kept(self):
         tree, _, _ = self.small("status 2")

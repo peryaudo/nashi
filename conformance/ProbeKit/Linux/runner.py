@@ -575,7 +575,8 @@ def available_memory():
 def frontends(sources, cpus, parts=1):
     """How many frontends share a type-check of so many sources, beside the other `parts` that may
     make one: one a CPU, as far as they fit in the part's share of half of the memory that is
-    free. The sources are shared out, so the number changes no answer."""
+    free. The share count can affect which diagnostics the compiler places in
+    individual files (docs/harness/probe-typecheck-cost.md)."""
     memory = available_memory()
     fit = cpus if memory is None else memory // (2 * max(1, parts) * FRONTEND_MEMORY)
     return max(1, min(sources, cpus, fit))
