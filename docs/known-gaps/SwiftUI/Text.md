@@ -49,6 +49,19 @@ These get at most the probes that the first review round holds, and those may fa
 `appendInterpolation(_:)` for a value and `appendInterpolation(_:specifier:)` omit the constraint `_FormatSpecifiable` ([SignatureTypesInventory](SignatureTypesInventory.md)).
 Its requirements and conforming types have no documentation.
 
+## Open questions
+
+The set of probes of the item is closed. The public goldens do not settle the following; each names the inputs that would.
+
+- Wrapping: the rule by which a word moves down to a short last line, and when the space at a break counts in the width under each alignment. Inputs: three and more words of different widths, under the
+  three alignments, at widths around each break. The target generalizes from the few samples in the memo.
+- Stack spacing beside a view that is not text: styles other than body, title and caption, custom fonts, and texts of several lines. The target extends the relation that fits the three styles.
+- The face that `bold()` selects for a custom font: the two registered faces have equal advances. Input: a family whose bold face has other advances.
+- The fallback face for an unknown font name.
+- `Bool` interpolation in a locale other than English, and a `Character` of several scalars.
+- `specifier:` for `Bool` and `Character`.
+- Markdown in a looked-up string or key: whether it is styled in the measured size.
+
 ## Public probe results and remaining gaps
 
 The final target Text run reported 52/53 passing. The four Bool and Character runtime probes pass, as do the previously failing `custom_bold`, `environment_defaults` and `number_locale`.

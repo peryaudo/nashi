@@ -132,6 +132,8 @@ The modifiers are under `SwiftUI/View` and the environment values under `SwiftUI
 
 ## Unspecified: confirm with a probe
 
+These are the questions as first asked. The sections on oracle observations and answers below say which are settled; what is not settled there is open.
+
 ### Values
 
 These value sets come from no rule in any page, so each is to be recorded whole.
@@ -210,9 +212,9 @@ Use a test font at sizes whose line height is no whole number of pixels, such as
 
 ## Not probed
 
-The public goldens cover the key and text equalities, primitive format-key candidates, locale and table selection, missing and empty content, percent and positional interpolation, explicit specifiers, the registered face, whitespace and line breaks, wrapping at widths, alignment, container placement, fitting, font styles and modifiers, and settled updates to content, locale, font, weight and alignment. The additional system-font area covers style and modifier measurements. The holdout set samples wrapping, whitespace, explicit lines, alignment, locale lookup, empty content, container frames, line rounding, content updates, horizontal competition, font defaults and font precedence with other inputs.
+The public goldens cover the key and text equalities, primitive format-key candidates, locale and table selection, missing and empty content, percent and positional interpolation, explicit specifiers, the registered face, whitespace and line breaks, wrapping at widths, alignment, container placement, fitting, font styles and modifiers, and settled updates to content, locale, font, weight and alignment. The additional system-font area covers style and modifier measurements.
 
-Remaining observations include explicit format specifiers for Bool and Character interpolation and localized Markdown styling. The gaps file names these limits. The observations below summarize the goldens used in the implementation.
+Remaining observations include explicit format specifiers for Bool and Character interpolation and localized Markdown styling. The gaps file lists these and the other open questions under "Open questions"; the probe set is closed, so none is owed a probe by this item. The observations below summarize the goldens used in the implementation.
 
 ## Oracle observations used in implementation
 
@@ -241,7 +243,7 @@ Remaining observations include explicit format specifiers for Bool and Character
 
 - The target measures a custom face with the same HarfBuzz font backend as UIKit and CoreText. When a cluster is absent it tries the configured system face. This matters for the French numeric grouping character; the target reports 222.333333 points for the French sample and the oracle 246.333333. The original `number_locale` oracle record does not establish its fallback face. The refreshed record uses the verbatim controls described below.
 
-The target unit tests `test_swiftui_text_line_alignment` and `test_build_compiles_asset_and_string_catalogs` passed together. The former checks the computed rectangles of the two lines for leading, center and trailing alignment in both layout directions, which are used for sizing. It does not exercise glyph rasterization. The latter builds the catalog and compares mounted-controller fitting sizes with verbatim controls in two locales.
+The target unit tests `test_swiftui_text_line_alignment` and `test_build_compiles_asset_and_string_catalogs` passed together. The former checks the computed rectangles of the two lines for leading, center and trailing alignment in both layout directions, which are used for sizing. It does not exercise glyph rasterization. It must compile every `.swift` file that lies directly in `Sources/SwiftUI` when it runs, found by listing the directory and not from a list of names, so that a file added by another item does not break it; its assertions stay as they are. The latter builds the catalog and compares mounted-controller fitting sizes with verbatim controls in two locales.
 
 ## First review probe changes
 
