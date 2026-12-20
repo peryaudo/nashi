@@ -70,9 +70,9 @@ public protocol Animatable {}
     @usableFromInline internal let read: () -> Value
     @usableFromInline internal let write: (Value) -> Void
     @usableFromInline internal let initial: Value
-    @usableFromInline internal let location: BindingLocation?
+    @usableFromInline internal let location: BindingLocation
 
-    internal init(read: @escaping () -> Value, write: @escaping (Value) -> Void, initial: Value, location: BindingLocation? = nil) {
+    internal init(read: @escaping () -> Value, write: @escaping (Value) -> Void, initial: Value, location: BindingLocation = BindingLocation(root: BindingIdentity())) {
         self.read = read
         self.write = write
         self.initial = initial
@@ -93,20 +93,20 @@ public protocol Animatable {}
             var value = read()
             value[keyPath: keyPath] = $0
             write(value)
-        }, initial: initial[keyPath: keyPath], location: location?.projected(.member(keyPath)))
+        }, initial: initial[keyPath: keyPath], location: location.projected(.member(keyPath)))
     }
     public init(projectedValue: Binding<Value>) { self = projectedValue }
     // ViewCore B6: a nil projected write sends the previous value to the base setter.
     public init<V>(_ base: Binding<V>) where Value == V? {
-        self.init(read: { base.read() }, write: { base.write($0 ?? base.read()) }, initial: base.initial, location: base.location?.projected(.optional))
+        self.init(read: { base.read() }, write: { base.write($0 ?? base.read()) }, initial: base.initial, location: base.location.projected(.optional))
     }
     public init?(_ base: Binding<Value?>) {
         guard let initial = base.read() else { return nil }
-        self.init(read: { base.read()! }, write: { base.write($0) }, initial: initial, location: base.location?.projected(.unwrapped))
+        self.init(read: { base.read()! }, write: { base.write($0) }, initial: initial, location: base.location.projected(.unwrapped))
     }
     // ViewCore B6: a value of the wrong underlying type fails the cast.
     public init<V>(_ base: Binding<V>) where Value == AnyHashable, V : Hashable {
-        self.init(read: { AnyHashable(base.read()) }, write: { base.write($0.base as! V) }, initial: AnyHashable(base.initial), location: base.location?.projected(.hashable))
+        self.init(read: { AnyHashable(base.read()) }, write: { base.write($0.base as! V) }, initial: AnyHashable(base.initial), location: base.location.projected(.hashable))
     }
     public static func constant(_ value: Value) -> Binding<Value> {
         Binding(read: { value }, write: { _ in }, initial: value, location: BindingLocation(root: nil))
@@ -258,8 +258,21 @@ public protocol EnvironmentKey {
     associatedtype Value
 }
 
+private protocol StoredEnvironmentValue: AnyObject {
+    func sameValue(as other: any StoredEnvironmentValue, structural: Bool) -> Bool
+}
+
+private final class EnvironmentEntry<Value>: StoredEnvironmentValue {
+    let value: Value
+    init(_ value: Value) { self.value = value }
+    func sameValue(as other: any StoredEnvironmentValue, structural: Bool) -> Bool {
+        guard let other = other as? EnvironmentEntry<Value> else { return false }
+        return self === other || equalEnvironmentValue(value, other.value, structural: structural)
+    }
+}
+
 public struct EnvironmentValues: CustomStringConvertible {
-    private var values: [ObjectIdentifier: Any] = [:]
+    private var values: [ObjectIdentifier: any StoredEnvironmentValue] = [:]
     public init() {}
     public var accessibilityEnabled = false
     public var colorScheme: ColorScheme = .light
@@ -269,12 +282,21 @@ public struct EnvironmentValues: CustomStringConvertible {
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
         get {
             guard let stored = values[ObjectIdentifier(key)] else {
-                EvaluationContext.environmentLookup?.markDefault()
+                if let lookup = EvaluationContext.environmentLookup.value { return lookup.defaultValue(for: key) }
                 return K.defaultValue
             }
-            return stored as! K.Value
+            return (stored as! EnvironmentEntry<K.Value>).value
         }
-        set { values[ObjectIdentifier(key)] = newValue as Any }
+        set { values[ObjectIdentifier(key)] = EnvironmentEntry(newValue) }
+    }
+    internal func sameAssignments(as other: Self, structural: Bool) -> Bool {
+        guard accessibilityEnabled == other.accessibilityEnabled, colorScheme == other.colorScheme,
+              layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
+              values.count == other.values.count else { return false }
+        return values.allSatisfy { key, value in
+            guard let otherValue = other.values[key] else { return false }
+            return value.sameValue(as: otherValue, structural: structural)
+        }
     }
     public nonisolated var description: String {
         "EnvironmentValues(accessibilityEnabled: \(accessibilityEnabled), colorScheme: \(colorScheme), layoutDirection: \(layoutDirection), locale: \(locale), sizeCategory: \(sizeCategory), customValues: \(values))"
@@ -306,7 +328,7 @@ public struct EnvironmentValues: CustomStringConvertible {
 }
 
 public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable {
-    internal let identify: (Data.Element) -> ID
+    internal let id: KeyPath<Data.Element, ID>
     internal let constantRange: Bool
     public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) where Data.Element : Identifiable, ID == Data.Element.ID, Content : View {
         self.init(data, id: \.id, content: content)
@@ -314,13 +336,13 @@ public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID
     public init(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content) where Content : View {
         self.data = data
         self.content = content
-        self.identify = { $0[keyPath: id] }
+        self.id = id
         self.constantRange = false
     }
     public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int, Content : View {
         self.data = data
         self.content = content
-        self.identify = { $0 }
+        self.id = \.self
         self.constantRange = true
     }
     public var data: Data
@@ -547,7 +569,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     public init(wrappedValue value: Value) { storage = StateStorage(value) }
     public var wrappedValue: Value { get { storage.read() } nonmutating set { storage.write(newValue) } }
     public var projectedValue: Binding<Value> {
-        Binding(read: storage.read, write: storage.write, initial: storage.value, location: BindingLocation(root: ObjectIdentifier(storage)))
+        Binding(read: storage.read, write: storage.write, initial: storage.value, location: BindingLocation(root: storage))
     }
 }
 
@@ -727,7 +749,7 @@ public extension View {
     nonisolated func refreshable(action: @escaping @Sendable () async -> Void) -> some View { nashiUnimplemented("View.refreshable(action:)") }
     nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)") }
-    nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, transform: { transform(&$0[keyPath: keyPath]) }) }
+    nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, keyPath: keyPath, transform: transform) }
     nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { nashiUnimplemented("View.toolbar(content:)") }
 }
 
@@ -823,7 +845,7 @@ extension Binding: Sequence, Collection where Value: MutableCollection {
     public var startIndex: Value.Index { wrappedValue.startIndex }
     public var endIndex: Value.Index { wrappedValue.endIndex }
     public var indices: Value.Indices { wrappedValue.indices }
-    public subscript(position: Value.Index) -> Binding<Value.Element> { Binding<Value.Element>(read: { read()[position] }, write: { var value = read(); value[position] = $0; write(value) }, initial: read()[position], location: location?.projected(.index(BindingIndex(position)))) }
+    public subscript(position: Value.Index) -> Binding<Value.Element> { Binding<Value.Element>(read: { read()[position] }, write: { var value = read(); value[position] = $0; write(value) }, initial: read()[position], location: location.projected(.index(BindingIndex(position)))) }
     public func formIndex(after i: inout Value.Index) { wrappedValue.formIndex(after: &i) }
     public func makeIterator() -> Iterator { IndexingIterator(_elements: self) }
     public func index(after i: Value.Index) -> Value.Index { wrappedValue.index(after: i) }
