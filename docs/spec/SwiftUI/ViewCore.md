@@ -165,7 +165,13 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - E3: `environment_optional_default` records a non-nil default for an unset key, explicit nil for an overriding key, then the assigned non-nil override and a return to nil. The default sibling evaluates again on the first transition only.
 - P1: `preference_optional_initial_nil` records an initial callback with nil, followed by the non-nil value and another nil callback.
 - P7: `geometry_unknown_named_space` records the same frame for an unknown name as for global coordinates.
-- H2: the negative-infinity sizing probes for Color, EmptyView and GeometryReader record zero for negative infinity independently per dimension. The tuple, group, collection and custom root sizing probes record a minimum height equal to their inter-child spacing and an unbounded height combining 10 points per flexible child and 8 points per gap. Three-child finite proposals return 50 for 50 and 120.333333 for 120. This is consistent with distributing proposals in single precision and aligning the final result upward to the screen pixel grid. All these queries leave the controller unloaded.
+- H2: the negative-infinity sizing probes for Color, EmptyView and GeometryReader record zero for negative infinity independently per dimension. The tuple, group, collection and custom root sizing probes record a minimum height equal to their inter-child spacing and an unbounded height combining 10 points per flexible child and 8 points per gap. Three-child finite proposals return 50 for 50 and 120.333333 for 120. The fractional follow-up observations below distinguish the distribution and pixel alignment. All these queries leave the controller unloaded.
+
+- E3: `environment_optional_repeated_transitions` and `environment_optional_initial_override` record the default sibling evaluated once on the first changed parent input, independently of whether the initial scoped override is nil or non-nil. Later changes, including repeated nil-to-value transitions, do not evaluate the unchanged default reader. `environment_nonoptional_scoped_transitions` records no extra default-reader evaluation.
+- V9: `dynamic_property_nested_state_only` and `dynamic_property_two_nested_states` record one update on initial mounting and each subsequent changed state, with independent nested storage; each body sees the input counter increased by one. `dynamic_property_nested_environment_only` records two initial updates, each starting with the same counter and mounted environment, and the body sees the counter increased by one. Later evaluations update once.
+- V4: `state_custom_reflection_hidden_field` records another body evaluation when the hidden stored field changes, no evaluation on an equal assignment, and another evaluation when the visible field changes.
+- S7: `erased_same_unqualified_name` records fresh state when switching between different types with the same short name and when returning to the original type.
+- H2: `hosting_size_foreach_fractional` and `hosting_size_nested_group_fractional` record upward pixel alignment of width and height, with count-dependent differences for the proposal of 151/3 points. The results agree with allocating remaining height in order among remaining children in CGFloat precision, adding spacing in layout order, and aligning the total upward by dividing by the pixel size. The custom root's body evaluates once across five size queries, and the view stays unloaded.
 
 ### Evaluation of `body`
 
@@ -253,6 +259,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - H5. A state change while the hosting controller is a child of another controller.
 
 ## Not probed
+
+- An isolated optional default reader under a parent reevaluated for an unrelated input, without a scoped override sibling. The target applies the observed first-revisit behavior to unoverridden optional readers.
 
 - A non-Equatable CustomReflectable value whose custom mirror omits a field when used as an environment value or a view input. The State case has a public probe.
 - An optional preference key with a non-nil default: record first delivery when no preference is supplied, then an explicit nil override.

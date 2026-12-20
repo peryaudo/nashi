@@ -63,12 +63,20 @@ internal enum EvaluationContext {
     @TaskLocal static var bodyOwner: ViewNode?
     @TaskLocal static var deferredOwner: ViewNode?
     @TaskLocal static var bindingReads: BindingReadScope?
+    @TaskLocal static var environmentLookup: EnvironmentLookup?
 
     static func evaluate<T>(on node: ViewNode, _ body: () -> T) -> T {
         $node.withValue(node) {
             $bindingReads.withValue(BindingReadScope(), operation: body)
         }
     }
+}
+
+internal final class EnvironmentLookup: @unchecked Sendable {
+    private let lock = NSLock()
+    private var usedDefault = false
+    var readDefault: Bool { lock.withLock { usedDefault } }
+    func markDefault() { lock.withLock { usedDefault = true } }
 }
 
 internal final class BindingReadScope: @unchecked Sendable {
@@ -94,9 +102,14 @@ internal final class WeakNode {
     init(_ value: ViewNode) { self.value = value }
 }
 
+private protocol OptionalEnvironmentValue {}
+extension Optional: OptionalEnvironmentValue {}
+private protocol EnvironmentMountProperty {}
+extension Environment: EnvironmentMountProperty {}
+
 internal protocol MountProperty {
     func sameInput(as other: Any) -> Bool
-    @MainActor mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues)
+    @MainActor mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool)
 }
 
 @usableFromInline internal final class StateStorage<Value> {
@@ -151,6 +164,7 @@ internal protocol MountProperty {
     let keyPath: KeyPath<EnvironmentValues, Value>
     var environment = EnvironmentValues()
     var wasRead = false
+    private var refreshedDefault = false
     init(_ keyPath: KeyPath<EnvironmentValues, Value>) { self.keyPath = keyPath }
     func sameInput(as other: Any) -> Bool {
         (other as? EnvironmentStorage<Value>)?.keyPath == keyPath
@@ -159,10 +173,20 @@ internal protocol MountProperty {
         wasRead = true
         return environment[keyPath: keyPath]
     }
-    @MainActor func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues) {
+    @MainActor func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
         if let old = node.environments[slot] as? EnvironmentStorage<Value>, old.wasRead {
             wasRead = true
-            if !equal(old.environment[keyPath: keyPath], environment[keyPath: keyPath]) {
+            refreshedDefault = old.refreshedDefault
+            let previous = old.environment[keyPath: keyPath]
+            let lookup = EnvironmentLookup()
+            let next = EvaluationContext.$environmentLookup.withValue(lookup) { environment[keyPath: keyPath] }
+            if !equal(previous, next) {
+                node.dirty = true
+            }
+            // ViewCore E3: an optional default reader refreshes once when its input is revisited.
+            if inputChanged && !refreshedDefault && Value.self is any OptionalEnvironmentValue.Type
+                && lookup.readDefault {
+                refreshedDefault = true
                 node.dirty = true
             }
         }
@@ -174,7 +198,7 @@ internal protocol MountProperty {
 extension Binding: MountProperty {
     internal func sameInput(as other: Any) -> Bool { false }
 
-    @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues) {
+    @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
         let getter = read, setter = write
         let identity = BindingReadIdentity()
         self = Binding(read: {
@@ -196,7 +220,7 @@ extension State: MountProperty {
         guard let other = other as? State<Value> else { return false }
         return storage.sameInput(as: other.storage)
     }
-    @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues) {
+    @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
         if let existing = node.states[slot] as? StateStorage<Value> {
             storage = existing
         } else {
@@ -212,9 +236,9 @@ extension Environment: MountProperty {
         guard let other = other as? Environment<Value> else { return false }
         return storage.sameInput(as: other.storage)
     }
-    @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues) {
+    @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
         storage = EnvironmentStorage(storage.keyPath)
-        storage.mount(on: node, slot: slot, environment: environment)
+        storage.mount(on: node, slot: slot, environment: environment, inputChanged: inputChanged)
     }
 }
 
@@ -355,7 +379,7 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
         if Modifier.Body.self == Modifier.Content.self {
             return engine.build(content, node: node.child(0), environment: environment, revision: revision)
         }
-        let mounted = engine.prepare(modifier, node: node, environment: environment)
+        let mounted = engine.prepare(modifier, node: node, environment: environment, inputChanged: node.inputRevision >= 0 && node.inputRevision != revision)
         node.modifierContent = content
         node.modifierContentRevision = revision
         let previous = node.previous as? Self
@@ -469,6 +493,7 @@ extension GeometryReader: LayoutView {
         }
     }
     func sizeThatFits(_ view: any View, proposal: CGSize) -> CGSize {
+        defer { finish(root) }
         let layout = build(view, node: root, environment: EnvironmentValues(), revision: rootRevision)
         let spacing = CGFloat(max(0, layout.count - 1)) * 8
         func fitted(_ dimension: CGFloat, ideal: CGFloat, minimum: CGFloat = 0) -> CGFloat {
@@ -476,13 +501,20 @@ extension GeometryReader: LayoutView {
             return max(minimum, dimension)
         }
         let height = fitted(proposal.height, ideal: CGFloat(max(1, layout.count)) * 10 + spacing, minimum: spacing)
-        guard layout.count > 1 else { return CGSize(width: fitted(proposal.width, ideal: 10), height: height) }
-        let childHeight = (height - spacing) / CGFloat(layout.count)
-        let allocated = Float(childHeight)
-        let total = allocated.isFinite ? CGFloat(allocated) * CGFloat(layout.count) + spacing : height
-        let scale = UIScreen.main.scale
-        let aligned = total <= .greatestFiniteMagnitude / scale ? (total * scale).rounded(.up) / scale : total
-        return CGSize(width: fitted(proposal.width, ideal: 10), height: aligned)
+        // Distribute the remaining space among the remaining children in order.
+        var remaining = height - spacing
+        var total: CGFloat = 0
+        for index in 0..<max(1, layout.count) {
+            let childHeight = remaining / CGFloat(max(1, layout.count) - index)
+            remaining -= childHeight
+            total += childHeight
+            if index + 1 < layout.count { total += 8 }
+        }
+        let pixel = 1 / UIScreen.main.scale
+        func aligned(_ dimension: CGFloat) -> CGFloat {
+            dimension <= .greatestFiniteMagnitude * pixel ? (dimension / pixel).rounded(.up) * pixel : dimension
+        }
+        return CGSize(width: aligned(fitted(proposal.width, ideal: 10)), height: aligned(total))
     }
 
     func render(_ view: any View, in rect: CGRect) {
@@ -552,7 +584,7 @@ extension GeometryReader: LayoutView {
     // Swift's reflection key paths preserve the concrete value type when updating a copied view.
     // The ignoreUnknown option is bit 1 in the official Swift ReflectionMirror.swift.
     // Construct it locally because the SPI exposes its shared option as a mutable static variable.
-    fileprivate func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues, path: [Int] = []) -> V {
+    fileprivate func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues, inputChanged: Bool, path: [Int] = []) -> V {
         var mounted = input
         var slot = 0
         _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, keyPath in
@@ -562,10 +594,10 @@ extension GeometryReader: LayoutView {
                     guard let writable = keyPath as? WritableKeyPath<V, P> else { return }
                     let fieldPath = path + [slot]
                     if var property = value as? any MountProperty {
-                        property.mount(on: node, slot: fieldPath, environment: environment)
+                        property.mount(on: node, slot: fieldPath, environment: environment, inputChanged: inputChanged)
                         mounted[keyPath: writable] = property as! P
                     } else {
-                        mounted[keyPath: writable] = prepare(value, node: node, environment: environment, path: fieldPath)
+                        mounted[keyPath: writable] = prepare(value, node: node, environment: environment, inputChanged: inputChanged, path: fieldPath)
                     }
                 }
                 mount(property)
@@ -582,9 +614,12 @@ extension GeometryReader: LayoutView {
                 @MainActor func update<P: DynamicProperty>(_ value: P) {
                     guard let writable = path as? WritableKeyPath<V, P> else { return }
                     var property = value is any MountProperty ? value : updated(value, initial: initial)
-                    // A composed dynamic property receives its initial update when its nested
-                    // properties are installed, and then the update for the first body.
-                    if initial && containsDynamicFields(property) { property.update() }
+                    // An environment-containing property gets an installation update on a copy.
+                    // ViewCore V9: both initial updates begin with the same input value.
+                    if initial && containsEnvironmentFields(property) {
+                        var installation = property
+                        installation.update()
+                    }
                     property.update()
                     view[keyPath: writable] = property
                 }
@@ -595,17 +630,22 @@ extension GeometryReader: LayoutView {
         return view
     }
 
-    private func containsDynamicFields<V>(_ value: V) -> Bool {
+    private func containsEnvironmentFields<V>(_ value: V) -> Bool {
         var contains = false
         _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, path in
-            contains = value[keyPath: path] is any DynamicProperty
+            let field = value[keyPath: path]
+            if field is any EnvironmentMountProperty {
+                contains = true
+            } else if let dynamic = field as? any DynamicProperty, !(dynamic is any MountProperty) {
+                contains = containsEnvironmentFields(dynamic)
+            }
             return !contains
         }
         return contains
     }
 
     private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let mounted = prepare(input, node: node, environment: environment)
+        let mounted = prepare(input, node: node, environment: environment, inputChanged: node.inputRevision >= 0 && node.inputRevision != revision)
         if node.dirty || node.previous == nil || (node.inputRevision != revision && !equal(node.previous!, input)) {
             node.bodyRevision = nextRevision()
             node.dirty = false

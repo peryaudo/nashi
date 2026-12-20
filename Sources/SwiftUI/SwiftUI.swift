@@ -259,7 +259,10 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var sizeCategory: ContentSizeCategory = .large
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
         get {
-            guard let stored = values[ObjectIdentifier(key)] else { return K.defaultValue }
+            guard let stored = values[ObjectIdentifier(key)] else {
+                EvaluationContext.environmentLookup?.markDefault()
+                return K.defaultValue
+            }
             return stored as! K.Value
         }
         set { values[ObjectIdentifier(key)] = newValue as Any }
@@ -589,18 +592,20 @@ public struct ToolbarItemPlacement {
 }
 
 @MainActor @preconcurrency open class UIHostingController<Content>: UIViewController where Content : View {
+    private let measurementEngine = ViewEngine()
     @MainActor @preconcurrency public init(rootView: Content) {
         self.rootView = rootView
         super.init(nibName: nil, bundle: nil)
     }
     @MainActor @preconcurrency public required dynamic init?(coder aDecoder: NSCoder) { nashiUnimplemented("UIHostingController.init(coder:)") }
     @MainActor @preconcurrency public var rootView: Content { didSet {
+        measurementEngine.rootRevision = measurementEngine.nextRevision()
         if let host = viewIfLoaded as? HostingView { host.root = rootView; host.setNeedsLayout() }
     } }
     @MainActor @preconcurrency public init?(coder aDecoder: NSCoder, rootView: Content) { nashiUnimplemented("UIHostingController.init(coder:rootView:)") }
     // ViewCore H1 and H2: size proposals do not load the hosting view.
     @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize {
-        ViewEngine().sizeThatFits(rootView, proposal: size)
+        measurementEngine.sizeThatFits(rootView, proposal: size)
     }
     @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView) }
     @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); view.setNeedsLayout() }
