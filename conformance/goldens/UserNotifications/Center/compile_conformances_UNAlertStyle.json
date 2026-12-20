@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_conformances_UNAlertStyle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53dd5aa50d149fa39986983cd620268e77a79d6019da9b3a0e0c2197e2700e6e"
+}
