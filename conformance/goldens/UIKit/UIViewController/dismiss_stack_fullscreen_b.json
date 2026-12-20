@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIViewController/dismiss_stack_fullscreen_b",
+  "records": [
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "attachedBefore",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "dismissed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["returned", "C.willDisappear.false", "B.willAppear.false", "B.isAppearing.false", "B.didAppear.false", "C.didDisappear.false", "completion"]
+    },
+    {
+      "key": "references",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "attachedAfter",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c70a4477e023fc760228f53a1fa40a5b6f67c39e1d31980b43b2fe08c0b4fbb2"
+}
