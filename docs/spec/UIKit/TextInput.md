@@ -149,18 +149,12 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 - U9 `key_input_line_breaks`: both assignment and insertion of LF in `a\nb` give `a b`; CR alone gives one space.
 - U11 `focus_field_eligibility`: a disabled field and a field whose delegate refuses beginning editing each report false eligibility and acquisition. A hidden enabled field reports true for both and becomes focused.
 
+- U5 follow-up `focus_move_to_occupied_window`: when both windows have focus, moving the first focused view into the second window preserves the mover's focus and clears the incumbent's focus. Neither responder receives a resignation call or eligibility query.
+- U7 follow-up `key_input_assigned_before_focus` and `key_input_assigned_during_focus`: in both cases the assigned text `abcd` becomes `abcdXY` after insertion, then `abcdX`, `abcd`, and `abc` after successive deletions. Focus stays acquired. Acquisition and focused assignment place the insertion position at the end.
+- U11 follow-up `focus_field_delegate_queries`: direct eligibility, successful acquisition and refused acquisition each consult the begin-editing delegate once. Repeated acquisition returns true without calling it. The five eligibility queries seen for the custom input view in U1 therefore do not imply five delegate calls for a text field.
+
 ## Unspecified
 
-- Follow-up to U5: whether moving a focused view to an already occupied window changes either responder's focus
-  or asks either to resign. `focus_move_to_occupied_window` records both acquisition results, both flags before
-  and after the move, and each responder's resignation calls and eligibility queries.
-- Follow-up to U7: whether pre-existing text is edited from its beginning or end after focusing, and whether
-  assignment during focus changes that position. `key_input_assigned_before_focus` and
-  `key_input_assigned_during_focus` record the field's text before insertion and after insertion and successive
-  deletions, including a deletion beyond the inserted characters.
-- Follow-up to U11: `focus_field_delegate_queries` records the delegate's begin-editing call count for a direct
-  eligibility query, successful acquisition, repeat acquisition and refused acquisition, with the results and
-  focus flags. These follow-up probes await the oracle.
 - U10: editing events, notifications and change delegate calls during insertion and deletion. Count each for a focused and detached field. Editing interaction remains in the gaps file.
 - U12: automatic focus on a real tap and its callback phase requires injected oracle touch delivery.
 
@@ -168,7 +162,7 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 
 - Disabling a focused field, or changing the enabled state of a control during a touch. Record focus, resignation calls and control events. The target stores the enabled state and consults it during field acquisition.
 
-- A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query and checks window ownership before installing focus.
+- A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query for custom responders and checks window ownership before installing focus. Query counts for a field subclass overriding eligibility remain unobserved.
 - Inserting strings that join grapheme clusters at the insertion boundary. Record the resulting strings and cursor-relative edits. The target tracks the insertion position in grapheme clusters.
 - Assignment and insertion of other Unicode newline characters and CRLF as text. Record scalar values; the target replaces each newline cluster with a space.
 
@@ -190,7 +184,7 @@ hidden views and non-view responders, insertion position, grapheme deletion, lin
 Direct key input into a focused field also records the resulting text and whether focus survives editing.
 The existing TouchEvents probes cover ordinary acquisition, resignation, refusal, transfer and removal and direct
 key input on detached fields. U10 is outside the editing interaction scope of this item. U12 requires injected touch
-delivery and remains in the gaps file. The follow-up goldens record the answers above. The target judge reported 19/19 PASS for TextInput and 213/213 PASS for TouchEvents.
+delivery and remains in the gaps file. The follow-up goldens record the answers above. The target judge reported 23/23 PASS for TextInput and 213/213 PASS for TouchEvents.
 
 ## Holdout coverage
 

@@ -40,6 +40,10 @@ open class UIResponder: NSObject {
     open var canBecomeFirstResponder: Bool { false }
     open var canResignFirstResponder: Bool { true }
     open var isFirstResponder: Bool { focusOwner?.focusedResponder === self }
+    // TextInput U1 and U11: custom responders recheck eligibility, while a field
+    // consults its editing delegate once per acquisition.
+    internal var additionalFocusEligibilityChecks: Int { 4 }
+    internal func didAcquireFocus() {}
     open func becomeFirstResponder() -> Bool {
         if isFirstResponder { return true }
         guard let window = focusWindow, !window.isHidden,
@@ -48,14 +52,14 @@ open class UIResponder: NSObject {
         if let previous = window.focusedResponder, previous.focusWindow === window {
             guard previous.resignFirstResponder(), focusWindow === window else { return false }
         }
-        // TextInput U1: successful acquisition queries eligibility five times in total.
-        for _ in 0..<4 {
+        for _ in 0..<additionalFocusEligibilityChecks {
             guard canBecomeFirstResponder, focusWindow === window else { return false }
         }
         guard window.focusedResponder == nil || window.focusedResponder === self ||
               window.focusedResponder?.focusWindow !== window else { return false }
         window.focusedResponder = self
         focusOwner = window
+        didAcquireFocus()
         return true
     }
     open func resignFirstResponder() -> Bool {
@@ -67,7 +71,7 @@ open class UIResponder: NSObject {
     }
     fileprivate func moveFocus(to window: UIWindow) {
         guard let previous = focusOwner, previous.focusedResponder === self, previous !== window else { return }
-        guard window.focusedResponder == nil else { return }
+        window.focusedResponder?.focusOwner = nil
         previous.focusedResponder = nil
         window.focusedResponder = self
         focusOwner = window

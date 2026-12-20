@@ -163,6 +163,10 @@ open class UITextField: UIControl, UIKeyInput {
     open override var canBecomeFirstResponder: Bool {
         isEnabled && (delegate?.textFieldShouldBeginEditing?(self) ?? true)
     }
+    internal override var additionalFocusEligibilityChecks: Int { 0 }
+    internal override func didAcquireFocus() {
+        cursor = storedText.count
+    }
     open var hasText: Bool { !storedText.isEmpty }
     open func insertText(_ text: String) {
         let insertion = singleLine(text)
