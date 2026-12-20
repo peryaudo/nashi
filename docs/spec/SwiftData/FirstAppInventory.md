@@ -194,12 +194,11 @@ The probes use explicit type annotations on API references to check signatures.
 
 ## Declaration implementation
 
-The store declarations and the `Query` type use the signatures in the inventory. Their executable
+The store declarations use the signatures in the inventory. Their executable
 bodies trap through `nashiUnimplemented`. Macro declarations reference the future
-`NashiSwiftDataMacros` plugin, whose expansions belong to `SwiftData/Macros` and `SwiftData/Query`.
-`Query.init(filter:sort:transaction:)` and `Query:DynamicProperty` depend on SwiftUI's
-`Transaction` and `DynamicProperty`, which the target does not yet declare. Those two entries
-wait for the SwiftUI declarations.
+`NashiSwiftDataMacros` plugin, whose expansions belong to `SwiftData/Macros`.
+The `Query` type, macro, initializer and conformance belong to `SwiftData/QueryDeclarations`,
+which depends on the SwiftUI declarations of `Transaction` and `DynamicProperty`.
 
 The filtered target run of this area reports 26 PASS and 22 FAIL. The remaining compile
 witnesses and the prerequisites they need are listed in
@@ -207,15 +206,8 @@ witnesses and the prerequisites they need are listed in
 
 ### First-app declaration goal dependencies
 
-The declaration goal also requires the first-app report to count the Query initializer and the
-first-app sources to type-check. The SwiftUI API inventory in this revision is empty and its
-module source declares neither `Transaction` nor `DynamicProperty`. Completing the initializer
-and its conformance therefore requires the SwiftUI declaration item first.
-
-The model files `Country.swift`, `CountryCurrency.swift`, `CountryDetails.swift` and the actor
-in `Repositories/Database/ModelContainer.swift` need the `Model` and `ModelActor` macro expansions
-for type-checking. The target compiler diagnosed the missing `NashiSwiftDataMacros` plugin in the
-inventory witnesses. `SwiftData/Macros` is currently ordered after `SwiftData/FirstAppDeclarations`
-in the backlog. The plugin and its build integration are prerequisites to this part of the goal.
-Completing the current goal requires changing that dependency order or moving the app type-check
-requirement to the plugin item.
+The revised declaration goal defers Query to `SwiftData/QueryDeclarations` and app source
+type-checking to `SwiftData/Macros` and `nashi/BuildFirstApp`. The target compiler diagnosed the
+missing `NashiSwiftDataMacros` plugin in the inventory witnesses that expand macros. Witnesses
+of store signatures can use a generic parameter constrained to `PersistentModel` or `ModelActor`
+to check declarations independently of macro expansion.

@@ -2,7 +2,6 @@
 // Declaration inventory: docs/spec/SwiftData/FirstAppInventory.md and api-docs/SwiftData.json.
 import Foundation
 import Observation
-import SwiftUI
 internal import NashiRuntime
 
 @attached(member, conformances: Observable, PersistentModel, Sendable,
@@ -29,13 +28,6 @@ public macro Transient() = #externalMacro(module: "NashiSwiftDataMacros", type: 
 @attached(member, names: named(modelExecutor), named(modelContainer), named(init))
 @attached(extension, conformances: ModelActor)
 public macro ModelActor() = #externalMacro(module: "NashiSwiftDataMacros", type: "ModelActorMacro")
-
-@attached(accessor)
-@attached(peer, names: prefixed(`_`))
-public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "QueryMacro")
-
-@MainActor @preconcurrency
-public struct Query<Element, Result> where Element: PersistentModel {}
 
 public protocol PersistentModel: AnyObject, Observable, Hashable, Identifiable, SendableMetatype {}
 

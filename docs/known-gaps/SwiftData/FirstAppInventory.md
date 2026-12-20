@@ -2,7 +2,7 @@
 # Known gaps: SwiftData/FirstAppInventory
 
 All 48 public compile witnesses have successful oracle goldens. The target run reports 26 PASS and 22 FAIL. The declarations exist in
-`Sources/SwiftData/SwiftData.swift` except for the Query initializer and conformance described below.
+`Sources/SwiftData/SwiftData.swift` except for the Query declarations deferred to `SwiftData/QueryDeclarations`.
 The following public witnesses wait for the compiler plugin planned in `SwiftData/Macros`.
 The plugin module provides the model or model actor expansion used in each witness.
 
@@ -25,11 +25,15 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_ModelContext_insert`
 - `compile_ownership_member_Schema_init`
 - `compile_ownership_type_FetchDescriptor`
-- `compile_ownership_type_Query`
+
+The store witnesses in this list require the plugin only for their setup. They can check the
+same store declarations using generic parameters constrained to `PersistentModel` or `ModelActor`.
+The macro witnesses require actual compiler expansion and wait for `SwiftData/Macros`.
 
 These witnesses also wait for declarations in `SwiftUI/FirstAppDeclarations` and the
-associated declarations and macro expansion in `SwiftData/Query`:
+associated declarations and macro expansion in `SwiftData/QueryDeclarations`:
 
+- `compile_ownership_type_Query` — `Query` type and model macro.
 - `compile_Query_init_transaction` — `SwiftUI.Transaction` and model macro.
 - `compile_ownership_member_Query_init` — `SwiftUI.Transaction` and model macro.
 - `compile_conformances_FirstApp` — `SwiftUI.DynamicProperty` and model macro.
