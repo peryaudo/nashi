@@ -294,6 +294,18 @@ resolution calls. All three new compile probes have successful oracle goldens.
   resolution, even on repeated styles. The provider sees each requested style,
   including unspecified, and return values have the same identity and components
   as its results. Fixed colors retain identity and components in all three styles.
+  Two additional public probes distinguish returning a dynamic color intact from
+  resolving it recursively. `dynamic_provider_nested_resolution` returns a second
+  provider-backed color with distinct fixed results for light, dark and unspecified
+  styles. It records each provider's delivered styles and count at construction,
+  after explicit resolution, after reading the result's Quartz color and after a
+  second explicit resolution. Components, Quartz space and identity distinguish
+  the inner dynamic color from each of its possible fixed results.
+  `dynamic_provider_semantic_resolution` performs the same explicit style sequence
+  with a provider returning `UIColor.label`, comparing identity and Quartz values
+  with direct semantic resolution. Reading Quartz from a result that remains
+  dynamic observes the oracle host's standing current traits. The probes change
+  no process-wide trait state. Both new observations await oracle goldens.
 - U35. `trait_style_roundtrip` records whether each of the three style cases
   is preserved by the initializer and getter, without relying on raw values.
   All three golden rows confirm exact style preservation.
