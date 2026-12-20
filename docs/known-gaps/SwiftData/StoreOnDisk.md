@@ -47,12 +47,16 @@ The other gaps of [SwiftData/Store](Store.md) apply to a store on disk as well.
   loadIssueModelContainer (D4).
 - `duplicate_configuration_name`: the oracle records sameURL true, opened true, configurationCount 2 and
   files [true, true]. Nashi records sameURL true followed by duplicateConfiguration to avoid overwriting another schema.
-- `mixed_configurations`: the oracle records Cocoa error 513; the target records CocoaError code 512 during cleanup of the in-memory URL. Neither golden nor target records the mixed-storage save and reopen.
 - `reopen_identifiers`: the oracle records comparison results [false, true, true, false].
   Nashi records [true, true, true, true], retaining permanent identifiers across reopen (D6).
 - `value_kinds_reopen`, `floating_point_boundaries`: the oracle normalizes negative zero and NaN.
   Nashi's disk format preserves these values (D8). The target records negativeZero true, and in the boundary probe code 3 is NaN and code 0 is negative.
 - `unique_reopen`: both record labels ["new"]; the oracle records original [false] and the target records
   original [true], retaining the saved row's identifier through the existing unique merge.
+
+The refreshed public judge reports 33/42 passing, including `mixed_configurations`.
+
+## Other limits
+
 - Required relationships that form cycles cannot be reconstructed from a file by the current model
   initializer, which requires initialized nonoptional relationship values (saving throws).

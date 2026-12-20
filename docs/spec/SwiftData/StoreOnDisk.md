@@ -275,8 +275,9 @@ The following observations are from the named public goldens in `conformance/gol
   `mixed_configurations`): distinct names and schemas yield separate files and saved rows. Repeated
   names with different schemas open, whereas the same schema and name gives duplicateConfiguration.
   The initial mixed-storage probe gave Cocoa error 513 during cleanup of the in-memory URL.
-  The repaired probe cleans up only the disk URL and records each model type after saving and after
-  reopening. A fresh oracle observation is pending.
+  The repaired `mixed_configurations` golden records different URLs and a disk file that exists after
+  save. The saving context reads the disk-backed row "row" and the in-memory value 7. Reopening
+  with both configurations reads the disk-backed row and an empty in-memory collection.
 - S11 (`explicit_missing_parent`, `explicit_directory_url`, `invalid_slash_name`,
   `long_configuration_name`): missing parent directories are created. Existing directory URLs give
   loadIssueModelContainer; slash names and overlong names give their respective configuration errors.
