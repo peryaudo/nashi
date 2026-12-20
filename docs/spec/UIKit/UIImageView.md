@@ -477,7 +477,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-94/132 PASS, with 22 FAIL and 16 TRAP, as detailed in the known-gaps memo.
+98/135 PASS, with 21 FAIL and 16 TRAP, as detailed in the known-gaps memo.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment in both scale orders.
@@ -543,10 +543,8 @@ U33 and the center and placement observations in Q17.
   Use a two-lobe windowed sinc, sinc(t)*sinc(t/2), for t=(i−j*s)/s within |t|≤2;
   extend the source edge samples, normalize the signed weights to sum to one, and
   apply the separable filter to premultiplied components. The periodic input of
-  `reduction_filtering` also constrains the negative contributions. The target uses
-  cumulative eight-bit weight quantization to conserve the weights' sum; the exact
-  internal coefficient rounding is not established by the oracle. The target judges
-  both impulse probes and the periodic reduction probe as passing.
+  `reduction_filtering` also constrains the negative contributions. The signed impulse
+  observations below constrain the fixed-point coefficient model.
 
 ### Additional Q13 observations
 
@@ -554,13 +552,10 @@ U33 and the center and placement observations in Q17.
   to 13×29/29×13, have identical corresponding RGBA samples on the oracle.
   The red values across each sampled row are 39, 57, 87, 43, 67, 85, 41, 75, 72,
   41, 94; the five green rows are 0, 31, 224, 255, 255. Blue follows the combined
-  filtering. The target agrees on the growing-axis edge and transposition, but
-  predicts red 81 and 91 where the oracle records 85 and 94. The signed coefficient
-  quantization at this additional reduction ratio is unresolved; the black impulse
-  sweeps at 32:8 and 32:11 did not expose the negative lobes. Comparing independent
-  coefficient rounding, truncation and normalization with a remainder assigned to
-  the maximum weight did not match all the committed reductions. The existing
-  cumulative model remains the one that passes the earlier reduction probes.
+  filtering. The black-baseline impulse sweeps did not expose the negative lobes.
+  The earlier cumulative coefficient model predicted red 81 and 91 where the
+  oracle records 85 and 94; the additional signed impulse observations distinguish
+  rounding models that agree on the earlier black-baseline probes.
   The two alpha cases, reduced to 11×6, agree within the sample tolerance. The
   transparent-to-orange edge has oracle alpha 118 at column 4, and column 5 is
   opaque with green 84. The colored-band transition records premultiplied red 22,
@@ -584,18 +579,27 @@ fractionally enlarged, and fractionally reduced destinations. Overlapping, negat
 or fractional source-pixel caps, zero centers at the outer source edge, and reduction
 of a band in a zero-center image are unsupported.
 
-### Additional Q13 signed impulse observations awaiting the oracle
+### Additional Q13 signed impulse observations
 
-- `reduction_signed_8`, `reduction_signed_11` and `reduction_signed_13` reduce
-  a 32×32 opaque mid-gray (128) bitmap to square destinations of width 8, 11
-  and 13 with `shouldInterpolate` true. Each records a uniform baseline row, then
-  replaces each source column in turn with white (255) and with black (0). The
-  complete central destination row includes both outermost pixel centers. Deltas
-  from the baseline expose negative as well as positive filter responses. The
-  two impulse polarities also constrain output quantization and the treatment
-  of coefficients near the source edges. The sampled byte values will constrain
-  the signed coefficient rounding rules, although coefficients finer than the
-  quantization of the output may remain indistinguishable.
+- `reduction_signed_8`, `reduction_signed_11` and `reduction_signed_13` record a
+  baseline of 128 at every sampled output, with alpha 255. Replacing source column
+  zero by white gives the first output bytes 206, 212 and 216 respectively, and
+  gives 123 in the second output at each width. For width 13, at destination
+  column 6, replacing source column 12 by white gives 124 and replacing it by
+  black gives 132. Replacing column 16 gives 175 and 80 respectively. These signed
+  responses show the negative lobes and the asymmetric largest coefficient at
+  the center tie, which the opaque black-background sweeps could not distinguish.
+
+  A fixed-point model supported by these observations quantizes the raw windowed
+  sinc weights downward in units of 1/256, rounds their accumulated normalizer
+  upward in units of 1/16, and rounds the normalized weights to integer multiples
+  of 1/255. The difference from a sum of 255 coefficient units goes to the largest
+  coefficient, choosing the later tap on a tie. This reproduces the signed impulse
+  and periodic row observations within the sample tolerance. It conserves a uniform
+  baseline and allows negative weights before the premultiplied color clamp. These
+  are inferred fixed-point rules for the target, rather than a measurement of the
+  simulator's internal arithmetic. The target judge passed all three signed sweeps,
+  both earlier impulse probes, `reduction_filtering` and `reduction_mixed_alpha`.
 
 ### Not probed
 

@@ -9,7 +9,7 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 
 The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
 warnings. With the refreshed probes and goldens, `make conform FILTER=UIKit/UIImageView`
-exited 2 and reported `94/132 PASS (22 FAIL, 16 TRAP)`.
+exited 2 and reported `98/135 PASS (21 FAIL, 16 TRAP)`.
 The following nonpassing probes are grouped
 by the actual target result, with oracle answers cited from the area memo.
 
@@ -99,16 +99,6 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
   corrected recorder compiles its image type checks but the target lacks the layout priority
   type and `contentHuggingPriority(for:)` and `contentCompressionResistancePriority(for:)`.
 
-### Mixed scaling
-
-- `reduction_mixed_alpha`: Q13 records transposed mixed-scale grids with red bytes
-  85 and 94 at two positions where the target has 81 and 91, respectively. The
-  two alpha reduction rows agree within the sample tolerance. The signed filter
-  coefficient quantization at 32:13 remains unresolved by the earlier black
-  impulse sweeps; independent coefficient rounding and maximum-weight remainder
-  rules do not match all the existing reductions. An impulse on a gray baseline
-  can expose the signed weights.
-
 The corrected `fractional_filtering` probe passed before the review fixes. The earlier clear
 pixels came from an image view whose convenience initializer did not publish the image to
 its layer. The recorder sets the view frame before rendering on both platforms. The initializer
@@ -118,7 +108,8 @@ The corrected ordinary layer recorders now compile and pass, including image ass
 content modes, cap insets, all eight orientations and highlight transitions. All thirteen
 mode sample probes, the five scaled mode sample probes, fractional magnification, overflow,
 ordinary highlight and sizing probes passed, as did `highlight_replacement`. Both
-reduction impulse probes and `reduction_filtering` also passed.
+reduction impulse probes, the three signed impulse probes, `reduction_filtering`,
+and `reduction_mixed_alpha` also passed.
 Non-finite animation-duration value probes also passed.
 
 ## Entries without specified behavior

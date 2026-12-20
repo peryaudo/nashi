@@ -502,22 +502,22 @@ public final class CGContext: Hashable {
             var total: CGFloat = 0
             for source in first...last {
                 let t = (CGFloat(source) - center) / scale
-                let weight = sinc(t) * sinc(t / 2)
+                let weight = (sinc(t) * sinc(t / 2) * 256).rounded(.down) / 256
                 weights.append((max(0, min(count - 1, source)), weight))
                 total += weight
             }
             guard total.isFinite, total > 0 else { nashiUnimplemented("CALayer.render(in:)") }
-            // Quantize the cumulative normalized weights, preserving their sum
-            // even across negative lobes and repeated edge pixels.
-            var cumulative: CGFloat = 0
-            var previous: CGFloat = 0
-            return weights.map { index, weight in
-                cumulative += weight / total
-                let quantized = (cumulative * 256).rounded()
-                let coefficient = (quantized - previous) / 256
-                previous = quantized
-                return (index, coefficient)
+            // Q13's signed impulse rows support fixed-point normalization with
+            // the rounding remainder assigned to the largest coefficient.
+            let normalization = (total * 16).rounded(.up) / 16
+            var coefficients = weights.map { ($0.0, ($0.1 * 255 / normalization).rounded()) }
+            let remainder = 255 - coefficients.reduce(CGFloat.zero) { $0 + $1.1 }
+            var peak = 0
+            for index in coefficients.indices where coefficients[index].1 >= coefficients[peak].1 {
+                peak = index
             }
+            coefficients[peak].1 += remainder
+            return coefficients.map { ($0.0, $0.1 / 255) }
         }
 
         func weightedSample(_ horizontal: [(Int, CGFloat)], _ vertical: [(Int, CGFloat)],
