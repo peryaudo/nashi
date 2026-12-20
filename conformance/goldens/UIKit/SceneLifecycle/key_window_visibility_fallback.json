@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/SceneLifecycle/key_window_visibility_fallback",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "thirdKey",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "secondKey",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstKey",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "visibleBeforeHide",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "visibleAfterHide",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "fallback",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bfeb5efb9597f84bb8d1bff6bcd6c0e49bed615e3ad696cd8efe472a1eddb16"
+}
