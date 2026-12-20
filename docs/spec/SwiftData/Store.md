@@ -299,3 +299,7 @@ The remaining variants within U4–U12 and U15 include multi-configuration and
 invalid-schema cases, additional sort and unique-collision cases, inferred inverses,
 actor subscript runtime behavior, read-only saves, autosave timing, and additional
 value-kind boundary and optional cases. No claim about their answers is made here.
+
+Further public cases cover configurations with partitioned schemas and duplicate
+names, nil and string sort keys, uniqueness across contexts and on property
+mutation, an inferred inverse, a read-only save and a nested transaction.
