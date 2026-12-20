@@ -1605,6 +1605,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 ## ADR-0271 — Bundle the default system faces beside the executable
 
+- Purpose: let built apps resolve all four system font faces without host font settings while preserving explicit per-face overrides.
 - 2026-12-20. Implements ADR-0270. The unmodified Liberation Sans 2.1.5 faces come from Ubuntu fonts-liberation 1:2.1.5-3, with the OFL 1.1 copyright and license. The Regular copy matches the existing test font byte for byte.
 - `nashi build` copies the faces and license into `.nashi-system-fonts` within the staged app bundle. The runtime finds that directory beside the executable using Linux `/proc/self/exe`, independent of the working directory or launcher. Each explicit face setting is validated first and never falls back after an invalid setting. Missing bundled faces produce a diagnostic at first use.
 - This keeps the built app independent of the repository font directory at runtime and keeps the existing test and comparison paths intact. Raw executables built outside `nashi build` still need their explicit settings unless they carry the same bundled directory. No host font search or network access is needed.
