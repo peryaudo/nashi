@@ -192,7 +192,7 @@ Questions and their original inputs are retained below. Observed answers used by
 - A publisher that completes: whether a later change of the publisher in `body` subscribes again.
 - `onAppear` and `onDisappear` when the hosting controller is covered, its window is hidden, or it is taken out of the window.
 
-## Probe coverage before the oracle run
+## Probe coverage
 
 The public observations below use the mounted hosting controller, ordered events, body counts,
 geometry preferences and structural snapshots. The compile probes check the new signatures for
@@ -301,3 +301,41 @@ This differs from the immediate delivery of sends outside layout observed in
 `receive_state_assignments`. The target queues publisher deliveries that arrive
 during rendering and processes them after the current layout's actions, before
 the next render pass.
+
+## Remaining answers from the recorded goldens
+
+Each line states what the named golden records; `a, b` is the order in the log.
+
+- U5: a changed `id(_:)` evaluates the leaf again and runs the appearance action for the new identity; an unrelated
+  update does not run it. The frame preference, whose value is unchanged, is not delivered again (`appear_identity`).
+- U6: nil actions add nothing to the log, and the view is replaced and put back as without them (`appearance_nil_actions`).
+- U7: with `initial: false` the action is silent at first appearance, and one change gives one call with old and new value (`change_initial_false`).
+- U10: writes 2 then 3 from 1 before one layout give one evaluation and one call (1, 3). Writes 4 then 3 from 3 evaluate the
+  owner once, but neither the leaf nor the action. A write of the equal value evaluates nothing (`change_coalescing`).
+- U11: an action that clamps 15 to 10 gives two whole passes within one layout, each of owner, leaf, preference, action: calls
+  (1, 15), then (15, 10) (`change_clamps`). An action that writes another state evaluates the owner twice, and the leaf and the
+  preference once, with the final value (`change_writes_other`). Further turns add nothing in either.
+- U12: a change through a `@Binding`, an environment value and a plain input each runs its action once, after the preference. When
+  the last two change together, the inner modifier's action is first (`change_external_inputs`).
+- U14: a value that a `PassthroughSubject` sent before mounting is lost. The subscription follows the leaf's evaluation and
+  precedes the first preference delivery and the appearance action (`receive_passthrough_mount`).
+- U15: outside layout the action runs inside `send`. Three values in one turn give three calls and one evaluation with the last. An
+  equal value runs the action and evaluates nothing (`receive_state_assignments`).
+- U16: another publisher in the same place cancels the first subscription, then makes the new one. A value that the first sends later
+  does not arrive; one of the second does, with the new capture. After removal nothing arrives (`receive_changed_publisher`).
+- U18: without an explicit layout, two writes in a row in a task give one evaluation with the last value
+  (`task_external_writes`); with `Task.yield()` between them, one for each value (`task_external_yield`).
+- U19: a write after an awaited detached result gives one evaluation (`task_detached_result`). A write to the state of a removed view
+  evaluates nothing, and the view has its initial state when it is put back (`task_write_after_removal`).
+- U20, U21: the plain child is evaluated and left out at the same steps as the wrapped one. An unequal update compares once for the plain
+  child and twice for the wrapped one (`equatable_plain_inputs`, `equatable_wrapped_inputs`).
+- U23: the child's own state write evaluates it without a comparison and without the parent (`equatable_environment_update`,
+  `equatable_wrapped_inputs`). The first environment change evaluates it, also without a comparison (`equatable_environment_update`).
+- U25: `EquatableView(content:)` gives the same record as `equatable()` in every step (`equatable_direct_wrapper`,
+  `equatable_wrapped_inputs`). `content` can be replaced on an unmounted value (`equatable_content_replacement`).
+- U26, U28: an update that changes neither the modifier's input nor the environment does not resolve. A changed environment value that
+  `resolve(in:)` does not read resolves again all the same; the result is unchanged, and neither the resolved `body` nor the content is
+  evaluated. A state write in the resolved modifier evaluates its `body` without resolving, and without evaluating the content
+  (`environmental_resolution_inputs`).
+- U27: `resolve(in:)` sees the value set outside of the modifier, not the one set inside of it (`environmental_modifier_scope`).
+- U30: the content reads the environment value that the resolved modifier sets (`environmental_modifier_scope`).

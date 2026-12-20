@@ -30,7 +30,7 @@ and `EnvironmentalModifier` are whole and filed under `SwiftUI/Updates`.
 ## Probes beyond the bound of the item
 
 Feedback that does not come to rest, such as an `onChange` action that raises the value it watches on every call, and degenerate input. They get at most the probes
-of the first review round. None exists yet.
+of the first review round. The set of probes is closed and holds none.
 
 ## Open points
 
