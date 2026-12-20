@@ -1815,6 +1815,51 @@ final class UIKitTouchDeliveryTests: XCTestCase {
 
 // Target-only back button delivery, documented in UINavigationController memo D26.
 final class UIKitNavigationTests: XCTestCase {
+    func testOffscreenNavigationRestoresRemovedAndReinsertedTopView() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            import Foundation
+            @MainActor func verify() {
+                let a = UIViewController()
+                let b = UIViewController()
+                let navigation = UINavigationController(rootViewController: a)
+                navigation.view.layoutIfNeeded()
+                precondition(navigation.view.window == nil && a.view.superview === navigation.view)
+
+                navigation.viewControllers = [b]
+                precondition(a.parent == nil && a.view.superview == nil)
+                navigation.viewControllers = [a]
+                precondition(a.parent === navigation)
+                navigation.view.layoutIfNeeded()
+                precondition(a.view.superview === navigation.view && a.view.frame == navigation.view.bounds)
+
+                navigation.pushViewController(b, animated: false)
+                navigation.view.layoutIfNeeded()
+                precondition(b.view.superview === navigation.view && a.view.superview == nil)
+                precondition(navigation.popViewController(animated: false) === b)
+                precondition(b.parent == nil && b.view.superview == nil)
+                navigation.pushViewController(b, animated: false)
+                precondition(b.parent === navigation)
+
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                defer { window.isHidden = true; window.rootViewController = nil }
+                window.rootViewController = navigation
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(b.view.superview === navigation.view && b.view.window === window)
+                precondition(b.view.frame == navigation.view.bounds && a.view.superview == nil)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "navigation-offscreen-reinsert", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testReentrantNavigationStackReplacementKeepsContainmentConsistent() throws {
         let build = try ModuleBuild.made()
         let source = """

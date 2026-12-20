@@ -82,6 +82,7 @@ open class UINavigationController: UIViewController {
                 if !repositionedRemoval { child.detachNavigationChild() }
                 removedDisplayed = child
             } else {
+                if child === displayed { displayed = nil }
                 child.viewIfLoaded?.removeFromSuperview()
                 guard generation == stackGeneration else { return }
                 child.removeFromParent()
