@@ -326,15 +326,19 @@ def failure_diagnostics(exchange, crashes, target, message):
             + diagnostic(lambda: failed_wait_snapshot(exchange)) + message)
 
 
-def execute(root, work, app_name, pin):
+def execute(root, work, app_name, pin, limit=None):
     directory = root / "apps" / app_name
     doc, data = manifest(directory)
+    if limit is not None and (type(limit) is not int or not 1 <= limit <= len(doc["steps"])):
+        raise ValueError("invalid scenario step count")
+    full_run = limit is None or limit == len(doc["steps"])
+    doc["steps"] = doc["steps"][:limit]
     run.empty_directory(str(work))
     source = work / "src"
     shutil.copytree(directory / "src", source)
     exchange = work / "exchange"
     exchange.mkdir()
-    (exchange / "scenario.json").write_bytes(data)
+    (exchange / "scenario.json").write_text(json.dumps(doc), encoding="utf-8")
     shutil.copytree(directory / "fixtures", exchange / "fixtures")
     (exchange / "public-classes.txt").write_text("\n".join(sorted(run.public_class_names(str(root)))) + "\n")
     kit = work / "kit"
@@ -359,7 +363,11 @@ def execute(root, work, app_name, pin):
                  "-packageCachePath", work / "package-cache",
                  "-clonedSourcePackagesDirPath", work / "source-packages",
                  "-parallel-testing-enabled", "NO", "test"], timeout=1500)
-        for index, fixture in enumerate(doc["fixtures"]):
+        required = (range(len(doc["fixtures"])) if full_run else
+                    sorted({index for step in doc["steps"]
+                            for index in step["wait"].get("snapshot", {}).get("fixtures", [])}))
+        for index in required:
+            fixture = doc["fixtures"][index]
             run.read_regular(str(exchange / ("served-%d" % index)), "served fixture " + fixture["url"])
         snapshots = []
         for index, step in enumerate(doc["steps"]):
@@ -386,6 +394,7 @@ def main(argv):
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--app", required=True)
+    parser.add_argument("--steps", type=int, choices=range(1, 31))
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
     try:
@@ -396,7 +405,7 @@ def main(argv):
         differences = run.environment_differences(str(root), pin)
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
-        steps, scenario_digest, unmatched = execute(root, work, args.app, pin)
+        steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:

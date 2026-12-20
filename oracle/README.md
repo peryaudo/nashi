@@ -331,9 +331,11 @@ table above with "the batch has a document" for "every probe has a golden": 0 fo
 
 ## App scenario (version 1)
 
-Request with `harness/oracle-request --kind app-scenario --app <name>`.
+Request with `harness/oracle-request --kind app-scenario --app <name> [--steps <count>]`.
 The job has `kind: "app-scenario"`, `app: "<name>"`, an absolute worktree,
-and an empty probes array. The daemon sends the app directory's scenario,
+and an empty probes array. Optional integer `steps` selects the first count
+of steps (from 1 through the manifest length). Without it, all steps run.
+The daemon sends the app directory's scenario,
 fixtures and source tree (excluding hidden files), the pinned environment,
 ProbeKit and its public class lists, and the scenario runner. The source must
 already exist at `apps/<name>/src` (use `tools/clone-apps <name>`).
@@ -346,7 +348,9 @@ target name (`target`), and two arrays:
 - `fixtures` entries have a unique pair of HTTP `method` and absolute
   `url`, a regular `file` directly under `fixtures/`, and a
   `contentType`. The fixture protocol supplies a 200 response containing the
-  file bytes. All listed fixtures must be served at least once.
+  file bytes. All listed fixtures must be served at least once for a full
+  run. For a prefix, all fixtures remain available and only those required
+  by the selected snapshot waits must be served.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
   followed by `tap` or `type`), and a `wait` element query or snapshot wait.
   Tap and type specify an `element` or `coordinate` (or both), and type
@@ -428,7 +432,7 @@ A successful result contains `result: 1`, `ok: true`, `exit: 0`,
 the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
 `steps: [{"id": "...", "tree": {...}}, ...]`, in scenario order, and
 `unmatched_requests`, an array of objects with `method` and `url`. The daemon
-checks the digests, step sequence and snapshot nodes. Failures have
+checks the original manifest digest, selected step sequence and snapshot nodes. Failures have
 `ok: false`, an exit status from the app-tree table and a diagnostic. For a failed
 scenario step the diagnostic starts with the XCUITest app state, unmatched
 requests, app standard error and newly created app or test crash reports,
@@ -446,5 +450,6 @@ the diagnostic states that explicitly. Only the Xcode output is shortened.
 The live judge prints the decoded failure diagnostic in full, and
 `tools/check` retains it using the rules in `harness/check-signature.md`.
 No probe goldens are written. The landing judge runs
-`python3 harness/tests/test_oracle_app_scenario.py --live`; the ordinary
+`python3 harness/tests/test_oracle_app_scenario.py --live` to validate the
+launch snapshot (one step). The ordinary
 test mode checks the fixture and scenario format without a Mac.

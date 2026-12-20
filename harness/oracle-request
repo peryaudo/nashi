@@ -5,7 +5,7 @@
 Usage:
   harness/oracle-request --kind ping|env [--timeout <seconds>]
   harness/oracle-request --kind app-tree --app-source <file.swift> [--timeout <seconds>] [--checkout-daemon]
-  harness/oracle-request --kind app-scenario --app <name> [--timeout <seconds>] [--checkout-daemon]
+  harness/oracle-request --kind app-scenario --app <name> [--steps <count>] [--timeout <seconds>] [--checkout-daemon]
   harness/oracle-request <probe-id>... [--timeout <seconds>]
   harness/oracle-request --area <Module>/<Area> [--timeout <seconds>] [--unreachable <seconds>]
 Prints the result JSON. The probes are those of the worktree this script is in, and their goldens
@@ -168,6 +168,8 @@ def publish(queue, job_id, worktree, args):
             job.update(worktree=worktree, source=args.app_source_text)
         if args.kind == "app-scenario":
             job.update(worktree=worktree, app=args.app)
+            if args.steps is not None:
+                job["steps"] = args.steps
         if args.area is not None:
             job.update(area=args.area, probes=area_probes(worktree, args.area))
             measured = subprocess.check_output(
@@ -233,6 +235,7 @@ def arguments(argv=None):
     parser.add_argument("--kind", choices=["ping", "env", "run", "app-tree", "app-scenario"], default="run")
     parser.add_argument("--app-source")
     parser.add_argument("--app")
+    parser.add_argument("--steps", type=int, choices=range(1, 31))
     parser.add_argument("--checkout-daemon", action="store_true",
                         help="validate app-tree using this checkout's daemon under the shared oracle lock")
     parser.add_argument("--timeout", type=seconds)
@@ -251,6 +254,8 @@ def arguments(argv=None):
             parser.error("--kind app-scenario requires --app and takes no probe ids or area")
     elif args.app_source is not None or args.checkout_daemon:
         parser.error("--app-source and --checkout-daemon require --kind app-tree")
+    if args.steps is not None and args.kind != "app-scenario":
+        parser.error("--steps requires --kind app-scenario")
     if args.app is not None and args.kind != "app-scenario":
         parser.error("--app requires --kind app-scenario")
     if args.area is not None:

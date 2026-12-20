@@ -1092,6 +1092,9 @@ def job_app_scenario(job):
         if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name)
                 or job.get("probes") != [] or "area" in job):
             raise Refused(EXIT_UNUSABLE, "invalid app-scenario job")
+        limit = job.get("steps")
+        if "steps" in job and (type(limit) is not int or not 1 <= limit <= 30):
+            raise Refused(EXIT_UNUSABLE, "invalid app-scenario step count")
         relative = "apps/" + name
         scenario_path = relative + "/scenario.json"
         synced = APP_TREE_SYNCED + ("oracle/OracleHost/app_scenario.py",
@@ -1105,6 +1108,10 @@ def job_app_scenario(job):
                 if not member.isfile():
                     raise ValueError("scenario.json must be a regular file")
                 manifest = run.strict_json(archive.extractfile(member).read(), "scenario")
+            if limit is not None and limit > len(manifest["steps"]):
+                raise Refused(EXIT_UNUSABLE, "step count exceeds scenario length")
+            selected = manifest["steps"][:limit]
+            step_option = "" if limit is None else " --steps %d" % limit
             status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
             reached()
             if status == BUSY_STATUS:
@@ -1117,7 +1124,7 @@ def job_app_scenario(job):
                 raise Refused(EXIT_FAILED, "sending the scenario inputs failed: %s" % err)
             status, out, err = remote_raw(
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
-                "--root tree --work work/app-scenario --app " + name, timeout=1800, timeout_fails=True)
+                "--root tree --work work/app-scenario --app " + name + step_option, timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-scenario report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
                     or type(report.get("exit")) is not int or report["exit"] != status or status not in (0, 2, 3, 4)
@@ -1128,7 +1135,7 @@ def job_app_scenario(job):
                         or report.get("oracle_env_sha256") != digests["oracle/ORACLE_ENV.json"]
                         or type(report.get("schema")) is not int or report["schema"] != run.RESULT_SCHEMA
                         or not isinstance(report.get("steps"), list)
-                        or [step["id"] for step in report["steps"]] != [step["id"] for step in manifest["steps"]]):
+                        or [step["id"] for step in report["steps"]] != [step["id"] for step in selected]):
                     raise ValueError("scenario report has the wrong inputs or steps")
                 for step in report["steps"]:
                     check_app_node(step.get("tree"))

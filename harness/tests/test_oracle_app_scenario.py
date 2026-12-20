@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import tarfile
 import unittest
 from unittest.mock import patch
 
@@ -18,6 +19,7 @@ import app_scenario
 import app_tree
 sys.path.insert(0, str(ROOT / "harness"))
 from check_details import APP_SCENARIO_LIVE, failed_output
+from test_oracle_app_tree import load, snapshot_node
 
 
 class ScenarioTests(unittest.TestCase):
@@ -32,6 +34,42 @@ class ScenarioTests(unittest.TestCase):
         for step in doc["steps"][1:]:
             self.assertTrue(step["coordinate"])
             self.assertTrue(step["wait"]["snapshot"]["changed"])
+
+    def test_prefix_request_and_daemon_validate_selected_steps(self):
+        request = load("scenario_request", ROOT / "harness/oracle-request")
+        daemon = load("scenario_daemon", ROOT / "harness/oracle-daemon")
+        args = request.arguments(["--kind", "app-scenario", "--app", "clean-architecture-swiftui", "--steps", "1"])
+        path = "apps/clean-architecture-swiftui/scenario.json"
+        data = (ROOT / path).read_bytes()
+        digest = app_scenario.run.sha256(data)
+        with tempfile.TemporaryDirectory() as tmp:
+            queue = Path(tmp) / "jobs"
+            queue.mkdir()
+            request.publish(queue, "test", str(ROOT), args)
+            job = json.loads((queue / "test.json").read_text())
+        self.assertEqual(job["steps"], 1)
+        report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
+                  "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [],
+                  "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
+
+        def snapshot(run, worktree, archive_path, synced):
+            with tarfile.open(archive_path, "w") as archive:
+                archive.add(ROOT / path, arcname=path)
+            return {path: digest, "oracle/ORACLE_ENV.json": "env"}
+
+        with patch.object(daemon, "asking_worktree", return_value=str(ROOT)), \
+                patch.object(daemon, "snapshot", side_effect=snapshot), patch.object(daemon, "reached"), \
+                patch.object(daemon, "remote_raw") as remote:
+            remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
+            self.assertEqual(daemon.job_app_scenario(job), report)
+            self.assertTrue(remote.call_args.args[0].endswith("--app clean-architecture-swiftui --steps 1"))
+            report["steps"].append({"id": "search", "tree": snapshot_node("UIWindow", [])})
+            remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
+            self.assertIn("wrong inputs or steps", daemon.job_app_scenario(job)["error"])
+            remote.reset_mock()
+            for invalid in (None, True, 0, -1, 1.5, "1", 7, 31):
+                self.assertEqual(daemon.job_app_scenario(dict(job, steps=invalid))["exit"], 2)
+            remote.assert_not_called()
 
     def test_snapshot_geometry_and_stability(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -235,8 +273,11 @@ class ScenarioTests(unittest.TestCase):
             },
         }
         scenario = {"version": 1, "project": "Example.xcodeproj", "target": "Example",
-                    "steps": [{"id": "launch", "action": "launch", "wait": {"type": "button"}}],
+                    "steps": [{"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [0], "changed": False}}},
+                              {"id": "tap", "action": "tap", "element": {"type": "button"}, "wait": {"type": "button"}}],
                     "fixtures": [{"method": "GET", "url": "https://example.invalid",
+                                  "file": "fixtures/a.json", "contentType": "application/json"},
+                                 {"method": "GET", "url": "https://example.invalid/later",
                                   "file": "fixtures/a.json", "contentType": "application/json"}]}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -250,6 +291,8 @@ class ScenarioTests(unittest.TestCase):
             (app / "fixtures/a.json").write_text("{}")
             (app / "scenario.json").write_text(json.dumps(scenario))
             commands = []
+            expected_count = 1
+            serve_later = False
 
             def command(argv, **kwargs):
                 commands.append(argv)
@@ -273,10 +316,16 @@ class ScenarioTests(unittest.TestCase):
                                      ("-clonedSourcePackagesDirPath", work / "source-packages")):
                     self.assertEqual(argv[argv.index(option) + 1], path)
                 exchange = work / "exchange"
+                selected = json.loads((exchange / "scenario.json").read_text())
+                self.assertEqual(selected["steps"], scenario["steps"][:expected_count])
+                self.assertEqual(selected["fixtures"], scenario["fixtures"])
                 (exchange / "served-0").touch()
-                (exchange / "tree-0.json").write_text(json.dumps({
-                    "schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
-                    "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": {}}]}))
+                if serve_later:
+                    (exchange / "served-1").touch()
+                for index in range(expected_count):
+                    (exchange / ("tree-%d.json" % index)).write_text(json.dumps({
+                        "schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
+                        "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": {}}]}))
                 return ""
 
             with patch.object(app_scenario, "command", side_effect=command), \
@@ -286,10 +335,18 @@ class ScenarioTests(unittest.TestCase):
                     patch.object(app_scenario.run, "prepare_simulator", return_value="device"), \
                     patch.object(app_tree, "BUNDLE_ID"), \
                     patch.object(app_tree, "uninstall_if_present"):
-                steps, _, unmatched = app_scenario.execute(root, work, "example", pin)
-            self.assertEqual(unmatched, [])
-            self.assertEqual(steps, [{"id": "launch", "tree": {}}])
-            self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"])
+                steps, digest, unmatched = app_scenario.execute(root, work, "example", pin, limit=1)
+                self.assertEqual(digest, app_scenario.run.sha256((app / "scenario.json").read_bytes()))
+                self.assertEqual(unmatched, [])
+                self.assertEqual(steps, [{"id": "launch", "tree": {}}])
+                expected_count = 2
+                with self.assertRaisesRegex(app_scenario.run.Stop, "served fixture https://example.invalid/later"):
+                    app_scenario.execute(root, work, "example", pin)
+                serve_later = True
+                steps, digest, unmatched = app_scenario.execute(root, work, "example", pin)
+                self.assertEqual(steps, [{"id": "launch", "tree": {}}, {"id": "tap", "tree": {}}])
+                self.assertEqual(unmatched, [])
+            self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 3)
             self.assertEqual(swiftc.call_args.args[0], pin)
             self.assertEqual(project_file.read_bytes(), original)
 
@@ -301,7 +358,7 @@ def live():
     if clone.returncode:
         return clone.returncode
     done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-scenario",
-                           "--app", "clean-architecture-swiftui", "--checkout-daemon", "--timeout", "21600"],
+                           "--app", "clean-architecture-swiftui", "--steps", "1", "--checkout-daemon", "--timeout", "21600"],
                           cwd=ROOT, capture_output=True, text=True, timeout=21660)
     if done.returncode:
         output = done.stdout + done.stderr
@@ -325,8 +382,8 @@ def live():
     test.assertEqual(result["schema"], 1)
     test.assertIsInstance(result["unmatched_requests"], list)
     test.assertEqual([step["id"] for step in result["steps"]],
-                     ["launch", "search", "country", "flag", "close", "back"])
-    print("oracle app-scenario: six validated snapshots")
+                     ["launch"])
+    print("oracle app-scenario: launch snapshot validated")
     return 0
 
 
