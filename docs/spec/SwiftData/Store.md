@@ -941,6 +941,16 @@ save the implementation combines that addition with the committed membership
 and refreshes the saving context's held array. An ordinary relationship
 assignment marks the parent changed and uses the snapshot replacement path.
 
+The one-writer-at-a-time case `context_sequential_required_child_parent_name`
+asks whether that deferred inverse addition also writes a stale attribute
+snapshot. The first context saves and holds a parent, the second context
+fetches it, changes its name and saves, then the first context inserts a child
+through a required initializer without refetching the parent. It records the
+held name, change flags and membership before insertion, before save and after
+save, the save outcome, and the stored name, membership, parent identifier
+and child inverse in a fresh context. There are no competing pending edits.
+The oracle answer is pending.
+
 ## Cross-context competing to-one edits
 
 `context_concurrent_move_optional` and `context_concurrent_move_required`
