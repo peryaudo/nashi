@@ -28,51 +28,34 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 
 ## Public check differences
 
-`compile_automatic_style` and `compile_columns_style` record that the oracle compiles `.navigationViewStyle(.automatic)` and `.navigationViewStyle(.columns)`. The declarations of
-`NavigationViewStyle.automatic`, `NavigationViewStyle.columns`, `DefaultNavigationViewStyle` and `ColumnNavigationViewStyle` are now on the branch, with `nashiUnimplemented` bodies until the
-implementer makes `automatic` work; whether they pass on the target is for the judge.
+The target judge reports **19/23 PASS (3 FAIL, 1 TRAP)** for the revised public probes. Both style compile probes and `titled_automatic_style` pass.
 
-Open pending oracle readings: `titled_automatic_style` and `titled_columns_style` mount the same root as `titled_default` (memo D7a, D7b). The columns layout is excluded by the item goal and waits for the declared column style to be implemented.
+- `titled_columns_style`: the oracle records a blank large bar at (0,62,402,106), the root at (0,168,402,672), owner and root counts of one and no toolbar evaluation, unchanged after the longer settle. The target reaches `nashiUnimplemented("View.navigationViewStyle(_:)")` during column layout, which is excluded by the goal.
+- `fixed_flag_content`: the oracle records the toolbar button label frame at (336,69,40,30) in both preference readings, and the target places it at (342,69,40,30).
+- `stack_flag_default` and `stack_flag_explicit_style`: both record the same toolbar button label frame difference, and the oracle's item body count is two while the target's is one. These are gaps in the shared NavigationStack toolbar hosting and button layout. The content snapshots pass where the judge does not report a difference.
 
 ## Title label geometry
 
 Cause, as traced in the memo ("Widths of the title labels"): the small view is the bar's title label and its text, which the bar sets from `navigationTitle` and draws in the system's title font unless the
 bar's title text attributes name another ([largeTitleTextAttributes](https://developer.apple.com/documentation/uikit/uinavigationbar/largetitletextattributes)). Its width follows text in the system font,
 so the difference is not a fault of the target, and the strict comparison of it in these probes breaks PROMPT.md §7.3. The revised probes snapshot the content controller view at strict tolerance and retain all full hosting hierarchy snapshots with font-dependent label widths in `SwiftUI/SystemFont` under the
-`navigation_view_` prefix. The oracle must regenerate the affected goldens. Whether the SwiftUI bar takes a test font through UIKit appearance attributes is open.
+`navigation_view_` prefix. The oracle has regenerated the affected goldens. Whether the SwiftUI bar takes a test font through UIKit appearance attributes is open.
 The blank label (7.333333 against 9.666667) and the large B (22.333333 against 24.666667) differ by more than that directory's tolerance of 2 points or 5%.
 
-The judge's report before that answer:
+The refreshed SystemFont judge reports **16/32 PASS, 16 FAIL**. The 13 relocated snapshots fail on the title metrics below. The three prior SystemFont gaps are in [SystemFont](SystemFont.md). The snapshot comparator reports differences even for A's widths within the SystemFont geometry tolerance. Whether the snapshot comparator should use the SystemFont tolerance for label bounds, layer bounds and root frames is open beyond the closed probe set.
 
-After repairing the setup color and implementing app window enumeration, the
-target judge reports **6/21 PASS, 15 FAIL**, with no traps. The two excluded
-style compile probes above account for two failures. The remaining reported
-differences are the system font advances in the title snapshots, as in
-[NavigationStack](NavigationStack.md).
+The oracle's large A is 24 points wide and the target's is 24.666667. Its inline A is 11.666667 versus 12.333333 points wide:
 
-For the following probes the initial snapshot's oracle large title A is
-24 points wide and the target records 24.666667. The inline label is
-11.666667 versus 12.333333 points wide:
+- `navigation_view_fixed_flag_content`, `navigation_view_item_resize`
+- `navigation_view_stack_flag_default`, `navigation_view_stack_flag_explicit_style`
+- `navigation_view_title_change_styled`, `navigation_view_titled_explicit_style`, `navigation_view_titled_stack_style`
 
-- `fixed_flag_content`, `item_resize`
-- `stack_flag_default`, `stack_flag_explicit_style`
-- `title_change_styled`, `titled_explicit_style`, `titled_stack_style`
+For the following automatic-style probes the blank large title in the initial snapshot is 7.333333 points wide on the oracle and 9.666667 on the target:
 
-For the following automatic-style probes the blank large title in the initial
-snapshot is 7.333333 points wide on the oracle and 9.666667 on the target:
+- `navigation_view_fixed_flag_default`, `navigation_view_inner_style`, `navigation_view_titled_default`
+- `navigation_view_title_change_default`, `navigation_view_untitled_default`, `navigation_view_untitled_fixed`
 
-- `fixed_flag_default`, `inner_style`, `titled_default`
-- `title_change_default`, `untitled_default`, `untitled_fixed`
-
-The longer-settle records in `titled_default`, `untitled_default` and
-`title_change_default` retain the initial blank bar through the additional
-0.30-second observation interval. The judge reports the same blank-label width
-difference in these second snapshots.
-
-In `title_change_default` the large title B after the update is 22.333333
-points wide on the oracle and 24.666667 on the target. The judge limits the
-reported differences per probe. The bar and content frames, preferences,
-title values, and evaluation counts have no reported differences.
+The longer-settle records in `navigation_view_titled_default`, `navigation_view_untitled_default` and `navigation_view_title_change_default` retain the initial blank bar through the additional 0.30-second observation interval. The judge reports the same blank-label width difference in these second snapshots. In `navigation_view_title_change_default` the large title B after the update is 22.333333 points wide on the oracle and 24.666667 on the target. The judge limits the reported differences per probe. The three toolbar button cases also have the preference and count gaps recorded above.
 
 ## Open behavior beyond the closed probe set
 

@@ -58,11 +58,8 @@ a `NavigationStack`; `NavigationView` itself is named by the item's goal and is 
   `ColumnNavigationViewStyle`, offered where `Self` is that type, and stands for a style that shows the views as a series of columns [cols] [CNVS]. `ColumnNavigationViewStyle` lists no initializer
   [CNVS]. `automatic` and `DefaultNavigationViewStyle` have the same platforms and versions as the protocol; `columns` and `ColumnNavigationViewStyle` start at iOS 15 and macOS 12 and list neither tvOS nor
   watchOS. All are deprecated from 27.3. `DoubleColumnNavigationViewStyle` stays in the gaps file.
-- D7a. No page says whether `.automatic` lays out a `NavigationView` in a compact width differently from giving no style at all. Unspecified: confirm with a probe that mounts the titled root of `titled_default`
-  once with no modifier and once with `.navigationViewStyle(.automatic)`, and compares the bar frame, the label texts, the item preference and the item's `body` count after the same settle; the answers are
-  "identical" or "as the stack style" or something else.
-- D7b. What `.columns` does in a compact width is not said. Unspecified: confirm with a probe of the same root with `.navigationViewStyle(.columns)`; the answers are "as no modifier", "as the stack style",
-  or "one column with no bar".
+- D7a. The `titled_automatic_style` golden confirms the same initial and longer-settled content tree, frames, label text and body counts as `titled_default`.
+- D7b. The `titled_columns_style` golden records the same content tree, frames, label text and body counts as `titled_default` in this compact-width case. Column layout remains outside the item's goal.
 - D8. The migration guide replaces a stack-styled `NavigationView` by a `NavigationStack` with no style modifier [migrate]. It does not say that the two lay out or evaluate alike (V1, V2).
 - D9. No page says what `navigationViewStyle` does to a `NavigationStack` (V3), nor how the style reaches a navigation view (environment or otherwise) beyond "inside the view".
 
@@ -116,7 +113,7 @@ The revised NavigationView cases with title labels snapshot the top navigation c
 `navigation_view_` prefix. The no-label cases retain their full hosting hierarchy snapshots in NavigationView. All original counts, content and toolbar preference frames, bar frames,
 controller stack sizes, titles and label texts are still recorded at strict tolerances in NavigationView. The roots and toolbar content draw colors, with no probe-placed text.
 The new `titled_automatic_style` and `titled_columns_style` mount and settle the same root as `titled_default`, recording its content tree, frames, label texts and counts; their
-oracle readings are pending. The full hierarchy SystemFont copies also await the oracle.
+oracle readings confirm the default layout in this compact-width case (D7a, D7b). The full hierarchy SystemFont copies have oracle goldens.
 
 ## Not probed
 
@@ -127,8 +124,7 @@ Pushing inside a `NavigationView` needs a tap, which no public call on the oracl
 
 - Declared before: `NavigationViewStyle`, `StackNavigationViewStyle` with `init()` and the conformance, and `View.navigationViewStyle(_:)`.
 - Added for C2: `NavigationViewStyle.automatic` where `Self` is `DefaultNavigationViewStyle`, `NavigationViewStyle.columns` where `Self` is `ColumnNavigationViewStyle`, the struct
-  `DefaultNavigationViewStyle` with `init()` and its conformance, and the struct `ColumnNavigationViewStyle` with its conformance and no public initializer. Their bodies are `nashiUnimplemented`. The item's
-  goal asks `automatic` to work, as the default style (D7a), and `columns` to stay `nashiUnimplemented` in what it would lay out.
+  `DefaultNavigationViewStyle` with `init()` and its conformance, and the struct `ColumnNavigationViewStyle` with its conformance and no public initializer. The style values can be constructed. The modifier selects the default style for `automatic` (D7a), and `columns` reaches `nashiUnimplemented` during layout.
 - Added with entries: `NavigationView` with `init(content:)`, its conformance to `View` and `body`; `NavigationViewStyle.stack` where `Self` is `StackNavigationViewStyle`. The attribute that [stack]
   shows on the declaration of `stack` belongs to a later compiler and is left out.
 - The oracle `body_kind` golden records `NavigationView<Text>.Body == Never.self`. The first compile probe was rejected because direct access to `NavigationView<Text>.body` is unavailable. The body entry is a witness of the `View` requirement and the repaired compile probe accesses it through a generic `View` constraint.

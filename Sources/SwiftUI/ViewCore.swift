@@ -3623,9 +3623,11 @@ internal nonisolated struct NavigationViewStyleView<Content: View, Style: Naviga
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        guard style is StackNavigationViewStyle else { nashiUnimplemented("View.navigationViewStyle(_:)") }
+        guard style is StackNavigationViewStyle || style is DefaultNavigationViewStyle else {
+            nashiUnimplemented("View.navigationViewStyle(_:)")
+        }
         var environment = environment
-        environment[NavigationStackStyleKey.self] = true
+        environment[NavigationStackStyleKey.self] = style is StackNavigationViewStyle
         return engine.build(content, node: node.child(0), environment: environment, revision: revision)
     }
 }

@@ -213,7 +213,7 @@ public enum ContentSizeCategory: CaseIterable, Equatable, Hashable, Sendable {
 }
 
 public struct DefaultNavigationViewStyle: NavigationViewStyle {
-    public init() { nashiUnimplemented("DefaultNavigationViewStyle.init()") }
+    public init() {}
 }
 
 public nonisolated struct Divider {
@@ -682,11 +682,11 @@ public nonisolated struct NavigationView<Content>: View where Content: View {
 public protocol NavigationViewStyle {}
 
 extension NavigationViewStyle where Self == DefaultNavigationViewStyle {
-    public static var automatic: DefaultNavigationViewStyle { nashiUnimplemented("NavigationViewStyle.automatic") }
+    public static var automatic: DefaultNavigationViewStyle { DefaultNavigationViewStyle() }
 }
 
 extension NavigationViewStyle where Self == ColumnNavigationViewStyle {
-    public static var columns: ColumnNavigationViewStyle { nashiUnimplemented("NavigationViewStyle.columns") }
+    public static var columns: ColumnNavigationViewStyle { ColumnNavigationViewStyle() }
 }
 
 extension NavigationViewStyle where Self == StackNavigationViewStyle {
