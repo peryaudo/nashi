@@ -133,17 +133,17 @@ reference and records `compiles`.
 - Type: the type is named, and for a class a closure from the class to the superclass of the table above.
 - Conformances: the type is passed to generic functions constrained to each listed protocol.
 - Property: read in a closure with an annotated result; a settable one is also assigned in it.
-- Constants and cases: given to a name annotated with the type; the `UIApplication` keyboard names are
-  written with that receiver, as the app writes them.
+- Constants: read in a closure with an annotated result; the `UIApplication` keyboard names are
+  written with that receiver, as the app writes them. Enum cases are given to a name annotated with the type.
 - Initializers and methods: called in a closure whose parameters and result are annotated. `open` with
   completion once with all three arguments, as the app writes it, and once with the URL alone; the async form
   in an `async` closure annotated to return `Bool`.
 
 No closure is ever called, so that no probe opens a URL, writes to the photo album, or makes a generator or a
 scene object. The constant witnesses for `OpenExternalURLOptionsKey`, `UIWindow.Level` and
-`UISceneSession.Role.windowApplication` evaluate those properties directly. Their goldens record only
-`compiles: true`, leaving the property values unobserved. A declaration-only target traps on these
-reads until the witness puts the typed read in an uncalled closure or the owning area implements the property. The async form is tried only in an `async` context: whether a call there without `await` or with
+`UISceneSession.Role.windowApplication` now put the typed reads in uncalled closures. Their refreshed
+goldens record only `compiles: true`, leaving the property values unobserved. The async form is tried
+only in an `async` context: whether a call there without `await` or with
 a completion picks the other form is language overload resolution and is not asked.
 
 ## Oracle answers recorded before this item
@@ -168,7 +168,11 @@ The regenerated first-app report resolves all 50 UIKit rows to inventory entries
 initializer-shaped spelling of `UIImageWriteToSavedPhotosAlbum`, which resolves to the global function.
 Before the declaration item, the Linux host judge reported all 101 compile witnesses as FAIL because
 of missing modules. The declaration item routes this area to the Nashi target in `TARGET_AREAS.txt`.
-The remaining witness results are recorded in [the known gaps](../../known-gaps/UIKit/FirstAppInventory.md).
+After correcting the six constant witnesses, the target judge reports all 101 public compile
+witnesses passing. The regenerated first-app report counts all 50 UIKit reference rows as declared.
+Five rows still have incomplete compile-verdict coverage from the separate UIImage and
+UIGraphicsImageRenderer inventories. Runtime behavior remains outside the scope of this
+declaration-only item.
 
 ## Not probed
 
