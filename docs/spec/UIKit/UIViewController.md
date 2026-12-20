@@ -74,6 +74,17 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   (`replace_root_presented_overfullscreen`). In both cases only D is attached when the assignment returns and afterward, with no
   presentation references among A, B and D. Calling `dismiss` on B after the full-screen replacement invokes its completion before
   returning, without appearance callbacks or attachment or reference changes (`dismiss_after_root_replacement`).
+- A17. If B replaces the root with D in its `viewWillAppear`, the assignment loads and begins D's appearance and detaches A, while the
+  presentation references remain. After the assignment returns, B receives safe-area callbacks with top 54 before attachment and
+  (62, 0, 34, 0) when attached. D receives `viewIsAppearing` and layout, then B receives `viewIsAppearing`, layout, `viewDidAppear`
+  and its presentation completion. If B makes the replacement from `viewDidAppear`, it is already attached when the assignment returns,
+  and its completion precedes D's appearance and layout. In both cases the presentation completion sees B still attached with its
+  presenter reference retained and `isBeingPresented` false. The original disappearance completion of A has not been sent. After D's
+  layout and B's presentation completion, B receives `viewWillDisappear` with `isBeingDismissed` true, A receives `viewWillAppear`,
+  `viewIsAppearing` and `viewDidAppear` with the references retained, then D receives `viewDidAppear`. A receives `viewWillDisappear`,
+  then A and B receive `viewDidDisappear` with both references cleared. A's view still has a superview during that callback, but no
+  window. B's view has neither. Only D is attached to the window and remains the root
+  (`replace_root_from_presented_will_appear`, `replace_root_from_presented_did_appear`).
 - A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`).
   `forwarding_disabled_initial` records no automatic callbacks during the container's appearance, and records
   `willAppear`, `isAppearing`, `didAppear` in the subsequent manual transition.
@@ -559,8 +570,10 @@ The presenting controller A is the root of a visible key window of the screen's 
   the old root disappearance callbacks. The root property retains the old controller until the new assignment is installed. A nested
   assignment in `viewWillDisappear` and the outer assignment both finish their appearances (A15); an assignment in
   `viewDidDisappear` interrupts the current appearance and completes its disappearance before the next appearance.
-  If the old root presents another controller, the target completes that dismissal synchronously first (A16). A dismissed controller
-  may restore its presenter only while the original window root and the presenter's destination are still in place.
+  If the old root's presentation has settled, the target completes that dismissal synchronously first (A16). A dismissed controller
+  may restore its presenter only while the original window root and the presenter's destination are still in place. During an in-progress
+  presentation, root replacement preserves that transaction and its original container until the replacement's appearance completes.
+  It finishes the presentation and balances the old root's callbacks in the deferred removal (A17).
 
 ## Advice to the probe author
 
@@ -602,6 +615,8 @@ open and not requests; the gaps file says what the oracle records and what the t
   callbacks. Replacement outside those callbacks while a presentation or dismissal is pending, or during a dismissal appearance
   callback, is unmeasured. The target invalidates old dismissal requests and checks that the presentation's
   original root still owns the window before restoring a covered presenter.
+  In particular, A17 has no case where the presenting A assigns D from A's `viewWillDisappear` during `present(B, animated: false)`.
+  Record the same completion, callback, attachment and reference states as A17 for this earlier callback boundary.
 - I8 measures an affine rotation and one anchor change. Other affine matrices, and restoring identity after the rotation, are
   unmeasured. The target retains insets for a nonidentity affine transform assigned after attachment and resumes recomputation
   on a return to identity.

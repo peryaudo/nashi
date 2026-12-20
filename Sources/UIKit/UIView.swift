@@ -861,6 +861,13 @@ open class UIWindow: UIView {
     private var presentationGeneration = 0
     private var disappearingRoots: [UIViewController] = []
     private var nestedRootAppearances: [UIViewController] = []
+    private struct DisplacedPresentation {
+        let root: UIViewController
+        let container: UIView?
+        var completion: (() -> Void)?
+        var removing = false
+    }
+    private var displacedPresentations: [DisplacedPresentation] = []
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
     @objc(initWithWindowScene:)
@@ -911,11 +918,18 @@ open class UIWindow: UIView {
             presentationGeneration += 1
             let generation = presentationGeneration
             if let previous {
-                previous.dismissPresentationsForRootReplacement()
-                if interrupted { previous.forwardIsAppearing(false) }
-                if previous.appeared || interrupted || previous.viewIfLoaded?.window === self {
-                    previous.forwardWillDisappear(false)
-                    disappearingRoots.append(previous)
+                if previous.hasPresentationInProgress {
+                    // A17: this presentation finishes alongside the replacement's appearance.
+                    displacedPresentations.append(DisplacedPresentation(root: previous, container: presentationContainer))
+                    presentationContainer = nil
+                    contentContainer = nil
+                } else {
+                    previous.dismissPresentationsForRootReplacement()
+                    if interrupted { previous.forwardIsAppearing(false) }
+                    if previous.appeared || interrupted || previous.viewIfLoaded?.window === self {
+                        previous.forwardWillDisappear(false)
+                        disappearingRoots.append(previous)
+                    }
                 }
                 if presentedController !== previous {
                     previous.viewIfLoaded?.removeFromSuperview()
@@ -933,11 +947,13 @@ open class UIWindow: UIView {
             controller = newValue
             if !isHidden, newValue != nil {
                 presentRoot()
-            } else if interrupted {
+            } else if interrupted || !displacedPresentations.isEmpty {
                 RunLoop.main.perform { [weak self] in
                     MainActor.assumeIsolated {
                         guard let self, self.presentedController == nil else { return }
                         self.finishRootDisappearances()
+                        let removals = self.beginDisplacedPresentationRemovals()
+                        for remove in removals { remove() }
                     }
                 }
             } else {
@@ -1119,6 +1135,28 @@ open class UIWindow: UIView {
         disappearingRoots.removeAll()
         for controller in previous { controller.forwardDidDisappear(false) }
     }
+    internal func isDisplacedPresentationRoot(_ root: UIViewController?) -> Bool {
+        guard let root else { return false }
+        return displacedPresentations.contains { $0.root === root }
+    }
+    internal func deferDisplacedPresentation(_ root: UIViewController?, completion: @escaping () -> Void) -> Bool {
+        guard let index = displacedPresentations.firstIndex(where: { $0.root === root }) else { return false }
+        displacedPresentations[index].completion = completion
+        return true
+    }
+    private func beginDisplacedPresentationRemovals() -> [() -> Void] {
+        let displaced = displacedPresentations.filter { !$0.removing }
+        for index in displacedPresentations.indices { displacedPresentations[index].removing = true }
+        for entry in displaced { entry.completion?() }
+        return displaced.map { entry in
+            let removeRoot = entry.root.beginDisplacedRootRemoval(container: entry.container)
+            return { [weak self] in
+                removeRoot?()
+                entry.container?.removeFromSuperview()
+                self?.displacedPresentations.removeAll { $0.root === entry.root }
+            }
+        }
+    }
 
     private func finishAppearance(_ controller: UIViewController, _ generation: Int) {
         guard appearancePending, isPresenting(controller, generation) else { return }
@@ -1144,7 +1182,9 @@ open class UIWindow: UIView {
             finishRootDisappearances()
             return
         }
-        controller.forwardDidAppear(false)
+        let removals = beginDisplacedPresentationRemovals()
+        if isPresenting(controller, generation) { controller.forwardDidAppear(false) }
+        for remove in removals { remove() }
     }
     open override func layoutSubviews() {
         super.layoutSubviews()

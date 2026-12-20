@@ -16,6 +16,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private weak var presenter: UIViewController?
     private var presented: UIViewController?
     private var presenting = false
+    private var presentationInProgress = false
+    private var presentationGeneration = 0
     private var dismissing = false
     private var dismissalPending = false
     private var dismissalGeneration = 0
@@ -148,21 +150,40 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         target.presenter = self
         target.presentationWindow = window
         target.presentationRoot = window.rootViewController
+        target.presentationGeneration += 1
+        let generation = target.presentationGeneration
+        let root = window.rootViewController
         target.presenting = true
         target.dismissing = false
         target.loadViewIfNeeded()
         RunLoop.main.perform { [weak self, weak target] in
             MainActor.assumeIsolated {
-                guard let self, let target, self.presented === target else { return }
-                guard window.rootViewController === target.presentationRoot, self.viewIfLoaded?.window === window else {
+                guard let self, let target else { return }
+                @MainActor func current() -> Bool {
+                    guard self.presented === target, target.presenter === self,
+                          target.presentationGeneration == generation else { return false }
+                    if window.rootViewController === root || window.isDisplacedPresentationRoot(root) { return true }
                     self.presented = nil
                     target.presenter = nil
                     target.presenting = false
-                    return
+                    target.presentationInProgress = false
+                    target.modalContainer?.removeFromSuperview()
+                    target.viewIfLoaded?.removeFromSuperview()
+                    target.modalContainer = nil
+                    return false
                 }
+                guard current(), self.viewIfLoaded?.window === window else { return }
+                target.presentationInProgress = true
                 let full = target.modalPresentationStyle == .fullScreen
-                if full { self.forwardWillDisappear(flag) }
-                if !isSheet { target.forwardWillAppear(flag) }
+                if full {
+                    self.previousSuperview = self.view.superview
+                    self.forwardWillDisappear(flag, whileCurrent: current)
+                    guard current() else { return }
+                }
+                if !isSheet {
+                    target.forwardWillAppear(flag, whileCurrent: current)
+                    guard current() else { return }
+                }
                 var frame = window.bounds
                 if isSheet {
                     frame.origin.y += window.safeAreaInsets.top
@@ -171,34 +192,90 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 let wrapper = WindowPresentationView(frame: frame)
                 target.modalContainer = wrapper
                 target.view.frame = wrapper.bounds
+                guard current() else { return }
                 if !isSheet && !target.hasCompletedPresentation {
-                    target.view.setSafeArea(UIEdgeInsets(top: window.safeAreaInsets.top, left: 0, bottom: 0, right: 0))
+                    let top = window.isDisplacedPresentationRoot(root) ? 54 : window.safeAreaInsets.top
+                    target.view.setSafeArea(UIEdgeInsets(top: top, left: 0, bottom: 0, right: 0))
+                    guard current() else { return }
                 }
                 wrapper.addSubview(target.view)
-                if isSheet { target.forwardWillAppear(flag) }
+                guard current() else { return }
+                if isSheet {
+                    target.forwardWillAppear(flag, whileCurrent: current)
+                    guard current() else { return }
+                }
                 window.addSubview(wrapper)
+                guard current() else { return }
                 wrapper.refreshSafeArea()
+                guard current() else { return }
                 if flag && !isSheet && !target.hasCompletedPresentation {
                     var transitioningInsets = target.view.safeAreaInsets
                     transitioningInsets.top = 0
                     target.view.setSafeArea(transitioningInsets)
+                    guard current() else { return }
                     wrapper.refreshSafeArea()
+                    guard current() else { return }
                 }
-                if target.hasCompletedPresentation {
-                    target.forwardIsAppearing(flag)
-                } else {
-                    target.forwardLayoutAppearance(flag)
+                @MainActor func finishPresentation() {
+                    guard current() else { return }
+                    if target.hasCompletedPresentation {
+                        target.forwardIsAppearing(flag, whileCurrent: current)
+                    } else {
+                        target.forwardLayoutAppearance(flag, whileCurrent: current)
+                    }
+                    guard current() else { return }
+                    if full { self.view.removeFromSuperview() }
+                    guard current() else { return }
+                    target.forwardDidAppear(flag, whileCurrent: current)
+                    guard current() else { return }
+                    if full && !window.isDisplacedPresentationRoot(root) {
+                        self.forwardDidDisappear(flag, whileCurrent: current)
+                        guard current() else { return }
+                    }
+                    target.hasCompletedPresentation = true
+                    target.presenting = false
+                    target.presentationInProgress = false
+                    completion?()
                 }
-                if full {
-                    self.previousSuperview = self.view.superview
-                    self.view.removeFromSuperview()
-                }
-                target.forwardDidAppear(flag)
-                if full { self.forwardDidDisappear(flag) }
-                target.hasCompletedPresentation = true
-                target.presenting = false
-                completion?()
+                if !window.deferDisplacedPresentation(root, completion: finishPresentation) { finishPresentation() }
             }
+        }
+    }
+    internal var hasPresentationInProgress: Bool {
+        presented?.presentationInProgress == true
+    }
+    // A17: complete the covered presenter's appearance before the replacement's didAppear.
+    internal func beginDisplacedRootRemoval(container: UIView?) -> (() -> Void)? {
+        guard let target = presented, target.presenter === self else { return nil }
+        target.dismissalPending = false
+        target.dismissalGeneration += 1
+        target.dismissing = true
+        let wasAppeared = target.appeared
+        if wasAppeared { target.forwardWillDisappear(false) }
+        if target.modalPresentationStyle == .fullScreen, !appeared, let destination = previousSuperview {
+            forwardWillAppear(false)
+            destination.addSubview(view)
+            forwardIsAppearing(false)
+            forwardDidAppear(false)
+        }
+        return {
+            guard self.presented === target, target.presenter === self else { return }
+            let rootAppeared = self.appeared
+            if rootAppeared { self.forwardWillDisappear(false) }
+            // A17: the root still has its superview during didDisappear, but no window.
+            if let container { container.removeFromSuperview() }
+            else { self.viewIfLoaded?.removeFromSuperview() }
+            target.modalContainer?.removeFromSuperview()
+            target.viewIfLoaded?.removeFromSuperview()
+            target.modalContainer = nil
+            self.presented = nil
+            target.presenter = nil
+            target.presentationInProgress = false
+            target.presentationGeneration += 1
+            if rootAppeared { self.forwardDidDisappear(false) }
+            if wasAppeared { target.forwardDidDisappear(false) }
+            target.dismissing = false
+            target.presenting = false
         }
     }
     open func dismiss(animated flag: Bool, completion: (() -> Void)? = nil) {
@@ -275,6 +352,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         func disconnect(_ controller: UIViewController) {
             controller.presenter?.presented = nil
             controller.presenter = nil
+            controller.presentationInProgress = false
+            controller.presentationGeneration += 1
         }
         func finish(_ controller: UIViewController) {
             controller.dismissing = true
@@ -350,49 +429,71 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     internal var appearanceChildren: [UIViewController] {
         shouldAutomaticallyForwardAppearanceMethods ? containedViewControllers : []
     }
-    internal func forwardWillAppear(_ animated: Bool) {
+    internal func forwardWillAppear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
         viewWillAppear(animated)
-        for child in appearanceChildren { child.forwardWillAppear(animated) }
+        for child in appearanceChildren {
+            guard whileCurrent() else { return }
+            child.forwardWillAppear(animated, whileCurrent: whileCurrent)
+        }
     }
-    internal func forwardIsAppearing(_ animated: Bool) {
-        for child in appearanceChildren { child.forwardIsAppearing(animated) }
+    internal func forwardIsAppearing(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
+        for child in appearanceChildren {
+            guard whileCurrent() else { return }
+            child.forwardIsAppearing(animated, whileCurrent: whileCurrent)
+        }
+        guard whileCurrent() else { return }
         viewIsAppearing(animated)
     }
-    internal func forwardWillDisappear(_ animated: Bool) {
+    internal func forwardWillDisappear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
         appeared = false
         pendingAttachmentAppearance = nil
         viewWillDisappear(animated)
-        for child in appearanceChildren { child.forwardWillDisappear(animated) }
+        for child in appearanceChildren {
+            guard whileCurrent() else { return }
+            child.forwardWillDisappear(animated, whileCurrent: whileCurrent)
+        }
     }
-    internal func forwardDidDisappear(_ animated: Bool) {
+    internal func forwardDidDisappear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
         let movedOut = pendingDetachmentAppearance == true
         pendingDetachmentAppearance = nil
         movingOut = movedOut
         viewDidDisappear(animated)
         movingOut = false
+        guard whileCurrent() else { return }
         if movedOut && parent == nil { didMove(toParent: nil) }
-        for child in appearanceChildren { child.forwardDidDisappear(animated) }
-    }
-    internal func forwardLayoutAppearance(_ animated: Bool) {
-        viewIsAppearing(animated)
-        forwardLayout(animated, appearing: true)
-    }
-    private func forwardLayout(_ animated: Bool, appearing: Bool) {
-        viewWillLayoutSubviews()
-        viewIfLoaded?.layoutIfNeeded()
-        viewDidLayoutSubviews()
-        forwardLayoutDescendants(animated, appearing: appearing)
-    }
-    internal func forwardLayoutDescendants(_ animated: Bool, appearing: Bool) {
-        let forwards = appearing && shouldAutomaticallyForwardAppearanceMethods
-        for child in containedViewControllers {
-            if forwards { child.forwardLayoutAppearance(animated) }
-            else { child.forwardLayout(animated, appearing: false) }
+        for child in appearanceChildren {
+            guard whileCurrent() else { return }
+            child.forwardDidDisappear(animated, whileCurrent: whileCurrent)
         }
     }
-    internal func forwardDidAppear(_ animated: Bool) {
+    internal func forwardLayoutAppearance(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
+        viewIsAppearing(animated)
+        guard whileCurrent() else { return }
+        forwardLayout(animated, appearing: true, whileCurrent: whileCurrent)
+    }
+    private func forwardLayout(_ animated: Bool, appearing: Bool, whileCurrent: () -> Bool = { true }) {
+        viewWillLayoutSubviews()
+        guard whileCurrent() else { return }
+        viewIfLoaded?.layoutIfNeeded()
+        guard whileCurrent() else { return }
+        viewDidLayoutSubviews()
+        guard whileCurrent() else { return }
+        forwardLayoutDescendants(animated, appearing: appearing, whileCurrent: whileCurrent)
+    }
+    internal func forwardLayoutDescendants(_ animated: Bool, appearing: Bool, whileCurrent: () -> Bool = { true }) {
+        let forwards = appearing && shouldAutomaticallyForwardAppearanceMethods
+        for child in containedViewControllers {
+            guard whileCurrent() else { return }
+            if forwards { child.forwardLayoutAppearance(animated, whileCurrent: whileCurrent) }
+            else { child.forwardLayout(animated, appearing: false, whileCurrent: whileCurrent) }
+        }
+    }
+    internal func forwardDidAppear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
         completeAppearance(animated)
-        for child in appearanceChildren { child.forwardDidAppear(animated) }
+        for child in appearanceChildren {
+            guard whileCurrent() else { return }
+            child.forwardDidAppear(animated, whileCurrent: whileCurrent)
+        }
     }
     private func completeAppearance(_ animated: Bool) {
         let movedIn = pendingAttachmentAppearance?.moving == true
