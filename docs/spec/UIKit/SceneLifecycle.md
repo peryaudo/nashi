@@ -253,9 +253,17 @@ Until then the target is held to the documented order by unit tests, which are n
 - If Q7 finds no scene in the host, the probes of Q8 to Q14 record that and nothing more; do not force-unwrap the scene.
 - Setting `delegateClass` to a class that does not conform may end the process: a probe of its own.
 
-## Not probed
+## Probe coverage
 
-- All of D1 to D21 and Q1 to Q14: no oracle request has been made yet.
+The compile probes cover the declarations assigned to this area, including the optional delegate requirements.
+Public value probes address Q1 through Q14. Configuration assignments to unrelated classes are isolated from
+the conforming-class assignments. Scene-dependent observations first record the number of connected scenes and
+require a single window scene for the rest of the observation (Q7 through Q14).
+The holdout samples the configuration initializer and delegate-class assignment, role equality and hashing,
+activation raw values, hidden window detachment and reattachment, and the ordering of a scene's windows
+using alternate inputs. No oracle request has been made yet.
+
+## Not probed
 - Q15 to Q18. The app described above settles Q15 and Q17; variants of it, one for each case named, settle Q16; a system
   alert raised by the app and dismissed, or the app left by Home and opened again, settles Q18.
 - D16 for more than one scene: an app with two scenes in different states.
