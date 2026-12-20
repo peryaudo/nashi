@@ -201,7 +201,8 @@ In the probe host, with its own scene. The host declares no manifest, so these s
   With three visible windows, make each key in creation order, make the first key again, and hide it:
   does selection favor the most recently key remaining window, the second window, or neither?
   Repeat with the reverse key order (third, second, first) so the last member in creation order
-  and the most recently key remaining window differ.
+  and the most recently key remaining window differ. To distinguish visibility order from key history,
+  show the three windows in creation order before making them key in reverse order without changing visibility.
 - Q13. The order of `scene.windows` for two windows shown in turn, filtered to the probe's own: the order of making, the
   order of showing, or its reverse. For hidden and shown windows, does the scene retain membership after
   the caller releases its last strong reference and drains its autorelease pool?
@@ -300,6 +301,12 @@ The target uses the configuration callback's presence or a manifest to opt into 
 - The corrected `window_membership` records the same screen-sized frame and hidden/shown membership as the
   original oracle observation, using four Double geometry components.
 
+## Further oracle answer pending
+
+- Q12: `key_window_visibility_fallback` shows three windows in creation order, then makes them key in
+  reverse order without changing visibility. Hiding the first distinguishes the most recently key
+  remaining window (second) from the most recently shown remaining window (third).
+
 ## Not probed
 
 Q15–Q18 remain pending on standalone oracle app launch logging. The existing harness backlog item supplies the
@@ -307,8 +314,6 @@ launch capture prerequisite; the scene-enabled variant and interruption capture 
 host cannot trigger a fresh scene connection or activation transition through the documented APIs in this memo.
 - Q15 to Q18. The app described above settles Q15 and Q17; variants of it, one for each case named, settle Q16; a system
   alert raised by the app and dismissed, or the app left by Home and opened again, settles Q18.
-- Q12 with visibility and key orders differing: show three windows in creation order, make them key in reverse
-  order without changing visibility, then hide the current key and record which window becomes key.
 - D16 for more than one scene: an app with two scenes in different states.
 - A configuration with a storyboard, and the window that comes from it: an app with a storyboard in its manifest.
 - A subclass of `UIWindowScene` as `sceneClass` that overrides the initializer: the app above with such a class.
