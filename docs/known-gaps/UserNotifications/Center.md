@@ -31,14 +31,15 @@ Outside the goal of the area; each traps through `nashiUnimplemented`.
   (https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications), and the state after it is
   not specified here, because asking the oracle would end the fresh state of its device.
 
+## Delegate selector representation
+
+Both async delegate methods are declared as optional Objective-C requirements and their compile probes pass.
+The Swift compiler infers different Objective-C selectors for the async forms, since declaring the same
+selector twice fails the build. Shared selector identity and dispatch between the two spellings await
+delivery (ADR-0268). This center fake calls neither.
+
 ## Not declared
 
-- The `async` forms of the two delegate methods, `userNotificationCenter(_:didReceive:)` and
-  `userNotificationCenter(_:willPresent:)`. They stand for the same Objective-C methods as the forms with a completion handler, and a
-  Swift `@objc` protocol cannot declare one selector twice. The compile probes
-  `compile_UNUserNotificationCenterDelegate_didReceive_async` and
-  `compile_UNUserNotificationCenterDelegate_willPresent_async` wait for support for these imported async
-  requirements. A delegate written with these forms is not recognized as implementing the requirement.
 - Everything of `UNNotificationCategory` but its name. It belongs to `UserNotifications/Category`, for which no item is queued.
 - `UNError`, its codes and `UNErrorDomain`, which the page of the center lists under its errors. They are types of their own and no
   entry exists.

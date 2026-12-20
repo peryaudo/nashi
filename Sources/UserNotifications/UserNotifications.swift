@@ -146,6 +146,12 @@ public protocol UNUserNotificationCenterDelegate: NSObjectProtocol {
     @objc(userNotificationCenter:willPresentNotification:withCompletionHandler:)
     optional func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void)
 
+    @objc
+    optional func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async
+
+    @objc
+    optional func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions
+
     @objc(userNotificationCenter:openSettingsForNotification:)
     optional func userNotificationCenter(_ center: UNUserNotificationCenter, openSettingsFor notification: UNNotification?)
 }

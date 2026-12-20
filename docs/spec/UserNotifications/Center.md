@@ -150,9 +150,10 @@ that are never called and with annotated types, as in the inventory.
   `rawValue` are typed `Int`. Forms with a completion handler are called with the handler typed; those where it is
   optional also without it, from a synchronous closure.
 - `compile_UNUserNotificationCenterDelegate_didReceive_async` and `_willPresent_async`: an `NSObject` subclass that
-  implements the `async` form. They are expected to fail on the target, where the form is not declared (gaps file).
-  The oracle's Swift 6.2.4 compiler crashed when generating code for calls through the optional async requirements.
-  The compile probes instead ask for the selectors of the async requirement and its subclass implementation.
+  implements the `async` form. The oracle's Swift 6.2.4 compiler crashed when generating code for calls through the
+  optional async requirements. The compile probes instead ask for the selectors of the async requirement and its
+  subclass implementation. Both forms are optional Objective-C requirements on the target. ADR-0268 records
+  the target's distinct-selector representation and its limitation.
 - `compile_UNAuthorizationOptions_announcement` and `_timeSensitive`: deprecated in iOS 15.0, so a warning is expected on the oracle.
 
 ## Declaration choices
@@ -161,9 +162,16 @@ that are never called and with annotated types, as in the inventory.
   declaration, and the entry carries that URL. They are `nonisolated(nonsending)`, for the reason in FirstAppInventory.md.
 - `init(coder:)` has a page under [settings]. `encode(with:)`, `supportsSecureCoding` and `copy(with:)` are the requirements of
   the listed protocols, so their entries cite the protocols' pages.
-- The Objective-C name of the `openSettingsFor` method is the one its own page gives for Objective-C.
+- The Objective-C names of the completion-handler methods and of `openSettingsFor` are the documented names.
+  The async forms are Swift overloads with compiler-inferred Objective-C selectors. A target build with the
+  same documented selector on both forms gave two selector-conflict diagnostics, so ADR-0268 keeps both
+  optional Swift requirements and defers the shared selector to the delivery implementation.
 
 ## Not probed
+
+- The two async delegate compile probes record compilation only. Selector strings and whether a delegate
+  implementing either spelling responds to the other selector would need to be recorded for delivery
+  (ADR-0268).
 
 - The answer of a person, `provisional`, and every state after them: a probe would end the fresh state of the oracle's device. An
   oracle run that removes the app, requests, answers and removes it again would settle it; the harness has no such run.
