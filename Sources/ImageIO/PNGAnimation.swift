@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+internal import CNashiImageCodecs
+internal import NashiRuntime
+
+// APNG frames are ordinary compressed PNG images with their own rectangles.
+// ImageSource memo U26–U27 records canvas composition and default exclusion.
+struct PNGAnimation {
+    struct Frame {
+        let width: Int
+        let height: Int
+        let x: Int
+        let y: Int
+        let disposal: UInt8
+        let blend: UInt8
+        var compressed: [CFData] = []
+    }
+    let width: Int
+    let height: Int
+    private let header: CFData
+    private let sharedChunks: CFData
+    let frames: [Frame]
+
+    private static func integer(_ bytes: CFData, _ offset: Int) -> Int {
+        (0..<4).reduce(0) { ($0 << 8) | Int(bytes[offset + $1]) }
+    }
+
+    init?(_ data: CFData) {
+        guard data.count >= 33 else { return nil }
+        let data = CFData(data)
+        var offset = 8
+        var header = CFData()
+        var shared = CFData()
+        var frames: [Frame] = []
+        var animated = false
+        var sawImageData = false
+        chunks: while offset <= data.count - 12 {
+            let length = Self.integer(data, offset)
+            guard length <= data.count - offset - 12 else { break }
+            let kind = String(decoding: data[(offset + 4)..<(offset + 8)], as: UTF8.self)
+            let body = data.subdata(in: (offset + 8)..<(offset + 8 + length))
+            switch kind {
+            case "IHDR":
+                guard length == 13 else { return nil }
+                header = body
+            case "acTL":
+                animated = length == 8
+            case "fcTL":
+                guard animated, length == 26 else { return nil }
+                frames.append(Frame(width: Self.integer(body, 4), height: Self.integer(body, 8),
+                                    x: Self.integer(body, 12), y: Self.integer(body, 16),
+                                    disposal: body[24], blend: body[25]))
+            case "IDAT":
+                sawImageData = true
+                if !frames.isEmpty { frames[frames.count - 1].compressed.append(body) }
+            case "fdAT":
+                guard length >= 4, !frames.isEmpty else { return nil }
+                frames[frames.count - 1].compressed.append(body.subdata(in: 4..<body.count))
+            case "IEND":
+                break chunks
+            default:
+                if !sawImageData { shared.append(data.subdata(in: offset..<(offset + length + 12))) }
+            }
+            offset += length + 12
+        }
+        guard animated, header.count == 13, !frames.isEmpty else { return nil }
+        let canvasWidth = Self.integer(header, 0)
+        let canvasHeight = Self.integer(header, 4)
+        guard canvasWidth > 0, canvasHeight > 0, frames.allSatisfy({
+            $0.width > 0 && $0.height > 0 && $0.x <= canvasWidth - $0.width && $0.y <= canvasHeight - $0.height &&
+            $0.disposal <= 2 && $0.blend <= 1
+        }) else { return nil }
+        width = canvasWidth
+        height = canvasHeight
+        self.header = header
+        sharedChunks = shared
+        self.frames = frames
+    }
+
+    private static func encoded(_ value: Int) -> CFData {
+        CFData((0..<4).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) })
+    }
+
+    private static func chunk(_ kind: String, _ body: CFData) -> CFData {
+        var payload = CFData(kind.utf8)
+        payload.append(body)
+        let crc = payload.withUnsafeBytes { nashi_png_chunk_crc($0.bindMemory(to: UInt8.self).baseAddress, $0.count) }
+        var result = encoded(body.count)
+        result.append(payload)
+        result.append(encoded(Int(crc)))
+        return result
+    }
+
+    private func frameData(_ frame: Frame) -> CFData {
+        var frameHeader = header
+        frameHeader.replaceSubrange(0..<4, with: Self.encoded(frame.width))
+        frameHeader.replaceSubrange(4..<8, with: Self.encoded(frame.height))
+        var data = CFData([137,80,78,71,13,10,26,10])
+        data.append(Self.chunk("IHDR", frameHeader))
+        data.append(sharedChunks)
+        for compressed in frame.compressed { data.append(Self.chunk("IDAT", compressed)) }
+        data.append(Self.chunk("IEND", CFData()))
+        return data
+    }
+
+    func image(at index: Int) -> CGImage? {
+        guard frames.indices.contains(index) else { return nil }
+        let (row, rowOverflow) = width.multipliedReportingOverflow(by: 4)
+        let (size, sizeOverflow) = row.multipliedReportingOverflow(by: height)
+        guard !rowOverflow, !sizeOverflow else { return nil }
+        var canvas = CFData(count: size)
+        for number in 0...index {
+            let frame = frames[number]
+            guard let image = decodeSourceImage(frameData(frame), type: "public.png"),
+                  let bytes = image.dataProvider?.data else { return nil }
+            guard image.bitsPerComponent == 8, image.bitsPerPixel == 32,
+                  image.colorSpace?.model == .rgb else {
+                nashiUnimplemented("CGImageSourceCreateImageAtIndex")
+            }
+            let previous = frame.disposal == 2 ? canvas : nil
+            for y in 0..<frame.height {
+                for x in 0..<frame.width {
+                    let start = y * image.bytesPerRow + x * 4
+                    let destination = (y + frame.y) * row + (x + frame.x) * 4
+                    let alpha = image.alphaInfo == .noneSkipLast ? 255 : Int(bytes[start + 3])
+                    for channel in 0..<4 {
+                        let sample = channel == 3 ? alpha : Int(bytes[start + channel])
+                        let background = frame.blend == 0 ? 0 : (Int(canvas[destination + channel]) * (255 - alpha) + 127) / 255
+                        canvas[destination + channel] = UInt8(clamping: sample + background)
+                    }
+                }
+            }
+            if number == index { break }
+            if let previous { canvas = previous }
+            else if frame.disposal == 1 {
+                for y in frame.y..<(frame.y + frame.height) {
+                    let start = y*row + frame.x*4
+                    canvas.resetBytes(in: start..<(start + frame.width*4))
+                }
+            }
+        }
+        guard let provider = CGDataProvider(data: canvas), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+        return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
+                       bytesPerRow: row, space: space, bitmapInfo: CGBitmapInfo(rawValue: 1),
+                       provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    }
+}

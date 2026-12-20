@@ -303,14 +303,14 @@ libffi (system library, linked by the Linux target Foundation):
   Copyright (c) 1996-2024 Red Hat, Inc., Anthony Green, and contributors.
   MIT (Expat), https://github.com/libffi/libffi/blob/master/LICENSE
 
-libpng (system library, for NashiHost):
+libpng (system library, for NashiHost and ImageIO):
   Copyright (c) 1995-2024 The PNG Reference Library Authors, including
   Cosmin Truta, Glenn Randers-Pehrson, Andreas Dilger, and Guy Eric
   Schalnat, Group 42, Inc.
   PNG Reference Library License version 2 (libpng-2.0),
   https://github.com/pnggroup/libpng/blob/v1.6.43/LICENSE
 
-zlib (system library, used by libpng):
+zlib (system library, used by libpng and ImageIO):
   Copyright (c) 1995-2023 Jean-loup Gailly and Mark Adler.
   Zlib license, https://zlib.net/zlib_license.html
 

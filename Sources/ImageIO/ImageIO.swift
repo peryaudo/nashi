@@ -1,5 +1,258 @@
 // SPDX-License-Identifier: Apache-2.0
-
-// ImageIO is built by Sources/ObjCRuntime/build-frameworks.
-import CoreGraphics
+public import CoreGraphics
 internal import CNashiImageCodecs
+internal import NashiRuntime
+public import Foundation
+
+public typealias CFTypeID = UInt
+
+public typealias CFArray = NSArray
+
+extension CGImageSourceStatus: RawRepresentable {
+    public init?(rawValue: Int32) {
+        self = unsafeBitCast(rawValue, to: CGImageSourceStatus.self)
+    }
+}
+extension CGImagePropertyOrientation: RawRepresentable {
+    public init?(rawValue: UInt32) {
+        self = unsafeBitCast(rawValue, to: CGImagePropertyOrientation.self)
+    }
+}
+
+// Constant values from memo U3.
+public let kCGImageSourceTypeIdentifierHint: CFString = "kCGImageSourceTypeIdentifierHint"
+public let kCGImageSourceShouldAllowFloat: CFString = "kCGImageSourceShouldAllowFloat"
+public let kCGImageSourceShouldCache: CFString = "kCGImageSourceShouldCache"
+public let kCGImageSourceShouldCacheImmediately: CFString = "kCGImageSourceShouldCacheImmediately"
+public let kCGImageSourceCreateThumbnailFromImageIfAbsent: CFString = "kCGImageSourceCreateThumbnailFromImageIfAbsent"
+public let kCGImageSourceCreateThumbnailFromImageAlways: CFString = "kCGImageSourceCreateThumbnailFromImageAlways"
+public let kCGImageSourceThumbnailMaxPixelSize: CFString = "kCGImageSourceThumbnailMaxPixelSize"
+public let kCGImageSourceCreateThumbnailWithTransform: CFString = "kCGImageSourceCreateThumbnailWithTransform"
+public let kCGImageSourceSubsampleFactor: CFString = "kCGImageSourceSubsampleFactor"
+public let kCGImagePropertyFileContentsDictionary: CFString = "{FileContents}"
+public let kCGImagePropertyFileSize: CFString = "FileSize"
+public let kCGImagePropertyImageCount: CFString = "ImageCount"
+public let kCGImagePropertyIsIndexed: CFString = "IsIndexed"
+public let kCGImagePropertyImages: CFString = "Images"
+public let kCGImagePropertyThumbnailImages: CFString = "ThumbnailImages"
+public let kCGImagePropertyPrimaryImage: CFString = "PrimaryImage"
+public let kCGImagePropertyIsFloat: CFString = "IsFloat"
+public let kCGImagePropertyOrientation: CFString = "Orientation"
+public let kCGImagePropertyPixelFormat: CFString = "PixelFormat"
+public let kCGImagePropertyPixelWidth: CFString = "PixelWidth"
+public let kCGImagePropertyPixelHeight: CFString = "PixelHeight"
+public let kCGImagePropertyDPIHeight: CFString = "DPIHeight"
+public let kCGImagePropertyDPIWidth: CFString = "DPIWidth"
+public let kCGImagePropertyDepth: CFString = "Depth"
+public let kCGImagePropertyHasAlpha: CFString = "HasAlpha"
+public let kCGImagePropertyNamedColorSpace: CFString = "NamedColorSpace"
+public let kCGImagePropertyProfileName: CFString = "ProfileName"
+public let kCGImagePropertyColorModel: CFString = "ColorModel"
+public let kCGImagePropertyColorModelRGB: CFString = "RGB"
+public let kCGImagePropertyColorModelCMYK: CFString = "CMYK"
+public let kCGImagePropertyColorModelGray: CFString = "Gray"
+public let kCGImagePropertyColorModelLab: CFString = "Lab"
+public let kCGImagePropertyHeight: CFString = "Height"
+public let kCGImagePropertyWidth: CFString = "Width"
+public let kCGImagePropertyBytesPerRow: CFString = "BytesPerRow"
+public let kCGImagePropertyGIFDictionary: CFString = "{GIF}"
+public let kCGImagePropertyGIFCanvasPixelHeight: CFString = "CanvasPixelHeight"
+public let kCGImagePropertyGIFCanvasPixelWidth: CFString = "CanvasPixelWidth"
+public let kCGImagePropertyGIFHasGlobalColorMap: CFString = "HasGlobalColorMap"
+public let kCGImagePropertyGIFImageColorMap: CFString = "ImageColorMap"
+public let kCGImagePropertyGIFFrameInfoArray: CFString = "FrameInfo"
+public let kCGImagePropertyGIFDelayTime: CFString = "DelayTime"
+public let kCGImagePropertyGIFUnclampedDelayTime: CFString = "UnclampedDelayTime"
+public let kCGImagePropertyGIFLoopCount: CFString = "LoopCount"
+public let kCGImagePropertyJFIFDictionary: CFString = "{JFIF}"
+public let kCGImagePropertyJFIFXDensity: CFString = "XDensity"
+public let kCGImagePropertyJFIFYDensity: CFString = "YDensity"
+public let kCGImagePropertyJFIFDensityUnit: CFString = "DensityUnit"
+public let kCGImagePropertyJFIFIsProgressive: CFString = "IsProgressive"
+public let kCGImagePropertyJFIFVersion: CFString = "JFIFVersion"
+public let kCGImagePropertyWebPDictionary: CFString = "{WebP}"
+public let kCGImagePropertyWebPCanvasPixelHeight: CFString = "CanvasPixelHeight"
+public let kCGImagePropertyWebPCanvasPixelWidth: CFString = "CanvasPixelWidth"
+public let kCGImagePropertyWebPFrameInfoArray: CFString = "FrameInfo"
+public let kCGImagePropertyWebPDelayTime: CFString = "DelayTime"
+public let kCGImagePropertyWebPUnclampedDelayTime: CFString = "UnclampedDelayTime"
+public let kCGImagePropertyWebPLoopCount: CFString = "LoopCount"
+public let kCGImagePropertyPNGDictionary: CFString = "{PNG}"
+public let kCGImagePropertyAPNGCanvasPixelHeight: CFString = "CanvasPixelHeight"
+public let kCGImagePropertyAPNGCanvasPixelWidth: CFString = "CanvasPixelWidth"
+public let kCGImagePropertyPNGXPixelsPerMeter: CFString = "XPixelsPerMeter"
+public let kCGImagePropertyPNGYPixelsPerMeter: CFString = "YPixelsPerMeter"
+public let kCGImagePropertyPNGGamma: CFString = "Gamma"
+public let kCGImagePropertyPNGInterlaceType: CFString = "InterlaceType"
+public let kCGImagePropertyPNGsRGBIntent: CFString = "sRGBIntent"
+public let kCGImagePropertyPNGChromaticities: CFString = "Chromaticities"
+public let kCGImagePropertyAPNGFrameInfoArray: CFString = "FrameInfo"
+public let kCGImagePropertyAPNGDelayTime: CFString = "DelayTime"
+public let kCGImagePropertyAPNGUnclampedDelayTime: CFString = "UnclampedDelayTime"
+public let kCGImagePropertyAPNGLoopCount: CFString = "LoopCount"
+public let kCGImagePropertyPNGTitle: CFString = "Title"
+public let kCGImagePropertyPNGDescription: CFString = "Description"
+public let kCGImagePropertyPNGComment: CFString = "Comment"
+public let kCGImagePropertyPNGDisclaimer: CFString = "Disclaimer"
+public let kCGImagePropertyPNGWarning: CFString = "Warning"
+public let kCGImagePropertyPNGAuthor: CFString = "Author"
+public let kCGImagePropertyPNGCopyright: CFString = "Copyright"
+public let kCGImagePropertyPNGCreationTime: CFString = "Creation Time"
+public let kCGImagePropertyPNGModificationTime: CFString = "ModificationTime"
+public let kCGImagePropertyPNGSoftware: CFString = "Software"
+public let kCGImagePropertyImageIndex: CFString = "ImageIndex"
+public let kCGImagePropertyPNGPixelsAspectRatio: CFString = "PixelAspectRatio"
+public let kCGImagePropertyPNGTransparency: CFString = "kCGImagePropertyPNGTransparency"
+public let kCGImagePropertyTIFFDictionary: CFString = "{TIFF}"
+public let kCGImagePropertyTIFFOrientation: CFString = "Orientation"
+public let kCGImagePropertyTIFFXResolution: CFString = "XResolution"
+public let kCGImagePropertyTIFFYResolution: CFString = "YResolution"
+public let kCGImagePropertyTIFFResolutionUnit: CFString = "ResolutionUnit"
+public let kCGImagePropertyExifDictionary: CFString = "{Exif}"
+public let kCGImagePropertyExifColorSpace: CFString = "ColorSpace"
+public let kCGImagePropertyExifPixelXDimension: CFString = "PixelXDimension"
+public let kCGImagePropertyExifPixelYDimension: CFString = "PixelYDimension"
+
+// Source identity and type recognition follow memo U6–U12.
+public final class CGImageSource: Hashable {
+    fileprivate var data: CFData
+    fileprivate let incremental: Bool
+    fileprivate var final: Bool
+    fileprivate var cached: [Int: CGImage] = [:]
+    fileprivate init(_ data: CFData, incremental: Bool) {
+        self.data = data
+        self.incremental = incremental
+        self.final = !incremental
+    }
+    public static func == (lhs: CGImageSource, rhs: CGImageSource) -> Bool { lhs === rhs }
+    public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
+    fileprivate var type: String? {
+        if data.count >= 10 && data.starts(with: [137,80,78,71,13,10,26,10]) { return "public.png" }
+        if data.count >= 3 && data.starts(with: [255,216,255]) { return "public.jpeg" }
+        if data.count >= 6 && (data.starts(with: "GIF87a".utf8) || data.starts(with: "GIF89a".utf8)) { return "com.compuserve.gif" }
+        if data.count >= 12 && data.starts(with: "RIFF".utf8) && data.dropFirst(8).starts(with: "WEBP".utf8) { return "org.webmproject.webp" }
+        return nil
+    }
+}
+
+public func CGImageSourceCreateWithData(_ data: CFData, _ options: CFDictionary?) -> CGImageSource? {
+    CGImageSource(data, incremental: false)
+}
+public func CGImageSourceCreateIncremental(_ options: CFDictionary?) -> CGImageSource {
+    CGImageSource(CFData(), incremental: true)
+}
+public func CGImageSourceUpdateData(_ source: CGImageSource, _ data: CFData, _ final: Bool) {
+    guard source.incremental && !source.final else { return }
+    source.data = data
+    source.final = final
+    source.cached.removeAll()
+}
+public func CGImageSourceGetType(_ source: CGImageSource) -> CFString? { source.type }
+public func CGImageSourceGetTypeID() -> CFTypeID { UInt(bitPattern: ObjectIdentifier(CGImageSource.self)) }
+public func CGImageSourceGetPrimaryImageIndex(_ source: CGImageSource) -> Int { 0 }
+public func CGImageSourceGetCount(_ source: CGImageSource) -> Int {
+    switch source.type {
+    case "public.png": return PNGAnimation(source.data)?.frames.count ?? 1
+    case "public.jpeg": return 1
+    case "com.compuserve.gif", "org.webmproject.webp":
+        nashiUnimplemented("CGImageSourceGetCount")
+    default: return 0
+    }
+}
+public func CGImageSourceGetStatus(_ source: CGImageSource) -> CGImageSourceStatus {
+    guard source.type != nil else { return .statusInvalidData }
+    return source.final ? .statusComplete : .statusIncomplete
+}
+public func CGImageSourceGetStatusAtIndex(_ source: CGImageSource, _ index: Int) -> CGImageSourceStatus {
+    guard source.type != nil else { return source.data.count < 2 ? .statusUnexpectedEOF : .statusUnknownType }
+    guard index >= 0 && index < CGImageSourceGetCount(source) else { return .statusInvalidData }
+    return CGImageSourceGetStatus(source)
+}
+// The platform type-identifier inventory recorded in memo U5.
+public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
+    CFArray(array: [
+        "public.jpeg", "public.png", "com.compuserve.gif",
+        "com.canon.tif-raw-image", "com.adobe.raw-image", "com.dxo.raw-image",
+        "com.canon.cr2-raw-image", "com.canon.cr3-raw-image", "com.leafamerica.raw-image",
+        "com.hasselblad.fff-raw-image", "com.hasselblad.3fr-raw-image", "com.nikon.raw-image",
+        "com.nikon.nrw-raw-image", "com.nikon.nefx-raw-image", "com.pentax.raw-image",
+        "com.samsung.raw-image", "com.sony.raw-image", "com.sony.sr2-raw-image",
+        "com.sony.arw-raw-image", "com.sony.axr-raw-image", "com.epson.raw-image",
+        "com.kodak.raw-image", "public.tiff", "public.jpeg-2000",
+        "com.apple.atx", "org.khronos.astc", "org.khronos.ktx",
+        "org.khronos.ktx2", "public.jpeg-xl", "org.nema.dicom",
+        "public.avif", "public.avis", "public.heic",
+        "public.heics", "public.heif", "com.canon.crw-raw-image",
+        "com.fuji.raw-image", "com.panasonic.raw-image", "com.panasonic.rw2-raw-image",
+        "com.leica.raw-image", "com.leica.rwl-raw-image", "com.konicaminolta.raw-image",
+        "com.olympus.sr-raw-image", "com.olympus.or-raw-image", "com.olympus.raw-image",
+        "com.phaseone.raw-image", "com.microsoft.ico", "com.microsoft.bmp",
+        "com.apple.icns", "com.adobe.photoshop-image", "com.microsoft.cur",
+        "com.truevision.tga-image", "com.ilm.openexr-image", "org.webmproject.webp",
+        "public.radiance", "public.pbm", "public.mpo-image",
+        "public.pvr", "com.microsoft.dds",
+    ])
+}
+public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDictionary?) -> CFDictionary? {
+    guard let type = source.type else { return nil }
+    guard type == "public.png" || type == "public.jpeg" else {
+        nashiUnimplemented("CGImageSourceCopyProperties")
+    }
+    return [kCGImagePropertyFileSize: source.data.count]
+}
+public func CGImageSourceCopyPropertiesAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CFDictionary? {
+    guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
+    nashiUnimplemented("CGImageSourceCopyPropertiesAtIndex")
+}
+public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
+    guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
+    nashiUnimplemented("CGImageSourceCreateThumbnailAtIndex")
+}
+public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
+    guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
+    let shouldCache = options?[kCGImageSourceShouldCache] as? Bool ?? true
+    if shouldCache, let cached = source.cached[index] { return cached }
+    let image: CGImage?
+    if source.type == "public.png", let animation = PNGAnimation(source.data) {
+        image = animation.image(at: index)
+    } else {
+        image = decodeSourceImage(source.data, type: source.type)
+    }
+    if shouldCache { source.cached[index] = image }
+    return image
+}
+
+func decodeSourceImage(_ data: CFData, type: CFString?) -> CGImage? {
+    var decoded = NashiSourcePixels()
+    let success = data.withUnsafeBytes { bytes in
+        switch type {
+        case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded)
+        case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded)
+        case "com.compuserve.gif", "org.webmproject.webp":
+            nashiUnimplemented("CGImageSourceCreateImageAtIndex")
+        default: return Int32(0)
+        }
+    }
+    guard success != 0, let pixels = decoded.pixels else { return nil }
+    defer { nashi_source_free(pixels) }
+    let width = Int(decoded.width), height = Int(decoded.height)
+    let stride = Int(decoded.stride), depth = Int(decoded.depth)
+    let data = CFData(bytes: pixels, count: stride * height)
+    let space: CGColorSpace?
+    if decoded.palette_count != 0 {
+        let base = CGColorSpace(name: CGColorSpace.sRGB)!
+        space = withUnsafeBytes(of: &decoded.palette) { bytes in
+            CGColorSpace(indexedBaseSpace: base, last: Int(decoded.palette_count) - 1,
+                         colorTable: bytes.bindMemory(to: UInt8.self).baseAddress!)
+        }
+    } else {
+        space = CGColorSpace(name: decoded.gray != 0 ? CGColorSpace.genericGrayGamma2_2 :
+                              decoded.cmyk != 0 ? CGColorSpace.genericCMYK : CGColorSpace.sRGB)
+    }
+    guard let provider = CGDataProvider(data: data), let space else { return nil }
+    let image = CGImage(width: width, height: height, bitsPerComponent: depth,
+                        bitsPerPixel: depth * Int(decoded.channels), bytesPerRow: stride,
+                        space: space, bitmapInfo: CGBitmapInfo(rawValue: decoded.bitmap),
+                        provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    return image
+}

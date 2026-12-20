@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # ImageIO/ImageSource
 
-Spec memo for `CGImageSource` reading PNG, JPEG, GIF and WebP data (PROMPT.md §7.6 step 2, a
-baseline area: nothing under `Sources/`). Documentation summaries are in our own words. The public oracle goldens are committed. Observations below cite their probe names.
+Spec memo for `CGImageSource` reading PNG, JPEG, GIF and WebP data (PROMPT.md §7.6 step 2). Documentation summaries are in our own words. The public oracle goldens are committed. Observations below cite their probe names.
 
 ## Sources
 
@@ -438,6 +437,17 @@ dictionaries, layouts and sample values.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.
 - Use from several threads.
+- Exact JPEG provider rounding: a JPEG encoded from known YCbCr blocks with varied
+  luma and chroma, including values near half-byte rounding boundaries, and the
+  complete provider bytes. The current RGB JPEG public samples differ by a byte
+  from libjpeg-turbo in some channels (U24).
+- The subsampling filter: an impulse, alternating colors and a gradient in both
+  axes, at even and odd dimensions, recorded as complete provider rows for
+  factors 2, 3, 4, 8 and 16 (U29). The flat-quadrant samples show that nearest
+  neighbor alone is insufficient.
+- APNG over-composition rounding: RGBA patches over each of several opaque and
+  translucent backdrops at several alpha values, with exact provider bytes and
+  both access orders (U26).
 
 ## Probe coverage
 
@@ -462,9 +472,20 @@ received bands. The committed goldens record these additions. The committed gold
 
 ## Target implementation
 
-This baseline records simulator behavior for the future implementation.
-U1 establishes that UIKit must expose ImageIO declarations, including
-CGImageSource, through a UIKit-only import.
-`UIKitImportTests.testImportImageIOResolvesOnTarget` passed with the target
-frameworks built by `make build` during spec preparation and verifies the
-explicit import. The UIKit-only target behavior is for the implementation item.
+ImageIO uses the existing libpng and libjpeg-turbo dependencies (ADR-0251 and
+ADR-0256) for PNG and JPEG decoding. U24–U25 establish the provider layouts:
+RGB8 and RGB JPEG are RGBX, RGBA PNG is premultiplied, gray and gray-alpha
+retain their samples, and 16-bit PNG samples are little-endian. Indexed PNG
+retains its palette and CMYK JPEG retains its four components. The incremental
+libpng reader can return complete received rows for a truncated ordinary PNG
+(U32). APNG frame data uses the same decoder and composites on its canvas in
+frame order (U26–U27).
+
+U1 establishes UIKit import visibility. The target re-exports ImageIO from
+UIKit. Source identity and default image caching follow U6 and U31; the status
+and orientation raw representations follow U2 and U4.
+
+The target has no CoreFoundation module for the probes' CFData and CFBoolean
+accessors, although CoreGraphics represents CFData with Data. Image drawing
+is a separate CoreGraphics area. These dependencies and the remaining image
+source behaviors are recorded in the area's known-gaps file.

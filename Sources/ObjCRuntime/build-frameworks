@@ -423,6 +423,12 @@ def stage_headers(include, foundation_sources):
     for header in regular_files(os.path.join(graphics_include, "CoreGraphics"), ".h"):
         shutil.copyfile(header, os.path.join(graphics, os.path.basename(header)))
     maps += regular_files(graphics_include, ".modulemap")
+    image_include = os.path.join(SOURCES, "ImageIO", "include")
+    image = os.path.join(include, "ImageIO")
+    os.makedirs(image)
+    for header in regular_files(os.path.join(image_include, "ImageIO"), ".h"):
+        shutil.copyfile(header, os.path.join(image, os.path.basename(header)))
+    maps += regular_files(image_include, ".modulemap")
     foundation = os.path.join(include, "Foundation")
     os.makedirs(foundation)
     names = {}
@@ -877,7 +883,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                      for flag in pkg_config_flags("--cflags", package, timeout)]
     raster_libraries = [flag for package in raster_packages
                         for flag in pkg_config_flags("--libs", package, timeout)]
-    codec_packages = ["libjpeg", "libwebpdemux", "libwebp"]
+    codec_packages = ["libpng", "zlib", "libjpeg", "libwebpdemux", "libwebp"]
     # Some distributions ship the GIF header and library but no pkg-config file.
     try:
         gif = subprocess.run(["pkg-config", "--exists", "libgif"], timeout=timeout)
@@ -1014,7 +1020,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                       threads, steps[-1:]))
     image_directory = os.path.join(SOURCES, "ImageIO")
     image_sources = [os.path.join(image_directory, name) for name in tree_files(image_directory, ".swift")]
-    codec_flags = ["-I", os.path.join(image_directory, "Codecs")]
+    codec_flags = ["-import-underlying-module", "-I", os.path.join(image_directory, "Codecs")]
     codec_flags += [argument for flag in codec_cflags for argument in ("-Xcc", flag)]
     codec_flags += ["-Xlinker", "--no-as-needed", *codec_libraries, "-Xlinker", "--as-needed"]
     steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, codec_flags), threads, steps[-1:]))

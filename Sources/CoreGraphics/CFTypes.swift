@@ -5,4 +5,4 @@ public import FoundationEssentials
 public typealias CFString = String
 public typealias CFData = Data
 public typealias CFURL = URL
-public final class CFDictionary {}
+public typealias CFDictionary = [AnyHashable: Any]

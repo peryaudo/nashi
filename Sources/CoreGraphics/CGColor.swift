@@ -2,6 +2,7 @@
 
 // Solid colors and their color spaces (docs/spec/CoreGraphics/CGColor.md).
 import Glibc
+internal import NashiRuntime
 
 public final class CGColor: @unchecked Sendable, Hashable {
     private let space: CGColorSpace
@@ -160,6 +161,10 @@ public final class CGColor: @unchecked Sendable, Hashable {
             destination = requested
         }
         if space == requested && requested == destination { return self }
+        guard [CGColorSpaceModel.rgb, .monochrome].contains(space.model),
+              [CGColorSpaceModel.rgb, .monochrome].contains(destination.model) else {
+            nashiUnimplemented("CGColor.converted(to:intent:options:)")
+        }
         let input = values.dropLast().map { Double($0) }
         let sourceGray = space.model == .monochrome
         let destinationGray = destination.model == .monochrome
@@ -231,15 +236,19 @@ extension SharedInstanceInitializable {
 }
 
 public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceInitializable {
-    private let identifier: String
+    private let identifier: String?
     fileprivate let extended: Bool
     fileprivate let linear: Bool
     public let model: CGColorSpaceModel
+    public let baseColorSpace: CGColorSpace?
+    public let colorTable: [UInt8]?
 
-    private init(identifier: String, model: CGColorSpaceModel, extended: Bool = false, linear: Bool = false) {
+    private init(identifier: String?, model: CGColorSpaceModel, extended: Bool = false, linear: Bool = false, base: CGColorSpace? = nil, table: [UInt8]? = nil) {
         self.identifier = identifier
         self.extended = extended
         self.linear = linear
+        self.baseColorSpace = base
+        self.colorTable = table
         self.model = model
     }
 
@@ -252,12 +261,13 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     private static let namedSpaces: [CFString: CGColorSpace] = {
         let spaces = [deviceRGB, deviceGray, genericRGB, genericGray,
                       CGColorSpace(identifier: sRGB, model: .rgb),
+                      CGColorSpace(identifier: genericCMYK, model: .cmyk),
                       CGColorSpace(identifier: extendedSRGB, model: .rgb, extended: true),
                       CGColorSpace(identifier: genericGrayGamma2_2, model: .monochrome),
                       CGColorSpace(identifier: extendedGray, model: .monochrome, extended: true),
                       CGColorSpace(identifier: "kCGColorSpaceExtendedLinearSRGB", model: .rgb, extended: true, linear: true),
                       CGColorSpace(identifier: "kCGColorSpaceExtendedLinearGray", model: .monochrome, extended: true, linear: true)]
-        return Dictionary(uniqueKeysWithValues: spaces.map { ($0.identifier, $0) })
+        return Dictionary(uniqueKeysWithValues: spaces.map { ($0.identifier!, $0) })
     }()
 
     public convenience init?(name: CFString) {
@@ -265,18 +275,35 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         self.init(shared: space)
     }
 
+    // Indexed storage and equality follow ColorSpaces X1–X7.
+    public convenience init?(indexedBaseSpace baseSpace: CGColorSpace, last lastIndex: Int, colorTable: UnsafePointer<UInt8>) {
+        guard baseSpace.model != .indexed, (0...255).contains(lastIndex) else { return nil }
+        let table = Array(UnsafeBufferPointer(start: colorTable, count: (lastIndex + 1) * baseSpace.numberOfComponents))
+        self.init(identifier: nil, model: .indexed, base: baseSpace, table: table)
+    }
+    public static let genericCMYK: CFString = "kCGColorSpaceGenericCMYK"
     public static let sRGB: CFString = "kCGColorSpaceSRGB"
     public static let extendedSRGB: CFString = "kCGColorSpaceExtendedSRGB"
     public static let genericGrayGamma2_2: CFString = "kCGColorSpaceGenericGrayGamma2_2"
     public static let extendedGray: CFString = "kCGColorSpaceExtendedGray"
     public var name: CFString? { identifier }
-    public var numberOfComponents: Int { model == .rgb ? 3 : 1 }
-
-    public static func == (lhs: CGColorSpace, rhs: CGColorSpace) -> Bool {
-        lhs.identifier == rhs.identifier
+    public var numberOfComponents: Int {
+        switch model {
+        case .rgb: return 3
+        case .cmyk: return 4
+        default: return 1
+        }
     }
 
-    public func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
+    public static func == (lhs: CGColorSpace, rhs: CGColorSpace) -> Bool {
+        lhs.identifier == rhs.identifier && lhs.baseColorSpace == rhs.baseColorSpace && lhs.colorTable == rhs.colorTable
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(identifier)
+        hasher.combine(baseColorSpace)
+        hasher.combine(colorTable)
+    }
 }
 
 public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { CGColorSpace.deviceRGB }

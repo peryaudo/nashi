@@ -137,6 +137,7 @@ UserNotifications/FirstAppInventory
 SwiftUI/FirstAppInventory
 SwiftUI/SignatureTypesInventory
 SwiftUI/WitnessInventory
+ImageIO/ImageSource
 
 SwiftData/FirstAppInventory
 UIKit/FirstAppInventory
