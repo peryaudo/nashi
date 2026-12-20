@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftData/FirstAppInventory
 
-The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 27 probes wait for
+The public compile witnesses have successful oracle goldens. This area is currently judged
+on the Linux host, where the filtered build reports `no such module 'SwiftData'`. These 27 probes wait for
 harness/first-app-modules, SwiftData/FirstAppDeclarations and SwiftData/Macros.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
