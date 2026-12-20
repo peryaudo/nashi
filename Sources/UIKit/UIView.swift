@@ -518,7 +518,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func layoutMarginsDidChange() { nashiUnimplemented("UIView.layoutMarginsDidChange()") }
     open var safeAreaInsets: UIEdgeInsets { establishedSafeAreaInsets }
-    open func safeAreaInsetsDidChange() {}
+    open func safeAreaInsetsDidChange() { /* UIViewController memo D26: setSafeArea delivers this subclass callback. */ }
     internal func setSafeArea(_ insets: UIEdgeInsets) {
         guard insets != establishedSafeAreaInsets else { return }
         establishedSafeAreaInsets = insets

@@ -80,8 +80,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         get { nashiUnimplemented("UIViewController.preferredContentSize") }
         set { nashiUnimplemented("UIViewController.preferredContentSize") }
     }
-    open func viewWillDisappear(_ animated: Bool) {}
-    open func viewDidDisappear(_ animated: Bool) {}
+    open func viewWillDisappear(_ animated: Bool) { /* D9: the appearance transition delivers this subclass callback. */ }
+    open func viewDidDisappear(_ animated: Bool) { /* D9: the appearance transition delivers this subclass callback. */ }
     open var isBeingDismissed: Bool { dismissing }
     open var isBeingPresented: Bool { presenting }
     internal var movingOut = false
@@ -105,7 +105,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             }
         }
     }
-    open func viewSafeAreaInsetsDidChange() {}
+    open func viewSafeAreaInsetsDidChange() { /* D26: the root view delivers this subclass callback when its insets change. */ }
     open var viewRespectsSystemMinimumLayoutMargins: Bool {
         get { nashiUnimplemented("UIViewController.viewRespectsSystemMinimumLayoutMargins") }
         set { nashiUnimplemented("UIViewController.viewRespectsSystemMinimumLayoutMargins") }
@@ -421,7 +421,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         didMove(toParent: nil)
     }
     open func transition(from fromViewController: UIViewController, to toViewController: UIViewController, duration: TimeInterval, options: UIView.AnimationOptions = [], animations: (() -> Void)?, completion: ((Bool) -> Void)? = nil) { nashiUnimplemented("UIViewController.transition(from:to:duration:options:animations:completion:)") }
-    open var shouldAutomaticallyForwardAppearanceMethods: Bool { true }
+    open var shouldAutomaticallyForwardAppearanceMethods: Bool { /* D10: automatic forwarding defaults to true. */ true }
     private var containedViewControllers: [UIViewController] {
         guard let view = viewIfLoaded else { return [] }
         return children.filter { $0.viewIfLoaded?.isDescendant(of: view) == true }
@@ -599,7 +599,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         for child in appearanceChildren { child.finishManualAppearance(animated) }
     }
     open class var hierarchyInconsistencyException: NSExceptionName { NSExceptionName(rawValue: "UIViewControllerHierarchyInconsistency") }
-    open func willMove(toParent parent: UIViewController?) {}
+    open func willMove(toParent parent: UIViewController?) { /* D2–D3: containment delivers this subclass callback. */ }
     open func didMove(toParent parent: UIViewController?) { awaitingMove = false }
     open var presentingViewController: UIViewController? { presenter ?? container?.presentingViewController }
     open var presentedViewController: UIViewController? { presented ?? container?.presentedViewController }
