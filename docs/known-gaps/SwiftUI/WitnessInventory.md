@@ -68,3 +68,14 @@ fresh oracle and target results.
   in [FirstAppInventory](FirstAppInventory.md).
 
 All three probes remain public and unskipped.
+
+The ShapeBodyCompiles target judge reports 136/139 PASS (3 FAIL). The direct
+`compile_Path_body`, `compile_Rectangle_body` and `compile_RoundedRectangle_body`
+references now compile and pass. The remaining failures are:
+
+- `body_kind_Group_Scene` and `body_kind_Group_View` select the conditional
+  `ToolbarContent` witness during direct lookup; they await compatible
+  conditional `Group` witnesses.
+- `default_shape_type_names` records `AnyView` for all four shape bodies.
+  Matching the reflected names awaits support for the undocumented concrete
+  result type described above.

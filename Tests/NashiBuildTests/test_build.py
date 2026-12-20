@@ -1142,6 +1142,36 @@ precondition(germanSize.width > englishSize.width)
             self.assertIn("unsupported string catalog kind variations", rejected.stderr)
             self.assertEqual((bundle / "NashiAppIcons/AppIcon/AppIcon.png").read_bytes(), image)
 
+    def test_swiftui_shape_body_references(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-shape-body-") as scratch:
+            source = Path(scratch) / "ShapeBody.swift"
+            source.write_text('''// SPDX-License-Identifier: Apache-2.0
+import SwiftUI
+
+struct CustomShape: Shape {
+    func path(in rect: CGRect) -> Path { Path(rect) }
+}
+
+@MainActor func references() {
+    let path: @MainActor (Path) -> Path.Body = { $0.body }
+    let rectangle: @MainActor (Rectangle) -> Rectangle.Body = { $0.body }
+    let rounded: @MainActor (RoundedRectangle) -> RoundedRectangle.Body = { $0.body }
+    let custom: @MainActor (CustomShape) -> CustomShape.Body = { $0.body }
+    _ = (path, rectangle, rounded, custom)
+}
+
+@main struct ShapeBody {
+    static func main() { references() }
+}
+''')
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(source),
+                 *flags["link_flags"], "-o", str(Path(scratch) / "shape-body")],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+
     def test_swiftui_text_line_alignment(self):
         with tempfile.TemporaryDirectory(prefix="nashi-text-line-alignment-") as scratch:
             scratch = Path(scratch)

@@ -170,8 +170,9 @@ The `body_kind_<Type>` goldens answer U1 with `isNever: false` for `Button`,
 `body_kind_Group_View`, `body_kind_Group_Scene`, and
 `body_kind_Group_ToolbarContent`. The declaration implementation uses opaque
 view or scene results for the inventoried non-Never witnesses, except the
-three concrete shape getters. Those getters use `EmptyView` directly because
-the target compiler crashed compiling their direct getter probes with opaque
+shape getters. The target uses `AnyView` around its internal shape layout view
+for the default `Shape.body` and the three concrete shape getters because
+the target compiler crashed compiling the direct getter probes with opaque
 results. The original declaration pass omitted the conformances whose concrete witnesses were
 rejected and removed. The first-app build adds those conformances with the protocol
 requirement’s constrained default witness.
@@ -190,9 +191,9 @@ specializations in the U1 witnesses, and of `Rectangle.InsetShape` and
 For U4, `default_shape_type_names` records `_ShapeView<Rectangle, ForegroundStyle>`,
 `_ShapeView<RoundedRectangle, ForegroundStyle>`, `_ShapeView<Path, ForegroundStyle>`,
 and `_ShapeView<WitnessInventoryDefaultShape, ForegroundStyle>`. The target
-cannot expose this undocumented result type. The shape witnesses use
-`EmptyView` and the default getter has an opaque view result. Every getter
-traps. The target judge reports `EmptyView` for all four reflected names.
+cannot expose this undocumented result type. The target uses the documented
+`AnyView` result for all four shape witnesses, wrapping the same internal
+layout view used to provide their bodies.
 
 
 The `body_kind_*` public goldens also establish the protocol conformances for

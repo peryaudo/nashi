@@ -620,7 +620,7 @@ public protocol NavigationViewStyle {}
         roundedBounds = nil
         elements += [.move(to: points[0]), .line(to: points[1]), .line(to: points[2]), .line(to: points[3]), .closeSubpath]
     }
-    public nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    public nonisolated var body: AnyView { AnyView(DefaultShapeBody(shape: self)) }
     public nonisolated func path(in rect: CGRect) -> Path { self }
     public var isEmpty: Bool { elements.isEmpty }
     public func forEach(_ body: (Path.Element) -> Void) { elements.forEach(body) }
@@ -666,7 +666,7 @@ extension ProgressViewStyle where Self == CircularProgressViewStyle {
 
 @frozen public nonisolated struct Rectangle: BitwiseCopyable, InsettableShape, Sendable {
     public init() {  }
-    public nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    public nonisolated var body: AnyView { AnyView(DefaultShapeBody(shape: self)) }
     public nonisolated func path(in rect: CGRect) -> Path { Path(rect) }
     public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { InsetRectangle(amount: amount) }
 }
@@ -686,7 +686,7 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
     }
     public var cornerSize: CGSize
     public var style: RoundedCornerStyle
-    public nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    public nonisolated var body: AnyView { AnyView(DefaultShapeBody(shape: self)) }
     public nonisolated func path(in rect: CGRect) -> Path {
         Path { $0.addRoundedRect(in: rect, cornerSize: cornerSize, style: style) }
     }
@@ -1017,7 +1017,7 @@ public extension DynamicProperty {
 }
 
 public extension Shape {
-    nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    nonisolated var body: AnyView { AnyView(DefaultShapeBody(shape: self)) }
     nonisolated func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle { PaintedShape(shape: self, paint: content, fill: style, stroke: nil) }
     nonisolated func stroke<S>(_ content: S, style: StrokeStyle) -> some View where S : ShapeStyle { PaintedShape(shape: self, paint: content, fill: nil, stroke: style) }
 }
