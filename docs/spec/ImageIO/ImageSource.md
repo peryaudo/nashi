@@ -437,13 +437,6 @@ dictionaries, layouts and sample values.
 - ICC profiles other than sRGB, and the color conversion they need. A profile file with a free license
   and samples from a drawn image would settle the arithmetic.
 - JPEG with 12 bits or arithmetic coding, lossless JPEG.
-- APNG with a separate default image and one, two or three differently
-  colored animation frames: record count, primary index, every in-range
-  frame and the adjacent out-of-range index. U27 records only index zero
-  for the two-frame case.
-- CMYK JPEG without an Adobe marker: record the nominal component values,
-  provider samples and decode array to distinguish inverted and ordinary
-  component representations.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.
 - Use from several threads.
@@ -558,6 +551,37 @@ dictionaries, layouts and sample values.
   CoreGraphics/ColorSpaces, I4 (`icc_color_roundtrip_cmyk`).
 - Alternate grayscale coefficient and CMYK ramp fixtures cover the same
   behavior in the holdout set under `conformance/holdout/`.
+
+## Further follow-up probes awaiting oracle observations
+
+- U27: `apng_separate_default_one`, `apng_separate_default_two` and
+  `apng_separate_default_three` use a separate RGB8 default IDAT without
+  frame control, followed by one, two or three distinct, solid-color
+  animation frames encoded in order as full-canvas source blends.
+  `apng_default_excluded` records count 2 and the second animation frame
+  at index zero. The new probes record count, primary index, layout and
+  provider samples for every in-range index and the adjacent out-of-range
+  index. Each index request uses a fresh source to isolate the mapping
+  from the prior access order. The frame colors distinguish the default,
+  first, second and third animation frames; local fixture decoding
+  verifies their encoded order.
+- The legacy `float_rgb16_*`, `float_sixteen_*`,
+  `option_kCGImageSourceShould*` and `later_frame_png` probes now use
+  Foundation Data to read provider bytes, preserving the existing layout,
+  color space, provider and drawn-pixel observations.
+- U24: `jpeg_cmyk_adobe_marker` compares the same baseline CMYK JPEG
+  with and without its Adobe APP14 marker. Only the marker is removed;
+  component identifiers, quantization tables and encoded scan bytes are
+  unchanged. The constant 8 × 8 input blocks include zero and full ink,
+  individual C, M, Y and K channels and mixed colors. The probe records
+  the nominal inputs, layout, color space, model, exact center provider
+  samples and the public `CGImage.decode` array for both forms. The
+  `jpeg_cmyk_drawn_ramps` golden records complemented provider components
+  and a reversed decode array for the Adobe-marked JPEG. The new pair
+  distinguishes marker-dependent inversion from a fixed component
+  convention without depending on the drawing conversion.
+- Alternate default-image APNG and marker comparison fixtures cover
+  the same behaviors in the holdout set under `conformance/holdout/`.
 
 ## Probe coverage
 

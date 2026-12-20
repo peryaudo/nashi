@@ -24,13 +24,15 @@ The target lacks the CoreFoundation module imported by the following public
 probes. For pixel readback, CoreGraphics exposes provider data as Foundation
 Data, so the probe author can measure the provider bytes directly. The
 ordinary PNG and JPEG decode and independent provider probes now use Data,
-as do the APNG frame and PNG/JPEG subsampling probes. The original
-provider and drawn samples are preserved in refreshed goldens.
+as do the APNG frame and PNG/JPEG subsampling probes. Their original
+provider and drawn samples are preserved in refreshed goldens. The float
+and cache option probes and later PNG frame probe now also read provider
+bytes through Data; their refreshed goldens are pending.
 The following list identifies the remaining CoreFoundation-import dependencies.
 
   `decode_gif`,
-  `decode_webp`, `decode_webp_lossy`, `decode_webp_translucent`, `float_rgb16_false`,
-  `float_rgb16_true`, `float_sixteen_false`, `float_sixteen_true`, `frame_composition_gif_0`,
+  `decode_webp`, `decode_webp_lossy`, `decode_webp_translucent`,
+  `frame_composition_gif_0`,
   `frame_composition_gif_1`, `frame_composition_gif_2`, `frame_composition_gif_background`, `frame_composition_gif_previous`,
   `frame_composition_webp_0`,
   `frame_composition_webp_background`, `frame_composition_webp_over`, `frame_composition_webp_source`, `frame_order_gif_background`,
@@ -42,10 +44,10 @@ The following list identifies the remaining CoreFoundation-import dependencies.
   `incremental_options_unknown`, `incremental_options_unknown_option`, `incremental_options_wrong`, `incremental_replace_format_after_final`,
   `incremental_replace_format_before_final`, `invalid_empty`, `invalid_one`, `invalid_text`,
   `invalid_zeros`, `jpeg_extra`, `jpeg_header`, `jpeg_middle`,
-  `jpeg_short`, `jpeg_signature`, `later_frame_gif`, `later_frame_png`,
+  `jpeg_short`, `jpeg_signature`, `later_frame_gif`,
   `later_frame_webp`, `later_thumbnail_gif`, `later_thumbnail_png`, `later_thumbnail_webp`,
-  `mutable_data_ownership`, `option_kCGImageSourceShouldAllowFloat_false`, `option_kCGImageSourceShouldAllowFloat_true`, `option_kCGImageSourceShouldCacheImmediately_false`,
-  `option_kCGImageSourceShouldCacheImmediately_true`, `option_kCGImageSourceShouldCache_false`, `option_kCGImageSourceShouldCache_true`, `partial_retained_interlaced`,
+  `mutable_data_ownership`,
+  `partial_retained_interlaced`,
   `partial_retained_jpeg`, `partial_retained_png`, `png_extra`, `png_header`,
   `png_middle`, `png_short`, `png_signature`, `png_wrong_header_crc`,
   `png_wrong_pixel_crc`, `png_zero_width`, `properties_gif`, `properties_gif_local_color_map`,
