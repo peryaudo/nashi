@@ -12,24 +12,27 @@ its resulting `Predicate` values. See Apple's API pages:
 - https://developer.apple.com/documentation/swift/stringprotocol/localizedstandardcontains(_:)
 
 The macro takes Swift expressions in a closure and the resulting predicate can
-be evaluated with inputs. The following probes ask the simulator for the
-results. No oracle answers have been collected for this area yet.
+be evaluated with inputs. Nashi builds the pinned swift-foundation FoundationMacros library in framework
+mode with the matching official Swift toolchain and uses the vendored expression evaluator
+(ADR-0265).
 
-## Unspecified, confirm with probes
+## Answered by the oracle
 
-- `comparisons` checks equality, inequality and all four ordering relations
-  below, at and above a threshold.
-- `isEmpty` checks empty and populated collections.
-- `optional_array_contains` checks membership with a nil-coalescing fallback,
-  including absent, empty, matching and nonmatching arrays.
-- `localized_search` checks ordinary matches, case differences, accent
-  differences, and nonmatches. `localized_search_empty_needle` checks empty
-  needles in empty and populated strings. The localized operation uses the
-  standing process locale described in Foundation/Locale (en_US_POSIX,
-  English, UTC). The probes do not change any process-wide settings.
-- `conditional` exercises both sides of a ternary, with successful and
-  unsuccessful comparisons in each branch.
+- `comparisons` records the ordinary six integer comparison results below, at
+  and above 5. Equality is true only at 5, inequality only away from 5, and the
+  inclusive order comparisons include 5.
+- `isEmpty` records true for the empty array and false for both populated arrays.
+- `optional_array_contains` records false for nil, an empty array and an array
+  without 3, and true for both arrays containing 3.
+- `localized_search` records matches of `cafe` in `cafeteria`, `CAFE`, `café`
+  and `CAFÉ`, and no match in `tea` or the empty string.
+  `localized_search_empty_needle` records false for `""`, `café` and `abc`
+  with an empty needle. The expression uses StringProtocol's localized search method
+  and the standing locale described in Foundation/Locale (en_US_POSIX, English, UTC).
+- `conditional` records true for -6 and 6, and false for -5, -1, 0 and 5,
+  corresponding to the selected comparison in each ternary branch.
 
-The holdout set covers conditional selection, integer comparisons and optional
-array membership with other inputs. The remaining expression families and conversions awaiting
-coverage are listed in `docs/known-gaps/Foundation/Predicate.md`.
+## Not probed
+
+Other expression families and conversions awaiting coverage are listed in
+`docs/known-gaps/Foundation/Predicate.md`.

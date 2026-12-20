@@ -211,6 +211,11 @@ extension StringProtocol {
                                          matchingPredicate: aSet.contains)
     }
 
+    public func localizedStandardContains<T>(_ string: T) -> Bool where T: StringProtocol {
+        guard !isEmpty, !string.isEmpty else { return false }
+        return range(of: string, options: [.caseInsensitive, .diacriticInsensitive], locale: .current) != nil
+    }
+
     public func caseInsensitiveCompare<T>(_ aString: T) -> ComparisonResult where T: StringProtocol {
         compare(aString, options: .caseInsensitive)
     }

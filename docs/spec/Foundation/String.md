@@ -2497,12 +2497,16 @@ inputs just named.
 inventory for the predicate macro's closure type checking. Its Swift API page is
 https://developer.apple.com/documentation/swift/stringprotocol/localizedstandardcontains(_:).
 The generic StringProtocol receiver and argument combinations are checked by
-`compile_localizedStandardContains`.
+`compile_localizedStandardContains`, whose golden records successful compilation.
 
-Unspecified, pending oracle: `localizedStandardContains_case_accent` asks whether
-case and accent differences alter a match, `localizedStandardContains_empty`
-asks about empty receivers and needles, and `localizedStandardContains_substring`
-checks substring receivers and arguments with backing text outside the slice.
+Answered by the oracle: `localizedStandardContains_case_accent` records matches
+across case and accent differences and false for a nonmatch.
+`localizedStandardContains_empty` records false for an empty needle, empty
+receiver, and both empty. `localizedStandardContains_substring` records true
+for a match in the slice and false for text only outside it.
+
 This API has no explicit locale parameter. These probes use the standing oracle
 locale and timezone described in Foundation/Locale (`en_US_POSIX`, English, UTC),
-and do not change process-wide settings. The results describe that configuration.
+and do not change process-wide settings. Nashi uses its existing locale-aware
+range search with case and diacritic insensitivity. Other locale configurations
+are not probed.

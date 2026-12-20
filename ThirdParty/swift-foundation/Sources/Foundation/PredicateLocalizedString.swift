@@ -36,13 +36,7 @@ extension PredicateExpressions {
         }
         
         public func evaluate(_ bindings: PredicateBindings) throws -> Output {
-#if NASHI_PREDICATE_LOCALIZED_SEARCH
-            try root.evaluate(bindings).range(of: other.evaluate(bindings),
-                                               options: [.caseInsensitive, .diacriticInsensitive],
-                                               locale: .current) != nil
-#else
             try root.evaluate(bindings).localizedStandardContains(try other.evaluate(bindings))
-#endif
         }
     }
     

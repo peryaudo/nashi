@@ -1501,3 +1501,9 @@ existing FoundationEssentials module. This keeps the macro implementation and
 its SwiftSyntax dependencies on the build host and uses the vendored
 swift-foundation expression evaluator on the target. The localized search
 expression is compiled in Foundation to reuse the overlay's locale-aware search.
+
+- Update after the StringProtocol inventory and oracle run: the shipped Linux
+  FoundationMacros plugin rejects localizedStandardContains in a predicate.
+  Build the same pinned swift-foundation macro sources on the host with
+  FOUNDATION_FRAMEWORK instead; the compiler accepted that library through the
+  same official server, and the target smoke test printed `checks: 13`.

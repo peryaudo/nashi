@@ -16,8 +16,8 @@ Of the repository at that commit, and nothing else:
   that the `CMakeLists.txt` files below the directory name, at its path. The few Swift files those
   lists leave out are left out here, since the build takes every `*.swift` file it finds.
 
-Not taken: the CMake and SwiftPM files, `Sources/FoundationMacros` (the plugin of `#Predicate`,
-`#Expression` and `#bundle`, a program for the compiler's host), the documentation catalogs,
+Not taken initially: the CMake and SwiftPM files, `Sources/FoundationMacros` (the plugin of `#Predicate`,
+`#Expression` and `#bundle`, a program for the compiler's host, now added as described below), the documentation catalogs,
 tests, benchmarks and proposals.
 
 ## What was changed
@@ -1040,10 +1040,25 @@ Files changed: `Sources/FoundationEssentials/Calendar/Calendar_Gregorian.swift`.
 ### `predicate-localized-search`
 
 Build the vendored localized-standard-contains expression in the Foundation overlay,
-where StringProtocol's locale-aware range search is implemented. The other localized
-comparison expression remains under the upstream framework condition. The pinned
-host toolchain supplies FoundationMacros through its external plugin server (ADR-0265).
+where StringProtocol's localizedStandardContains method uses the locale-aware
+range search. The other localized comparison expression remains under the
+upstream framework condition. The pinned host toolchain builds FoundationMacros
+and loads it through its external plugin server (ADR-0265).
 
 File removed: `Sources/FoundationInternationalization/Predicate/LocalizedString.swift`.
 
 Files added: `Sources/Foundation/PredicateLocalizedString.swift`.
+
+### `predicate-framework-macro-host`
+
+Take the three Swift sources of `Sources/FoundationMacros` from the pinned
+commit and build the shared library for the compilation host with
+`FOUNDATION_FRAMEWORK` and `FOUNDATION_MACROS_LIBRARY`. The framework configuration
+permits localizedStandardContains in predicate closures and names Foundation in
+its generated expressions. Retain the unsupported-component result for any
+keypath component other than property, optional and subscript; the host SwiftSyntax also has a method case
+which it does not expose publicly. The official toolchain provides
+SwiftSyntax and the external plugin server (ADR-0265).
+
+Files added: `Sources/FoundationMacros/FoundationMacros.swift`,
+`Sources/FoundationMacros/BundleMacro.swift`, `Sources/FoundationMacros/PredicateMacro.swift`.

@@ -52,8 +52,9 @@ availability, and the target checks that of iOS, so each is the iOS version that
 declarations (FOUNDATION_AVAILABILITY below). ICU is not built: the headers and the library
 (_FoundationICU, built of swift-foundation-icu) are copied from the official toolchain of the
 release toolchain/SWIFT_VERSION names, the one whose swiftc is <official-swiftc>, by default the
-first swiftc on PATH. Its host plugin server and FoundationMacros library
-also supply the external plugin path used by the target compiler and its clients.
+first swiftc on PATH. Its host compiler, SwiftSyntax and plugin server build
+and load the vendored FoundationMacros for the external plugin path used by the
+target compiler and its clients.
 
 Code derived from another project lies in a directory of its own for each source
 repository, <third-party>/<name> for the names of DERIVED_DIRECTORIES, and is compiled into the
@@ -135,7 +136,7 @@ ROOT = os.path.dirname(SOURCES)
 # The tree that toolchain/ really lies in: ThirdParty/ holds the sources of its pins.
 PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
 FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
-MADE = ("include", "lib", "obj", "toolchain", "flags.json")
+MADE = ("include", "lib", "obj", "toolchain", "flags.json", "host-plugins", "swift-plugin-server")
 MARKER = ".nashi-frameworks"
 # The name the assembly of each architecture of the target carries (<what>-<name>.S).
 ASSEMBLY_NAMES = {"aarch64": "arm64", "x86_64": "x86_64"}
@@ -518,19 +519,23 @@ def official_unicode(official):
     return headers, library
 
 
-def stage_host_plugins(out, official):
-    # The compiler is built without SwiftSyntax. The matching official host
-    # plugin server loads the Foundation macro library out of process.
-    compiler = os.path.realpath(official or shutil.which("swiftc"))
-    usr = os.path.dirname(os.path.dirname(compiler))
+def stage_host_plugins(out, official, timeout):
+    # The target compiler is built without SwiftSyntax. Build the framework
+    # variant of Apple's macro with the pinned host compiler and SwiftSyntax.
+    compiler = official or shutil.which("swiftc")
+    usr = os.path.dirname(os.path.dirname(os.path.realpath(compiler)))
     server = os.path.join(usr, "bin", "swift-plugin-server")
-    plugins = os.path.join(usr, "lib", "swift", "host", "plugins")
+    host = os.path.join(usr, "lib", "swift", "host")
     if not os.path.isfile(server) or not os.access(server, os.X_OK):
         raise NoToolchain("no executable plugin server at %s" % server)
-    if not os.path.isfile(os.path.join(plugins, "libFoundationMacros.so")):
-        raise NoToolchain("no FoundationMacros library in %s" % plugins)
+    plugins = os.path.join(out, "host-plugins")
+    os.mkdir(plugins)
+    sources = os.path.join(PINNED, "ThirdParty", "swift-foundation", "Sources", "FoundationMacros")
+    run([compiler, "-emit-library", "-parse-as-library", "-module-name", "FoundationMacros",
+         "-DFOUNDATION_MACROS_LIBRARY", "-DFOUNDATION_FRAMEWORK", "-I", host, "-L", host,
+         "-Xlinker", "-rpath", "-Xlinker", host, *regular_files(sources, ".swift"),
+         "-o", os.path.join(plugins, "libFoundationMacros.so")], timeout)
     os.symlink(server, os.path.join(out, "swift-plugin-server"))
-    os.symlink(plugins, os.path.join(out, "host-plugins"))
 
 
 def swift_resources(out):
@@ -885,7 +890,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     stage_headers(include, foundation_sources)
     if machine not in ASSEMBLY_NAMES:
         raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))
-    stage_host_plugins(out, official)
+    stage_host_plugins(out, official, timeout)
     build_objc4(out, clang, machine, threads, timeout)
 
     # A module that others compile against at any deployment version is built with library

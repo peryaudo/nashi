@@ -353,6 +353,7 @@ System image codecs for ImageIO (ADR-0256):
   contributors, MIT; openbsd-reallocarray.c copyright Otto Moerbeek,
   ISC. See /usr/share/doc/libgif-dev/copyright.
 
-The official Swift toolchain also supplies FoundationMacros and its host plugin
-server for compilation (ADR-0265). FoundationMacros is part of swift-foundation
-under the Apache License, Version 2.0, with the Runtime Library Exception.
+FoundationMacros is built for the host from the vendored swift-foundation
+sources with the official Swift toolchain and its SwiftSyntax libraries, and
+loaded by the official host plugin server (ADR-0265). It shares the license
+and notices of swift-foundation above.

@@ -11,12 +11,7 @@ let comparison = #Predicate<Item> { $0.count >= 2 && $0.count < 5 }
 let empty = #Predicate<Item> { $0.name.isEmpty }
 let tag = "swift"
 let contains = #Predicate<Item> { $0.tags?.contains(tag) ?? false }
-// The StringProtocol declaration still needs its API inventory entry.
-let localized = Predicate<Item> { input in
-    PredicateExpressions.build_localizedStandardContains(
-        PredicateExpressions.build_KeyPath(root: input, keyPath: \Item.name),
-        PredicateExpressions.build_Arg("cafe"))
-}
+let localized = #Predicate<Item> { $0.name.localizedStandardContains("cafe") }
 let conditional = #Predicate<Item> {
     if $0.count > 0 {
         $0.tags?.contains(tag) ?? false
