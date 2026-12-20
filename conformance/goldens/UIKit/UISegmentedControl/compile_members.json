@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UISegmentedControl/compile_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2384a19c7c25ca7d6c8e3495a6719b17ecc2c61b644d4a73d9514f5588329e32"
+}
