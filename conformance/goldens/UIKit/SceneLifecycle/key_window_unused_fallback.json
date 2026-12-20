@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SceneLifecycle/key_window_unused_fallback",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shownKeys",
+      "kind": "value",
+      "value": [null, null, null]
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "visibleBefore",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "visibleAfter",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "fallback",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "noKeyWindow",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c81222b21845710320b3e6dfa696d9957eab67a5a130a89998f17fc5e758ea2c"
+}

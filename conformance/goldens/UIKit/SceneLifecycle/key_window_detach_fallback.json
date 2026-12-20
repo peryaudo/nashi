@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/SceneLifecycle/key_window_detach_fallback",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "visibleBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "visibleAfter",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "keyStatus",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "fallbackToFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noKeyWindow",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "585ba365bd28cd42b8976e1fb46a920f7e23d0a52910a011b94fbf27e2e332eb"
+}
