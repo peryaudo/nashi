@@ -9,7 +9,7 @@ internal import NashiRuntime
 @MainActor
 @objc(UIResponder)
 open class UIResponder: NSObject {
-    open var next: UIResponder? { nil }
+    open var next: UIResponder? { /* TouchEvents D24: a plain responder has no next responder. */ nil }
     open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesBegan(touches, with: event) } }
     open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesMoved(touches, with: event) } }
     open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesEnded(touches, with: event) } }
@@ -341,7 +341,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         recognizers?.removeAll { $0 === gestureRecognizer }
         gestureRecognizer.owner = nil
     }
-    open func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { true }
+    open func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { /* TouchEvents D41: true by default. */ true }
     open func updateTraitsIfNeeded() { nashiUnimplemented("UIView.updateTraitsIfNeeded()") }
     open var preservesSuperviewLayoutMargins: Bool {
         get { nashiUnimplemented("UIView.preservesSuperviewLayoutMargins") }
