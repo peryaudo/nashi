@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/key_window_reverse_fallback",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "visible",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "membership",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "afterFirst",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c66a4753173ff2c5529f8f4a4dd1fcc0570a24dd9f44227985b6b11d9d5e1d50"
+}
