@@ -185,6 +185,7 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   `willMove(nil)`, `didMove(nil)`, `willMove(L)`, and explicit `didMove(L)` with no appearance callbacks. L lays out before K
   and the final containment and attachment are with L. The initial appearance log in `settled_child_move_between_containers`
   records `viewWillAppear` and `viewDidAppear` in A, K, M, L order. Its appearing and layout phases run in A, L, K, M order.
+  The opposing-order sibling case awaits an oracle observation.
 
 ### Presentation styles and stored values
 
@@ -636,7 +637,10 @@ The window has an explicit frame and is shown with the container as its root; th
   change within one window from callbacks caused by entering or leaving that window. For all four probes record the initial
   appearance log, the subsequent containment, appearance, safe-area and layout callbacks with moving flags and markers around
   each view operation, and membership and attachment after the exchange, reattachment or move has settled. Answered in A23
-  under "Recorded answers".
+  under "Recorded answers". An additional probe (`initial_sibling_opposite_view_order`) adds K, then L to A before showing
+  its window, but inserts their views in L, K order. Record both orders before showing and after settling, the attachment state,
+  and the joint initial appearance and layout callbacks. With these inputs a reverse containment traversal gives L then K,
+  while a reverse subview traversal gives K then L. The additional observation awaits the oracle.
 
 ### Presentation styles
 
@@ -843,9 +847,6 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - A18 does not measure insertion during an animated modal appearance or manual appearance. Use the same markers and
   callback records as A18 with those inputs.
-- A23 measures sibling layout order when the containment and view insertion orders agree. A root with two children added in
-  K, L order and their views attached in L, K order would distinguish reverse containment from reverse view order. Record all
-  three controllers' appearance and layout callbacks during the initial appearance.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
 - A16 measures root replacement after presentation has settled; A17 measures replacement from the presented controller's appearance
