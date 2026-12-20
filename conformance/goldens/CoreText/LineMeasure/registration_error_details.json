@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/LineMeasure/registration_error_details",
+  "records": [
+    {
+      "key": "registeredFile.success",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "registeredFile.hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "registeredFile.domain",
+      "kind": "value",
+      "value": "com.apple.CoreText.CTFontManagerErrorDomain"
+    },
+    {
+      "key": "registeredFile.code",
+      "kind": "value",
+      "value": 105
+    },
+    {
+      "key": "missingFile.success",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missingFile.hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missingFile.domain",
+      "kind": "value",
+      "value": "com.apple.CoreText.CTFontManagerErrorDomain"
+    },
+    {
+      "key": "missingFile.code",
+      "kind": "value",
+      "value": 101
+    },
+    {
+      "key": "nonFont.success",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nonFont.hasError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonFont.domain",
+      "kind": "value",
+      "value": "com.apple.CoreText.CTFontManagerErrorDomain"
+    },
+    {
+      "key": "nonFont.code",
+      "kind": "value",
+      "value": 104
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c21eb4a20fba60e0c0ef67b2ab7daad8b468965ed84e03976fb70690445cb91d"
+}
