@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/compile_relationship_optional_model",
+  "records": [
+    {
+      "key": "optionalModel",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "optionalArray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optionalSet",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10badd7843d831e3e79ec7ec14772dfa2b76039f5e4f1a58a3ec900ef7c99c42"
+}

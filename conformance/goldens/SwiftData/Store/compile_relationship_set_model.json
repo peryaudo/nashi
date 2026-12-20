@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/compile_relationship_set_model",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86fc63abe72b547793ed637aa6fd1d593638eebe135e1123b0173ec915acd245"
+}
