@@ -2,8 +2,7 @@
 # SwiftUI/AppScene
 
 Spec memo for the start of a SwiftUI app: `@main` on an `App`, a `WindowGroup` whose content is shown in the key window, and
-`@UIApplicationDelegateAdaptor`. Statements under "Documented behavior" are own-words summaries of the cited pages. No probe of
-this area has run on the oracle yet. What is left out, and what cannot be verified, is in
+`@UIApplicationDelegateAdaptor`. Statements under "Documented behavior" are own-words summaries of the cited pages. The public host probes have oracle records. What is left out, and what cannot be verified, is in
 [the gaps file](../../known-gaps/SwiftUI/AppScene.md).
 
 ## Sources
@@ -44,7 +43,7 @@ areas, and the type entries keep `membersTranscribed` false. The behavior of the
 
 ## Declarations
 
-All declarations were made with the first app's inventories; this area adds none. Every entry has its compile probe there.
+The first app inventories declared the principal types and members. The scene initializer of `Group` is witnessed by `group_scene` and is filed under `SwiftUI/Group`.
 
 - `App`, `Scene` and the adaptor are isolated to the main actor; `WindowGroup` and its initializers are `nonisolated`.
 - The current pages write the builder of the two `WindowGroup` initializers as `ContentBuilder` [WG]. The pinned compiler knows
@@ -123,21 +122,21 @@ They come from other work, and only what they hold is stated.
 None of these is an oracle answer. They hold until a record contradicts them.
 
 - C1. A SwiftUI app always takes the scene-based path, with or without a scene manifest and with or without an adaptor (D10).
-- C2. There is one delegate object for the adaptor. Every read of `wrappedValue`, in the app's `init()`, in `body` or later, gives it, and it
-  gets the callbacks. It is made once.
+- C2. There is one delegate object for the registered class. Every read of `wrappedValue`, in the app's `init()`, in `body` or later, gives it, and it
+  gets the callbacks. It is made lazily on first read or before launch callbacks. Outside launch, Q3–Q5 establish lazy shared identity and the latest class; replacement of an already-read delegate by registration of another class is a target choice.
 - C3. `UIApplication.shared.delegate` is that same object. The scene's `delegate` is the object of the class the app named.
 - C4. The window exists, with its root controller, before the app's scene delegate gets `scene(_:willConnectTo:options:)`, and is
   key and visible before `sceneDidBecomeActive(_:)`.
 - C5. The window is a `UIWindow` made for the scene, with a `UIHostingController` as root. Its frame is the screen's.
 - C6. With several window groups in `body`, the first in source order gives the window.
-- C7. Two adaptors, or a scene of a kind that has no implementation, end the process with a message. They never start
+- C7. At launch, two adaptors, or a scene of a kind that has no implementation, end the process with a message. They never start
   an app without a window.
 
 Unit tests hold the target to the order above and to C1 to C5. They are no record of the oracle.
 
-## Unspecified: confirm with a probe
+## Questions for the oracle
 
-Each question names the answers a probe must tell apart.
+Each question names the answers a probe must tell apart. The recorded answers to Q1–Q7 are below.
 
 In the probe host, without a launch
 
@@ -189,6 +188,8 @@ A launch of its own only
 
 ## Not probed
 
+- Outside launch, registration of a different delegate class after the first delegate has already been read, then reading the new adaptor and the old adaptor. The target replaces the registered class and its cached instance.
+
 - Q8: the probe host has already launched. A second entry-point invocation cannot be bounded to a run-loop turn or restore the host's launch state. It is outside the ordinary launch scope.
 - Q9 to Q14: the log of an app of Nashi's own, launched by itself, as `harness/oracle-app-launch-log` in the backlog describes. The app:
   an `App` with an adaptor whose delegate logs its `init()` and the callbacks of the order above, names a scene delegate that logs the same way, and a `WindowGroup`
@@ -200,8 +201,14 @@ A launch of its own only
 
 - Q5, `adaptor_distinct_classes`: reading the first adaptor's `wrappedValue` on an unlaunched `App` value with two adaptors of distinct `NSObject` delegate classes ended the oracle process. The diagnostic reported a failed cast from the second delegate class to the first. The documented precondition is one adaptor in an app (D9). The initializer-only case `adaptor_distinct_init` returned normally with the host delegate unchanged. The repaired probe reads only the second adaptor, twice, to observe the nearest other input. The same-class duplicate probe returned normally and recorded one shared object.
 
-## Probe coverage awaiting oracle
+## Public probe answers
 
 - The compile witness connects the `App` entry point, adaptor, window group and application and scene delegate signatures. It does not invoke the entry point or callbacks.
 - The public host probes cover Q1 to Q7: the eager and escaping initializers, repeated app body reads, single and multiple scenes including a custom scene and group, adaptor construction and identity in local and app values, duplicate adaptor initialization and reads, and the hierarchy of a key window with a hosting controller. The duplicate cases have initializer-only witnesses to distinguish failures during construction from failures during reads.
-- The holdout covers the escaping window content closure, repeated app body evaluation, two-scene composition, local adaptor reads and the hosting window hierarchy, with other inputs from those in the public probes.
+- Q1: the escaping initializer and trailing closure call content zero times through subsequent turns; two factories remain independent. The eager initializer calls it once (`window_group_explicit_factory`, `window_group_trailing_closure`, `window_group_two_factories`, `window_group_eager_content`).
+- Q2: creation evaluates no body; every explicit read evaluates it afresh (`app_body_reads`, `app_two_values`).
+- Q3: a local adaptor constructs nothing until its first read, which constructs one delegate; subsequent reads return the same object and the host delegate stays unchanged (`adaptor_local_init`, `adaptor_local_reads`).
+- Q4: app property initialization is also lazy; reads in init and body return one object. Two app values share that delegate (`adaptor_app_init`, `adaptor_app_reads`, `adaptor_two_apps`).
+- Q5: duplicate registration without launch returns normally. Same-class adaptors share one object; the last of distinct classes is readable and stable (`adaptor_duplicate_init`, `adaptor_duplicate_class`, `adaptor_distinct_init`, `adaptor_distinct_classes`). The earlier failed cast is described above.
+- Q6: one scene keeps its type through expression and block; a pair has a distinct type that matches the custom scene body. Group construction preserves its public type (`scene_builder_single`, `scene_builder_pair`, `group_scene`).
+- Q7: `hosting_window_hierarchy` records the host scene's key window with a hosting root and the three-level subview chain described above.

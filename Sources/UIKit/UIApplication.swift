@@ -78,6 +78,8 @@ open class UIApplication: UIResponder {
     }()
     private var retainedDelegate: (any UIApplicationDelegate)?
     private var state: State = .inactive
+    private var sceneWindow: UIWindow?
+    private var sceneWindowFactory: (@MainActor (UIWindowScene) -> UIWindow)?
     private var sessionRequests: DispatchSourceRead?
 
     @MainActor @preconcurrency open class var shared: UIApplication { instance }
@@ -145,10 +147,17 @@ open class UIApplication: UIResponder {
     }
 
     // Documented sequence D6–D12, docs/spec/UIKit/AppLaunch.md.
+    @_spi(NashiImplementation) public static func launchSceneApplication(delegate: any UIApplicationDelegate, window: @escaping @MainActor (UIWindowScene) -> UIWindow) -> Never {
+        let application = UIApplication()
+        instance = application
+        application.sceneWindowFactory = window
+        application.launch(delegate)
+    }
+
     fileprivate func launch(_ delegate: any UIApplicationDelegate) -> Never {
         retainedDelegate = delegate
         self.delegate = delegate
-        let usesScenes = Bundle.main.object(forInfoDictionaryKey: "UIApplicationSceneManifest") != nil
+        let usesScenes = sceneWindowFactory != nil || Bundle.main.object(forInfoDictionaryKey: "UIApplicationSceneManifest") != nil
             || delegate.responds(to: #selector(UIApplicationDelegate.application(_:configurationForConnecting:options:)))
         if !usesScenes {
             createImplicitScene()
@@ -160,7 +169,7 @@ open class UIApplication: UIResponder {
         RunLoop.main.perform { [self] in
             MainActor.assumeIsolated {
                 if usesScenes {
-                    connectScene(delegate)
+                    connectScene(delegate, window: sceneWindowFactory)
                 } else {
                     windowScene?.activationState = .foregroundActive
                     state = .active
@@ -181,7 +190,7 @@ open class UIApplication: UIResponder {
         connectedScenes.insert(scene)
     }
 
-    internal func connectScene(_ delegate: any UIApplicationDelegate) {
+    internal func connectScene(_ delegate: any UIApplicationDelegate, window: (@MainActor (UIWindowScene) -> UIWindow)? = nil) {
         let role = UISceneSession.Role.windowApplication
         let entry = UISceneConfiguration.manifestConfigurations(for: role).first
         let session = UISceneSession(configuration: UISceneConfiguration(entry: entry, role: role))
@@ -206,6 +215,18 @@ open class UIApplication: UIResponder {
             scene.delegate = sceneDelegate
         }
         connectedScenes.insert(scene)
+        if let window {
+            guard let windowScene = scene as? UIWindowScene else {
+                preconditionFailure("SwiftUI requires a window scene")
+            }
+            let created = window(windowScene)
+            sceneWindow = created
+            let setter = #selector(setter: UIWindowSceneDelegate.window)
+            if let delegate = scene.delegate as? (NSObject & UIWindowSceneDelegate), delegate.responds(to: setter) {
+                _ = delegate.perform(setter, with: created)
+            }
+            created.makeKeyAndVisible()
+        }
         scene.delegate?.scene?(scene, willConnectTo: session, options: options)
         NotificationCenter.default.post(name: UIScene.willConnectNotification, object: scene)
         scene.activationState = .foregroundInactive

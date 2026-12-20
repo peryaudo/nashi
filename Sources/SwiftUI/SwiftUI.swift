@@ -551,9 +551,11 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
 }
 
 @resultBuilder public struct SceneBuilder {
-    public static func buildBlock<each Content>(_ content: repeat each Content) -> some Scene where repeat each Content : Scene { nashiUnimplemented("SceneBuilder.buildBlock(_:)") }
-    public static func buildBlock<Content>(_ content: Content) -> Content where Content : Scene { nashiUnimplemented("SceneBuilder.buildBlock(_:)") }
-    public static func buildExpression<Content>(_ content: Content) -> Content where Content : Scene { nashiUnimplemented("SceneBuilder.buildExpression(_:)") }
+    public static func buildBlock<each Content>(_ content: repeat each Content) -> some Scene where repeat each Content : Scene {
+        SceneList<repeat each Content>(repeat each content)
+    }
+    public static func buildBlock<Content>(_ content: Content) -> Content where Content : Scene { content }
+    public static func buildExpression<Content>(_ content: Content) -> Content where Content : Scene { content }
 }
 
 public struct SearchFieldPlacement: Sendable {
@@ -648,8 +650,10 @@ public struct ToolbarItemPlacement {
 }
 
 @MainActor @preconcurrency @propertyWrapper public struct UIApplicationDelegateAdaptor<DelegateType>: Sendable, DynamicProperty where DelegateType : NSObject, DelegateType : UIApplicationDelegate {
-    @MainActor @preconcurrency public init(_ delegateType: DelegateType.Type = DelegateType.self) { nashiUnimplemented("UIApplicationDelegateAdaptor.init(_:)") }
-    @MainActor @preconcurrency public var wrappedValue: DelegateType { nashiUnimplemented("UIApplicationDelegateAdaptor.wrappedValue") }
+    @MainActor @preconcurrency public init(_ delegateType: DelegateType.Type = DelegateType.self) {
+        AppDelegateStorage.register(delegateType)
+    }
+    @MainActor @preconcurrency public var wrappedValue: DelegateType { AppDelegateStorage.delegate() as! DelegateType }
 }
 
 @MainActor @preconcurrency open class UIHostingController<Content>: UIViewController where Content : View {
@@ -724,8 +728,12 @@ public extension ViewModifier where Body == Never {
 }
 
 public nonisolated struct WindowGroup<Content>: Scene where Content : View {
-    @_disfavoredOverload public nonisolated init(@ViewBuilder content: () -> Content) { nashiUnimplemented("WindowGroup.init(content:)") }
-    public nonisolated init(@ViewBuilder makeContent: @escaping () -> Content) { nashiUnimplemented("WindowGroup.init(makeContent:)") }
+    internal let makeContent: () -> Content
+    @_disfavoredOverload public nonisolated init(@ViewBuilder content: () -> Content) {
+        let value = content()
+        makeContent = { value }
+    }
+    public nonisolated init(@ViewBuilder makeContent: @escaping () -> Content) { self.makeContent = makeContent }
     public var body: some Scene { return nashiUnimplemented("WindowGroup.body", returning: WindowGroup<EmptyView>.self) }
 }
 
@@ -786,8 +794,6 @@ public extension View {
     nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { nashiUnimplemented("View.toolbar(content:)") }
 }
 
-public extension App { static func main() { nashiUnimplemented("App.main()") } }
-
 public extension DynamicProperty {
     // D17 of docs/spec/SwiftUI/ViewCore.md.
     mutating func update() {}
@@ -825,7 +831,9 @@ public extension Scene where Body == Never {
     var body: Never { nashiUnimplemented("Scene.body") }
 }
 
-extension Group: Scene where Content: Scene {}
+extension Group: Scene where Content: Scene {
+    public init(@SceneBuilder content: () -> Content) { self.content = content() }
+}
 
 extension ModifiedContent: View where Content: View, Modifier: ViewModifier { public var body: Never { return nashiUnimplemented("ModifiedContent.body") } }
 

@@ -13440,6 +13440,24 @@
       "area": "SwiftUI/Color",
       "compileProbe": "SwiftUI/WitnessInventory/body_kind_Color",
       "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives Color no directly accessible View witness of this name, so no probe reads it as a member."
+    },
+    {
+      "name": "Group.init(content:)",
+      "kind": "init",
+      "declaration": "init(@SceneBuilder content: () -> Content)",
+      "where": "Content : Scene",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/group",
+      "area": "SwiftUI/Group",
+      "compileProbe": "SwiftUI/AppScene/group_scene"
     }
   ]
 }

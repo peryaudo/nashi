@@ -57,4 +57,4 @@ The host probes do not invoke `App.main()` a second time because the call may ru
 
 ## Open points that need a further probe
 
-None yet. After the second review round the set of probes is closed, and what is still open is written here.
+The effect of registering a second adaptor of a different class after reading the first in an unlaunched app is outside the one-adaptor launch scope. The target replaces the registered class and delegate cache. The public records do not establish that sequence.

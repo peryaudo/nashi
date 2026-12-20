@@ -1345,6 +1345,134 @@ final class UIKitAppLaunchTests: XCTestCase {
 }
 
 // Target-only documented sequence from SceneLifecycle.md D7–D17.
+final class SwiftUIAppSceneTests: XCTestCase {
+    func testAppMainWithoutAdaptorCreatesSceneWindow() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import Foundation
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene {
+                    WindowGroup {
+                        let _ = RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                let app = UIApplication.shared
+                                precondition(app.connectedScenes.count == 1 && app.applicationState == .active)
+                                let scene = app.connectedScenes.first as! UIWindowScene
+                                precondition(scene.windows.count == 1)
+                                let window = scene.keyWindow!
+                                precondition(window.windowScene === scene && !window.isHidden)
+                                precondition(window.rootViewController is UIHostingController<EmptyView>)
+                                precondition(window.frame == UIScreen.main.bounds && window.subviews.count == 1)
+                                print("SwiftUI window verified")
+                                exit(0)
+                            }
+                        }
+                        EmptyView()
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-window", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "SwiftUI window verified\n")
+    }
+
+    func testAppMainDeliversCallbacksWithHostingWindow() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import Foundation
+
+            @MainActor enum Trace {
+                static var events: [String] = []
+                static var delegate: AppDelegate?
+            }
+
+            final class AppDelegate: NSObject, UIApplicationDelegate {
+                override init() {
+                    super.init()
+                    MainActor.assumeIsolated { Trace.events.append("delegate") }
+                }
+                func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    precondition(app === UIApplication.shared && app.delegate === self && options == nil)
+                    precondition(Trace.delegate === self)
+                    Trace.events.append("will")
+                    return true
+                }
+                func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    precondition(options == nil)
+                    Trace.events.append("did")
+                    return true
+                }
+                func application(_ app: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+                    Trace.events.append("configure")
+                    let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
+                    configuration.delegateClass = SceneDelegate.self
+                    return configuration
+                }
+                func applicationDidBecomeActive(_ app: UIApplication) { preconditionFailure("Unexpected application callback") }
+            }
+
+            final class SceneDelegate: NSObject, UIWindowSceneDelegate {
+                var window: UIWindow?
+                override init() {
+                    super.init()
+                    MainActor.assumeIsolated { Trace.events.append("sceneDelegate") }
+                }
+                func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+                    precondition(scene.delegate === self && session.scene === scene)
+                    let windowScene = scene as! UIWindowScene
+                    precondition(windowScene.windows.count == 1)
+                    precondition(windowScene.windows.first === window)
+                    precondition(window?.rootViewController is UIHostingController<EmptyView>)
+                    precondition(window?.frame == UIScreen.main.bounds)
+                    Trace.events.append("connect")
+                }
+                func sceneWillEnterForeground(_ scene: UIScene) { Trace.events.append("foreground") }
+                func sceneDidBecomeActive(_ scene: UIScene) {
+                    precondition(window?.isKeyWindow == true && window?.isHidden == false)
+                    precondition(UIApplication.shared.applicationState == .active)
+                    Trace.events.append("active")
+                    precondition(Trace.events == ["app", "delegate", "will", "did", "configure", "sceneDelegate", "body", "content", "connect", "foreground", "active"])
+                    print("SwiftUI launch verified")
+                    exit(0)
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
+                init() {
+                    Trace.events.append("app")
+                    Trace.delegate = delegate
+                }
+                var body: some Scene {
+                    let _ = Trace.events.append("body")
+                    Group {
+                        WindowGroup {
+                            let _ = Trace.events.append("content")
+                            EmptyView()
+                        }
+                        WindowGroup { Color.clear }
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-launch", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "SwiftUI launch verified\n")
+    }
+}
+
 final class UIKitSceneLifecycleTests: XCTestCase {
     func testSceneLaunchAndInterruption() throws {
         let build = try ModuleBuild.made()
