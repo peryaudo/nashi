@@ -64,7 +64,7 @@ the simulator takes, are not reproduced.
 
 ## Public probe results
 
-The final target judge reported 331/343 passing. All four override compile probes and all four opacity probes pass.
+The final target judge reported 334/346 passing. All four override compile probes and all seven opacity probes pass.
 The following compile probes wait for types outside this area:
 `compile_UIScrollView_bottomEdgeEffect`, `compile_UIScrollView_contentLayoutGuide`,
 `compile_UIScrollView_frameLayoutGuide`,

@@ -31,10 +31,13 @@ open class UIScrollView: UIView {
         get { opaque }
         set {
             opaque = newValue
-            layer.isOpaque = newValue
+            updateLayerOpacity()
         }
     }
     internal override func backgroundColorDidChange() {
+        updateLayerOpacity()
+    }
+    private func updateLayerOpacity() {
         layer.isOpaque = opaque && backgroundColor == nil
     }
     open var contentSize: CGSize = .zero {

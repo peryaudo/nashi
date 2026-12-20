@@ -309,9 +309,15 @@ S28: `opaque_default` records true for both the view and layer.
 and (true, true) after clearing the background. `opaque_background_false` records (false, false)
 at all three background assignments. The four override compile probes also have oracle goldens.
 
-The additional public probes `opaque_assignment_with_background`, `opaque_layer_assignment` and
-`opaque_layer_assignment_with_background` record the view and layer opacity after explicit assignments
-with existing backgrounds and after direct layer assignments. These interactions await oracle observation.
+`opaque_assignment_with_background` records (true, false), (false, false), and (true, false)
+for the initial value and the false and true view assignments, with either a solid or a translucent
+background. `opaque_layer_assignment` records (true, false) after setting the layer to false,
+then (false, true) after setting the view to false and the layer to true.
+`opaque_layer_assignment_with_background` records (true, true) and (true, false) after assigning
+true and false directly to the layer with a translucent background.
+The model stores the view hint independently. Assigning the view hint or background updates the
+layer's hint to true only when the view is opaque and the background is nil. A direct layer
+assignment changes only the layer's own hint.
 
 ## Ended the process
 
