@@ -1,10 +1,13 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftData/FirstAppInventory
 
-The public compile witnesses have successful oracle goldens. This area is currently judged
-on the Linux host, where the filtered build reports `no such module 'SwiftData'`. These 27 probes wait for
-harness/first-app-modules, SwiftData/FirstAppDeclarations and SwiftData/Macros.
-They remain public, with their original goldens, and are not skipped. The report records
+All 48 public compile witnesses have successful oracle goldens. The filtered Linux run
+reports 48 FAIL with build errors (`no such module 'SwiftData'`). The SwiftData module source
+also has no SwiftData declarations yet. All of these probes wait for the module to resolve
+in the filtered build and for `SwiftData/FirstAppDeclarations`. Probes using model or actor
+macros also wait for `SwiftData/Macros`, and those using `@Query` need its expansion from
+`SwiftData/Query`.
+They remain public, with their oracle goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
 
 Probe IDs below are relative to this area.
@@ -36,6 +39,30 @@ Probe IDs below are relative to this area.
 - `compile_ownership_type_Query`
 - `compile_ownership_type_Schema_Version`
 - `compile_ownership_type_Schema`
+
+## Additional signature witnesses
+
+- `compile_DataStoreConfiguration_name` — configuration protocol and its `name` requirement.
+- `compile_FetchDescriptor_init_arguments` — descriptor initializer and model macro.
+- `compile_ModelConfiguration_init_arguments` — configuration initializer and its argument types.
+- `compile_ModelContainer_configurations` — container and configuration declarations.
+- `compile_ModelContainer_init_dataStoreConfigurations` — container initializer and configuration protocol.
+- `compile_ModelContainer_init_migrationPlan` — container initializer and migration plan protocol.
+- `compile_ModelContainer_mainContext` — container and context declarations.
+- `compile_ModelContext_fetch` — context, descriptor and model macro.
+- `compile_ModelContext_insert` — context and model macro.
+- `compile_ModelContext_transaction` — context transaction declaration.
+- `compile_Query_init_transaction` — query initializer and model macro.
+- `compile_Schema_Attribute_Option_unique` — schema attribute option declaration.
+- `compile_Schema_Version_init` — schema version initializer.
+- `compile_Schema_init_types` — schema initializer and its argument types.
+- `compile_conformances_FirstApp` — configuration and query conformances, and model macro.
+- `compile_default_argument_values` — schema delete rule and configuration option declarations.
+- `compile_macro_Attribute_arguments` — model and attribute macros and their argument declarations.
+- `compile_macro_Query` — model and query macros and query type declaration.
+- `compile_macro_Relationship_arguments` — model and relationship macros and their argument declarations.
+- `compile_type_ModelActor` — model actor protocol declaration.
+- `compile_types_named_in_declarations` — schema and configuration nested types and store protocols.
 
 ## Undocumented member
 
