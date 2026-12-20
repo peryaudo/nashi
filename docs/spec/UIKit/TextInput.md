@@ -151,6 +151,16 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 
 ## Unspecified
 
+- Follow-up to U5: whether moving a focused view to an already occupied window changes either responder's focus
+  or asks either to resign. `focus_move_to_occupied_window` records both acquisition results, both flags before
+  and after the move, and each responder's resignation calls and eligibility queries.
+- Follow-up to U7: whether pre-existing text is edited from its beginning or end after focusing, and whether
+  assignment during focus changes that position. `key_input_assigned_before_focus` and
+  `key_input_assigned_during_focus` record the field's text before insertion and after insertion and successive
+  deletions, including a deletion beyond the inserted characters.
+- Follow-up to U11: `focus_field_delegate_queries` records the delegate's begin-editing call count for a direct
+  eligibility query, successful acquisition, repeat acquisition and refused acquisition, with the results and
+  focus flags. These follow-up probes await the oracle.
 - U10: editing events, notifications and change delegate calls during insertion and deletion. Count each for a focused and detached field. Editing interaction remains in the gaps file.
 - U12: automatic focus on a real tap and its callback phase requires injected oracle touch delivery.
 
@@ -159,8 +169,7 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 - Disabling a focused field, or changing the enabled state of a control during a touch. Record focus, resignation calls and control events. The target stores the enabled state and consults it during field acquisition.
 
 - A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query and checks window ownership before installing focus.
-- Moving a focused view to a window already containing a first responder. Record both flags and resignation calls. The target retains the previous focus ownership when the new window already has an incumbent.
-- Insertion and deletion after assigning text while focused, or inserting strings that join grapheme clusters at the insertion boundary. Record the resulting strings and cursor-relative edits. The target tracks the insertion position in grapheme clusters and places it at the end on assignment while focused.
+- Inserting strings that join grapheme clusters at the insertion boundary. Record the resulting strings and cursor-relative edits. The target tracks the insertion position in grapheme clusters.
 - Assignment and insertion of other Unicode newline characters and CRLF as text. Record scalar values; the target replaces each newline cluster with a space.
 
 - Typing through the system keyboard or a hardware keyboard into a focused field; the own-source scenario of
