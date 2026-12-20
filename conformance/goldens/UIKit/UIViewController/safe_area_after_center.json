@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIViewController/safe_area_after_center",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "setterCallbacks",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [
+        [22.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterRead",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "layoutCallbacks",
+      "kind": "value",
+      "value": ["nestedView"]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": [
+        [22.0, 0.0, 0.0, 0.0],
+        [12.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterLayoutRead",
+      "kind": "value",
+      "value": ["nestedView"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e79c912875d72add59b5f80a95f38f37b5d44f41b3fa05099ba092485a5be531"
+}

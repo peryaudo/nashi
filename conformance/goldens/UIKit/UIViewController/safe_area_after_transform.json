@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIViewController/safe_area_after_transform",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "setterCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterRead",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layoutCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterLayoutRead",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed6ad91ed4a37d244bfe2a99d7dd13466c061c18c7c4c6cc0f8f60ce5251469e"
+}

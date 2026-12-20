@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIViewController/safe_area_after_bounds",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "setterCallbacks",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [
+        [52.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterRead",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "layoutCallbacks",
+      "kind": "value",
+      "value": ["nestedView"]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": [
+        [52.0, 0.0, 0.0, 0.0],
+        [52.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterLayoutRead",
+      "kind": "value",
+      "value": ["nestedView"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87216c810766e864026b8cbc69e53a29bfa005780e69329d288b96ca7418c96"
+}

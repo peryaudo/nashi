@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIViewController/safe_area_after_anchor_point",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "setterCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterRead",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layoutCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterLayoutRead",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fe9b2b2d2503c6edbda25784097955e3419bd6c84b54e1500a77a0b0b03f867"
+}

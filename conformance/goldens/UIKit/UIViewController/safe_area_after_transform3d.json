@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIViewController/safe_area_after_transform3d",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "setterCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterRead",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layoutCallbacks",
+      "kind": "value",
+      "value": ["rootView", "controller", "nestedView"]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": [
+        [12.0, 0.0, 0.0, 0.0],
+        [2.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterLayoutRead",
+      "kind": "value",
+      "value": ["rootView", "controller", "nestedView"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "315e20ed6bb45763e823f63bc51af1f3e54963d7b5b7d2b540411983b68c3e7f"
+}
