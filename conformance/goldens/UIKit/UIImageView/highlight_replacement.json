@@ -1,0 +1,110 @@
+{
+  "probe": "UIKit/UIImageView/highlight_replacement",
+  "records": [
+    {
+      "key": "initial_immediate",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "initial_display",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "initial_pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "replaced_immediate",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "replaced_display",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "replaced_pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "repeatedAfterReplacement_immediate",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "repeatedAfterReplacement_display",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "repeatedAfterReplacement_pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "cleared_immediate",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "cleared_display",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "cleared_pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "repeatedAfterClearing_immediate",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "repeatedAfterClearing_display",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "repeatedAfterClearing_pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "unhighlighted_immediate",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "unhighlighted_display",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "unhighlighted_pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06950b18921bc987be62f65bbbbd169918ec01425fe9d7f97ebffd76e75867dd"
+}
