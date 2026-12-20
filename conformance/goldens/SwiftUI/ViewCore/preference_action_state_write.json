@@ -1,0 +1,116 @@
+{
+  "probe": "SwiftUI/ViewCore/preference_action_state_write",
+  "records": [
+    {
+      "key": "attachInner",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachOuter",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachBodyValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachBodyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "layoutInner",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "layoutOuter",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "layoutBodyValues",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "layoutBodyCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "turnInner",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "turnOuter",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "turnBodyValues",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "turnBodyCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateInner",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "lateOuter",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "lateBodyValues",
+      "kind": "value",
+      "value": [1, 7]
+    },
+    {
+      "key": "lateBodyCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "finalValue",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb0a750ec514a96a814b048d9d0a78b0a75ce3f0ba8714be460927a48d909a1c"
+}
