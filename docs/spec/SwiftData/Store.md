@@ -1163,5 +1163,31 @@ replacement instance and about other pending fetch paths:
   predicate traverses both relationships to compare the target's code. Its
   reference variant records both held and fetched owner and target identity.
 
-The preceding separate reference cases keep potentially terminating reads
-out of the fetch and identity cases. Oracle answers are pending.
+The rollback identity golden records a different fetched owner identifier
+from the pre-rollback owner. The fetched instance is attached to the context,
+is absent from its inserted models, and the context has no changes. The
+refetch golden records an empty fresh-context fetch and an empty second fetch
+in the saving context. The save golden records a successful later save and
+empty subsequent fetches in both contexts.
+
+The saved-owner and predicate-traversal goldens return the held owners or
+root models with the references intact. The saved-owner predicate matches code
+10 and the traversal predicate matches the root with code 20. In both cases
+the held reference has the duplicate's identifier.
+
+### Ended the process
+
+The original `unique_duplicate_pending_required_after_rollback_reference`
+case attempted to read the required `Owner.target` relationship and its
+identifier after the owner's failed save with error 1570, rollback, and a
+sorted fetch returning a different owner instance. The oracle reported a
+missing relationship fault and terminated with an unexpected-type error.
+The successful identity case bounds the operation immediately before the
+reference read. Reading the required target requires a valid backing
+reference; the terminating diagnostic does not establish a target value.
+The repaired probe stops before the relationship read and asks whether the
+fetched owner is registered by its identifier. The new
+`unique_duplicate_saved_owner_after_rollback` case bounds the input by saving
+an owner with a surviving target before changing its reference to the
+merged duplicate, attempting save and rolling back, then reading the restored
+reference. The new and repaired cases await oracle results.

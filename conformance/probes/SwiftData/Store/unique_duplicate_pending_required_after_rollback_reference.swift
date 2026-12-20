@@ -62,8 +62,10 @@ func probe_SwiftData_Store_unique_duplicate_pending_required_after_rollback_refe
         r.record("fetchedAttached", owners.map { $0.modelContext === context })
         r.record("fetchedPending", owners.map { fetched in context.insertedModelsArray.contains { $0 === fetched } })
         r.record("contextChanged", context.hasChanges)
-        r.record("fetchedReference", owners.map { [$0.target === original, $0.target === incoming] })
-        r.record("fetchedTargetID", owners.map { [$0.target.persistentModelID == originalID, $0.target.persistentModelID == incomingID] })
+        r.record("registeredFetched", owners.map { fetched in
+            let registered: Owner? = context.registeredModel(for: fetched.persistentModelID)
+            return registered === fetched
+        })
     } catch {
         r.record("setupErrorType", String(describing: type(of: error)))
         r.record("setupErrorDomain", (error as NSError).domain)
