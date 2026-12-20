@@ -251,43 +251,27 @@ fi
     def test_committed_recording_is_accepted_for_launch_replay(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
         app = ROOT / first_app_trees.APP
-        manifest = (app / "scenario.json").read_bytes()
+        manifest = json.loads((app / "scenario.json").read_bytes())
         report = json.loads((app / "recorded-trees.json").read_bytes())
-        # Until the full live recording exists, the previous launch-only recording
-        # remains committed and must still be rejected as stale by the replay tool.
-        previous_launch = "4b600b5c625098cb6d4ebcd720eb4d7202e126105d5012a22ab519f6d31af0c5"
-        pending = report["scenario_sha256"] == previous_launch
-        self.assertIn(report["scenario_sha256"], [previous_launch, app_scenario.run.sha256(manifest)])
-        expected_ids = ["launch"] if pending else [step["id"] for step in json.loads(manifest)["steps"]]
-        self.assertEqual([step["id"] for step in report["steps"]], expected_ids)
-        with tempfile.TemporaryDirectory() as scratch:
-            root = Path(scratch)
-            fixture = root / first_app_trees.APP
-            replay_fixture(fixture)
-            (root / "oracle").mkdir()
-            shutil.copy2(ROOT / "oracle/ORACLE_ENV.json", root / "oracle/ORACLE_ENV.json")
-            for checkout, candidate, stale in ((root, fixture, False), (ROOT, app, pending)):
-                with self.subTest(app=candidate):
-                    source = candidate / "src"
+        self.assertEqual([step["id"] for step in report["steps"]],
+                         [step["id"] for step in manifest["steps"]])
+        source = app / "src"
 
-                    def directory(path):
-                        # The pinned app clone is unnecessary for recording validation.
-                        if path == source:
-                            return path
-                        return runner["directory"](path)
+        def directory(path):
+            # The pinned app clone is unnecessary for recording validation.
+            if path == source:
+                return path
+            return runner["directory"](path)
 
-                    with patch.dict(runner["main"].__globals__, {"ROOT": checkout, "directory": directory}), \
-                            patch.object(sys, "argv", ["app-scenario", candidate.name, "--steps", "0"]), \
-                            patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 37, "")) as build, \
-                            redirect_stderr(io.StringIO()) as error:
-                        self.assertEqual(runner["main"](), 1)
-                    expected_error = (f"app-scenario: {candidate / 'recorded-trees.json'}: invalid or stale scenario recording\n"
-                                      if stale else "app-scenario: nashi build failed (exit 37)\n")
-                    self.assertEqual(error.getvalue(), expected_error)
-                    self.assertEqual(build.call_args_list, [] if stale else [
-                        unittest.mock.call([str(ROOT / "nashi"), "build", str(source)],
-                                           cwd=unittest.mock.ANY, env=None, stdout=subprocess.PIPE,
-                                           text=True, timeout=180)])
+        with patch.dict(runner["main"].__globals__, {"directory": directory}), \
+                patch.object(sys, "argv", ["app-scenario", app.name, "--steps", "0"]), \
+                patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 37, "")) as build, \
+                redirect_stderr(io.StringIO()) as error:
+            self.assertEqual(runner["main"](), 1)
+        self.assertEqual(error.getvalue(), "app-scenario: nashi build failed (exit 37)\n")
+        build.assert_called_once_with([str(ROOT / "nashi"), "build", str(source)],
+                                      cwd=unittest.mock.ANY, env=None, stdout=subprocess.PIPE,
+                                      text=True, timeout=180)
 
     def test_fixture_replay_uses_ignored_directory(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
