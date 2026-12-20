@@ -302,3 +302,25 @@ cases. No claim about their answers is made here.
 Further public cases cover configurations with partitioned schemas and duplicate
 names, nil and string sort keys, uniqueness across contexts and on property
 mutation, an inferred inverse, a read-only save and a nested transaction.
+
+## Oracle repair
+
+The oracle compiler rejects `ModelContext.debugDescription` as a member of
+`ModelContext`. Its inventory entry and compile reference were removed. The
+model macro requires the qualified enum case `Choice.second` in a property
+initializer, as reported by the compiler.
+
+When two models with the same unique value are inserted before a shared save,
+the oracle's three runs did not agree on which value survived. The original
+case was quarantined and discarded. A replacement observes the unique keys
+and whether each survivor carries one of the inserted values.
+
+### Ended the process
+
+`fetch_window` called `ModelContext.fetchCount(_:)` on a context holding five
+saved rows, with no pending changes, a sorted `FetchDescriptor<Row>`,
+`fetchLimit = 0` and a positive offset. The oracle reported that the count
+request requires a limit when an offset is present, then ended the process.
+For counting, avoid a positive offset without a positive limit. The repaired
+probe records the fetch window at these inputs, and counts at zero offset or
+with positive limits (including the nearest offset of one).

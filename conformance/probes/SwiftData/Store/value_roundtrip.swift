@@ -24,7 +24,7 @@ private final class Values {
     var decimal: Decimal = Decimal(123)
     var numbers: [String] = ["", "a"]
     var payload: Payload = Payload(count: 3, text: "test")
-    var choice: Choice = .second
+    var choice: Choice = Choice.second
     var optional: String?
     init() {}
 }

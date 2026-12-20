@@ -5063,24 +5063,6 @@
       "compileProbe": "SwiftData/Store/compile_context_descriptor"
     },
     {
-      "name": "ModelContext.debugDescription",
-      "kind": "property",
-      "declaration": "var debugDescription: String { get }",
-      "availability": {
-        "iOS": "17.0",
-        "iPadOS": "17.0",
-        "macCatalyst": "17.0",
-        "macOS": "14.0",
-        "tvOS": "17.0",
-        "visionOS": "1.0",
-        "watchOS": "10.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftdata/modelcontext/debugdescription",
-      "area": "SwiftData/Store",
-      "compileProbe": "SwiftData/Store/compile_context_descriptor"
-    },
-    {
       "name": "ModelContext.author",
       "kind": "property",
       "declaration": "var author: String? { get set }",

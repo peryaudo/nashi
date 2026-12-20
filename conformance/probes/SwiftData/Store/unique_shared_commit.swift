@@ -14,20 +14,21 @@ private final class Row {
 }
 
 @MainActor
-func probe_SwiftData_Store_unique_same_save(_ r: Recorder) {
+func probe_SwiftData_Store_unique_shared_commit(_ r: Recorder) {
     do {
         let schema = Schema([Row.self])
-        let config = ModelConfiguration("unique_same_save", schema: schema, isStoredInMemoryOnly: true)
+        let config = ModelConfiguration("unique_shared_commit", schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [config])
         let context = ModelContext(container)
-        context.autosaveEnabled = false
         for (code, left, right) in [(1, "A", "B"), (2, "B", "A")] {
             context.insert(Row(code, left))
             context.insert(Row(code, right))
         }
         try context.save()
-        let rows = try context.fetch(FetchDescriptor<Row>(sortBy: [SortDescriptor(\Row.number)]))
-        r.record("values", rows.map { $0.label })
+        let reader = ModelContext(container)
+        let rows = try reader.fetch(FetchDescriptor<Row>(sortBy: [SortDescriptor(\Row.number)]))
+        r.record("codes", rows.map { $0.number })
+        r.record("validValues", rows.allSatisfy { ["A", "B"].contains($0.label) })
     } catch {
         r.record("error", String(describing: type(of: error)))
     }

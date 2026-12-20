@@ -33,7 +33,9 @@ func probe_SwiftData_Store_fetch_window(_ r: Recorder) {
                 descriptor.fetchOffset = offset
                 let key = String(limit) + "." + String(offset)
                 r.record(key + ".labels", try context.fetch(descriptor).map { $0.label })
-                r.record(key + ".count", try context.fetchCount(descriptor))
+                if limit > 0 || offset == 0 {
+                    r.record(key + ".count", try context.fetchCount(descriptor))
+                }
             }
         }
     } catch {

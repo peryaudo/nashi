@@ -32,7 +32,6 @@ func probe_SwiftData_Store_compile_context_descriptor(_ r: Recorder) {
         context.undoManager = nil
         _ = ModelContext.willSave
         _ = ModelContext.didSave
-        _ = context.debugDescription
         context.author = nil
         _ = context.editingState
         var d = descriptor

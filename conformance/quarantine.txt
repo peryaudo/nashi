@@ -1,2 +1,1 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
-SwiftData/Store/unique_same_save oracle: 3 runs did not agree
