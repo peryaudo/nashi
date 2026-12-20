@@ -264,6 +264,9 @@ no late evaluation was recorded in these probes.
   holds a closure, and one that holds a reference.
   Compare a stored callback passed unchanged, a captureless closure literal, and a closure capturing the changed parent value
   (`child_closure_stable_inputs`).
+  Test optional callbacks passed unchanged or nil, transitioning between nil and non-nil and changing a capture
+  (`child_optional_closure_inputs`). Compare a stored getter/setter binding passed unchanged with a binding reconstructed during each parent evaluation
+  (`child_stored_binding_inputs`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
   after an unrelated parent state change and after a change to the underlying state.
   Compare an Equatable stored input with custom equality that ignores one field, and an Equatable child view
@@ -301,6 +304,9 @@ no late evaluation was recorded in these probes.
   (`container_stored_environment_content`). Record the wrapper, modifier, container and child body counts and frames after each step.
   With the same environment override throughout, compare containers storing readers and plain children without environment properties
   across the first and subsequent unrelated parent updates (`container_equal_environment_children`).
+  Compare containers storing a collection with equal data, a fixed identity key path and captureless content, and a view modified by a captureless
+  environment transform across unrelated parent updates (`container_stored_collection_transform`). Compare stored modifier inputs with custom
+  equality by changing the ignored field twice before the compared field (`modifier_custom_equality_payload`).
 - S11. The number, frames and background of the UIKit views under the hosting view for `EmptyView`, `Color.red` and two colors.
 
 ### State and bindings
@@ -324,6 +330,9 @@ no late evaluation was recorded in these probes.
   In a GeometryReader closure that reads an environment value only above a width threshold, change the value
   below that threshold, resize above it, change the value again and record owner and closure counts and shown values (V5).
 - E2. Whether setting an equal value evaluates the readers, for a type that is `Equatable` and one that is not.
+  For a closure-valued key, compare reader counts after a sibling change, repeated parent evaluations passing the same stored callback, and changed
+  captures (`environment_closure_value`). For a computed default returning a fresh class instance, compare reader counts after sibling changes
+  and unrelated parent evaluations without overriding the key (`environment_fresh_reference_default`).
   Construct an environment value with custom equality from two independent state fields, and compare changes
   to the ignored field and compared field without relying on equality of the source state itself.
 - E3. `@Environment` read on a view that is not mounted: the default or something else.
