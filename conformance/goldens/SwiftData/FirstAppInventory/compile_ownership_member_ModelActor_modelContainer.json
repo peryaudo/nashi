@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelActor_modelContainer",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc7d1e3186a637b4c83c34a52cfbe566eaf9ff50948686f5798455ef52f5e0f3"
+}
