@@ -549,6 +549,7 @@ extension Environment: MountProperty {
     fileprivate var listMeasuredFrame: CGRect?
     fileprivate var listRowVisible = false
     fileprivate var isAppearanceNode = false
+    fileprivate var keepsListConditionalSection = false
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
     var modifierContent: (any View)?
@@ -607,8 +608,16 @@ extension Environment: MountProperty {
     }
     var orderedChildren: [ViewNode] { mountedOrder.compactMap { children[$0] } }
     func finishVisits() {
-        for key in mountedOrder.reversed() where !visited.contains(key) { children[key]?.retire() }
-        children = children.filter { visited.contains($0.key) }
+        for key in mountedOrder.reversed() where !visited.contains(key) {
+            if keepsListConditionalSection {
+                children[key]?.leaveListViewport()
+            } else {
+                children[key]?.retire()
+            }
+        }
+        if !keepsListConditionalSection {
+            children = children.filter { visited.contains($0.key) }
+        }
         mountedOrder = visitOrder
     }
     fileprivate func leaveListViewport() {
@@ -683,8 +692,11 @@ extension ForEach: ContainerView where Content: View {
     @MainActor fileprivate var deferredClosureOwner: ViewNode? { closureOwner?.value }
 }
 
-@MainActor private protocol ListCollection {}
-extension ForEach: ListCollection {}
+@MainActor private protocol ListSectionView {}
+extension Section: ListSectionView {}
+
+@MainActor private protocol ListConditionalSection {}
+extension Optional: ListConditionalSection where Wrapped: ListSectionView {}
 
 @MainActor private protocol SingleListRow {}
 extension Color: SingleListRow {}
@@ -1016,6 +1028,8 @@ extension GeometryReader: LayoutView {
     private var indicatorViews: [IndicatorContainer] = []
     fileprivate var listContainers: [UIView] = []
     fileprivate var isBuildingList = false
+    fileprivate var isDiscoveringListRows = false
+    fileprivate var isMeasuringListRow = false
     fileprivate var drawingView: UIView?
     fileprivate struct TapRegion {
         let node: ObjectIdentifier
@@ -1037,7 +1051,7 @@ extension GeometryReader: LayoutView {
     private var listUpdateActions: [() -> Void] = []
     private var removalActions: [() -> Void] = []
     private var deliveryActions: [() -> Void] = []
-    fileprivate var isRendering: Bool { rendering }
+    fileprivate var isRendering: Bool { rendering && !isMeasuringListRow }
     fileprivate var updatePosition: Int { updateActions.count }
     fileprivate func takeUpdates(from position: Int) -> [() -> Void] {
         let actions = Array(updateActions[position...])
@@ -1179,6 +1193,7 @@ extension GeometryReader: LayoutView {
     fileprivate func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         node.resetVisits()
         if let container = view as? any ContainerView {
+            node.keepsListConditionalSection = isDiscoveringListRows && container is any ListConditionalSection
             if node.dirty || node.childViews == nil || node.inputRevision != revision {
                 node.dirty = false
                 node.inputRevision = revision
@@ -1199,7 +1214,7 @@ extension GeometryReader: LayoutView {
                 let position = updatePosition
                 let childNode = node.child(child.key)
                 let layout: ViewLayout
-                if isBuildingList, stackAxis.value == nil, container is any ListCollection, singleListRow(child.view) {
+                if isDiscoveringListRows, stackAxis.value == nil, !EvaluationContext.overlaysContent.value, singleListRow(child.view) {
                     let revision = node.bodyRevision
                     let deferred = ListDeferredRow(node: childNode) {
                         self.build(child.view, node: childNode, environment: environment, revision: revision)
@@ -1279,6 +1294,9 @@ extension GeometryReader: LayoutView {
             })
         }
         if let special = view as? any LayoutView {
+            let discovering = isDiscoveringListRows
+            if !(view is any ListSectionView) { isDiscoveringListRows = false }
+            defer { isDiscoveringListRows = discovering }
             var layout = special.layout(engine: self, node: node, environment: environment, revision: revision)
             if isBuildingList && layout.members == nil && layout.listEntries == nil && layout.rowIdentity == nil {
                 layout.rowIdentity = ObjectIdentifier(node)
@@ -2122,8 +2140,16 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let headerNode = node.child(0)
         let header: ViewLayout
-        if engine.isBuildingList, let tuple = self.header as? any ListHeaderTuple, let first = tuple.firstHeader {
-            header = engine.build(first, node: headerNode, environment: environment, revision: revision)
+        if engine.isDiscoveringListRows {
+            let value: any View = (self.header as? any ListHeaderTuple)?.firstHeader ?? self.header
+            if value is EmptyView {
+                header = ViewLayout()
+            } else {
+                let deferred = ListDeferredRow(node: headerNode) {
+                    engine.build(value, node: headerNode, environment: environment, revision: revision)
+                }
+                header = ViewLayout(count: 1, rowIdentity: ObjectIdentifier(headerNode), deferredRow: deferred)
+            }
         } else {
             header = engine.build(self.header, node: headerNode, environment: environment, revision: revision)
         }
@@ -2151,8 +2177,10 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var hasLaidOut = false
     var updating = false
     var indicatorFrame: CGRect?
+    var usesScreenIndicatorClearance = false
     var preferenceOrder: [ObjectIdentifier] = []
     var mountedRowOrder: [ObjectIdentifier] = []
+    var backingFrames: [ObjectIdentifier: CGRect] = [:]
     var dataRowOrder: [ObjectIdentifier] = []
     var dataRowFrames: [ObjectIdentifier: CGRect] = [:]
     var visibleRowIDs: Set<ObjectIdentifier> = []
@@ -2180,7 +2208,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var indicatorBottomExclusion: CGFloat {
         // The screen's lower scroll-indicator exclusion is 62 points, including
         // the safe-area inset of 34 points. UIKit/UIScrollView memo S23.
-        insets.bottom > 0 ? insets.bottom + 28 : 0
+        insets.bottom + (insets.bottom > 0 && usesScreenIndicatorClearance ? 28 : 0)
     }
 
     fileprivate func updateIndicator(for offset: CGPoint) {
@@ -2223,8 +2251,11 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let updatePosition = engine.updatePosition
         let prior = engine.isBuildingList
+        let discovering = engine.isDiscoveringListRows
         engine.isBuildingList = true
+        engine.isDiscoveringListRows = true
         let content = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        engine.isDiscoveringListRows = discovering
         engine.isBuildingList = prior
         engine.appendListUpdates(engine.takeUpdates(from: updatePosition))
         let grouped = environment[GroupedListKey.self]
@@ -2248,6 +2279,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             wrapper.addSubview(scroll)
             scroll.frame = wrapper.bounds
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
+            scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX
             if scroll.hasLaidOut {
                 let maximum = max(-top, scroll.contentSize.height - viewport.height + bottom)
                 scroll.contentOffset = CGPoint(x: 0, y: min(maximum, max(-top, scroll.contentOffset.y)))
@@ -2255,6 +2287,12 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
 
             let scale = UIScreen.main.scale
             func ceilPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
+            func alignPixel(_ value: CGFloat) -> CGFloat { (value * scale).rounded() / scale }
+            @MainActor func contentSize(_ layout: ViewLayout, proposal: CGSize) -> CGSize {
+                let offered = layout.size(proposal)
+                let intrinsic = layout.size(CGSize(width: proposal.width, height: CGFloat.nan))
+                return intrinsic.height > offered.height ? intrinsic : offered
+            }
             let margin: CGFloat = grouped ? 0 : 16
             let leading = margin + 16
             let width = max(0, viewport.width - 2 * leading)
@@ -2289,17 +2327,21 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 flush()
             }
             collect(content.rows)
-            // A new, unmeasured row above the viewport starts with the minimum
-            // height estimate. Adjust for the previous measurement at its slot.
+            // An unmeasured insertion above the viewport uses the minimum
+            // estimate rather than the measured height at its leading visible row.
             let dataRows = sections.flatMap(\.rows)
             let previousIDs = Set(scroll.dataRowOrder)
+            let firstVisible = scroll.dataRowOrder.first {
+                guard let frame = scroll.dataRowFrames[$0] else { return false }
+                return frame.maxY > scroll.contentOffset.y
+            }.flatMap { scroll.dataRowFrames[$0] }
             var estimateAdjustment: CGFloat = 0
             for (index, row) in dataRows.enumerated() {
                 guard let id = row.rowIdentity, row.deferredRow != nil,
                       !previousIDs.contains(id), index < scroll.dataRowOrder.count,
                       let oldFrame = scroll.dataRowFrames[scroll.dataRowOrder[index]],
                       oldFrame.maxY <= scroll.contentOffset.y else { continue }
-                estimateAdjustment += 52 - oldFrame.height
+                estimateAdjustment += 52 - (firstVisible?.height ?? oldFrame.height)
             }
             if estimateAdjustment != 0 {
                 scroll.contentOffset.y += estimateAdjustment
@@ -2314,17 +2356,50 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let viewportEnd = offset + viewport.height
             var deferredUpdates: [[() -> Void]] = []
             var y: CGFloat = 0
+            var headerGrowth: CGFloat = 0
             for (index, section) in sections.enumerated() {
-                if index > 0 && section.header != nil { y += ceilPixel(17.5) }
-                starts.append(y)
-                if let header = section.header {
-                    let size = header.size(CGSize(width: width, height: 8))
-                    let height = ceilPixel(max(28, size.height + 20))
-                    let frame = CGRect(x: margin, y: y, width: max(0, viewport.width - 2 * margin), height: height)
-                    headers.append(ListCell(layout: header, frame: frame, content: CGRect(x: leading, y: y + (height - size.height)/2, width: size.width, height: size.height)))
-                    y += height
+                var sectionHeaderGrowth: CGFloat = 0
+                if index > 0 && section.header != nil { y += 17.5 }
+                starts.append(alignPixel(y))
+                if var header = section.header {
+                    let proposal = CGSize(width: width, height: 8)
+                    var size: CGSize
+                    if let deferred = header.deferredRow {
+                        let headerNode = deferred.node
+                        let estimate = headerNode.listMeasuredSize ?? .zero
+                        let estimatedHeight = headerNode.listMeasuredSize == nil ? ceilPixel(17.5) : ceilPixel(max(28, estimate.height + 20))
+                        if y < viewportEnd && y + estimatedHeight > offset {
+                            let position = engine.updatePosition
+                            let prior = engine.isBuildingList
+                            engine.isBuildingList = true
+                            header = deferred.build()
+                            engine.isBuildingList = prior
+                            header.rowIdentity = section.header?.rowIdentity
+                            deferredUpdates.append(engine.takeUpdates(from: position))
+                            size = contentSize(header, proposal: proposal)
+                            if headerNode.listMeasuredSize == nil {
+                                sectionHeaderGrowth = max(0, ceilPixel(max(28, size.height + 20)) - estimatedHeight)
+                                headerGrowth += sectionHeaderGrowth
+                            }
+                            headerNode.listMeasuredSize = size
+                        } else {
+                            size = estimate
+                        }
+                        if header.deferredRow != nil {
+                            y += estimatedHeight
+                        }
+                    } else {
+                        size = contentSize(header, proposal: proposal)
+                    }
+                    if header.deferredRow == nil {
+                        let height = ceilPixel(max(28, size.height + 20))
+                        let alignedY = alignPixel(y)
+                        let frame = CGRect(x: margin, y: alignedY, width: max(0, viewport.width - 2 * margin), height: height)
+                        headers.append(ListCell(layout: header, frame: frame, content: CGRect(x: leading, y: alignedY + (height - size.height)/2, width: size.width, height: size.height)))
+                        y += height
+                    }
                 } else { y += 35 }
-                if grouped && !section.rows.isEmpty { lines.append(CGRect(x: 0, y: y, width: viewport.width, height: 1)) }
+                if grouped && !section.rows.isEmpty { lines.append(CGRect(x: 0, y: alignPixel(y), width: viewport.width, height: 1)) }
                 for (rowIndex, entry) in section.rows.enumerated() {
                     let proposal = CGSize(width: width, height: 22)
                     var row = entry
@@ -2341,32 +2416,48 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                             engine.isBuildingList = prior
                             row.rowIdentity = entry.rowIdentity
                             deferredUpdates.append(engine.takeUpdates(from: position))
-                            size = row.size(proposal)
+                            size = contentSize(row, proposal: proposal)
                             rowNode.listMeasuredSize = size
                             rowNode.listRowVisible = true
                         } else {
                             if rowNode.listRowVisible { rowNode.leaveListViewport() }
                             rowNode.listRowVisible = false
-                            size = estimate
+                            if rowNode.listMeasuredSize == nil && y >= viewportEnd && y - headerGrowth < viewportEnd {
+                                let prior = engine.isBuildingList
+                                engine.isBuildingList = true
+                                engine.isMeasuringListRow = true
+                                size = contentSize(deferred.build(), proposal: proposal)
+                                engine.isMeasuringListRow = false
+                                engine.isBuildingList = prior
+                                rowNode.listMeasuredSize = size
+                                // The prefetched backing keeps its estimated geometry
+                                // until it is laid out in the visible viewport.
+                                let growth = scroll.hasLaidOut ? headerGrowth : sectionHeaderGrowth
+                                rowNode.listMeasuredFrame = CGRect(x: margin, y: alignPixel(y - growth),
+                                    width: max(0, viewport.width - 2 * margin), height: estimatedHeight)
+                            } else {
+                                size = estimate
+                            }
                         }
                     } else {
-                        size = row.size(proposal)
+                        size = contentSize(row, proposal: proposal)
                     }
                     let height = ceilPixel(max(52, size.height + 30))
-                    let frame = CGRect(x: margin, y: y, width: max(0, viewport.width - 2 * margin), height: height)
+                    let alignedY = alignPixel(y)
+                    let frame = CGRect(x: margin, y: alignedY, width: max(0, viewport.width - 2 * margin), height: height)
                     let x = leading + min(0, (width - size.width)/2)
                     if let id = entry.rowIdentity { dataFrames[id] = frame }
                     if row.deferredRow == nil {
                         entry.deferredRow?.node.listMeasuredFrame = frame
-                        rows.append(ListCell(layout: row, frame: frame, content: CGRect(x: x, y: y + (height - size.height)/2, width: size.width, height: size.height)))
+                        rows.append(ListCell(layout: row, frame: frame, content: CGRect(x: x, y: alignedY + (height - size.height)/2, width: size.width, height: size.height)))
                     } else if let cached = row.deferredRow?.node.listMeasuredFrame {
                         rows.append(ListCell(layout: row, frame: cached, content: .zero))
                     }
                     y += height
                     if rowIndex < section.rows.count - 1 {
-                        lines.append(CGRect(x: leading, y: y - 1, width: width, height: 1))
+                        lines.append(CGRect(x: leading, y: alignPixel(y) - 1, width: width, height: 1))
                     } else if grouped {
-                        lines.append(CGRect(x: 0, y: y - 1, width: viewport.width, height: 1))
+                        lines.append(CGRect(x: 0, y: alignPixel(y) - 1, width: viewport.width, height: 1))
                     }
                 }
             }
@@ -2406,7 +2497,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 }
                 let body = decoration(container.bounds, on: container)
                 let drawing = decoration(body.bounds, on: body)
-                guard cell.frame.intersects(visible), cell.layout.deferredRow == nil else { return }
+                guard cell.layout.count > 0, cell.frame.intersects(visible), cell.layout.deferredRow == nil else { return }
                 let previousDrawingView = engine.drawingView
                 engine.drawingView = drawing
                 defer { engine.drawingView = previousDrawingView }
@@ -2419,12 +2510,26 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                     merge(&preferences, values)
                 }
             }
+            let activeIDs = Set(rows.compactMap { $0.layout.rowIdentity })
+            let dataIDs = Set(scroll.dataRowOrder)
+            let removed = scroll.mountedRowOrder.filter { !dataIDs.contains($0) && !activeIDs.contains($0) }
+            let newBackings = activeIDs.subtracting(scroll.mountedRowOrder).count
+            for id in removed.prefix(newBackings) { scroll.backingFrames.removeValue(forKey: id) }
+            for id in removed.dropFirst(newBackings) {
+                if let frame = scroll.backingFrames[id] {
+                    rows.append(ListCell(layout: ViewLayout(rowIdentity: id), frame: frame, content: .zero))
+                }
+            }
+            for row in rows {
+                if let id = row.layout.rowIdentity { scroll.backingFrames[id] = row.frame }
+            }
             let ids = rows.compactMap { $0.layout.rowIdentity }
             let idSet = Set(ids)
-            let visibleIDs = Set(rows.filter { $0.layout.deferredRow == nil && $0.frame.intersects(visible) }.compactMap { $0.layout.rowIdentity })
+            let visibleIDs = Set(rows.filter { $0.layout.count > 0 && $0.layout.deferredRow == nil && $0.frame.intersects(visible) }.compactMap { $0.layout.rowIdentity })
             let newlyVisible = visibleIDs.subtracting(scroll.visibleRowIDs)
             let scrolled = scroll.scrollRevision != scroll.renderedScrollRevision
-            let retained = scroll.mountedRowOrder.filter { idSet.contains($0) && !(scrolled && newlyVisible.contains($0)) }
+            let reattaching = scrolled && scroll.visibleRowIDs.isDisjoint(with: visibleIDs)
+            let retained = scroll.mountedRowOrder.filter { idSet.contains($0) && !(reattaching && newlyVisible.contains($0)) }
             let retainedSet = Set(retained)
             let rowOrder = retained + ids.filter { !retainedSet.contains($0) }
             scroll.mountedRowOrder = rowOrder

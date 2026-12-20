@@ -42,20 +42,23 @@ These get at most the probes that the first review round holds, and those may fa
 - Feedback that does not come to rest: a row whose height follows its own measured frame, data that grow when the last row appears.
 - Non-finite and degenerate input: two elements with one id, a range with a changing count in `List(_:rowContent:)` for a range, rows of zero, negative or infinite height, a list in a frame of zero size.
 
-## Public probe results awaiting further observations
+## Remaining public probes after the second review
 
-The target build succeeded without errors or warnings. The public List judge reported 51/56 PASS. No List probe was on the passing list before this item. The following probes remain unskipped.
+The target build succeeded without errors or warnings. The final public List judge reported 58/62 PASS. The four remaining failures concern the backing views retained or reused after scrolling. The body counts, frame preferences, and scroll geometry agree in all four. No List probe was on the passing list before this item.
 
 | Public probe | Oracle and target result |
 |---|---|
-| `list_sibling` | The oracle records the sibling/list layout. The target cannot compile the probe because `Color.blue` is undeclared. The setup can use a color constructed from `UIColor` or an existing SwiftUI color. |
-| `value_without_height_change` | The oracle records the row counts and frames after toggling the value. The target cannot compile the probe because `Color.blue` is undeclared. Two distinct declared colors can serve the same purpose. |
-| `removal` | After the 0.08-second wait, the oracle snapshot contains three public row backing views and the indicator thumb, including the removed row at its old frame. The target contains the two remaining row backing views and the indicator thumb. |
-| `section_updates` | On hiding the second section, the oracle snapshot has three public UIViews and the target has two. On showing the section again, the oracle's counts of the row and header of that section remain one, while the target's become two. |
-| `scroll_rows` | The oracle retains a backing view at global y = 245 after the return to the start, alongside the newly attached rows. The target retains the unused backing at y = 911. The counts, preferences, content frames and scroll geometry agree. |
+| `scroll_generated_headers` | After returning to the initial offset, the oracle's first retained public backing has global y = 186 and height 74. The target retains the prefetched backing at y = 880.666667 and height 52. The initial and outward snapshots agree. |
+| `scroll_round_trips` | The short excursion and return agree. The oracle's later snapshots are consistent with reuse of previously mounted backing views, while the target keeps the individually cached backing frames and reattaches visible identities. The judge reports unequal public UIView sequences in steps 2 through 5. |
+| `scroll_rows` | After returning to the start the oracle retains a backing at global y = 245 alongside the newly attached rows. The target retains the unused backing at y = 911. |
+| `scroll_static_rows` | After returning to the start the oracle retains the backing at y = 837 at the front of its sequence, followed by the distant rows and the reattached initial rows. The target starts the sequence at y = 1015. |
 
-For removal and conditional section changes, the oracle needs snapshots and counts after transition work has ended to establish the lifetime of cached backing views. For the scrolling round trip, the selection and order of unused reusable backing views need repeated observations.
+The probes remain public and unskipped. Exact reuse order and the selection of unused backing views remain open in the closed review set. The target retains measured row heights and row-local state separately from the backing views; an unmeasured row starts with a 52-point height estimate.
 
-The collection implementation defers body evaluation for elements whose static structure gives one row, retains measured heights and local state, and estimates unmeasured rows at the minimum height. Static lists that exceed the viewport and distant headers of collection-generated sections still need demand observations. The target builds their bodies eagerly.
+The longer removal and conditional-section probes, which had failed in the first run, now pass. The target retains the removed backing for possible reuse and the evaluated conditional section while it is absent. State after the reinsertion of a conditional section was not recorded.
 
-The adjustment after insertion above the viewport models the change from the previously measured row height at the insertion position to the estimate for the new row. The uniform-height case is recorded in `insertion_above_offset`; the rule for varying heights and other positions remains to be established.
+The variable-height insertion probe now agrees using the height difference between the 52-point row estimate and the previous leading visible row. A deletion above the visible region is not covered. The long static list and collection-generated headers now defer body evaluation and the multiline Text row and header-font environment probes agree.
+
+The negative non-View Section builder diagnostic and translation of a Section title literal in the main bundle remain open, as documented in the memo.
+
+The accompanying `SwiftUI/SystemFont/list_section_titles` probe also remains failing. The explicit Text header width is 94 points on the oracle and 91.333333 on the target. The difference is recorded in [the SystemFont gaps](SystemFont.md).
