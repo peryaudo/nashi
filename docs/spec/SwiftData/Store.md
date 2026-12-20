@@ -292,13 +292,12 @@ separate and shared saves, inverse updates and default deletion, transactions an
 rollback, model identity, context visibility, the model actor and a value-kind
 round trip. Compile probes reference the current declarations, including the
 members outside the runtime implementation scope. The holdout set samples fetch
-predicates and windows, uniqueness replacement, inverse maintenance and transactions
-with other inputs. All observations await the oracle.
+predicates and windows, uniqueness replacement, inverse maintenance, transactions, model identity, rollback and pending
+changes with other inputs. All observations await the oracle.
 
-The remaining variants within U4–U12 and U15 include multi-configuration and
-invalid-schema cases, additional sort and unique-collision cases, inferred inverses,
-actor subscript runtime behavior, read-only saves, autosave timing, and additional
-value-kind boundary and optional cases. No claim about their answers is made here.
+The remaining variants within U4–U12 and U15 include invalid-schema cases, additional unique-collision cases, actor subscript
+runtime behavior, autosave timing, and additional value-kind boundary and optional
+cases. No claim about their answers is made here.
 
 Further public cases cover configurations with partitioned schemas and duplicate
 names, nil and string sort keys, uniqueness across contexts and on property
