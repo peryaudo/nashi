@@ -7,16 +7,7 @@ internal import NashiRuntime
 @MainActor
 @objc(UITapGestureRecognizer)
 open class UITapGestureRecognizer: UIGestureRecognizer {
-    open var numberOfTapsRequired: Int {
-        get { nashiUnimplemented("UITapGestureRecognizer.numberOfTapsRequired") }
-        set { nashiUnimplemented("UITapGestureRecognizer.numberOfTapsRequired") }
-    }
-    open var numberOfTouchesRequired: Int {
-        get { nashiUnimplemented("UITapGestureRecognizer.numberOfTouchesRequired") }
-        set { nashiUnimplemented("UITapGestureRecognizer.numberOfTouchesRequired") }
-    }
-    open var buttonMaskRequired: UIEvent.ButtonMask {
-        get { nashiUnimplemented("UITapGestureRecognizer.buttonMaskRequired") }
-        set { nashiUnimplemented("UITapGestureRecognizer.buttonMaskRequired") }
-    }
+    open var numberOfTapsRequired = 1
+    open var numberOfTouchesRequired = 1
+    open var buttonMaskRequired: UIEvent.ButtonMask = .primary
 }

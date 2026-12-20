@@ -9,16 +9,21 @@ internal import NashiRuntime
 @MainActor
 @objc(UIResponder)
 open class UIResponder: NSObject {
-    open var next: UIResponder? { nashiUnimplemented("UIResponder.next") }
-    open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesBegan(_:with:)") }
-    open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesMoved(_:with:)") }
-    open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesEnded(_:with:)") }
-    open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesCancelled(_:with:)") }
+    open var next: UIResponder? { nil }
+    open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesBegan(touches, with: event) } }
+    open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesMoved(touches, with: event) } }
+    open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesEnded(touches, with: event) } }
+    open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesCancelled(touches, with: event) } }
 }
 
 @MainActor
 @objc(UIView)
 open class UIView: UIResponder, @preconcurrency NSCoding {
+    internal weak var owningController: UIViewController?
+    open override var next: UIResponder? {
+        if let owningController { return owningController }
+        return superview
+    }
     private let backingLayer: CALayer
     private var ownTint: UIColor?
     private var layoutPending = true
@@ -295,10 +300,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.mask") }
         set { nashiUnimplemented("UIView.mask") }
     }
-    open var isUserInteractionEnabled: Bool {
-        get { nashiUnimplemented("UIView.isUserInteractionEnabled") }
-        set { nashiUnimplemented("UIView.isUserInteractionEnabled") }
-    }
+    open var isUserInteractionEnabled = true
     open var isMultipleTouchEnabled: Bool {
         get { nashiUnimplemented("UIView.isMultipleTouchEnabled") }
         set { nashiUnimplemented("UIView.isMultipleTouchEnabled") }
@@ -307,15 +309,39 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.isExclusiveTouch") }
         set { nashiUnimplemented("UIView.isExclusiveTouch") }
     }
-    open func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? { nashiUnimplemented("UIView.hitTest(_:with:)") }
-    open func point(inside point: CGPoint, with event: UIEvent?) -> Bool { nashiUnimplemented("UIView.point(inside:with:)") }
-    open var gestureRecognizers: [UIGestureRecognizer]? {
-        get { nashiUnimplemented("UIView.gestureRecognizers") }
-        set { nashiUnimplemented("UIView.gestureRecognizers") }
+    open func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        guard !isHidden, isUserInteractionEnabled, alpha > CGFloat(Float(0.01)), self.point(inside: point, with: event) else { return nil }
+        for child in subviews.reversed() {
+            if let hit = child.hitTest(child.convert(point, from: self), with: event) { return hit }
+        }
+        return self
     }
-    open func addGestureRecognizer(_ gestureRecognizer: UIGestureRecognizer) { nashiUnimplemented("UIView.addGestureRecognizer(_:)") }
-    open func removeGestureRecognizer(_ gestureRecognizer: UIGestureRecognizer) { nashiUnimplemented("UIView.removeGestureRecognizer(_:)") }
-    open func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { nashiUnimplemented("UIView.gestureRecognizerShouldBegin(_:)") }
+    open func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        point.x >= bounds.minX && point.x < bounds.maxX && point.y >= bounds.minY && point.y < bounds.maxY
+    }
+    private var recognizers: [UIGestureRecognizer]?
+    open var gestureRecognizers: [UIGestureRecognizer]? {
+        get { recognizers }
+        set {
+            for recognizer in recognizers ?? [] { removeGestureRecognizer(recognizer) }
+            for recognizer in newValue ?? [] where recognizer.view == nil || recognizer.view === self {
+                addGestureRecognizer(recognizer)
+            }
+        }
+    }
+    open func addGestureRecognizer(_ gestureRecognizer: UIGestureRecognizer) {
+        guard gestureRecognizer.owner !== self else { return }
+        gestureRecognizer.owner?.removeGestureRecognizer(gestureRecognizer)
+        gestureRecognizer.owner = self
+        if recognizers == nil { recognizers = [] }
+        recognizers?.append(gestureRecognizer)
+    }
+    open func removeGestureRecognizer(_ gestureRecognizer: UIGestureRecognizer) {
+        guard gestureRecognizer.owner === self else { return }
+        recognizers?.removeAll { $0 === gestureRecognizer }
+        gestureRecognizer.owner = nil
+    }
+    open func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { true }
     open func updateTraitsIfNeeded() { nashiUnimplemented("UIView.updateTraitsIfNeeded()") }
     open var preservesSuperviewLayoutMargins: Bool {
         get { nashiUnimplemented("UIView.preservesSuperviewLayoutMargins") }
@@ -608,7 +634,71 @@ open class UIWindow: UIView {
             }
         }
     }
-    open func sendEvent(_ event: UIEvent) { nashiUnimplemented("UIWindow.sendEvent(_:)") }
+    private let windowResponder = WindowResponder()
+    open override var next: UIResponder? { windowResponder }
+    open func sendEvent(_ event: UIEvent) {
+        guard let touch = event.touch else { return }
+        switch touch.phase {
+        case .began:
+            guard let hit = hitTest(touch.position, with: event) else { return }
+            touch.hitView = hit
+            var candidates: [UIGestureRecognizer] = []
+            var cursor: UIView? = hit
+            while let view = cursor {
+                candidates.append(contentsOf: view.gestureRecognizers ?? [])
+                cursor = view.superview
+            }
+            touch.recognizers = candidates.filter { rec in
+                rec.isEnabled && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: event) ?? true)
+                    && (rec.delegate?.gestureRecognizer?(rec, shouldReceive: touch) ?? true)
+            }
+            for rec in touch.recognizers ?? [] { rec.activeTouch = touch }
+            if !(touch.recognizers ?? []).contains(where: { $0.delaysTouchesBegan }) {
+                event.beganDelivered = true
+                hit.touchesBegan([touch], with: event)
+            }
+        case .ended:
+            guard let hit = touch.view else { return }
+            var eligible: [UIGestureRecognizer] = []
+            for rec in touch.recognizers ?? [] {
+                guard rec.isEnabled, let tap = rec as? UITapGestureRecognizer else { rec.activeTouch = nil; continue }
+                guard rec.delegate?.gestureRecognizerShouldBegin?(rec) ?? true,
+                      rec.view?.gestureRecognizerShouldBegin(rec) ?? true else { rec.activeTouch = nil; continue }
+                if tap.numberOfTapsRequired > 1 { nashiUnimplemented("UITapGestureRecognizer.numberOfTapsRequired") }
+                if tap.numberOfTouchesRequired > 1 { nashiUnimplemented("UITapGestureRecognizer.numberOfTouchesRequired") }
+                if tap.numberOfTapsRequired == 1 && tap.numberOfTouchesRequired == 1 {
+                    eligible.append(rec)
+                } else { rec.activeTouch = nil }
+            }
+            var winners: [UIGestureRecognizer] = []
+            for rec in eligible {
+                let blocked = rec.requiredRecognizers.contains { required in eligible.contains { $0 === required } }
+                let simultaneous = winners.allSatisfy { other in
+                    (rec.delegate?.gestureRecognizer?(rec, shouldRecognizeSimultaneouslyWith: other) ?? false)
+                    || (other.delegate?.gestureRecognizer?(other, shouldRecognizeSimultaneouslyWith: rec) ?? false)
+                }
+                if !blocked && simultaneous {
+                    winners.append(rec)
+                    rec.recognize()
+                } else { rec.activeTouch = nil }
+            }
+            if winners.contains(where: { $0.cancelsTouchesInView }) {
+                if event.beganDelivered {
+                    touch.currentPhase = .cancelled
+                    hit.touchesCancelled([touch], with: event)
+                }
+                touch.hitView = nil
+            } else {
+                if !event.beganDelivered {
+                    touch.currentPhase = .began
+                    hit.touchesBegan([touch], with: event)
+                    touch.currentPhase = .ended
+                }
+                hit.touchesEnded([touch], with: event)
+            }
+        default: nashiUnimplemented("UIWindow.sendEvent(_:)")
+        }
+    }
     open func makeKeyAndVisible() {
         makeKey()
         isHidden = false
@@ -689,3 +779,8 @@ open class UIWindow: UIView {
 
 @MainActor
 private final class WindowPresentationView: UIView {}
+
+@MainActor
+private final class WindowResponder: UIResponder {
+    override var next: UIResponder? { UIApplication.shared }
+}

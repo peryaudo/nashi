@@ -61,3 +61,7 @@ by `gestureRecognizerShouldBegin(_:)`; which of several recognizers wins; how of
   `nashiUnimplemented`. The properties themselves work.
 - The limits of a tap: greatest duration, greatest movement, and the longest pause between two taps. The documentation gives no
   numbers. They need an injection with a chosen duration, distance and pause.
+
+Target choices for the unresolved delivery questions: one hit test at began, cancellation before the deferred action, clear the touch view after cancellation, ask the recognizer delegate before the owning view, and use eligible recognizers in hit-view-to-ancestor order, respecting stored failure requirements and delegate permission for simultaneous recognition. `UIKitTouchDeliveryTests.testInjectedTapDelivery` exercises the injected sequence on the target only and is not an oracle result.
+
+The package-only tap injection accepts a caller-supplied timestamp (zero by default). The host clock and real interaction transport still need integration. The target test uses a single window and instantaneous taps; interruption or removal during delivery, multiple taps, and the delegate failure-requirement callbacks are outside its assertions.

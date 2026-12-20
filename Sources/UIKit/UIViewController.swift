@@ -25,8 +25,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding {
             loadViewIfNeeded()
             return loadedView
         }
-        set { loadedView = newValue }
+        set {
+            loadedView?.owningController = nil
+            loadedView = newValue
+            newValue?.owningController = self
+        }
     }
+    open override var next: UIResponder? { loadedView?.superview }
     open var viewIfLoaded: UIView? { loadedView }
     open var isViewLoaded: Bool { loadedView != nil }
     open func loadView() {

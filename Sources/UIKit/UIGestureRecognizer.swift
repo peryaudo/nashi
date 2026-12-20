@@ -8,55 +8,96 @@ internal import NashiRuntime
 @MainActor
 @objc(UIGestureRecognizer)
 open class UIGestureRecognizer: NSObject {
-    public init(target: Any?, action: Selector?) { nashiUnimplemented("UIGestureRecognizer.init(target:action:)") }
+    private final class Target {
+        weak var object: AnyObject?
+        let action: Selector
+        init(_ object: AnyObject, _ action: Selector) { self.object = object; self.action = action }
+    }
+    private var targets: [Target] = []
+    internal weak var owner: UIView?
+    internal var activeTouch: UITouch?
+    private final class Requirement {
+        weak var recognizer: UIGestureRecognizer?
+        init(_ recognizer: UIGestureRecognizer) { self.recognizer = recognizer }
+    }
+    private var requirements: [Requirement] = []
+    internal var requiredRecognizers: [UIGestureRecognizer] { requirements.compactMap(\.recognizer) }
+    public init(target: Any?, action: Selector?) {
+        super.init()
+        if let target, let action { addTarget(target, action: action) }
+    }
     public convenience init?(coder: NSCoder) { nashiUnimplemented("UIGestureRecognizer.init(coder:)") }
-    public override convenience init() { nashiUnimplemented("UIGestureRecognizer.init()") }
-    open var delegate: (any UIGestureRecognizerDelegate)? {
-        get { nashiUnimplemented("UIGestureRecognizer.delegate") }
-        set { nashiUnimplemented("UIGestureRecognizer.delegate") }
+    public override convenience init() { self.init(target: nil, action: nil) }
+    open weak var delegate: (any UIGestureRecognizerDelegate)?
+    open func addTarget(_ target: Any, action: Selector) {
+        let object = target as AnyObject
+        guard !targets.contains(where: { $0.object === object && $0.action == action }) else { return }
+        targets.append(Target(object, action))
     }
-    open func addTarget(_ target: Any, action: Selector) { nashiUnimplemented("UIGestureRecognizer.addTarget(_:action:)") }
-    open func removeTarget(_ target: Any?, action: Selector?) { nashiUnimplemented("UIGestureRecognizer.removeTarget(_:action:)") }
-    open func location(in view: UIView?) -> CGPoint { nashiUnimplemented("UIGestureRecognizer.location(in:)") }
-    open func location(ofTouch touchIndex: Int, in view: UIView?) -> CGPoint { nashiUnimplemented("UIGestureRecognizer.location(ofTouch:in:)") }
-    open var numberOfTouches: Int { nashiUnimplemented("UIGestureRecognizer.numberOfTouches") }
-    open var state: UIGestureRecognizer.State {
-        get { nashiUnimplemented("UIGestureRecognizer.state") }
-        set { nashiUnimplemented("UIGestureRecognizer.state") }
+    open func removeTarget(_ target: Any?, action: Selector?) {
+        targets.removeAll { pair in
+            (target == nil || pair.object === target as AnyObject?) && (action == nil || pair.action == action)
+        }
     }
-    open var view: UIView? { nashiUnimplemented("UIGestureRecognizer.view") }
-    open var isEnabled: Bool {
-        get { nashiUnimplemented("UIGestureRecognizer.isEnabled") }
-        set { nashiUnimplemented("UIGestureRecognizer.isEnabled") }
+    open func location(in view: UIView?) -> CGPoint { activeTouch?.location(in: view) ?? .zero }
+    open func location(ofTouch touchIndex: Int, in view: UIView?) -> CGPoint {
+        precondition(touchIndex >= 0 && touchIndex < numberOfTouches)
+        return location(in: view)
     }
-    open var cancelsTouchesInView: Bool {
-        get { nashiUnimplemented("UIGestureRecognizer.cancelsTouchesInView") }
-        set { nashiUnimplemented("UIGestureRecognizer.cancelsTouchesInView") }
+    open var numberOfTouches: Int { activeTouch == nil ? 0 : 1 }
+    open var state: State = .possible
+    open var view: UIView? { owner }
+    open var isEnabled = true {
+        didSet {
+            if !isEnabled, activeTouch != nil {
+                activeTouch = nil
+                state = .cancelled
+                RunLoop.main.perform { [weak self] in
+                    MainActor.assumeIsolated {
+                        if self?.state == .cancelled { self?.state = .possible }
+                    }
+                }
+            }
+        }
     }
-    open var delaysTouchesBegan: Bool {
-        get { nashiUnimplemented("UIGestureRecognizer.delaysTouchesBegan") }
-        set { nashiUnimplemented("UIGestureRecognizer.delaysTouchesBegan") }
+    open var cancelsTouchesInView = true
+    open var delaysTouchesBegan = false
+    open var delaysTouchesEnded = true
+    open var name: String?
+    open func require(toFail otherGestureRecognizer: UIGestureRecognizer) {
+        if !requiredRecognizers.contains(where: { $0 === otherGestureRecognizer }) {
+            requirements.append(Requirement(otherGestureRecognizer))
+        }
     }
-    open var delaysTouchesEnded: Bool {
-        get { nashiUnimplemented("UIGestureRecognizer.delaysTouchesEnded") }
-        set { nashiUnimplemented("UIGestureRecognizer.delaysTouchesEnded") }
+    internal func recognize() {
+        state = .recognized
+        let recognizedTouch = activeTouch
+        RunLoop.main.perform { [self] in
+            MainActor.assumeIsolated {
+                guard state == .recognized, activeTouch === recognizedTouch else { return }
+                for pair in targets {
+                    if let object = pair.object {
+                        _ = UIApplication.shared.sendAction(pair.action, to: object, from: self, for: nil)
+                    }
+                }
+                if activeTouch === recognizedTouch {
+                    activeTouch = nil
+                    state = .possible
+                }
+            }
+        }
     }
-    open var name: String? {
-        get { nashiUnimplemented("UIGestureRecognizer.name") }
-        set { nashiUnimplemented("UIGestureRecognizer.name") }
-    }
-    open func require(toFail otherGestureRecognizer: UIGestureRecognizer) { nashiUnimplemented("UIGestureRecognizer.require(toFail:)") }
 
-    public enum State: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case possible
-        case began
-        case changed
-        case ended
-        case cancelled
-        case failed
-        public static var recognized: UIGestureRecognizer.State { nashiUnimplemented("UIGestureRecognizer.State.recognized") }
-        public init?(rawValue: Int) { nashiUnimplemented("UIGestureRecognizer.State.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIGestureRecognizer.State.rawValue") }
+    public struct State: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public static let possible = Self(rawValue: 0)!
+        public static let began = Self(rawValue: 1)!
+        public static let changed = Self(rawValue: 2)!
+        public static let ended = Self(rawValue: 3)!
+        public static let cancelled = Self(rawValue: 4)!
+        public static let failed = Self(rawValue: 5)!
+        public static var recognized: Self { .ended }
     }
 }
 

@@ -8,37 +8,47 @@ internal import NashiRuntime
 @MainActor
 @objc(UITouch)
 open class UITouch: NSObject {
-    open func location(in view: UIView?) -> CGPoint { nashiUnimplemented("UITouch.location(in:)") }
-    open func previousLocation(in view: UIView?) -> CGPoint { nashiUnimplemented("UITouch.previousLocation(in:)") }
-    open var view: UIView? { nashiUnimplemented("UITouch.view") }
-    open var window: UIWindow? { nashiUnimplemented("UITouch.window") }
-    open var tapCount: Int { nashiUnimplemented("UITouch.tapCount") }
-    open var timestamp: TimeInterval { nashiUnimplemented("UITouch.timestamp") }
-    open var type: UITouch.TouchType { nashiUnimplemented("UITouch.type") }
-    open var phase: UITouch.Phase { nashiUnimplemented("UITouch.phase") }
-    open var gestureRecognizers: [UIGestureRecognizer]? { nashiUnimplemented("UITouch.gestureRecognizers") }
+    internal var position = CGPoint.zero
+    internal weak var hitView: UIView?
+    internal weak var hitWindow: UIWindow?
+    internal var count = 0
+    internal var time: TimeInterval = 0
+    internal var currentPhase: Phase = .began
+    internal var recognizers: [UIGestureRecognizer]?
+    open func location(in view: UIView?) -> CGPoint {
+        guard let view, let window else { return position }
+        return view.convert(position, from: window)
+    }
+    open func previousLocation(in view: UIView?) -> CGPoint { location(in: view) }
+    open var view: UIView? { hitView }
+    open var window: UIWindow? { hitWindow }
+    open var tapCount: Int { count }
+    open var timestamp: TimeInterval { time }
+    open var type: TouchType { .direct }
+    open var phase: Phase { currentPhase }
+    open var gestureRecognizers: [UIGestureRecognizer]? { recognizers }
 
-    public enum Phase: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case began
-        case moved
-        case stationary
-        case ended
-        case cancelled
-        case regionEntered
-        case regionMoved
-        case regionExited
-        public init?(rawValue: Int) { nashiUnimplemented("UITouch.Phase.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UITouch.Phase.rawValue") }
+    public struct Phase: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public static let began = Self(rawValue: 0)!
+        public static let moved = Self(rawValue: 1)!
+        public static let stationary = Self(rawValue: 2)!
+        public static let ended = Self(rawValue: 3)!
+        public static let cancelled = Self(rawValue: 4)!
+        public static let regionEntered = Self(rawValue: 5)!
+        public static let regionMoved = Self(rawValue: 6)!
+        public static let regionExited = Self(rawValue: 7)!
     }
 
-    public enum TouchType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case direct
-        case indirect
-        case pencil
-        case indirectPointer
+    public struct TouchType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public static let direct = Self(rawValue: 0)!
+        public static let indirect = Self(rawValue: 1)!
+        public static let pencil = Self(rawValue: 2)!
+        public static let indirectPointer = Self(rawValue: 3)!
         @available(*, deprecated, message: "Use pencil.")
-        public static var stylus: UITouch.TouchType { nashiUnimplemented("UITouch.TouchType.stylus") }
-        public init?(rawValue: Int) { nashiUnimplemented("UITouch.TouchType.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UITouch.TouchType.rawValue") }
+        public static var stylus: Self { .pencil }
     }
 }

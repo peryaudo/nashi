@@ -7,48 +7,55 @@ internal import NashiRuntime
 @MainActor
 @objc(UIEvent)
 open class UIEvent: NSObject {
-    open var allTouches: Set<UITouch>? { nashiUnimplemented("UIEvent.allTouches") }
-    open var timestamp: TimeInterval { nashiUnimplemented("UIEvent.timestamp") }
-    open var type: UIEvent.EventType { nashiUnimplemented("UIEvent.type") }
-    open var subtype: UIEvent.EventSubtype { nashiUnimplemented("UIEvent.subtype") }
-    open func touches(for view: UIView) -> Set<UITouch>? { nashiUnimplemented("UIEvent.touches(for:)") }
-    open func touches(for window: UIWindow) -> Set<UITouch>? { nashiUnimplemented("UIEvent.touches(for:)") }
-    open func touches(for gesture: UIGestureRecognizer) -> Set<UITouch>? { nashiUnimplemented("UIEvent.touches(for:)") }
-
-    public enum EventType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case touches
-        case motion
-        case remoteControl
-        case presses
-        case scroll
-        case hover
-        case transform
-        public init?(rawValue: Int) { nashiUnimplemented("UIEvent.EventType.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIEvent.EventType.rawValue") }
+    internal var touch: UITouch?
+    internal var beganDelivered = false
+    open var allTouches: Set<UITouch>? { touch.map { [$0] } }
+    open var timestamp: TimeInterval { touch?.timestamp ?? 0 }
+    open var type: EventType { touch == nil ? EventType(rawValue: -1)! : .touches }
+    open var subtype: EventSubtype { .none }
+    open func touches(for view: UIView) -> Set<UITouch>? { allTouches?.filter { $0.view === view } }
+    open func touches(for window: UIWindow) -> Set<UITouch>? { allTouches?.filter { $0.window === window } }
+    open func touches(for gesture: UIGestureRecognizer) -> Set<UITouch>? {
+        allTouches?.filter { $0.gestureRecognizers?.contains { $0 === gesture } == true }
     }
 
-    public enum EventSubtype: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case none
-        case motionShake
-        case remoteControlPlay
-        case remoteControlPause
-        case remoteControlStop
-        case remoteControlTogglePlayPause
-        case remoteControlNextTrack
-        case remoteControlPreviousTrack
-        case remoteControlBeginSeekingBackward
-        case remoteControlEndSeekingBackward
-        case remoteControlBeginSeekingForward
-        case remoteControlEndSeekingForward
-        public init?(rawValue: Int) { nashiUnimplemented("UIEvent.EventSubtype.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIEvent.EventSubtype.rawValue") }
+    public struct EventType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public static let touches = Self(rawValue: 0)!
+        public static let motion = Self(rawValue: 1)!
+        public static let remoteControl = Self(rawValue: 2)!
+        public static let presses = Self(rawValue: 3)!
+        public static let scroll = Self(rawValue: 10)!
+        public static let hover = Self(rawValue: 11)!
+        public static let transform = Self(rawValue: 14)!
+    }
+
+    public struct EventSubtype: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public static let none = Self(rawValue: 0)!
+        public static let motionShake = Self(rawValue: 1)!
+        public static let remoteControlPlay = Self(rawValue: 100)!
+        public static let remoteControlPause = Self(rawValue: 101)!
+        public static let remoteControlStop = Self(rawValue: 102)!
+        public static let remoteControlTogglePlayPause = Self(rawValue: 103)!
+        public static let remoteControlNextTrack = Self(rawValue: 104)!
+        public static let remoteControlPreviousTrack = Self(rawValue: 105)!
+        public static let remoteControlBeginSeekingBackward = Self(rawValue: 106)!
+        public static let remoteControlEndSeekingBackward = Self(rawValue: 107)!
+        public static let remoteControlBeginSeekingForward = Self(rawValue: 108)!
+        public static let remoteControlEndSeekingForward = Self(rawValue: 109)!
     }
 
     public struct ButtonMask: OptionSet, Sendable, BitwiseCopyable {
-        public init(rawValue: Int) { nashiUnimplemented("UIEvent.ButtonMask.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIEvent.ButtonMask.rawValue") }
-        public static func button(_ buttonNumber: Int) -> UIEvent.ButtonMask { nashiUnimplemented("UIEvent.ButtonMask.button(_:)") }
-        public static var primary: UIEvent.ButtonMask { nashiUnimplemented("UIEvent.ButtonMask.primary") }
-        public static var secondary: UIEvent.ButtonMask { nashiUnimplemented("UIEvent.ButtonMask.secondary") }
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static func button(_ buttonNumber: Int) -> UIEvent.ButtonMask {
+            guard buttonNumber >= 0 else { return [] }
+            return Self(rawValue: 1 << Swift.max(0, buttonNumber - 1))
+        }
+        public static var primary: Self { button(1) }
+        public static var secondary: Self { button(2) }
     }
 }

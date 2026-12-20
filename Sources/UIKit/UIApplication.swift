@@ -3,6 +3,7 @@
 // The application object, its delegate and the entry point (docs/spec/UIKit/AppLaunch.md).
 import Foundation
 import Dispatch
+import CoreGraphics
 internal import NashiRuntime
 
 public func UIApplicationMain(
@@ -59,8 +60,39 @@ open class UIApplication: UIResponder {
 
     open class var shared: UIApplication { instance }
     open unowned(unsafe) var delegate: (any UIApplicationDelegate)?
-    open func sendEvent(_ event: UIEvent) { nashiUnimplemented("UIApplication.sendEvent(_:)") }
-    open func sendAction(_ action: Selector, to target: Any?, from sender: Any?, for event: UIEvent?) -> Bool { nashiUnimplemented("UIApplication.sendAction(_:to:from:for:)") }
+    open override var next: UIResponder? {
+        guard let responder = delegate as? UIResponder, responder !== self,
+              !(responder is UIView), !(responder is UIViewController) else { return nil }
+        return responder
+    }
+    open func sendEvent(_ event: UIEvent) { event.touch?.window?.sendEvent(event) }
+    package func injectTap(at point: CGPoint, in window: UIWindow, timestamp: TimeInterval = 0) {
+        precondition(point.x.isFinite && point.y.isFinite && timestamp.isFinite && timestamp >= 0)
+        let touch = UITouch()
+        touch.position = point
+        touch.hitWindow = window
+        touch.count = 1
+        touch.time = timestamp
+        let event = UIEvent()
+        event.touch = touch
+        sendEvent(event)
+        touch.currentPhase = .ended
+        sendEvent(event)
+    }
+    open func sendAction(_ action: Selector, to target: Any?, from sender: Any?, for event: UIEvent?) -> Bool {
+        guard let target else { return false }
+        guard let object = target as? NSObject, object.responds(to: action) else {
+            preconditionFailure("Unrecognized action selector")
+        }
+        let count = NSStringFromSelector(action).filter { $0 == ":" }.count
+        switch count {
+        case 0: _ = object.perform(action)
+        case 1: _ = object.perform(action, with: sender)
+        case 2: _ = object.perform(action, with: sender, with: event)
+        default: preconditionFailure("Invalid action selector")
+        }
+        return true
+     }
     open var applicationState: UIApplication.State { state }
 
     nonisolated open class var didFinishLaunchingNotification: NSNotification.Name {

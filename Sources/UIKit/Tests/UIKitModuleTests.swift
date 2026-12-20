@@ -982,3 +982,158 @@ final class UIKitAppLaunchTests: XCTestCase {
         XCTAssertEqual(ran.output, "reentrancy verified\n")
     }
 }
+
+// Target-only touch delivery after TouchEvents.md D9–D45. These are not oracle results.
+final class UIKitTouchDeliveryTests: XCTestCase {
+    func testInjectedTapDelivery() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import UIKit
+
+            final class Receiver: UIView {
+                var phases: [UITouch.Phase] = []
+                var expectedHit: UIView?
+                var firstTouch: UITouch?
+                var firstEvent: UIEvent?
+                override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+                    precondition(touches.count == 1)
+                    let touch = touches.first!
+                    firstTouch = touch
+                    firstEvent = event
+                    phases.append(touch.phase)
+                    precondition(touch.view === (expectedHit ?? self) && touch.window === window)
+                    precondition(touch.type == .direct && touch.tapCount == 1)
+                    precondition(touch.location(in: self) == CGPoint(x: 5, y: 5))
+                    precondition(touch.previousLocation(in: nil) == CGPoint(x: 15, y: 15))
+                    precondition(event?.allTouches == touches && event?.touches(for: expectedHit ?? self) == touches)
+                    precondition(event?.touches(for: window!) == touches && event?.type == .touches)
+                }
+                override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+                    precondition(touches.first === firstTouch && event === firstEvent)
+                    phases.append(touches.first!.phase)
+                }
+                override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+                    phases.append(touches.first!.phase)
+                }
+            }
+            @MainActor final class Action: NSObject {
+                var count = 0
+                @objc func tapped(_ recognizer: UITapGestureRecognizer) {
+                    precondition(recognizer.state == .recognized)
+                    precondition(recognizer.location(in: nil) == CGPoint(x: 15, y: 15))
+                    count += 1
+                }
+            }
+            final class App: UIApplication {
+                var sends = 0
+                override func sendEvent(_ event: UIEvent) {
+                    sends += 1
+                    super.sendEvent(event)
+                }
+            }
+            final class Window: UIWindow {
+                var sends = 0
+                var hits = 0
+                var windowPhases: [UITouch.Phase] = []
+                override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+                    precondition(touches.first?.view === self)
+                    windowPhases.append(.began)
+                }
+                override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+                    precondition(touches.first?.view === self)
+                    windowPhases.append(.ended)
+                }
+                override func sendEvent(_ event: UIEvent) {
+                    sends += 1
+                    super.sendEvent(event)
+                }
+                override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+                    precondition(event != nil)
+                    hits += 1
+                    return super.hitTest(point, with: event)
+                }
+            }
+            @MainActor final class RefusingDelegate: NSObject, UIGestureRecognizerDelegate {
+                func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { false }
+            }
+            @MainActor func verify() {
+                let window = Window(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.isHidden = false
+                let receiver = Receiver(frame: CGRect(x: 10, y: 10, width: 40, height: 40))
+                window.addSubview(receiver)
+                let front = UIView(frame: receiver.frame)
+                front.isHidden = true
+                window.addSubview(front)
+                let app = App()
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .ended])
+                precondition(app.sends == 2 && window.sends == 2 && window.hits > 0)
+                app.injectTap(at: CGPoint(x: 90, y: 90), in: window)
+                precondition(window.windowPhases == [.began, .ended])
+                front.isHidden = false
+                front.isUserInteractionEnabled = false
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .ended])
+                front.isUserInteractionEnabled = true
+                front.alpha = 0
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .ended])
+                let inner = UIView(frame: receiver.bounds)
+                receiver.addSubview(inner)
+                receiver.expectedHit = inner
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .ended])
+                inner.removeFromSuperview()
+                receiver.expectedHit = nil
+                let action = Action()
+                let rec = UITapGestureRecognizer(target: action, action: #selector(Action.tapped(_:)))
+                rec.addTarget(action, action: #selector(Action.tapped(_:)))
+                receiver.addGestureRecognizer(rec)
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .cancelled])
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 1 && rec.state == .possible)
+                rec.cancelsTouchesInView = false
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .ended])
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 2)
+                rec.isEnabled = false
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .ended])
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 2)
+                rec.isEnabled = true
+                let delegate = RefusingDelegate()
+                rec.delegate = delegate
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .ended])
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 2)
+                rec.delegate = nil
+                rec.cancelsTouchesInView = true
+                rec.delaysTouchesBegan = true
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases.isEmpty)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 3)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "injected-tap", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+}
