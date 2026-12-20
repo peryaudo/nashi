@@ -29,6 +29,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
         self.colorSpace = space
         self.bitmapInfo = bitmap
         self.dataProvider = provider
+        provider.imageOwners += 1
         self.shouldInterpolate = interpolate
         self.renderingIntent = intent
         if let decode {
@@ -38,7 +39,10 @@ public final class CGImage: Hashable, @unchecked Sendable {
             decodeStorage = storage
         } else { decodeStorage = nil }
     }
-    deinit { decodeStorage?.deallocate() }
+    deinit {
+        dataProvider?.imageOwners -= 1
+        decodeStorage?.deallocate()
+    }
     private static func rowBytes(_ width: Int, _ pixel: Int) -> Int? {
         guard width > 0, pixel > 0 else { return nil }
         let (bits, overflow) = width.multipliedReportingOverflow(by: pixel)

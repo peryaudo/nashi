@@ -2,5 +2,6 @@
 module CoreGraphics {
     header "CoreGraphics/CGGeometry.h"
     header "CoreGraphics/CGColor.h"
+    header "CoreGraphics/CGImage.h"
     export *
 }
