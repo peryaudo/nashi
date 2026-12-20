@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import QuartzCore
+import ProbeKit
+
+@MainActor
+func probe_UIKit_UINavigationController_compile_UIBehavioralStyle_mac(_ r: Recorder) {
+    let _: () -> UIBehavioralStyle = { UIBehavioralStyle.mac }
+    r.record("compiled", true)
+}
