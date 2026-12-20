@@ -170,6 +170,10 @@ Fonts
   is one of the test fonts, since the fallback is a system font.
 - U4. Registration: the result for a file registered for the first time, for one registered before (the BIZ files are, through the
   app), for a path without a file, for a file that is no font; and whether the error pointer was filled each time.
+  For each of the last three cases, which error domain and code are returned, and whether the codes distinguish the causes.
+  `registration_error_details` observes both fields of the error object ([CFE],
+  [CFErrorGetDomain](https://developer.apple.com/documentation/corefoundation/cferrorgetdomain(_:)),
+  [CFErrorGetCode](https://developer.apple.com/documentation/corefoundation/cferrorgetcode(_:))).
 - U5. Size 0 reads back as 12, or as 0 with the metrics of 12. Fractional sizes (12.5) are kept.
 - U6. Equality and hash of two fonts created with the same name and size, with another size, with another face.
   Likewise of two lines, framesetters and frames from the same string: by value, or by identity.
@@ -261,6 +265,17 @@ Left open by the first goldens, all with BIZ UDGothic
 - U44. A height for the suggested size near the thresholds: "aaa bbb ccc" at 30 wide, size 20, heights 20.4, 20.5, 21, 40.4, 40.5, 41,
   60.4, 60.5 and 61. The fit range grows at the unrounded extent (20.40234375 and so on) or at the rounded one. The same for a frame.
 
+- U45. Latin breaks around punctuation in numeric and alphabetic contexts. `break_numeric_punctuation` checks whether the
+  hyphen-minus or slash between digits is a break opportunity, including `2026-12-19`, `10-20`, `1/2`, and longer
+  fractions at widths where a break at the punctuation and a forced break within the following digits differ.
+  `break_dash_variants` checks U+2010, en dash (U+2013) and em dash (U+2014), and `break_nonbreaking_variants` checks
+  the no-break hyphen (U+2011) and narrow no-break space (U+202F), each between three-letter words at widths 50 and 60
+  in BIZ at 20. The first-line length and width distinguish an opportunity before or after the character from a forced
+  break within the following word.
+- U46. `suggest_zero_width`: for "aaa bbb ccc" at size 20, is a zero width constraint equivalent to an unlimited width,
+  an empty result, or an overwide line per character? Record size and fit range at unlimited height and heights 0, 10, 21,
+  41 and 61, alongside the same heights with an unlimited width.
+
 ## Additional public probes
 
 The existing declaration compile probes cover the area API. The new behavior probes use only the pinned
@@ -310,7 +325,8 @@ Fonts
 - U3. `font_name_matching`: the PostScript name matches in any letter case; the family name gives the regular face, the full name of the
   bold face the bold one. An unknown or empty name gives neither test face.
 - U4. `registration_results`: false with the error filled for a file already registered, a missing file and a file that is no
-  font. Successful first registration was not observed.
+  font. Successful first registration was not observed. The error domains and codes for these three failures
+  await the oracle answer to `registration_error_details`; the earlier golden gives only the presence of errors.
 - U5. `font_metrics_default_fractional`: size 0 reads back as 12 with the metrics of 12; 12.5 is kept.
 - U6. `object_equality`: fonts are equal by face and size. Two framesetters of one string are unequal. Two lines, and two frames, with
   the same content are equal, yet their hashes differ: a pair that breaks the contract of `Hashable`, and is right here.
@@ -372,6 +388,9 @@ Additional observations
 - U44. `suggest_height_thresholds` and `frame_height_thresholds`: no further line fits at 20.4/40.4/60.4, and one further line fits at
   20.5/40.5/60.5, consistent with using the unrounded extent for fit and rounding up the returned suggested height.
 - `line_bold_fractional`: the bold face retains fractional advances and the font metrics for each of the measured single-style strings.
+
+U45 and U46 await their new public goldens. No answer about those inputs is inferred from the existing punctuation
+or height-limit goldens.
 
 Not answered: U10, U11, U12, U25 and the Liberation parts of U1, U28 and U33, for want of the font.
 
