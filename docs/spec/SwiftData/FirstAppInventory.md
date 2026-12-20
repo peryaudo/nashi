@@ -48,7 +48,7 @@ is under one of three areas of the backlog, and all compile probes are this area
 
 | Area | Entries |
 |---|---|
-| `SwiftData/Macros` | `Model()`, `Attribute(...)`, `Relationship(...)`, `Transient()`, `ModelActor()` |
+| `SwiftData/Macros` | `Model`, `Attribute`, `Relationship`, `Transient`, `ModelActor()` |
 | `SwiftData/Query` | the struct `Query`, its conformance and initializer, and the macro `Query()` |
 | `SwiftData/Store` | everything else |
 
@@ -56,8 +56,9 @@ None of the three is listed in `conformance/TARGET_AREAS.txt` by this item. Ever
 `membersTranscribed` false: only the members the first app uses are entered, and the owning area
 transcribes the rest. A coverage figure computed now says nothing about the whole module.
 
-An entry of kind `macro` is named with its argument labels, as its page titles it. This keeps the macro
-`ModelActor()` apart from the protocol `ModelActor`, and `Query()` from the struct `Query`.
+An entry of kind `macro` uses the compiler declaration name, with the full argument list recorded
+in its declaration. The entries `ModelActor()` and `Query()` distinguish the macros from the protocol
+`ModelActor` and the struct `Query` respectively.
 
 ### Spellings of the report and their entries
 
@@ -65,9 +66,6 @@ A spelling not in this table has an entry of the same name.
 
 | Report | Entry |
 |---|---|
-| `Model`, `Transient` | `Model()`, `Transient()` |
-| `Attribute` | `Attribute(_:originalName:hashModifier:)` |
-| `Relationship` | `Relationship(_:deleteRule:minimumModelCount:maximumModelCount:originalName:inverse:hashModifier:)` |
 | `ModelActor` (written `@ModelActor`) | `ModelActor()`; the protocol is the owner of the two actor members |
 | `Query` (type and `@Query`) | the struct `Query`; the app also writes `@Query var query: [T]`, which is `Query()` |
 | `Attribute(.unique)` | `Schema.Attribute.Option.unique` |
@@ -90,6 +88,13 @@ entries too: `Schema.Attribute`, `Schema.Attribute.Option`, `Schema.Relationship
 Not entered, for the owning areas: the other conformances the type pages list, the requirements of
 `PersistentModel`, `SchemaMigrationPlan` and `DataStoreConfiguration` beyond those named here, and the
 members the macro expansions need (`BackingData`, `Schema.PropertyMetadata`, `modelExecutor` and others).
+
+The `ModelConfiguration:Hashable` conformance also requires `hash(into:)` and `==(_:_:)`.
+Their inventory entries cite the Swift protocol requirements at
+https://developer.apple.com/documentation/swift/hashable/hash(into:) and
+https://developer.apple.com/documentation/swift/equatable/==(_:_:).
+The public golden `compile_conformances_ModelConfiguration` establishes the conformance to
+`Hashable`, which inherits `Equatable`. These two witness bodies trap until `SwiftData/Store` implements them.
 
 ## What the declarations say
 

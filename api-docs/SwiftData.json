@@ -2,7 +2,7 @@
   "module": "SwiftData",
   "symbols": [
     {
-      "name": "Model()",
+      "name": "Model",
       "kind": "macro",
       "declaration": "@attached(member, conformances: Observable, PersistentModel, Sendable, names: named(_$backingData), named(persistentBackingData), named(schemaMetadata), named(init), named(_$observationRegistrar), named(_SwiftDataNoType), named(access), named(withMutation)) @attached(memberAttribute) @attached(extension, conformances: Observable, PersistentModel, Sendable) macro Model()",
       "availability": {
@@ -20,7 +20,7 @@
       "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_macro_Model"
     },
     {
-      "name": "Attribute(_:originalName:hashModifier:)",
+      "name": "Attribute",
       "kind": "macro",
       "declaration": "@attached(peer) macro Attribute(_ options: Schema.Attribute.Option..., originalName: String? = nil, hashModifier: String? = nil)",
       "availability": {
@@ -38,7 +38,7 @@
       "compileProbe": "SwiftData/FirstAppInventory/compile_macro_Attribute_arguments"
     },
     {
-      "name": "Relationship(_:deleteRule:minimumModelCount:maximumModelCount:originalName:inverse:hashModifier:)",
+      "name": "Relationship",
       "kind": "macro",
       "declaration": "@attached(peer) macro Relationship(_ options: Schema.Relationship.Option..., deleteRule: Schema.Relationship.DeleteRule = .nullify, minimumModelCount: Int? = 0, maximumModelCount: Int? = 0, originalName: String? = nil, inverse: AnyKeyPath? = nil, hashModifier: String? = nil)",
       "availability": {
@@ -56,7 +56,7 @@
       "compileProbe": "SwiftData/FirstAppInventory/compile_macro_Relationship_arguments"
     },
     {
-      "name": "Transient()",
+      "name": "Transient",
       "kind": "macro",
       "declaration": "@attached(peer) macro Transient()",
       "availability": {
@@ -551,6 +551,44 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_ModelConfiguration"
+    },
+    {
+      "name": "ModelConfiguration.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: ModelConfiguration, rhs: ModelConfiguration) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_ModelConfiguration"
+    },
+    {
+      "name": "ModelConfiguration.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "SwiftData/Store",
       "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_ModelConfiguration"
     },
