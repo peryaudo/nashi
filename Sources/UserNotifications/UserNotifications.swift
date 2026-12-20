@@ -8,7 +8,7 @@ internal import NashiRuntime
 @objc(UNUserNotificationCenter)
 public class UNUserNotificationCenter: NSObject {
     private nonisolated(unsafe) static let shared = UNUserNotificationCenter(fresh: ())
-    private static let settingsQueue = DispatchQueue(label: "org.nashi.UNUserNotificationCenter.settings")
+    private static let responseQueue = DispatchQueue(label: "org.nashi.UNUserNotificationCenter.responses")
     private let lock = NSLock()
     private weak var storedDelegate: (any UNUserNotificationCenterDelegate)?
     private var pendingAuthorization: [@Sendable (Bool, (any Error)?) -> Void] = []
@@ -33,14 +33,14 @@ public class UNUserNotificationCenter: NSObject {
     }
 
     public func getNotificationSettings(completionHandler: @escaping @Sendable (UNNotificationSettings) -> Void) {
-        Self.settingsQueue.async {
+        Self.responseQueue.async {
             completionHandler(UNNotificationSettings(fresh: ()))
         }
     }
 
     public nonisolated(nonsending) func notificationSettings() async -> UNNotificationSettings {
         await withCheckedContinuation { continuation in
-            Self.settingsQueue.async {
+            Self.responseQueue.async {
                 continuation.resume(returning: UNNotificationSettings(fresh: ()))
             }
         }
@@ -61,6 +61,12 @@ public class UNUserNotificationCenter: NSObject {
     public func requestAuthorization(options: UNAuthorizationOptions = [], completionHandler: @escaping @Sendable (Bool, (any Error)?) -> Void) {
         if options.contains(.provisional) {
             nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:completionHandler:)")
+        }
+        if options.isEmpty {
+            Self.responseQueue.async {
+                completionHandler(false, nil)
+            }
+            return
         }
         lock.lock()
         pendingAuthorization.append(completionHandler)

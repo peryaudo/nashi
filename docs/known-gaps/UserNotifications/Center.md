@@ -23,7 +23,7 @@ Outside the goal of the area; each traps through `nashiUnimplemented`.
 
 ## Authorization
 
-- A request stays unanswered: the target has no prompt, and `nashi` has no way yet to give the person's answer.
+- A nonempty request without `provisional` stays unanswered: the target has no prompt, and `nashi` has no way yet to give the person's answer.
 - A request with `provisional` traps. Apple's system grants it without a prompt
   (https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications), and the state after it is
   not specified here, because asking the oracle would end the fresh state of its device.
@@ -39,9 +39,3 @@ Outside the goal of the area; each traps through `nashiUnimplemented`.
 - Everything of `UNNotificationCategory` but its name. It belongs to `UserNotifications/Category`, for which no item is queued.
 - `UNError`, its codes and `UNErrorDomain`, which the page of the center lists under its errors. They are types of their own and no
   entry exists.
-
-## Public probe awaiting repair
-
-- `current_background` fails to compile on the target because it captures the non-Sendable center in a Sendable
-  closure. The inventory's `compile_UNUserNotificationCenter_conforms_Sendable` records false. The probe needs
-  a test-local transfer wrapper so it can compare the same center across threads.

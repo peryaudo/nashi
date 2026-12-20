@@ -2,7 +2,7 @@
 # UserNotifications/Center
 
 Spec memo for `UNUserNotificationCenter` as the fake that PROMPT.md §8 L6 allows: what an app gets that is freshly
-installed and whose person has answered nothing. The public oracle records establish the answers below except Q7, which remains deferred. The declarations the first app needed, their compile probes
+installed and whose person has answered nothing. The public oracle records establish the answers below. The declarations the first app needed, their compile probes
 and the answers about `Sendable` are in [FirstAppInventory.md](FirstAppInventory.md).
 
 ## Sources
@@ -73,11 +73,11 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 - `current()` gives one object for the whole process, and `delegate` holds weakly what the app assigns (D1, D2).
 - The settings are those of a fresh app, with the values the oracle records for Q4.
-- A request for authorization without `provisional` stays without an answer: there is no person and no prompt. The `async` call
+- A nonempty request for authorization without `provisional` stays without an answer: there is no person and no prompt. The `async` call
   stays suspended, the handler is not called, and the status remains as Q6 records. Answering at once with
   `false`, with `true` or with an error would be an arbitrary value (PROMPT.md §2.3.2), since D6 puts the answer after the person's.
 - Answers given through `nashi` (§8 L6) are not part of this item. So a request with `provisional`, which D7 answers without a
-  person, traps. A request whose options Q7 shows to be answered without a prompt traps too, unless a golden gives the answer.
+  person, traps. An empty request returns false without an error and leaves authorization undetermined (Q7).
 
 ## Oracle answers
 
@@ -93,9 +93,10 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   compare equal and have equal hashes.
 - Q6. `zz_request_async` and `zz_request_completion` record no answer for an alert and sound request within
   the bounded wait, with a successful settings callback and unchanged `notDetermined` status.
-- Q7. The empty options request remains unprobed. Confirm both forms, recording whether the request and settings callbacks
-  answer and the authorization status, granted value, and error domain/code as in Q6. Pending is the provisional
-  implementation choice until this is known.
+- Q7. `zz_request_z_empty_async` and `zz_request_z_empty_completion` record that both requests were made from
+  the fresh state and answered within the bounded wait with false and no error. Settings also answered,
+  and authorization remained `notDetermined`. Thus the empty request is answered independently of a person's
+  authorization decision, unlike the nonempty request in Q6. D6 does not describe this empty-options outcome.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
@@ -129,8 +130,7 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 ### Probe coverage
 
-The public probes cover Q1–Q9. Q7's two request forms await their first oracle answers in the separate step described
-above. Both settings forms record the properties individually; a separate probe compares settings object identity,
+The public probes and goldens cover Q1–Q9. Q7 has goldens for both request forms. Both settings forms record the properties individually; a separate probe compares settings object identity,
 equality and hashes. The holdout covers shared-object identity, delegate replacement and clearing, callback order,
 settings equality, numeric raw-value initialization and option combinations.
 
@@ -161,10 +161,9 @@ that are never called and with annotated types, as in the inventory.
 
 ## Not probed
 
-- Q7, the empty options authorization request, as described above.
-
 - The answer of a person, `provisional`, and every state after them: a probe would end the fresh state of the oracle's device. An
   oracle run that removes the app, requests, answers and removes it again would settle it; the harness has no such run.
 - Whether an unanswered request of one launch is still pending, shown again or forgotten in the next. Only the status seen by the later
   runs is recorded (Q6).
-- Several unanswered requests at once, and cancelling the task that waits for one.
+- Several simultaneous nonempty unanswered requests, cancelling the task that waits for one, and timing or thread
+  of the empty-options completion relative to the call returning.
