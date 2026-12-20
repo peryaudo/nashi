@@ -78,5 +78,6 @@ func probe_UIKit_UIViewController_silver_departure_sequence(_ r: Recorder) {
     b.willMove(toParent: nil)
     b.view.removeFromSuperview()
     b.removeFromParent()
+    ProbeRunLoop.run(for: 0.06)
     r.record("events", journal.entries)
 }

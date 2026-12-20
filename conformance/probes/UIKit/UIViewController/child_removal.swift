@@ -81,5 +81,7 @@ func probe_UIKit_UIViewController_child_removal(_ r: Recorder) {
     b.note("afterRemoveView")
     b.removeFromParent()
     b.note("afterRemoveParent")
+    ProbeRunLoop.run(for: 0.06)
+    b.note("afterRunLoop")
     r.record("events", journal.entries)
 }

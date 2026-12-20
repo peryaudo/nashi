@@ -15,7 +15,11 @@ An entry named here has no specified behavior: it is inventory.
 - `providesPresentationContextTransitionStyle`, `restoresFocusAfterTransition`.
 - Interactive dismissal of a sheet.
 - `present_then_dismiss_animated`: its refreshed golden still stops inside the animated dismissal, a state the target does not have,
-  since it ends the animation at once. The completion-driven probe reaches its 0.88-second bound on the oracle.
+  since it ends the animation at once. The completion-driven probe reached its 0.88-second bound on the oracle.
+  The revised probe uses a completion-driven root setup and a 0.94-second
+  dismissal bound. Companion probes exercise each animated leg with the
+  other leg unanimated. A completed pair with both animations enabled
+  remains unverified within the probe time limit.
 
 ## Adaptivity
 
@@ -134,4 +138,5 @@ The compile probes waiting for these types are named below (the
   window inset probes below.
 - `window_below_top`, `window_horizontal_overlap`, and `window_vertical_overlap` expose an unsettled vertical rule for the root's
   top inset. The new oracle records a transition between heights 400 and 600 at y 100, and an unexpected window top inset at height 790.
+  The revised geometry probe and the integer-height sweeps await oracle answers.
   See the memo under Not probed.

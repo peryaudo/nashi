@@ -101,6 +101,9 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - P19. `dismiss` directly after `present`: the whole presentation with its completion, then the whole dismissal with its completion
   (`present_then_dismiss_immediate`). The animated golden, `present_then_dismiss_animated`, ends in the middle of the dismissal even
   after waiting for completion with a 0.88-second bound (`completed` is false).
+  The revised probe waits up to 0.94 seconds after a completion-driven root
+  appearance setup bounded by 0.03 seconds. Companion probes use one animated
+  leg each, with the same immediate dismissal call.
 - P20. Dismissal with children M of B and K of A: B, M `viewWillDisappear` > A, K `viewWillAppear` > K, then A, `viewIsAppearing` > A, K
   `viewDidAppear` > B, M `viewDidDisappear` (`presentation_children`).
 - P22. Presented again, B keeps its view and gets no second loading, safe-area or layout callback (`representation`).
@@ -450,13 +453,30 @@ The presenting controller A is the root of a visible key window of the screen's 
   (`window_below_top` records 62 and 0 respectively).
   Varying x and width at fixed y and height does not change this result (`window_horizontal_overlap`).
   The vertical rule remains unsettled: `window_vertical_overlap` narrows the transition in root top to heights 400–600 at y 100.
-  A sweep near the transition and the actual frame and bounds of the window and root, especially when the requested window extends beyond the screen,
-  would establish the rule.
+  The eight new `window_height_sweep_y<origin>_<first>_<last>` probes
+  record every integer height from 400 through 600 at y 100 and y 140,
+  with x and width fixed. Each sample records root and window insets,
+  frames and bounds. The revised `window_vertical_overlap` also records
+  geometry for its original requests, including height 790. Oracle answers pending.
 
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
-- The end of an animated `dismiss` called directly after an animated `present`: `present_then_dismiss_animated` still ends before
-  A's `viewDidAppear` with the 0.88-second completion-driven bound. A probe with completion reached is needed.
+- The two-animation immediate pair runs past the existing 0.88-second
+  completion bound on the oracle. The revised `present_then_dismiss_animated`
+  reduces the initial wait by driving the loop until root appearance and
+  increases the dismissal completion bound to 0.94 seconds.
+  `present_immediate_then_dismiss_animated` and
+  `present_animated_then_dismiss_immediate` ask the same question with one
+  animated leg each so that a completed immediate pair can also be observed
+  within the one-second limit. All record the return markers, callback
+  arguments, completion and cleared references. Oracle answers pending.
+- A4: `child_removal` now continues through a run-loop turn after removing
+  the child. A9: `attach_subtree_visible`, `remove_subtree_visible` and
+  `replace_root_subtree` record the three-level callback sequence in
+  an already visible hierarchy. Their oracle answers are pending.
+- P13: `dismiss_from_presenter_child` and `dismiss_from_presented_child`
+  observe dismissal through each contained child, including completion,
+  appearance callbacks and presentation references. Oracle answers pending.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
