@@ -561,6 +561,18 @@ The window has an explicit frame and is shown with the container as its root; th
   reinsertion, at settlement when applicable, and after the final run-loop turn. No containment operations accompany the
   removal or reinsertion. This distinguishes interruption of the appearance phase from completion, renewed appearance,
   or deferred disappearance while containment persists. Answered in A20 under "Recorded answers".
+- A21. Attach K to visible root A, with K adding its own child M and M's view once from K's `viewWillAppear(_:)`
+  (`nested_attach_to_visible_root`). Repeat with the attachment of K itself made from A's first `viewDidAppear(_:)`
+  (`nested_attach_from_root_did_appear`). Record the joint containment, appearance, safe-area and layout callbacks of all
+  three controllers, moving flags, markers around both view insertions and final parent membership and attachment. This
+  distinguishes forwarding of the outstanding phases to newly inserted descendants from independently completing their appearances.
+- A22. Place B's view inside a plain UIView wrapper, add the wrapper to visible A's view, and complete B's containment in A.
+  After the run loop settles remove only the wrapper, leaving B's view in it and B in A's `children`. After settling put the
+  same wrapper back (`wrapped_child_visible_remove_reattach`). In a second probe set up the same wrapped child before A's
+  initial appearance and remove the wrapper after A has appeared (`wrapped_child_remove_after_initial_appearance`). Record
+  the joint callbacks of A and B with moving flags, markers before and after each view operation, and the wrapper and child
+  attachment and containment at each settlement. This distinguishes appearance driven by changes in window membership of
+  descendants from behavior that depends on direct subview insertion or removal. A21 and A22 await oracle observation.
 
 ### Presentation styles
 
