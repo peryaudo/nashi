@@ -147,6 +147,25 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   `child_view_only_after_is_appearing_reattach_later`). All six probes record final containment and attachment, with no containment
   operations during the interruption.
 
+- A21. When K adds M during K's `viewWillAppear` as K is inserted into appeared A, M's `viewWillAppear` comes after M's
+  attachment and `didMove(toParent: K)` but before K's view enters the window. After K's insertion finishes, A lays out,
+  K receives `viewIsAppearing` and layout, then M receives `viewIsAppearing` and layout. K's `viewDidAppear` and second
+  `didMove` precede M's `viewDidAppear` (`nested_attach_to_visible_root`). If K's insertion occurs from A's first
+  `viewDidAppear`, K receives `viewIsAppearing`, `viewDidAppear` and a second `didMove` after the insertion callback,
+  followed by M's `viewIsAppearing` and `viewDidAppear`; the layout pairs of A, K and M follow in that order
+  (`nested_attach_from_root_did_appear`). Only K's appearance callbacks have the moving-in flag true, and both levels
+  of containment and view attachment are established at settlement in each probe.
+- A22. Inserting a plain wrapper containing B's view into visible A sends B `viewWillAppear` during wrapper insertion,
+  while B is in its wrapper but outside the window, with moving-in true. A's layout pair precedes B's `viewIsAppearing`,
+  layout, `viewDidAppear` and a second `didMove`. Removing the wrapper after settlement sends B `viewWillDisappear`
+  before its view leaves the window and `viewDidDisappear` after A's layout pair. Both disappearance callbacks have
+  moving-out false, and B remains in the wrapper and in A's `children`. Reinserting the wrapper sends B `viewWillAppear`
+  before entering the window, then `viewIsAppearing` inside insertion after B is in the window. A's layout pair and B's
+  `viewDidAppear` follow, without a layout pair of B or `didMove` and with moving-in false throughout
+  (`wrapped_child_visible_remove_reattach`). A wrapped child in the root's initial appearance receives the usual forwarded
+  appearance and layout order, and its later wrapper removal gives the same disappearance order and flags
+  (`wrapped_child_remove_after_initial_appearance`).
+
 ### Presentation styles and stored values
 
 - P1. In declaration order, `automatic` -2, `none` -1, `fullScreen` 0, `pageSheet` 1, `formSheet` 2, `currentContext` 3, `custom` 4,
@@ -572,7 +591,7 @@ The window has an explicit frame and is shown with the container as its root; th
   initial appearance and remove the wrapper after A has appeared (`wrapped_child_remove_after_initial_appearance`). Record
   the joint callbacks of A and B with moving flags, markers before and after each view operation, and the wrapper and child
   attachment and containment at each settlement. This distinguishes appearance driven by changes in window membership of
-  descendants from behavior that depends on direct subview insertion or removal. A21 and A22 await oracle observation.
+  descendants from behavior that depends on direct subview insertion or removal. Answered in A21 and A22 under "Recorded answers".
 
 ### Presentation styles
 
@@ -713,6 +732,11 @@ Answered, and kept as the description of the existing probes. Further questions 
   A suspended forwarded appearance keeps track of whether `viewIsAppearing` has already run. Interruption during its layout
   invalidates the container's layout, so another container layout pair occurs before `viewDidAppear`. Resumption continues the
   appearance without repeating phases already delivered.
+- A21–A22: before sending an attaching controller's subsequently added descendants their `viewWillAppear`, the target prepares
+  their outstanding attachment phases. Moving a plain view between window hierarchies notifies the outermost controller views
+  in its subtree; those controllers forward to their own children. Removal of an ancestor leaves the moving-out flag false.
+  When a wrapper is reinserted after its child's settled appearance and disappearance, the target sends `viewIsAppearing`
+  after entering the window and before returning from insertion.
 - P24: the target revalidates the presentation slot, containment, window and original root after loading a full-screen or
   over-full-screen destination, preserving a competing presentation or replacement root. Detaching the original root's view after
   `present` returns does not cancel the queued presentation while its original container remains in the window. For `fullScreen`

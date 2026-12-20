@@ -331,6 +331,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.didChangeWindow() }
         didMoveToWindow()
     }
+    // Window changes notify the outermost controllers in a moved view subtree.
+    // Each controller forwards appearance to its contained controllers itself.
+    private var outermostViewControllers: [UIViewController] {
+        if let owningController { return [owningController] }
+        return subviews.flatMap { $0.outermostViewControllers }
+    }
     private func attach(_ view: UIView, position: ([CALayer]) -> Int) {
         precondition(!isDescendant(of: view), "View hierarchy must be acyclic")
         let oldParent = view.superview
@@ -338,8 +344,16 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let newWindow = self as? UIWindow ?? window
         let windowChanged = view.window !== newWindow
         let previousTint = view.tintColor
+        let controllers = moved && windowChanged ? view.outermostViewControllers : []
         if moved {
-            if windowChanged, newWindow != nil { view.owningController?.childViewWillAttach(to: self) }
+            if windowChanged, view.window != nil {
+                for controller in controllers {
+                    controller.childViewWillDetach(throughAncestor: controller !== view.owningController)
+                }
+            }
+            if windowChanged, newWindow != nil {
+                for controller in controllers { controller.childViewWillAttach(to: self) }
+            }
             if windowChanged { view.willChangeWindow(newWindow) }
             oldParent?.willRemoveSubview(view)
             view.willMove(toSuperview: self)
@@ -359,6 +373,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
             view.refreshSafeArea()
+            if newWindow != nil {
+                for controller in controllers where controller !== view.owningController {
+                    controller.childViewDidAttachThroughAncestor()
+                }
+            }
         }
         setNeedsLayout()
         didAddSubview(view)
@@ -409,7 +428,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func removeFromSuperview() {
         guard let parent = superview else { return }
         let hadWindow = window != nil
-        if hadWindow { owningController?.childViewWillDetach() }
+        if hadWindow {
+            for controller in outermostViewControllers {
+                controller.childViewWillDetach(throughAncestor: controller !== owningController)
+            }
+        }
         parent.willRemoveSubview(self)
         willMove(toSuperview: nil)
         if hadWindow { willChangeWindow(nil) }
