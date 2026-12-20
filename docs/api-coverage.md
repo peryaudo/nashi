@@ -10,46 +10,20 @@ Unattributed member references excluded: 716367.
 
 | Module | Attributed references | Top 95% references | Implemented references | Reference share | Implemented rows | Row share |
 |---|---:|---:|---:|---:|---:|---:|
-| Combine | 3070 | 2921 | 0 | 0.0% | 0/28 | 0.0% |
+| Combine | 3070 | 2921 | 2872 | 98.3% | 26/28 | 92.8% |
 | CoreGraphics | 15187 | 14476 | 14476 | 100.0% | 15/15 | 100.0% |
 | Foundation | 76342 | 72530 | 72530 | 100.0% | 190/190 | 100.0% |
 | QuartzCore | 47 | 45 | 45 | 100.0% | 4/4 | 100.0% |
-| UIKit | 13904 | 13221 | 8049 | 60.8% | 22/69 | 31.8% |
+| UIKit | 18934 | 17988 | 7950 | 44.1% | 20/78 | 25.6% |
 
 ## Combine
 
-Unimplemented rows in the top 95% (28).
+Unimplemented rows in the top 95% (2).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
-| Published | types | 1121 | Combine/Published: area is not listed in conformance/TARGET_AREAS.txt |
-| AnyPublisher | types | 336 | Combine/Subjects: area is not listed in conformance/TARGET_AREAS.txt |
-| ObservableObject | types | 316 | Combine/Published: area is not listed in conformance/TARGET_AREAS.txt |
-| AnyCancellable | types | 247 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
-| Publishers | types | 141 | Combine/Sequence: area is not listed in conformance/TARGET_AREAS.txt |
-| PassthroughSubject | types | 115 | Combine/Subjects: area is not listed in conformance/TARGET_AREAS.txt |
-| PassthroughSubject.init() | members | 86 | Combine/Subjects: area is not listed in conformance/TARGET_AREAS.txt |
-| CurrentValueSubject | types | 85 | Combine/Subjects: area is not listed in conformance/TARGET_AREAS.txt |
-| CurrentValueSubject.init(_:) | members | 78 | Combine/Subjects: area is not listed in conformance/TARGET_AREAS.txt |
 | Publishers.Notification | types | 38 | No area: no api-docs entry |
-| Just | types | 36 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
-| Just.init(_:) | members | 36 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
-| Future | types | 31 | Combine/Future: area is not listed in conformance/TARGET_AREAS.txt |
-| Publishers.CombineLatest | types | 25 | Combine/Combining: area is not listed in conformance/TARGET_AREAS.txt |
-| Publishers.CombineLatest.init(_:_:) | members | 25 | Combine/Combining: area is not listed in conformance/TARGET_AREAS.txt |
-| Publishers.Merge | types | 23 | Combine/Combining: area is not listed in conformance/TARGET_AREAS.txt |
-| Publishers.Merge.init(_:_:) | members | 23 | Combine/Combining: area is not listed in conformance/TARGET_AREAS.txt |
-| Fail | types | 22 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
-| Future.init() | members | 20 | Combine/Future: area is not listed in conformance/TARGET_AREAS.txt |
-| Empty | types | 19 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
-| Publisher | types | 14 | Combine/Protocols: area is not listed in conformance/TARGET_AREAS.txt |
-| Publishers.Merge3 | types | 14 | Combine/Combining: area is not listed in conformance/TARGET_AREAS.txt |
-| Publishers.Merge3.init(_:_:_:) | members | 14 | Combine/Combining: area is not listed in conformance/TARGET_AREAS.txt |
-| Cancellable | types | 13 | Combine/Protocols: area is not listed in conformance/TARGET_AREAS.txt |
-| Fail.init(error:) | members | 12 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
 | Publishers.Notification.dataUpdated | members | 11 | No area: no api-docs entry |
-| Empty.init(completeImmediately:) | members | 10 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
-| Fail.init(outputType:failure:) | members | 10 | Combine/Sink: area is not listed in conformance/TARGET_AREAS.txt |
 
 ## CoreGraphics
 
@@ -71,13 +45,18 @@ None.
 
 ## UIKit
 
-Unimplemented rows in the top 95% (47).
+Unimplemented rows in the top 95% (58).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
+| UIImage | types | 2562 | UIKit/UIImage: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIImage: its compile probe UIKit/UIImage/compile_type_UIImage is not listed in conformance/PASSING.txt |
 | UIViewController | types | 1363 | UIKit/UIViewController: area is not listed in conformance/TARGET_AREAS.txt |
 | UIApplication | types | 1135 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
+| UIImageView | types | 735 | UIKit/UIImageView: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIImageView: its compile probe UIKit/UIImageView/compile_type_UIImageView is not listed in conformance/PASSING.txt |
+| UIImage.init(named:) | members | 703 | No area: no api-docs entry |
 | UIApplication.shared | members | 648 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
+| UIImage.init() | members | 170 | UIKit/UIImage: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIImage: its compile probe UIKit/UIImage/compile_UIImage_init is not listed in conformance/PASSING.txt |
+| UIImage.init(systemName:) | members | 169 | No area: no api-docs entry |
 | UIResponder | types | 166 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIWindow | types | 144 | UIKit/UIWindow: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScreen | types | 137 | UIKit/UIScreen: area is not listed in conformance/TARGET_AREAS.txt |
@@ -85,22 +64,33 @@ Unimplemented rows in the top 95% (47).
 | UIBezierPath | types | 116 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_type_UIBezierPath is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:) | members | 114 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIViewController.init() | members | 111 | UIKit/UIViewController: area is not listed in conformance/TARGET_AREAS.txt |
+| UIImageView.init(image:) | members | 85 | UIKit/UIImageView: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIImageView: its compile probe UIKit/UIImageView/compile_UIImageView_init_image is not listed in conformance/PASSING.txt |
+| UIColor.init(named:) | members | 83 | UIKit/UIColor: its compile probe UIKit/UIColor/compile_UIColor_init_named is not listed in conformance/PASSING.txt |
+| UIImage.init(data:) | members | 79 | UIKit/UIImage: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIImage: its compile probe UIKit/UIImage/compile_UIImage_init_data is not listed in conformance/PASSING.txt |
 | UIGraphicsImageRenderer | types | 69 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRenderer is not listed in conformance/PASSING.txt |
+| UIImage.SymbolConfiguration | types | 64 | No area: no api-docs entry |
 | UIApplication.didEnterBackgroundNotification | members | 60 | No area: no api-docs entry |
 | UIBezierPath.init(roundedRect:cornerRadius:) | members | 58 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_cornerRadius is not listed in conformance/PASSING.txt |
+| UIImage.templateImageNamed(_:) | members | 58 | No area: no api-docs entry |
 | UIApplication.willEnterForegroundNotification | members | 57 | No area: no api-docs entry |
 | UIGraphicsImageRenderer.init(size:) | members | 50 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size is not listed in conformance/PASSING.txt |
+| UIImageView.lens | members | 49 | No area: no api-docs entry |
+| UIImageView.init(frame:) | members | 45 | No area: no api-docs entry |
 | UIView.animate(withDuration:delay:options:) | members | 44 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIApplication.didBecomeActiveNotification | members | 43 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
+| UIImageView.init() | members | 41 | UIKit/UIImageView: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIImageView: its compile probe UIKit/UIImageView/compile_UIImageView_init_image is not listed in conformance/PASSING.txt<br>UIKit/UIImageView: its compile probe UIKit/UIImageView/compile_UIImageView_init_image_highlightedImage is not listed in conformance/PASSING.txt |
+| UIImage.init(systemName:withConfiguration:) | members | 39 | No area: no api-docs entry |
 | UIView.animate(withDuration:animations:) | members | 37 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:) |
 | UIApplication.LaunchOptionsKey | types | 36 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:options:animations:completion:) | members | 33 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:) |
+| UIImage.init(contentsOfFile:) | members | 32 | No area: no api-docs entry |
 | UIGraphicsEndImageContext | types | 31 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsEndImageContext is not listed in conformance/PASSING.txt |
 | UIGraphicsEndImageContext.init() | members | 31 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsEndImageContext is not listed in conformance/PASSING.txt |
 | UIGraphicsGetImageFromCurrentImageContext | types | 31 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetImageFromCurrentImageContext is not listed in conformance/PASSING.txt |
 | UIGraphicsGetImageFromCurrentImageContext.init() | members | 31 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetImageFromCurrentImageContext is not listed in conformance/PASSING.txt |
 | UIApplication.willResignActiveNotification | members | 30 | No area: no api-docs entry |
 | UIView.animate(withDuration:animations:completion:) | members | 29 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:animations:completion:) |
+| UIImage.init(cgImage:) | members | 28 | UIKit/UIImage: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIImage: its compile probe UIKit/UIImage/compile_UIImage_init_cgImage is not listed in conformance/PASSING.txt |
 | UIColor.label | members | 27 | UIKit/UIColor: an unimplemented trap names UIColor.label |
 | UIGraphicsBeginImageContextWithOptions | types | 26 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsBeginImageContextWithOptions is not listed in conformance/PASSING.txt |
 | UIGraphicsBeginImageContextWithOptions.init(_:_:_:) | members | 26 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsBeginImageContextWithOptions is not listed in conformance/PASSING.txt |
@@ -112,13 +102,8 @@ Unimplemented rows in the top 95% (47).
 | UITraitCollection.init(userInterfaceStyle:) | members | 23 | No area: no api-docs entry |
 | UIBezierPath.init(rect:) | members | 22 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_rect is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:delay:options:animations:) | members | 21 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
+| UIImage.init(imageLiteralResourceName:) | members | 20 | No area: no api-docs entry |
 | UIResponder.keyboardFrameEndUserInfoKey | members | 20 | No area: no api-docs entry |
 | UIGraphicsGetCurrentContext | types | 19 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetCurrentContext is not listed in conformance/PASSING.txt |
 | UIGraphicsGetCurrentContext.init() | members | 19 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetCurrentContext is not listed in conformance/PASSING.txt |
-| UIBezierPath.init() | members | 17 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init is not listed in conformance/PASSING.txt |
-| UIColor.secondaryLabel | members | 17 | UIKit/UIColor: an unimplemented trap names UIColor.secondaryLabel |
-| UIGraphicsImageRenderer.init(size:format:) | members | 16 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size_format is not listed in conformance/PASSING.txt |
-| UIGraphicsImageRendererFormat | types | 16 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRendererFormat is not listed in conformance/PASSING.txt |
-| UIResponder.keyboardWillShowNotification | members | 16 | No area: no api-docs entry |
-| UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) | members | 16 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
-| UIWindow.init(windowScene:) | members | 16 | No area: no api-docs entry |
+| UIImage.SymbolConfiguration.init(weight:) | members | 18 | No area: no api-docs entry |
