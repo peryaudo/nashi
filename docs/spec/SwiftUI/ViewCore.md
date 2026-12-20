@@ -279,6 +279,10 @@ no late evaluation was recorded in these probes.
   (`child_stored_binding_inputs`).
   Compare reused callbacks inside direct enum cases, cases with additional associated fields and indirect cases, across unrelated parent updates,
   changes of an associated field and callback, and a case transition (`child_enum_callback_payloads`).
+  Compare arrays of elements with custom equality and arrays with synthesized element equality, first reconstructed from equal elements,
+  then passed from stored arrays, and subsequently changing the ignored field twice and the compared field once (`child_array_custom_equality`).
+  Compare concrete class metatype and `Any.Type` inputs across unrelated parent updates and changes of the represented class
+  (`child_metatype_inputs`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
   after an unrelated parent state change and after a change to the underlying state.
   Compare an Equatable stored input with custom equality that ignores one field, and an Equatable child view
