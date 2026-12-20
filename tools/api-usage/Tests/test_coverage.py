@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import resource
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -75,6 +76,20 @@ class UsageCoverage(unittest.TestCase):
         self.assertEqual(result.returncode, status, result.stderr)
         self.assertEqual(result.stdout, "")
         return result.stderr
+
+    def test_first_app_declared_reads_the_built_swift_decls_report(self):
+        self.put("Sources/Kit/Value.swift", """public struct Value {
+    public func visible() {}
+    public func _underscored() {}
+    @available(*, unavailable) public func unavailable() {}
+    func internalMember() {}
+}
+""")
+        self.put("Sources/Kit/Extension.swift", "extension Value { public var count: Int { 1 } }\n")
+        declared = runpy.run_path(str(TOOL.with_name("first-app")))["declared"]
+        self.assertEqual(declared(self.root, "Kit"), {
+            "Value", "Value.visible()", "Value._underscored()", "Value.unavailable()", "Value.count",
+        })
 
     def test_first_app_resolves_extension_properties_and_call_results(self):
         self.docs(symbol("Value", "struct"), symbol("Returned", "struct"),

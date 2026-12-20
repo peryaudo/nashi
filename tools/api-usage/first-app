@@ -123,7 +123,9 @@ def declared(root, module):
     if not paths:
         return set()
     data = command([ROOT / ".build/debug/swift-decls", *paths])
-    if data["format"] != 3 or [item["path"] for item in data["files"]] != list(map(str, paths)):
+    # tools/swift-decls/README.md, version 4. This report counts source declarations,
+    # including those omitted by the compiler's symbol graph.
+    if data["format"] != 4 or [item["path"] for item in data["files"]] != list(map(str, paths)):
         raise coverage.Unusable(f"invalid declaration report for {module}")
     return {entry["name"] for file in data["files"] for entry in file["declarations"]}
 

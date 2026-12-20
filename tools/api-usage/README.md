@@ -314,7 +314,8 @@ imports, and matching app member spellings where available. Unresolved reference
 excluded from framework counts. SwiftSyntax cannot determine receiver types,
 resolve overloads, or discover the exports of frameworks whose inventory is absent. Some
 local members and standard-library references can occur among unresolved rows.
-`swift-decls` supplies public source declaration names, including inactive branches.
+`swift-decls` supplies public source declaration names, including inactive branches, using the
+[version 4 declaration report](../swift-decls/README.md).
 A passing public compile probe from a listed target area is target evidence,
 including TypeIndex compile probes. A host pass is reported independently. `some` means only some matching entries qualify;
 `no entry` means there is no compile probe specified. Missing inventories are expected

@@ -73,4 +73,6 @@ Version 4 adds `graphVisible` for the direct-entry rule of check 5 of `tools/lin
   covers state passed through helpers and cleanup that depends on control flow.
 
 The tests are `tools/swift-decls/Tests` (the suite `SwiftDeclsTests`, which `make check` requires)
-and the self-test of `tools/lint-integrity`, which reads this format.
+and the self-test of `tools/lint-integrity`, which reads this format. The first-app report reader
+in `tools/api-usage/first-app` is tested against the built executable in
+`tools/api-usage/Tests/test_coverage.py`.
