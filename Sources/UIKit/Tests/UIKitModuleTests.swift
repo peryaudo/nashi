@@ -1633,7 +1633,7 @@ final class UIKitAppLaunchTests: XCTestCase {
 
 // Target-only documented sequence from SceneLifecycle.md D7–D17.
 final class SwiftUIAppSceneTests: XCTestCase {
-    func testBlurRasterizationReportsUnsupportedEffect() throws {
+    func testBlurRasterizationRendersPositiveRadius() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
         let source = """
@@ -1654,10 +1654,23 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 window.makeKeyAndVisible()
                 window.layoutIfNeeded()
                 if CommandLine.arguments[3] == "render" {
-                    let context = CGContext(data: nil, width: 16, height: 16, bitsPerComponent: 8,
-                                            bytesPerRow: 64, space: CGColorSpaceCreateDeviceRGB(),
+                    let context = CGContext(data: nil, width: Int(UIScreen.main.bounds.width), height: Int(UIScreen.main.bounds.height), bitsPerComponent: 8,
+                                            bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
                     host.view.layer.render(in: context)
+                    let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                    var hasColor = false
+                    var hasIntermediate = false
+                    for y in 0..<context.height {
+                        for x in 0..<context.width {
+                            let index = y * context.bytesPerRow + x * 4
+                            let red = bytes[index], green = bytes[index + 1], blue = bytes[index + 2]
+                            hasColor = hasColor || red != green || green != blue
+                            hasIntermediate = hasIntermediate || [red, green, blue].contains { $0 > 0 && $0 < 255 }
+                        }
+                    }
+                    precondition(hasColor)
+                    if radius > 0 { precondition(hasIntermediate) }
                 }
             }
             MainActor.assumeIsolated { verify() }
@@ -1671,8 +1684,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             let layout = try execute([program.path, "20", opacity, "layout"])
             XCTAssertTrue(layout.silentSuccess, layout.everything)
             let render = try execute([program.path, "20", opacity, "render"])
-            XCTAssertTrue(render.signalled, render.everything)
-            XCTAssertTrue(render.everything.contains("nashi: unimplemented API reached: View.blur(radius:opaque:) (declared at "), render.everything)
+            XCTAssertTrue(render.silentSuccess, render.everything)
         }
     }
 

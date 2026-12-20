@@ -252,9 +252,37 @@ public final class CGContext: Hashable {
         draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false)
     }
 
+    // Hierarchy rendering composites colours before rounding to the output byte.
+    @_spi(NashiImplementation) public var nashiHierarchyCompositing = false
+
+    private func compositeHierarchyFill(_ coverage: [UInt8]) {
+        let alpha = CGFloat(Float16(state.colorAlpha)) * state.alpha
+        let components = [state.red, state.green, state.blue].map { CGFloat(Float16($0)) }
+        let bytes = drawingStorage.assumingMemoryBound(to: UInt8.self)
+        for y in 0..<height {
+            for x in 0..<width {
+                let index = y * width + x
+                let amount = CGFloat(Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)) / 255
+                guard amount > 0 else { continue }
+                let sourceAlpha = alpha * amount
+                let offset = y * drawingStride + x * 4
+                for channel in 0..<3 {
+                    let value = components[channel] * sourceAlpha * 255 + CGFloat(bytes[offset + channel]) * (1 - sourceAlpha)
+                    bytes[offset + channel] = UInt8(clamping: Int(value.rounded()))
+                }
+                let value = sourceAlpha * 255 + CGFloat(bytes[offset + 3]) * (1 - sourceAlpha)
+                bytes[offset + 3] = UInt8(clamping: Int(value.rounded()))
+            }
+        }
+    }
+
     private func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true) {
         guard !shape.elements.isEmpty else { return }
         let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
+        if nashiHierarchyCompositing && !clear && state.blend == .normal && !drawingLittleEndian && drawingAlphaInfo == .premultipliedLast && state.colorAlpha < 1 {
+            compositeHierarchyFill(coverage)
+            return
+        }
         guard let w = Int32(exactly: width), let h = Int32(exactly: height),
               let stride = Int32(exactly: drawingStride) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")

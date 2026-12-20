@@ -5,7 +5,7 @@ import Foundation
 import Observation
 import UIKit
 import CoreGraphics
-import QuartzCore
+@_spi(NashiImplementation) import QuartzCore
 import Combine
 internal import NashiRuntime
 
@@ -1384,7 +1384,7 @@ extension GeometryReader: LayoutView {
                     let layer: CALayer
                     if let resolved = color.color {
                         layer = CALayer()
-                        layer.backgroundColor = resolved.cgColor
+                        layer.backgroundColor = resolved.resolvedColor(with: UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)).cgColor
                     } else {
                         layer = UnresolvedRedLayer()
                     }
@@ -1434,13 +1434,26 @@ extension GeometryReader: LayoutView {
         destination.layer.addSublayer(layer)
         colorLayers.append(layer)
     }
-    fileprivate func markUnsupportedBlur(in rect: CGRect) {
-        guard !HiddenLayout.active, !rect.isEmpty, let host else { return }
-        let layer = UnresolvedBlurLayer()
+    fileprivate func withBlur(_ radius: CGFloat, opaque: Bool, in rect: CGRect, _ draw: () -> Preferences) -> Preferences {
+        let start = colorLayers.count
+        let preferences = draw()
+        guard radius.isFinite, radius > 0, !rect.isEmpty, let host else { return preferences }
         let destination = drawingView ?? host
-        layer.frame = destination.convert(rect, from: host.window)
-        destination.layer.addSublayer(layer)
-        colorLayers.append(layer)
+        let layers = Array(colorLayers.dropFirst(start))
+        guard !layers.isEmpty else { return preferences }
+        let frame = destination.convert(rect, from: host.window)
+        let group = CALayer()
+        group.frame = frame
+        for layer in layers {
+            let local = layer.frame.offsetBy(dx: -frame.minX, dy: -frame.minY)
+            group.addSublayer(layer)
+            layer.frame = local
+        }
+        group.nashiGaussianBlur = radius
+        group.nashiBlurOpaque = opaque
+        destination.layer.addSublayer(group)
+        colorLayers.replaceSubrange(start..., with: [group])
+        return preferences
     }
 
     fileprivate func drawImage(_ image: UIImage, in rect: CGRect) {
@@ -1564,13 +1577,6 @@ private final class UnresolvedRedLayer: CALayer {
     override var backgroundColor: CGColor? {
         get { nashiUnimplemented("Color.red resolution") }
         set { nashiUnimplemented("Color.red resolution") }
-    }
-}
-
-private final class UnresolvedBlurLayer: CALayer {
-    override var backgroundColor: CGColor? {
-        get { nashiUnimplemented("View.blur(radius:opaque:)") }
-        set { nashiUnimplemented("View.blur(radius:opaque:)") }
     }
 }
 
@@ -2201,12 +2207,10 @@ internal nonisolated struct BlurLayoutView<Content: View>: View, LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         guard radius != 0 else { return child }
-        // Both opaque and transparent nonzero Gaussian effects await rasterization support.
         func mark(_ layout: ViewLayout) -> ViewLayout {
             var result = layout
             result.draw = { rect in
-                engine.markUnsupportedBlur(in: rect)
-                return layout.draw(rect)
+                engine.withBlur(radius, opaque: opaque, in: rect) { layout.draw(rect) }
             }
             result.members = layout.members?.map(mark)
             return result
@@ -2742,7 +2746,7 @@ internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, Lay
     }
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        shapeLayout(shape, engine: engine, node: node, revision: revision, rectangleColor: fill == nil ? nil : (paint as? Color)?.color)
+        shapeLayout(shape, engine: engine, node: node, revision: revision, rectangleColor: fill == nil ? nil : (paint as? Color)?.color?.resolvedColor(with: UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)))
     }
 }
 

@@ -8,7 +8,7 @@ with a radius above zero. Evaluation is in [ViewCore](ViewCore.md), size and pla
 [Controls](Controls.md) (B1–B4) and [Appearance](Appearance.md), the values of the UIKit system colours in [UIColor](../UIKit/UIColor.md).
 What is left out is in [the gaps file](../../known-gaps/SwiftUI/EnvironmentTraits.md).
 
-The oracle has not run for this area. No answer below comes from a golden; every open point is marked "Unspecified: confirm with a probe".
+The public goldens identify the pinned oracle observations below.
 
 ## Scope
 
@@ -131,9 +131,19 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2); th
   setting, which the probes do not make.
 - `colorSchemeContrast`, asset catalogue colours, and the `Color` system colours such as `.primary` (their pixels beneath a scheme).
 
+- Hierarchy compositing precision beyond the recorded swatches: a sweep of translucent sRGB channel and alpha values over light, dark and coloured backgrounds would distinguish rounding of source channels and alpha from rounding of the final composite. Nashi uses half-precision source channels before compositing translucent fills into a standard RGBA bitmap; the choice of precision is not established by the swatch goldens.
+- Blur outside ordinary sizes: negative, NaN and infinite radii, very large finite radii and view extents, and fractional device-pixel sampling. Nashi treats nonpositive and nonfinite radii as an identity, and limits raster allocation and convolution to ordinary extents. Inputs at the boundaries and a rendered asymmetric image would settle the remaining rendering choices.
+
 ## Oracle answers used in the implementation
 
-None yet: the oracle has not run for this area.
+- C1–C3: `content_sizes_order` records the twelve categories in ascending size order, with the accessibility sizes last; `schemes_order` records light then dark; `directions_order` records leftToRight then rightToLeft. Each string is the case name.
+- C4: `host_defaults` records large and leftToRight.
+- S1: `scheme_scope_dark` and `scheme_scope_light` record the specified scheme at both descendant levels and light in the sibling. S3: `scheme_layout` records equal sizes of the two rows and each of their components, and a single hosting view in the snapshot.
+- S2: `scheme_nested` records the inner scheme independently of the outer one. S5: `scheme_environment_order` records dark in both arrangements, where the innermost modifier writes dark.
+- S4: `scheme_update` records owner, dependent and independent body evaluations increasing together on each toggle; the root remains at one.
+- S6: `semantic_light` records RGBA (255,255,255,255), (255,255,255,255), (232,232,232,255); `semantic_dark` records (0,0,0,255), (44,44,46,255), (169,169,172,255) in swatch order.
+- S7: `semantic_update` records the owner increasing with each toggle, with the swatches body and root remaining at one. The fills are resolved at drawing time.
+- B6–B8: `blur_profile_2_opaque`, `blur_profile_2_transparent` and `blur_update_positive` record unchanged frames for the inside and outside of the blur. The opaque and transparent pixel profiles differ, and the update leaves the leaf body count at one while the owner's count increases. Nashi uses its own separable premultiplied sRGB Gaussian; the measured profiles are compared in the gaps file.
 
 ## Probe coverage
 

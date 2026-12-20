@@ -3,7 +3,7 @@
 // Declaration-only surface from docs/spec/UIKit/FirstAppInventory.md,
 // UIImage.md and UIGraphicsImageRenderer.md. Runtime behavior belongs to those areas.
 import Foundation
-import CoreGraphics
+@_spi(NashiImplementation) import CoreGraphics
 internal import NashiRuntime
 
 @frozen public enum UIBackgroundFetchResult: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
@@ -58,7 +58,9 @@ open class UIGraphicsRenderer: NSObject {}
 
 @objc(UIGraphicsRendererContext)
 open class UIGraphicsRendererContext: NSObject {
-    open var cgContext: CGContext { nashiUnimplemented("UIGraphicsRendererContext.cgContext") }
+    private let bitmap: CGContext
+    internal init(bitmap: CGContext) { self.bitmap = bitmap; super.init() }
+    open var cgContext: CGContext { bitmap }
 }
 
 @objc(UIGraphicsImageRendererContext)
@@ -96,9 +98,40 @@ open class UIGraphicsImageRendererFormat: UIGraphicsRendererFormat {
 
 @objc(UIGraphicsImageRenderer)
 open class UIGraphicsImageRenderer: UIGraphicsRenderer {
-    public convenience init(size: CGSize) { nashiUnimplemented("UIGraphicsImageRenderer.init(size:)") }
-    public init(size: CGSize, format: UIGraphicsImageRendererFormat) { nashiUnimplemented("UIGraphicsImageRenderer.init(size:format:)") }
-    open func image(actions: (UIGraphicsImageRendererContext) -> Void) -> UIImage { nashiUnimplemented("UIGraphicsImageRenderer.image(actions:)") }
+    private let size: CGSize
+    private let scale: CGFloat
+    private let opaque: Bool
+    private static let bitmapKey = "Nashi.UIKit.UIGraphicsImageRenderer.currentBitmap"
+    internal static var currentBitmap: CGContext? {
+        Thread.current.threadDictionary[bitmapKey] as? CGContext
+    }
+
+    public convenience init(size: CGSize) { self.init(size: size, format: UIGraphicsImageRendererFormat()) }
+    public init(size: CGSize, format: UIGraphicsImageRendererFormat) {
+        self.size = size
+        scale = format.scale
+        opaque = format.opaque
+        super.init()
+    }
+    open func image(actions: (UIGraphicsImageRendererContext) -> Void) -> UIImage {
+        let width = ceil(size.width * scale), height = ceil(size.height * scale)
+        guard scale.isFinite, scale > 0, width > 0, height > 0,
+              width < CGFloat(Int.max), height < CGFloat(Int.max),
+              let bitmap = CGContext(data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8,
+                                     bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                     bitmapInfo: (opaque ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue) else {
+            nashiUnimplemented("UIGraphicsImageRenderer.image(actions:) bitmap")
+        }
+        bitmap.nashiHierarchyCompositing = true
+        bitmap.translateBy(x: 0, y: height)
+        bitmap.scaleBy(x: scale, y: -scale)
+        let previous = Self.currentBitmap
+        Thread.current.threadDictionary[Self.bitmapKey] = bitmap
+        defer { Thread.current.threadDictionary[Self.bitmapKey] = previous }
+        actions(UIGraphicsImageRendererContext(bitmap: bitmap))
+        guard let image = bitmap.makeImage() else { nashiUnimplemented("UIGraphicsImageRenderer.image(actions:) image") }
+        return UIImage(cgImage: image, scale: scale, orientation: .up)
+    }
 }
 
 public func UIImageWriteToSavedPhotosAlbum(_ image: UIImage, _ completionTarget: Any?, _ completionSelector: Selector?, _ contextInfo: UnsafeMutableRawPointer?) {

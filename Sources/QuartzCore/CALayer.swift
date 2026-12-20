@@ -561,8 +561,68 @@ open class CALayer: NSObject, NSSecureCoding {
         }
     }
 
+    @_spi(NashiImplementation) public var nashiGaussianBlur: CGFloat = 0
+    @_spi(NashiImplementation) public var nashiBlurOpaque = false
+
+    private func renderBlur(in ctx: CGContext) {
+        // EnvironmentTraits B7: a separable Gaussian in premultiplied sRGB.
+        let sigma = nashiGaussianBlur * (nashiBlurOpaque ? 0.5 : 1)
+        guard sigma.isFinite, sigma > 0, sigma <= 128,
+              bounds.width <= 4096, bounds.height <= 4096, !bounds.isEmpty else {
+            nashiUnimplemented("View.blur(radius:opaque:) raster extent")
+        }
+        let padding = Int(ceil(3 * sigma))
+        let width = Int(ceil(bounds.width)) + 2 * padding
+        let height = Int(ceil(bounds.height)) + 2 * padding
+        guard let bitmap = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                     bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                     bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+              let bytes = bitmap.data?.assumingMemoryBound(to: UInt8.self) else {
+            nashiUnimplemented("View.blur(radius:opaque:) bitmap")
+        }
+        bitmap.translateBy(x: CGFloat(padding) - bounds.minX, y: CGFloat(height - padding) + bounds.minY)
+        bitmap.scaleBy(x: 1, y: -1)
+        renderSubtree(in: bitmap, applyBlur: false)
+        let weights = (-padding...padding).map { exp(-0.5 * pow(CGFloat($0) / sigma, 2)) }
+        let total = weights.reduce(0, +)
+        let kernel = weights.map { $0 / total }
+        var temporary = [Float](repeating: 0, count: width * height * 4)
+        for y in 0..<height {
+            for x in 0..<width {
+                for offset in max(-padding, -x)...min(padding, width - 1 - x) {
+                    let weight = Float(kernel[offset + padding])
+                    for channel in 0..<4 {
+                        temporary[(y * width + x) * 4 + channel] += weight * Float(bytes[y * bitmap.bytesPerRow + (x + offset) * 4 + channel])
+                    }
+                }
+            }
+        }
+        for y in 0..<height {
+            for x in 0..<width {
+                for channel in 0..<4 {
+                    var value: Float = 0
+                    for offset in max(-padding, -y)...min(padding, height - 1 - y) {
+                        value += Float(kernel[offset + padding]) * temporary[((y + offset) * width + x) * 4 + channel]
+                    }
+                    bytes[y * bitmap.bytesPerRow + x * 4 + channel] = UInt8(clamping: Int(value.rounded()))
+                }
+            }
+        }
+        guard let image = bitmap.makeImage() else { nashiUnimplemented("View.blur(radius:opaque:) image") }
+        ctx.saveGState()
+        ctx.translateBy(x: bounds.minX - CGFloat(padding), y: bounds.minY - CGFloat(padding))
+        ctx.translateBy(x: 0, y: CGFloat(height))
+        ctx.scaleBy(x: 1, y: -1)
+        ctx.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+        ctx.restoreGState()
+    }
+
     // SolidColorViews U1–U5: opacity fades the composed subtree.
-    private func renderSubtree(in ctx: CGContext) {
+    private func renderSubtree(in ctx: CGContext, applyBlur: Bool = true) {
+        if applyBlur && nashiGaussianBlur > 0 {
+            renderBlur(in: ctx)
+            return
+        }
         guard !isHidden, opacity > 0 else { return }
         guard borderWidth <= 0, CATransform3DIsIdentity(sublayerTransform) else {
             nashiUnimplemented("CALayer.render(in:)")

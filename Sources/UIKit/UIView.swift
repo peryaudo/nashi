@@ -772,7 +772,17 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func encodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.encodeRestorableState(with:)") }
     open func decodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.decodeRestorableState(with:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }
-    @MainActor @preconcurrency open func drawHierarchy(in rect: CGRect, afterScreenUpdates afterUpdates: Bool) -> Bool { nashiUnimplemented("UIView.drawHierarchy(in:afterScreenUpdates:)") }
+    @MainActor @preconcurrency open func drawHierarchy(in rect: CGRect, afterScreenUpdates afterUpdates: Bool) -> Bool {
+        guard let context = UIGraphicsImageRenderer.currentBitmap, !bounds.isEmpty else { return false }
+        if afterUpdates { layoutIfNeeded() }
+        context.saveGState()
+        context.translateBy(x: rect.minX, y: rect.minY)
+        context.scaleBy(x: rect.width / bounds.width, y: rect.height / bounds.height)
+        context.translateBy(x: -bounds.minX, y: -bounds.minY)
+        layer.render(in: context)
+        context.restoreGState()
+        return true
+    }
     open func endEditing(_ force: Bool) -> Bool { nashiUnimplemented("UIView.endEditing(_:)") }
     open var accessibilityIgnoresInvertColors: Bool {
         get { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }

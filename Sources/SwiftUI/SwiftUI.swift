@@ -154,7 +154,7 @@ public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
 }
 
 public enum ColorScheme: CaseIterable, Equatable, Hashable, Sendable {
-    public static var allCases: [ColorScheme] { nashiUnimplemented("ColorScheme.allCases") }
+    public static var allCases: [ColorScheme] { [.light, .dark] }
     case dark
     case light
 }
@@ -208,7 +208,6 @@ public enum ContentSizeCategory: CaseIterable, Equatable, Hashable, Sendable {
     case accessibilityExtraLarge
     case accessibilityExtraExtraLarge
     case accessibilityExtraExtraExtraLarge
-    public static var allCases: [ContentSizeCategory] { nashiUnimplemented("ContentSizeCategory.allCases") }
 }
 
 public nonisolated struct Divider {
@@ -470,7 +469,7 @@ public protocol InsettableShape : Shape {
 }
 
 public enum LayoutDirection: CaseIterable, Equatable, Hashable, Sendable {
-    public static var allCases: [LayoutDirection] { nashiUnimplemented("LayoutDirection.allCases") }
+    public static var allCases: [LayoutDirection] { [.leftToRight, .rightToLeft] }
     case leftToRight
     case rightToLeft
 }
@@ -1073,7 +1072,7 @@ public extension View {
     nonisolated func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges) }
     nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment) }
     nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { BlurLayoutView(content: self, radius: radius, opaque: opaque) }
-    nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { nashiUnimplemented("View.colorScheme(_:)") }
+    nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { environment(\.colorScheme, colorScheme) }
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { ContentShapeLayoutView(content: self, shape: shape, eoFill: eoFill) }
     nonisolated func disabled(_ disabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .disabled(disabled)) }
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
