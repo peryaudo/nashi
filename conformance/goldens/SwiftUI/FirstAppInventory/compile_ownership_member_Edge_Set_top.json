@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_Edge_Set_top",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "410750a90627b1f91b7948ce5b6874f7be9c23062f5e98a7a659644d2e97aeba"
+}

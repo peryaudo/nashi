@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_LayoutDirection_rightToLeft",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73780bd48580cb77fdaa8440dabfd56ae944a9743df5fe5631e27d2529b0f265"
+}

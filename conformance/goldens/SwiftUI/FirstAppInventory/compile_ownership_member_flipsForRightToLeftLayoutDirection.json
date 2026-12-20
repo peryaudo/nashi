@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_flipsForRightToLeftLayoutDirection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44cd86ca16261bef7a0b2d3072f2561922f202f2d2913f99ceed5ebd61b847cc"
+}
