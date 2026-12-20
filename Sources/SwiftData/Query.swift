@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Spec: docs/spec/SwiftData/Query.md.
 import Foundation
-@_spi(NashiImplementation) import SwiftUI
+import SwiftUI
 internal import NashiRuntime
 
 @attached(accessor)
@@ -9,16 +9,13 @@ internal import NashiRuntime
 public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "QueryMacro")
 
 @MainActor @preconcurrency @propertyWrapper public struct Query<Element, Result> where Element: PersistentModel {
-    nonisolated private let identity = UUID()
-    private var descriptor: FetchDescriptor<Element>
-    private var storage: QueryStorage<Element>?
-    private var sortResults: (([Element]) -> [Element])?
+    private var mounted: QueryMount<Element>
     private let empty: Result
 
     public init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [],
                 transaction: Transaction? = nil) where Result == [Element] {
         if transaction != nil { nashiUnimplemented("Query.init(filter:sort:transaction:)") }
-        self.descriptor = FetchDescriptor(predicate: filter, sortBy: descriptors)
+        self.mounted = QueryMount(descriptor: FetchDescriptor(predicate: filter, sortBy: descriptors))
         self.empty = []
     }
 
@@ -26,7 +23,7 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
                        order: SortOrder = .forward, transaction: Transaction? = nil)
         where Result == [Element], Value: Comparable {
         self.init(filter: filter, transaction: transaction)
-        sortResults = { models in
+        mounted.sortResults = { models in
             models.sorted { left, right in
                 let lhs = left[keyPath: keyPath], rhs = right[keyPath: keyPath]
                 if lhs == rhs { return left.memory.inserted && !right.memory.inserted }
@@ -39,7 +36,7 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
                        order: SortOrder = .forward, transaction: Transaction? = nil)
         where Result == [Element], Value: Comparable {
         self.init(filter: filter, transaction: transaction)
-        sortResults = { models in
+        mounted.sortResults = { models in
             models.sorted { left, right in
                 let lhs = left[keyPath: keyPath], rhs = right[keyPath: keyPath]
                 switch (lhs, rhs) {
@@ -56,7 +53,7 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
 
     public init(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil) where Result == [Element] {
         if transaction != nil { nashiUnimplemented("Query.init(_:transaction:)") }
-        self.descriptor = descriptor
+        self.mounted = QueryMount(descriptor: descriptor)
         self.empty = []
     }
 
@@ -82,33 +79,42 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
     }
 
     public var wrappedValue: Result {
-        (storage?.results as? Result) ?? empty
+        (mounted.storage?.results as? Result) ?? empty
     }
 
     public var fetchError: (any Error)? {
-        storage?.error
+        mounted.storage?.error
     }
 
     public var modelContext: ModelContext {
-        guard let context = storage?.context else { nashiUnimplemented("Query.modelContext") }
+        guard let context = mounted.storage?.context else { nashiUnimplemented("Query.modelContext") }
         return context
     }
 
     nonisolated public mutating func update() {
-        MainActor.assumeIsolated { storage?.fetch(descriptor, sort: sortResults) }
+        MainActor.assumeIsolated { mounted.storage?.fetch(mounted.descriptor, sort: mounted.sortResults) }
     }
 }
 
 extension Query: DynamicProperty {}
 
-@_spi(NashiImplementation) extension Query: ExternalMountProperty {
-    nonisolated public func sameInput(as other: Any) -> Bool {
+@MainActor private struct QueryMount<Element: PersistentModel>: DynamicProperty, ExternalMountProperty {
+    nonisolated private let identity = UUID()
+    let descriptor: FetchDescriptor<Element>
+    var storage: QueryStorage<Element>?
+    var sortResults: (([Element]) -> [Element])?
+
+    init(descriptor: FetchDescriptor<Element>) {
+        self.descriptor = descriptor
+    }
+
+    nonisolated func sameInput(as other: Any) -> Bool {
         (other as? Self)?.identity == identity
     }
 
-    public mutating func mount(environment: EnvironmentValues, storage: inout Any?, initialRender: Bool,
+    mutating func mount(environment: Any, storage: inout Any?, initialRender: Bool,
                                invalidate: @escaping @Sendable () -> Void, refresh: () -> Void) {
-        let context = environment.modelContext
+        let context = (environment as! EnvironmentValues).modelContext
         if let existing = storage as? QueryStorage<Element>, existing.context === context {
             self.storage = existing
             if existing.consumeRefresh() { refresh() }

@@ -345,17 +345,6 @@ private func containsEnvironmentFields<V>(_ value: V) -> Bool {
     return contains
 }
 
-// Integration point for dynamic properties implemented in other Nashi modules.
-@_spi(NashiImplementation) public protocol ExternalMountProperty: DynamicProperty {
-    @MainActor mutating func mount(environment: EnvironmentValues, storage: inout Any?, initialRender: Bool,
-                                  invalidate: @escaping @Sendable () -> Void, refresh: () -> Void)
-    func sameInput(as other: Any) -> Bool
-}
-
-@_spi(NashiImplementation) public protocol ExternalMountStorage {
-    func observedChange()
-}
-
 internal protocol MountProperty {
     func sameInput(as other: Any) -> Bool
     @MainActor mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool)
@@ -1236,7 +1225,7 @@ extension GeometryReader: LayoutView {
                     node?.invalidate()
                 }, refresh: { node.needsInstallationRefresh = true; node.dirty = true })
                 node.externalProperties[fieldPath] = storage
-                return property
+                return property as! any DynamicProperty
             }
             return prepare(value, node: node, environment: environment, inputChanged: inputChanged, path: fieldPath)
         }
