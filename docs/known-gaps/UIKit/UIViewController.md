@@ -156,8 +156,8 @@ All nine retained compile probes of `UIEdgeInsets` pass against the C structure 
 
 ## Target diagnostics
 
-The latest `make conform FILTER=UIKit/UIViewController` reports 271/360 passing after matching the four
-late child attachment observations (A18) and revalidating presentation state after view loading. The 89 failures
+The latest `make conform FILTER=UIKit/UIViewController` reports 282/371 passing after matching all five
+late child attachment observations (A18) and all ten interrupted-presentation observations (P24). The 89 failures
 are the 87 missing-type and protocol compile probes listed above, `present_then_dismiss_animated`, and
 `sheet_structure`. No other probe fails.
 
@@ -167,8 +167,9 @@ are the 87 missing-type and protocol compile probes listed above, `present_then_
   all retained window-frame sweeps and all twelve non-finite additional-insets probes.
 - All `safe_area_after_*`, `safe_area_transform_then_*` and `safe_area_anchor_then_*` probes pass.
 - All containment, appearance, rapid-root replacement, manual-subtree and reentrant presentation and dismissal
-  probes pass except the immediate pair of animated calls named above. All four A18 probes of child attachment
-  during initial appearance pass.
+  probes pass except the immediate pair of animated calls named above. All five A18 probes of child attachment
+  during initial appearance pass, as do all ten P24 probes of competing presentations, root replacement during loading and
+  detachment after a presentation is queued.
 - The targeted `UIKitAppLaunchTests.testReentrantRootReplacementStopsStalePresentation` regression test passes, including
   child attachment and reentrant presentation loading. All five `UIKitPublicSymbolTests` pass.
 - The earlier AppLaunch regression run reported 102/111 passing, with the nine failures already named in

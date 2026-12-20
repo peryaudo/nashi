@@ -158,12 +158,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         target.presenter = self
         target.presentationWindow = window
         target.presentationRoot = root
+        let sourceSuperview = viewIfLoaded?.superview
         target.presentationGeneration += 1
         let generation = target.presentationGeneration
         target.presenting = true
         target.dismissing = false
         target.loadViewIfNeeded()
-        RunLoop.main.perform { [weak self, weak target] in
+        RunLoop.main.perform { [weak self, weak target, weak sourceSuperview] in
             MainActor.assumeIsolated {
                 guard let self, let target else { return }
                 @MainActor func abandon() {
@@ -193,12 +194,23 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     return false
                 }
                 guard current() else { return }
-                guard self.viewIfLoaded?.window === window else {
-                    abandon()
-                    return
+                let full = target.modalPresentationStyle == .fullScreen
+                if self.viewIfLoaded?.window !== window {
+                    // P24: detaching the presenter does not cancel a queued presentation
+                    // while its original presentation destination remains in the window.
+                    guard let view = self.viewIfLoaded, view.window == nil,
+                          let sourceSuperview, sourceSuperview === window || sourceSuperview.window === window else {
+                        abandon()
+                        return
+                    }
+                    target.presentationInProgress = true
+                    if full {
+                        sourceSuperview.addSubview(view)
+                        guard current() else { return }
+                        guard view.window === window else { abandon(); return }
+                    }
                 }
                 target.presentationInProgress = true
-                let full = target.modalPresentationStyle == .fullScreen
                 if full {
                     self.previousSuperview = self.view.superview
                     self.forwardWillDisappear(flag, whileCurrent: current)

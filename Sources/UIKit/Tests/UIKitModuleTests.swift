@@ -1198,20 +1198,24 @@ final class UIKitAppLaunchTests: XCTestCase {
                     }
                 }
 
-                do {
+                // P24: a queued presentation survives detachment of the root view.
+                for style in [UIModalPresentationStyle.fullScreen, .overFullScreen] {
                     let window = UIWindow(frame: UIScreen.main.bounds)
                     let presenter = Controller()
                     let destination = Controller()
-                    destination.modalPresentationStyle = .fullScreen
+                    destination.modalPresentationStyle = style
                     window.rootViewController = presenter
                     window.makeKeyAndVisible()
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
-                    presenter.present(destination, animated: false)
+                    var completed = false
+                    presenter.present(destination, animated: false) { completed = true }
                     presenter.view.removeFromSuperview()
+                    precondition(presenter.view.window == nil && destination.isBeingPresented)
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                     precondition(window.rootViewController === presenter)
-                    precondition(presenter.presentedViewController == nil)
-                    precondition(destination.presentingViewController == nil && !destination.isBeingPresented)
+                    precondition(presenter.presentedViewController === destination)
+                    precondition(destination.presentingViewController === presenter && !destination.isBeingPresented)
+                    precondition(completed && destination.view.window === window && presenter.view.window == nil)
                     window.isHidden = true
                     window.rootViewController = nil
                 }
