@@ -1,6 +1,6 @@
 # UIColor known gaps
 
-After implementing trait styles and the semantic palette, the target judge reports
+After adopting the documented trait inventory and implementing the semantic palette, the target judge reports
 211/223 public probes passing, with the same twelve failures. All thirteen new
 style, palette and resolution probes pass, including nested resolution.
 

@@ -248,9 +248,12 @@ Compile probes
 
 ## Explicit style resolution
 
-The existing [T] and [Dyn] references describe traits and explicit resolution. The
-inventory adds the public style initializer, style getter and enum used by the
-resolution calls. All three new compile probes have successful oracle goldens.
+The existing [T] and [Dyn] references describe traits and explicit resolution.
+The public style initializer, style getter and enum used by the resolution calls
+are declared using the entries and availability in `UIKit/UITraitCollection`
+from [TraitStyleInventory.md](TraitStyleInventory.md). The three UIColor compile
+probes also have successful oracle goldens. Raw integer values and the SwiftUI
+initializer are outside the scope of explicit color resolution.
 
 - U33. The five public semantic resolution probes cover the full palette listed in
   the area's inventory, including legacy text and table background colors. Each
@@ -323,7 +326,7 @@ resolution calls. All three new compile probes have successful oracle goldens.
   is preserved by the initializer and getter, without relying on raw values.
   All three golden rows confirm exact style preservation.
 
-The target judge reports 211/223 public probes passing. All thirteen new
+The target judge after rebasing onto the trait inventory reports 211/223 public probes passing. All thirteen new
 compile, trait style, semantic palette and explicit resolution probes pass,
 including both nested resolution probes.
 The twelve earlier failures remain listed in `docs/known-gaps/UIKit/UIColor.md`.
