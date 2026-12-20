@@ -80,6 +80,8 @@ class UsageCoverage(unittest.TestCase):
         self.docs(symbol("Value", "struct"), symbol("Returned", "struct"),
                   symbol("Mapping", "protocol"), symbol("Returned:Mapping", "conformance"),
                   symbol("Value.environment", "property"), symbol("Value.userInfo", "property"),
+                  symbol("Value.items", "property", declaration="var items: [Returned] { get }"),
+                  symbol("Returned.detail", "property"),
                   symbol("Value.make()", "method", declaration="func make() -> Returned"),
                   symbol("Mapping.map(_:)", "method"),
                   symbol("Returned.choice", "property"),
@@ -111,13 +113,18 @@ extension Value {
     func use() {
         _ = environment["key"]
         _ = userInfo
+        _ = unknownProperty
+        _ = items.first?.detail
         _ = make().map { $0 }
         _ = localResult().map { $0 }
         _ = self.convert(using: .choice)
         _ = self.contextual(.otherChoice)
     }
     func shadow(environment: Int) { _ = environment }
-    func shadowLocal() { let userInfo = 1; _ = userInfo }
+    func shadowLocal() { let userInfo = 1; _ = userInfo; let unknownProperty = 2; _ = unknownProperty }
+    var ownProperty: Int { get { 0 } set { _ = newValue } }
+    func ownRead() { _ = ownProperty }
+    func handle() { do { try work() } catch { _ = error } }
 }
 func show(error: ExternalError) { _ = error.description }
 """)
@@ -128,6 +135,12 @@ func show(error: ExternalError) { _ = error.description }
         report = (self.root / "docs/first-app.md").read_text()
         self.assertIn("| .environment | members | 1 | yes | yes | Value.environment (written receiver root: Value) |\n", report)
         self.assertIn("| .userInfo | members | 1 | yes | yes | Value.userInfo (written receiver root: Value) |\n", report)
+        self.assertIn("| .detail | members | 1 | yes | yes | Returned.detail (documented receiver result: Value.items.first) |\n", report)
+        unresolved = report.split("## Unresolved\n", 1)[1]
+        self.assertIn("| .unknownProperty | members | 1 | unknown | unknown | receiver or prefix: Kit; written receiver root: Value; imports: Kit |\n", unresolved)
+        self.assertNotIn("| .ownProperty |", report)
+        self.assertNotIn("| .newValue |", report)
+        self.assertNotIn("| .error |", report)
         self.assertIn("| .map() | members | 1 | yes | yes | Mapping.map(_:) (documented receiver result: Value.make()) |\n", report)
         self.assertIn("| .map() | members | 1 | yes | yes | Mapping.map(_:) (resolved app property chain: Value.localResult()) |\n", report)
         self.assertIn("| .description | members | 1 | yes | yes | ExternalError.description (written receiver root: ExternalError) |\n", report)

@@ -125,7 +125,7 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertEqual(result.propertyTypes["Repository.session"], ["Connection"])
         XCTAssertEqual(result.members["Response..status"], 3)
         XCTAssertEqual(result.members["Components..host"], 4)
-        XCTAssertEqual(result.members["Connection...convert()"], 1)
+        XCTAssertEqual(result.members["Repository.session.result...convert()"], 1)
         XCTAssertEqual(result.members[".visit()"], 1)
         XCTAssertEqual(result.members["Bool..toggle()"], 1)
         XCTAssertEqual(result.propertyTypes["Screen._flag"], ["State"])

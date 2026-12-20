@@ -369,6 +369,16 @@ public enum Scan {
                     let owner = String(reference.name[..<separator.lowerBound]).replacingOccurrences(of: "<>", with: "")
                     let bases = inherited[owner, default: []].subtracting(topLevel)
                     let tail = reference.name[separator.upperBound...]
+                    if tail.hasPrefix("."), !tail.hasPrefix(".."), let dot = owner.firstIndex(of: ".") {
+                        let root = String(owner[..<dot])
+                        let property = String(owner[owner.index(after: dot)...].prefix { $0 != "." })
+                        if propertyType(root, member: property) != nil {
+                            // Retain the written chain when its first property has a known
+                            // app declaration. The report can follow subsequent results.
+                            tally.members[marker + reference.name, default: 0] += count
+                            continue
+                        }
+                    }
                     let memberTail = tail.drop(while: { $0 == "." })
                     let member = String(memberTail.prefix { $0 != "(" })
                     let constructor = tail.hasPrefix("..")

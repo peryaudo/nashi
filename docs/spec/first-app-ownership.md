@@ -225,6 +225,13 @@ feedback calls in `UIKit/FirstAppInventory` all compiled on the oracle. Their
 contextual entries distinguish the `.medium`, `.success` and `.error` arguments
 from other same-spelled members in the app.
 
+The app's `extension ModelContainer` reads the bare property in
+`configurations.first?.name`. The `compile_ownership_type_ModelContainer`
+witness establishes the receiver type, but no compile witness yet establishes
+its `configurations` property's collection type or `ModelConfiguration.name`.
+The bare property remains in Unresolved instead of being omitted. The collector
+retains the full collection access path for subsequent typed witnesses.
+
 ## Not probed
 
 The mapping deliberately distinguishes a type or function reference from a call.

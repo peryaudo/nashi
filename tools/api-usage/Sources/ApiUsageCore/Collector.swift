@@ -323,6 +323,13 @@ private final class Collector: SyntaxVisitor {
                binds(name, parameters: initializer.signature.parameterClause.parameters) { return true }
             if let subscriptDecl = scope.as(SubscriptDeclSyntax.self),
                binds(name, parameters: subscriptDecl.parameterClause.parameters) { return true }
+            if let accessor = scope.as(AccessorDeclSyntax.self) {
+                let parameter = accessor.parameters?.name.text
+                let kind = accessor.accessorSpecifier.text
+                let implicit = kind == "set" || kind == "willSet" ? "newValue" : kind == "didSet" ? "oldValue" : nil
+                if name == (parameter ?? implicit) { return true }
+            }
+            if let clause = scope.as(CatchClauseSyntax.self), clause.catchItems.isEmpty, name == "error" { return true }
             if let closure = scope.as(ClosureExprSyntax.self), let clause = closure.signature?.parameterClause {
                 switch clause {
                 case .simpleInput(let params):
@@ -554,7 +561,12 @@ private final class Collector: SyntaxVisitor {
                 let interveningResult = owner.hasSuffix("..") ? ".<result>" : ""
                 return origin + interveningResult + "." + property + "."
             }
-            if let owner = receiverRoot(base, allowMember: false) { return owner + "." }
+            if let owner = receiverRoot(base, allowMember: false) {
+                if let path = deepReceiverRoot(base), isCapitalized(path) {
+                    return path + "." + property + "."
+                }
+                return owner + "."
+            }
         }
         if let optional = expression.as(OptionalChainingExprSyntax.self) { return receiverRoot(optional.expression, allowMember: allowMember) }
         return nil

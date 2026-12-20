@@ -625,10 +625,15 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 candidates.append((module, qualified, matches))
         if separator and not deep and not constructor and not owners:
             owners = {module: "direct member inventory, declaration or witness" for module in direct_member_modules}
+        unresolved_extension = False
         if bare_extension:
             candidates = [item for item in candidates if item[0] in direct_member_modules]
             if not candidates:
-                continue
+                if not owners and not explicit_module:
+                    continue
+                # A known framework extension can contain a property whose API
+                # inventory is still absent. Keep the reference as unresolved.
+                unresolved_extension = True
         # An explicit module qualifier can disambiguate. Ordinary imports cannot,
         # since another module may re-export an equally named declaration.
         if generated_owner:
@@ -647,7 +652,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             separator = ""
             explicit_module = None
             owners = {}
-        if separator and not explicit_module and len(owners) == 1:
+        if separator and not explicit_module and len(owners) == 1 and not unresolved_extension:
             receiver_module = next(iter(owners))
             if not witnesses or receiver_module in witnesses:
                 candidates = [item for item in candidates if item[0] == receiver_module]
@@ -660,7 +665,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         if explicit_module:
             candidates = [item for item in candidates if item[0] == explicit_module]
             owners = {explicit_module: "explicit module qualifier"}
-            if separator and not candidates:
+            if separator and not candidates and not unresolved_extension:
                 candidates = [(explicit_module, name, [])]
         if receiver_evidence and app_match and ((not deep and not constructor and not generic_receiver)
                                                 or any(module in (direct_member_modules if generic_receiver else supported_modules) for module in owners)):
@@ -704,7 +709,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         if kind == "members" and labels is None and "." not in stem and not candidates:
             continue
         fallback = None
-        if not candidates and not app_match:
+        if not candidates and not app_match and not unresolved_extension:
             if name.startswith("."):
                 # A method spelling can be a planning lead. A bare property can have an unrelated receiver.
                 owners = {module: evidence for module, evidence in member_hints.get(stem[1:], {}).items()
@@ -718,7 +723,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                                and not implicit_untyped and len(candidates) == 1 and bool(candidates[0][2])
                                and (not written_receiver or candidates[0][0] in receiver_modules
                                     or candidates[0][0] in direct_member_modules))
-        if (expected_unresolved or not candidates or len(candidates) > 1 or app_match
+        if (unresolved_extension or expected_unresolved or not candidates or len(candidates) > 1 or app_match
                 or (name.startswith(".") and fallback is None and candidates[0][0] not in witnesses
                     and not receiver_evidence and not inventory_candidate)):
             # Imports constrain where a reference might be visible, but cannot establish its owner.

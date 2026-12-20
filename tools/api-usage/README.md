@@ -239,7 +239,10 @@ A single-argument method context carries `^` and its written call spelling; agre
 documented parameter types can establish the expected type. A typed oracle witness can
 also use the exact contextual key (for example, `^method(_:)..member` with symbol
 `ArgumentType.member`). Bare nonlocal property references inside extensions carry
-`~` and the extended type, and require direct member evidence. Written method result
+`~` and the extended type. Direct member evidence is required for a module row;
+when a framework extension is known but the member has no evidence, the reference
+remains in Unresolved. Lexical bindings and declared app members are excluded.
+Written method result
 paths retain the call spelling, including argument labels. Source-declared method
 results share the `propertyTypes` mapping with written property types. Documented
 simple method result types and inventoried conformances can establish the receiver
