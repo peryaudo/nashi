@@ -80,6 +80,8 @@ vertical metrics for light, regular and bold at all seven first-app sizes pass,
 as do the eight preferred styles and their bold variants, and the named-font
 metrics and measurements. The failures consist of the 102 italic-dependent
 probes above, the two missing-type compile probes and the six width comparisons below.
+The configured-font run of `CoreText/LineMeasure` reports 138/138 PASS, including
+`font_name_matching`. `check-suites ValueTypesTests` reports OK, 17 tests.
 
 The two missing-type compile probes remain known gaps:
 `compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics` and
