@@ -82,7 +82,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -155,7 +155,7 @@ func probe_SwiftData_Query_on_change_parent_state(_ r: Recorder) {
         let journal = Journal()
         let parent = Journal()
         context.insert(Row("initial", 1))
-        observe(FeedbackParent(journal: journal, parent: parent).modelContainer(c), [journal, parent], r, steps: [
+        try observe(FeedbackParent(journal: journal, parent: parent).modelContainer(c), [journal, parent], r, steps: [
             { context.insert(Row("later", 2)) }
         ])
     } catch {

@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -132,7 +132,7 @@ func probe_SwiftData_Query_actor_insert(_ r: Recorder) {
         let c = try container("actor_insert")
         let context = c.mainContext
         let journal = Journal()
-        observe(Leaf(journal, query: Query(filter: #Predicate<Row> { $0.rank >= 2 }, sort: \Row.rank)).modelContainer(c), [journal], r, steps: [
+        try observe(Leaf(journal, query: Query(filter: #Predicate<Row> { $0.rank >= 2 }, sort: \Row.rank)).modelContainer(c), [journal], r, steps: [
             {
                 var complete = false
                 let worker = Writer(modelContainer: c)

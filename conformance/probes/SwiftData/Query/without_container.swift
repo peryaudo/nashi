@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -122,5 +122,5 @@ private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
 @MainActor
 func probe_SwiftData_Query_without_container(_ r: Recorder) {
     let journal = Journal()
-    observe(Leaf(journal), [journal], r)
+    try! observe(Leaf(journal), [journal], r)
 }

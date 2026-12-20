@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -128,7 +128,7 @@ func probe_SwiftData_Query_environment_context_override(_ r: Recorder) {
         let other = ModelContext(c)
         other.autosaveEnabled = false
         other.insert(Row("pending", 1))
-        observe(Leaf(journal).environment(\.modelContext, other).modelContainer(c), [journal], r)
+        try observe(Leaf(journal).environment(\.modelContext, other).modelContainer(c), [journal], r)
     } catch {
         r.record("error", true)
     }

@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -127,7 +127,7 @@ func probe_SwiftData_Query_ridges_descending_heights(_ r: Recorder) {
         let journal = Journal()
         for (name, rank) in [("K", 7), ("M", 9), ("L", 8)] { context.insert(Row(name, rank)) }
         try context.save()
-        observe(Leaf(journal, query: Query(sort: \Row.rank, order: .reverse)).modelContainer(c), [journal], r)
+        try observe(Leaf(journal, query: Query(sort: \Row.rank, order: .reverse)).modelContainer(c), [journal], r)
         r.record("fetch", try context.fetch(FetchDescriptor<Row>(sortBy: [SortDescriptor(\Row.rank, order: .reverse)])).map { $0.name })
     } catch {
         r.record("error", true)

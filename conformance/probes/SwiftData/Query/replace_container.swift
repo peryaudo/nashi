@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -140,7 +140,7 @@ func probe_SwiftData_Query_replace_container(_ r: Recorder) {
         second.mainContext.insert(Row("second", 2))
         try context.save()
         try second.mainContext.save()
-        observe(Replacement(journal: journal, first: c, second: second), [journal], r, steps: [{ journal.change?(1) }])
+        try observe(Replacement(journal: journal, first: c, second: second), [journal], r, steps: [{ journal.change?(1) }])
     } catch {
         r.record("error", true)
     }

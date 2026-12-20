@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -153,7 +153,7 @@ func probe_SwiftData_Query_rebuild_membership(_ r: Recorder) {
         let journal = Journal()
         for (name, rank) in [("C", 3), ("A", 1), ("B", 2)] { context.insert(Row(name, rank)) }
         try context.save()
-        observe(Parent(journal: journal, kind: "filter").modelContainer(c), [journal], r, steps: [{ journal.change?(3) }, { context.insert(Row("newOnly", 3)) }, { context.insert(Row("oldOnly", 2)) }])
+        try observe(Parent(journal: journal, kind: "filter").modelContainer(c), [journal], r, steps: [{ journal.change?(3) }, { context.insert(Row("newOnly", 3)) }, { context.insert(Row("oldOnly", 2)) }])
     } catch {
         r.record("error", true)
     }

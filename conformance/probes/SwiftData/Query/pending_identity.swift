@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -128,7 +128,7 @@ func probe_SwiftData_Query_pending_identity(_ r: Recorder) {
         let row = Row("pending", 1)
         context.insert(row)
         journal.held = row
-        observe(Leaf(journal).modelContainer(c), [journal], r)
+        try observe(Leaf(journal).modelContainer(c), [journal], r)
         r.record("identity", journal.identity)
     } catch {
         r.record("error", true)

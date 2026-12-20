@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -128,7 +128,7 @@ func probe_SwiftData_Query_sieve_retains_pebbles(_ r: Recorder) {
         for (name, rank) in [("C", 3), ("A", 1), ("B", 2)] { context.insert(Row(name, rank)) }
         try context.save()
         let predicate = #Predicate<Row> { $0.rank >= 3 }
-        observe(Leaf(journal, query: Query(filter: predicate), unordered: true).modelContainer(c), [journal], r)
+        try observe(Leaf(journal, query: Query(filter: predicate), unordered: true).modelContainer(c), [journal], r)
         r.record("fetch", try context.fetch(FetchDescriptor<Row>(predicate: predicate)).map { $0.name }.sorted())
     } catch {
         r.record("error", true)

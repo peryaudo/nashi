@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -153,7 +153,7 @@ func probe_SwiftData_Query_compass_turns_around(_ r: Recorder) {
         let journal = Journal()
         for (name, rank) in [("Z", 7), ("Y", 5), ("X", 6)] { context.insert(Row(name, rank)) }
         try context.save()
-        observe(Parent(journal: journal, kind: "order").modelContainer(c), [journal], r, steps: [{ journal.change?(1) }])
+        try observe(Parent(journal: journal, kind: "order").modelContainer(c), [journal], r, steps: [{ journal.change?(1) }])
     } catch {
         r.record("error", true)
     }

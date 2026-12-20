@@ -81,7 +81,7 @@ private func container(_ name: String) throws -> ModelContainer {
 
 @MainActor
 private func observe<V: View>(_ root: V, _ journals: [Journal], _ r: Recorder,
-                             steps: [() throws -> Void] = []) rethrows {
+                             steps: [() throws -> Void] = []) throws {
     let host = UIHostingController(rootView: root)
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer {
@@ -125,7 +125,7 @@ func probe_SwiftData_Query_initial_empty(_ r: Recorder) {
         let c = try container("initial_empty")
         let context = c.mainContext
         let journal = Journal()
-        observe(Leaf(journal, unordered: true).modelContainer(c), [journal], r)
+        try observe(Leaf(journal, unordered: true).modelContainer(c), [journal], r)
     } catch {
         r.record("error", true)
     }
