@@ -1,0 +1,267 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/Layout
+
+Spec memo for how SwiftUI sizes and places views: `VStack`, `HStack` and `ZStack`, `Spacer`, `padding`, `frame`, `background`, `hidden`, `Rectangle`,
+`aspectRatio`, `ignoresSafeArea`, and `GeometryReader` among them. How the tree is evaluated, how the hosting controller sizes its root, and what it does
+with a root of several views is in [ViewCore](ViewCore.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Layout.md).
+
+The oracle has not run for this area. "Documented behavior" summarizes the cited pages and talks. "Recorded by earlier areas" cites goldens. Everything under
+"Unspecified: confirm with a probe" is open.
+
+## Scope
+
+What must match is the global frame of every child, and the `body` counts after each step, for views whose updates come to rest and for ordinary sizes.
+Feedback that does not come to rest, and non-finite or degenerate input (a minimum above a maximum, a ratio of zero or below), are outside the bound; the gaps
+file holds them. The set of probes closes after the second review round.
+
+## Sources
+
+Fetched 2026-12-20, one page at a time. S stands for `https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [VS] [HS] [ZS] | S/vstack, S/hstack, S/zstack, with the page of each initializer |
+| [Spacer] [minLength] | S/spacer, S/spacer/init(minlength:), S/spacer/minlength |
+| [Divider] [Rect] | S/divider, S/rectangle |
+| [Al] [HA] [VA] | S/alignment, S/horizontalalignment, S/verticalalignment, with the member pages that the entries cite |
+| [Edge] [Set] [EI] | S/edge, S/edge/set, S/edgeinsets, with the member pages |
+| [CM] [SAR] | S/contentmode, S/safearearegions, with the member pages |
+| [pad] [pad.len] [pad.ins] | S/view/padding(_:_:), S/view/padding(_:)-68shk, S/view/padding(_:) |
+| [frame] [flex] | S/view/frame(width:height:alignment:), S/view/frame(minwidth:idealwidth:maxwidth:minheight:idealheight:maxheight:alignment:) |
+| [bg] [bg.content] [bg.style] | S/view/background(_:alignment:), S/view/background(alignment:content:), S/view/background(_:ignoressafeareaedges:) |
+| [overlay] [hidden] | S/view/overlay(_:alignment:), S/view/hidden() |
+| [ratio] [safe] | S/view/aspectratio(_:contentmode:), S/view/ignoressafearea(_:edges:) |
+| [GR] [GP] | S/geometryreader, S/geometryproxy |
+| [PVS] [spacing] | S/proposedviewsize, S/layoutsubview/spacing |
+| [simple] [addbg] | S/laying-out-a-simple-view, S/adding-a-background-to-your-view |
+| [W237] | https://developer.apple.com/videos/play/wwdc2019/237/ (transcript, "Building Custom Views with SwiftUI") |
+| [W10056] | https://developer.apple.com/videos/play/wwdc2022/10056/ (transcript, "Compose custom layouts with SwiftUI") |
+
+The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2): they write `ContentBuilder` for `ViewBuilder`, and mark
+`background(_:alignment:)` and `overlay(_:alignment:)` deprecated from 27.3. [safe] refers to a form `ignoresSafeArea(_:alignment:)`, whose page gave 404.
+
+## Documented behavior
+
+### Proposal and answer
+
+- D1. Layout goes down and up the tree. A parent proposes a size to a child, the child chooses its own size, and the parent places the child. The parent
+  cannot force a size [W237] [simple].
+- D2. The corners of a view are rounded to the nearest pixel [W237].
+- D3. A dimension of a proposal may be absent. Asked with zero a view answers with its minimum, with infinity its maximum, with nothing its ideal size
+  [PVS]. One dimension can be asked so while the other is fixed [PVS].
+- D4. Colors and shapes take all the space offered [simple] [frame]. Others have an ideal size of their own [simple].
+- D5. The root view is centered in the space of its host [W237].
+
+### Stacks
+
+- D6. `VStack` and `HStack` place their children in order along an axis, without overlap. Alignment defaults to the center; spacing defaults to nil, which lets the stack choose a
+  distance for each pair of neighbors [VS] [HS]. The choice comes from preferences that each view has for its edges and may depend on both neighbors
+  [spacing] [W10056]. A given spacing replaces the preferences [W10056].
+- D7. A stack first takes its spacing off the proposal. The rest is divided equally among the children without a size; the least flexible child gets the first offer and
+  its answer is taken off. This repeats until all have a size [W237].
+- D8. The children are then lined up with the spacing and aligned on the other axis, and the stack takes the size that just encloses them [W237].
+- D9. `ZStack` puts later children in front of earlier ones and aligns them in both axes, by default at their centers [ZS]. Its size is that of its largest child
+  [simple]; the sizes of its children do not depend on one another [addbg].
+
+### Spacer
+
+- D10. A spacer has no content and expands as far as it can along the axis of its stack. A stack that contains one takes the space its parent allows on that axis;
+  without one, the stack goes up to the sum of its children's ideal sizes [Spacer].
+- D11. With `minLength` nil the system's default spacing between views applies [minLength].
+
+### Padding
+
+- D12. Padding proposes to its child the proposal less the insets, answers with the child's size plus the insets, and places the child by them [W237] [simple].
+- D13. `padding(_:_:)` pads the given edges, all by default, by the given length. For nil the amount is chosen for platform and context [pad]; the talk names
+  the platform, the type size and the environment [W237]. `padding(_:)` takes one length for all edges [pad.len], or one per edge [pad.ins].
+- D14. Modifiers apply in the order written: a background after padding covers the padding, before it does not [pad].
+
+### Frame
+
+- D15. `frame(width:height:alignment:)` has the given size in each dimension that is not nil, and takes the child's sizing in the other. The child is placed by
+  the alignment and may be larger than the frame and reach beyond it [frame].
+- D16. The flexible form proposes to its child its own proposal, clamped to the constraints, with the ideal value where the proposal has none [flex].
+- D17. Its size in a dimension with neither minimum nor maximum is the child's. With both it is the proposal clamped to them. With one it is the proposal
+  clamped to that one if there is only a minimum and the proposal is less than the child, or only a maximum and the proposal is greater than the child; else the
+  child's size [flex].
+- D18. Every characteristic nil is not a valid use [flex].
+
+### Background, overlay, hidden
+
+- D19. A background is proposed the size of the view it belongs to and does not change that view's size [addbg] [W237]. Several views in the closure form an implicit
+  `ZStack` with center alignment; the alignment given places that stack as one unit [bg.content].
+- D20. A style as background fills the view's bounds, and ignores the safe area at the given edges, all by default [bg.style].
+- D21. An overlay is the same in front: the modified view alone decides the layout [overlay].
+- D22. A hidden view is not drawn and gets no events, but stays in the hierarchy and keeps its place [hidden].
+
+### Aspect ratio
+
+- D23. The ratio is width over height. Nil keeps the view's own. `.fit` and `.fill` say whether the result fits in the space of the parent or fills it [ratio].
+
+### Safe area and geometry
+
+- D24. Views are sized and placed inside the safe area by default. `ignoresSafeArea` proposes the size enlarged at the given edges and regions, by default all [safe]. Edges not
+  named stay as they are. The keyboard's safe area is a region of its own [SAR] [addbg].
+- D25. For a view of fixed size the enlarged space may move it: the alignment then follows from the ignored edges, so that ignoring only the bottom aligns at the
+  bottom [safe]. This page describes a later SDK.
+- D26. `GeometryReader` offers its parent a flexible size [GR].
+
+### Direction
+
+- D27. Leading is left and trailing right in a left-to-right environment, and reversed in a right-to-left one [Al].
+
+## Recorded by earlier areas
+
+The window of these probes is 402 x 874 points with a safe area from y 62 to y 840.
+
+- `SwiftUI/ViewCore/range_frames`: three flexible views at the root stand under one another, 254 points high at y 62, 324 and 586, so 8 points apart.
+- `SwiftUI/ViewCore/hosting_size_color_unbounded_width` and `..._height`: a color takes 10 points in a dimension without bound.
+- `SwiftUI/ViewCore/hosting_size_foreach_fractional` and `hosting_size_nested_group_fractional`: the fitted size is rounded up to the pixel.
+- `SwiftUI/ViewCore/geometry_content_two`, `geometry_content_three`, `geometry_content_group`: several flexible views in a `GeometryReader` lie over one another in its
+  full rectangle.
+- `SwiftUI/ViewCore/two_colors`: colors make no UIKit view below the hosting view.
+- `SwiftUI/ViewCore/geometry_offset_resize`: the global frame is relative to the window.
+
+That the implicit stack at the root equals a `VStack` written out is not recorded: see S1.
+
+## Declarations
+
+- `EdgeInsets`, `Edge.Set` and the alignments lacked members that a probe of this area needs. Added with entries: the five missing combinations at top and bottom,
+  `horizontal`, `vertical` and the initializer of `Alignment`; `HorizontalAlignment.trailing`; `VerticalAlignment.top` and `bottom`; `Edge.Set.vertical` and
+  `init(_:)`; the four insets and the initializer of `EdgeInsets`; `Spacer.minLength`; `SafeAreaRegions.container` and `keyboard`; and
+  `View.padding(_:)` for insets. They have no compile probe yet.
+- The static members are `static let` on the pages and computed on the target while they trap. The implementation may make them stored.
+- The pages show no `body` for the stacks, `Spacer` and `Divider`; their witness is `Never` ([WitnessInventory](WitnessInventory.md)).
+- `background(_:ignoresSafeAreaEdges:)` is marked as disfavored on the target, so a `Color`, which is a view and a style, takes
+  `background(_:alignment:)`. No page says which overload the pinned compiler takes: see G4. The two differ at the edge of the safe area (D19, D20).
+
+### Which area the entries are under
+
+Six types that this area uses are not transcribed whole: `Alignment`, `HorizontalAlignment`, `VerticalAlignment`, `Edge` with `Edge.Set`, `EdgeInsets` and
+`Rectangle`. Their entries (type, conformances, members) are under `SwiftUI/<Type>`, which is not a target area, with `membersTranscribed` false on the type; the modifiers are under
+`SwiftUI/View`, as before ([DECISIONS.md](../../../DECISIONS.md), 2026-12-20). `SwiftUI/Layout` owns `VStack`, `HStack`, `ZStack`, `Spacer`, `Divider`, `ContentMode` and
+`SafeAreaRegions`, each whole for iOS: the second initializer of `ZStack` is for visionOS alone.
+
+## How to observe
+
+- Mount the view in a hosting controller in a window, as the probes of ViewCore do. Record after each step the snapshot, the frames, and the `body` counts.
+- A frame is taken by a `GeometryReader` with `Color.clear` and `preference(key:value:)` in the background of the view measured. This uses the background under test: for
+  D19 itself, take the frame also with the `GeometryReader` as the child, and compare.
+- The parent's proposal shows as the frame of a flexible child. An unbounded or absent proposal comes from `sizeThatFits(in:)` of the hosting controller
+  with a very large value, or from a parent that has an ideal size.
+- Give children different fixed sizes, so that a swapped alignment or order shows.
+- Make the numbers such that rounding shows: the pixel is a third of a point. Compare frames in global coordinates and sizes from the proxy; only one of them may be rounded.
+- Leaves are `Color` and `Rectangle`. `Text` and `Image` trap in this area.
+
+## Unspecified: confirm with a probe
+
+### Values
+
+The value sets below are not generated by a rule in any page, so each is to be recorded whole.
+
+- A1. `rawValue` of the four cases of `Edge` and the order of `allCases`; `Edge(rawValue:)` just outside the range.
+- A2. `rawValue` of the seven static members of `Edge.Set`; whether `init(_:)` of each edge equals the static member of that name, and `horizontal`, `vertical` and `all` the
+  unions. `contains` and `union` as `OptionSet` gives them.
+- A3. `rawValue` of `SafeAreaRegions.container`, `keyboard` and `all`: whether `all` holds only these two bits or every bit.
+- A4. `EdgeInsets()`: four zeros or something else. Equality when one inset differs.
+- A5. Whether each of the nine alignments equals `Alignment(horizontal:vertical:)` of its parts, and what `horizontal` and `vertical` read.
+- A6. `ContentMode.allCases` and its order. `Spacer().minLength`: nil or a number.
+
+### Stacks
+
+- S1. Default spacing in `VStack` and `HStack` for each pair of color, rectangle, nested stack, padded view, framed view, hidden view, `GeometryReader`, `ZStack` and
+  `Spacer`. One constant for all pairs, or a value that depends on the pair, above all beside a `Spacer` or a nested stack whose own edge is a `Spacer`.
+- S2. Whether `EmptyView`, a false `if` and an empty `ForEach` in a stack take spacing. (At the root they take none, ViewCore S3.)
+- S3. Spacing of 0, a fraction, and a negative value.
+- S4. Dividing the space: three flexible children; one fixed and two flexible; children with different maximum and minimum widths, in an order in which the least
+  flexible is not first. The frames tell whether D7 holds and what breaks a tie. Candidates for "least flexible": the smallest range between minimum and maximum, or the
+  smallest maximum.
+- S5. Fixed children whose sum exceeds the stack's space: does the stack exceed its parent, and where is it placed. What does a flexible child beside them get: zero or more.
+- S6. The stack's size on the other axis with a flexible child, with fixed children only, and with one of each.
+- S7. The three horizontal alignments in a `VStack` and the three vertical ones in an `HStack`, with children of different fixed sizes.
+- S8. Thirds and sevenths: whether the positions of the children are rounded each from the exact sum, or added up from rounded sizes. Frames for widths that are no whole
+  number of pixels, and a centered child whose offset falls on half a pixel.
+- S9. A stack of no child, and of one child: size and place.
+- S10. Nested stacks, two levels, of mixed axes with spacers, as the rows of the first app are.
+- S11. `ZStack`: the size with one flexible and one fixed child and with two fixed children of which one is wider and one taller; the nine alignments.
+- S12. Whether `layoutDirection` set to right to left reverses the order of an `HStack`, the leading edge of padding, and leading alignment in `VStack`, `ZStack` and `frame`,
+  and whether global frames show it.
+- S13. Children through `Group`, `ForEach`, an optional and an `if`, compared with the same children written directly.
+
+### Spacer
+
+- P1. The length along the axis when the stack is squeezed, for `minLength` nil, 0 and 30: whether nil gives 8, another length or 0, and whether default spacing is
+  added on both sides of it.
+- P2. Its size on the other axis: zero or the stack's.
+- P3. Two and three spacers in one stack, with equal and with different minimum lengths; a spacer beside a flexible color: equal shares or one of them first.
+- P4. A spacer in a `ZStack`, as the root, in a `background`, and inside a `Group` in an `HStack`: does it expand on both axes, on one, or not at all.
+- P5. A stack with a spacer asked for its size without a bound: the spacer at its minimum or at another ideal length.
+
+### Padding
+
+- Q1. The default amount, on all edges, `.horizontal`, `.vertical` and each single edge. Whether it differs in a window of another width.
+- Q2. Padding of more than the space offered: the child's size (zero or negative) and the padded view's.
+- Q3. Zero, a fraction, and a negative length. A negative one may enlarge the child, or be taken as zero.
+- Q4. An `EdgeInsets` with four different values, and two paddings one after the other compared with their sum.
+- Q5. Padding beside siblings: whether it changes the default spacing at its padded edges.
+
+### Frame
+
+- F1. Fixed width alone, height alone, both, for a flexible and for a fixed child; the nine alignments for a child smaller than the frame.
+- F2. A fixed child larger than the frame: by how much it overhangs at each alignment, and what its neighbors in a stack do.
+- F3. `maxWidth: .infinity` alone, with a height, and with each alignment, around a fixed child: in a stack, at the root, and beside a second such view (equal halves
+  less the spacing, or not).
+- F4. D17 for every combination of minimum, ideal and maximum on one axis, with a proposal below the minimum, between, and above the maximum, for a child that is fixed
+  and one that is flexible. The page leaves open what "size of this view" is where the child answers a clamped proposal.
+- F5. `idealWidth` and `idealHeight` under an absent proposal and under a given one.
+- F6. A frame around a frame, a padding around a frame and a frame around padding.
+- F7. `frame()` with no argument in either form: as if it were not there, or not.
+
+### Background and hidden
+
+- G1. A background of fixed size larger than its view, and smaller, at the nine alignments. The view's own frame and its neighbors' must not change.
+- G2. A background of two views: the frames against D19, with center and leading alignment.
+- G3. Whether a preference set in a background reaches the parent, and in which order `reduce` sees the view's value and the background's.
+- G4. Which overload `background(Color.red)` takes: compare `type(of:)` of it with that of `background(Color.red, ignoresSafeAreaEdges: .all)`, without recording a
+  type's name.
+- G5. Evaluations of a view with its own `body` in the background when only the foreground's input changes, and the reverse.
+- G6. A hidden view's frame and its neighbors', whether its preferences reach the parent, whether it keeps state when the state changes, and whether the snapshot differs.
+
+### Rectangle and aspect ratio
+
+- R1. `Rectangle` at the root, in a stack and without a bound: the size offered, and 10 points as a color has, or not. Whether it makes a UIKit view below the hosting view.
+- R2. `aspectRatio` with 2, 0.5 and 4/3, both modes, around a flexible view, in a wide and in a tall space: size of the view, and the size the parent sees under `.fill`,
+  where the view is larger than its space.
+- R3. The ratio nil: around a flexible view, a view with an ideal width and height, and a fixed one.
+- R4. `aspectRatio` around a fixed view: is the view's size kept, and is the result the fitted size or the view's.
+- R5. `aspectRatio` in an `HStack` beside a flexible view, and when one or both dimensions have no bound.
+- R6. Rounding of a fitted size that is no whole number of pixels.
+
+### Safe area
+
+- T1. `ignoresSafeArea()` on the root, for a flexible view and for a fixed one. The fixed view may stay centered in the safe area, or move to the center of the window.
+- T2. Only `.top`, only `.bottom`, `.horizontal`: the frame of a flexible and of a fixed view (D25 is written for a later SDK).
+- T3. On one child of a `VStack` that touches the safe area's edge, and on one that does not: which children grow, and whether their siblings move. On a child inside padding, so that it lies
+  10 points from the edge.
+- T4. On a view whose fixed frame is applied outside of it, and inside of it.
+- T5. `.container`, `.keyboard` and the empty set as regions without a keyboard on screen.
+- T6. In a `background`: how far the background reaches, and whether the view in front moves.
+- T7. The size a `GeometryReader` sees inside and outside of `ignoresSafeArea()`.
+
+### GeometryReader
+
+- Z1. A `GeometryReader` among siblings in a stack: the share it gets, and its size when nothing bounds it.
+- Z2. The place of one fixed child smaller than the reader: top leading, or center.
+- Z3. `.local` and `.global` frames of a child inside padding and nested stacks.
+
+### Updates
+
+- U1. `body` counts and frames after a change of state that alters the spacing, the alignment, the padding, the frame, and the aspect ratio. The owner is expected once for each; whether
+  a child with unchanged input and its own `body` is evaluated, and how often the closure of a `GeometryReader` runs when its size does and does not change.
+- U2. A child inserted and removed in a stack with default spacing; frames and counts after each step.
+- U3. The same view after the window's size changes: frames, and whether any `body` runs.
+
+## Not probed
+
+Nothing is recorded for this area yet. The points above stay open until a golden answers them. The points that the item leaves out, with the inputs that would settle
+them, are in [the gaps file](../../known-gaps/SwiftUI/Layout.md).

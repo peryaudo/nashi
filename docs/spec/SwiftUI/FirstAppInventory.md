@@ -77,9 +77,9 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | Area | Types |
 |---|---|
 | `SwiftUI/ViewCore` | `AnyView`, `TupleView`, `State`, `DynamicProperty`, `EnvironmentKey`, `Entry`, `PreferenceKey` |
-| `SwiftUI/<Type>`, one unlisted area per type ([ViewCore](ViewCore.md), "Which area the entries are under") | `View`, `ViewModifier`, `ViewBuilder`, `EmptyView`, `ModifiedContent`, `Group`, `ForEach`, `Binding`, `Environment`, `EnvironmentValues`, `GeometryReader`, `GeometryProxy`, `CoordinateSpaceProtocol`, `UIHostingController` |
+| `SwiftUI/<Type>`, one unlisted area per type ([ViewCore](ViewCore.md), "Which area the entries are under") | `View`, `ViewModifier`, `ViewBuilder`, `EmptyView`, `ModifiedContent`, `Group`, `ForEach`, `Binding`, `Environment`, `EnvironmentValues`, `GeometryReader`, `GeometryProxy`, `CoordinateSpaceProtocol`, `UIHostingController`; `Alignment`, `HorizontalAlignment`, `VerticalAlignment`, `Edge`, `EdgeInsets`, `Rectangle` ([Layout](Layout.md)) |
 | `SwiftUI/Updates` | `EnvironmentalModifier`, `EquatableView` |
-| `SwiftUI/Layout` | the stacks, `Spacer`, `Divider`, `Rectangle`, the alignments, `Edge`, `EdgeInsets`, `ContentMode`, `SafeAreaRegions` |
+| `SwiftUI/Layout` | the stacks, `Spacer`, `Divider`, `ContentMode`, `SafeAreaRegions` |
 | `SwiftUI/Text` | `Text`, `LocalizedStringKey`, `TextAlignment`, `Font` |
 | `SwiftUI/Controls` | `Button`, `Image`, `ProgressView` and its style |
 | `SwiftUI/List` | `List`, `Section`, `ListStyle`, `GroupedListStyle` |
