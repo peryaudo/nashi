@@ -1,0 +1,1152 @@
+{
+  "probe": "UIKit/UIViewController/present_did_load_competing_over_full_screen",
+  "records": [
+    {
+      "key": "firstCompleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "competingCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retryAttempted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retryCompleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "checkpoints",
+      "kind": "value",
+      "value": [
+        {
+          "event": "beforeCompetingPresent",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": false,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "competingPresentReturned",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": true,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "firstPresentReturned",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": true,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "competingCompletion",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "C",
+                "window": true
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "firstSettled",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "C",
+                "window": true
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "competingDismissalCompletion",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "competingDismissalSettled",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "beforeRetry",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "retryReturned",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "B",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": true,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "retryCompletion",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "B",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "B",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "retrySettled",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "B",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "B",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        }
+      ]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "dismissing": false,
+          "event": "load",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "dismissing": false,
+          "event": "didLoad",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "event": "beforeCompetingPresent",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": false,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "dismissing": false,
+          "event": "load",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "dismissing": false,
+          "event": "didLoad",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "event": "competingPresentReturned",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": true,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "firstPresentReturned",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": true,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "animated": "false",
+          "attached": false,
+          "dismissing": false,
+          "event": "willAppear",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "dismissing": false,
+          "event": "safeArea",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "safeArea",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "C",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "dismissing": false,
+          "event": "isAppearing",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "C",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "willLayout",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "C",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "didLayout",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "C",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "dismissing": false,
+          "event": "didAppear",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "C",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "competingCompletion",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": false,
+          "who": "C",
+          "window": true
+        },
+        {
+          "event": "competingCompletion",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "C",
+                "window": true
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "firstSettled",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "C",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "C",
+                "window": true
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "dismissing": true,
+          "event": "willDisappear",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": false,
+          "who": "C",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": false,
+          "dismissing": true,
+          "event": "didDisappear",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "dismissing": false,
+          "event": "competingDismissalCompletion",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "event": "competingDismissalCompletion",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "competingDismissalSettled",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "beforeRetry",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "retryReturned",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "B",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": true,
+                "who": "B",
+                "window": false
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "animated": "false",
+          "attached": false,
+          "dismissing": false,
+          "event": "willAppear",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "dismissing": false,
+          "event": "safeArea",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "safeArea",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "dismissing": false,
+          "event": "isAppearing",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "willLayout",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "didLayout",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "dismissing": false,
+          "event": "didAppear",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "dismissing": false,
+          "event": "retryCompletion",
+          "loaded": true,
+          "presented": "-",
+          "presenter": "A",
+          "presenting": false,
+          "who": "B",
+          "window": true
+        },
+        {
+          "event": "retryCompletion",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "B",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "B",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        },
+        {
+          "event": "retrySettled",
+          "state": {
+            "controllers": [
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "B",
+                "presenter": "-",
+                "presenting": false,
+                "who": "A",
+                "window": true
+              },
+              {
+                "attached": true,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "A",
+                "presenting": false,
+                "who": "B",
+                "window": true
+              },
+              {
+                "attached": false,
+                "dismissing": false,
+                "loaded": true,
+                "presented": "-",
+                "presenter": "-",
+                "presenting": false,
+                "who": "C",
+                "window": false
+              }
+            ],
+            "root": "A"
+          }
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cbed5ae695f9384d9403b1ad1db1b4d7f1f5efa683735a33e975e027eb02e75"
+}
