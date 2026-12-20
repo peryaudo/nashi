@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_ownership_member_UNAuthorizationOptions_sound",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aaec41851392eb83fdd29fa5180bec3afa504913a5ead2f95ff4ac87b1c5361"
+}
