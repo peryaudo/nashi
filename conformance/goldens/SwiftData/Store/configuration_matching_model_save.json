@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/configuration_matching_model_save",
+  "records": [
+    {
+      "key": "pendingBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pendingAfter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f77590e6e41108fce42ef26bd0e7e4e794999290bcb44b24dc18b05a29e862f"
+}

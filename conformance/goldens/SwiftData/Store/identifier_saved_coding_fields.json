@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/identifier_saved_coding_fields",
+  "records": [
+    {
+      "key": "implementationObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "entityNameMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storeIdentifierMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasPrimaryKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasURI",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c07b5841c47654a34d64873b522dda479be64a74998b6ed398dab2c42b34fd4"
+}

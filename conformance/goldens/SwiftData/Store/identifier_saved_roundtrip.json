@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/identifier_saved_roundtrip",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "581215c042bdd85d722871a38cb435c1edecab0a7ec0c83ef0e898ac109635f2"
+}
