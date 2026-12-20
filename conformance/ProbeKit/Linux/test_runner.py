@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import tracemalloc
 import unittest
 import unittest.mock
 
@@ -2224,6 +2225,36 @@ class Command(unittest.TestCase):
 
 
 class Text(unittest.TestCase):
+    def test_reading_a_small_file_asks_for_no_more_than_the_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "small")
+            with open(path, "wb") as f:
+                f.write(b"0123456789")
+            tracemalloc.start()
+            try:
+                self.assertEqual(runner.read_regular(path, "it"), b"0123456789")
+                self.assertLess(tracemalloc.get_traced_memory()[1], 1024 * 1024)
+            finally:
+                tracemalloc.stop()
+
+    def test_a_file_that_grew_after_it_was_examined_is_read_whole_up_to_the_limit(self):
+        real = os.fstat
+
+        def before(handle):
+            return os.stat_result(size if field == stat.ST_SIZE else value for field, value in enumerate(real(handle)[:10]))
+        with tempfile.TemporaryDirectory() as directory:
+            path = os.path.join(directory, "grown")
+            for length, size in ((10, 0), (10, 9), (10, 10), (10, 12), (11, 0), (11, 9), (11, 10), (11, 11)):
+                with open(path, "wb") as f:
+                    f.write(b"x" * length)
+                with self.subTest(length=length, size=size), unittest.mock.patch.object(runner, "MAX_FILE", 10), \
+                        unittest.mock.patch.object(runner.os, "fstat", before):
+                    if length <= 10:
+                        self.assertEqual(runner.read_regular(path, "it", 10), b"x" * length)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "larger than"):
+                            runner.read_regular(path, "it", 10)
+
     """README.md is the contract of the runner and the host; these hold the code to its text."""
 
     def setUp(self):

@@ -215,9 +215,15 @@ def read_regular(path, what, limit=MAX_FILE):
     try:
         handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
         with os.fdopen(handle, "rb") as f:
-            if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+            status = os.fstat(f.fileno())
+            if not stat.S_ISREG(status.st_mode):
                 raise ValueError("%s is not a regular file" % what)
-            data = f.read(limit + 1)
+            # Asking for the limit at once reserves that much address space for every small file:
+            # after some thousand files fork is refused.
+            size = min(status.st_size, limit)
+            data = f.read(size + 1)
+            if size < len(data) <= limit:  # it has grown since
+                data += f.read(limit + 1 - len(data))
     except OSError as error:
         raise ValueError("%s cannot be read (%s)" % (what, type(error).__name__))
     if len(data) > limit:

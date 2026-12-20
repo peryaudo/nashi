@@ -118,7 +118,11 @@ def read_regular(path, what):
     try:
         handle = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
         with os.fdopen(handle, "rb") as f:
-            data = f.read(MAX_FILE + 1)
+            # Not MAX_FILE at once, which reserves that much address space for every small file.
+            size = min(os.fstat(f.fileno()).st_size, MAX_FILE)
+            data = f.read(size + 1)
+            if size < len(data) <= MAX_FILE:  # it has grown since
+                data += f.read(MAX_FILE + 1 - len(data))
     except OSError as error:
         raise Unusable("%s cannot be read (%s)" % (what, type(error).__name__))
     if len(data) > MAX_FILE:
