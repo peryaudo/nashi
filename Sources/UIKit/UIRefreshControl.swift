@@ -11,7 +11,7 @@ open class UIRefreshControl: UIControl {
         get { nashiUnimplemented("UIRefreshControl.attributedTitle") }
         set { nashiUnimplemented("UIRefreshControl.attributedTitle") }
     }
-    open var isRefreshing: Bool { nashiUnimplemented("UIRefreshControl.isRefreshing") }
+    open private(set) var isRefreshing = false
     open func beginRefreshing() { nashiUnimplemented("UIRefreshControl.beginRefreshing()") }
     open func endRefreshing() { nashiUnimplemented("UIRefreshControl.endRefreshing()") }
 }

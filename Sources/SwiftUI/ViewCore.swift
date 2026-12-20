@@ -2411,6 +2411,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 
 @MainActor private final class ListScrollContainer: UIScrollView {
     var refreshAction: (@Sendable () async -> Void)?
+    lazy var refreshPresentation = RefreshIndicatorPresentation()
     var insets = UIEdgeInsets.zero
     weak var engine: ViewEngine?
     var hasLaidOut = false
@@ -2467,6 +2468,28 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     }
 }
 
+// Material drawing is pending. Preserve the resting list edge-effect view geometry.
+@MainActor private func addNavigationMaterial(to parent: UIView, height: CGFloat, atBottom: Bool, includesImage: Bool) {
+    let region = ListDecoration(frame: CGRect(x: 0, y: atBottom ? parent.bounds.height - height : 0,
+                                               width: parent.bounds.width, height: height))
+    region.alpha = 0
+    region.isUserInteractionEnabled = false
+    parent.addSubview(region)
+    region.addSubview(UIView(frame: region.bounds))
+    let overlay = UIView(frame: region.bounds)
+    overlay.alpha = 0
+    overlay.backgroundColor = .black
+    region.addSubview(overlay)
+    let imageHeight: CGFloat = atBottom ? 272 : 332
+    let imageCenter = atBottom ? height : 0
+    let imageFrame = CGRect(x: -120, y: imageCenter - imageHeight / 2,
+                            width: region.bounds.width + 240, height: imageHeight)
+    let image = UIImageView(frame: includesImage ? imageFrame : .zero)
+    image.alpha = includesImage ? 0.01 : 0
+    image.isHidden = !includesImage
+    region.addSubview(image)
+}
+
 @MainActor private final class ListDeferredRow {
     let node: ViewNode
     let build: () -> ViewLayout
@@ -2521,7 +2544,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             wrapper.addSubview(scroll)
             scroll.frame = wrapper.bounds
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
-            scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX
+            scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
             if scroll.hasLaidOut {
                 let maximum = max(-top, scroll.contentSize.height - viewport.height + bottom)
                 scroll.contentOffset = CGPoint(x: 0, y: min(maximum, max(-top, scroll.contentOffset.y)))
@@ -2805,8 +2828,39 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             }
             merge(&ordered, preferences)
             preferences = ordered
+            if let region = engine.navigationRegion, engine.navigationMount?.bar.superview != nil {
+                let material = ListDecoration(frame: scroll.bounds)
+                material.isUserInteractionEnabled = false
+                scroll.addSubview(material)
+                let scrollable = scroll.contentSize.height + top + bottom > viewport.height
+                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable)
+                if engine.navigationScreen?.search != nil {
+                    addNavigationMaterial(to: material, height: region.insets.bottom + 54.8, atBottom: true, includesImage: true)
+                }
+            }
+            if scroll.refreshAction != nil {
+                let presentation = scroll.refreshPresentation
+                scroll.refreshControl = presentation.control
+                if presentation.control.superview !== presentation.view {
+                    presentation.view.addSubview(presentation.control)
+                }
+                if let bar = engine.navigationMount?.bar {
+                    presentation.layout(width: bar.bounds.width, y: 54)
+                    bar.installRefreshControl(presentation.view)
+                } else {
+                    presentation.layout(width: viewport.width, y: scroll.contentOffset.y + top - 60)
+                    scroll.addSubview(presentation.view)
+                }
+            } else if scroll.refreshControl != nil {
+                scroll.refreshPresentation.view.removeFromSuperview()
+                scroll.refreshControl = nil
+            }
+            // A searchable large-title list has a collapsible 52-point title track.
+            // The resting indicator has the track's length less its two 3-point margins.
+            let titleTrack: CGFloat = engine.navigationScreen?.search != nil && engine.navigationRegion?.hasLargeTitle == true ? 52 : 0
+            let initialLength = max(7, titleTrack - 6)
             let initialIndicator = CGRect(x: viewport.width - 6,
-                y: viewport.height - scroll.indicatorBottomExclusion - 10, width: 3, height: 7)
+                y: viewport.height - scroll.indicatorBottomExclusion - 3 - initialLength, width: 3, height: initialLength)
             let indicatorFrame = (scroll.indicatorFrame ?? initialIndicator).offsetBy(dx: 0, dy: scroll.contentOffset.y)
             let indicator = decoration(indicatorFrame, on: scroll)
             indicator.alpha = 0
@@ -3222,7 +3276,7 @@ private struct NavigationScreenIdentity: Hashable {
 
 @MainActor private final class NavigationHostingContentView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {}
-@MainActor private final class NavigationSearchFieldContent: UIView {}
+@MainActor private final class NavigationSearchFieldContent: UISearchTextField {}
 @MainActor private final class NavigationSearchRegion: UIView {
     let capsule = NavigationSearchView(frame: .zero)
 
@@ -3248,7 +3302,7 @@ private struct NavigationScreenIdentity: Hashable {
 
     private let field = NavigationSearchFieldContent(frame: .zero)
     private let icon = UIImageView(frame: .zero)
-    private let label = nashiMakeNavigationLabel(.zero)
+    private let label = nashiMakeSearchLabel(.zero)
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -3258,6 +3312,7 @@ private struct NavigationScreenIdentity: Hashable {
         field.addSubview(icon)
         field.addSubview(label)
         icon.image = Self.magnifierImage()
+        icon.tintColor = .black
         label.font = .systemFont(ofSize: 17)
     }
 
@@ -3265,9 +3320,11 @@ private struct NavigationScreenIdentity: Hashable {
 
     func configure(_ search: SearchConfiguration) {
         let value = search.text.wrappedValue
+        field.text = value
+        field.placeholder = search.prompt
         label.text = value.isEmpty ? search.prompt : value
         field.frame = bounds.insetBy(dx: 5, dy: 5)
-        let iconSize = CGSize(width: 62 / 3, height: 58 / 3)
+        let iconSize = CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
         icon.frame = CGRect(x: 13, y: 9, width: iconSize.width, height: iconSize.height)
         let scale = UIScreen.main.scale
         let measured = ((label.text ?? "") as NSString).size(withAttributes: [.font: label.font!])
@@ -3300,6 +3357,10 @@ private struct NavigationScreenIdentity: Hashable {
 @MainActor
 private func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel
 
+@_silgen_name("_NashiMakeSearchLabel")
+@MainActor
+private func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel
+
 @_silgen_name("_NashiMakeHostedNavigationController")
 @MainActor
 private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINavigationController
@@ -3310,27 +3371,33 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
 
 @MainActor private final class RefreshIndicatorContent: UIView {}
 
+@MainActor private final class HostedRefreshControl: UIRefreshControl {}
+
 @MainActor private final class RefreshIndicatorPresentation {
     let view = UIView(frame: .zero)
+    let control = HostedRefreshControl(frame: .zero)
     private let inactiveContent = RefreshIndicatorContent(frame: .zero)
     private let activity = UIView(frame: .zero)
     private let status = nashiMakeNavigationLabel(.zero)
 
     init() {
-        view.addSubview(inactiveContent)
-        inactiveContent.isHidden = true
+        view.addSubview(control)
+        control.addSubview(inactiveContent)
+        control.isHidden = true
         inactiveContent.addSubview(activity)
         inactiveContent.addSubview(status)
         status.alpha = 0
         status.backgroundColor = .clear
-        status.text = ""
+        status.font = .systemFont(ofSize: 12)
+        status.text = nil
     }
 
-    func layout(width: CGFloat) {
-        view.frame = CGRect(x: 0, y: 54, width: width, height: 60)
-        inactiveContent.frame = view.bounds
+    func layout(width: CGFloat, y: CGFloat) {
+        view.frame = CGRect(x: 0, y: y, width: width, height: 60)
+        control.frame = view.bounds
+        inactiveContent.frame = control.bounds
         activity.frame = CGRect(x: (width - 100) / 2, y: -20, width: 100, height: 100)
-        status.frame = CGRect(x: 10, y: 146 / 3, width: max(0, width - 20), height: 0)
+        status.frame = CGRect(x: 10, y: CGFloat(146) / 3, width: max(0, width - 20), height: 0)
     }
 }
 
@@ -3338,18 +3405,18 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var presentsScrollingTitle = false
     var retainsEmptyTitle = false
     private var emptyTitle: UILabel?
-    private let refreshIndicator = RefreshIndicatorPresentation()
-    var presentsRefreshControl = false
+    private weak var hostedRefreshControl: UIView?
+
+    func installRefreshControl(_ control: UIView?) {
+        if hostedRefreshControl !== control { hostedRefreshControl?.removeFromSuperview() }
+        hostedRefreshControl = control
+        if let control { insertSubview(control, at: 0) }
+    }
 
     override func layoutSubviews() {
         emptyTitle?.removeFromSuperview()
         emptyTitle = nil
         super.layoutSubviews()
-        refreshIndicator.view.removeFromSuperview()
-        if presentsRefreshControl {
-            refreshIndicator.layout(width: bounds.width)
-            insertSubview(refreshIndicator.view, at: 0)
-        }
         func updateLabels(_ view: UIView) {
             for subview in view.subviews {
                 if let label = subview as? UILabel {
@@ -3721,7 +3788,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 let bar = navigation.navigationBar
                 if bar.prefersLargeTitles != largeTitle { bar.prefersLargeTitles = largeTitle }
                 mount.bar.presentsScrollingTitle = largeTitle && layout.isScrollingList
-                mount.bar.presentsRefreshControl = screen.refreshesList
+                if !screen.refreshesList { mount.bar.installRefreshControl(nil) }
                 let coveredDestination = screens.count > 2 && screens.dropLast().last?.title?.isEmpty == false
                 mount.bar.retainsEmptyTitle = hasBack && (mount.bar.retainsEmptyTitle || (!hasTitle && coveredDestination && layout.count > 0))
                 bar.setNeedsLayout()

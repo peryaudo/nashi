@@ -9,11 +9,8 @@ internal import NashiRuntime
 @MainActor
 @objc(UISearchBar)
 open class UISearchBar: UIView {
-    @frozen public enum Style: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case `default`, prominent, minimal
-
-        public init?(rawValue: UInt) { nashiUnimplemented("UISearchBar.Style.init(rawValue:)") }
-        public var rawValue: UInt { nashiUnimplemented("UISearchBar.Style.rawValue") }
+    @frozen public enum Style: UInt, Hashable, Sendable, BitwiseCopyable {
+        case `default` = 0, prominent = 1, minimal = 2
     }
 
     open var placeholder: String? {

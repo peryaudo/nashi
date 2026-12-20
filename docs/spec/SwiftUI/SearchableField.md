@@ -98,8 +98,7 @@ under its own non-target area and this area adds no SwiftUI entries to `api-docs
 ### UIKit types of the probes
 
 The UIKit walks (`searchable_uikit_*`, `refreshable_uikit_*`) name four UIKit members the target lacked. They are now declared with the signatures of their documentation pages,
-each in the area that owns its type and outside `conformance/TARGET_AREAS.txt`, except `UIScrollView.refreshControl`, whose entry `UIKit/UIScrollView` already held. Bodies are
-`nashiUnimplemented`; the implementer makes real what the at-rest cases need (listed below). Pages: <https://developer.apple.com/documentation/uikit/uirefreshcontrol>,
+each in the area that owns its type and outside `conformance/TARGET_AREAS.txt`, except `UIScrollView.refreshControl`, whose entry `UIKit/UIScrollView` already held. Members outside the at-rest scope have `nashiUnimplemented` bodies. Pages: <https://developer.apple.com/documentation/uikit/uirefreshcontrol>,
 <https://developer.apple.com/documentation/uikit/uisearchbar>, <https://developer.apple.com/documentation/uikit/uisearchtextfield>,
 <https://developer.apple.com/documentation/uikit/uiscrollview/refreshcontrol>, <https://developer.apple.com/documentation/uikit/uitextfield/placeholder>.
 
@@ -109,7 +108,7 @@ each in the area that owns its type and outside `conformance/TARGET_AREAS.txt`, 
 - `UIScrollView.refreshControl` (`UIKit/UIScrollView`): optional, settable; the scroll view's refresh control, iOS 10.
 - `UISearchBar` (`UIKit/UISearchBar`, members not whole): a `UIView` subclass. Initializers and `tintColor` are inherited. Declared: `placeholder`, `prompt`, `text`,
   `searchTextField` (read-only, iOS 13), `isEnabled` (iOS 16.4), `barTintColor`, `searchBarStyle` with the nested `Style` (`default`, `prominent`, `minimal`; raw type
-  `UInt`, raw values not documented), `isTranslucent`, `barStyle`, the bookmark, cancel and search-results button flags with `setShowsCancelButton(_:animated:)`, the
+  `UInt`, raw values recorded by the oracle below), `isTranslucent`, `barStyle`, the bookmark, cancel and search-results button flags with `setShowsCancelButton(_:animated:)`, the
   background image property and its per-position, per-metrics getter and setter, the scope titles, selected index, `showsScopeBar`, `setShowsScope(_:animated:)`,
   `scopeBarBackgroundImage`, and `isLookToDictateEnabled` (iOS 17). Left out are the members that name types Nashi lacks; see the gaps file.
 - `UISearchTextField` (`UIKit/UISearchTextField`, members not whole): a `UITextField` subclass, iOS 13. Declared: `allowsDeletingTokens`, `allowsCopyingTokens`,
@@ -123,7 +122,7 @@ What the at-rest cases need of these, from the goldens cited under "Oracle answe
 - With `refreshable` on the list the tree holds one `UIRefreshControl`, and exactly one scroll view returns it from `refreshControl`, at the frame R3 cites; with
   `refreshable` on a fixed-size view neither exists. So `UIScrollView.refreshControl` must be readable, and the refresh region of the target must be that control.
 - Unspecified: confirm with a probe — `isRefreshing` of that control at rest: `false` (as the documentation's meaning implies with no refresh triggered) or `true`.
-  The oracle golden for `refreshable_idle_flag` records `[false]`: one control whose `isRefreshing` is false at rest.
+  The oracle golden for `refreshable_idle_flag` records `[false]`: one control whose `isRefreshing` is false at rest. It also records a zero `listFrame` preference, while the target reports (0, 168, 402, 672); the collecting preference keys of the other mounted probes record nonzero list frames that match the target. The zero result of the last-value key remains open.
 - Unspecified: confirm with a probe — the raw values of `UISearchBar.Style` cases: `0, 1, 2` in declaration order, or other. `UIKit/UISearchBar/Style_raw_values` records all three; oracle answer pending.
 
 ## How to observe
@@ -153,7 +152,7 @@ The public goldens resolve the questions below for the pinned screen:
 - T1–T3: `toolbar_empty_builder`, `toolbar_empty_view`, and `toolbar_counted_empty` record no item capsule, the same geometry as `unmodified_list`, and no evaluation of the counted item body.
 - F1–F2: `first_screen_chain` and `first_screen_reordered` record the same content, bar and row frames as `searchable_titled`, zero refresh calls or binding writes, and one evaluation of each content body. Both trees contain a bottom search field and an inactive refresh region.
 
-The public snapshot of `unmodified_list` includes the expanded 34-point title in the list's scrolling content, at (16, 119.666667, 74.333333, 40.666667), and the inline title in the navigation bar. The same placement is recorded in `searchable_titled` and `refreshable_titled`. The first of those also records a bottom material region beginning at y 733.2 and a search icon at (46, 812, 20.666667, 19.333333). The latter records the hidden refresh contents with a 100-point square at (151, 96, 100, 100) and a zero-height status label. The target uses its substitute navigation font, and the glass material structure and font-dependent measurements remain differences listed in the gaps file.
+The public snapshot of `unmodified_list` includes the expanded 34-point title in the list's scrolling content, at (16, 119.666667, 74.333333, 40.666667), and the inline title in the navigation bar. The same placement is recorded in `searchable_titled` and `refreshable_titled`. The first of those also records a bottom material region beginning at y 733.2 and a search icon at (46, 812, 20.666667, 19.333333). The latter records the hidden refresh contents with a 100-point square at (151, 96, 100, 100) and a zero-height status label. The target uses its substitute navigation font, and material drawing and font-dependent measurements remain differences listed in the gaps file. In `searchable_titled`, the resting vertical indicator has frame (396, 739, 3, 46), ending three points above the content region's bottom. In `searchable_untitled` it has frame (396, 778, 3, 7). The implementation treats the 46-point length as the large title's 52-point collapse range less three-point margins. The upper material image is hidden and zero-sized in both of those goldens; the bottom image has frame (-120, 738, 642, 272). The long first-app list has an upper image frame (-120, -166, 642, 332). The implementation uses whether the list overflows its viewport to choose the upper image's resting geometry; that condition is inferred from the observations.
 
 ### Original questions
 
@@ -203,7 +202,7 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
-- The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only.
+- The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the upper image visibility criterion and the indicator length for arbitrary row heights remain unprobed.
 
 ## Probe coverage
 

@@ -28,3 +28,13 @@ open class UILabel: UIView {
 internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
     UILabel(navigationFrame: frame)
 }
+
+// Search placeholders use a dedicated internal label in the hosted field.
+@MainActor private final class SearchPlaceholderLabel: UILabel {}
+
+@_silgen_name("_NashiMakeSearchLabel")
+@usableFromInline
+@MainActor
+internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
+    SearchPlaceholderLabel(navigationFrame: frame)
+}
