@@ -3,7 +3,7 @@
 @_spi(Reflection) import Swift
 import Foundation
 import Observation
-@_spi(NashiImplementation) import UIKit
+import UIKit
 import CoreGraphics
 import QuartzCore
 import Combine
@@ -2837,6 +2837,22 @@ extension Slider: LayoutView {
     }
 }
 
+@MainActor private final class HostedSegmentedControl: UISegmentedControl {
+    private let titles: [String]
+
+    init(titles: [String]) {
+        self.titles = titles
+        super.init(frame: .zero)
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("HostedSegmentedControl.init(coder:)") }
+
+    override var numberOfSegments: Int { titles.count }
+    override func titleForSegment(at segment: Int) -> String? {
+        titles.indices.contains(segment) ? titles[segment] : nil
+    }
+}
+
 extension Picker: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker automatic style") }
@@ -2860,8 +2876,7 @@ extension Picker: LayoutView {
         let ideal = max(32, (titleWidth + 20).rounded(.up))
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect in
             guard !HiddenLayout.active else { return [:] }
-            let control = UISegmentedControl(frame: .zero)
-            control._nashiSegmentTitles = options.map(\.title)
+            let control = HostedSegmentedControl(titles: options.map(\.title))
             control.selectedSegmentIndex = selected
             control.layer.cornerRadius = 16
             // The native control is one point taller than the SwiftUI layout slot.

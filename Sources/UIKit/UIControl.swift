@@ -37,9 +37,7 @@ open class UISlider: UIControl {
 @objc(UISegmentedControl)
 open class UISegmentedControl: UIControl {
     open var selectedSegmentIndex = -1
-    @_spi(NashiImplementation) public var _nashiSegmentTitles: [String] = []
-    open var numberOfSegments: Int { _nashiSegmentTitles.count }
-    open func titleForSegment(at segment: Int) -> String? {
-        _nashiSegmentTitles.indices.contains(segment) ? _nashiSegmentTitles[segment] : nil
-    }
+    // A frame-initialized control has no segments until content is inserted.
+    open var numberOfSegments: Int { 0 }
+    open func titleForSegment(at segment: Int) -> String? { nil }
 }

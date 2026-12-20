@@ -135,13 +135,6 @@ public protocol UIKeyInput: UITextInputTraits {
 }
 
 @MainActor
-@objc(UIControl)
-open class UIControl: UIView {
-    public override init(frame: CGRect) { nashiUnimplemented("UIControl.init(frame:)") }
-    public required init?(coder: NSCoder) { nashiUnimplemented("UIControl.init(coder:)") }
-}
-
-@MainActor
 @objc(UITextField)
 open class UITextField: UIControl, UIKeyInput {
     @objc(UITextFieldDidEndEditingReason)
