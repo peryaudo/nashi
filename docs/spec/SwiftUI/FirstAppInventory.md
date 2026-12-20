@@ -322,4 +322,7 @@ witnesses for `EmptyView` and `Never` use `View.body`'s documented requirement.
 Their body implementations trap until view-core behavior is implemented. The
 conformance goldens for these types do not record `Body`'s exact type.
 The new `compile_EmptyView_Body` and `compile_Never_Body` witnesses each assign
-the associated type's metatype to `Never.Type`. Their oracle results are pending.
+the associated type's metatype to `Never.Type`. Both oracle goldens record
+`compiles: true`, establishing the two associated types as `Never`. The target
+integration test now checks both metatypes and passed. Each public witness
+still fails at `import SwiftUI` on the host runner, pending target routing.

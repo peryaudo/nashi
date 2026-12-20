@@ -2,7 +2,7 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. This area is currently judged
-on the Linux host, where the filtered build reports `no such module 'SwiftUI'`. All 393 probes wait for
+on the Linux host, where the filtered build reports `no such module 'SwiftUI'`. All 395 probes wait for
 harness/first-app-modules and SwiftUI/FirstAppDeclarations. The first 180 are the ownership witnesses.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
@@ -431,4 +431,5 @@ Together with the 180 ownership and 198 inventory witnesses, they bring the area
 
 The public witnesses `compile_EmptyView_Body` and `compile_Never_Body` require
 the SwiftUI module on the target runner, like the other inventory compile probes.
-Their oracle goldens are pending.
+Both oracle goldens record `compiles: true`. Each filtered host run reported
+0 PASS and 1 FAIL at `import SwiftUI`.

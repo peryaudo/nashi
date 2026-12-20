@@ -776,7 +776,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer",
       "area": "SwiftData/Store",
-      "note": "The nonisolated ModelActor.modelContainer requirement permits sharing the container across isolation domains. The exact Sendable conformance still needs a direct compile witness."
+      "note": "The public Sendable constraint witness confirms this conformance. The shared-container actor witness also confirms the container remains usable after initializing a model actor.",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_constraints_ModelContainer_Sendable"
     },
     {
       "name": "ModelContainer.init(for:migrationPlan:configurations:)",

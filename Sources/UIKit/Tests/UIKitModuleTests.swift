@@ -259,11 +259,16 @@ final class UIKitImportTests: XCTestCase {
             func requireModel<T: PersistentModel>(_ model: T) -> T { model }
             func requireActor<T: ModelActor>(_ actor: T) -> T { actor }
             func createStore(_ container: ModelContainer) -> CountryStore {
-                requireActor(CountryStore(modelContainer: container))
+                let actor = requireActor(CountryStore(modelContainer: container))
+                _ = container.configurations
+                return actor
             }
 
             #Preview("Countries") { fatalError("a preview body ran") }
             #Preview(traits: .fixedLayout(width: 120, height: 80)) { EmptyView() }
+
+            let _: Never.Type = EmptyView.Body.self
+            let _: Never.Type = Never.Body.self
 
             let country = requireModel(Country(code: "FR"))
             let city = requireModel(City(name: "Paris"))

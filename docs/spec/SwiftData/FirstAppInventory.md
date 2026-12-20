@@ -245,33 +245,34 @@ the model actor's context and executor. The actor expansion provides the
 container initializer and the `ModelActor` conformance. `ModelContainer` is
 marked `@unchecked Sendable` to support the documented nonisolated container
 requirement [mMA]. Its existing declaration holds no store state. The store
-implementation must preserve safe sharing, and a direct oracle compile witness
-for the conformance is still needed.
+implementation must preserve safe sharing. The direct oracle witness below
+confirms the conformance.
 
 The declared macro roles and protocol requirements are from [mM], [mA], [mR],
 [mT], [mMA] and the inventory's `PersistentModel` and `ModelActor` pages. The
 compile goldens for the seven macro witnesses establish acceptance of the
 annotations. They contain no values from the expanded models or actors. The
-filtered target run reported 44 PASS and 5 FAIL, including passes for all seven
-macro witnesses. The five remaining Query witnesses are in the gaps file.
+filtered target run after the additional oracle witnesses reported 48 PASS
+and 5 FAIL, including passes for all seven original macro witnesses and all
+four additional witnesses. The five remaining Query witnesses are in the gaps file.
 
-### Additional macro witnesses awaiting oracle
+### Additional macro witnesses
 
-- `compile_constraints_Model` records overload selection under each independent
-  `PersistentModel`, `Observable`, `Hashable`, `Identifiable` and `Sendable`
-  constraint on a mutable model with a stored and transient property.
-- `compile_constraints_ModelContainer_Sendable` records whether the constrained
-  `Sendable` overload is selected for `ModelContainer`.
-  `compile_ModelActor_shared_container` checks the ordinary Swift 6 function
-  that initializes a model actor from its container parameter and subsequently
-  reads the container's configurations. The function is compiled without
-  opening a store.
-- `model_observation_notifications` records separate callback counts for a
-  changed tracked String attribute, an equal assignment and a changed transient
-  String attribute. Each case installs its own tracking on a fresh unsaved
-  model. The callback count is read immediately after the setter returns.
-  See [Observation tracking](https://developer.apple.com/documentation/observation/withobservationtracking(_:onchange:)).
-  The holdout covers these same notification cases with other property inputs.
+- `compile_constraints_Model` records `true` for the `PersistentModel`,
+  `Observable`, `Hashable` and `Identifiable` constraints on a mutable model
+  with stored and transient properties. It records `false` for `Sendable`.
+  The expansion therefore leaves mutable models without a `Sendable` conformance.
+- `compile_constraints_ModelContainer_Sendable` records `sendable: true` for
+  `ModelContainer`. `compile_ModelActor_shared_container` records `compiles: true`
+  for an ordinary Swift 6 function that initializes a model actor from its
+  container parameter and subsequently reads the container's configurations.
+  The function is compiled without opening a store.
+- `model_observation_notifications` records `changed: 1`, `equal: 1` and
+  `transient: 0` after separate tracked reads on fresh unsaved models. In the
+  observed String property cases, both a changed assignment and an equal
+  assignment notify once, while changing a transient property does not notify.
+  The callback count is read immediately after the setter returns. See
+  [Observation tracking](https://developer.apple.com/documentation/observation/withobservationtracking(_:onchange:)).
 
 ### Not probed (macros)
 

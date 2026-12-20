@@ -10072,7 +10072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_EmptyView",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_EmptyView_Body",
       "requirementOf": "View"
     },
     {
@@ -10091,7 +10091,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Never",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Never_Body",
       "requirementOf": "View"
     }
   ]

@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftData/FirstAppInventory
 
-All 49 public compile witnesses have successful oracle goldens. After the macro
-plugin implementation, the filtered target run reported 44 PASS and 5 FAIL.
+All 53 public witnesses have oracle goldens. After the additional macro
+witnesses, the filtered target run reported 48 PASS and 5 FAIL.
 The remaining failures relate to the Query declarations deferred to
 `SwiftData/QueryDeclarations`.
 
