@@ -1,16 +1,17 @@
 {
  "holdout_total": {
-  "fail": 1069,
+  "fail": 1074,
   "no_golden": 0,
-  "pass": 8576,
-  "quarantined": 2,
-  "total": 9647,
-  "trap": 0
+  "pass": 9106,
+  "quarantined": 1,
+  "total": 10209,
+  "trap": 28
  },
  "modules": {
   "Combine": {
    "areas": {
     "AsyncValues": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -29,6 +30,7 @@
      }
     },
     "Buffering": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -47,6 +49,7 @@
      }
     },
     "CollectByTime": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -65,6 +68,7 @@
      }
     },
     "Combining": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -83,6 +87,7 @@
      }
     },
     "Connectable": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -101,6 +106,7 @@
      }
     },
     "Debugging": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -119,6 +125,7 @@
      }
     },
     "ErrorHandling": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -137,6 +144,7 @@
      }
     },
     "Filtering": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -154,7 +162,19 @@
       "trap": 0
      }
     },
+    "FirstAppInventory": {
+     "build": "target",
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 1,
+      "quarantined": 0,
+      "total": 1,
+      "trap": 0
+     }
+    },
     "Flattening": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -192,6 +212,7 @@
      }
     },
     "Future": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -210,6 +231,7 @@
      }
     },
     "Mapping": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -228,6 +250,7 @@
      }
     },
     "Protocols": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -246,6 +269,7 @@
      }
     },
     "Published": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -264,6 +288,7 @@
      }
     },
     "Reducing": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -282,6 +307,7 @@
      }
     },
     "Schedulers": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -300,6 +326,7 @@
      }
     },
     "Sequence": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -318,6 +345,7 @@
      }
     },
     "SequenceOperators": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -336,6 +364,7 @@
      }
     },
     "Sink": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -354,6 +383,7 @@
      }
     },
     "Subjects": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -372,6 +402,7 @@
      }
     },
     "Timing": {
+     "build": "target",
      "holdout": {
       "fail": 0,
       "no_golden": 0,
@@ -419,9 +450,9 @@
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 7337,
+   "pass": 7338,
    "quarantined": 0,
-   "total": 7340,
+   "total": 7341,
    "trap": 0
   },
   "CoreGraphics": {
@@ -512,20 +543,31 @@
      }
     },
     "CGImage": {
+     "build": "target",
      "holdout": {
-      "fail": 40,
+      "fail": 0,
       "no_golden": 0,
-      "pass": 0,
+      "pass": 40,
       "quarantined": 0,
       "total": 40,
       "trap": 0
      },
      "public": {
-      "fail": 361,
+      "fail": 7,
+      "no_golden": 0,
+      "pass": 360,
+      "quarantined": 0,
+      "total": 367,
+      "trap": 0
+     }
+    },
+    "CGImageInventory": {
+     "public": {
+      "fail": 53,
       "no_golden": 0,
       "pass": 0,
       "quarantined": 0,
-      "total": 361,
+      "total": 53,
       "trap": 0
      }
     },
@@ -544,6 +586,34 @@
       "pass": 0,
       "quarantined": 0,
       "total": 373,
+      "trap": 0
+     }
+    },
+    "CGPathInventory": {
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 1,
+      "trap": 0
+     }
+    },
+    "ClipMasks": {
+     "holdout": {
+      "fail": 54,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 54,
+      "trap": 0
+     },
+     "public": {
+      "fail": 208,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 208,
       "trap": 0
      }
     },
@@ -740,19 +810,85 @@
      }
     }
    },
-   "fail": 3150,
+   "fail": 3058,
    "holdout": {
-    "fail": 633,
+    "fail": 647,
     "no_golden": 0,
-    "pass": 240,
+    "pass": 280,
     "quarantined": 0,
-    "total": 873,
+    "total": 927,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 1382,
+   "pass": 1742,
    "quarantined": 0,
-   "total": 4532,
+   "total": 4800,
+   "trap": 0
+  },
+  "CoreText": {
+   "areas": {
+    "LineMeasure": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 16,
+      "quarantined": 0,
+      "total": 17,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 138,
+      "quarantined": 0,
+      "total": 138,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 0,
+   "holdout": {
+    "fail": 1,
+    "no_golden": 0,
+    "pass": 16,
+    "quarantined": 0,
+    "total": 17,
+    "trap": 0
+   },
+   "no_golden": 0,
+   "pass": 138,
+   "quarantined": 0,
+   "total": 138,
+   "trap": 0
+  },
+  "Dispatch": {
+   "areas": {
+    "FirstAppInventory": {
+     "build": "target",
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 10,
+      "quarantined": 0,
+      "total": 10,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 0,
+   "holdout": {
+    "fail": 0,
+    "no_golden": 0,
+    "pass": 0,
+    "quarantined": 0,
+    "total": 0,
+    "trap": 0
+   },
+   "no_golden": 0,
+   "pass": 10,
+   "quarantined": 0,
+   "total": 10,
    "trap": 0
   },
   "Foundation": {
@@ -884,9 +1020,9 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 999,
+      "pass": 1000,
       "quarantined": 0,
-      "total": 999,
+      "total": 1000,
       "trap": 0
      }
     },
@@ -922,9 +1058,9 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 28,
+      "pass": 29,
       "quarantined": 0,
-      "total": 28,
+      "total": 29,
       "trap": 0
      }
     },
@@ -1077,6 +1213,17 @@
       "pass": 450,
       "quarantined": 0,
       "total": 451,
+      "trap": 0
+     }
+    },
+    "FirstAppInventory": {
+     "build": "target",
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 3,
+      "quarantined": 0,
+      "total": 3,
       "trap": 0
      }
     },
@@ -1281,11 +1428,11 @@
       "trap": 0
      },
      "public": {
-      "fail": 0,
+      "fail": 1,
       "no_golden": 0,
       "pass": 71,
       "quarantined": 0,
-      "total": 71,
+      "total": 72,
       "trap": 0
      }
     },
@@ -1397,9 +1544,9 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 524,
+      "pass": 526,
       "quarantined": 0,
-      "total": 524,
+      "total": 526,
       "trap": 0
      }
     },
@@ -1473,9 +1620,9 @@
      "public": {
       "fail": 0,
       "no_golden": 0,
-      "pass": 463,
+      "pass": 472,
       "quarantined": 0,
-      "total": 463,
+      "total": 472,
       "trap": 0
      }
     },
@@ -1707,6 +1854,25 @@
       "trap": 0
      }
     },
+    "Predicate": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 2,
+      "quarantined": 0,
+      "total": 2,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 10,
+      "quarantined": 0,
+      "total": 10,
+      "trap": 0
+     }
+    },
     "ProcessInfo": {
      "build": "target",
      "holdout": {
@@ -1853,9 +2019,9 @@
      "public": {
       "fail": 122,
       "no_golden": 0,
-      "pass": 1011,
+      "pass": 1020,
       "quarantined": 0,
-      "total": 1133,
+      "total": 1142,
       "trap": 0
      }
     },
@@ -2126,19 +2292,19 @@
      }
     }
    },
-   "fail": 186,
+   "fail": 187,
    "holdout": {
     "fail": 56,
     "no_golden": 0,
-    "pass": 6205,
+    "pass": 6207,
     "quarantined": 1,
-    "total": 6262,
+    "total": 6264,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 29786,
+   "pass": 29821,
    "quarantined": 1,
-   "total": 29975,
+   "total": 30011,
    "trap": 2
   },
   "ImageIO": {
@@ -2162,38 +2328,39 @@
      }
     },
     "ImageSource": {
+     "build": "target",
      "holdout": {
-      "fail": 80,
+      "fail": 44,
       "no_golden": 0,
-      "pass": 0,
+      "pass": 38,
       "quarantined": 0,
-      "total": 80,
-      "trap": 0
+      "total": 92,
+      "trap": 10
      },
      "public": {
-      "fail": 642,
+      "fail": 310,
       "no_golden": 0,
-      "pass": 0,
+      "pass": 305,
       "quarantined": 0,
-      "total": 642,
-      "trap": 0
+      "total": 685,
+      "trap": 70
      }
     }
    },
-   "fail": 1093,
+   "fail": 761,
    "holdout": {
-    "fail": 132,
+    "fail": 96,
     "no_golden": 0,
-    "pass": 0,
+    "pass": 38,
     "quarantined": 0,
-    "total": 132,
-    "trap": 0
+    "total": 144,
+    "trap": 10
    },
    "no_golden": 0,
-   "pass": 0,
+   "pass": 305,
    "quarantined": 0,
-   "total": 1093,
-   "trap": 0
+   "total": 1136,
+   "trap": 70
   },
   "QuartzCore": {
    "areas": {
@@ -2208,9 +2375,9 @@
       "trap": 0
      },
      "public": {
-      "fail": 29,
+      "fail": 28,
       "no_golden": 0,
-      "pass": 364,
+      "pass": 365,
       "quarantined": 0,
       "total": 393,
       "trap": 0
@@ -2273,7 +2440,7 @@
      }
     }
    },
-   "fail": 199,
+   "fail": 198,
    "holdout": {
     "fail": 35,
     "no_golden": 0,
@@ -2283,9 +2450,379 @@
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 485,
+   "pass": 486,
    "quarantined": 0,
    "total": 684,
+   "trap": 0
+  },
+  "SwiftData": {
+   "areas": {
+    "FirstAppInventory": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 2,
+      "quarantined": 0,
+      "total": 2,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 58,
+      "quarantined": 0,
+      "total": 58,
+      "trap": 0
+     }
+    },
+    "Query": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 10,
+      "quarantined": 0,
+      "total": 10,
+      "trap": 0
+     },
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 52,
+      "quarantined": 0,
+      "total": 53,
+      "trap": 0
+     }
+    },
+    "Store": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 9,
+      "quarantined": 0,
+      "total": 9,
+      "trap": 0
+     },
+     "public": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 221,
+      "quarantined": 0,
+      "total": 224,
+      "trap": 0
+     }
+    },
+    "StoreOnDisk": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 7,
+      "quarantined": 0,
+      "total": 8,
+      "trap": 0
+     },
+     "public": {
+      "fail": 9,
+      "no_golden": 0,
+      "pass": 33,
+      "quarantined": 0,
+      "total": 42,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 13,
+   "holdout": {
+    "fail": 1,
+    "no_golden": 0,
+    "pass": 28,
+    "quarantined": 0,
+    "total": 29,
+    "trap": 0
+   },
+   "no_golden": 0,
+   "pass": 364,
+   "quarantined": 0,
+   "total": 377,
+   "trap": 0
+  },
+  "SwiftUI": {
+   "areas": {
+    "AppScene": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 5,
+      "quarantined": 0,
+      "total": 5,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 20,
+      "quarantined": 0,
+      "total": 20,
+      "trap": 0
+     }
+    },
+    "Appearance": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 11,
+      "quarantined": 0,
+      "total": 11,
+      "trap": 0
+     },
+     "public": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 51,
+      "quarantined": 0,
+      "total": 53,
+      "trap": 0
+     }
+    },
+    "Controls": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 11,
+      "quarantined": 0,
+      "total": 11,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 56,
+      "quarantined": 0,
+      "total": 56,
+      "trap": 0
+     }
+    },
+    "FirstAppInventory": {
+     "build": "target",
+     "public": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 427,
+      "quarantined": 0,
+      "total": 430,
+      "trap": 0
+     }
+    },
+    "FormControls": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 12,
+      "quarantined": 0,
+      "total": 12,
+      "trap": 0
+     },
+     "public": {
+      "fail": 6,
+      "no_golden": 0,
+      "pass": 59,
+      "quarantined": 0,
+      "total": 65,
+      "trap": 0
+     }
+    },
+    "Layout": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 28,
+      "quarantined": 0,
+      "total": 28,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 156,
+      "quarantined": 0,
+      "total": 156,
+      "trap": 0
+     }
+    },
+    "List": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 13,
+      "quarantined": 0,
+      "total": 13,
+      "trap": 0
+     },
+     "public": {
+      "fail": 4,
+      "no_golden": 0,
+      "pass": 58,
+      "quarantined": 0,
+      "total": 62,
+      "trap": 0
+     }
+    },
+    "Shapes": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 17,
+      "quarantined": 0,
+      "total": 17,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 93,
+      "quarantined": 0,
+      "total": 93,
+      "trap": 0
+     }
+    },
+    "SignatureTypesInventory": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 1,
+      "quarantined": 0,
+      "total": 1,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 3,
+      "quarantined": 0,
+      "total": 3,
+      "trap": 0
+     }
+    },
+    "SystemFont": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 2,
+      "quarantined": 0,
+      "total": 2,
+      "trap": 0
+     },
+     "public": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 16,
+      "quarantined": 0,
+      "total": 19,
+      "trap": 0
+     }
+    },
+    "Text": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 10,
+      "quarantined": 0,
+      "total": 10,
+      "trap": 0
+     },
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 52,
+      "quarantined": 0,
+      "total": 53,
+      "trap": 0
+     }
+    },
+    "Updates": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 11,
+      "quarantined": 0,
+      "total": 11,
+      "trap": 0
+     },
+     "public": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 53,
+      "quarantined": 0,
+      "total": 56,
+      "trap": 0
+     }
+    },
+    "ViewCore": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 47,
+      "quarantined": 0,
+      "total": 47,
+      "trap": 0
+     },
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 234,
+      "quarantined": 0,
+      "total": 235,
+      "trap": 0
+     }
+    },
+    "WitnessInventory": {
+     "build": "target",
+     "holdout": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 22,
+      "quarantined": 0,
+      "total": 24,
+      "trap": 0
+     },
+     "public": {
+      "fail": 3,
+      "no_golden": 0,
+      "pass": 136,
+      "quarantined": 0,
+      "total": 139,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 26,
+   "holdout": {
+    "fail": 2,
+    "no_golden": 0,
+    "pass": 190,
+    "quarantined": 0,
+    "total": 192,
+    "trap": 0
+   },
+   "no_golden": 0,
+   "pass": 1414,
+   "quarantined": 0,
+   "total": 1440,
    "trap": 0
   },
   "UIKit": {
@@ -2293,10 +2830,10 @@
     "AppLaunch": {
      "build": "target",
      "holdout": {
-      "fail": 2,
+      "fail": 3,
       "no_golden": 0,
       "pass": 11,
-      "quarantined": 1,
+      "quarantined": 0,
       "total": 14,
       "trap": 0
      },
@@ -2327,6 +2864,55 @@
       "trap": 0
      }
     },
+    "FirstAppInventory": {
+     "build": "target",
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 101,
+      "quarantined": 0,
+      "total": 101,
+      "trap": 0
+     }
+    },
+    "KeyboardNotifications": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 8,
+      "quarantined": 0,
+      "total": 8,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 190,
+      "quarantined": 0,
+      "total": 190,
+      "trap": 0
+     }
+    },
+    "SceneLifecycle": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 6,
+      "quarantined": 0,
+      "total": 6,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 65,
+      "quarantined": 0,
+      "total": 65,
+      "trap": 0
+     }
+    },
     "Snapshot": {
      "public": {
       "fail": 3,
@@ -2340,19 +2926,77 @@
     "SolidColorViews": {
      "build": "target",
      "holdout": {
-      "fail": 4,
+      "fail": 3,
       "no_golden": 0,
-      "pass": 93,
+      "pass": 94,
       "quarantined": 0,
       "total": 97,
       "trap": 0
      },
      "public": {
-      "fail": 19,
+      "fail": 16,
       "no_golden": 0,
-      "pass": 441,
+      "pass": 460,
       "quarantined": 0,
-      "total": 460,
+      "total": 476,
+      "trap": 0
+     }
+    },
+    "SystemFont": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 26,
+      "quarantined": 0,
+      "total": 27,
+      "trap": 0
+     },
+     "public": {
+      "fail": 15,
+      "no_golden": 0,
+      "pass": 122,
+      "quarantined": 0,
+      "total": 137,
+      "trap": 0
+     }
+    },
+    "SystemFontMetrics": {
+     "public": {
+      "fail": 7,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 7,
+      "trap": 0
+     }
+    },
+    "TouchEvents": {
+     "build": "target",
+     "holdout": {
+      "fail": 2,
+      "no_golden": 0,
+      "pass": 12,
+      "quarantined": 0,
+      "total": 14,
+      "trap": 0
+     },
+     "public": {
+      "fail": 18,
+      "no_golden": 0,
+      "pass": 191,
+      "quarantined": 0,
+      "total": 213,
+      "trap": 4
+     }
+    },
+    "TraitStyleInventory": {
+     "public": {
+      "fail": 10,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 10,
       "trap": 0
      }
     },
@@ -2379,17 +3023,36 @@
      "holdout": {
       "fail": 5,
       "no_golden": 0,
-      "pass": 50,
+      "pass": 52,
       "quarantined": 0,
-      "total": 55,
+      "total": 57,
       "trap": 0
      },
      "public": {
       "fail": 12,
       "no_golden": 0,
-      "pass": 195,
+      "pass": 211,
       "quarantined": 0,
-      "total": 207,
+      "total": 223,
+      "trap": 0
+     }
+    },
+    "UIFontTextStyles": {
+     "build": "target",
+     "holdout": {
+      "fail": 12,
+      "no_golden": 0,
+      "pass": 63,
+      "quarantined": 0,
+      "total": 75,
+      "trap": 0
+     },
+     "public": {
+      "fail": 110,
+      "no_golden": 0,
+      "pass": 451,
+      "quarantined": 0,
+      "total": 561,
       "trap": 0
      }
     },
@@ -2411,6 +3074,92 @@
       "trap": 0
      }
     },
+    "UIImage": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 7,
+      "quarantined": 0,
+      "total": 25,
+      "trap": 17
+     },
+     "public": {
+      "fail": 21,
+      "no_golden": 0,
+      "pass": 167,
+      "quarantined": 0,
+      "total": 268,
+      "trap": 80
+     }
+    },
+    "UIImageView": {
+     "build": "target",
+     "holdout": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 19,
+      "quarantined": 0,
+      "total": 21,
+      "trap": 1
+     },
+     "public": {
+      "fail": 19,
+      "no_golden": 0,
+      "pass": 100,
+      "quarantined": 0,
+      "total": 135,
+      "trap": 16
+     }
+    },
+    "UINavigationController": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 29,
+      "quarantined": 0,
+      "total": 29,
+      "trap": 0
+     },
+     "public": {
+      "fail": 13,
+      "no_golden": 0,
+      "pass": 347,
+      "quarantined": 0,
+      "total": 360,
+      "trap": 0
+     }
+    },
+    "UIScrollView": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 24,
+      "quarantined": 0,
+      "total": 24,
+      "trap": 0
+     },
+     "public": {
+      "fail": 12,
+      "no_golden": 0,
+      "pass": 334,
+      "quarantined": 0,
+      "total": 346,
+      "trap": 0
+     }
+    },
+    "UISegmentedControl": {
+     "public": {
+      "fail": 1,
+      "no_golden": 0,
+      "pass": 0,
+      "quarantined": 0,
+      "total": 1,
+      "trap": 0
+     }
+    },
     "UIView": {
      "build": "target",
      "holdout": {
@@ -2422,37 +3171,104 @@
       "trap": 0
      },
      "public": {
-      "fail": 115,
+      "fail": 108,
       "no_golden": 0,
-      "pass": 483,
+      "pass": 490,
       "quarantined": 0,
       "total": 598,
       "trap": 0
      }
+    },
+    "UIViewController": {
+     "build": "target",
+     "holdout": {
+      "fail": 6,
+      "no_golden": 0,
+      "pass": 13,
+      "quarantined": 0,
+      "total": 19,
+      "trap": 0
+     },
+     "public": {
+      "fail": 87,
+      "no_golden": 0,
+      "pass": 305,
+      "quarantined": 0,
+      "total": 392,
+      "trap": 0
+     }
     }
    },
-   "fail": 1130,
+   "fail": 1433,
    "holdout": {
-    "fail": 213,
+    "fail": 236,
     "no_golden": 0,
-    "pass": 211,
-    "quarantined": 1,
-    "total": 425,
+    "pass": 421,
+    "quarantined": 0,
+    "total": 675,
+    "trap": 18
+   },
+   "no_golden": 0,
+   "pass": 3636,
+   "quarantined": 0,
+   "total": 5169,
+   "trap": 100
+  },
+  "UserNotifications": {
+   "areas": {
+    "Center": {
+     "build": "target",
+     "holdout": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 6,
+      "quarantined": 0,
+      "total": 6,
+      "trap": 0
+     },
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 95,
+      "quarantined": 0,
+      "total": 95,
+      "trap": 0
+     }
+    },
+    "FirstAppInventory": {
+     "build": "target",
+     "public": {
+      "fail": 0,
+      "no_golden": 0,
+      "pass": 55,
+      "quarantined": 0,
+      "total": 55,
+      "trap": 0
+     }
+    }
+   },
+   "fail": 0,
+   "holdout": {
+    "fail": 0,
+    "no_golden": 0,
+    "pass": 6,
+    "quarantined": 0,
+    "total": 6,
     "trap": 0
    },
    "no_golden": 0,
-   "pass": 1221,
+   "pass": 150,
    "quarantined": 0,
-   "total": 2351,
+   "total": 150,
    "trap": 0
   }
  },
  "total": {
-  "fail": 5761,
+  "fail": 5679,
   "no_golden": 0,
-  "pass": 40211,
+  "pass": 45404,
   "quarantined": 1,
-  "total": 45975,
-  "trap": 2
+  "total": 51256,
+  "trap": 172
  }
 }

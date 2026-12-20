@@ -13,12 +13,17 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 
 | Module | Probes | Passing | Rate |
 |---|---|---|---|
-| Combine | 7340 | 7337 | 100.0% |
-| CoreGraphics | 4532 | 1382 | 30.5% |
-| Foundation | 29975 | 29786 | 99.4% |
-| ImageIO | 1093 | 0 | 0.0% |
-| QuartzCore | 684 | 485 | 70.9% |
-| UIKit | 2351 | 1221 | 51.9% |
+| Combine | 7341 | 7338 | 100.0% |
+| CoreGraphics | 4800 | 1742 | 36.3% |
+| CoreText | 138 | 138 | 100.0% |
+| Dispatch | 10 | 10 | 100.0% |
+| Foundation | 30011 | 29821 | 99.4% |
+| ImageIO | 1136 | 305 | 26.8% |
+| QuartzCore | 684 | 486 | 71.1% |
+| SwiftData | 377 | 364 | 96.6% |
+| SwiftUI | 1440 | 1414 | 98.2% |
+| UIKit | 5169 | 3636 | 70.3% |
+| UserNotifications | 150 | 150 | 100.0% |
 <!-- status:end -->
 
 Known limitations: [docs/known-gaps.md](docs/known-gaps.md).
