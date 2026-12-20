@@ -15,7 +15,7 @@ private final class Other {
     init(_ label: String) { self.label = label }
 }
 
-private struct Observation: Sendable {
+private struct LookupResult: Sendable {
     var present: Bool
     var attached: Bool
     var identifierMatches: Bool
@@ -32,11 +32,11 @@ private actor Worker {
         return held != nil
     }
 
-    func lookup(_ identifier: PersistentIdentifier) -> Observation {
+    func lookup(_ identifier: PersistentIdentifier) -> LookupResult {
         guard let row = self[identifier, as: Row.self] else {
-            return Observation(present: false, attached: false, identifierMatches: false, sameHeld: false, value: nil)
+            return LookupResult(present: false, attached: false, identifierMatches: false, sameHeld: false, value: nil)
         }
-        return Observation(present: true, attached: row.modelContext === modelContext,
+        return LookupResult(present: true, attached: row.modelContext === modelContext,
                            identifierMatches: row.persistentModelID == identifier,
                            sameHeld: row === held, value: row.label)
     }
@@ -56,7 +56,7 @@ func probe_SwiftData_Store_actor_subscript_changed_held(_ r: Recorder) {
         let identifier = row.persistentModelID
         let worker = Worker(modelContainer: container)
         var remembered: Bool?
-        var observation: Observation?
+        var observation: LookupResult?
         var failure: String?
         let task = Task { @MainActor in
             do {
