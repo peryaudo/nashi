@@ -53,6 +53,7 @@ finding that asks for its oracle record.
 
 Windows or scenes changed from inside a callback, and a second launch in one process (Q8), are outside the area's bound. A probe of the first review
 round about them may fail on the target with its golden unchanged and is then named here with both results. There is none yet.
+The host probes do not invoke `App.main()` a second time because the call may run the application entry point without returning or restoring the host's launch state.
 
 ## Open points that need a further probe
 

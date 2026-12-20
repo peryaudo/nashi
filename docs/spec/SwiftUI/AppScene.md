@@ -189,8 +189,15 @@ A launch of its own only
 
 ## Not probed
 
+- Q8: the probe host has already launched. A second entry-point invocation cannot be bounded to a run-loop turn or restore the host's launch state. It is outside the ordinary launch scope.
 - Q9 to Q14: the log of an app of Nashi's own, launched by itself, as `harness/oracle-app-launch-log` in the backlog describes. The app:
   an `App` with an adaptor whose delegate logs its `init()` and the callbacks of the order above, names a scene delegate that logs the same way, and a `WindowGroup`
   whose root view logs its `body`. Q12 and Q14 each need a variant.
 - The chain of views of Q7 for a window that SwiftUI makes itself, with content of one known view: the app-tree request of `oracle/README.md`, which records
   the key window of a single-file app.
+
+## Probe coverage awaiting oracle
+
+- The compile witness connects the `App` entry point, adaptor, window group and application and scene delegate signatures. It does not invoke the entry point or callbacks.
+- The public host probes cover Q1 to Q7: the eager and escaping initializers, repeated app body reads, single and multiple scenes including a custom scene and group, adaptor construction and identity in local and app values, duplicate adaptor initialization and reads, and the hierarchy of a key window with a hosting controller. The duplicate cases have initializer-only witnesses to distinguish failures during construction from failures during reads.
+- The holdout covers the escaping window content closure, repeated app body evaluation, two-scene composition, local adaptor reads and the hosting window hierarchy, with other inputs from those in the public probes.
