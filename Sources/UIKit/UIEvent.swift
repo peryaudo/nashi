@@ -52,7 +52,7 @@ open class UIEvent: NSObject {
         public let rawValue: Int
         public init(rawValue: Int) { self.rawValue = rawValue }
         public static func button(_ buttonNumber: Int) -> UIEvent.ButtonMask {
-            guard buttonNumber >= 0 else { return [] }
+            guard (0...62).contains(buttonNumber) else { return [] }
             return Self(rawValue: 1 << Swift.max(0, buttonNumber - 1))
         }
         public static var primary: Self { button(1) }

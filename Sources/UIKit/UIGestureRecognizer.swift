@@ -16,6 +16,9 @@ open class UIGestureRecognizer: NSObject {
     private var targets: [Target] = []
     internal weak var owner: UIView?
     internal var activeTouch: UITouch?
+    private var pendingTouches: [UITouch] = []
+    private var actionTouch: UITouch?
+    private var reportedTouch: UITouch? { actionTouch ?? activeTouch ?? pendingTouches.first }
     private final class Requirement {
         weak var recognizer: UIGestureRecognizer?
         init(_ recognizer: UIGestureRecognizer) { self.recognizer = recognizer }
@@ -39,12 +42,12 @@ open class UIGestureRecognizer: NSObject {
             (target == nil || pair.object === target as AnyObject?) && (action == nil || pair.action == action)
         }
     }
-    open func location(in view: UIView?) -> CGPoint { activeTouch?.location(in: view) ?? .zero }
+    open func location(in view: UIView?) -> CGPoint { reportedTouch?.location(in: view) ?? .zero }
     open func location(ofTouch touchIndex: Int, in view: UIView?) -> CGPoint {
         precondition(touchIndex >= 0 && touchIndex < numberOfTouches)
         return location(in: view)
     }
-    open var numberOfTouches: Int { activeTouch == nil ? 0 : 1 }
+    open var numberOfTouches: Int { reportedTouch == nil ? 0 : 1 }
     open var state: State = .possible
     open var view: UIView? { owner }
     open var isEnabled = true {
@@ -70,20 +73,23 @@ open class UIGestureRecognizer: NSObject {
         }
     }
     internal func recognize() {
+        guard let touch = activeTouch else { return }
+        activeTouch = nil
+        pendingTouches.append(touch)
         state = .recognized
-        let recognizedTouch = activeTouch
         RunLoop.main.perform { [self] in
             MainActor.assumeIsolated {
-                guard state == .recognized, activeTouch === recognizedTouch else { return }
+                let recognizedTouch = pendingTouches.removeFirst()
+                let previousActionTouch = actionTouch
+                actionTouch = recognizedTouch
+                state = .recognized
                 for pair in targets {
                     if let object = pair.object {
                         _ = UIApplication.shared.sendAction(pair.action, to: object, from: self, for: nil)
                     }
                 }
-                if activeTouch === recognizedTouch {
-                    activeTouch = nil
-                    state = .possible
-                }
+                actionTouch = previousActionTouch
+                state = pendingTouches.isEmpty && actionTouch == nil ? .possible : .recognized
             }
         }
     }

@@ -670,18 +670,36 @@ open class UIWindow: UIView {
                     eligible.append(rec)
                 } else { rec.activeTouch = nil }
             }
-            var winners: [UIGestureRecognizer] = []
+            // D39: failure dependencies are determined anew for each attempt.
+            var dependencies: [ObjectIdentifier: [UIGestureRecognizer]] = [:]
             for rec in eligible {
-                let blocked = rec.requiredRecognizers.contains { required in eligible.contains { $0 === required } }
+                dependencies[ObjectIdentifier(rec)] = eligible.filter { other in
+                    guard other !== rec else { return false }
+                    let requires = rec.delegate?.gestureRecognizer?(rec, shouldRequireFailureOf: other) ?? false
+                    let requiredBy = other.delegate?.gestureRecognizer?(other, shouldBeRequiredToFailBy: rec) ?? false
+                    return requires || requiredBy || rec.requiredRecognizers.contains { $0 === other }
+                }
+            }
+            var winners: [UIGestureRecognizer] = []
+            var pending = eligible
+            while let index = pending.firstIndex(where: { rec in
+                let required = dependencies[ObjectIdentifier(rec)] ?? []
+                return !required.contains { other in pending.contains { $0 === other } }
+            }) {
+                let rec = pending.remove(at: index)
+                let required = dependencies[ObjectIdentifier(rec)] ?? []
+                let blocked = required.contains { other in winners.contains { $0 === other } }
                 let simultaneous = winners.allSatisfy { other in
                     (rec.delegate?.gestureRecognizer?(rec, shouldRecognizeSimultaneouslyWith: other) ?? false)
                     || (other.delegate?.gestureRecognizer?(other, shouldRecognizeSimultaneouslyWith: rec) ?? false)
                 }
-                if !blocked && simultaneous {
+                if !blocked && simultaneous && rec.isEnabled && rec.activeTouch === touch {
                     winners.append(rec)
                     rec.recognize()
                 } else { rec.activeTouch = nil }
             }
+            // A cycle cannot resolve by recognition of any of its members.
+            for rec in pending { rec.activeTouch = nil }
             if winners.contains(where: { $0.cancelsTouchesInView }) {
                 if event.beganDelivered {
                     touch.currentPhase = .cancelled

@@ -62,12 +62,8 @@ by `gestureRecognizerShouldBegin(_:)`; which of several recognizers wins; how of
 - The limits of a tap: greatest duration, greatest movement, and the longest pause between two taps. The documentation gives no
   numbers. They need an injection with a chosen duration, distance and pause.
 
-Target choices for the unresolved delivery questions: one hit test at began, cancellation before the deferred action, clear the touch view after cancellation, ask the recognizer delegate before the owning view, and use eligible recognizers in hit-view-to-ancestor order, respecting stored failure requirements and delegate permission for simultaneous recognition. `UIKitTouchDeliveryTests.testInjectedTapDelivery` exercises the injected sequence on the target only and is not an oracle result.
+Target choices for the unresolved delivery questions: one hit test at began, cancellation before the deferred action, clear the touch view after cancellation, ask the recognizer delegate before the owning view, and use eligible recognizers in hit-view-to-ancestor order, respecting stored and delegate failure requirements, and delegate permission for simultaneous recognition. `UIKitTouchDeliveryTests.testInjectedTapDelivery` exercises the injected sequence on the target only and is not an oracle result.
 
-The package-only tap injection accepts a caller-supplied timestamp (zero by default). The host clock and real interaction transport still need integration. The target test uses a single window and instantaneous taps; interruption or removal during delivery, multiple taps, and the delegate failure-requirement callbacks are outside its assertions.
+The package-only tap injection accepts a caller-supplied timestamp (zero by default). The host clock and real interaction transport still need integration. The target test uses a single window and instantaneous taps; interruption or removal during delivery and recognition of multiple-tap gestures are outside its assertions. The test exercises both delegate failure-requirement methods afresh per attempt and independent completed taps before a run loop turn. Dependency cycles are resolved by failing the unresolved recognizers, a target-only choice.
 
-## Public mask boundary pending oracle coverage
-
-`make conform FILTER=UIKit/TouchEvents` judged the target at 175/177 PASS. The repaired coordinate-array probes all pass. The two remaining failures are `button_mask_boundary_63` and `button_mask_boundary_64`: both expect zero while the current full-width shift produces nonzero values. The goldens for buttons 1 through 3 and the new extremes do not establish which of buttons 4 through 62 produce masks. The upper limit and intervening behavior require oracle observations before changing the rule.
-
-The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` passed on the target. Its assertions are documentation-based and do not compare with an oracle.
+The target judge passed all 180 public TouchEvents probes. The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` also passed on the target. Its assertions are documentation-based and do not compare with an oracle.

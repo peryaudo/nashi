@@ -995,6 +995,7 @@ final class UIKitTouchDeliveryTests: XCTestCase {
             final class Receiver: UIView {
                 var phases: [UITouch.Phase] = []
                 var expectedHit: UIView?
+                var expectedPosition = CGPoint(x: 15, y: 15)
                 var firstTouch: UITouch?
                 var firstEvent: UIEvent?
                 override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -1005,8 +1006,8 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                     phases.append(touch.phase)
                     precondition(touch.view === (expectedHit ?? self) && touch.window === window)
                     precondition(touch.type == .direct && touch.tapCount == 1)
-                    precondition(touch.location(in: self) == CGPoint(x: 5, y: 5))
-                    precondition(touch.previousLocation(in: nil) == CGPoint(x: 15, y: 15))
+                    precondition(touch.location(in: self) == CGPoint(x: expectedPosition.x - 10, y: expectedPosition.y - 10))
+                    precondition(touch.previousLocation(in: nil) == expectedPosition)
                     precondition(event?.allTouches == touches && event?.touches(for: expectedHit ?? self) == touches)
                     precondition(event?.touches(for: window!) == touches && event?.type == .touches)
                 }
@@ -1020,10 +1021,12 @@ final class UIKitTouchDeliveryTests: XCTestCase {
             }
             @MainActor final class Action: NSObject {
                 var count = 0
+                var nextLocations: [CGPoint] = []
                 @objc func tappedWithoutArgument() { count += 1 }
                 @objc func tapped(_ recognizer: UITapGestureRecognizer) {
                     precondition(recognizer.state == .recognized)
-                    precondition(recognizer.location(in: nil) == CGPoint(x: 15, y: 15))
+                    let expected = nextLocations.isEmpty ? CGPoint(x: 15, y: 15) : nextLocations.removeFirst()
+                    precondition(recognizer.location(in: nil) == expected)
                     count += 1
                 }
             }
@@ -1058,6 +1061,21 @@ final class UIKitTouchDeliveryTests: XCTestCase {
             }
             @MainActor final class RefusingDelegate: NSObject, UIGestureRecognizerDelegate {
                 func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { false }
+            }
+            @MainActor final class FailureDelegate: NSObject, UIGestureRecognizerDelegate {
+                var requiresFailure = false
+                var requiredToFailBy = false
+                var requiresQueries = 0
+                var requiredByQueries = 0
+                func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRequireFailureOf other: UIGestureRecognizer) -> Bool {
+                    requiresQueries += 1
+                    return requiresFailure
+                }
+                func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldBeRequiredToFailBy other: UIGestureRecognizer) -> Bool {
+                    requiredByQueries += 1
+                    return requiredToFailBy
+                }
+                func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
             }
             @MainActor func verify() {
                 let window = Window(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
@@ -1144,6 +1162,42 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 precondition(receiver.phases == [.began, .cancelled])
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
                 precondition(action.count == 4 && secondAction.count == 4)
+
+                // Two completed taps before the run loop turns each have their own action and location.
+                let nextPoint = CGPoint(x: 16, y: 17)
+                action.nextLocations = [CGPoint(x: 15, y: 15), nextPoint]
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                receiver.expectedPosition = nextPoint
+                app.injectTap(at: nextPoint, in: window)
+                receiver.expectedPosition = CGPoint(x: 15, y: 15)
+                precondition(action.count == 4 && secondAction.count == 4)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 6 && secondAction.count == 6 && action.nextLocations.isEmpty)
+                precondition(rec.state == .possible && rec.numberOfTouches == 0)
+
+                // D39: either delegate may impose the same failure dependency.
+                let otherAction = Action()
+                let other = UITapGestureRecognizer(target: otherAction, action: #selector(Action.tapped(_:)))
+                receiver.addGestureRecognizer(other)
+                let firstDelegate = FailureDelegate()
+                let secondDelegate = FailureDelegate()
+                rec.delegate = firstDelegate
+                other.delegate = secondDelegate
+                firstDelegate.requiresFailure = true
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 6 && otherAction.count == 1)
+                firstDelegate.requiresFailure = false
+                secondDelegate.requiredToFailBy = true
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 6 && otherAction.count == 2)
+                secondDelegate.requiredToFailBy = false
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 7 && otherAction.count == 3)
+                precondition(firstDelegate.requiresQueries == 3 && secondDelegate.requiredByQueries == 3)
+                precondition(secondDelegate.requiresQueries == 3 && firstDelegate.requiredByQueries == 3)
             }
             MainActor.assumeIsolated { verify() }
             """
