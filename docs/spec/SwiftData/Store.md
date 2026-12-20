@@ -664,3 +664,26 @@ relationships of a deleted row. Unique replacement of a record with a
 required to-one relationship, deleting both ends of a required relationship
 in the same save, deleting a child after a pending change to its parent,
 and the detached values of a saved child after deletion remain unprobed.
+
+## Required relationship follow-up probes
+
+- U9/U10: `delete_required_parent_error_constant` repeats the deletion of a
+  saved parent with a surviving required child, and compares the error from
+  save with every documented SwiftDataError constant available on the oracle.
+  It also records the resulting context state and stored counts.
+- U8: `unique_replacement_required_parent` inserts a child with the same
+  unique code as a saved child, but a different required parent. It records
+  both parents' inverse arrays by count, object identity and member label
+  before and after save, the held children's parent references, and committed
+  relationship membership and identity in a fresh context.
+- U9/U10: `delete_required_endpoints_parent_first` and
+  `delete_required_endpoints_child_first` delete both endpoints before one
+  save, in the two call orders. They observe attachment, deletion and change
+  flags, pending arrays and held membership, save success or error, and
+  counts and membership in the stored data. `delete_child_after_reparent`
+  changes a saved child's required parent, then marks the child deleted
+  without an intervening save. It records both parents' held membership and
+  pending flags before and after each operation, as well as the resulting
+  stored membership, child rows and references.
+
+These cases await oracle goldens.
