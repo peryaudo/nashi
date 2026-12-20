@@ -261,3 +261,18 @@ The probes record initial and late counts and use bounded run-loop turns for mou
   `binding_hashable_before_mismatch` observes the projection immediately before the assignment,
   and `binding_hashable_same_type_write` uses the same string input with a string base.
   The earlier `binding_hashable_value` observes an integer input with the integer base.
+
+## Additional observations requested during implementation
+
+- S10. The initial oracle golden for `group_modifier` has no modifier body evaluations.
+  `single_identity_modifier` uses the same modifier on one view, while `group_wrapping_modifier`
+  returns a custom wrapper containing the original content and a marker. The latter collects
+  all wrapper marker frames, including repeated markers, alongside body counts.
+- H2. The new sizing probes separate negative, infinite, NaN and partially unbounded proposals
+  by root type and proposal so that a process termination cannot hide outcomes of the other calls.
+  The result is recorded as a pair of numbers or non-finite number strings.
+- V9. `dynamic_property_mutation` increments a stored field during `update()` and reads it in
+  `body`, recording the count and field after initial mounting and two state changes.
+- D9. `same_view_value_two_positions` passes the very same stateful view value into two places
+  with distinct environment position keys. Independent writes through the mounted closures
+  distinguish separate state storage from shared storage, with counts and frames after each step.

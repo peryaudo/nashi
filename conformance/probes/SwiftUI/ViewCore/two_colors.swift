@@ -91,5 +91,5 @@ private func observe<V: View>(_ root: V, _ journal: Journal, _ r: Recorder,
 @MainActor
 func probe_SwiftUI_ViewCore_two_colors(_ r: Recorder) {
     let journal = Journal()
-    observe(Group { Color.red; Color.blue }, journal, r, steps: [])
+    observe(Group { Color.red; Color(UIColor.blue) }, journal, r, steps: [])
 }
