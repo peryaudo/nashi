@@ -87,7 +87,7 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertNil(result.members["queue"])
         XCTAssertEqual(result.members["Options..banner"], 1)
         XCTAssertEqual(result.members["Options..sound"], 1)
-        XCTAssertEqual(result.members["Queue.main...map()"], 1)
+        XCTAssertEqual(result.members["Queue.main.items...map()"], 1)
         XCTAssertNil(result.members["Queue..map()"])
     }
 
@@ -122,13 +122,14 @@ final class ApiUsageCollectorTests: XCTestCase {
         var result = AppTally(name: "app", commit: Tree.commit(0))
         Scan.resolve(files, into: &result)
         XCTAssertEqual(result.members["Connection..send()"], 1)
+        XCTAssertEqual(result.propertyTypes["Repository.session"], ["Connection"])
         XCTAssertEqual(result.members["Response..status"], 3)
         XCTAssertEqual(result.members["Components..host"], 4)
         XCTAssertEqual(result.members["Connection...convert()"], 1)
         XCTAssertEqual(result.members[".visit()"], 1)
         XCTAssertEqual(result.members["Bool..toggle()"], 1)
         XCTAssertEqual(result.members["._flag"], 1)
-        XCTAssertEqual(result.members["FrameworkCenter..publisher(for:)"], 1)
+        XCTAssertEqual(result.members["FrameworkCenter...publisher(for:)"], 1)
         XCTAssertNil(result.members["FrameworkView..visit()"])
         XCTAssertNil(result.members["FrameworkView.._flag"])
     }

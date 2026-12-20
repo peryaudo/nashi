@@ -61,8 +61,14 @@ def scan(package, target, described):
                             for path in selection):
         raise coverage.Unusable(f"invalid source selection for {source}")
     data = command([HERE / "run", "--source-tallies", str(source), *selection])
-    if data["version"] != 1 or not data["apps"]:
+    if data["version"] != 1 or type(data["apps"]) is not list or not data["apps"]:
         raise coverage.Unusable(f"invalid source tally for {source}")
+    for file in data["apps"]:
+        properties = file.get("propertyTypes") if type(file) is dict else None
+        if (type(properties) is not dict or any(type(name) is not str or not name or type(values) is not list
+                or not values or any(type(value) is not str or not value for value in values)
+                or len(set(values)) != len(values) for name, values in properties.items())):
+            raise coverage.Unusable(f"invalid property type tally for {source}")
     return data["apps"]
 
 
@@ -261,6 +267,62 @@ def current_verdicts(root, paths, public, configured_targets):
     return why, label, on_target, set(observed)
 
 
+def resolved_property_chain(receiver, indices, property_types, known_types):
+    """Follow every recorded intermediate member, or leave the origin unresolved."""
+    parts = receiver.split(".")
+    explicit = parts[0] if parts[0] in indices else None
+    if explicit:
+        parts = parts[1:]
+    # A root can itself be a nested type. Prefer its longest known spelling.
+    roots = [i for i in range(1, len(parts)) if ".".join(parts[:i]) in known_types
+             or any(key.startswith(".".join(parts[:i]) + ".") for key in property_types)]
+    if not roots:
+        return None
+    split = max(roots)
+    current = ".".join(parts[:split])
+    module = explicit
+    used_app_property = False
+    for member in parts[split:]:
+        path = current + "." + member
+        qualified_path = module + "." + path if module else path
+        if path in property_types or qualified_path in property_types:
+            values = property_types.get(path, set()) | property_types.get(qualified_path, set())
+            if len(values) != 1 or next(iter(values)).endswith("."):
+                return None
+            current = next(iter(values))
+            module = None
+            prefix, dot, base = current.partition(".")
+            if dot and prefix in indices:
+                module, current = prefix, base
+            used_app_property = True
+            continue
+        results = set()
+        for owner_module, (_, entries, _, _) in indices.items():
+            if module and module != owner_module:
+                continue
+            for entry in entries.get(path, ()):
+                if entry["kind"] != "property":
+                    continue
+                declaration = entry["declaration"]
+                # Match exact property signatures in the documented inventory.
+                # Source property types come separately from SwiftSyntax.
+                for prefix in ("", "class ", "static "):
+                    for spelling in (member, f"`{member}`"):
+                        start = f"{prefix}var {spelling}: "
+                        for end in (" { get }", " { get set }"):
+                            if declaration.startswith(start) and declaration.endswith(end):
+                                result = declaration[len(start):-len(end)]
+                                if result in known_types:
+                                    results.add((owner_module, result))
+        if len(results) != 1:
+            return None
+        owner_module, result = results.pop()
+        current = result
+        # A different result type can belong to another module.
+        module = owner_module if result in indices[owner_module][0] else None
+    return current if module is None else module + "." + current, used_app_property
+
+
 def render(root, files, external, descriptions, ownership, oracle_probes, verdict_paths):
     imported = set().union(*(set(file["imports"]) for file in files)) - external
     root_hints, member_hints, aliases = ownership
@@ -286,6 +348,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     counts = Counter()
     scopes = defaultdict(set)
     own = defaultdict(list)
+    property_types = defaultdict(set)
+    for file in files:
+        for name, values in file["propertyTypes"].items():
+            property_types[name].update(values)
     for spelling in set().union(*(set(file["declaredMembers"]) for file in files)):
         stem, labels = usage["call_parts"](spelling)
         own[stem].append(labels)
@@ -295,6 +361,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 counts[name, kind] += count
                 imports = set(file["imports"]) - external
                 scopes[name, kind].update(imports)
+    known_types = set().union(*(set(index[0]) for index in indices.values()))
     rows = defaultdict(list)
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
@@ -319,25 +386,11 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 continue
         documented_result = None
         if deep and not generated_owner:
-            # Recognize an exact documented same-type property signature. This
-            # is a comparison of inventory metadata, not Swift source parsing.
-            for module, (_, entries, _, _) in indices.items():
-                path = receiver.removeprefix(module + ".")
-                owner, dot, property_name = path.rpartition(".")
-                if not dot:
-                    continue
-                signatures = {f"{prefix}var {spelling}: {owner} {{ get }}"
-                              for prefix in ("", "class ", "static ")
-                              for spelling in (property_name, f"`{property_name}`")}
-                if any(entry["kind"] == "property" and entry["declaration"] in signatures
-                       for entry in entries.get(path, ())):
-                    if documented_result is not None:
-                        documented_result = None
-                        break
-                    documented_result = module, owner, path
-            if documented_result:
-                module, owner, path = documented_result
-                receiver, deep = module + "." + owner, False
+            resolved = resolved_property_chain(receiver, indices, property_types, known_types)
+            if resolved:
+                result, used_app_property = resolved
+                documented_result = receiver, used_app_property
+                receiver, deep = result, False
         name = "." + member if member else receiver
         stem, labels = usage["call_parts"](name)
         own_stems = [stem] if "." in stem else [stem, "." + stem]
@@ -419,10 +472,14 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             owners = {explicit_module: "explicit module qualifier"}
             if separator and not candidates:
                 candidates = [(explicit_module, name, [])]
-        if receiver_evidence and app_match and any(module in supported_modules for module in owners):
+        if receiver_evidence and app_match and ((not deep and not constructor)
+                                                or any(module in supported_modules for module in owners)):
             # A same-spelled app member on another type is no ambiguity for a
             # written receiver unless the app extends that receiver itself.
-            receiver_names = {receiver + stem, receiver.removeprefix((explicit_module or "") + ".") + stem}
+            receiver_names = {receiver + stem}
+            for module in owners:
+                unqualified = receiver.removeprefix(module + ".")
+                receiver_names.update({unqualified + stem, module + "." + unqualified + stem})
             app_match = any(labels == declared_labels or (labels is not None and declared_labels is not None
                             and contains_labels(declared_labels, labels))
                             for spelling in receiver_names for declared_labels in own.get(spelling, ()))
@@ -483,7 +540,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             elif owners:
                 evidence.append("receiver or prefix: " + ", ".join(sorted(owners)))
             if separator:
-                evidence.append("written receiver root: " + receiver)
+                origin = "constructor origin" if constructor else "long receiver chain root" if deep else "written receiver root"
+                evidence.append(origin + ": " + receiver)
             if scope:
                 evidence.append("imports: " + ", ".join(sorted(scope)))
             rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence)))
@@ -506,7 +564,9 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                       "unknown" if passed and not has_target_witness else "no")
             detail = ", ".join(sorted(names))
             if documented_result:
-                detail += f" (documented receiver result: {documented_result[2]})"
+                origin, app_property = documented_result
+                description = "resolved app property chain" if app_property else "documented receiver result"
+                detail += f" ({description}: {origin})"
             elif separator:
                 description = "constructor origin" if constructor else "long receiver chain root" if deep else "written receiver root"
                 detail += f" ({description}: {receiver})"

@@ -187,14 +187,21 @@ JSON above, one `apps` entry per Swift file named by its relative path. It resol
 app-owned type names across that target, includes macro and free function spellings,
 and fails if there are no Swift files or if sources cannot be tallied. It retains
 per-file imports and adds qualified member and free function declaration spellings to
-`declaredMembers` for the first-app report. In this source-only mode, a member key
+`declaredMembers` for the first-app report. `propertyTypes` maps
+qualified app property names to their written type or initializer origin spellings
+(as sorted arrays of distinct strings);
+ordinary whole-app tallies retain their original JSON fields. In this source-only mode, a member key
 `Root..member(labels:)` retains a written receiver root separately from an ordinary
 static path `Root.member(labels:)`. The root comes from a lexical type annotation, cast, conditional binding,
-app property declaration, extension type, or an implicit member's written type context.
+app property declaration, or an implicit member's written type context. A bare
+call in an extension is an intermediate-origin candidate until matching member
+evidence establishes its receiver.
 An app type with a single written external base or conformance can contribute that
-base as a receiver root. `Root...member(labels:)` retains an intermediate result origin, which contributes
-module evidence only with a matching inventory entry, oracle witness, or exact
-documented same-type property result. `Root....member(labels:)` retains a
+base as a receiver root. `Root.property.chain...member(labels:)` retains all written intermediate property
+names. An intervening call or inferred result with no written type is represented
+by `<result>` rather than dropped. The report follows a chain only when each result is established by an
+exact documented property result or a written app property type. An incomplete
+chain requires matching member evidence before contributing module counts. `Root....member(labels:)` retains a
 constructor origin. For an already inventoried type, member evidence is required
 before assigning it to the module, since an initializer may be failable. A type
 with an explicit module qualifier or an oracle ownership witness can still supply
@@ -211,7 +218,9 @@ when the qualified property itself has a public oracle witness.
 The report lists references after excluding syntactically identified app declarations,
 including qualified extension members and bare calls through lexical parameters or locals.
 It matches documented names, including argument labels using the cumulative coverage rules
-above. Receiver-less members are matched by suffix only to suggest candidates. A shared
+above. Receiver-less members are matched by suffix only to suggest candidates. A directly
+typed receiver disambiguates app declarations on other types; app declarations on
+the written receiver and unresolved intermediate results retain their ambiguity. A shared
 import does not establish ownership, since modules can re-export names. A missing inventory
 entry can still be attributed using an explicit module qualifier, an inventoried receiver type,
 or an ownership note in `docs/first-app-ownership.json`. The latter is version 2, an object

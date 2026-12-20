@@ -105,13 +105,19 @@ expressions, casts, conditional bindings, declared app properties across member
 blocks, extensions, and typed implicit-member contexts. The report uses a
 unique known module for that root as a source-derived ownership candidate, preserving
 the written receiver root in the report. An unresolved intermediate origin requires a matching public member witness or
-inventory evidence before entering module counts. A documented same-type property
-result can establish a receiver root. An inventoried constructor without member
+inventory evidence before entering module counts. Each intermediate property in a written chain is retained. A receiver root can
+be established by following documented property results and source-declared app
+property types for the entire chain. In the app, the documented
+`NotificationCenter.default` result and written `keyboardHeightPublisher` type
+lead to `AnyPublisher`, while the documented `UIScreen.main.bounds` result leads
+to `CGRect`. The unknown `windows` intermediate leaves the array operation
+unresolved. An inventoried constructor without member
 evidence remains unresolved, since its result may be optional. A constructor of
 an uninventoried type with a qualified module or an oracle type witness supplies
-a provisional source candidate. App member name
-ambiguity is retained where the existing evidence does not identify a framework
-member. A root does not establish the exact declaring extension or overload. Public compile witnesses
+a provisional source candidate. App member name ambiguity is retained on the directly written receiver itself
+and when an intermediate result is unresolved. A directly typed receiver whose
+member is declared by the app only on another type supplies a module candidate
+even before its framework inventory is complete. A root does not establish the exact declaring extension or overload. Public compile witnesses
 and declarations remain separate evidence for compile and target declaration status.
 
 ## Not probed
@@ -131,6 +137,14 @@ establish the typed CGRect result, selector, and coordinates for that encoding
 and two same-size non-rectangle encodings. Getter calls with 24-byte and
 40-byte encodings ended the process. See `docs/spec/Foundation/NSNumber.md`
 for the direct observations and the storage-size precondition.
+
+The direct `EnvironmentValues` parameter reference to `locale` in the app supplies
+a written receiver type. The dependency also infers the type of its `values` state
+property from `EnvironmentValues()`. Its same-spelled members `locale`, `colorScheme`,
+`layoutDirection`, `sizeCategory`, and `accessibilityEnabled` are still ambiguous
+without independent property witnesses because the app declares those names on
+other types. Compile witnesses with an explicitly typed EnvironmentValues receiver
+would resolve these constructor-origin occurrences.
 
 ## Target observations
 

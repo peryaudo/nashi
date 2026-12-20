@@ -492,7 +492,9 @@ private final class Collector: SyntaxVisitor {
                 return valueRoot(property, at: member) ?? property
             }
             if let owner = receiverRoot(base, allowMember: false), isCapitalized(owner) {
-                return owner.hasSuffix("..") ? String(owner.dropLast()) : owner.hasSuffix(".") ? owner : owner + "." + property + "."
+                let origin = owner.split(separator: ".").joined(separator: ".")
+                let interveningResult = owner.hasSuffix(".") ? ".<result>" : ""
+                return origin + interveningResult + "." + property + "."
             }
             if let owner = receiverRoot(base, allowMember: false) { return owner + "." }
         }
@@ -503,7 +505,8 @@ private final class Collector: SyntaxVisitor {
     private func deepReceiverRoot(_ expression: ExprSyntax) -> String? {
         if let root = receiverRoot(expression), isCapitalized(root) { return root.split(separator: ".").joined(separator: ".") }
         if let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
-            return deepReceiverRoot(base)
+            guard let root = deepReceiverRoot(base), let property = identifier(member.declName.baseName) else { return nil }
+            return root + "." + property
         }
         if let optional = expression.as(OptionalChainingExprSyntax.self) {
             return deepReceiverRoot(optional.expression)
@@ -771,7 +774,7 @@ private final class Collector: SyntaxVisitor {
                     if scope.is(ClassDeclSyntax.self) || scope.is(StructDeclSyntax.self) || scope.is(ActorDeclSyntax.self) || scope.is(EnumDeclSyntax.self) { break }
                     ancestor = scope.parent
                 }
-                record(member: (extensionType.map { $0 + ".." } ?? "") + name + labels(call))
+                record(member: (extensionType.map { $0 + "..." } ?? "") + name + labels(call))
             } else if let access = node.parent?.as(MemberAccessExprSyntax.self), access.base?.id == node.id {
                 record(member: name)
             }

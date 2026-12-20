@@ -80,6 +80,7 @@ class UsageCoverage(unittest.TestCase):
         self.docs(symbol("Value", "struct"), symbol("Value.init()", "init"),
                   symbol("Value.missing", "property", compileProbe=None),
                   symbol("Value.shared", "property", declaration="class var shared: Value { get }", compileProbe=None),
+                  symbol("Value.other", "property", declaration="var other: Reexported { get }", compileProbe=None),
                   symbol("OtherValue", "struct", compileProbe=None),
                   symbol("SharedName", "struct", compileProbe=None),
                   symbol("Value.action()", "method", compileProbe=None),
@@ -142,6 +143,9 @@ let planned: PlannedType
 let plannedOnly: PlannedOnly
 let member = PlannedType.missingMember
 let transformed = planned.newModifier()
+let explicitMember = planned.action()
+let localMember = planned.localMember()
+extension NewKit.PlannedType { func localMember() {} }
 let chain = planned.child.unlisted()
 let longChain = planned.one.two.newModifier()
 let multiple = PlannedType.multiple()
@@ -153,6 +157,13 @@ struct AppView: PlannedType {
     let worker: Own
     func exercise() { self.worker.action(); self.worker.ownMethod() }
 }
+""")
+        self.put("app/Sources/Fixture/Chain.swift", """import Kit
+import NewKit
+extension Value { var next: PlannedType { fatalError() } }
+let knownChain = Value.shared.next.newModifier()
+let unknownChain = Value.shared.unresolved.notInventoried
+let documentedChain = Value.shared.other.receiverMember()
 """)
         ownership = {"version": 2, "groups": [{
             "module": "NewKit", "basis": "planned", "source": "fixture planning list",
@@ -210,23 +221,26 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
-        self.assertIn("| Kit | 8 | 18 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 11 | 15 | 1 | 1 | 1 |\n", report)
+        self.assertIn("| Kit | 10 | 27 | 3 | 2 | 0 |\n", report)
+        self.assertIn("| NewKit | 14 | 19 | 2 | 2 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
         self.assertIn("| .notInventoried | members | 1 | no | no entry | .notInventoried (documented receiver result: Value.shared) |\n", report)
-        self.assertIn(f"| PlannedType | types | 5 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 6 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
-        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (long receiver chain root: PlannedType.one) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (long receiver chain root: PlannedType.one.two) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType.generated) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (resolved app property chain: Value.shared.next) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn("| .action() | members | 1 | no | no entry | .action() (written receiver root: PlannedType) |\n", report)
         self.assertIn(f"| PlannedType.generated | members | 1 | no | no | PlannedType.generated (oracle compiles: {generated_probe}) |\n", report)
         self.assertNotIn("| .unlisted() | members | 1 | no |", report)
         self.assertIn("| .child | members | 1 | no | no entry | .child (written receiver root: PlannedType) |\n", report)
         self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | some | some | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) (Linux: {multiple_one} PASS, {multiple_two} is not listed in conformance/PASSING.txt) |\n", report)
-        self.assertIn("| Other | 2 | 2 | 0 | 0 | 0 |\n", report)
+        self.assertIn("| Other | 3 | 3 | 0 | 0 | 0 |\n", report)
         self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
+        self.assertIn("| .receiverMember() | members | 1 | no | no entry | .receiverMember() (documented receiver result: Value.shared.other) |\n", report)
         self.assertIn("| AliasValue | types | 1 | no | no entry | AliasValue; Kit.AliasValue aliases Other.AliasValue (fixture alias memo) |\n", report)
         self.assertIn("| Kit.AliasValue | types | 1 | no | no entry | AliasValue |\n", report)
         self.assertIn(f"| HostKit.HostType | types | 1 | no | no | HostType (oracle compiles: {host_probe}) |\n", report)
@@ -239,6 +253,8 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn("| .ownMethod() | members | 1 | unknown | unknown | app declaration also matches; imports: NewKit |\n", unresolved)
         self.assertIn("| .unlisted() | members | 1 | unknown | unknown | imports: NewKit |\n", unresolved)
         self.assertIn("| .unlisted() | members | 1 | unknown | unknown | imports: Kit |\n", unresolved)
+        self.assertIn("| .notInventoried | members | 1 | unknown | unknown | imports: Kit, NewKit |\n", unresolved)
+        self.assertIn("| .localMember() | members | 1 | unknown | unknown | app declaration also matches; NewKit: .localMember(); written receiver root: PlannedType; imports: NewKit |\n", unresolved)
         for app_name in ("appFunction(label:)", "ownMethod()", "callback()", "localCallback()",
                          "typedCallback()", "simpleCallback()", "closure(_:)", "simpleClosure(_:)",
                          "Value.appExtension()", "Value.appProperty", "Value.LocalNested"):
@@ -259,7 +275,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| HostKit.HostType | types | 1 | unknown | yes | HostType (oracle compiles: {host_probe}) |\n", report)
         self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | yes | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | no | no | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
-        self.assertIn(f"| PlannedType | types | 5 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 6 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| HostKit.MixedType | types | 1 | no | some | MixedType (oracle compiles: {mixed_host_probe}, {mixed_target_probe}) (Linux: {mixed_host_probe} PASS, {mixed_target_probe} is FAIL) |\n", report)
         result = run(command + ["--verdicts", verdict_path, "--verdicts", verdict_path])
         self.assertEqual(result.returncode, 3, result.stderr)

@@ -93,7 +93,7 @@ public enum Command {
                       tally.swiftFiles > 0 else {
                     throw Failure("\(arguments[1]) has no Swift files or has untallied sources: \(tally.untallied)")
                 }
-                output(String(decoding: try Report(apps: files).json(), as: UTF8.self))
+                output(String(decoding: try Report(apps: files).json(sourceTallies: true), as: UTF8.self))
                 return ok
             } catch {
                 diagnostics("api-usage: \(error)\n")

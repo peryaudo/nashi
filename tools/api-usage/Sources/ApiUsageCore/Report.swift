@@ -133,12 +133,12 @@ public struct Report: Equatable, Sendable {
         count > top ? "The \(top) most referenced of \(count)" : "All \(count)"
     }
 
-    public func json() throws -> Data {
+    public func json(sourceTallies: Bool = false) throws -> Data {
         let document: [String: Any] = [
             "version": Self.jsonVersion,
             "removed": removed,
             "apps": apps.map { app -> [String: Any] in
-                [
+                var row: [String: Any] = [
                     "name": app.name,
                     "commit": app.commit,
                     "swiftFiles": app.swiftFiles,
@@ -156,6 +156,10 @@ public struct Report: Equatable, Sendable {
                     "members": app.members,
                     "declaredMembers": app.declaredMembers.sorted(),
                 ]
+                if sourceTallies {
+                    row["propertyTypes"] = app.propertyTypes.mapValues { $0.sorted() }
+                }
+                return row
             },
         ]
         return try JSONSerialization.data(withJSONObject: document, options: [.sortedKeys, .prettyPrinted]) + Data("\n".utf8)

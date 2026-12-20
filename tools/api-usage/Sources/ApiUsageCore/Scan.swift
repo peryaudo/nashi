@@ -33,6 +33,7 @@ public struct AppTally: Equatable, Sendable {
     public var types: [String: Int] = [:]
     public var members: [String: Int] = [:]
     public var declaredMembers: Set<String> = []
+    var propertyTypes: [String: Set<String>] = [:]
 }
 
 enum EntryKind: Equatable {
@@ -270,6 +271,7 @@ public enum Scan {
             tally.ifOSiOS += file.ifOSiOS
             tally.ifCanImportUIKit += file.ifCanImportUIKit
             tally.declaredMembers.formUnion(file.declaredMembers)
+            tally.propertyTypes.merge(file.propertyTypes) { $0.union($1) }
             tally.imports.merge(file.imports, uniquingKeysWith: +)
             for (reference, count) in file.typeReferences where !isOwn(reference) {
                 tally.types[reference.name, default: 0] += count
