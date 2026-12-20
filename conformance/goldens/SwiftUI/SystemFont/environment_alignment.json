@@ -2,46 +2,40 @@
   "probe": "SwiftUI/SystemFont/environment_alignment",
   "records": [
     {
-      "key": "innerFontIsNil",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "innerFontIsTitle",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "innerAlignment",
-      "kind": "value",
-      "value": "trailing"
-    },
-    {
-      "key": "outerFontIsNil",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "outerFontIsTitle",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "outerAlignment",
-      "kind": "value",
-      "value": "center"
-    },
-    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
+        "inner": 1,
+        "outer": 1,
         "root": 1
+      }
+    },
+    {
+      "key": "initialEnvironment",
+      "kind": "value",
+      "value": {
+        "innerAlignment": "trailing",
+        "innerFontIsNil": "false",
+        "innerFontIsTitle": "true",
+        "outerAlignment": "center",
+        "outerFontIsNil": "false",
+        "outerFontIsTitle": "true"
       }
     },
     {
       "key": "initialMeasuredNames",
       "kind": "value",
-      "value": []
+      "value": ["inner", "outer"]
+    },
+    {
+      "key": "initialFrameinner",
+      "kind": "geometry",
+      "value": [181.0, 455.0, 40.0, 20.0, 40.0, 20.0]
+    },
+    {
+      "key": "initialFrameouter",
+      "kind": "geometry",
+      "value": [181.0, 427.0, 40.0, 20.0, 40.0, 20.0]
     },
     {
       "key": "initialTree",
@@ -69,5 +63,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "37b652687cfc79b98e552ac0a3b1cfb0f98c8292fd652dab0f2e8bea82ece52a"
+  "source_sha256": "27383ca61c43606ebd04f4ee6f9cc21505e015181dcc06fe874fdc39729d70da"
 }

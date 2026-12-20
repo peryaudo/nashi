@@ -11,7 +11,7 @@
     {
       "key": "initialMeasuredNames",
       "kind": "value",
-      "value": ["bodyA", "bodyB", "colorA", "colorB", "textA", "textB", "titleA", "titleB"]
+      "value": ["bodyA", "bodyB", "captionAfterLarge", "captionLarge", "colorA", "colorB", "colorLargeAfterCaption", "colorLargeAfterTitle", "colorLargeBeforeCaption", "colorLargeBeforeTitle", "colorSmallAfterTitle", "colorSmallBeforeTitle", "textA", "textB", "titleA", "titleAfterLarge", "titleAfterSmall", "titleB", "titleLarge", "titleSmall"]
     },
     {
       "key": "initialSizebodyA",
@@ -44,6 +44,36 @@
       }
     },
     {
+      "key": "initialSizecaptionAfterLarge",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 6],
+            "width": 42.0
+          }
+        ],
+        "width": 42.0
+      }
+    },
+    {
+      "key": "initialSizecaptionLarge",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 6],
+            "width": 42.0
+          }
+        ],
+        "width": 42.0
+      }
+    },
+    {
       "key": "initialSizecolorA",
       "kind": "geometry",
       "value": [30.0, 20.0]
@@ -52,6 +82,36 @@
       "key": "initialSizecolorB",
       "kind": "geometry",
       "value": [30.0, 20.0]
+    },
+    {
+      "key": "initialSizecolorLargeAfterCaption",
+      "kind": "geometry",
+      "value": [40.0, 44.0]
+    },
+    {
+      "key": "initialSizecolorLargeAfterTitle",
+      "kind": "geometry",
+      "value": [40.0, 44.0]
+    },
+    {
+      "key": "initialSizecolorLargeBeforeCaption",
+      "kind": "geometry",
+      "value": [40.0, 44.0]
+    },
+    {
+      "key": "initialSizecolorLargeBeforeTitle",
+      "kind": "geometry",
+      "value": [40.0, 44.0]
+    },
+    {
+      "key": "initialSizecolorSmallAfterTitle",
+      "kind": "geometry",
+      "value": [18.0, 8.0]
+    },
+    {
+      "key": "initialSizecolorSmallBeforeTitle",
+      "kind": "geometry",
+      "value": [18.0, 8.0]
     },
     {
       "key": "initialSizetextA",
@@ -99,7 +159,67 @@
       }
     },
     {
+      "key": "initialSizetitleAfterLarge",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "initialSizetitleAfterSmall",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
       "key": "initialSizetitleB",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "initialSizetitleLarge",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "initialSizetitleSmall",
       "kind": "text",
       "value": {
         "height": 33.666667,
@@ -155,9 +275,39 @@
       "key": "colorBSpacing",
       "kind": "geometry",
       "value": 6.433919
+    },
+    {
+      "key": "titleSmallSpacing",
+      "kind": "geometry",
+      "value": 17.352214
+    },
+    {
+      "key": "colorSmallBeforeTitleSpacing",
+      "kind": "geometry",
+      "value": 10.420573
+    },
+    {
+      "key": "captionLargeSpacing",
+      "kind": "geometry",
+      "value": 7.531901
+    },
+    {
+      "key": "colorLargeBeforeCaptionSpacing",
+      "kind": "geometry",
+      "value": 4.561198
+    },
+    {
+      "key": "titleLargeSpacing",
+      "kind": "geometry",
+      "value": 17.352214
+    },
+    {
+      "key": "colorLargeBeforeTitleSpacing",
+      "kind": "geometry",
+      "value": 10.420573
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "48469b407207c95bc536880c40cb7318bb143f832615e76e5a629a9f1546c8ef"
+  "source_sha256": "124f981025024af85458b034fb5e6102f36856e79205114affb0e6f7818d6bff"
 }

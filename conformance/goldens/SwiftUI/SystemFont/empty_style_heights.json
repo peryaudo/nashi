@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftUI/SystemFont/empty_style_heights",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialMeasuredNames",
+      "kind": "value",
+      "value": ["emptyBody", "emptyCaption", "emptyTitle", "lineBody", "lineCaption", "lineTitle"]
+    },
+    {
+      "key": "initialSizeemptyBody",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "initialSizeemptyCaption",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "initialSizeemptyTitle",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "initialSizelineBody",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 1],
+            "width": 11.333333
+          }
+        ],
+        "width": 11.333333
+      }
+    },
+    {
+      "key": "initialSizelineCaption",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 1],
+            "width": 8.333333
+          }
+        ],
+        "width": 8.333333
+      }
+    },
+    {
+      "key": "initialSizelineTitle",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 1],
+            "width": 18.333333
+          }
+        ],
+        "width": 18.333333
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e3de16129b8a8b2d87d07a67ac344189c7b0da3deb466dda162ac5dfe54ab8c"
+}

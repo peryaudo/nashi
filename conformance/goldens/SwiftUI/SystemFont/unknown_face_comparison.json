@@ -11,10 +11,25 @@
     {
       "key": "initialMeasuredNames",
       "kind": "value",
-      "value": ["sample"]
+      "value": ["12", "20", "32"]
     },
     {
-      "key": "initialSizesample",
+      "key": "initialSize12",
+      "kind": "text",
+      "value": {
+        "height": 14.0,
+        "lines": [
+          {
+            "height": 14.0,
+            "range": [0, 6],
+            "width": 41.0
+          }
+        ],
+        "width": 41.0
+      }
+    },
+    {
+      "key": "initialSize20",
       "kind": "text",
       "value": {
         "height": 23.0,
@@ -26,6 +41,21 @@
           }
         ],
         "width": 68.0
+      }
+    },
+    {
+      "key": "initialSize32",
+      "kind": "text",
+      "value": {
+        "height": 37.0,
+        "lines": [
+          {
+            "height": 37.0,
+            "range": [0, 6],
+            "width": 108.666667
+          }
+        ],
+        "width": 108.666667
       }
     },
     {
@@ -52,17 +82,277 @@
       }
     },
     {
-      "key": "systemWidth",
+      "key": "12ultraLightWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12ultraLightHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12thinWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12thinHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12lightWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12lightHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12regularWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12regularHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12mediumWidth",
       "kind": "value",
       "value": false
     },
     {
-      "key": "systemHeight",
+      "key": "12mediumHeight",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "12semiboldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12semiboldHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12boldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12boldHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12heavyWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12heavyHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12blackWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12blackHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20ultraLightWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20ultraLightHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20thinWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20thinHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20lightWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20lightHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20regularWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20regularHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20mediumWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20mediumHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20semiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20semiboldHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20boldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20boldHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20heavyWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20heavyHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20blackWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "20blackHeight",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32ultraLightWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32ultraLightHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32thinWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32thinHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32lightWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32lightHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32regularWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32regularHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32mediumWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32mediumHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32semiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32semiboldHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32boldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32boldHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32heavyWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32heavyHeight",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32blackWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "32blackHeight",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "416560d6e0c4a64d92739308648263afd637e3507afa9ef3e894e308dabbaa76"
+  "source_sha256": "f33b113d54169c555711066d3f90448d8def105f2497953d1f91694e248763ca"
 }

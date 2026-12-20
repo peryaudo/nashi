@@ -532,117 +532,227 @@
       }
     },
     {
-      "key": "0SemiboldWidth",
+      "key": "0FontSemibold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "0BoldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "1SemiboldWidth",
+      "key": "0FontBold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "1BoldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "2SemiboldWidth",
+      "key": "0TextSemibold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "2BoldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "3SemiboldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "3BoldWidth",
+      "key": "0TextBold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "4SemiboldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "4BoldWidth",
+      "key": "1FontSemibold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "5SemiboldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "5BoldWidth",
+      "key": "1FontBold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "6SemiboldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "6BoldWidth",
+      "key": "1TextSemibold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "7SemiboldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "7BoldWidth",
+      "key": "1TextBold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "8SemiboldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "8BoldWidth",
+      "key": "2FontSemibold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "9SemiboldWidth",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "9BoldWidth",
+      "key": "2FontBold",
       "kind": "value",
       "value": false
     },
     {
-      "key": "10SemiboldWidth",
+      "key": "2TextSemibold",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
-      "key": "10BoldWidth",
+      "key": "2TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "9FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "9FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "9TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "9TextBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "10FontSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "10FontBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "10TextSemibold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "10TextBold",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0d7cac851726d20213ac8ba352031f4fa6a522b00cfc4c46abc7bc190ce5a217"
+  "source_sha256": "a249fe98150b272826cbff105823c37109567e3c539db3656cef039f0300ac31"
 }
