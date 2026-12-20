@@ -1,0 +1,67 @@
+{
+  "probe": "ImageIO/ImageSource/maple_saffron_hollow",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "primary",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "index_0_layout",
+      "kind": "value",
+      "value": [15, 11, 8, 32, 60, 1]
+    },
+    {
+      "key": "index_0_provider",
+      "kind": "value",
+      "value": [
+        [124, 199, 23, 255],
+        [124, 199, 23, 255]
+      ]
+    },
+    {
+      "key": "index_1_layout",
+      "kind": "value",
+      "value": [15, 11, 8, 32, 60, 1]
+    },
+    {
+      "key": "index_1_provider",
+      "kind": "value",
+      "value": [
+        [124, 199, 23, 255],
+        [124, 199, 23, 255]
+      ]
+    },
+    {
+      "key": "index_2_layout",
+      "kind": "value",
+      "value": [15, 11, 8, 32, 60, 1]
+    },
+    {
+      "key": "index_2_provider",
+      "kind": "value",
+      "value": [
+        [71, 29, 173, 255],
+        [71, 29, 173, 255]
+      ]
+    },
+    {
+      "key": "index_3",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a3d0c6b2dce29bbf28a00fa5529699b5b99c5f7be2dda6496e7fd3f07662cf5"
+}

@@ -1,0 +1,87 @@
+{
+  "probe": "ImageIO/ImageSource/linden_copper_hollow",
+  "records": [
+    {
+      "key": "nominal",
+      "kind": "value",
+      "value": [
+        [13, 71, 219, 31],
+        [220, 96, 15, 175],
+        [128, 128, 128, 128],
+        [19, 0, 0, 0],
+        [0, 37, 0, 0],
+        [0, 0, 201, 0],
+        [0, 0, 0, 93]
+      ]
+    },
+    {
+      "key": "adobe_layout",
+      "kind": "value",
+      "value": [56, 8, 8, 32, 224, 0, 0]
+    },
+    {
+      "key": "adobe_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "adobe_model",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "adobe_decode",
+      "kind": "value",
+      "value": [1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+    },
+    {
+      "key": "adobe_provider",
+      "kind": "value",
+      "value": [
+        [242, 184, 36, 224],
+        [35, 159, 240, 80],
+        [127, 127, 127, 127],
+        [236, 255, 255, 255],
+        [255, 218, 255, 255],
+        [255, 255, 54, 255],
+        [255, 255, 255, 162]
+      ]
+    },
+    {
+      "key": "no_adobe_layout",
+      "kind": "value",
+      "value": [56, 8, 8, 32, 224, 0, 0]
+    },
+    {
+      "key": "no_adobe_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "no_adobe_model",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "no_adobe_decode",
+      "kind": "value",
+      "value": [1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+    },
+    {
+      "key": "no_adobe_provider",
+      "kind": "value",
+      "value": [
+        [242, 184, 36, 224],
+        [35, 159, 240, 80],
+        [127, 127, 127, 127],
+        [236, 255, 255, 255],
+        [255, 218, 255, 255],
+        [255, 255, 54, 255],
+        [255, 255, 255, 162]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea10e5b15d5891bd2ba3dd0c6a5ba2d34ca35989c8d05973f3b37e766dc3e7c0"
+}

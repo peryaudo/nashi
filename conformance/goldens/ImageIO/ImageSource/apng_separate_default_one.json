@@ -1,0 +1,41 @@
+{
+  "probe": "ImageIO/ImageSource/apng_separate_default_one",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "primary",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "index_0_layout",
+      "kind": "value",
+      "value": [12, 8, 8, 32, 48, 1]
+    },
+    {
+      "key": "index_0_provider",
+      "kind": "value",
+      "value": [
+        [31, 181, 73, 255],
+        [31, 181, 73, 255]
+      ]
+    },
+    {
+      "key": "index_1",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd45b82576988a079bd2bf045b339822aba81f7a56b4c12632de3d7bfde99f5d"
+}

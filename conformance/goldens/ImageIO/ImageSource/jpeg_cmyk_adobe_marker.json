@@ -1,0 +1,90 @@
+{
+  "probe": "ImageIO/ImageSource/jpeg_cmyk_adobe_marker",
+  "records": [
+    {
+      "key": "nominal",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 255, 255, 255],
+        [0, 0, 0, 255],
+        [255, 0, 0, 0],
+        [0, 255, 0, 0],
+        [0, 0, 255, 0],
+        [44, 120, 208, 64],
+        [213, 39, 97, 187]
+      ]
+    },
+    {
+      "key": "adobe_layout",
+      "kind": "value",
+      "value": [64, 8, 8, 32, 256, 0, 0]
+    },
+    {
+      "key": "adobe_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "adobe_model",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "adobe_decode",
+      "kind": "value",
+      "value": [1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+    },
+    {
+      "key": "adobe_provider",
+      "kind": "value",
+      "value": [
+        [255, 255, 255, 255],
+        [0, 0, 0, 0],
+        [255, 255, 255, 0],
+        [0, 255, 255, 255],
+        [255, 0, 255, 255],
+        [255, 255, 0, 255],
+        [211, 135, 47, 191],
+        [42, 216, 158, 68]
+      ]
+    },
+    {
+      "key": "no_adobe_layout",
+      "kind": "value",
+      "value": [64, 8, 8, 32, 256, 0, 0]
+    },
+    {
+      "key": "no_adobe_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "no_adobe_model",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "no_adobe_decode",
+      "kind": "value",
+      "value": [1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+    },
+    {
+      "key": "no_adobe_provider",
+      "kind": "value",
+      "value": [
+        [255, 255, 255, 255],
+        [0, 0, 0, 0],
+        [255, 255, 255, 0],
+        [0, 255, 255, 255],
+        [255, 0, 255, 255],
+        [255, 255, 0, 255],
+        [211, 135, 47, 191],
+        [42, 216, 158, 68]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a88e47180a2f981ca10829ff616f4aa519654ef3410dfd56695ab7d23a2e1d"
+}

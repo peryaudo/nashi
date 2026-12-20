@@ -1,0 +1,67 @@
+{
+  "probe": "ImageIO/ImageSource/apng_separate_default_three",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "primary",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "index_0_layout",
+      "kind": "value",
+      "value": [12, 8, 8, 32, 48, 1]
+    },
+    {
+      "key": "index_0_provider",
+      "kind": "value",
+      "value": [
+        [97, 45, 211, 255],
+        [97, 45, 211, 255]
+      ]
+    },
+    {
+      "key": "index_1_layout",
+      "kind": "value",
+      "value": [12, 8, 8, 32, 48, 1]
+    },
+    {
+      "key": "index_1_provider",
+      "kind": "value",
+      "value": [
+        [97, 45, 211, 255],
+        [97, 45, 211, 255]
+      ]
+    },
+    {
+      "key": "index_2_layout",
+      "kind": "value",
+      "value": [12, 8, 8, 32, 48, 1]
+    },
+    {
+      "key": "index_2_provider",
+      "kind": "value",
+      "value": [
+        [239, 159, 23, 255],
+        [239, 159, 23, 255]
+      ]
+    },
+    {
+      "key": "index_3",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca16f4a70eaf675baa16d546da73cb32973430d99ba182b9e5b7eec1a1df736a"
+}
