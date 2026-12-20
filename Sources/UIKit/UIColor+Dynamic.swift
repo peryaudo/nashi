@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// The members of UIColor whose value depends on a trait collection. They trap until the area of
-// dynamic and system colors (docs/spec/UIKit/UIColor.md, "Scope").
+// System color properties await their component observations (docs/spec/UIKit/UIColor.md).
 
 internal import NashiRuntime
 
@@ -12,10 +11,6 @@ open class UITraitCollection: NSObject, @unchecked Sendable {
 }
 
 extension UIColor {
-    public func resolvedColor(with traitCollection: UITraitCollection) -> UIColor {
-        nashiUnimplemented("UIColor.resolvedColor(with:)")
-    }
-
     public class var systemBlue: UIColor { nashiUnimplemented("UIColor.systemBlue") }
     public class var systemBrown: UIColor { nashiUnimplemented("UIColor.systemBrown") }
     public class var systemCyan: UIColor { nashiUnimplemented("UIColor.systemCyan") }

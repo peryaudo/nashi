@@ -47,12 +47,13 @@ The 83 entries of this area in `api-docs/UIKit.json`, declared in two files:
   [RGB], [W], [HSB], [CG], `cgColor`, the three getters, `withAlphaComponent(_:)`, `isEqual(_:)`,
   `hash`, `copy(with:)`, `init()`, `description`, `debugDescription`, the fifteen colors of [Fixed], and `darkText` and `lightText`, which are
   system colors by name and do not adapt [Text]. `init(dynamicProvider:)` is declared there too,
-  because an extension cannot hold a designated initializer, and keeps its trap.
-- `Sources/UIKit/UIColor+Dynamic.swift`, whose members keep their trap until the area of dynamic and
-  system colors: `resolvedColor(with:)`, the eighteen adaptable colors of [Std], and the twenty colors of [UI]
-  but the two of [Text]. `UITraitCollection` is declared there as a name without
-  members, because two signatures need it; its entry is in the area `UIKit/UITraitCollection`
-  ([TraitStyleInventory.md](TraitStyleInventory.md)).
+  because an extension cannot hold a designated initializer. It retains its provider for explicit resolution.
+- `resolvedColor(with:)` in `Sources/UIKit/UIColor.swift` passes the supplied collection to the
+  retained provider and returns its result. Fixed colors return themselves. This follows [Dyn].
+- `Sources/UIKit/UIColor+Dynamic.swift` declares the eighteen adaptable colors of [Std] and the twenty
+  colors of [UI] but the two of [Text]. Their values await oracle observations. `UITraitCollection` is
+  declared there as a name without members, because two signatures need it; its entry is in the area
+  `UIKit/UITraitCollection` ([TraitStyleInventory.md](TraitStyleInventory.md)).
 
 How the entries were transcribed:
 
@@ -127,7 +128,7 @@ Fixed colors, all with alpha 1 but `clear` [Fixed]
 - `darkText` is for a light background and `lightText` for a dark one; neither adapts. No page gives
   their values [Text].
 
-Dynamic colors, outside this area
+Dynamic colors
 - `init(dynamicProvider:)` takes a closure that makes the color for a trait collection.
   `resolvedColor(with:)` gives the color for the given traits, which is no longer dynamic [Dyn].
 - The adaptable colors follow the trait environment [Std], [UI]. `tintColor` resolves at run time to
@@ -231,9 +232,18 @@ Compile probes
 
 ## Not probed
 
-- The values of adaptable colors, `resolvedColor(with:)` of a fixed and of a dynamic color, and equality
-  of dynamic colors. The inputs are trait collections of each interface style, level and contrast; they
-  belong to the area of dynamic and system colors.
+- The `compile_UIColor_*` probes for adaptable colors, `init(dynamicProvider:)` and `resolvedColor(with:)`
+  only record `compiled: true`. The values of all adaptable colors are still needed: for each of light,
+  dark and unspecified styles, record `getRed` success and components, plus the resolved Quartz space
+  and component values. Interface level and accessibility contrast may also vary these values.
+- For `init(dynamicProvider:)` and `resolvedColor(with:)`, record provider invocation counts before and
+  after resolving for light and dark traits, the traits delivered to the closure, its returned color
+  components, and the identity of the resolved color. Also record whether resolving a fixed color
+  returns that same object. The target currently follows the explicit resolution contract of [Dyn].
+- Dynamic color equality, descriptions, copying, alpha replacement and getters using current traits
+  remain unobserved. Record these for two providers returning the same color and for a provider
+  returning different colors for light and dark traits. The trait inventory also lacks the style
+  initializer and property required to construct and inspect the collections.
 - A pattern `CGColor`, which is the likely case of a space the getters refuse. The target declares no
   patterns. If every color of U8 converts, the false result and the untouched arguments stay unobserved.
 

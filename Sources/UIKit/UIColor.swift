@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// UIColor for fixed colors, from docs/spec/UIKit/UIColor.md. The adaptable colors and the members
-// that take a trait collection are in UIColor+Dynamic.swift.
+// UIColor from docs/spec/UIKit/UIColor.md. System color properties are in UIColor+Dynamic.swift.
 
 internal import NashiRuntime
 
@@ -10,6 +9,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     private let quartz: CGColor?
     private let native: Bool
     private let componentAlpha: CGFloat
+    private var dynamicProvider: ((UITraitCollection) -> UIColor)?
 
     public override init() {
         quartz = nil
@@ -101,10 +101,19 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     public init(dynamicProvider: @escaping (UITraitCollection) -> UIColor) {
-        nashiUnimplemented("UIColor.init(dynamicProvider:)")
+        quartz = nil
+        native = false
+        componentAlpha = 0
+        self.dynamicProvider = dynamicProvider
+        super.init()
+    }
+
+    public func resolvedColor(with traitCollection: UITraitCollection) -> UIColor {
+        dynamicProvider?(traitCollection) ?? self
     }
 
     open var cgColor: CGColor {
+        if dynamicProvider != nil { nashiUnimplemented("UIColor.cgColor for current traits") }
         guard let quartz else { preconditionFailure("UIColor has no color space") }
         return quartz
     }
@@ -127,6 +136,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         _ red: UnsafeMutablePointer<CGFloat>?, green: UnsafeMutablePointer<CGFloat>?,
         blue: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?
     ) -> Bool {
+        if dynamicProvider != nil { nashiUnimplemented("UIColor.getRed for current traits") }
         guard let values = rgbComponents() else { return false }
         red?.pointee = values[0]
         green?.pointee = values[1]
@@ -136,6 +146,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     open func getWhite(_ white: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?) -> Bool {
+        if dynamicProvider != nil { nashiUnimplemented("UIColor.getWhite for current traits") }
         guard let quartz, let space = quartz.colorSpace, let values = quartz.components else { return false }
         let gray: CGFloat
         switch space.name {
@@ -156,6 +167,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         _ hue: UnsafeMutablePointer<CGFloat>?, saturation: UnsafeMutablePointer<CGFloat>?,
         brightness: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?
     ) -> Bool {
+        if dynamicProvider != nil { nashiUnimplemented("UIColor.getHue for current traits") }
         guard let values = rgbComponents() else { return false }
         let r = values[0], g = values[1], b = values[2]
         // Select the maximum channel first, then compare the two remaining channels.
@@ -204,6 +216,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     open func withAlphaComponent(_ alpha: CGFloat) -> UIColor {
+        if dynamicProvider != nil { nashiUnimplemented("UIColor.withAlphaComponent for dynamic colors") }
         let color = cgColor
         if native {
             let value = Self.clampedAlpha(alpha)
