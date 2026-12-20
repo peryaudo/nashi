@@ -556,6 +556,7 @@ extension Environment: MountProperty {
     fileprivate var listMeasuredFrame: CGRect?
     fileprivate var listRowVisible = false
     fileprivate var isAppearanceNode = false
+    fileprivate var retiresToolbarLast = false
     fileprivate var keepsListConditionalSection = false
     var shapePathInput: (revision: Int, rect: CGRect)?
     var environmentInput: EnvironmentValues?
@@ -654,7 +655,8 @@ extension Environment: MountProperty {
         }
     }
     func retire() {
-        for child in orderedChildren.reversed() { child.retire() }
+        let children = retiresToolbarLast ? orderedChildren : Array(orderedChildren.reversed())
+        for child in children { child.retire() }
         if let removal { engine?.enqueueRemoval(removal) }
         removal = nil
     }
@@ -1103,7 +1105,8 @@ extension GeometryReader: LayoutView {
     private var listUpdateActions: [() -> Void] = []
     private var removalActions: [() -> Void] = []
     private var deliveryActions: [() -> Void] = []
-    fileprivate var isRendering: Bool { rendering && !isMeasuringListRow }
+    private var isMeasuringNavigationTransition = false
+    fileprivate var isRendering: Bool { rendering && !isMeasuringListRow && !isMeasuringNavigationTransition }
     fileprivate var updatePosition: Int { updateActions.count }
     fileprivate func takeUpdates(from position: Int) -> [() -> Void] {
         let actions = Array(updateActions[position...])
@@ -1111,10 +1114,24 @@ extension GeometryReader: LayoutView {
         return actions
     }
     fileprivate func appendUpdates(_ actions: [() -> Void]) { updateActions.append(contentsOf: actions) }
+    fileprivate var removalPosition: Int { removalActions.count }
+    fileprivate func takeRemovals(from position: Int) -> [() -> Void] {
+        let actions = Array(removalActions[position...])
+        removalActions.removeSubrange(position...)
+        return actions
+    }
+    fileprivate func appendRemovals(_ actions: [() -> Void]) { removalActions.append(contentsOf: actions) }
     fileprivate func appendListUpdates(_ actions: [() -> Void]) { listUpdateActions.append(contentsOf: actions) }
     func enqueueUpdate(_ action: @escaping () -> Void) { updateActions.append(action) }
     func enqueueRemoval(_ action: @escaping () -> Void) { removalActions.append(action) }
     func enqueueDelivery(_ action: @escaping () -> Void) { deliveryActions.append(action) }
+
+    fileprivate func measureDepartingToolbar(_ measure: () -> Void) {
+        let previous = isMeasuringNavigationTransition
+        isMeasuringNavigationTransition = true
+        defer { isMeasuringNavigationTransition = previous }
+        measure()
+    }
 
     fileprivate func measureUnpresentedScreen(_ render: () -> Preferences) -> Preferences {
         let position = preferenceActions.count
@@ -1286,8 +1303,11 @@ extension GeometryReader: LayoutView {
                 }
             }
             var siblingActions: [[() -> Void]] = []
+            var siblingRemovals: [[() -> Void]] = []
+            let coveredScreen = navigationScreen?.isVisible == false
             let children = node.childViews!.map { child in
                 let position = updatePosition
+                let removalStart = removalPosition
                 let childNode = node.child(child.key)
                 var layout: ViewLayout
                 if isDiscoveringListRows, stackAxis.value == nil, !EvaluationContext.overlaysContent.value, singleListRow(child.view) {
@@ -1305,9 +1325,11 @@ extension GeometryReader: LayoutView {
                     }
                 }
                 siblingActions.append(takeUpdates(from: position))
+                if coveredScreen { siblingRemovals.append(takeRemovals(from: removalStart)) }
                 return layout
             }
             for actions in siblingActions.reversed() { appendUpdates(actions) }
+            for actions in siblingRemovals.reversed() { appendRemovals(actions) }
             // ViewCore S1 and S3: the implicit vertical layout separates visible children by 8 points.
             let visible = children.filter { $0.count > 0 }
             let count = visible.reduce(0) { $0 + $1.count }
@@ -2995,9 +3017,17 @@ internal nonisolated enum NavigationTarget {
     let make: (NavigationElement) -> any View
 }
 
+@MainActor private struct NavigationToolbarInput {
+    let view: any View
+    let node: ViewNode
+    let environment: EnvironmentValues
+    let revision: Int
+}
+
 @MainActor private struct NavigationToolbarLayout {
     let layout: ViewLayout
-    let node: ViewNode
+    let input: NavigationToolbarInput
+    var node: ViewNode { input.node }
 }
 
 @MainActor private final class NavigationScreen {
@@ -3012,6 +3042,12 @@ private struct NavigationRegion {
     let frame: CGRect
     let insets: UIEdgeInsets
     let hasLargeTitle: Bool
+}
+
+private struct NavigationScreenGeometry {
+    let offer: CGSize
+    let contentFrame: CGRect
+    let safeRegion: NavigationRegion
 }
 
 private struct NavigationScreenIdentity: Hashable {
@@ -3040,6 +3076,10 @@ private struct NavigationScreenIdentity: Hashable {
                 if let label = subview as? UILabel {
                     if presentsScrollingTitle && label.font.pointSize == 34 {
                         label.removeFromSuperview()
+                    } else if label.font.pointSize == 34, let window {
+                        // Respect the screen margin when the enclosing stack is already inset (G9).
+                        let inset = max(0, convert(bounds, to: window).minX - window.bounds.minX)
+                        label.frame.origin.x -= min(label.frame.minX, inset)
                     } else if label.isHidden && label.font.pointSize == 17 {
                         label.isHidden = false
                         if !presentsScrollingTitle { label.superview?.alpha = 0 }
@@ -3072,9 +3112,12 @@ private struct NavigationScreenIdentity: Hashable {
     var preferences: [AnyHashable: Preferences] = [:]
     var didInstall = false
     var screenRevisions: [AnyHashable: Int] = [:]
+    var screenGeometry: [AnyHashable: NavigationScreenGeometry] = [:]
     var presentedScreens: Set<AnyHashable> = []
     var toolbarViews: [ObjectIdentifier: NavigationToolbarHostingView] = [:]
+    var previousToolbars: [AnyHashable: [NavigationToolbarInput]] = [:]
     var lastRenderedPath = NavigationPath()
+    var presentedPathCount = 0
 
     func activate(_ target: NavigationTarget) {
         switch target {
@@ -3084,6 +3127,7 @@ private struct NavigationScreenIdentity: Hashable {
             next.elements.append(element)
             pushed.removeAll()
             path = next
+            presentedPathCount = next.count
             binding?.wrappedValue = next
         case .destination(let destination): pushed.append(destination)
         }
@@ -3092,7 +3136,8 @@ private struct NavigationScreenIdentity: Hashable {
     func back() {
         if !pushed.isEmpty { pushed.removeLast() }
         else if !path.isEmpty {
-            path.removeLast()
+            path.removeLast(min(path.count, max(1, path.count - presentedPathCount + 1)))
+            presentedPathCount = path.count
             binding?.wrappedValue = path
         }
         node?.invalidate()
@@ -3152,17 +3197,22 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let contentNode = node.child(0)
+        node.retiresToolbarLast = engine.navigationScreen != nil
         let item = toolbar as? any NavigationToolbarItem
         if engine.navigationScreen != nil, let previous = node.updateValue as? any View, let item, !equal(previous, item.itemView) {
             contentNode.refreshNavigationContent()
         }
         node.updateValue = item?.itemView
+        let removalStart = engine.removalPosition
         let child = engine.build(content, node: contentNode, environment: environment, revision: revision)
         guard let item else { return child }
+        let contentRemovals = engine.navigationScreen?.isVisible == false ? engine.takeRemovals(from: removalStart) : []
         let itemNode = node.child(1)
         let itemLayout = engine.build(item.itemView, node: itemNode, environment: environment, revision: revision)
+        engine.appendRemovals(contentRemovals)
         if let screen = engine.navigationScreen {
-            screen.toolbar.append(NavigationToolbarLayout(layout: itemLayout, node: itemNode))
+            let input = NavigationToolbarInput(view: item.itemView, node: itemNode, environment: environment, revision: revision)
+            screen.toolbar.append(NavigationToolbarLayout(layout: itemLayout, input: input))
             return child
         }
         // An unattached toolbar still measures its content and contributes preferences (U7).
@@ -3248,6 +3298,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         var screens: [NavigationScreen] = []
         var screenKeys: [AnyHashable] = []
         var screenLayouts: [ViewLayout] = []
+        var screenViews: [any View] = []
+        var resolvingScreen: ViewNode?
         func build(_ view: any View, key: AnyHashable) -> ViewLayout {
             let screen = NavigationScreen()
             screens.append(screen)
@@ -3260,6 +3312,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             if let previous = mount.screenRevisions[key], previous != bodyRevision { mount.preferences.removeValue(forKey: key) }
             mount.screenRevisions[key] = bodyRevision
             screenLayouts.append(layout)
+            screenViews.append(view)
             return layout
         }
         let pathChanged = mount.lastRenderedPath != mount.path
@@ -3270,6 +3323,24 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         for (index, element) in mount.path.elements.enumerated() {
             let key = NavigationScreenIdentity(position: index, type: element.type)
             let registration = mount.registrations[element.type]
+            if engine.isRendering, registration != nil, let previous = mount.destinations[key],
+               previous.owner == nil, previous.element == element {
+                // Resolve a waiting element by removing its placeholder before pushing
+                // the registered destination. The preceding screen appears in between (T5).
+                let index = screens.count - 1
+                let preceding = screens[index]
+                preceding.isVisible = true
+                preceding.title = nil
+                preceding.toolbar.removeAll()
+                preceding.registrations.removeAll()
+                preceding.hasLink = false
+                engine.navigationScreen = preceding
+                let precedingNode = node.child(screenKeys[index])
+                visible = engine.build(screenViews[index], node: precedingNode, environment: environment, revision: revision)
+                screenLayouts[index] = visible
+                resolvingScreen = precedingNode
+                break
+            }
             let destination: (element: NavigationElement, owner: ObjectIdentifier?, revision: Int, view: any View)
             if let previous = mount.destinations[key], let registration, previous.element == element,
                previous.owner == registration.owner, previous.revision == registration.revision || pathChanged {
@@ -3287,9 +3358,12 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             if registration == nil { break }
         }
         mount.destinations = currentDestinations
-        for (index, destination) in mount.pushed.enumerated() {
-            visible = build(destination, key: "destination-\(index)")
-            mount.registrations.merge(screens.last!.registrations) { first, _ in first }
+        mount.presentedPathCount = currentDestinations.count
+        if resolvingScreen == nil {
+            for (index, destination) in mount.pushed.enumerated() {
+                visible = build(destination, key: "destination-\(index)")
+                mount.registrations.merge(screens.last!.registrations) { first, _ in first }
+            }
         }
         let screen = screens.last!
         let hasBack = screens.count > 1
@@ -3315,7 +3389,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let oldScreen = engine.navigationScreen
             engine.navigationMount = mount
             defer { engine.navigationMount = oldMount; engine.navigationScreen = oldScreen }
-            engine.navigationRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom, right: 0), hasLargeTitle: largeTitle)
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom, right: 0), hasLargeTitle: largeTitle)
+            engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let navigation = mount.controller
                 if navigation.parent !== owner {
@@ -3349,17 +3424,27 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             for index in screenKeys.dropLast().indices where mount.preferences[screenKeys[index]] == nil {
                 engine.navigationScreen = screens[index]
                 let covered = screenLayouts[index]
-                let render = {
-                    HiddenLayout.$active.withValue(true) {
-                        covered.render(in: placed(covered.size(.zero), in: .zero, alignment: .center, environment: environment))
-                    }
-                }
                 let key = screenKeys[index]
+                let coveredFrame: CGRect
+                if let previous = mount.screenGeometry[key], covered.size(previous.offer) == previous.contentFrame.size {
+                    // Covered content with unchanged dimensions keeps its last presented region (N11).
+                    coveredFrame = previous.contentFrame
+                    engine.navigationRegion = previous.safeRegion
+                } else {
+                    mount.screenGeometry.removeValue(forKey: key)
+                    coveredFrame = placed(covered.size(.zero), in: .zero, alignment: .center, environment: environment)
+                    engine.navigationRegion = visibleRegion
+                }
+                let render = { HiddenLayout.$active.withValue(true) { covered.render(in: coveredFrame) } }
                 mount.preferences[key] = index == 0 || mount.presentedScreens.contains(key) ? render() : engine.measureUnpresentedScreen(render)
             }
             engine.navigationScreen = screen
-            let preferencesForScreen = layout.render(in: placed(layout.size(region.size), in: region, alignment: .center, environment: environment))
-            mount.preferences[screenKeys.last!] = preferencesForScreen
+            engine.navigationRegion = visibleRegion
+            let contentFrame = placed(layout.size(region.size), in: region, alignment: .center, environment: environment)
+            let visibleKey = screenKeys.last!
+            mount.screenGeometry[visibleKey] = NavigationScreenGeometry(offer: region.size, contentFrame: contentFrame, safeRegion: visibleRegion)
+            mount.preferences[visibleKey] = layout.render(in: contentFrame)
+            mount.screenGeometry = mount.screenGeometry.filter { screenKeys.contains($0.key) }
             mount.preferences = mount.preferences.filter { screenKeys.contains($0.key) }
             mount.screenRevisions = mount.screenRevisions.filter { screenKeys.contains($0.key) }
             mount.presentedScreens.insert(screenKeys.last!)
@@ -3398,11 +3483,38 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     trailing -= capsuleWidth + 8
                 }
             }
+            for (key, items) in mount.previousToolbars where !screenKeys.contains(key) {
+                let departing = NavigationScreen()
+                departing.isVisible = false
+                engine.navigationScreen = departing
+                engine.measureDepartingToolbar {
+                    var trailing = rect.maxX - 16
+                    for item in items {
+                        let layout = engine.build(item.view, node: item.node, environment: item.environment, revision: item.revision)
+                        let size = layout.size(CGSize(width: max(0, rect.width - 40), height: 36))
+                        let capsuleWidth = max(44, size.width + 8)
+                        let frame = CGRect(x: trailing - (capsuleWidth + size.width) / 2, y: (44 - size.height) / 2, width: size.width, height: size.height)
+                        _ = HiddenLayout.$active.withValue(true) { layout.render(in: frame) }
+                        trailing -= capsuleWidth + 8
+                    }
+                }
+            }
+            mount.previousToolbars = Dictionary(uniqueKeysWithValues: zip(screenKeys, screens.map { $0.toolbar.map(\.input) }))
             for (key, view) in mount.toolbarViews where !visibleToolbarIDs.contains(key) { view.removeFromSuperview() }
             mount.toolbarViews = mount.toolbarViews.filter { visibleToolbarIDs.contains($0.key) }
             if barHeight > 0 && hasBack && !HiddenLayout.active {
                 let back = CGRect(x: barFrame.minX + 16, y: barFrame.minY, width: 44, height: 44)
                 engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: back, count: 1, action: .button { mount.back() }))
+            }
+            if let resolvingScreen {
+                let resolvingPath = mount.path
+                engine.enqueueDelivery {
+                    if (mount.binding?.wrappedValue ?? mount.path) == resolvingPath {
+                        let removals = resolvingScreen.transferNavigationAppearance()
+                        for removal in removals { removal() }
+                    }
+                    engine.invalidate()
+                }
             }
             if !mount.didInstall {
                 mount.didInstall = true

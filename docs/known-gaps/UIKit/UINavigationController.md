@@ -84,9 +84,9 @@ members declared. `init(frame:)` and `init(coder:)` trap, so an app cannot make 
 - `snapshot_pushed_back`: the oracle records the subtree of the back button, with two image views: one of 19 2/3 by 28 points under a hidden
   ancestor, and the visible one of 16 1/3 by 23 points inside the 44-by-44 button. The target has no `UIImageView` (`UIKit/UIImageViewOnTarget`)
   and does not draw the indicator, so the probe fails there.
-- ProbeKit on the target does not record the text of a label in a snapshot. The titled and untitled-large probes therefore snapshot the
-  content's subtree only, and the `value_*` and `labels_*` probes compare the labels as values. No other current golden of this area holds a
-  label node.
+- At the time of this item, ProbeKit on the target did not record label text in snapshots. The titled and untitled-large probes therefore
+  snapshot the content’s subtree only, and the `value_*` and `labels_*` probes compare the labels as values. SwiftUI/NavigationStack
+  subsequently enabled recording the supported UILabel text and font properties on the target. The existing UIKit probes retain their original coverage.
 
 ## What the advance widths of the system font decide
 

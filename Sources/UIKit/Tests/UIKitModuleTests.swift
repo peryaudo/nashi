@@ -1837,6 +1837,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 var frames = [String: CGRect]()
                 var push: (() -> Void)?
                 var pop: (() -> Void)?
+                var pushUnresolved: (() -> Void)?
+                var readPathCount: (() -> Int)?
             }
             struct Marker: View {
                 let journal: Journal
@@ -1855,6 +1857,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 var body: some View {
                     journal.push = { path.append(13) }
                     journal.pop = { path.removeLast() }
+                    journal.pushUnresolved = { var next = path; next.append("unregistered"); next.append(14); path = next }
+                    journal.readPathCount = { path.count }
                     return NavigationStack(path: $path) {
                         Color(UIColor.blue).navigationTitle("State root")
                             .navigationDestination(for: Int.self) { value in
@@ -1938,6 +1942,13 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 precondition(stateNavigation.topViewController?.navigationItem.title == "13")
                 journal.pop!()
                 settle()
+                precondition(stateNavigation.topViewController?.navigationItem.title == "State root")
+                journal.pushUnresolved!()
+                settle()
+                precondition(journal.readPathCount!() == 2 && stateNavigation.viewControllers.count == 2)
+                let unresolvedBar = stateNavigation.navigationBar.convert(stateNavigation.navigationBar.bounds, to: window)
+                tap(CGRect(x: unresolvedBar.minX + 16, y: unresolvedBar.minY, width: 44, height: 44))
+                precondition(journal.readPathCount!() == 0)
                 precondition(stateNavigation.topViewController?.navigationItem.title == "State root")
             }
             MainActor.assumeIsolated { verify() }
