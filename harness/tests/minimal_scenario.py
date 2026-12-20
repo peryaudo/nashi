@@ -62,7 +62,14 @@ def create(app):
         view.frame.size.width = 120
         view.backgroundColor = .blue
     }""").replace("        controller.view.addSubview(view)", """        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(_:))))
-        controller.view.addSubview(view)""")
+        controller.view.addSubview(view)
+        let field = UITextField(frame: CGRect(x: 10, y: 250, width: 180, height: 40))
+        field.text = ""
+        field.backgroundColor = .white
+        controller.view.addSubview(field)""").replace("        window.makeKeyAndVisible()", """        window.makeKeyAndVisible()
+        if field.becomeFirstResponder(), field.isFirstResponder {
+            field.backgroundColor = .green
+        }""")
     (source / "Sources/MinimalApp/main.swift").write_text(swift)
     (source / "Package.swift").write_text("""// swift-tools-version: 6.0
 // SPDX-License-Identifier: Apache-2.0
@@ -79,10 +86,13 @@ let package = Package(name: "MinimalApp", platforms: [.iOS(.v18)], targets: [.ex
     (app / "fixtures").mkdir()
     selector = {"classes": ["UIView"], "width": [100, 100], "height": [40, 40], "region": [0, 0, 1, 1]}
     changed = dict(selector, width=[120, 120])
+    input_field = {"classes": ["UITextField"], "width": [180, 180], "height": [40, 40], "region": [0, 0, 1, 1]}
     scenario = {"version": 1, "project": project.name, "target": "MinimalApp", "fixtures": [],
                 "steps": [{"id": "launch", "action": "launch", "wait": {"snapshot": {
-                    "fixtures": [], "changed": False, "match": [selector]}}},
+                    "fixtures": [], "changed": False, "match": [selector, input_field]}}},
                     {"id": "tap", "action": "tap", "coordinate": [selector], "wait": {"snapshot": {
-                        "fixtures": [], "changed": True, "match": [changed]}}}]}
+                        "fixtures": [], "changed": True, "match": [changed, input_field]}}},
+                    {"id": "type", "action": "type", "coordinate": [input_field], "text": "café",
+                     "wait": {"snapshot": {"fixtures": [], "changed": False, "match": [input_field]}}}]}
     (app / "scenario.json").write_text(json.dumps(scenario), encoding="utf-8")
     return scenario

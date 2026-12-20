@@ -19,7 +19,7 @@ import app_scenario
 import app_tree
 sys.path.insert(0, str(ROOT / "harness"))
 from check_details import APP_SCENARIO_LIVE, failed_output
-from test_oracle_app_tree import load, snapshot_node
+from test_oracle_app_tree import descendants, load, snapshot_node
 import first_app_trees
 import minimal_scenario
 
@@ -105,7 +105,7 @@ class ScenarioTests(unittest.TestCase):
             manifest, _ = app_scenario.manifest(app)
             self.assertEqual(manifest, expected)
             self.assertEqual(manifest["fixtures"], [])
-            self.assertEqual([step["id"] for step in manifest["steps"]], ["launch", "tap"])
+            self.assertEqual([step["id"] for step in manifest["steps"]], ["launch", "tap", "type"])
             project = app / "src" / manifest["project"] / "project.pbxproj"
             doc = plistlib.loads(project.read_bytes())
             objects = doc["objects"]
@@ -125,7 +125,10 @@ class ScenarioTests(unittest.TestCase):
             root = Path(tmp)
             (root / "apps").mkdir()
             diagnostic = root / "diagnostic.txt"
-            recording = '{"ok":true,"steps":[{"id":"launch"},{"id":"tap"}]}\n'
+            recording = json.dumps({"ok": True, "steps": [
+                {"id": name, "tree": {"class": "UITextField", "children": [],
+                                     "text": {"string": text}}}
+                for name, text in (("launch", ""), ("tap", ""), ("type", "café"))]}) + "\n"
             captured = subprocess.CompletedProcess([], 0, recording, "")
 
             def replay(argv, **kwargs):
@@ -550,6 +553,15 @@ def compare_live_minimal(diagnostic):
         captured = request_live(app.name)
         if captured.returncode:
             return failed_live(captured, diagnostic)
+        steps = json.loads(captured.stdout)["steps"]
+        for step, expected in zip(steps, ("", "", "café"), strict=True):
+            fields = [node.get("text", {}).get("string") for node in descendants(step["tree"])
+                      if node["class"] == "UITextField"]
+            if fields != [expected]:
+                diagnostic.parent.mkdir(parents=True, exist_ok=True)
+                diagnostic.write_text(captured.stdout, encoding="utf-8")
+                print(f"Oracle {step['id']}: expected field text {expected!r}, recorded {fields!r}")
+                return 1
         (app / "recording.json").write_text(captured.stdout, encoding="utf-8")
         result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name], cwd=ROOT,
                                 capture_output=True, text=True, timeout=300)
@@ -561,7 +573,7 @@ def compare_live_minimal(diagnostic):
             diagnostic.write_text(captured.stdout + "\n" + result.stdout + result.stderr, encoding="utf-8")
             print("Complete oracle app-scenario replay failure: " + str(diagnostic))
             return result.returncode
-        print("oracle minimal app: launch and tap snapshots matched")
+        print("oracle minimal app: launch, tap and Unicode typing snapshots matched")
         return 0
 
 

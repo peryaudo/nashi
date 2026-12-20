@@ -15436,6 +15436,118 @@
       "url": "https://developer.apple.com/documentation/uikit/uiwindow/sendevent(_:)",
       "area": "UIKit/UIWindow",
       "compileProbe": "UIKit/TouchEvents/compile_UIWindow_sendEvent"
+    },
+    {
+      "name": "UIResponder.canBecomeFirstResponder",
+      "kind": "property",
+      "declaration": "var canBecomeFirstResponder: Bool { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/canbecomefirstresponder",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_canBecomeFirstResponder"
+    },
+    {
+      "name": "UIResponder.canResignFirstResponder",
+      "kind": "property",
+      "declaration": "var canResignFirstResponder: Bool { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/canresignfirstresponder",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_canResignFirstResponder"
+    },
+    {
+      "name": "UIResponder.isFirstResponder",
+      "kind": "property",
+      "declaration": "var isFirstResponder: Bool { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/isfirstresponder",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_isFirstResponder"
+    },
+    {
+      "name": "UIResponder.becomeFirstResponder()",
+      "kind": "method",
+      "declaration": "func becomeFirstResponder() -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/becomefirstresponder()",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_becomeFirstResponder"
+    },
+    {
+      "name": "UIResponder.resignFirstResponder()",
+      "kind": "method",
+      "declaration": "func resignFirstResponder() -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/resignfirstresponder()",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_resignFirstResponder"
+    },
+    {
+      "name": "UIKeyInput",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UIKeyInput : UITextInputTraits",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput",
+      "area": "UIKit/UIKeyInput",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIKeyInput",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIKeyInput.hasText",
+      "kind": "property",
+      "declaration": "var hasText: Bool { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/hastext",
+      "area": "UIKit/UIKeyInput",
+      "compileProbe": "UIKit/TouchEvents/compile_UIKeyInput_hasText"
+    },
+    {
+      "name": "UIKeyInput.insertText(_:)",
+      "kind": "method",
+      "declaration": "func insertText(_ text: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/inserttext(_:)",
+      "area": "UIKit/UIKeyInput",
+      "compileProbe": "UIKit/TouchEvents/compile_UIKeyInput_insertText"
+    },
+    {
+      "name": "UIKeyInput.deleteBackward()",
+      "kind": "method",
+      "declaration": "func deleteBackward()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/deletebackward()",
+      "area": "UIKit/UIKeyInput",
+      "compileProbe": "UIKit/TouchEvents/compile_UIKeyInput_deleteBackward"
+    },
+    {
+      "name": "UITextField",
+      "kind": "class",
+      "declaration": "@MainActor class UITextField : UIControl",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UITextField",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITextField.text",
+      "kind": "property",
+      "declaration": "var text: String? { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/text",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/TouchEvents/compile_UITextField_text"
     }
   ]
 }

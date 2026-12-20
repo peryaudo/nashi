@@ -350,3 +350,51 @@ overlap ordering, transforms of coordinate origins, protruding descendants,
 visibility and opacity eligibility, recognizer construction, required tap counts,
 attachment and replacement, idle recognizer state during attachment and enabling changes,
 and direct responder forwarding. Each has a public counterpart.
+
+## First-responder focus and key input (additional scope)
+
+Public API references for the focus contract are
+[UIResponder](https://developer.apple.com/documentation/uikit/uiresponder),
+[becomeFirstResponder()](https://developer.apple.com/documentation/uikit/uiresponder/becomefirstresponder()),
+[resignFirstResponder()](https://developer.apple.com/documentation/uikit/uiresponder/resignfirstresponder()),
+[canBecomeFirstResponder](https://developer.apple.com/documentation/uikit/uiresponder/canbecomefirstresponder),
+[canResignFirstResponder](https://developer.apple.com/documentation/uikit/uiresponder/canresignfirstresponder),
+[isFirstResponder](https://developer.apple.com/documentation/uikit/uiresponder/isfirstresponder), and
+[UIKeyInput](https://developer.apple.com/documentation/uikit/uikeyinput).
+The existing responder-chain reference [chain] distinguishes the responder of a touch from the
+responder used for other events. The new declarations and observations are pending oracle compiler
+and runtime confirmation. Direct retrieval of the additional documentation pages was unavailable to this worker.
+
+### Unspecified until the oracle runs
+
+The probes use views implementing `UIKeyInput` whose acquisition and resignation eligibility can be
+controlled independently. A fresh visible key window contains both, and each probe resigns any acquired
+focus and hides its window before returning. The oracle host has no standing key window of its own.
+
+- `focus_acquisition` records whether an eligible view becomes focused and whether a repeated acquisition succeeds.
+- `focus_refusal` and `focus_default_responder` distinguish an explicit refusal from the default view's eligibility and return values.
+- `focus_detached` asks whether a willing view can acquire focus with no window.
+- `focus_resignation` and `focus_resignation_refused` distinguish an ordinary resignation, a repeated resignation and refusal by the incumbent.
+- `focus_transfer`, `focus_transfer_blocked` and `focus_transfer_candidate_refuses` distinguish a successful replacement from refusal by either participant. Both views' focus flags are recorded after the attempt, so a refusal that clears focus and a refusal that preserves it differ.
+
+The holdout repeats transfer and incumbent refusal with the roles exchanged. These are observations of
+focus only. Calls to the app-defined key-input methods would test app code if made directly in these probes.
+
+### Real typing through XCUITest
+
+The own-source minimal scenario in `harness/tests/minimal_scenario.py` additionally contains a public
+`UITextField` (reference: https://developer.apple.com/documentation/uikit/uitextfield).
+The app requests its focus after showing the window and marks successful acquisition in the tree with a
+green background. Launch and the existing tap capture the empty field. The subsequent `type` step taps
+that field and sends `café` through XCUITest, then captures the tree containing the field's actual text.
+The existing app-scenario judge supplies the recording and compares all three trees with the target.
+The field is in the API class list so ProbeKit can distinguish it and record its text. No input behavior
+from this interaction is established until the live oracle and target replay have run. This also requires
+the target's field/text snapshot support, in addition to first-responder dispatch.
+
+`key_input_insert`, `key_input_empty_delete` and `key_input_unicode_delete` exercise the documented
+[UIKeyInput](https://developer.apple.com/documentation/uikit/uikeyinput) methods on a system text
+field through the protocol, recording its [text](https://developer.apple.com/documentation/uikit/uitextfield/text)
+and `hasText`. Empty deletion and insertion distinguish an unchanged empty value from nil, and the
+multi-scalar emoji distinguishes deletion of a grapheme from deletion of smaller units. These direct
+calls do not establish how an external keyboard reaches the active input; the live scenario addresses that question.
