@@ -416,7 +416,26 @@ public class ModelContext: Equatable {
         }
     }
 
-    private func stage(_ model: any PersistentModel) {
+    private func discardMissingMergeReferences(of model: any PersistentModel) throws {
+        let state = model.memory
+        for (key, value) in state.values where destination(Swift.type(of: key).valueType) != nil {
+            let references = referencedModels(value)
+            let retained = references.filter { target in
+                let identifier = target.persistentModelID
+                return container.record(for: identifier) != nil ||
+                    container.deletedRecords[identifier.token] != nil ||
+                    (target.memory.inserted && !target.memory.deleted && identifier.storeIdentifier == nil)
+            }
+            guard retained.count != references.count else { continue }
+            guard let reference = Swift.type(of: key).valueType as? any ModelReference.Type else {
+                throw NSError(domain: "NSCocoaErrorDomain", code: 1570)
+            }
+            // The held inverse on a merged instance can outlive its stored row.
+            state.values[key] = reference.make(retained)
+        }
+    }
+
+    private func stage(_ model: any PersistentModel) throws {
         let state = model.memory
         if let previous = container.record(for: state.identifier) {
             // Attributes save the held snapshot, whereas untouched relationships
@@ -425,8 +444,10 @@ public class ModelContext: Equatable {
                 destination(Swift.type(of: key).valueType) != nil && !state.changedKeys.contains(key) {
                 state.values[key] = value
             }
+            try discardMissingMergeReferences(of: model)
             container.storeRecord(MemoryRecord(model))
         } else if state.inserted && state.identifier.storeIdentifier == nil {
+            try discardMissingMergeReferences(of: model)
             container.storeRecord(MemoryRecord(model))
         } else {
             // A stale registration or an explicitly reinserted permanent identifier
@@ -473,6 +494,14 @@ public class ModelContext: Equatable {
         var hasUnpairedReference = false
         for loser in losers {
             let token = loser.identifier.token
+            for key in loser.relationshipTokens.keys {
+                if let reference = Swift.type(of: key).valueType as? any ModelReference.Type,
+                   reference.multiple, let target = reference.target,
+                   let inverse = inverseProperty(for: key, owner: loser.type, target: target),
+                   Swift.type(of: inverse.keypath).valueType is any PersistentModel.Type {
+                    throw NSError(domain: "NSCocoaErrorDomain", code: 134111)
+                }
+            }
             for record in container.records where record.identifier.token != token {
                 for key in record.relationshipTokens.keys where currentLinks(in: record, key: key).contains(token) {
                     if inverseProperty(for: key, owner: record.type, target: loser.type) == nil {
@@ -554,7 +583,7 @@ public class ModelContext: Equatable {
             }
         }
         try removeMergedModel(model, heldValues: heldValues)
-        stage(target)
+        try stage(target)
         for duplicate in collisions where duplicate.identifier != destination.identifier {
             guard let current = container.record(for: duplicate.identifier) else { continue }
             let loser = materialize(current)
@@ -567,7 +596,7 @@ public class ModelContext: Equatable {
                 try removeMergedModel(loser, heldValues: loser.memory.values)
             }
         }
-        stage(target)
+        try stage(target)
     }
 
     private func commit() throws {
@@ -608,7 +637,7 @@ public class ModelContext: Equatable {
             // Stage all final changed values before checking uniqueness, so an old
             // unique value of another model changed in this save cannot collide.
             for model in changes + inserts {
-                stage(model)
+                try stage(model)
             }
             var eligible = Set(container.records.filter { $0.identifier.storeIdentifier != nil }.map(\.identifier))
             for model in changes {
@@ -621,7 +650,7 @@ public class ModelContext: Equatable {
 
             // Inverse maintenance may have changed other registered models.
             for model in modelsToUpdate + insertedModelsArray {
-                stage(model)
+                try stage(model)
             }
             for (token, relationships) in membershipChanges.relationships {
                 guard var record = container.record(token: token) else { continue }

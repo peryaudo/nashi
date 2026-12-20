@@ -1061,4 +1061,24 @@ Separate held-reference and stored-reference cases compare the reference with
 both target identifiers and the corresponding context's objects. For the
 paired shapes, separate held and stored membership cases record counts and
 owner identity. The save cases do not read the potentially invalid relationship.
-Oracle answers for these cases are pending.
+The `unique_saved_duplicate_unpaired_required_*` goldens record a successful
+replacement followed by a failed owner save with NSCocoaErrorDomain code 1570.
+The duplicate stays attached with a distinct identifier; the held owner still
+refers to it, no owner is stored, and the original identifier retains the
+replacement label.
+
+The `unique_saved_duplicate_unpaired_optional_*` and
+`unique_saved_duplicate_paired_optional_*` goldens record a successful owner
+save. The held and stored to-one references become nil, with the saved owner
+row retained. The paired held-membership case records the incoming instance
+still listing the owner while the original instance lists none. The fresh
+reader sees no stored membership. Both target instances remain attached with
+distinct identifiers.
+
+The three `unique_saved_duplicate_paired_required_*` goldens record an outer
+NSError catch with NSCocoaErrorDomain code 134111 before `replacementAttached`
+is recorded. The initial save of a parent with the same empty to-many and
+required inverse succeeds in `unique_incoming_required_child`. Together
+these observations support rejecting the replacement even when the losing
+target's to-many relationship is empty. The implementation validates the
+relationship's schema when the target is merged away.

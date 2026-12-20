@@ -80,7 +80,7 @@ memo gives the answers in more detail under its headings on cross-context change
 | `concurrent_move_optional`, `concurrent_move_required` | the later save succeeds; the child is stored under its parent of the later save only |
 | `concurrent_move_then_clear` | the later save succeeds; the child is stored without a parent, and no parent lists it |
 
-`make conform FILTER=SwiftData/Store` judged the target: 175/179 public probes
+`make conform FILTER=SwiftData/Store` judged the target: 191/195 public probes
 passed, three failed and one was quarantined. All the judged one-writer probes
 and all competing-edit probes in the table except the following three passed.
 The judge reported these differences in the fresh reader's `storedMembership`:
