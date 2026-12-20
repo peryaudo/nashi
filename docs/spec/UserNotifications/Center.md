@@ -125,13 +125,20 @@ The rules for the probes follow the list.
 - Q7 is the riskier of the two: an empty request that is granted at once would be stored. It is asked for the first time
   only once Q4 and Q6 have goldens, with the last id of all, and never together with them.
 - A prompt may stay on the screen over the host, and may make the application inactive for the probes that follow in the same
-  launch. The wait in Q6 and Q7 is at most 2 seconds, within the 10 seconds of a probe. No probe reads
+  launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. No probe reads
   the application's state or takes a screenshot after a request. Whether a prompt is shown cannot be read through a public
   API of the app, so it is not recorded.
 - The pending task of Q6 outlives its probe. It must not touch the recorder after the probe has returned: it writes to a box under
   a lock, and the probe reads the box.
 - `UNNotificationSettings` is not `Sendable` (FirstAppInventory.md, U3): a handler copies the values it needs into
   `Sendable` ones.
+
+### Probe coverage
+
+The public probes cover Q1–Q6 and Q8–Q9. The empty request of Q7 is deferred until the safe oracle step described
+above. Both settings forms record the properties individually; a separate probe compares settings object identity,
+equality and hashes. The holdout covers shared-object identity, delegate replacement and clearing, callback order,
+settings equality, numeric raw-value initialization and option combinations.
 
 ## Compile probes
 
