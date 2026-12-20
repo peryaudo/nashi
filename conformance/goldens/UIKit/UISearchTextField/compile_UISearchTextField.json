@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UISearchTextField/compile_UISearchTextField",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7317cebe0c56836ba9af7603638f999242a02ccf21b934b86b2223ba38c137fe"
+}
