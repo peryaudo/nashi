@@ -46,3 +46,11 @@ The points under "Not probed" in the memo.
   root and leaf reevaluation, and new frame preference before controller appearance.
   The target records controller appearance before these four events. The task
   still writes state and renders the new frames without an explicit layout call.
+
+- `disappear_multiple_members`: after removing two IDs, the oracle and target
+  both report the disappeared members in reverse order. When removing the whole
+  remaining collection, the oracle records member IDs 30, 50, 10, followed by
+  the collection disappearance. The target records 50, 30, 10, followed by
+  the collection disappearance. All actions follow the replacement preference.
+  The rule for sibling action order during whole-collection removal remains
+  open after the second review.

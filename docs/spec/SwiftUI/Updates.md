@@ -282,4 +282,22 @@ than their storage identities.
   `onChange`. The ordered log brackets each send and records delivery and evaluation; frame
   preferences distinguish the displayed state before and after layout.
 
-The oracle answers for these three additions are pending.
+The oracle records the disappearance of two removed siblings in reverse member
+order, after preference delivery (`disappear_multiple_members`). Removal of the
+whole collection records the surviving member actions in an order different
+from reverse member order, followed by the collection action. The target
+retains the mounted member order and retires children in reverse order before
+their parent. The exact traversal order of a removed collection remains open.
+
+`appearance_empty_group_transitions` records no initial appearance when the
+group has no visible content, appearance on the first insertion, disappearance
+when it becomes empty, and a fresh appearance on reinsertion. Each action follows
+the corresponding frame preference.
+
+`receive_from_update_actions` records both appearance and change actions
+returning from their sends before publisher delivery. Delivery then writes
+state and another evaluation and preference occur before layout returns.
+This differs from the immediate delivery of sends outside layout observed in
+`receive_state_assignments`. The target queues publisher deliveries that arrive
+during rendering and processes them after the current layout's actions, before
+the next render pass.

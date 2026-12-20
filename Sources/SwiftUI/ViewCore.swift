@@ -533,6 +533,8 @@ extension Environment: MountProperty {
     var body: (any View)?
     var children: [AnyHashable: ViewNode] = [:]
     var visited: Set<AnyHashable> = []
+    private var visitOrder: [AnyHashable] = []
+    private var mountedOrder: [AnyHashable] = []
     var updateValue: Any?
     var resolvedModifier: Any?
     var removal: (() -> Void)?
@@ -572,19 +574,24 @@ extension Environment: MountProperty {
         }
     }
     func child(_ key: AnyHashable) -> ViewNode {
-        visited.insert(key)
+        if visited.insert(key).inserted { visitOrder.append(key) }
         if let child = children[key] { return child }
         let child = ViewNode(engine: engine)
         children[key] = child
         return child
     }
-    func resetVisits() { visited.removeAll() }
+    func resetVisits() {
+        visited.removeAll()
+        visitOrder.removeAll()
+    }
+    var orderedChildren: [ViewNode] { mountedOrder.compactMap { children[$0] } }
     func finishVisits() {
-        for (key, child) in children where !visited.contains(key) { child.retire() }
+        for key in mountedOrder.reversed() where !visited.contains(key) { children[key]?.retire() }
         children = children.filter { visited.contains($0.key) }
+        mountedOrder = visitOrder
     }
     func retire() {
-        for child in children.values { child.retire() }
+        for child in orderedChildren.reversed() { child.retire() }
         if let removal { engine?.enqueueRemoval(removal) }
         removal = nil
     }
@@ -912,6 +919,7 @@ extension GeometryReader: LayoutView {
     private var preferenceActions: [() -> Void] = []
     private var updateActions: [() -> Void] = []
     private var removalActions: [() -> Void] = []
+    private var deliveryActions: [() -> Void] = []
     fileprivate var isRendering: Bool { rendering }
     fileprivate var updatePosition: Int { updateActions.count }
     fileprivate func takeUpdates(from position: Int) -> [() -> Void] {
@@ -922,6 +930,7 @@ extension GeometryReader: LayoutView {
     fileprivate func appendUpdates(_ actions: [() -> Void]) { updateActions.append(contentsOf: actions) }
     func enqueueUpdate(_ action: @escaping () -> Void) { updateActions.append(action) }
     func enqueueRemoval(_ action: @escaping () -> Void) { removalActions.append(action) }
+    func enqueueDelivery(_ action: @escaping () -> Void) { deliveryActions.append(action) }
 
     func enqueuePreference(_ action: @escaping () -> Void) { preferenceActions.append(action) }
 
@@ -1022,6 +1031,10 @@ extension GeometryReader: LayoutView {
             let removals = removalActions
             removalActions.removeAll()
             for action in removals { action() }
+            let deliveries = deliveryActions
+            deliveryActions.removeAll()
+            for action in deliveries { action() }
+            if !deliveryActions.isEmpty { renderRequested = true }
             if renderRequested {
                 currentView = host?.root ?? currentView
                 currentFrame = requestedFrame ?? currentFrame
@@ -1034,7 +1047,7 @@ extension GeometryReader: LayoutView {
         // A measurement never runs the geometry content closure and cannot retire its mounted children.
         if measuring && node.geometry != nil { return }
         node.finishVisits()
-        for child in node.children.values { finish(child, measuring: measuring) }
+        for child in node.orderedChildren.reversed() { finish(child, measuring: measuring) }
     }
 
     fileprivate func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
@@ -1566,7 +1579,6 @@ private final class ReceiveStorage<P: Publisher> where P.Failure == Never {
     var publisher: P
     var action: (P.Output) -> Void
     var subscription: AnyCancellable?
-    var installing = false
     init(publisher: P, action: @escaping (P.Output) -> Void) {
         self.publisher = publisher
         self.action = action
@@ -1598,18 +1610,16 @@ internal nonisolated struct ReceiveView<Content: View, P: Publisher>: View, Layo
         }
         node.inputRevision = revision
         if storage.subscription == nil {
-            storage.installing = true
             storage.subscription = publisher.sink { [weak storage, weak engine] value in
                 guard let storage else { return }
                 if Thread.isMainThread {
                     MainActor.assumeIsolated {
-                        if let engine, storage.installing {
-                            engine.enqueueUpdate { storage.action(value) }
+                        if let engine, engine.isRendering {
+                            engine.enqueueDelivery { storage.action(value) }
                         } else { storage.action(value) }
                     }
                 } else { storage.action(value) }
             }
-            storage.installing = false
         }
         return result
     }
