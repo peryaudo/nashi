@@ -2,11 +2,6 @@
   "probe": "UIKit/UINavigationController/mixed_pushes_one_turn",
   "records": [
     {
-      "key": "stackAtReturn",
-      "kind": "value",
-      "value": ["A", "B"]
-    },
-    {
       "key": "appearanceCompleted",
       "kind": "value",
       "value": true
@@ -74,5 +69,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fbe9df84dc3421606b22745b9e45a7edd847eba0729c412cb61fca1faeafb4f3"
+  "source_sha256": "fa1706f2c7fea2e26224d0da9847469f14544b319576dd493183aa443a66ec5e"
 }

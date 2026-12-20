@@ -2,22 +2,29 @@
   "probe": "UIKit/UINavigationController/value_root_untitled_large",
   "records": [
     {
-      "key": "shown",
+      "key": "shown.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 106.0],
-          "centerOffset": -181.333333,
-          "containerFrame": [0.0, 54.0, 402.0, 52.0],
-          "fontMetrics": [32.373047, -8.201172, 40.574219],
-          "frame": [16.0, 57.666667, 7.333333, 40.666667],
-          "heightMinusMeasurement": 0.092448,
+          "centered": false,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 16.0,
-          "measuredSize": [7.105469, 40.574219],
           "size": 34.0,
-          "text": " ",
-          "trailingSpace": 378.666667,
+          "text": " "
+        }
+      ]
+    },
+    {
+      "key": "shown.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 106.0,
+          "barWidth": 402.0,
+          "containerVertical": [54.0, 52.0],
+          "leadingMargin": 16.0,
+          "verticalFrame": [57.666667, 40.666667],
           "widthMinusMeasurement": 0.227865
         }
       ]
@@ -25,5 +32,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "cf9456b3b551de488c856b7bf38674f9d91b2fa6ae8d045f595bdb43df00d43b"
+  "source_sha256": "860acaba9bb628e542f0612dd8ffa9525419074426cba34be0ea9c85441d069c"
 }

@@ -2,22 +2,28 @@
   "probe": "UIKit/UINavigationController/labels_leading_whitespace",
   "records": [
     {
-      "key": "shown",
+      "key": "shown.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [172.666667, 11.666667, 56.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [172.666667, 11.666667, 56.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 172.666667,
-          "measuredSize": [56.142583, 20.287109],
           "size": 17.0,
-          "text": "Library",
-          "trailingSpace": 173.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "shown.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.19075
         }
       ]
@@ -25,5 +31,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "de21b597db6b2b31b50d3521bee42571680b0b65c8b64d6cfa43bb1582b1f284"
+  "source_sha256": "9bc71c92775de0c9eeaf9b6385336dd78d9d504e14f5e60d2eef222a5dc37349"
 }

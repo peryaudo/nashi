@@ -2,58 +2,71 @@
   "probe": "UIKit/UINavigationController/labels_large_to_inline",
   "records": [
     {
-      "key": "large",
+      "key": "large.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 106.0],
-          "centerOffset": -129.166667,
-          "containerFrame": [0.0, 54.0, 402.0, 52.0],
-          "fontMetrics": [32.373047, -8.201172, 40.574219],
-          "frame": [16.0, 57.666667, 111.666667, 40.666667],
-          "heightMinusMeasurement": 0.092448,
+          "centered": false,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 16.0,
-          "measuredSize": [111.429688, 40.574219],
           "size": 34.0,
-          "text": "Library",
-          "trailingSpace": 274.333333,
+          "text": "Library"
+        },
+        {
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
+          "hidden": true,
+          "size": 17.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "large.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 106.0,
+          "barWidth": 402.0,
+          "containerVertical": [54.0, 52.0],
+          "leadingMargin": 16.0,
+          "verticalFrame": [57.666667, 40.666667],
           "widthMinusMeasurement": 0.236979
         },
         {
-          "availableFrame": [0.0, 0.0, 402.0, 106.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [172.666667, 26.666667, 56.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [172.666667, 26.666667, 56.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
-          "hidden": true,
-          "leadingSpace": 172.666667,
-          "measuredSize": [56.142583, 20.287109],
-          "size": 17.0,
-          "text": "Library",
-          "trailingSpace": 173.0,
+          "barHeight": 106.0,
+          "barWidth": 402.0,
+          "containerVertical": [26.666667, 20.666667],
+          "verticalFrame": [26.666667, 20.666667],
           "widthMinusMeasurement": 0.19075
         }
       ]
     },
     {
-      "key": "inline",
+      "key": "inline.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [168.666667, 11.666667, 64.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 168.666667,
-          "measuredSize": [64.16101, 20.287109],
           "size": 17.0,
-          "text": "Chapter",
-          "trailingSpace": 169.0,
+          "text": "Chapter"
+        }
+      ]
+    },
+    {
+      "key": "inline.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.172323
         }
       ]
@@ -61,5 +74,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a38062e94b78482b17805953e2a91d1687f81b1f052c7fee2a6be1d3372c1763"
+  "source_sha256": "836d276e529bd208bb8f364222cd01fa4a0bf1bc25f13641a3ba4d164ac33e64"
 }

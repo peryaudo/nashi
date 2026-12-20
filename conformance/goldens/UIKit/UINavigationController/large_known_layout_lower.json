@@ -2,37 +2,44 @@
   "probe": "UIKit/UINavigationController/large_known_layout_lower",
   "records": [
     {
-      "key": "shown",
+      "key": "shown.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 106.0],
-          "centerOffset": -129.166667,
-          "containerFrame": [0.0, 54.0, 402.0, 52.0],
-          "fontMetrics": [32.373047, -8.201172, 40.574219],
-          "frame": [16.0, 57.666667, 111.666667, 40.666667],
-          "heightMinusMeasurement": 0.092448,
+          "centered": false,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 16.0,
-          "measuredSize": [111.429688, 40.574219],
           "size": 34.0,
-          "text": "Library",
-          "trailingSpace": 274.333333,
+          "text": "Library"
+        },
+        {
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
+          "hidden": true,
+          "size": 17.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "shown.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 106.0,
+          "barWidth": 402.0,
+          "containerVertical": [54.0, 52.0],
+          "leadingMargin": 16.0,
+          "verticalFrame": [57.666667, 40.666667],
           "widthMinusMeasurement": 0.236979
         },
         {
-          "availableFrame": [0.0, 0.0, 402.0, 106.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [172.666667, 26.666667, 56.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [172.666667, 26.666667, 56.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
-          "hidden": true,
-          "leadingSpace": 172.666667,
-          "measuredSize": [56.142583, 20.287109],
-          "size": 17.0,
-          "text": "Library",
-          "trailingSpace": 173.0,
+          "barHeight": 106.0,
+          "barWidth": 402.0,
+          "containerVertical": [26.666667, 20.666667],
+          "verticalFrame": [26.666667, 20.666667],
           "widthMinusMeasurement": 0.19075
         }
       ]
@@ -40,5 +47,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "901decaf214bf395d5fcf6330f06f82842bca2e157d7432b0b0fbf76d6a57e30"
+  "source_sha256": "45613cd98b60ae451dd80b4ad10437f5003ba5e6e47d0af9047ec97ef23c517d"
 }

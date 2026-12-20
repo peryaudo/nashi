@@ -2,37 +2,44 @@
   "probe": "UIKit/UINavigationController/indigo_moon_glade",
   "records": [
     {
-      "key": "shown",
+      "key": "shown.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [168.666667, 11.666667, 64.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 168.666667,
-          "measuredSize": [64.16101, 20.287109],
           "size": 17.0,
-          "text": "Chapter",
-          "trailingSpace": 169.0,
+          "text": "Chapter"
+        },
+        {
+          "centered": false,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
+          "hidden": false,
+          "size": 17.0,
+          "text": "Previous"
+        }
+      ]
+    },
+    {
+      "key": "shown.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.172323
         },
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -116.833333,
-          "containerFrame": [50.333333, 6.0, 67.666667, 32.333333],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [50.333333, 12.0, 67.666667, 20.333333],
-          "heightMinusMeasurement": 0.046224,
-          "hidden": false,
-          "leadingSpace": 50.333333,
-          "measuredSize": [67.362952, 20.287109],
-          "size": 17.0,
-          "text": "Previous",
-          "trailingSpace": 284.0,
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [6.0, 32.333333],
+          "leadingMargin": 50.333333,
+          "verticalFrame": [12.0, 20.333333],
           "widthMinusMeasurement": 0.303715
         }
       ]
@@ -40,5 +47,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f6fec076a736963a996c23dd993c3eb40f4ff2029f996395821b5683c521cd0a"
+  "source_sha256": "ad66c50a44b5eece9da5c6cc2694e9afbfd3b0ab6765fb3c122ead4a5a6d9e61"
 }

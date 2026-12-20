@@ -2,11 +2,6 @@
   "probe": "UIKit/UINavigationController/replace_animated",
   "records": [
     {
-      "key": "stackAtReturn",
-      "kind": "value",
-      "value": ["C", "D", "A", "B"]
-    },
-    {
       "key": "appearanceCompleted",
       "kind": "value",
       "value": true
@@ -74,5 +69,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "06feba0e7e2fffc3cda3ecea26c902d32697b77b6cedb0f9ca73f2826fdc86db"
+  "source_sha256": "ab76db0fa967f8be30226b2c3f06d95f1c7e09e8357dba4ac3342a8bbb3282af"
 }

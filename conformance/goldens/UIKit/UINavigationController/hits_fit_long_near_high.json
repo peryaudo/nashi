@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UINavigationController/hits_fit_long_near_high",
+  "records": [
+    {
+      "key": "backLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "barWidth",
+      "kind": "geometry",
+      "value": 402.0
+    },
+    {
+      "key": "buttonExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonVerticalAndOrigin",
+      "kind": "geometry",
+      "value": [16.0, 0.0, 44.0]
+    },
+    {
+      "key": "buttonSquare",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be64a76160dd183b4eff5b793f1f7880fb8fbd49ecac1407d805dbffb07ceeee"
+}

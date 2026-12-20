@@ -12,22 +12,28 @@
       "value": 3
     },
     {
-      "key": "shown",
+      "key": "shown.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [168.666667, 11.666667, 64.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 168.666667,
-          "measuredSize": [64.16101, 20.287109],
           "size": 17.0,
-          "text": "Chapter",
-          "trailingSpace": 169.0,
+          "text": "Chapter"
+        }
+      ]
+    },
+    {
+      "key": "shown.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.172323
         }
       ]
@@ -35,5 +41,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fe693489a15cb549e6d7653c1e91c790ae1491123d66dd0524e0365d270613fd"
+  "source_sha256": "69671ed03d3cb5e4965bb5ca7a5634b2d59b1936be230698131fc7ef3a12a322"
 }

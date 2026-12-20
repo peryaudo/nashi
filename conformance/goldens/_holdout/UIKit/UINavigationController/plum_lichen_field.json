@@ -2,58 +2,71 @@
   "probe": "UIKit/UINavigationController/plum_lichen_field",
   "records": [
     {
-      "key": "large",
+      "key": "large.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 106.0],
-          "centerOffset": -124.5,
-          "containerFrame": [0.0, 54.0, 402.0, 52.0],
-          "fontMetrics": [32.373047, -8.201172, 40.574219],
-          "frame": [16.0, 57.666667, 121.0, 40.666667],
-          "heightMinusMeasurement": 0.092448,
+          "centered": false,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 16.0,
-          "measuredSize": [120.759766, 40.574219],
           "size": 34.0,
-          "text": "Archive",
-          "trailingSpace": 265.0,
+          "text": "Archive"
+        },
+        {
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
+          "hidden": true,
+          "size": 17.0,
+          "text": "Archive"
+        }
+      ]
+    },
+    {
+      "key": "large.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 106.0,
+          "barWidth": 402.0,
+          "containerVertical": [54.0, 52.0],
+          "leadingMargin": 16.0,
+          "verticalFrame": [57.666667, 40.666667],
           "widthMinusMeasurement": 0.240234
         },
         {
-          "availableFrame": [0.0, 0.0, 402.0, 106.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [170.666667, 26.666667, 60.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [170.666667, 26.666667, 60.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
-          "hidden": true,
-          "leadingSpace": 170.666667,
-          "measuredSize": [60.140796, 20.287109],
-          "size": 17.0,
-          "text": "Archive",
-          "trailingSpace": 171.0,
+          "barHeight": 106.0,
+          "barWidth": 402.0,
+          "containerVertical": [26.666667, 20.666667],
+          "verticalFrame": [26.666667, 20.666667],
           "widthMinusMeasurement": 0.192538
         }
       ]
     },
     {
-      "key": "inline",
+      "key": "inline.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [168.666667, 11.666667, 64.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 168.666667,
-          "measuredSize": [64.16101, 20.287109],
           "size": 17.0,
-          "text": "Chapter",
-          "trailingSpace": 169.0,
+          "text": "Chapter"
+        }
+      ]
+    },
+    {
+      "key": "inline.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.172323
         }
       ]
@@ -61,5 +74,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a686f1fd689d57facb71bb52f054ef16d3bd41a72e4702393bc075305f0e7025"
+  "source_sha256": "726f6131814a07ddc279831b48b03f2e0194d8011bd0e8a2c93b0b95cbf43e7a"
 }

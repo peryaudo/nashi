@@ -2,106 +2,136 @@
   "probe": "UIKit/UINavigationController/labels_title_changes",
   "records": [
     {
-      "key": "initial",
+      "key": "initial.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [172.666667, 11.666667, 56.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [172.666667, 11.666667, 56.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 172.666667,
-          "measuredSize": [56.142583, 20.287109],
           "size": 17.0,
-          "text": "Library",
-          "trailingSpace": 173.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "initial.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.19075
         }
       ]
     },
     {
-      "key": "itemReturn",
+      "key": "itemReturn.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [172.666667, 11.666667, 56.666667, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [172.666667, 11.666667, 56.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 172.666667,
-          "measuredSize": [56.142583, 20.287109],
           "size": 17.0,
-          "text": "Library",
-          "trailingSpace": 173.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "itemReturn.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.19075
         }
       ]
     },
     {
-      "key": "itemLayout",
+      "key": "itemLayout.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [179.0, 11.666667, 44.0, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [179.0, 11.666667, 43.666667, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 179.0,
-          "measuredSize": [43.360395, 20.287109],
           "size": 17.0,
-          "text": "Index",
-          "trailingSpace": 179.333333,
+          "text": "Index"
+        }
+      ]
+    },
+    {
+      "key": "itemLayout.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.306271
         }
       ]
     },
     {
-      "key": "controllerReturn",
+      "key": "controllerReturn.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [179.0, 11.666667, 44.0, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [179.0, 11.666667, 43.666667, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 179.0,
-          "measuredSize": [43.360395, 20.287109],
           "size": 17.0,
-          "text": "Index",
-          "trailingSpace": 179.333333,
+          "text": "Index"
+        }
+      ]
+    },
+    {
+      "key": "controllerReturn.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.306271
         }
       ]
     },
     {
-      "key": "controllerLayout",
+      "key": "controllerLayout.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": 0.0,
-          "containerFrame": [170.333333, 11.666667, 61.333333, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [170.333333, 11.666667, 61.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 170.333333,
-          "measuredSize": [61.057773, 20.287109],
           "size": 17.0,
-          "text": "Preface",
-          "trailingSpace": 170.333333,
+          "text": "Preface"
+        }
+      ]
+    },
+    {
+      "key": "controllerLayout.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.275561
         }
       ]
@@ -109,5 +139,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "261a7ec8f5dafa5579b68c5c95ab05cad0b48ac52cdc1bf0ca004c7eecdd8b10"
+  "source_sha256": "de47e64011d157f41ff1a69d668bd6e9b66a178d5328dd0a01613bd9d7714436"
 }

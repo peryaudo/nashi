@@ -1,0 +1,49 @@
+{
+  "probe": "UIKit/UINavigationController/hits_fit_short_near_low",
+  "records": [
+    {
+      "key": "backLabels",
+      "kind": "value",
+      "value": [
+        {
+          "centeredInButton": false,
+          "fitsMeasuredWidth": true,
+          "fontPointSize": 17.0,
+          "hidden": false,
+          "insideButton": true,
+          "text": "A very long heading"
+        }
+      ]
+    },
+    {
+      "key": "backLabelVertical",
+      "kind": "geometry",
+      "value": [
+        [12.0, 20.333333]
+      ]
+    },
+    {
+      "key": "barWidth",
+      "kind": "geometry",
+      "value": 402.0
+    },
+    {
+      "key": "buttonExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonVerticalAndOrigin",
+      "kind": "geometry",
+      "value": [16.0, 0.0, 44.0]
+    },
+    {
+      "key": "buttonSquare",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e37c13a339e0f34f0c2593e090d992a68a9338517a0e4a4e3b3cec9318e2770"
+}

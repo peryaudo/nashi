@@ -2,106 +2,136 @@
   "probe": "UIKit/UINavigationController/ivory_mountain_stream",
   "records": [
     {
-      "key": "initial",
+      "key": "initial.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [180.333333, 11.666667, 41.333333, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [180.333333, 11.666667, 41.0, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 180.333333,
-          "measuredSize": [40.984167, 20.287109],
           "size": 17.0,
-          "text": "Shelf",
-          "trailingSpace": 180.666667,
+          "text": "Shelf"
+        }
+      ]
+    },
+    {
+      "key": "initial.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.015833
         }
       ]
     },
     {
-      "key": "itemReturn",
+      "key": "itemReturn.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [180.333333, 11.666667, 41.333333, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [180.333333, 11.666667, 41.0, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 180.333333,
-          "measuredSize": [40.984167, 20.287109],
           "size": 17.0,
-          "text": "Shelf",
-          "trailingSpace": 180.666667,
+          "text": "Shelf"
+        }
+      ]
+    },
+    {
+      "key": "itemReturn.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.015833
         }
       ]
     },
     {
-      "key": "itemLayout",
+      "key": "itemLayout.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": 0.0,
-          "containerFrame": [166.333333, 11.666667, 69.333333, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [166.333333, 11.666667, 69.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 166.333333,
-          "measuredSize": [69.185603, 20.287109],
           "size": 17.0,
-          "text": "Sections",
-          "trailingSpace": 166.333333,
+          "text": "Sections"
+        }
+      ]
+    },
+    {
+      "key": "itemLayout.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.14773
         }
       ]
     },
     {
-      "key": "controllerReturn",
+      "key": "controllerReturn.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": 0.0,
-          "containerFrame": [166.333333, 11.666667, 69.333333, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [166.333333, 11.666667, 69.333333, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 166.333333,
-          "measuredSize": [69.185603, 20.287109],
           "size": 17.0,
-          "text": "Sections",
-          "trailingSpace": 166.333333,
+          "text": "Sections"
+        }
+      ]
+    },
+    {
+      "key": "controllerReturn.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.14773
         }
       ]
     },
     {
-      "key": "controllerLayout",
+      "key": "controllerLayout.labels",
       "kind": "value",
       "value": [
         {
-          "availableFrame": [0.0, 0.0, 402.0, 54.0],
-          "centerOffset": -0.166667,
-          "containerFrame": [152.0, 11.666667, 98.0, 20.666667],
-          "fontMetrics": [16.186523, -4.100586, 20.287109],
-          "frame": [152.0, 11.666667, 97.666667, 20.666667],
-          "heightMinusMeasurement": 0.379557,
+          "centered": true,
+          "clipped": false,
+          "fitsMeasuredWidth": true,
           "hidden": false,
-          "leadingSpace": 152.0,
-          "measuredSize": [97.441629, 20.287109],
           "size": 17.0,
-          "text": "Introduction",
-          "trailingSpace": 152.333333,
+          "text": "Introduction"
+        }
+      ]
+    },
+    {
+      "key": "controllerLayout.layout",
+      "kind": "geometry",
+      "value": [
+        {
+          "barHeight": 54.0,
+          "barWidth": 402.0,
+          "containerVertical": [11.666667, 20.666667],
+          "verticalFrame": [11.666667, 20.666667],
           "widthMinusMeasurement": 0.225038
         }
       ]
@@ -109,5 +139,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5f59e258f5ab38fad7dff1e5107828250fb1877f441c4a0e2a69363841a0000b"
+  "source_sha256": "7dccb80cfdad64dbe7c4c133e8d628a5e23bd291121b1428941216f8f7cc90da"
 }

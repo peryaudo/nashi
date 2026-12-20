@@ -1,0 +1,49 @@
+{
+  "probe": "UIKit/UINavigationController/hits_fit_short_near_high",
+  "records": [
+    {
+      "key": "backLabels",
+      "kind": "value",
+      "value": [
+        {
+          "centeredInButton": false,
+          "fitsMeasuredWidth": true,
+          "fontPointSize": 17.0,
+          "hidden": false,
+          "insideButton": true,
+          "text": "Return to the previous chapter"
+        }
+      ]
+    },
+    {
+      "key": "backLabelVertical",
+      "kind": "geometry",
+      "value": [
+        [12.0, 20.333333]
+      ]
+    },
+    {
+      "key": "barWidth",
+      "kind": "geometry",
+      "value": 402.0
+    },
+    {
+      "key": "buttonExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonVerticalAndOrigin",
+      "kind": "geometry",
+      "value": [16.0, 0.0, 44.0]
+    },
+    {
+      "key": "buttonSquare",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8aa79131c74fe76739dfc682a345bd6e2ebd697d6b6a75544c0ff233a9a91739"
+}
