@@ -5420,6 +5420,21 @@ class AreaConflictTest(FixConflictTest):
         self.assertEqual(result["status"], "landed", result)
         self.assert_phase_count("Review", 24)
 
+    def test_a_review_task_over_the_limit_leaves_out_the_oldest_exchanges(self):
+        self.review_rounds(5)
+        scenario = json.loads(Path(self.root, "scenario.json").read_text())
+        scenario["implementer"] = {"turns": [{"summary": f"Correction {index}. " + "x" * 20000} for index in range(6)]}
+        self.scenario(scenario)
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        tasks = [call["task"] for call in self.calls() if call["role"] == "reviewer"]
+        self.assertTrue(all(len(task.encode("utf-8")) <= 65536 for task in tasks))
+        self.assertNotIn("left out)", tasks[1])
+        self.assertIn("(the oldest ", tasks[-1])
+        self.assertNotIn("Correction 1.", tasks[-1])
+        self.assertIn("Latest code finding.", tasks[-1])
+        self.assertIn("Goal of the item: ", tasks[-1])
+
     def spec_rounds(self, repairs):
         self.scenario({"implementer": {"turns": [
             {"probeFindings": [f"Missing observation {index}."]} for index in range(repairs)

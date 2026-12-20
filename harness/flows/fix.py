@@ -3,7 +3,8 @@
 import re
 
 from flow_common import (ALREADY_ANSWERED, ALREADY_ANSWERED_CURRENT, AREA, AUTHOR_GOAL, HANDOFF_WORK, HoldoutAnswer,
-                         QUARANTINED, REPEAT, WORK, Finished, ItemStart, ProbeExchange, WithheldFinding, area_error,
+                         QUARANTINED, REPEAT, TASK_LIMIT_BYTES, WORK, Finished, ItemStart, ProbeExchange, WithheldFinding,
+                         area_error,
                          author_error, canonical, check_owner, compact, digest, finding_number_task, repeat_error,
                          open_point_error, open_points, oracle_path, oracle_record_args, parse_json, parsed, quote, text, utf16_tail, valid_paths,
                          with_history, work_answer_text, work_error)
@@ -702,16 +703,24 @@ class Item(ItemStart):
         task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
         task = with_history(task, "Earlier landing repairs:", self.landing_summaries)
-        task = with_history(task, "Earlier reviews and owner answers:",
-                            ("\n".join(exchange) for exchange in self.review_history))
-        task += ("\nWhen a Goal unmet: finding from the preceding review still applies, reuse its exact "
+        rules = ("\nWhen a Goal unmet: finding from the preceding review still applies, reuse its exact "
                  "problem text so the flow can recognize the repeated goal point.")
         if self.open_points:
-            task = self.with_open_points(task)
-            task += ("\nDefer an open point whose only remaining requirement is verification by the landing judges. "
-                     "The judges run after review. Report any concrete gap the available evidence shows in the branch "
-                     "as a must-fix Goal unmet: finding.")
-        review = self.steps.agent("nashi-reviewer", f"{task}\nGoal of the item: {self.goal}\nITEM: {self.item}",
+            rules = self.with_open_points(rules)
+            rules += ("\nDefer an open point whose only remaining requirement is verification by the landing judges. "
+                      "The judges run after review. Report any concrete gap the available evidence shows in the branch "
+                      "as a must-fix Goal unmet: finding.")
+        rules += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
+        # The reviewer reads the whole diff, so the oldest exchanges can go when the task would be too long.
+        history = ["\n".join(exchange) for exchange in self.review_history]
+        while True:
+            omitted = len(self.review_history) - len(history)
+            heading = "Earlier reviews and owner answers" + (f" (the oldest {omitted} left out)" if omitted else "") + ":"
+            whole = with_history(task, heading, history) + rules
+            if not history or len(whole.encode("utf-8")) <= TASK_LIMIT_BYTES:
+                break
+            del history[0]
+        review = self.steps.agent("nashi-reviewer", whole,
                                   self.phase, f"review {self.reviews}: {self.item}", REVIEW, validate=review_error)
         findings = review["findings"]
         self.review_pending = False
