@@ -3,6 +3,12 @@ import Foundation
 import UserNotifications
 import ProbeKit
 
+// The documented center is usable from any thread. Retain the original object
+// for comparison on the worker without requiring the center type to be Sendable.
+private struct CenterReference: @unchecked Sendable {
+    let value: UNUserNotificationCenter
+}
+
 private final class Box<Value: Sendable>: @unchecked Sendable {
     private let lock = ProbeLock()
     private var value: Value
@@ -24,11 +30,11 @@ private final class Box<Value: Sendable>: @unchecked Sendable {
 
 @MainActor
 func probe_UserNotifications_Center_current_background(_ r: Recorder) {
-    let first = UNUserNotificationCenter.current()
+    let first = CenterReference(value: UNUserNotificationCenter.current())
     let result = Box<[Bool]?>(nil)
     DispatchQueue.global().async {
         let second = UNUserNotificationCenter.current()
-        result.update { $0 = [first === second, first == second] }
+        result.update { $0 = [first.value === second, first.value == second] }
     }
     ProbeRunLoop.run(until: { result.read() != nil }, timeout: 0.5)
     r.record("identity_and_equality", result.read())

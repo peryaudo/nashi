@@ -114,8 +114,10 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   that an unanswered request leaves nothing behind; when they differ, the probe is quarantined.
 - Each probe of Q4 to Q7 records `authorizationStatus` before it does anything else. The other values are those of a fresh app only
   where that is `notDetermined`.
-- Q7 is the riskier of the two: an empty request that is granted at once would be stored. It is asked for the first time
-  only once Q4 and Q6 have goldens, with the last id of all, and never together with them.
+- Q7 is the riskier of the two: an empty request that is granted at once could be stored. The Q4 and Q6 goldens now exist.
+  The two new empty-option probes have the last ids of all. Their first oracle execution must reuse the existing Q4 and
+  Q6 answers without executing those requests again. Each checks for `notDetermined` before invoking authorization
+  and records whether it attempted the request, to avoid asking from an already answered state.
 - A prompt may stay on the screen over the host, and may make the application inactive for the probes that follow in the same
   launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. No probe reads
   the application's state or takes a screenshot after a request. Whether a prompt is shown cannot be read through a public
@@ -127,7 +129,7 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 ### Probe coverage
 
-The public probes cover Q1–Q6 and Q8–Q9. The empty request of Q7 is deferred until the safe oracle step described
+The public probes cover Q1–Q9. Q7's two request forms await their first oracle answers in the separate step described
 above. Both settings forms record the properties individually; a separate probe compares settings object identity,
 equality and hashes. The holdout covers shared-object identity, delegate replacement and clearing, callback order,
 settings equality, numeric raw-value initialization and option combinations.
