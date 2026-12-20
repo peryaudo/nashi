@@ -78,6 +78,6 @@ func probe_UIKit_UIViewController_child_resize(_ r: Recorder) {
     window.frame.size = CGSize(width: 280, height: 420)
     window.layoutIfNeeded()
     ProbeRunLoop.run(for: 0.06)
-    r.record("childFrame", [b.view.frame.minX, b.view.frame.minY, b.view.frame.width, b.view.frame.height])
+    r.record("childFrame", [Double(b.view.frame.minX), Double(b.view.frame.minY), Double(b.view.frame.width), Double(b.view.frame.height)])
     r.record("events", journal.entries)
 }

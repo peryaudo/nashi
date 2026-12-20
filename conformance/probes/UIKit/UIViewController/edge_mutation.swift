@@ -7,7 +7,7 @@ import ProbeKit
 @MainActor
 func probe_UIKit_UIViewController_edge_mutation(_ r: Recorder) {
     var a = UIEdgeInsets(top: 1, left: 2, bottom: 3, right: 4)
-    func values() -> [CGFloat] { [a.top, a.left, a.bottom, a.right] }
+    func values() -> [Double] { [Double(a.top), Double(a.left), Double(a.bottom), Double(a.right)] }
     a.top = -5
     r.record("top", values())
     a.left = 0

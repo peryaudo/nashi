@@ -440,13 +440,23 @@ The presenting controller A is the root of a visible key window of the screen's 
 - The root controller's top inset can differ from its window's inset
   (`window_below_top` records 62 and 0 respectively).
   Varying x and width at fixed y and height does not change this result (`window_horizontal_overlap`).
-  The vertical rule remains unsettled: vary y and height independently, holding x and width fixed, and record both root and window insets.
-- Additional safe-area insets containing NaN or infinity still need observations.
+  The new `window_vertical_overlap` probe varies y at fixed height and then
+  height at fixed y, holding x and width fixed throughout, including partial
+  overlap with the unsafe strips. It records every root and window inset.
+  The oracle answer is pending.
+- The new `additional_<edge>_<value>` probes assign NaN, positive infinity
+  and negative infinity separately to each edge while the other three edges
+  are finite. Each call has its own probe to isolate a possible process ending.
+  The probes record a successful return, the stored additional insets and
+  the root insets before, immediately after and after a run-loop turn. Oracle
+  answers are pending.
 
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
 - The end of an animated `dismiss` called directly after an animated `present`: the fixed 0.7 seconds of
-  `present_then_dismiss_animated` end before A's `viewDidAppear`. Inputs: the same calls, run until the completion of `dismiss`.
+  `present_then_dismiss_animated` end before A's `viewDidAppear`. The probe
+  now drives the run loop until dismissal completion or a 0.88-second bound,
+  recording whether completion was reached. The new oracle answer is pending.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate

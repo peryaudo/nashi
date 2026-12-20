@@ -63,9 +63,9 @@ private func attach(_ child: ObservedController, to parent: ObservedController, 
 func probe_UIKit_UIViewController_window_above_bottom(_ r: Recorder) {
     let journal = Journal()
     let a = ObservedController("A", journal)
-    func edges(_ v: UIView) -> [CGFloat] {
+    func edges(_ v: UIView) -> [Double] {
         let i = v.safeAreaInsets
-        return [i.top, i.left, i.bottom, i.right]
+        return [Double(i.top), Double(i.left), Double(i.bottom), Double(i.right)]
     }
     let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 300, height: 500))
     defer { window.isHidden = true; window.rootViewController = nil }

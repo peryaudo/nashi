@@ -80,7 +80,7 @@ func probe_UIKit_UIViewController_sheet_structure(_ r: Recorder) {
     b.note("presentReturned")
     _ = ProbeRunLoop.run(until: { completed }, timeout: 0.65)
     r.record("completed", completed)
-    r.record("frame", [b.view.frame.minX,b.view.frame.minY,b.view.frame.width,b.view.frame.height])
+    r.record("frame", [Double(b.view.frame.minX), Double(b.view.frame.minY), Double(b.view.frame.width), Double(b.view.frame.height)])
     r.snapshotCurrent("sheet", window)
     r.record("events", journal.entries)
 }

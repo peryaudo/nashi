@@ -137,8 +137,12 @@ The compile probes waiting for these types are named below (the
   `root_safe_area`, `safe_area_callback_order`, `sheet_structure`,
   `subview_safe_area`, `transformed_safe_area`, `unattached_safe_area`,
   `window_above_bottom`, `window_below_top`, and `window_middle`.
-  The values need recording as Double components, as in `edge_values`.
+  These probes now record the same components as Double, as in
+  `edge_values`. Oracle and target verification are pending.
 - `present_then_dismiss_animated` records a partially completed dismissal on the
   oracle, while the target completes the transition at once on the virtual clock.
+  The probe now waits for dismissal completion within its run-loop bound and
+  records whether the completion ran. A fresh oracle answer is pending.
 - `window_horizontal_overlap` exposes an unsettled vertical rule for the root's
-  top inset. See the memo under Not probed.
+  top inset. The new `window_vertical_overlap` probe awaits an oracle answer.
+  See the memo under Not probed.

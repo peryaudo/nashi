@@ -63,9 +63,9 @@ private func attach(_ child: ObservedController, to parent: ObservedController, 
 func probe_UIKit_UIViewController_additional_before_show(_ r: Recorder) {
     let journal = Journal()
     let a = ObservedController("A", journal)
-    func edges(_ v: UIView) -> [CGFloat] {
+    func edges(_ v: UIView) -> [Double] {
         let i = v.safeAreaInsets
-        return [i.top, i.left, i.bottom, i.right]
+        return [Double(i.top), Double(i.left), Double(i.bottom), Double(i.right)]
     }
     a.additionalSafeAreaInsets = UIEdgeInsets(top: 10, left: 20, bottom: 30, right: 40)
     let window = UIWindow(frame: UIScreen.main.bounds)

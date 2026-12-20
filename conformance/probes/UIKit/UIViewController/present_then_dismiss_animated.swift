@@ -76,8 +76,13 @@ func probe_UIKit_UIViewController_present_then_dismiss_animated(_ r: Recorder) {
     journal.entries.removeAll()
     b.modalPresentationStyle = .fullScreen
     a.present(b, animated: true) { b.note("presentCompletion") }
-    a.dismiss(animated: true) { b.note("dismissCompletion") }
-    ProbeRunLoop.run(for: 0.7)
+    var dismissed = false
+    a.dismiss(animated: true) {
+        b.note("dismissCompletion")
+        dismissed = true
+    }
+    let completed = ProbeRunLoop.run(until: { dismissed }, timeout: 0.88)
+    r.record("completed", completed)
     r.record("clear", a.presentedViewController == nil)
     r.record("events", journal.entries)
 }
