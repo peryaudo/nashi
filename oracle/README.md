@@ -405,6 +405,10 @@ target name (`target`), and two arrays:
   The search action tries class matches at both edges before geometry-only candidates, bottom first in each group.
   The bottom placement is a candidate suggested by the review's cited Apple
   WWDC25 session 323 (<https://developer.apple.com/videos/play/wwdc2025/323/>).
+  The live search tap at (117, 822) opened the keyboard, but XCUITest
+  application typing failed because its accessibility hierarchy had no focused
+  descendant. For coordinate-based letter input the runner taps visible
+  keyboard keys, including shift when needed, through XCUITest.
   The exact later-step geometry still requires the live judge.
 
 The Mac runner copies the app source to its work directory, adds a UI-testing

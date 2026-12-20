@@ -49,6 +49,38 @@ final class ScenarioTests: XCTestCase {
     }
 
     @MainActor
+    private func typeAtCoordinate(_ text: String, in app: XCUIApplication) {
+        // The oracle search tap opened the keyboard, but the application's
+        // accessibility hierarchy contained only the environment controls.
+        // Enter letters using the visible keyboard when the field is inaccessible.
+        let keyboard = app.keyboards.firstMatch
+        let supported = text.unicodeScalars.allSatisfy {
+            (65...90).contains($0.value) || (97...122).contains($0.value) || $0.value == 32
+        }
+        guard supported, keyboard.waitForExistence(timeout: 5) else {
+            app.typeText(text)
+            return
+        }
+        for character in text {
+            let label = String(character)
+            let key = keyboard.keys.matching(NSPredicate(format: "label == %@", label)).firstMatch
+            if !key.exists && character.isLetter {
+                let shift = keyboard.buttons.matching(identifier: "shift").firstMatch
+                guard shift.exists && shift.isHittable else {
+                    XCTFail("Keyboard shift unavailable while typing \(label)")
+                    return
+                }
+                shift.tap()
+            }
+            guard key.waitForExistence(timeout: 5), key.isHittable else {
+                XCTFail("Keyboard key unavailable while typing \(label)")
+                return
+            }
+            key.tap()
+        }
+    }
+
+    @MainActor
     func testScenario() throws {
         continueAfterFailure = false
         let directory = URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_EXCHANGE"]))
@@ -168,7 +200,7 @@ final class ScenarioTests: XCTestCase {
                           let (point, snapshot) = try coordinateTarget(selectors) {
                     try tap(app.coordinate(withNormalizedOffset: CGVector(dx: point.x, dy: point.y)), snapshot: snapshot)
                     if step.action == "type" {
-                        app.typeText(try XCTUnwrap(step.text))
+                        typeAtCoordinate(try XCTUnwrap(step.text), in: app)
                     }
                 } else {
                     try failedWait("No hittable element or matching snapshot coordinate")
