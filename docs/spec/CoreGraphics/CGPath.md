@@ -54,13 +54,13 @@ The members named in the item's goal, and what a probe needs to see a path's ele
 
 Entries in `api-docs/CoreGraphics.json`:
 
-- The element types and the closure types have `"area": "CoreGraphics/CGPath"`.
-- The entries of `CGPath`, `CGMutablePath`, `CGPathFillRule` and all their members stay under
-  `CoreGraphics/BitmapContext`, which landed the type entries first: a type's entries are kept in one
-  area (DECISIONS.md, 2026-12-14, Decision (2)). The 22 members added here name a compile probe of this
-  area; the older ones keep theirs in `BitmapContext`, and need no second one.
-- `CGMutablePath` is now transcribed whole. `CGPath` is not: `typeID` has no entry. The
-  derived paths are entered by `CoreGraphics/PathDerived`.
+- The element types, the closure types, `CGPath`, `CGMutablePath` and all members of these have
+  `"area": "CoreGraphics/CGPath"`, the area that owns the types (ADR-0186). `CGPathFillRule` is under
+  `CoreGraphics/BitmapContext`.
+- The 22 members added here name a compile probe of this area; those entered before keep theirs in
+  `CoreGraphics/BitmapContext`, and the derived paths theirs in `CoreGraphics/PathDerived`.
+- `CGPath` and `CGMutablePath` are transcribed whole; [CGPathInventory.md](CGPathInventory.md) has the
+  count and adds `typeID`.
 - The pages of the element and closure types name platforms without a version, so `availability` is
   empty. `CGPathElementType.rawValue` has no page of its own and carries `requirementOf`.
 - [ty] also lists `SendableMetatype`, left out as for the other enumerations.
@@ -70,7 +70,8 @@ Not in this area:
 
 - `copy(using:)`, `copy(strokingWithWidth:...)`, `copy(dashingWithPhase:...)` and the operations from iOS 16:
   `CoreGraphics/PathDerived`.
-- `typeID`, and the C functions: `docs/known-gaps/CoreGraphics/CGPath.md`.
+- `typeID`: [CGPathInventory.md](CGPathInventory.md). The C functions:
+  `docs/known-gaps/CoreGraphics/CGPath.md`.
 - Painting and clipping: `CoreGraphics/BitmapContext` and the stroke areas.
 - The text of a path (`String(describing:)`): no page describes it, and text that holds an address
   could not be compared.

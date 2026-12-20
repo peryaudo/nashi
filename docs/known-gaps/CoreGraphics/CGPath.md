@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: CoreGraphics/CGPath
 
-- 2026-12-18 (spec) `CGPath.typeID` (https://developer.apple.com/documentation/coregraphics/cgpath/typeid) is not declared and has no `api-docs` entry, like `CGColor.typeID` and `CGColorSpace.typeID`: it returns a Core Foundation type identifier, which says nothing about a path as a value.
+- 2026-12-19 (spec) `CGPath.typeID` (https://developer.apple.com/documentation/coregraphics/cgpath/typeid) has an `api-docs` entry and a compile probe (`docs/spec/CoreGraphics/CGPathInventory.md`) but is not declared in Nashi yet; its type `CFTypeID` has its entry in `api-docs/ImageIO.json`. The number it returns is not probed.
 - 2026-12-18 (spec) The C functions that build and query paths (`CGPathAddArc`, `CGPathContainsPoint`, `CGPathEqualToPath` and the like) have no `api-docs` entry: their pages show an Objective-C declaration only, and the members of `CGPath` and `CGMutablePath` cover what they do (`docs/spec/CoreGraphics/CGPath.md`, "Scope").

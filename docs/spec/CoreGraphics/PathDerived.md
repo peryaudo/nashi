@@ -53,8 +53,7 @@ Thirteen methods of `CGPath`: `copy(using:)`,
 - Their entries in `api-docs/CoreGraphics.json` carry `"area": "CoreGraphics/CGPath"`, the area that
   owns the type (ADR-0186, Decision (2)), and name compile probes of this area,
   `CoreGraphics/PathDerived/compile_CGPath_<name>_<labels>`.
-- `CGPath` stays `membersTranscribed` false: `typeID` has no entry
-  (`docs/known-gaps/CoreGraphics/CGPath.md`).
+- `CGPath` is transcribed whole since [CGPathInventory.md](CGPathInventory.md) added `typeID`.
 - Availability is what each page states. The pages of the ten operations give no version for
   visionOS, and that of `copy(using:)` none for tvOS, so the entries leave these out.
 - Building, elements, boxes, containment and equality of paths belong to `CoreGraphics/CGPath`;
