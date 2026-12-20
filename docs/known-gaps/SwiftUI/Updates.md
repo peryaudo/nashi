@@ -18,7 +18,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/Updates.md). T
 
 - `SubscriptionView`, the public view type for a publisher and an action
   ([page](https://developer.apple.com/documentation/swiftui/subscriptionview)). `onReceive` returns an opaque type, so nothing shows whether it uses it.
-- `Scene.onChange(of:initial:_:)` and the other scene modifiers.
+- `onChange` on a `Scene`, which the example of [the deprecated form](https://developer.apple.com/documentation/swiftui/view/onchange(of:perform:)) uses.
 - `EmptyModifier`, `ViewModifier.concat(_:)` and `ModifiedContent` as a `ViewModifier`; see [ViewCore](ViewCore.md).
 - `StateObject`, `ObservedObject`, `EnvironmentObject` and observable models as a source of changes; see [ViewCore](ViewCore.md).
 
