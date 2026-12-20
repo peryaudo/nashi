@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Predicate/captured_search_if_else",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "nonempty",
+      "kind": "value",
+      "value": [true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57c659b1c18a2d572c3be1316afebdcfaf4527327cf40c6b1244ca1f61b63bc8"
+}

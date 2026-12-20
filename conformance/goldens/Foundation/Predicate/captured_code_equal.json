@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Predicate/captured_code_equal",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2353fe43f1c520710fe6c27a6635fc59ced5f4d7b8d2da22a59ebb18d379a864"
+}
