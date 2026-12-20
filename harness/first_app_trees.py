@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Render an oracle app-scenario result (oracle/README.md, version 1)."""
 import argparse
