@@ -33,7 +33,10 @@ macros, at file scope, in types and in extensions, named as api-docs names them
 (`Type.member(label:)`). A member passes when api-docs has its name, or the name of the same member
 on a protocol or class its type inherits from: through the inheritance clauses of Sources/, the
 conformances api-docs lists, and the protocols of the standard library in STANDARD_LIBRARY. A
-silent stub is a body, of a function, a subscript or a property accessor, that has no statement
+branch must also document each newly missing qualified name directly in its own module inventory,
+as the compiler symbol-graph tests require. Existing inheritance-only entries at the merge base
+are retained until their inventories can be completed. A silent stub is a body, of a function,
+a subscript or a property accessor, that has no statement
 or gives back one literal, unless a comment in it or at the declaration names where the answer
 comes from: a memo decision (`D26`), a memo path under docs/spec/ or a developer.apple.com page.
 Stubs in Objective-C files are not seen. Check 6 reads the comments of Swift files from
@@ -61,6 +64,7 @@ its probe, so the probes that hold the names keep them until they are next rewri
 holdout is told by its area only. Files git does not track are not read; harness/land lands none.
 """
 import ast
+from collections import Counter
 import hashlib
 import importlib.machinery
 import importlib.util
@@ -295,8 +299,11 @@ def excuses(comments):
 def source_files(root):
     """Every file of Sources/ checked here, by its module directory."""
     modules = {}
-    for path in walk_under(root, "Sources", (".swift",) + C_FAMILY):
-        relative = os.path.relpath(path, root)
+    for relative in files_below(root, "Sources", file_suffix=(".swift",) + C_FAMILY):
+        if not relative.endswith((".swift",) + C_FAMILY):
+            continue
+        if not stat.S_ISREG(os.lstat(os.path.join(root, relative)).st_mode):
+            raise CannotCheck(f"{relative} is not a regular file")
         parts = relative.split(os.sep)
         modules.setdefault(parts[1] if len(parts) > 2 else "", []).append(relative)
     return modules
@@ -586,14 +593,40 @@ def module_reports(root):
     return {module: swift_decls(root, [f for f in files if f.endswith(".swift")]) for module, files in sorted(source_files(root).items())}
 
 
+def unique_fields(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON field {key}")
+        result[key] = value
+    return result
+
+
 def documented(root, module):
     """The names api-docs/<module>.json gives, and the conformances it lists; None without the file."""
     path = os.path.join(root, "api-docs", module + ".json")
-    if not os.path.exists(path):
+    directory = os.path.dirname(path)
+    if os.path.lexists(directory):
+        if os.path.islink(directory) or not os.path.isdir(directory):
+            raise CannotCheck("api-docs is not a directory")
+        for name in os.listdir(directory):
+            if name != module + ".json" and name.casefold() == (module + ".json").casefold():
+                raise CannotCheck(f"api-docs/{name} differs only in letter case from {module}.json")
+    if not os.path.lexists(path):
         return None
     try:
-        with open(path) as f:
-            symbols = json.load(f)["symbols"]
+        document = json.loads(regular_text(root, "api-docs/" + module + ".json"), object_pairs_hook=unique_fields)
+        symbols = document["symbols"]
+        if document["module"] != module or not isinstance(symbols, list):
+            raise ValueError("wrong module or symbols array")
+        if any(not isinstance(s["name"], str) or not s["name"] or
+               not isinstance(s["kind"], str) or not s["kind"] for s in symbols):
+            raise ValueError("invalid symbol name or kind")
+        if any(not isinstance(s[key], str) for s in symbols for key in ("declaration", "where") if key in s):
+            raise ValueError("invalid declaration or where clause")
+        identities = [(s["name"], s["kind"], s.get("declaration"), s.get("where")) for s in symbols]
+        if len(set(identities)) != len(identities):
+            raise ValueError("duplicate symbol entry")
         names = {s["name"] for s in symbols}
         conformances = [s["name"].split(":", 1) for s in symbols if s["kind"] == "conformance"]
     except (OSError, ValueError, KeyError, TypeError) as error:
@@ -601,6 +634,70 @@ def documented(root, module):
     if any(len(c) != 2 for c in conformances):
         raise CannotCheck("api-docs/%s.json: a conformance is not named <Type>:<Protocol>" % module)
     return names, conformances
+
+
+def missing_direct_symbols(reports, names):
+    """Qualified declarations that do not have their own inventory entry."""
+    return [(path, declaration["name"], declaration["line"])
+            for path, report in reports.items()
+            for declaration in report["declarations"]
+            if declaration["name"] not in names]
+
+
+def base_symbols(root, base, module):
+    """Read the merge base's own sources and inventory using the same Swift parser."""
+    inventory = f"api-docs/{module}.json"
+    entries = git(root, "ls-tree", "-r", "-z", base, "--", f"Sources/{module}", inventory)
+    with tempfile.TemporaryDirectory(prefix="lint-symbols-") as snapshot:
+        paths = []
+        for record in entries.split(b"\0"):
+            if not record:
+                continue
+            metadata, raw_path = record.split(b"\t", 1)
+            path = os.fsdecode(raw_path)
+            if path != inventory and not path.endswith(".swift"):
+                continue
+            mode, kind, oid = metadata.split()
+            if mode not in (b"100644", b"100755") or kind != b"blob":
+                raise CannotCheck(f"{base}:{path} is not a regular file")
+            destination = os.path.join(snapshot, path)
+            os.makedirs(os.path.dirname(destination), exist_ok=True)
+            with open(destination, "wb") as file:
+                file.write(git(root, "cat-file", "blob", oid.decode("ascii")))
+            if path != inventory:
+                paths.append(path)
+        docs = documented(snapshot, module)
+        missing = missing_direct_symbols(swift_decls(snapshot, paths), docs[0] if docs else set())
+        return Counter((path, name) for path, name, _ in missing)
+
+
+def check_new_direct_symbols(errors, root, reports):
+    """Reject new exact-name omissions without re-reporting pre-existing inherited members."""
+    base = git(root, "merge-base", "main", "HEAD").decode("ascii").strip()
+    changed = git(root, "diff", "--no-renames", "--name-only", "-z", base, "--", "Sources/", "api-docs/")
+    changed += git(root, "ls-files", "--others", "--exclude-standard", "-z", "--", "Sources/", "api-docs/")
+    modules = set()
+    for path in map(os.fsdecode, changed.split(b"\0")):
+        parts = path.split("/")
+        if len(parts) > 2 and parts[0] == "Sources":
+            modules.add(parts[1])
+        elif len(parts) == 2 and parts[0] == "api-docs" and parts[1].endswith(".json"):
+            modules.add(parts[1][:-5])
+    for module in sorted(modules & reports.keys()):
+        if not module or NASHI_MODULES.match(module):
+            continue
+        docs = documented(root, module)
+        missing = missing_direct_symbols(reports[module], docs[0] if docs else set())
+        if not missing:
+            continue
+        prior = base_symbols(root, base, module)
+        for path, name, line in missing:
+            if prior[path, name]:
+                prior[path, name] -= 1
+                continue
+            diagnostic = f"{path}:{line}: public symbol {name} is not in api-docs/{module}.json (§7.5)"
+            if diagnostic not in errors:
+                errors.append(diagnostic)
 
 
 def check_public_symbols(errors, root=None, reports=None):
@@ -641,10 +738,7 @@ def check_public_symbols(errors, root=None, reports=None):
     for module in apple:
         for path, report in reports[module].items():
             for declaration in report["declarations"]:
-                if docs[module] is None:
-                    errors.append("%s:%d: public symbol in a module without api-docs/%s.json (§7.5)" % (path, declaration["line"], module))
-                    break
-                if not known(declaration, docs[module][0]):
+                if docs[module] is None or not known(declaration, docs[module][0]):
                     errors.append("%s:%d: public symbol %s is not in api-docs/%s.json (§7.5)" % (path, declaration["line"], declaration["name"], module))
             if module not in L6_FAKES:
                 for stub in report["stubs"]:
@@ -896,6 +990,7 @@ def main(argv):
         check_settings(errors)
         check_no_javascript(errors, ROOT)
         check_public_symbols(errors, ROOT, reports)
+        check_new_direct_symbols(errors, ROOT, reports)
         check_backlog(errors, ROOT)
         check_cache_lifetime(errors, ROOT)
         check_run_loop_clock(errors, ROOT, reports)
@@ -904,7 +999,7 @@ def main(argv):
         check_varying_lists(errors, ROOT)
         check_checkout_loads(errors, ROOT)
         check_probe_process_state(errors, ROOT)
-    except CannotCheck as error:
+    except (CannotCheck, OSError, ValueError) as error:
         print("lint-integrity: cannot check: %s" % error)
         return 2
     for error in errors:
@@ -1110,10 +1205,86 @@ class SelfTest(unittest.TestCase):
         self.swift("Sources/NashiRuntime/N.swift", "public func nashiOwn() {}\n")
         self.assertEqual(self.errors(), [])
 
-    def test_a_module_without_api_docs_fails_once_per_file(self):
+    def test_a_module_without_api_docs_reports_each_public_symbol(self):
         self.swift("Sources/UIKit/A.swift", "public struct A {}\npublic struct B {}\n")
         self.swift("Sources/UIKit/B.swift", "struct C {}\n")
-        self.assertEqual(self.errors(), ["Sources/UIKit/A.swift:2: public symbol in a module without api-docs/UIKit.json (§7.5)"])
+        self.assertEqual(self.errors(), [
+            "Sources/UIKit/A.swift:2: public symbol A is not in api-docs/UIKit.json (§7.5)",
+            "Sources/UIKit/A.swift:3: public symbol B is not in api-docs/UIKit.json (§7.5)",
+        ])
+
+    def test_new_overrides_need_their_own_inventory_entry(self):
+        self.git("init", "-q", "-b", "main")
+        path = "Sources/UIKit/Widget.swift"
+        self.docs("UIKit", "Base", "Base.f()", "Widget")
+        self.swift(path, "open class Base { open func f() { print(0) } }\nopen class Widget: Base {}\n")
+        self.git("add", "--", path, "api-docs/UIKit.json")
+        self.git("commit", "-qm", "base")
+        self.git("switch", "-qc", "item/example")
+        self.swift(path, "open class Base { open func f() { print(0) } }\nopen class Widget: Base { public override func f() { print(1) } }\n")
+
+        def checked():
+            errors = []
+            reports = module_reports(self.root)
+            check_public_symbols(errors, self.root, reports)
+            check_new_direct_symbols(errors, self.root, reports)
+            return errors
+
+        self.assertEqual(checked(), [f"{path}:3: public symbol Widget.f() is not in api-docs/UIKit.json (§7.5)"])
+        self.docs("UIKit", "Base", "Base.f()", "Widget", "Widget.f()")
+        self.assertEqual(checked(), [])
+        self.swift("Sources/Empty/Empty.swift", "struct Hidden {}\n")
+        self.assertEqual(checked(), [])
+        self.git("add", "--", path, "api-docs/UIKit.json")
+        self.git("commit", "-qm", "document override")
+        self.docs("UIKit", "Base", "Base.f()", "Widget")
+        self.assertEqual(checked(), [f"{path}:3: public symbol Widget.f() is not in api-docs/UIKit.json (§7.5)"])
+
+    def test_existing_inherited_omission_does_not_excuse_another_override(self):
+        self.git("init", "-q", "-b", "main")
+        path = "Sources/Foundation/Widget.swift"
+        self.docs("Foundation", "Base", "Base.f()", "Base.g()", "Widget")
+        source = "open class Base { open func f() { print(0) }; open func g() { print(0) } }\nopen class Widget: Base { public override func f() { print(1) }"
+        self.swift(path, source + " }\n")
+        self.git("add", "--", path, "api-docs/Foundation.json")
+        self.git("commit", "-qm", "base")
+        self.git("switch", "-qc", "item/example")
+        self.swift(path, source + "\n}\n")
+        errors = []
+        check_new_direct_symbols(errors, self.root, module_reports(self.root))
+        self.assertEqual(errors, [])
+        self.swift(path, source + "\npublic override func g() { print(1) }\n}\n")
+        check_new_direct_symbols(errors, self.root, module_reports(self.root))
+        self.assertEqual(errors, [f"{path}:4: public symbol Widget.g() is not in api-docs/Foundation.json (§7.5)"])
+
+    def test_inventory_and_source_inputs_must_be_regular_and_unambiguous(self):
+        self.docs("UIKit", "Widget")
+        self.swift("Sources/UIKit/Widget.swift", "public struct Widget {}\n")
+        for relative, check in (("api-docs/UIKit.json", lambda: documented(self.root, "UIKit")),
+                                ("Sources/UIKit/Widget.swift", lambda: module_reports(self.root))):
+            path = os.path.join(self.root, relative)
+            os.unlink(path)
+            for create, remove in ((lambda: os.symlink("missing", path), os.unlink),
+                                   (lambda: os.mkfifo(path), os.unlink),
+                                   (lambda: os.mkdir(path), os.rmdir)):
+                create()
+                with self.assertRaisesRegex(CannotCheck, "not a regular file|link to a directory"):
+                    check()
+                remove(path)
+        self.docs("UIKit", "Widget", "Widget")
+        with self.assertRaisesRegex(CannotCheck, "duplicate symbol entry"):
+            documented(self.root, "UIKit")
+        self.write("api-docs/UIKit.json", '{"module":"UIKit","module":"UIKit","symbols":[]}')
+        with self.assertRaisesRegex(CannotCheck, "duplicate JSON field module"):
+            documented(self.root, "UIKit")
+        self.docs("UIKit", "Widget")
+        self.write("api-docs/.hidden.json", "invalid")
+        self.swift("Sources/UIKit/.Widget.swift", "public struct Widget {}\n")
+        self.swift("Sources/UIKit/.widget.swift", "struct Hidden {}\n")
+        self.assertEqual(self.errors(), [])
+        self.write("api-docs/uikit.json", "invalid")
+        with self.assertRaisesRegex(CannotCheck, "differs only in letter case"):
+            documented(self.root, "UIKit")
 
     def test_silent_stubs_fail_outside_the_l6_fakes(self):
         self.docs("Combine", "S", "S.a()", "S.b", "S.c", "S.d", "S.e()", "S.f()", "S.g()")

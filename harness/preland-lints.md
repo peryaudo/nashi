@@ -9,6 +9,16 @@ The worker runs every command in `LINT` except the commands explicitly
 listed in `LAND_ONLY_LINTS`. It uses the checkout environment sourced by
 `make check`. The full check still runs all of `LINT`.
 
+The quick `tools/lint-integrity` check uses the SwiftSyntax declaration report
+it already reads for each module. It compares each qualified public name against
+that module's `api-docs` inventory, including the subclass's qualified name for
+an override. For modules whose sources or inventory changed, it also compares
+missing qualified declarations against the merge base, retaining the existing
+inheritance-based allowances only for omissions already present there. New
+omissions report the declaring file, line and qualified name. The existing
+integrity checks still run in full, and the compiler's symbol graph unit tests
+remain part of landing.
+
 Start uses `harness/preland-lints --rebase-only <id>` from the root checkout for
 kept branches that lack main's tip, and for retries after repair. This mode
 uses the same worktree and rebase checks and returns before linting. See the
