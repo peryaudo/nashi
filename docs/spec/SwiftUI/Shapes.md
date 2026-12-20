@@ -168,24 +168,21 @@ updates to the shape or its frame. These are also observed by the public set.
 
 The public goldens record the answers above.
 
-## Not probed: further path values
+## Review probes awaiting oracle results
 
-The string probes use m, l and c and a terminal h. They do not record whether
-the parser accepts a quadratic (for example `0 0 m 5 10 10 0 q`), a line
-before a move (`10 20 l`), or a move after a close (`0 0 m h 4 5 m`).
-The target reads finite coordinates and operation tokens in control-point-first
-order.
-
-The transform probes do not combine nonuniform scaling with rotation or use a reflection. A rounded path with corners of (20, 10) in a 100 by 60 rectangle under those transforms would distinguish limiting radii in the transformed space from limiting them before mapping the elements.
-
-The equality probes do not compare two separately parsed identical paths,
-or a rectangle and a translated rectangle whose final elements match. The
-target compares its stored representation and elements.
-
-The update probes do not record the first equal update of other filled
-shapes or of an inset stroked shape. The target uses the initial refresh of
-a directly filled rounded rectangle or a stroke, and compares other filled
-shapes by their inputs.
+- E13: `path_parse_quadratic`, `path_parse_leading_line` and
+  `path_parse_move_after_close` record parsing success and the resulting elements,
+  including the current point and bounds. The quadratic has distinct control and end points.
+- E3: `rounded_combined_transforms` applies unequal scaling and rotation in both
+  orders. `rounded_reflection` reflects each axis separately. Both record the
+  elements, bounds and current point for both corner styles.
+- E11: `path_equality_parsed` compares separately parsed identical paths and a
+  distinct path. `path_equality_translated` compares a directly constructed rectangle
+  with a translated rectangle whose final coordinates agree.
+- U1–U2: `update_filled_rectangle`, `update_filled_path`, `update_filled_custom`
+  and `update_stroked_inset` record the owner and child body evaluation counts,
+  global frames and snapshots at mount, an equal-input owner update, and a style change.
+  The custom shape also records the distinct path rectangles at each step.
 
 ## Not probed: hit testing
 

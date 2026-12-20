@@ -118,6 +118,6 @@ private struct RecordedShape: Shape {
 @MainActor
 func probe_SwiftUI_Shapes_custom_shape_stroke(_ r: Recorder) {
     let journal = Journal()
-    observe(r, RecordedShape(paths: journal.paths).stroke(Color.blue, style: StrokeStyle(lineWidth: 4))
+    observe(r, RecordedShape(paths: journal.paths).stroke(Color(UIColor.blue), style: StrokeStyle(lineWidth: 4))
         .measured("shape").frame(width: 81.5, height: 47.25).measured("outer"), journal: journal)
 }

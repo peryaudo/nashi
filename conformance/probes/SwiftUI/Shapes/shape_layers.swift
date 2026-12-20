@@ -117,7 +117,7 @@ private struct RecordedShape: Shape {
 
 @MainActor
 func probe_SwiftUI_Shapes_shape_layers(_ r: Recorder) {
-    observe(r, Color.blue.frame(width: 90, height: 53).measured("base")
+    observe(r, Color(UIColor.blue).frame(width: 90, height: 53).measured("base")
         .background { RoundedRectangle(cornerRadius: 8).fill(Color.red).measured("background") }
         .overlay { Rectangle().stroke(Color.red, style: StrokeStyle(lineWidth: 4)).measured("overlay") }
         .measured("outer"))

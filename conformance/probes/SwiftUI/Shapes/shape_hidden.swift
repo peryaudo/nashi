@@ -120,7 +120,7 @@ func probe_SwiftUI_Shapes_shape_hidden(_ r: Recorder) {
     observe(r, VStack {
         Rectangle().measured("plain").frame(width: 70, height: 30)
         Rectangle().hidden().measured("hidden").frame(width: 70, height: 30)
-        RoundedRectangle(cornerRadius: 8).fill(Color.blue).hidden()
+        RoundedRectangle(cornerRadius: 8).fill(Color(UIColor.blue)).hidden()
             .measured("hiddenFill").frame(width: 70, height: 30)
     }.measured("stack"))
 }

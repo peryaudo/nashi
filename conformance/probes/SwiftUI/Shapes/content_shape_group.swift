@@ -120,7 +120,7 @@ func probe_SwiftUI_Shapes_content_shape_group(_ r: Recorder) {
     observe(r, HStack {
         Group {
             Color.red.frame(width: 30, height: 20).measured("first")
-            Color.blue.frame(width: 40, height: 25).measured("second")
+            Color(UIColor.blue).frame(width: 40, height: 25).measured("second")
         }.contentShape(Rectangle())
         Color.green.frame(width: 20, height: 15).measured("neighbor")
     }.measured("stack"))

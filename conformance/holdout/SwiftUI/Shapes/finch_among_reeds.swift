@@ -118,7 +118,7 @@ private struct RecordedShape: Shape {
 @MainActor
 func probe_SwiftUI_Shapes_finch_among_reeds(_ r: Recorder) {
     observe(r, HStack {
-        Color.blue.frame(width: 17, height: 23).measured("neighbor")
+        Color(UIColor.blue).frame(width: 17, height: 23).measured("neighbor")
         Rectangle().fill(Color.red).measured("fill")
         Rectangle().measured("plain")
     }.frame(width: 150, height: 90).measured("stack"))

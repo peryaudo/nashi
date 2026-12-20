@@ -118,7 +118,7 @@ private struct RecordedShape: Shape {
 @MainActor
 func probe_SwiftUI_Shapes_fill_spacing_vertical(_ r: Recorder) {
     observe(r, VStack {
-        Color.blue.frame(width: 21, height: 17).measured("neighbor")
+        Color(UIColor.blue).frame(width: 21, height: 17).measured("neighbor")
         Rectangle().fill(Color.red).measured("filled")
         Rectangle().measured("plain")
     }.frame(width: 120, height: 80).measured("stack"))

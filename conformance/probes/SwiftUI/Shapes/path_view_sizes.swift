@@ -121,7 +121,7 @@ func probe_SwiftUI_Shapes_path_view_sizes(_ r: Recorder) {
     observe(r, VStack {
         p.measured("plain").frame(width: 35, height: 20)
         p.fill(Color.red).measured("fill").frame(width: 100, height: 75)
-        p.stroke(Color.blue, style: StrokeStyle(lineWidth: 4)).measured("stroke").frame(width: 35, height: 20)
-        p.stroke(Color.blue, style: StrokeStyle(lineWidth: 4)).measured("largeStroke").frame(width: 100, height: 75)
+        p.stroke(Color(UIColor.blue), style: StrokeStyle(lineWidth: 4)).measured("stroke").frame(width: 35, height: 20)
+        p.stroke(Color(UIColor.blue), style: StrokeStyle(lineWidth: 4)).measured("largeStroke").frame(width: 100, height: 75)
     }.measured("stack"))
 }

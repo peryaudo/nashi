@@ -120,7 +120,7 @@ func probe_SwiftUI_Shapes_squirrel_beneath_oak(_ r: Recorder) {
     observe(r, HStack {
         Group {
             Color.red.frame(width: 22, height: 31).measured("first")
-            Color.blue.frame(width: 33, height: 20).measured("second")
+            Color(UIColor.blue).frame(width: 33, height: 20).measured("second")
         }.contentShape(RoundedRectangle(cornerRadius: 7))
         Color.green.frame(width: 15, height: 19).measured("neighbor")
     }.measured("stack"))

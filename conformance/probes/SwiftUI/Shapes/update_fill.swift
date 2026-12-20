@@ -121,7 +121,7 @@ private struct Root: View {
     var body: some View {
         journal.counts["owner", default: 0] += 1
         journal.advance = { step += 1 }
-        return Counted(journal: journal, name: "child", content: RoundedRectangle(cornerRadius: 8).fill(step == 2 ? Color.blue : Color.red))
+        return Counted(journal: journal, name: "child", content: RoundedRectangle(cornerRadius: 8).fill(step == 2 ? Color(UIColor.blue) : Color.red))
             .measured("shape").frame(width: 100, height: 60).measured("outer")
             .background { Color.clear.frame(width: CGFloat(1 + step), height: 1) }
     }

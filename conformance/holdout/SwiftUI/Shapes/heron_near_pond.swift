@@ -119,6 +119,6 @@ private struct RecordedShape: Shape {
 func probe_SwiftUI_Shapes_heron_near_pond(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 45, height: 35).contentShape(RoundedRectangle(cornerRadius: 10)).measured("modified")
-        Color.blue.frame(width: 45, height: 35).measured("plain")
+        Color(UIColor.blue).frame(width: 45, height: 35).measured("plain")
     }.measured("stack"))
 }
