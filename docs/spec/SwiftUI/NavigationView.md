@@ -87,7 +87,7 @@ The public goldens record the following observations at 402 by 874 points.
 ## Not probed
 
 Pushing inside a `NavigationView` needs a tap, which no public call on the oracle's host delivers
-([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here. The default container’s initial blank bar is observed until an owner update changes the title; whether an unrelated owner update or an independently updating child title causes the same transition is unprobed.
+([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here. The first oracle recordings show a blank bar at the initial capture and a title after an owner update in `title_change_default`. They do not establish that the blank bar persists at rest. The revised default-style probes capture the same observations a second time after an additional 0.30 seconds of run-loop driving and before any state change. The second oracle recording is needed to establish whether the bar, frames, snapshot and body counts remain unchanged during that interval. Whether an unrelated owner update or an independently updating child title causes the same transition is unprobed.
 
 ## Declarations
 
