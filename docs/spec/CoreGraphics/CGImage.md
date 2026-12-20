@@ -313,6 +313,12 @@ Snapshots
 Data providers
 - U22. `data` of a provider from empty `Data`, and from `init(dataInfo:...)` with size 0: a provider or
   nil, data of length 0 or nil. Two reads of `data`: equal bytes.
+  For Foundation `Data` sliced at a nonzero index, `provider_data_slice` records the
+  input start index and the returned data's start index, count and bytes. This distinguishes
+  preserving the slice's indices from returning data indexed from zero. `crop_provider_data_slice`
+  uses the same slice as a 3-by-3 RGBA image and records the bytes of a 2-by-2 crop at (1, 1),
+  distinguishing offsets relative to the slice from offsets relative to the original buffer.
+  Both await oracle observation.
 - U23. `releaseData`: how often it is called, with which arguments, and when: after the last
   reference to the provider goes, with an image still holding the provider, and after that
   image goes. Whether reading `data` before it changes that, and whether a `Data` read earlier stays valid.
@@ -708,9 +714,6 @@ Data providers
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
-- `CGDataProvider(data:)` with a nonzero-start-index slice of Foundation `Data`:
-  record the returned data's start index, count and bytes, and the bytes of an
-  image crop made from the provider.
 - CMYK, indexed and Lab images: their spaces have no entries yet (`docs/known-gaps.md`,
   CoreGraphics/CGColor). One image per layout once they do.
 - U17, `copy(colorSpace:)` when the source's actual alphaInfo is alphaOnly. The raw initializer
