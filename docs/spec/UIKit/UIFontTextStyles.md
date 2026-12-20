@@ -205,7 +205,7 @@ for other system sizes. This does not establish the optical-sizing rule.
 
 ## Probe coverage
 
-The public set records S1–S19. The system-font width comparisons in S7–S9
+The public set records S1–S20. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. Each of the seven first-app styles has independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
@@ -276,17 +276,24 @@ golden-derived width correction. No existing width-equality check or
 comparison tolerance has been changed.
 
 
-## Further unspecified factory boundaries
+## Further oracle observations
 
-- S19. For `withSize(_:)` and `UIFont.init(descriptor:size:)`, are zero,
-  negative, NaN and signed infinite sizes treated like the system or
-  named factories, or do they preserve the original descriptor size or
-  terminate the process? Independent public probes use a weighted system
-  font, a preferred headline font and a registered BIZ UDGothic font as
-  the original. Each records the seven metrics, classifying nonfinite
-  outputs as strings, with one boundary call per probe. The descriptor
-  size-zero result can be compared with S9. Separate weighted system
-  factory probes at 17 and 28 points test raw weights of NaN and both
-  signs of infinity, distinguishing defaulting, endpoint selection and
-  other metric results. Each of these inputs could terminate the oracle
-  process. Its outcome must be observed before inferring a precondition.
+- S19. The `system_resize_*`, `preferred_resize_*`, `named_resize_*`,
+  and corresponding `*_descriptor_size_*` boundary probes record the
+  same rule for their original weighted system, preferred headline,
+  and named BIZ fonts. A size above zero takes precedence, including
+  positive infinity. Zero, negative values, negative infinity and NaN
+  retain the original point size and metrics. With positive infinity,
+  ascent, descent, line height and cap height are infinite and x-height
+  is NaN. Leading is NaN for the named and plain system fonts and
+  infinite for the preferred headline with positive original leading.
+  No recorded call terminated the oracle.
+- S20. The `weighted_factory_weight_*` and
+  `weighted_factory_large_weight_*` records at 17 and 28 points show
+  the same metrics as the low-weight endpoint for NaN and negative
+  infinity, and the high-weight endpoint for positive infinity.
+  The custom-weight observations of S16 also show endpoint saturation
+  outside the named range. The implementation clamps factory weights
+  to that range before resolving the replacement face and metrics.
+  The remaining exact optical-size rule is the same unresolved S16
+  behavior for these nonfinite inputs once normalized.

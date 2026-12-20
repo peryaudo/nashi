@@ -32,7 +32,6 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
                   weight: face.subfamily.lowercased() == "bold" ? .bold : .regular, face: face, isSystem: false)
     }
     public convenience init(descriptor: UIFontDescriptor, size pointSize: CGFloat) {
-        precondition(pointSize.isFinite && pointSize >= 0)
         let font = descriptor.font
         self.init(size: pointSize > 0 ? pointSize : font.pointSize,
                   weight: font.weight, face: font.face, isSystem: font.isSystem, style: font.style, boldFactory: font.boldFactory)
@@ -61,9 +60,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open class func boldSystemFont(ofSize fontSize: CGFloat) -> UIFont { system(size: fontSize >= 0 ? fontSize : 12, weight: .semibold, boldFactory: true) }
 
     internal static func system(size: CGFloat, weight: Weight, style: TextStyle? = nil, boldFactory: Bool = false) -> UIFont {
-        precondition(weight.rawValue.isFinite)
-        let face = weight >= .semibold ? systemBoldFace : systemRegularFace
-        return UIFont(size: size, weight: weight, face: face, isSystem: true, style: style, boldFactory: boldFactory)
+        let effectiveWeight = weight.clampedToSystemRange
+        let face = effectiveWeight >= .semibold ? systemBoldFace : systemRegularFace
+        return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, style: style, boldFactory: boldFactory)
     }
     private static let systemRegularFace = installedFace(variant: "Regular")
     private static let systemBoldFace = installedFace(variant: "Bold")
@@ -96,8 +95,8 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)")
     }
     open func withSize(_ fontSize: CGFloat) -> UIFont {
-        precondition(fontSize.isFinite && fontSize > 0)
-        return UIFont(size: fontSize, weight: weight, face: face, isSystem: isSystem, style: style, boldFactory: boldFactory)
+        return UIFont(size: fontSize > 0 ? fontSize : pointSize, weight: weight,
+                      face: face, isSystem: isSystem, style: style, boldFactory: boldFactory)
     }
 
     open class var familyNames: [String] { nashiUnimplemented("UIFont.familyNames") }
@@ -231,6 +230,13 @@ extension UIFont {
         public static var bold: UIFont.Weight { Weight(CGFloat(Float(0.4))) }
         public static var heavy: UIFont.Weight { Weight(CGFloat(Float(0.56))) }
         public static var black: UIFont.Weight { Weight(CGFloat(Float(0.62))) }
+        // The system factory saturates weights outside its supported range.
+        internal var clampedToSystemRange: Weight {
+            if rawValue.isNaN || self < .ultraLight { return .ultraLight }
+            if self > .black { return .black }
+            return self
+        }
+
         internal var xUnitsAtDefaultSize: CGFloat {
             let metrics: [(Weight, CGFloat)] = [
                 (.ultraLight, 1076), (.thin, 1077), (.light, 1077),

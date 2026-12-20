@@ -47,11 +47,12 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 
 ## Public judge results
 
-The Nashi-target judge reports 207/269 PASS and 62 FAIL. The two
+The Nashi-target judge reports 240/305 PASS and 65 FAIL. The two
 missing-type compile probes above remain the known gaps. Every named-font
 metric, lookup, descriptor, equality, resize, measurement and factory
 boundary probe passes. The system and bold factory boundary probes and
-unknown-style fallback probes pass.
+unknown-style fallback probes pass. All 30 new resize and descriptor-size
+boundary probes and the three nonfinite-weight probes at 17 points pass.
 
 The width distinctions in these six probes cannot be reproduced by the
 two physical faces of Liberation Sans. A planner decision is needed
@@ -92,7 +93,15 @@ suffixes for the stated prefix):
 | `system_xheight_resize_thin_from_` | `large`, `small` |
 | `system_xheight_resize_ultraLight_from_` | `large`, `small` |
 
-The remaining optical probe is `system_xheight_resize_custom`.
+The remaining expanded optical probe is `system_xheight_resize_custom`.
+
+The three new nonfinite-weight probes at 28 points also fail only at
+x-height, reflecting the same optical-size dependency after normalization
+of the weight:
+
+- `weighted_factory_large_weight_infinity`: expected 15.093750, got 15.367188.
+- `weighted_factory_large_weight_nan`: expected 14.218750, got 14.710938.
+- `weighted_factory_large_weight_negative_infinity`: expected 14.218750, got 14.710938.
 
 See [SystemFont](SystemFont.md) for the 12 shaped measurements outside
 the system-font allowance.
