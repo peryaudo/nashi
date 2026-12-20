@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/localizedStandardContains_empty_needle",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fe8f6852db4f20fd04aa130b14fed6ffc8341fb009dd846844c8c8923ee2c4c"
+}

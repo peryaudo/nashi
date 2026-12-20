@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/localizedStandardContains_case_match",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c782ee6ee270094f82988219ecc0590866e1573ba77f2f8030f02a6b2b252bea"
+}

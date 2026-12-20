@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/localizedStandardContains_empty_receiver",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bdadb411142a7e6e56aea305ac5862dd7050c99d216a7e5db82d84538ef2006"
+}

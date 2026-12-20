@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/localizedStandardContains_no_match",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "498210636b075bfcab9bffa36372f41eb23283b4b7ebb486e8ad8a093cf898a1"
+}
