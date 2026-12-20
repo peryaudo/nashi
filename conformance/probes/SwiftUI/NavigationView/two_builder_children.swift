@@ -77,7 +77,7 @@ private struct Item: View {
     var body: some View {
         journal.counts["item", default: 0] += 1
         journal.changeItem = { enlarged.toggle() }
-        return Color.blue.frame(width: width + (enlarged ? 10 : 0), height: height)
+        return Color(UIColor.blue).frame(width: width + (enlarged ? 10 : 0), height: height)
             .background { Marker(name: "item") }
             .onPreferenceChange(Frames.self) { readings in
                 for reading in readings { journal.local[reading.name] = reading.frame }
