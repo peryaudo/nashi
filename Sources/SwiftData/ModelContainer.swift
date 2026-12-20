@@ -175,6 +175,7 @@ public class ModelContainer: Equatable, @unchecked Sendable {
         }
         self.schema = givenSchema
         self.configurations = Set(configurations)
+        self.migrationPlan = migrationPlan
     }
 
     public convenience init(for givenSchema: Schema, configurations: [any DataStoreConfiguration]) throws {
@@ -220,9 +221,7 @@ public class ModelContainer: Equatable, @unchecked Sendable {
 
     public private(set) var schema: Schema = Schema()
 
-    public var migrationPlan: (any SchemaMigrationPlan.Type)? {
-        nil
-    }
+    public let migrationPlan: (any SchemaMigrationPlan.Type)?
 
     public func deleteAllData() {
         nashiUnimplemented("ModelContainer.deleteAllData()")

@@ -352,6 +352,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         public var minimumModelCount: Int? = 0
 
         public var isUnique: Bool {
+            // Relationships without options report false (docs/spec/SwiftData/Store.md, U3).
             false
         }
 
@@ -544,10 +545,12 @@ extension SchemaProperty {
     }
 
     public var isRelationship: Bool {
+        // Even relationship metadata reports false (docs/spec/SwiftData/Store.md, U3).
         false
     }
 
     public var isTransient: Bool {
+        // Transients are excluded from stored metadata (docs/spec/SwiftData/Store.md, U3).
         false
     }
 }

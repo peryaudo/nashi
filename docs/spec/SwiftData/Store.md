@@ -372,7 +372,8 @@ with positive limits (including the nearest offset of one).
 - U3: `entity_metadata` records that transients are excluded, optional
   attributes and to-one relationships are optional, and uniqueness is listed
   for the unique attribute. Stored property records follow declaration order
-  in this case. Both relationship properties report isRelationship false despite appearing in relationships. To-one counts
+  in this case. All listed properties report `isTransient` false. Both relationship
+  properties report `isUnique` and `isRelationship` false despite appearing in relationships. To-one counts
   are nil, and the to-many counts are zero.
 - U4: `configuration_values` records default name "default", preserves an
   empty supplied name, leaves schema nil and uses /dev/null in memory.
