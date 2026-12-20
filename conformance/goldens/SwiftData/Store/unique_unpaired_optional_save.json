@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/unique_unpaired_optional_save",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1560
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedOwnerCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edd1eb0708e85345b2106cfba56101f7e64807b03524ce3b2f63bb3d75f6b209"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftData/Store/unique_unpaired_optional_held_reference",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1560
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heldPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldIdentity",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "heldIdentifier",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedOwnerCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc9022182d22a4891b3ba0ba72f8be9a8ac2283f7507a4bc78529b4dc97a6a08"
+}
