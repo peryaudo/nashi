@@ -10491,90 +10491,6 @@
       "note": "The member has no page under Font.Weight; the page is that of the Hashable requirement. Availability is that of the entry Font.Weight:Hashable."
     },
     {
-      "name": "ForEach.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: ForEach<Data, ID, Content>.Body { get }",
-      "where": "Data : RandomAccessCollection, ID : Hashable, Content : View",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_ForEach_body",
-      "note": "The member has no page under ForEach; the page is that of the View requirement. Availability and condition are those of the entry ForEach:View."
-    },
-    {
-      "name": "Group.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Group<Content>.Body { get }",
-      "where": "Content : View",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Group_body_View",
-      "note": "The member has no page under Group; the page is that of the View requirement. Availability and condition are those of the entry Group:View."
-    },
-    {
-      "name": "Group.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Group<Content>.Body { get }",
-      "where": "Content : Scene",
-      "requirementOf": "Scene",
-      "availability": {
-        "iOS": "14.0",
-        "iPadOS": "14.0",
-        "macCatalyst": "14.0",
-        "macOS": "11.0",
-        "tvOS": "14.0",
-        "visionOS": "1.0",
-        "watchOS": "7.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/scene/body-swift.property",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Group_body_Scene",
-      "note": "The member has no page under Group; the page is that of the Scene requirement. The condition is that of the entry Group:Scene; the availability is that of the requirement, which is later than the type."
-    },
-    {
-      "name": "Group.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Group<Content>.Body { get }",
-      "where": "Content : ToolbarContent",
-      "requirementOf": "ToolbarContent",
-      "availability": {
-        "iOS": "14.0",
-        "iPadOS": "14.0",
-        "macCatalyst": "14.0",
-        "macOS": "11.0",
-        "tvOS": "14.0",
-        "visionOS": "1.0",
-        "watchOS": "7.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontent/body-swift.property",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Group_body_ToolbarContent",
-      "note": "The member has no page under Group; the page is that of the ToolbarContent requirement. The condition is that of the entry Group:ToolbarContent; the availability is that of the requirement, which is later than the type."
-    },
-    {
       "name": "HorizontalAlignment.==(_:_:)",
       "kind": "operator",
       "declaration": "static func == (lhs: HorizontalAlignment, rhs: HorizontalAlignment) -> Bool",
@@ -11151,27 +11067,6 @@
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Never_body",
       "note": "The member has no page under Never; the page is that of the View requirement. Availability is that of the entry Never:View."
-    },
-    {
-      "name": "Optional.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Optional<Wrapped>.Body { get }",
-      "where": "Wrapped : View",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Optional_body",
-      "note": "The member has no page under Optional; the page is that of the View requirement. Availability and condition are those of the entry Optional:View."
     }
   ]
 }

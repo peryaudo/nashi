@@ -117,6 +117,10 @@ file for the diagnostics and the entries removed. The repaired probes for those 
 the protocol requirement generically, and do not establish a public concrete getter. Other
 rejected body probes now discard the result within the unused closure to avoid ambiguities
 in the spelling of associated types and compiler failures involving opaque result conversions.
+The second oracle run also rejected the direct getter for `ForEach`, `Optional` and all three
+`Group` conformances with no matching property, after removing the ambiguous result annotation.
+Their five entries were removed and the probes repaired to use the respective protocol requirements.
+The remaining inventory has 49 entries for 49 distinct witnesses, subject to oracle goldens.
 
 The public probes use separate metatype observations for U1, including each conditional `Group`
 conformance, and for U3. U4 records the reflected body type names together for the three supplied

@@ -15,6 +15,14 @@ member pages. The corresponding inventory entries were removed. Repaired compile
 check access through the documented protocol requirement, which does not establish a public
 concrete witness.
 
+The second oracle run (001797751819213-11896152) rejected `ForEach.body`, `Optional.body`
+and all three conditional `Group.body` entries. The first run found ambiguous `Body` names;
+the second found no exact match for the getter under the documented View, Scene or ToolbarContent
+constraints. Its candidates belonged to other conditional conformances. Those five entries were
+removed as well. The repaired probes test access through the respective documented protocol
+requirements. Neither oracle run established an accessible concrete witness for those constraints,
+and the isolation of the concrete getter cannot be established by direct access.
+
 `Color.body` likewise has no member page. The direct access resolved to the ShapeStyle
 default with result `_ShapeView<Rectangle, Color>`, while the compiler reported `Color.Body`
 as `Never`. The entry was removed because that default is not the View witness.
