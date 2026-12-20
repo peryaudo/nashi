@@ -42,6 +42,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var establishedSafeAreaInsets: UIEdgeInsets = .zero
     private var geometricSafeAreaInsets: UIEdgeInsets = .zero
     private var rootSafeArea: (size: CGSize, insets: UIEdgeInsets)?
+    private var retainedSafeAreaFrame: CGRect?
     private struct ScrollInsetGeometry: Equatable {
         var scroll: ObjectIdentifier
         var rect: CGRect
@@ -107,6 +108,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             precondition(newValue.size.width.isFinite && newValue.size.height.isFinite)
             let previousSize = layer.bounds.size
             layer.frame = newValue
+            retainedSafeAreaFrame = nil
             let sizeChanged = previousSize != layer.bounds.size
             retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
             if sizeChanged { setNeedsLayout() }
@@ -119,45 +121,50 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let previous = layer.bounds
             layer.bounds = newValue
             if previous != layer.bounds {
+                retainedSafeAreaFrame = nil
                 retainSafeAreaInsets(viewportSizeChanged: previous.size != layer.bounds.size)
                 setNeedsLayout()
-            } else {
-                retainSafeAreaInsets()
             }
-            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var center: CGPoint {
         get { layer.position }
         set {
             layer.position = newValue
+            retainedSafeAreaFrame = nil
             retainSafeAreaInsets()
-            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var transform: CGAffineTransform {
         get { layer.affineTransform() }
         set {
+            retainSafeAreaFrame()
             layer.setAffineTransform(newValue)
-            retainSafeAreaInsets()
-            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
+            if retainedSafeAreaFrame == nil { retainSafeAreaInsets() }
         }
     }
     open var transform3D: CATransform3D {
         get { layer.transform }
         set {
             layer.transform = newValue
-            retainSafeAreaInsets()
-            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
+            retainedSafeAreaFrame = nil
+            setNeedsLayout()
+            if self is UIScrollView || enclosingScrollView != nil { retainSafeAreaInsets() }
         }
     }
     open var anchorPoint: CGPoint {
         get { layer.anchorPoint }
         set {
+            retainSafeAreaFrame()
             layer.anchorPoint = newValue
-            retainSafeAreaInsets()
-            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
+            if retainedSafeAreaFrame == nil { retainSafeAreaInsets() }
         }
+    }
+    // I8: affine transform and anchor changes on an attached view retain its safe-area geometry.
+    private func retainSafeAreaFrame() {
+        guard window != nil, let parent = superview, retainedSafeAreaFrame == nil,
+              !(self is UIScrollView), enclosingScrollView == nil else { return }
+        retainedSafeAreaFrame = convert(bounds, to: parent)
     }
     open var clipsToBounds: Bool {
         get { layer.masksToBounds }
@@ -199,7 +206,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func tintColorDidChange() {}
     open var window: UIWindow? { attachedWindow }
     private func updateWindow(_ newWindow: UIWindow?) {
-        if attachedWindow !== newWindow { rootSafeArea = nil }
+        if attachedWindow !== newWindow {
+            rootSafeArea = nil
+            retainedSafeAreaFrame = nil
+        }
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
         establishedScrollInsetGeometry = nil
@@ -275,7 +285,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             } else {
                 // The pinned screen's inset, limited by the host's excluded regions.
                 let screenFrame = host.screen.bounds
-                let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+                let rect: CGRect
+                if self === host {
+                    rect = host.frame
+                } else if let retainedSafeAreaFrame, let parent = superview {
+                    rect = parent.convert(retainedSafeAreaFrame, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+                } else {
+                    rect = convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+                }
                 changed = establishInsets(for: rect, in: screenFrame,
                     excluded: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0),
                     indicatorTopExclusion: 62, indicatorBottomExclusion: 62)
@@ -331,6 +348,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         oldParent?.cachedSubviews = nil
         cachedSubviews = nil
         if moved {
+            view.retainedSafeAreaFrame = nil
             view.updateWindow(newWindow)
             view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
@@ -516,7 +534,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
            parent.safeAreaInsets != parent.geometricSafeAreaInsets {
             let safe = parent.safeAreaInsets
             let base = parent.geometricSafeAreaInsets
-            let rect = convert(bounds, to: parent)
+            let rect = retainedSafeAreaFrame ?? convert(bounds, to: parent)
             func projected(_ inset: CGFloat, distance: CGFloat) -> CGFloat {
                 max(0, min(inset, inset - distance))
             }
@@ -552,8 +570,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         setSafeArea(insets)
         return establishedSafeAreaInsets != previous
     }
-    internal func refreshSafeArea() {
-        refreshRetainedSafeAreaInsets()
+    internal func refreshSafeArea(includingDescendants: Bool = true) {
+        guard enclosingScrollView == nil else { return }
+        retainSafeAreaInsets()
+        if includingDescendants {
+            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
+        }
     }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
