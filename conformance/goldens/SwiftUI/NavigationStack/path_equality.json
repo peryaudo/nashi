@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationStack/path_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ef0687bf729abbd6fe23d9d92cf6a24d0dc0e9cb8e84e21d02d0eccf3ab0643"
+}

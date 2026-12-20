@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/NavigationStack/path_initial_counts",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": [0, 0, 3]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6c3b8f5d1df366a423f07eb8c620eb726444db7b5a745748f5abef9ab76a692"
+}

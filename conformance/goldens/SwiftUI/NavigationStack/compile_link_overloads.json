@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationStack/compile_link_overloads",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb9a14b81001e019ab2f84d8821b2041b73d1e388fda99f8f8fa5b284720f859"
+}

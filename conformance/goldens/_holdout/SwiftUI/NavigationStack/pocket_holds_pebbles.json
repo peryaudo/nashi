@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/NavigationStack/pocket_holds_pebbles",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d3e4a81b1cc50776d0ec86836c7dde8ad21deb3fe63144921f5a4dc4b22ca48"
+}

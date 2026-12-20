@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/NavigationStack/path_append_remove",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 3, 2, 0]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8529471b677975b2f685f85b73eed526c6cc5b4646b9de45e94201d814b49893"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationStack/path_remove_negative",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ebe43c1c5613c2f75ce723964283ff868191b9840e46879a177aaad336818a2"
+}

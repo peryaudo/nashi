@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/NavigationStack/path_copy",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8e998dc8355c8880ce7e760fc8445c3851f265012de2108a7e29b8cac2d2654"
+}

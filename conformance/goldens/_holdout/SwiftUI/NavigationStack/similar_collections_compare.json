@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationStack/similar_collections_compare",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40662191d1138f835ce3ea1072a2a14d2f5f639fd75145a8aedebb5529aac4b0"
+}
