@@ -47,6 +47,14 @@ permits these signature differences:
   `appendInterpolation(_:specifier:)` omit the `_FormatSpecifiable` constraint.
   The oracle `compile_StringInterpolation_numeric_constraint` records successful
   compilation for `Int`, `Double` and `Float`; it records no reflected type name.
+- `Shape.body` uses a nonisolated opaque view result instead of the undocumented
+  `_ShapeView<Self, ForegroundStyle>`. The oracle witness
+  `SwiftUI/WitnessInventory/default_shape_type_names` records
+  `_ShapeView<Rectangle, ForegroundStyle>`, `_ShapeView<RoundedRectangle, ForegroundStyle>`,
+  `_ShapeView<Path, ForegroundStyle>`, and
+  `_ShapeView<WitnessInventoryDefaultShape, ForegroundStyle>`. The target uses
+  `EmptyView` as the opaque result's underlying type until the shape area implements
+  this signature, so that reflected-name probe fails.
 
 The probes and their goldens are retained. The remaining coverage of these
 signatures and conformances belongs to the owning areas when they implement them.
@@ -80,6 +88,14 @@ other inventoried explicit witnesses remain declared with trapping bodies.
 two titled `Picker` initializers require `Text` to conform to `View`. Those
 initializers cannot be declared with their documented constraints until the
 corresponding conformances are available.
+
+The refreshed first-app report counts 247 of 252 SwiftUI reference rows declared
+and 152 with passing compile evidence. Its five remaining rows are accounted
+for by these gaps. `.modelContainer(_:)` and `StrokeStyle.init(lineWidth:)`
+rows await the missing signature dependencies described above.
+`List.init(_:id:)` and the partially declared `List.init()` row await the
+`ForEach` conformance. `SwiftUI.Picker.init(_:selection:)` awaits the
+`Text` conformance.
 
 The following additional probes fail because they require the omitted
 conformances directly or use them through generic constraints and dependent

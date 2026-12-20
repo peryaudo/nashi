@@ -8,6 +8,12 @@ import Foundation
 import CoreGraphics
 internal import NashiRuntime
 
+// Give an opaque declaration a concrete result type while retaining its trap.
+private func nashiUnimplemented<Result>(_ api: String, returning: Result.Type,
+                                        file: String = #fileID, line: UInt = #line) -> Result {
+    NashiRuntime.nashiUnimplemented(api, file: file, line: line)
+}
+
 @MainActor public struct Preview: Sendable {
     public enum ViewTraits {}
 }
@@ -61,7 +67,7 @@ public protocol Animatable {}
 
 public nonisolated struct Button<Label>: View where Label : View {
     @preconcurrency public nonisolated init(action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Label) { nashiUnimplemented("Button.init(action:label:)") }
-    public var body: Never { return nashiUnimplemented("Button.body") }
+    public var body: some View { return nashiUnimplemented("Button.body", returning: EmptyView.self) }
 }
 
 public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
@@ -252,7 +258,7 @@ public enum LayoutDirection: CaseIterable, Equatable, Hashable, Sendable {
 
 public nonisolated struct List<SelectionValue, Content>: View where SelectionValue : Hashable, Content : View {
     public nonisolated init(@ViewBuilder content: () -> Content) where SelectionValue == Never { nashiUnimplemented("List.init(content:)") }
-    public var body: Never { return nashiUnimplemented("List.body") }
+    public nonisolated var body: some View { return nashiUnimplemented("List.body", returning: EmptyView.self) }
 }
 
 public protocol ListStyle {}
@@ -277,7 +283,7 @@ public nonisolated struct NavigationLink<Label, Destination>: View where Label :
     public nonisolated init(destination: Destination, @ViewBuilder label: () -> Label) { nashiUnimplemented("NavigationLink.init(destination:label:)") }
     public nonisolated init<P>(value: P?, @ViewBuilder label: () -> Label) where P : Decodable, P : Encodable, P : Hashable, Destination == Never { nashiUnimplemented("NavigationLink.init(value:label:)") }
     public nonisolated init<P>(value: P?, @ViewBuilder label: () -> Label) where P : Hashable, Destination == Never { nashiUnimplemented("NavigationLink.init(value:label:)") }
-    public var body: Never { return nashiUnimplemented("NavigationLink.body") }
+    public var body: some View { return nashiUnimplemented("NavigationLink.body", returning: EmptyView.self) }
 }
 
 public struct NavigationPath: Equatable {
@@ -290,7 +296,7 @@ public struct NavigationPath: Equatable {
 public nonisolated struct NavigationStack<Data, Root>: View where Root : View {
     public nonisolated init(@ViewBuilder root: () -> Root) where Data == NavigationPath { nashiUnimplemented("NavigationStack.init(root:)") }
     public nonisolated init(path: Binding<NavigationPath>, @ViewBuilder root: () -> Root) where Data == NavigationPath { nashiUnimplemented("NavigationStack.init(path:root:)") }
-    public var body: Never { return nashiUnimplemented("NavigationStack.body") }
+    public var body: some View { return nashiUnimplemented("NavigationStack.body", returning: EmptyView.self) }
 }
 
 public protocol NavigationViewStyle {}
@@ -302,7 +308,7 @@ public protocol NavigationViewStyle {}
     public init(_ rect: CGRect) { nashiUnimplemented("Path.init(_:)") }
     public mutating func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) { nashiUnimplemented("Path.addRect(_:transform:)") }
     public mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous, transform: CGAffineTransform = .identity) { nashiUnimplemented("Path.addRoundedRect(in:cornerSize:style:transform:)") }
-    public var body: Never { return nashiUnimplemented("Path.body") }
+    public nonisolated var body: EmptyView { return nashiUnimplemented("Path.body", returning: EmptyView.self) }
     public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("Path.path(in:)") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Path.==") }
     public nonisolated var description: String { nashiUnimplemented("Path.description") }
@@ -310,7 +316,7 @@ public protocol NavigationViewStyle {}
 }
 
 public nonisolated struct Picker<Label, SelectionValue, Content>: View where Label : View, SelectionValue : Hashable, Content : View {
-    public var body: Never { return nashiUnimplemented("Picker.body") }
+    public var body: some View { return nashiUnimplemented("Picker.body", returning: EmptyView.self) }
 }
 
 public protocol PickerStyle {}
@@ -328,16 +334,16 @@ public protocol PreferenceKey {
 
 public nonisolated struct ProgressView<Label, CurrentValueLabel>: View where Label : View, CurrentValueLabel : View {
     public nonisolated init() where Label == EmptyView, CurrentValueLabel == EmptyView { nashiUnimplemented("ProgressView.init()") }
-    public var body: Never { return nashiUnimplemented("ProgressView.body") }
+    public var body: some View { return nashiUnimplemented("ProgressView.body", returning: EmptyView.self) }
 }
 
 @MainActor @preconcurrency public protocol ProgressViewStyle {}
 
 @frozen public nonisolated struct Rectangle: BitwiseCopyable, InsettableShape, Sendable {
     public init() { nashiUnimplemented("Rectangle.init()") }
-    public var body: Never { return nashiUnimplemented("Rectangle.body") }
+    public nonisolated var body: EmptyView { return nashiUnimplemented("Rectangle.body", returning: EmptyView.self) }
     public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("Rectangle.path(in:)") }
-    public nonisolated func inset(by amount: CGFloat) -> Self { nashiUnimplemented("Rectangle.inset(by:)") }
+    public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { return nashiUnimplemented("Rectangle.inset(by:)", returning: RoundedRectangle.self) }
 }
 
 public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
@@ -347,9 +353,9 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
 
 @frozen public nonisolated struct RoundedRectangle: InsettableShape, Sendable {
     public init(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) { nashiUnimplemented("RoundedRectangle.init(cornerRadius:style:)") }
-    public var body: Never { return nashiUnimplemented("RoundedRectangle.body") }
+    public nonisolated var body: EmptyView { return nashiUnimplemented("RoundedRectangle.body", returning: EmptyView.self) }
     public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("RoundedRectangle.path(in:)") }
-    public nonisolated func inset(by amount: CGFloat) -> Self { nashiUnimplemented("RoundedRectangle.inset(by:)") }
+    public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { return nashiUnimplemented("RoundedRectangle.inset(by:)", returning: Rectangle.self) }
 }
 
 @frozen public struct SafeAreaRegions: BitwiseCopyable, Equatable, Sendable, OptionSet {
@@ -391,7 +397,7 @@ public protocol ShapeStyle : Sendable {}
 
 public nonisolated struct Slider<Label, ValueLabel>: View where Label : View, ValueLabel : View {
     public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { nashiUnimplemented("Slider.init(value:in:step:onEditingChanged:)") }
-    public var body: Never { return nashiUnimplemented("Slider.body") }
+    public var body: some View { return nashiUnimplemented("Slider.body", returning: EmptyView.self) }
 }
 
 @frozen public nonisolated struct Spacer: BitwiseCopyable, Sendable {
@@ -431,7 +437,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 
 public nonisolated struct Toggle<Label>: View where Label : View {
     public nonisolated init(isOn: Binding<Bool>, @ViewBuilder label: () -> Label) { nashiUnimplemented("Toggle.init(isOn:label:)") }
-    public var body: Never { return nashiUnimplemented("Toggle.body") }
+    public var body: some View { return nashiUnimplemented("Toggle.body", returning: EmptyView.self) }
 }
 
 @MainActor @preconcurrency public protocol ToolbarContent {
@@ -503,7 +509,7 @@ public extension ViewModifier where Body == Never {
 public nonisolated struct WindowGroup<Content>: Scene where Content : View {
     @_disfavoredOverload public nonisolated init(@ViewBuilder content: () -> Content) { nashiUnimplemented("WindowGroup.init(content:)") }
     public nonisolated init(@ViewBuilder makeContent: @escaping () -> Content) { nashiUnimplemented("WindowGroup.init(makeContent:)") }
-    public var body: Never { return nashiUnimplemented("WindowGroup.body") }
+    public var body: some Scene { return nashiUnimplemented("WindowGroup.body", returning: WindowGroup<EmptyView>.self) }
 }
 
 @frozen public nonisolated struct ZStack<Content> where Content : View {
@@ -563,7 +569,7 @@ public extension App { static func main() { nashiUnimplemented("App.main()") } }
 public extension DynamicProperty { mutating func update() { nashiUnimplemented("DynamicProperty.update()") } }
 
 public extension Shape {
-    var body: Never { return nashiUnimplemented("Shape.body") }
+    nonisolated var body: some View { return nashiUnimplemented("Shape.body", returning: EmptyView.self) }
     nonisolated func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle { nashiUnimplemented("Shape.fill(_:style:)") }
     nonisolated func stroke<S>(_ content: S, style: StrokeStyle) -> some View where S : ShapeStyle { nashiUnimplemented("Shape.stroke(_:style:)") }
 }

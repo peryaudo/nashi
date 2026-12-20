@@ -160,3 +160,35 @@ These belong to the areas that implement the types:
 - the elements of `path(in:)` for `Rectangle`, `RoundedRectangle` and `Path`, also for an empty and a negative rectangle;
 - the geometry after `inset(by:)`, also for an amount over half the side and for a negative one;
 - what reading `body` of a type whose `Body` is `Never` does.
+
+## Oracle observations used by the declaration implementation
+
+The `body_kind_<Type>` goldens answer U1 with `isNever: false` for `Button`,
+`List`, `NavigationLink`, `NavigationStack`, `Path`, `Picker`, `ProgressView`,
+`Rectangle`, `RoundedRectangle`, `Slider`, `Toggle`, `WindowGroup`, and the
+`Shape` default. The remaining type witnesses record `isNever: true`, including
+`body_kind_Group_View`, `body_kind_Group_Scene`, and
+`body_kind_Group_ToolbarContent`. The declaration implementation uses opaque
+view or scene results for the inventoried non-Never witnesses, except the
+three concrete shape getters. Those getters use `EmptyView` directly because
+the target compiler crashed compiling their direct getter probes with opaque
+results. It does not
+declare the conformances whose concrete witnesses were rejected and removed.
+
+The U2 `compile_nonisolated_*` goldens record compilation success, which alone
+does not distinguish main-actor warnings from truly nonisolated access.
+
+The U3 `inset_kind_Rectangle` and `inset_kind_RoundedRectangle` goldens both
+record `sameType: false`. Their target declarations use opaque `InsettableShape`
+results. The concrete types of the opaque bodies and inset results are not
+established by these boolean comparisons. The corresponding owning areas need
+metatype observations of `Button<EmptyView>.Body` and the other non-Never
+specializations in the U1 witnesses, and of `Rectangle.InsetShape` and
+`RoundedRectangle.InsetShape`, before implementing their returned values.
+
+For U4, `default_shape_type_names` records `_ShapeView<Rectangle, ForegroundStyle>`,
+`_ShapeView<RoundedRectangle, ForegroundStyle>`, `_ShapeView<Path, ForegroundStyle>`,
+and `_ShapeView<WitnessInventoryDefaultShape, ForegroundStyle>`. The target
+cannot expose this undocumented result type. The shape witnesses use
+`EmptyView` and the default getter has an opaque view result. Every getter
+traps. The target judge reports `EmptyView` for all four reflected names.

@@ -135,6 +135,7 @@ CoreGraphics/CGImage
 UserNotifications/FirstAppInventory
 SwiftUI/FirstAppInventory
 SwiftUI/SignatureTypesInventory
+SwiftUI/WitnessInventory
 
 SwiftData/FirstAppInventory
 UIKit/FirstAppInventory
