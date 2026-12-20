@@ -32,7 +32,7 @@ The memo's section "Not probed: actions under a tap" says what is documented of 
 - `CircularProgressViewStyle.init(tint:)` (declared) and `View.tint(_:)`.
 - `Image` from a `CGImage` or from drawing instructions; `renderingMode`, `interpolation`, `antialiased`, `allowedDynamicRange`, and the symbol and widget modifiers with their types; `Transferable`.
 - `TapGesture`, `gesture(_:including:)` and the other gestures; `onTapGesture(count:coordinateSpace:perform:)`; `contentShape(_:eoFill:)` (declared).
-- `View.disabled(_:)` (declared) and the environment value `isEnabled`: a button on the target is always enabled.
+- See [Appearance](Appearance.md) for `disabled(_:)` and `isEnabled`.
 - `aspectRatio(_:contentMode:)` for a `CGSize`, `scaledToFit()`, `scaledToFill()`; see [Layout](Layout.md).
 
 The entries of `Button`, `Image`, `ProgressView` and `ProgressViewStyle` are under `SwiftUI/<Type>`, which are not target areas, with `membersTranscribed` false. What is missing stays so until these areas are queued.

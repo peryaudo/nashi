@@ -10,8 +10,9 @@ https://developer.apple.com/documentation/swiftui.
 - The timing of animations and every state between the old and the new one. The target gives the final state at once, whatever the curve, the duration and the delay of the animation; the oracle is compared at rest only.
   With it: calls of `body` per frame for a view that conforms to `Animatable`, calls of a `GeometryReader`'s closure and of `onPreferenceChange` during an animation, the moment of `onDisappear` after an animated
   removal, and what a second change does to a running animation.
+- Opacity applies to the existing drawn layers individually; compositing overlapping translucent layers as a single group is not covered by a pixel observation.
 - The pixels of a blur. Drawing a visible blur of nonzero radius traps on the target; see [Controls](Controls.md).
-- The mirroring that `flipsForRightToLeftLayoutDirection(true)` asks for where the direction is right to left: the pixels, and the global frames of children inside the mirrored view (L3 of the memo).
+- The mirroring that `flipsForRightToLeftLayoutDirection(true)` asks for where the direction is right to left: the pixels, and the fractional global frame changes inside the mirrored view (L3 of the memo). `flips_right_to_left` records the inner front and child origins shifted by 1/6 point with flipping on, whereas the target retains the original origins.
 
 ## Not verified against the oracle
 
@@ -20,8 +21,7 @@ offset view takes a tap, and whether a view at opacity 0 or below an overlay tak
 
 ## Not named by the goal
 
-- `overlay(alignment:content:)`, `overlay(_:ignoresSafeAreaEdges:)` and `overlay(_:in:fillStyle:)`. If the oracle's compiler takes the form for a style in `overlay(Color.red)` (O6 of the memo), the target's differs
-  in the drawing at the edge of the safe area.
+- `overlay(alignment:content:)`, `overlay(_:ignoresSafeAreaEdges:)` and `overlay(_:in:fillStyle:)`. The oracle records distinct result types in `overlay_overload` for the implicit and explicit alignment forms. The target currently declares only the view overload, so the types agree and safe-area style drawing is absent.
 - `background(ignoresSafeAreaEdges:)` without a style, `background(_:in:fillStyle:)`, `containerShape(_:)`, and styles other than a color, such as `Material` and the hierarchical ones.
 - `animation(_:value:)`, `animation(_:body:)`, and `animation(_:)` for a view that conforms to `Equatable`, which is from iOS 15.0 and not deprecated. On the target such a view takes the deprecated form.
 - `Binding.animation(_:)`, `ViewModifier.animation(_:)`, `transition(_:)`, `contentTransition(_:)`, `matchedGeometryEffect`, `geometryGroup()`.
@@ -33,7 +33,41 @@ The entries of `View`, `EnvironmentValues`, `Animation` and `Transaction` are un
 
 ## Beyond the bound of the item
 
-These get at most the probes that the first review round holds, and those may fail on the target with their goldens unchanged. None is recorded yet.
+These get at most the probes that the first review round holds, and those may fail on the target with their goldens unchanged. These inputs have no public observation.
 
 - Feedback that does not come to rest: an offset or an overlay that follows its own measured frame, and `repeatForever`.
 - Non-finite and degenerate input: an opacity below 0, above 1 or NaN; an offset, a delay or a duration that is negative, infinite or NaN.
+
+## Public judge
+
+The public run reported 23/52 PASS. The following probes could not compile because the target lacks `Color.blue` and/or `Color.green`; the oracle records their mounted views and events, while the target gives a build error. The probe author can substitute `Color(UIColor.blue)` and `Color(UIColor.green)`. `overlay_overload` instead reports a compiler diagnostic for its type-comparison expression.
+
+- `animation_delayed_update`
+- `animation_linear_update`
+- `animation_nil_update`
+- `animation_plain_update`
+- `background_safe_area_edges`
+- `background_style_update`
+- `blur_update`
+- `disabled_controls`
+- `disabled_update`
+- `offset_update`
+- `opacity_update`
+- `opacity_zero_input`
+- `overlay_flexible`
+- `overlay_group_base`
+- `overlay_large_alignments`
+- `overlay_optional`
+- `overlay_overload`
+- `overlay_padding_order`
+- `overlay_preference_order`
+- `overlay_small_alignments`
+- `overlay_update`
+- `with_animation_appear`
+- `with_animation_consecutive`
+- `with_animation_delayed`
+- `with_animation_insert`
+- `with_animation_linear`
+- `with_animation_nested`
+- `with_animation_nil`
+- `with_animation_throw`

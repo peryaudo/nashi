@@ -158,3 +158,4 @@ SwiftUI/Text
 SwiftUI/SystemFont
 SwiftData/Query
 SwiftUI/Controls
+SwiftUI/Appearance

@@ -17,7 +17,7 @@ declaration on the target. "Declared" here means that it traps when used.
 ## Not named by the goal
 
 - `Divider` (declared). Its entry is in this area because the area owns the type.
-- `View.overlay(_:alignment:)` and `View.offset(x:y:)` (declared), which the first app uses; `View.overlay(alignment:content:)`.
+- `View.overlay(alignment:content:)`. See [Appearance](Appearance.md) for overlay and offset.
 - `View.fixedSize()` and `fixedSize(horizontal:vertical:)`, `position`, `scaledToFit()`, `scaledToFill()`, `aspectRatio(_:contentMode:)` for a `CGSize`,
   `safeAreaInset`, `safeAreaPadding`, `edgesIgnoringSafeArea(_:)`, `containerRelativeFrame`, `background(_:in:fillStyle:)`.
 - The safe area of the keyboard while a keyboard is on screen.

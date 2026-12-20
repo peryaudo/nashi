@@ -1197,6 +1197,14 @@ extension GeometryReader: LayoutView {
         return buildBody(view, node: node, environment: environment, revision: revision)
     }
 
+    fileprivate func withOpacity(_ opacity: Double, _ draw: () -> Preferences) -> Preferences {
+        let start = colorLayers.count
+        let preferences = draw()
+        let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
+        for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
+        return preferences
+    }
+
     fileprivate func drawColor(_ color: UIColor, in rect: CGRect) {
         guard !HiddenLayout.active, let host else { return }
         let layer = CALayer()
@@ -1511,6 +1519,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
     let content: Content
     let background: Background
     let alignment: Alignment
+    var inFront = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
@@ -1519,11 +1528,26 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                 engine.build(background, node: node.child(1), environment: environment, revision: revision)
             }
         }
-        return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
-            var preferences = layer.render(in: placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment))
-            merge(&preferences, child.render(in: rect))
-            return preferences
-        })
+        func layered(_ base: ViewLayout) -> ViewLayout {
+            ViewLayout(count: base.count, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
+                let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
+                if inFront {
+                    var preferences = base.render(in: rect)
+                    merge(&preferences, layer.render(in: layerRect))
+                    return preferences
+                }
+                var preferences = layer.render(in: layerRect)
+                merge(&preferences, base.render(in: rect))
+                return preferences
+            })
+        }
+        if inFront, let members = child.members {
+            let decorated = members.map(layered)
+            var result = stackLayout(decorated, axis: stackAxis.value, spacing: nil, alignment: .center, environment: environment)
+            result.members = decorated
+            return result
+        }
+        return layered(child)
     }
 }
 
@@ -1888,7 +1912,7 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
             var result = layout
             result.draw = { rect in
                 let preferences = layout.draw(rect)
-                if count > 0 && !rect.isEmpty && !HiddenLayout.active {
+                if environment.isEnabled && count > 0 && !rect.isEmpty && !HiddenLayout.active {
                     engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: rect, count: count, action: action))
                 }
                 return preferences
@@ -1926,5 +1950,37 @@ internal nonisolated struct BlurLayoutView<Content: View>: View, LayoutView {
             return result
         }
         return mark(child)
+    }
+}
+
+internal nonisolated struct AppearanceEffectView<Content: View>: View, LayoutView {
+    enum Effect {
+        case animation(Animation?), disabled(Bool), flips(Bool), offset(CGSize), opacity(Double)
+    }
+    let content: Content
+    let effect: Effect
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var next = environment
+        if case let .disabled(disabled) = effect { next.isEnabled = next.isEnabled && !disabled }
+        let child = engine.build(content, node: node.child(0), environment: next, revision: revision)
+        func wrap(_ layout: ViewLayout) -> ViewLayout {
+            var result = layout
+            result.members = layout.members?.map(wrap)
+            result.draw = { rect in
+                switch effect {
+                case let .offset(distance):
+                    let x = environment.layoutDirection == .rightToLeft ? -distance.width : distance.width
+                    return layout.draw(rect.offsetBy(dx: x, dy: distance.height))
+                case let .opacity(value):
+                    return engine.withOpacity(value) { layout.draw(rect) }
+                default:
+                    return layout.draw(rect)
+                }
+            }
+            return result
+        }
+        return wrap(child)
     }
 }

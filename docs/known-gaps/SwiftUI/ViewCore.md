@@ -6,7 +6,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 
 ## Left out by the item's goal
 
-- Animations: `View.animation(_:)` and `withAnimation(_:_:)` (declared, trapping), `Binding.animation(_:)`, `ViewModifier.animation(_:)`.
+- Animations:  `Binding.animation(_:)`, `ViewModifier.animation(_:)`.
 - Transactions: `Transaction`, `Binding.transaction`, `Binding.transaction(_:)`, `ViewModifier.transaction(_:)`.
 - `Observable` models: `Environment.init(_:)` for an observable type, `View.environment(_:)` for an object, and dependencies on observable
   properties. Also `StateObject`, `ObservedObject` and `EnvironmentObject`.

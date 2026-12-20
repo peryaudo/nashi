@@ -3268,7 +3268,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/isenabled",
-      "area": "SwiftUI/EnvironmentValues"
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": "SwiftUI/Appearance/compile_EnvironmentValues_isEnabled_set"
     },
     {
       "name": "EnvironmentValues.layoutDirection",
@@ -9103,7 +9104,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/offset(_:)",
-      "area": "SwiftUI/View"
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Appearance/compile_View_offset_size"
     },
     {
       "name": "View.onAppear(perform:)",

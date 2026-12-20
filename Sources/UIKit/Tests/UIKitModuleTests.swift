@@ -1721,6 +1721,39 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testDisabledHostedControlsSuppressTapActions() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            @MainActor func verify() {
+                var button = 0
+                var gesture = 0
+                let host = UIHostingController(rootView: HStack(spacing: 0) {
+                    Button(action: { button += 1 }) { Color.red.frame(width: 40, height: 40) }.disabled(false)
+                    Color.red.frame(width: 40, height: 40).onTapGesture { gesture += 1 }
+                }.disabled(true))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                let center = CGPoint(x: host.view.bounds.midX, y: host.view.bounds.midY + (host.view.safeAreaInsets.top - host.view.safeAreaInsets.bottom) / 2)
+                UIApplication.shared.injectTap(at: host.view.convert(CGPoint(x: center.x - 20, y: center.y), to: window), in: window, timestamp: 1)
+                UIApplication.shared.injectTap(at: host.view.convert(CGPoint(x: center.x + 20, y: center.y), to: window), in: window, timestamp: 2)
+                precondition(button == 0 && gesture == 0)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-disabled-control-taps", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testCustomSceneStateWritesUpdateTheHostedContent() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

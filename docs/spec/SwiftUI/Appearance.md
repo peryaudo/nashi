@@ -6,7 +6,7 @@ Spec memo for `overlay(_:alignment:)`, `background(_:ignoresSafeAreaEdges:)`, `o
 Evaluation is in [ViewCore](ViewCore.md), the rules of size and place in [Layout](Layout.md), the writes of state in [Updates](Updates.md), the layout of a blur in
 [Controls](Controls.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Appearance.md).
 
-The oracle has not run for this area. Answers recorded by earlier areas are cited with their goldens; everything else is documented or open.
+The oracle has run for this area. The answers below cite its public goldens.
 
 ## Scope
 
@@ -117,7 +117,7 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 ## Declarations
 
 - All members of the goal were declared before. Added with entries: `View.offset(_:)` for a `CGSize`, since the goal names `offset` without a form, and
-  `EnvironmentValues.isEnabled`, the documented value by which a probe may see `disabled(_:)` without a tap. Neither has a compile probe yet.
+  `EnvironmentValues.isEnabled`, the documented value by which a probe may see `disabled(_:)` without a tap. Both have compile probes in this area.
 - The entries are under `SwiftUI/View`, `SwiftUI/EnvironmentValues` and `SwiftUI/Animation`, which are not target areas, because `View`, `EnvironmentValues`, `Animation` and `Transaction`
   are not transcribed whole. `SwiftUI/Appearance` has no entry of its own. The compile probes of the entries declared before are in `SwiftUI/FirstAppInventory`.
 - `animation(_:)` exists twice: the deprecated one for every view and one for an `Equatable` view from iOS 15.0 [anim.eq]. Only the first is declared. Probes call it on views that are not `Equatable`.
@@ -235,3 +235,17 @@ cannot be observed within that limit. The default animation is therefore exercis
 at mounting, by closure execution and equality; spring-driven frame changes at
 rest remain to be settled by a bounded oracle observation. Delayed frame updates
 use a 0.1-second linear animation with a 0.2-second delay to leave settling margin.
+
+## Oracle answers used in the implementation
+
+- F4 (`offset_right_to_left`): positive horizontal offset moves to the left in RTL.
+- E3 (`disabled_explicit_environment`): a direct inner environment assignment can re-enable interaction; an outer false remains false under disabled(false).
+- N11 (`animation_equality`): linear equals linear(duration: 0.35), but delay(0) differs from linear and two nested delays differ from their summed delay. Equal animations have equal hashes.
+- O6 (`overlay_overload`): the implicit alignment call and explicit alignment call have distinct types.
+- L3 (`flips_right_to_left`): the child retains its layout direction and leading position, with a fractional change in global origin when enabled. The target leaves the unmirrored layout coordinates intact.
+- O1–O2 (`overlay_flexible`, `overlay_small_alignments`, `overlay_large_alignments`): the overlay is proposed the base dimensions, and placement uses the alignment without changing the measured base. O3 (`overlay_padding_order`): the bounds at the modifier position determine the overlay placement.
+- O4 (`overlay_group_base`, `overlay_group_content`): a grouped base remains separate stack children; a grouped overlay is aligned as a collection of overlapping children. O5 (`overlay_preference_order`): the base is reduced before the overlay.
+- T1–T5 (`opacity_layout`, `opacity_zero_input`, `opacity_update`, `opacity_text_tree`, `opacity_group`): opacity does not remove the layout or preference values; the zero-opacity child appears once and changes size with its input. The host snapshot has no added UIKit child or changed host alpha. Group members remain distinct.
+- F1–F3 (`offset_frames`, `offset_overloads`): the inner frame translates by the exact distance, including fractional distances; the outer frame and neighbor remain in their place. F6 (`offset_group`): the group retains distinct members.
+- E1–E2 (`disabled_environment`, `disabled_nested`): the inherited enabled value is true only when neither nested modifier disables it.
+- N1 (`with_animation_return`): the three calls return 11, 22 and 33 and execute their closures three times total. At rest the target intentionally uses ordinary state updates, without interpolation.

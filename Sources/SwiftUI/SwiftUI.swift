@@ -44,13 +44,17 @@ public enum PreviewLayout: Sendable {
 public protocol Animatable {}
 
 @frozen public struct Animation: CustomDebugStringConvertible, CustomReflectable, CustomStringConvertible, Equatable, Hashable, Sendable {
-    public static var `default`: Animation { nashiUnimplemented("Animation.default") }
-    public static var linear: Animation { nashiUnimplemented("Animation.linear") }
-    public static func linear(duration: TimeInterval) -> Animation { nashiUnimplemented("Animation.linear(duration:)") }
-    public static func easeInOut(duration: TimeInterval) -> Animation { nashiUnimplemented("Animation.easeInOut(duration:)") }
-    public func delay(_ delay: TimeInterval) -> Animation { nashiUnimplemented("Animation.delay(_:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Animation.==") }
-    public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Animation.hash(into:)") }
+    @usableFromInline internal indirect enum Curve: Hashable, Sendable {
+        case standard, linear(TimeInterval), easeInOut(TimeInterval), delayed(Curve, TimeInterval)
+    }
+    @usableFromInline internal let curve: Curve
+    public static var `default`: Animation { Animation(curve: .standard) }
+    public static var linear: Animation { linear(duration: 0.35) }
+    public static func linear(duration: TimeInterval) -> Animation { Animation(curve: .linear(duration)) }
+    public static func easeInOut(duration: TimeInterval) -> Animation { Animation(curve: .easeInOut(duration)) }
+    public func delay(_ delay: TimeInterval) -> Animation { Animation(curve: .delayed(curve, delay)) }
+    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { lhs.curve == rhs.curve }
+    public nonisolated func hash(into hasher: inout Hasher) { hasher.combine(curve) }
     public nonisolated var description: String { nashiUnimplemented("Animation.description") }
     public nonisolated var debugDescription: String { nashiUnimplemented("Animation.debugDescription") }
     public nonisolated var customMirror: Mirror { nashiUnimplemented("Animation.customMirror") }
@@ -290,10 +294,7 @@ public struct EnvironmentValues: CustomStringConvertible {
     public init() {}
     public var accessibilityEnabled = false
     public var colorScheme: ColorScheme = .light
-    public var isEnabled: Bool {
-        get { nashiUnimplemented("EnvironmentValues.isEnabled") }
-        set { nashiUnimplemented("EnvironmentValues.isEnabled") }
-    }
+    public var isEnabled = true
     public var layoutDirection: LayoutDirection = .leftToRight
     public var locale: Locale = Locale(identifier: "")
     public var sizeCategory: ContentSizeCategory = .large
@@ -310,7 +311,7 @@ public struct EnvironmentValues: CustomStringConvertible {
         set { values[ObjectIdentifier(key)] = EnvironmentEntry(newValue) }
     }
     internal func sameAssignments(as other: Self, structural: Bool) -> Bool {
-        guard accessibilityEnabled == other.accessibilityEnabled, colorScheme == other.colorScheme,
+        guard isEnabled == other.isEnabled, accessibilityEnabled == other.accessibilityEnabled, colorScheme == other.colorScheme,
               layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
               font == other.font, multilineTextAlignment == other.multilineTextAlignment,
               values.count == other.values.count else { return false }
@@ -890,7 +891,7 @@ public nonisolated struct WindowGroup<Content>: Scene where Content : View {
 }
 
 public extension View {
-    nonisolated func animation(_ animation: Animation?) -> some View { nashiUnimplemented("View.animation(_:)") }
+    nonisolated func animation(_ animation: Animation?) -> some View { AppearanceEffectView(content: self, effect: .animation(animation)) }
     nonisolated func aspectRatio(_ aspectRatio: CGFloat? = nil, contentMode: ContentMode) -> some View { LayoutModifierView(content: self, operation: .aspect(aspectRatio, contentMode)) }
     @_disfavoredOverload nonisolated func background<Background>(_ background: Background, alignment: Alignment = .center) -> some View where Background : View { LayeredLayoutView(content: self, background: background, alignment: alignment) }
     nonisolated func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges) }
@@ -898,10 +899,10 @@ public extension View {
     nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { BlurLayoutView(content: self, radius: radius, opaque: opaque) }
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { nashiUnimplemented("View.colorScheme(_:)") }
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:eoFill:)") }
-    nonisolated func disabled(_ disabled: Bool) -> some View { nashiUnimplemented("View.disabled(_:)") }
+    nonisolated func disabled(_ disabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .disabled(disabled)) }
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { EquatableView(content: self) }
-    nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { nashiUnimplemented("View.flipsForRightToLeftLayoutDirection(_:)") }
+    nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .flips(enabled)) }
     nonisolated func font(_ font: Font?) -> some View { environment(\.font, font) }
     nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(fixed: width), AxisConstraint(fixed: height), alignment)) }
     nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(minimum: minWidth, ideal: idealWidth, maximum: maxWidth), AxisConstraint(minimum: minHeight, ideal: idealHeight, maximum: maxHeight), alignment)) }
@@ -917,8 +918,8 @@ public extension View {
     nonisolated func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationTitle(_:)") }
     nonisolated func navigationTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationTitle(_:)") }
     nonisolated func navigationViewStyle<S>(_ style: S) -> some View where S : NavigationViewStyle { nashiUnimplemented("View.navigationViewStyle(_:)") }
-    nonisolated func offset(_ offset: CGSize) -> some View { nashiUnimplemented("View.offset(_:)") }
-    nonisolated func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { nashiUnimplemented("View.offset(x:y:)") }
+    nonisolated func offset(_ offset: CGSize) -> some View { AppearanceEffectView(content: self, effect: .offset(offset)) }
+    nonisolated func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { offset(CGSize(width: x, height: y)) }
     nonisolated func onAppear(perform action: (() -> Void)? = nil) -> some View { AppearanceView(content: self, appear: action, disappear: nil) }
     nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping (V, V) -> Void) -> some View where V : Equatable { ChangeView(content: self, value: value, initial: initial, usesPreviousAction: false, action: action) }
     nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping () -> Void) -> some View where V : Equatable { ChangeView(content: self, value: value, initial: initial, usesPreviousAction: false, action: { _, _ in action() }) }
@@ -927,8 +928,8 @@ public extension View {
     nonisolated func onPreferenceChange<K>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View where K : PreferenceKey, K.Value : Equatable { PreferenceObserver<Self, K>(content: self, action: action) }
     nonisolated func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never { ReceiveView(content: self, publisher: publisher, action: action) }
     nonisolated func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { TapLayoutView(content: self, count: count, action: .gesture(action), isButton: false) }
-    nonisolated func opacity(_ opacity: Double) -> some View { nashiUnimplemented("View.opacity(_:)") }
-    nonisolated func overlay<Overlay>(_ overlay: Overlay, alignment: Alignment = .center) -> some View where Overlay : View { nashiUnimplemented("View.overlay(_:alignment:)") }
+    nonisolated func opacity(_ opacity: Double) -> some View { AppearanceEffectView(content: self, effect: .opacity(opacity)) }
+    nonisolated func overlay<Overlay>(_ overlay: Overlay, alignment: Alignment = .center) -> some View where Overlay : View { LayeredLayoutView(content: self, background: overlay, alignment: alignment, inFront: true) }
     nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { LayoutModifierView(content: self, operation: .padding(EdgeInsets(top: edges.contains(.top) ? length ?? 16 : 0, leading: edges.contains(.leading) ? length ?? 16 : 0, bottom: edges.contains(.bottom) ? length ?? 16 : 0, trailing: edges.contains(.trailing) ? length ?? 16 : 0))) }
     nonisolated func padding(_ length: CGFloat) -> some View { padding(.all, length) }
     nonisolated func padding(_ insets: EdgeInsets) -> some View { LayoutModifierView(content: self, operation: .padding(insets)) }
@@ -1052,7 +1053,7 @@ extension Environment: @unchecked Sendable where Value: Sendable {}
 
 
 
-public func withAnimation<Result>(_ animation: Animation? = .default, _ body: () throws -> Result) rethrows -> Result { nashiUnimplemented("withAnimation(_:_:)") }
+public func withAnimation<Result>(_ animation: Animation? = .default, _ body: () throws -> Result) rethrows -> Result { try body() }
 
 @freestanding(declaration) public macro Preview(_ name: String? = nil, @ViewBuilder body: @escaping @MainActor () -> any View) = #externalMacro(module: "NashiSwiftUIMacros", type: "PreviewMacro")
 

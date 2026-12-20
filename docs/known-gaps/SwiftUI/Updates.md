@@ -11,7 +11,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/Updates.md). T
   is covered.
 - The timing of `onDisappear(perform:)` (declared) under navigation: push, pop, covering by a sheet, and changing tabs. Belongs with `SwiftUI/NavigationStack`
   and `SwiftUI/Sheet`.
-- Animation of changes: `View.animation(_:)` and `withAnimation(_:_:)` (declared, trapping), `Transaction`, transitions, and the timing of `onDisappear` after a
+- Animation of changes: `Transaction`, transitions, and the timing of `onDisappear` after a
   removal that is animated.
 
 ## Left out beside it

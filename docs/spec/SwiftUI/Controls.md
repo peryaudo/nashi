@@ -53,8 +53,7 @@ deprecated from 27.3 in favor of `tint(_:)` on a view.
 - D3. The action closure is isolated to the main actor [B.init].
 - D4. The look depends on the place of the button, its role and its style [Button]. With no style set and outside of a container that has its own rule, iOS uses the borderless
   style [B.auto], which adds no border [B.less]. Inside a container such as a list the style is the one for that container [B.auto].
-- D5. A disabled view does not respond to a tap or a gesture. An outer `disabled(true)` wins over an inner `disabled(false)` [disabled]. The modifier traps on the target; the gaps
-  file names it.
+- D5. A disabled view does not respond to a tap or a gesture. An outer `disabled(true)` wins over an inner `disabled(false)` [disabled]. The modifier is implemented in [Appearance](Appearance.md).
 
 No page speaks of the size of a button, of its color, or of the proposal its label gets.
 
