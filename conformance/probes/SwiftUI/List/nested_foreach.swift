@@ -94,16 +94,22 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
         r.record(phase + "Events", journal.events)
         let scrolls = scrollViews(host.view)
         r.record(phase + "ScrollDepths", scrolls.map { $0.1 })
-        r.record(phase + "ScrollGeometry", scrolls.map { scroll, _ in
+        let scrollGeometry: [[Double]] = scrolls.map { entry -> [Double] in
+            let scroll = entry.0
             let frame = scroll.convert(scroll.bounds, to: window)
             let inset = scroll.contentInset
             let adjusted = scroll.adjustedContentInset
-            return [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height),
-                    Double(scroll.contentSize.width), Double(scroll.contentSize.height),
-                    Double(scroll.contentOffset.x), Double(scroll.contentOffset.y),
-                    Double(inset.top), Double(inset.left), Double(inset.bottom), Double(inset.right),
-                    Double(adjusted.top), Double(adjusted.left), Double(adjusted.bottom), Double(adjusted.right)]
-        }, as: .geometry)
+            let boundsValues: [Double] = [Double(frame.minX), Double(frame.minY),
+                                          Double(frame.width), Double(frame.height)]
+            let contentValues: [Double] = [Double(scroll.contentSize.width), Double(scroll.contentSize.height),
+                                           Double(scroll.contentOffset.x), Double(scroll.contentOffset.y)]
+            let insetValues: [Double] = [Double(inset.top), Double(inset.left),
+                                         Double(inset.bottom), Double(inset.right)]
+            let adjustedValues: [Double] = [Double(adjusted.top), Double(adjusted.left),
+                                            Double(adjusted.bottom), Double(adjusted.right)]
+            return boundsValues + contentValues + insetValues + adjustedValues
+        }
+        r.record(phase + "ScrollGeometry", scrollGeometry, as: .geometry)
         r.snapshotCurrent(phase + "Tree", host.view)
     }
     capture("initial")
