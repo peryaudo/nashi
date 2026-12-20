@@ -254,6 +254,10 @@ no late evaluation was recorded in these probes.
   For repeated writes from a body that reads its own state, compare the number of writes, evaluations and
   delivered preferences when layout returns and after bounded run-loop turns. Cap writes at fifty.
 - V7. Whether the evaluation happens inside the assignment, at `layoutIfNeeded()`, or in a later turn (D14).
+  Start a single main-actor `Task` during each of body, GeometryReader content, ForEach content and DynamicProperty.update evaluation.
+  In each task read the mounted state and its projected binding, write through state and read both, then write through the binding
+  and read both again. Record completion, body and deferred evaluation counts, displayed values and frames after the task and later turns
+  (`task_from_body`, `task_from_geometry`, `task_from_foreach`, `task_from_dynamic_property`).
 - V8. A child with a stored value that changed and one with equal values, under a re-evaluated parent: which are evaluated. Also a child that
   holds a closure, and one that holds a reference.
   Compare a stored callback passed unchanged, a captureless closure literal, and a closure capturing the changed parent value
@@ -293,6 +297,8 @@ no late evaluation was recorded in these probes.
   Compare a wrapper holding the modifier's content across changes of the modifier's own state (`modifier_stored_content`).
   Compare a container holding an environment-modified reader across unrelated parent changes and actual environment changes
   (`container_stored_environment_content`). Record the wrapper, modifier, container and child body counts and frames after each step.
+  With the same environment override throughout, compare containers storing readers and plain children without environment properties
+  across the first and subsequent unrelated parent updates (`container_equal_environment_children`).
 - S11. The number, frames and background of the UIKit views under the hosting view for `EmptyView`, `Color.red` and two colors.
 
 ### State and bindings
