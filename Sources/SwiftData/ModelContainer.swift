@@ -121,6 +121,7 @@ public class ModelContainer: Equatable, @unchecked Sendable {
     internal let lock = NSRecursiveLock()
     internal private(set) var records: [MemoryRecord] = []
     private var recordIndices: [UUID: Int] = [:]
+    internal var deletedRecords: [UUID: MemoryRecord] = [:]
 
     internal func record(token: UUID) -> MemoryRecord? {
         recordIndices[token].map { records[$0] }

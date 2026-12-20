@@ -747,7 +747,6 @@ once per fetch, save, rollback or lookup, including cyclic and shared graphs.
   `delete_unpaired_required_stored_fetch` and
   `delete_unpaired_required_stored_reference`.
 
-These new cases await oracle goldens.
 
 ### Ended the process
 
@@ -783,3 +782,26 @@ The other oracle answers establish the following.
   that target is detached. The fresh-context fetch reads the owner's code.
   This behavior differs from the validation error observed when a surviving
   required reference has an inverse.
+
+- The repaired `delete_unpaired_optional_target` records successful save with
+  the held owner still referencing the detached target. A fresh context
+  retains a non-nil reference with the deleted target's identifier although
+  the target fetch count is zero. Refetching in the original context replaces
+  the held reference with a distinct instance of the same missing target.
+- The repaired `delete_unpaired_required_stored_reference` confirms that the
+  fresh-context reference has the original target identifier and belongs to
+  the reading context. The retained-target probes confirm normal attribute
+  reads while the target record still exists.
+
+The implementation validates paired required relationships against the
+projected saved and pending relationship graph before modifying the store.
+Removing a required inverse marks the affected model changed while retaining
+its held reference. A failed validation retains pending changes and the
+previous store. For deleted targets without inverses, a referenced identifier
+can be materialized as an attached invalidated model, whose attribute read
+terminates the process.
+
+Not probed: replacing an optional one-to-one partner whose inverse is
+required, with both partners saved, including whether reassignment to another
+owner before save repairs the invalid relationship. Record held references,
+change flags, save error and stored identities.

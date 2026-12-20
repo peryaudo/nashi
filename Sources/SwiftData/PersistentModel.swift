@@ -394,6 +394,7 @@ internal class MemoryState {
     var inserted = false
     var changedKeys = Set<AnyKeyPath>()
     var deleted = false
+    var invalidated = false
     private var initializedRelationships = false
     private var pendingInitialReferences: [AnyKeyPath: Set<ObjectIdentifier>] = [:]
 
@@ -438,6 +439,7 @@ internal class MemoryState {
     }
 
     func read<V>(_ key: AnyKeyPath) -> V {
+        guard !invalidated else { nashiUnimplemented("PersistentModel.getTransformableValue(forKey:)") }
         guard let value = values[key] as? V else { nashiUnimplemented("BackingData.getValue(forKey:)") }
         return value
     }
@@ -495,6 +497,10 @@ internal class MemoryState {
             state.write(inverse.keypath, reference.make(next), owner: target, markDirty: markDirty)
         } else if let first = next.first {
             state.write(inverse.keypath, first, owner: target, markDirty: markDirty)
+        } else if state.context != nil {
+            // A required inverse keeps its held value until validation at save.
+            state.dirty = true
+            state.changedKeys.insert(inverse.keypath)
         }
     }
 }

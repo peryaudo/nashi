@@ -65,9 +65,21 @@ public class ModelContext: Equatable {
     }
 
     private func resolvedValues(_ record: MemoryRecord) -> [AnyKeyPath: Any] {
-        record.resolvedValues { token in
-            container.record(token: token).map(materialize)
+        record.resolvedValues { key, token in
+            if let related = container.record(token: token) { return materialize(related) }
+            return invalidatedReference(from: record, key: key, token: token)
         }
+    }
+
+    private func invalidatedReference(from source: MemoryRecord, key: AnyKeyPath, token: UUID) -> (any PersistentModel)? {
+        guard let deleted = container.deletedRecords[token],
+              inverseProperty(for: key, owner: source.type, target: deleted.type) == nil else { return nil }
+        if let held = heldModel(for: deleted.identifier) { return held }
+        let model = deleted.instantiate()
+        model.memory.invalidated = true
+        model.memory.context = self
+        register(model)
+        return model
     }
 
     private func comparisonModel(
@@ -80,8 +92,10 @@ public class ModelContext: Equatable {
         if let existing = cache[token] { return existing }
         let model = record.instantiate()
         cache[token] = model
-        model.memory.values = record.resolvedValues { relatedToken in
-            guard let related = saved[relatedToken] ?? pending[relatedToken] else { return nil }
+        model.memory.values = record.resolvedValues { key, relatedToken in
+            guard let related = saved[relatedToken] ?? pending[relatedToken] else {
+                return invalidatedReference(from: record, key: key, token: relatedToken)
+            }
             return comparisonModel(related, saved: saved, pending: pending, cache: &cache)
         }
         return model
@@ -133,8 +147,10 @@ public class ModelContext: Equatable {
                     // Overlay the live root on the committed graph. In particular,
                     // following an inverse back to the root reads its saved values.
                     let comparison = record.instantiate()
-                    comparison.memory.values = record.resolvedValues { token in
-                        guard let related = saved[token] ?? pending[token] else { return nil }
+                    comparison.memory.values = record.resolvedValues { key, token in
+                        guard let related = saved[token] ?? pending[token] else {
+                            return invalidatedReference(from: record, key: key, token: token)
+                        }
                         return comparisonModel(related, saved: saved, pending: pending, cache: &cache)
                     }
                     roots.append(comparison)
@@ -197,26 +213,35 @@ public class ModelContext: Equatable {
         }
     }
 
-    private func validateDeletions(_ deleted: [any PersistentModel]) throws {
-        let removedTokens = Set(deleted.filter {
+    private func validateRequiredRelationships(_ deleted: [any PersistentModel]) throws {
+        let removed = Set(deleted.filter {
             !$0.memory.inserted || $0.persistentModelID.storeIdentifier == nil
         }.map { $0.persistentModelID.token })
-        guard !removedTokens.isEmpty else { return }
-
-        for record in container.records where !removedTokens.contains(record.identifier.token) {
-            let held = heldModel(for: record.identifier)
-            let changedKeys = held?.memory.changedKeys ?? []
-            var required = record.requiredReferences(excluding: changedKeys)
-            if let held, !changedKeys.isEmpty {
-                required.formUnion(MemoryRecord(held).requiredReferences(including: changedKeys))
-            }
-            guard required.isDisjoint(with: removedTokens) else {
-                throw SwiftDataError.modelValidationFailure
+        // Use the final pending relationship values and the latest saved values
+        // for untouched properties, just as stage does.
+        var projected = Dictionary(uniqueKeysWithValues: container.records.map {
+            ($0.identifier.token, $0)
+        })
+        for model in modelsToUpdate + insertedModelsArray where !model.memory.deleted {
+            let record = MemoryRecord(model)
+            if let saved = projected[record.identifier.token] {
+                projected[record.identifier.token] = record.retainingRelationships(from: saved, except: model.memory.changedKeys)
+            } else if model.memory.inserted && record.identifier.storeIdentifier == nil {
+                projected[record.identifier.token] = record
             }
         }
-        for model in insertedModelsArray where !removedTokens.contains(model.persistentModelID.token) {
-            guard MemoryRecord(model).requiredReferences().isDisjoint(with: removedTokens) else {
-                throw SwiftDataError.modelValidationFailure
+        for token in removed { projected.removeValue(forKey: token) }
+        for record in projected.values {
+            for (key, tokens) in record.relationshipTokens where Swift.type(of: key).valueType is any PersistentModel.Type {
+                guard let targetType = destination(Swift.type(of: key).valueType),
+                      let inverse = inverseProperty(for: key, owner: record.type, target: targetType)
+                else { continue }
+                for token in tokens {
+                    guard let target = projected[token],
+                          target.relationshipTokens[inverse.keypath]?.contains(record.identifier.token) == true else {
+                        throw SwiftDataError.modelValidationFailure
+                    }
+                }
             }
         }
     }
@@ -230,6 +255,7 @@ public class ModelContext: Equatable {
             if let record = container.record(for: model.persistentModelID) {
                 committed[ObjectIdentifier(model)] = resolvedValues(record)
                 removed.insert(record.identifier)
+                container.deletedRecords[record.identifier.token] = record
             }
         }
 
@@ -364,7 +390,7 @@ public class ModelContext: Equatable {
                 validateConfiguration(for: model)
             }
             let deletions = deletedModelsArray
-            try validateDeletions(deletions)
+            try validateRequiredRelationships(deletions)
             applyDeletions(deletions)
 
             let changes = modelsToUpdate
@@ -612,7 +638,7 @@ internal struct MemoryRecord {
     let identifier: PersistentIdentifier
     let type: any PersistentModel.Type
     let values: [AnyKeyPath: Any]
-    private let relationshipTokens: [AnyKeyPath: [UUID]]
+    let relationshipTokens: [AnyKeyPath: [UUID]]
     var hasRelationships: Bool { !relationshipTokens.isEmpty }
 
     init(_ model: any PersistentModel) {
@@ -647,17 +673,18 @@ internal struct MemoryRecord {
         MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: relationshipTokens)
     }
 
-    func requiredReferences(including keys: Set<AnyKeyPath>? = nil, excluding excluded: Set<AnyKeyPath> = []) -> Set<UUID> {
-        Set(relationshipTokens.filter { key, _ in
-            Swift.type(of: key).valueType is any PersistentModel.Type &&
-                !excluded.contains(key) && (keys?.contains(key) ?? true)
-        }.values.flatMap { $0 })
+    func retainingRelationships(from saved: MemoryRecord, except changedKeys: Set<AnyKeyPath>) -> MemoryRecord {
+        var tokens = relationshipTokens
+        for (key, savedTokens) in saved.relationshipTokens where !changedKeys.contains(key) {
+            tokens[key] = savedTokens
+        }
+        return MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: tokens)
     }
 
-    func resolvedValues(_ resolve: (UUID) -> (any PersistentModel)?) -> [AnyKeyPath: Any] {
+    func resolvedValues(_ resolve: (AnyKeyPath, UUID) -> (any PersistentModel)?) -> [AnyKeyPath: Any] {
         var result = values
         for (key, tokens) in relationshipTokens {
-            let related = tokens.compactMap(resolve)
+            let related = tokens.compactMap { resolve(key, $0) }
             if let reference = Swift.type(of: key).valueType as? any ModelReference.Type {
                 result[key] = reference.make(related)
             } else if let first = related.first {
