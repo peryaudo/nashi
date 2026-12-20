@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UIResponder_keyboardWillShowNotification",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "254fe8b8846da3619fa386df89d065b0aaa78fcfd3f27a6cb8c1059b6be66f55"
+}

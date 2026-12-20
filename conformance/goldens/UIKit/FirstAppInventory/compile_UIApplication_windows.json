@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UIApplication_windows",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9563818070b75dfbce49b321f1e134ba77682fb802ace9101d422836a0bde2b9"
+}

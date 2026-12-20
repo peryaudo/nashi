@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_type_UIBackgroundFetchResult",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b92983f91fe7d718af276d06823e83d5f51a895dd928780019c11657ec9bdf98"
+}

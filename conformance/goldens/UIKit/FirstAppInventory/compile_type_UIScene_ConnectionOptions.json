@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_type_UIScene_ConnectionOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f227d1a03fe4cbca35fc43b7e43360fa72c8d95d4af6af6f4277e57ffca1020b"
+}

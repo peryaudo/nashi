@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UIApplication_keyboardWillHideNotification",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b66403306d0623aa5cea171dc3d159e890925b292976a1faccdb465444c6d41"
+}

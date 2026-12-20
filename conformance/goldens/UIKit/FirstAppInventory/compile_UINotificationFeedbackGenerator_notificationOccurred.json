@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_notificationOccurred",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "662e0add4158eeb5a02cd35be23542ba8a4914a8d5e079a3dea00e657028600c"
+}

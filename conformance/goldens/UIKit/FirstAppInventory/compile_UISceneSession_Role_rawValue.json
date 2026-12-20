@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UISceneSession_Role_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b085c69fdce966d68e9d5bd68da7bc83c7845f5b4f8e11ce93352610b9ff0ee"
+}

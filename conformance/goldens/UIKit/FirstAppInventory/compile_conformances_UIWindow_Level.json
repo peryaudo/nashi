@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eca6032152094beaaad79ed0a6b2e6736dfcea0528a28e6b850f5ea07031a09d"
+}

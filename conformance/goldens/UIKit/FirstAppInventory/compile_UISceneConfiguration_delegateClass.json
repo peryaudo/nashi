@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UISceneConfiguration_delegateClass",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d4e594ab05a447df34823b75d4886f2ac51b712626446ac060dc8760763a7a2"
+}

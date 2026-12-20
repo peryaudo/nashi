@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_type_UISceneConfiguration",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbb8a1ec250eb5659de6a1c041472c7dfc9bebe755169b2ebead7b04836d7f81"
+}

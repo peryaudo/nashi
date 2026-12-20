@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UIApplication_openSettingsURLString",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2c5b5ada0e7c3dd837115d24143004cdf10d40ceb8549b794c6a0e4bf9ddf17"
+}

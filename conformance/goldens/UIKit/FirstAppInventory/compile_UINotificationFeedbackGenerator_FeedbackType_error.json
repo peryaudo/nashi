@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_FeedbackType_error",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61fe31acbbf573a9c01416d5dc9c8e7ae7796fe52903922a25c86dc9fff9b0e8"
+}

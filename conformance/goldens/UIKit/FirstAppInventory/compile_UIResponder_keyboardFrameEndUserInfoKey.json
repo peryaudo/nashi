@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UIResponder_keyboardFrameEndUserInfoKey",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c8a5fcf55bc06f7be630c2e63930da37e4a7c74d47e4bd1c1e8a73bd4c114a7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_type_UIImpactFeedbackGenerator_FeedbackStyle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f63917a2291120194f1743fdf152276db948bf67ea44eafa2424b12f7b608e2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_type_UIWindow_Level",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16a5c6ac0bcb254721a4a09c4054a3d0b25f1618a5bcb9c71e910287ac21cd83"
+}

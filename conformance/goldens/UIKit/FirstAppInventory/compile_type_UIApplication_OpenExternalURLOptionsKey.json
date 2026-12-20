@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_type_UIApplication_OpenExternalURLOptionsKey",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "debd1e4ef752e217ce5a0ddcfc487977584163af170fd4bd412272995120237b"
+}
