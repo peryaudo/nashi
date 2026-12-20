@@ -278,6 +278,9 @@ public enum Scan {
             }
             for (original, count) in file.memberReferences {
                 var reference = original
+                let expected = reference.name.hasPrefix("=")
+                let marker = expected ? "=" : ""
+                if expected { reference.name.removeFirst() }
                 if let separator = reference.name.range(of: "..") {
                     let owner = String(reference.name[..<separator.lowerBound])
                     var tail = reference.name[separator.upperBound...]
@@ -291,7 +294,8 @@ public enum Scan {
                     } else {
                         rootType = nil
                     }
-                    if let rootType {
+                    if var rootType {
+                        if expected && (rootType.hasSuffix("?") || rootType.hasSuffix("!")) { rootType.removeLast() }
                         if bare && tail.hasPrefix(".") {
                             reference.name = rootType.split(separator: ".").joined(separator: ".") + "..." + tail.drop(while: { $0 == "." })
                         } else {
@@ -306,19 +310,19 @@ public enum Scan {
                     let ownProperty = reference.enclosing.contains { declares($0, member: bareRoot) }
                     let attached = Set(reference.enclosing.flatMap { attributes[$0, default: []] })
                     if !ownProperty, attached.count == 1, let attribute = attached.first {
-                        tally.members["@" + attribute + "." + bareRoot + suffix, default: 0] += count
+                        tally.members[marker + "@" + attribute + "." + bareRoot + suffix, default: 0] += count
                     } else if suffix.hasPrefix("..") {
                         let externalOwners = reference.enclosing.filter { owner in
                             !topLevel.contains(owner) && !nested.values.contains { $0.contains(owner) }
                         }
                         let tail = suffix.drop(while: { $0 == "." })
                         if !ownProperty, externalOwners.count == 1, let owner = externalOwners.first {
-                            tally.members[owner + "." + bareRoot + "..." + tail, default: 0] += count
+                            tally.members[marker + owner + "." + bareRoot + "..." + tail, default: 0] += count
                         } else {
-                            tally.members["." + tail, default: 0] += count
+                            tally.members[marker + "." + tail, default: 0] += count
                         }
                     } else if !ownProperty {
-                        tally.members[reference.name, default: 0] += count
+                        tally.members[marker + reference.name, default: 0] += count
                     }
                 } else if isOwn(reference), let separator = reference.name.range(of: "..") {
                     let owner = String(reference.name[..<separator.lowerBound]).replacingOccurrences(of: "<>", with: "")
@@ -329,11 +333,11 @@ public enum Scan {
                     let constructor = tail.hasPrefix("..")
                     let appMember = declares(owner, member: member) || bases.contains { declares($0, member: member) }
                         || (member.hasPrefix("_") && declares(owner, member: String(member.dropFirst())))
-                    let prefix = (!tail.hasPrefix(".") || constructor) && bases.count == 1 && !appMember
+                    let prefix = !expected && (!tail.hasPrefix(".") || constructor) && bases.count == 1 && !appMember
                         ? bases.first! + (constructor ? "..." : ".") : ""
-                    tally.members[prefix + "." + memberTail, default: 0] += count
+                    tally.members[marker + prefix + "." + memberTail, default: 0] += count
                 } else if reference.name.hasPrefix(".") || !isOwn(reference) {
-                    tally.members[reference.name, default: 0] += count
+                    tally.members[marker + reference.name, default: 0] += count
                 }
             }
         }

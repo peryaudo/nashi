@@ -2,6 +2,13 @@
   "version": 2,
   "groups": [
     {
+      "module": "Foundation",
+      "basis": "documented",
+      "source": "docs/spec/Foundation/String.md, Not in this area",
+      "roots": [],
+      "members": ["localizedStandardContains"]
+    },
+    {
       "module": "UIKit",
       "basis": "documented",
       "source": "docs/spec/UIKit/UIGraphicsImageRenderer.md, Scope",

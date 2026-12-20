@@ -192,10 +192,10 @@ def load_compile_probes(root):
     public = set(coverage.public_probes(root))
     targets = target_probe_areas(root)
     for entry in document["entries"]:
-        if (type(entry) is not dict or set(entry) not in ({"probe", "reference", "symbol"},
-                                                         {"probe", "reference", "symbol", "targetProbe"})
+        required = {"probe", "reference", "symbol"}
+        if (type(entry) is not dict or not required <= set(entry) or set(entry) - required - {"targetProbe", "related"}
                 or any(type(value) is not str or not value or not coverage.writable(value)
-                       for value in entry.values())
+                       for key, value in entry.items() if key != "related")
                 or not judge.PROBE_ID.fullmatch(entry["probe"])):
             raise coverage.Unusable("invalid first-app compile probe entry")
         probe = entry["probe"]
@@ -220,6 +220,18 @@ def load_compile_probes(root):
             if refused:
                 raise coverage.Unusable(f"{target_probe}: missing or unusable target oracle golden ({refused})")
         indexed[module, entry["reference"]].append(entry)
+        if "related" in entry:
+            related = entry["related"]
+            if type(related) is not list or not related:
+                raise coverage.Unusable(f"{probe}: invalid related compile references")
+            references = {entry["reference"]}
+            for item in related:
+                if (type(item) is not dict or set(item) != {"reference", "symbol"}
+                        or any(type(value) is not str or not value or not coverage.writable(value) for value in item.values())
+                        or item["reference"] in references):
+                    raise coverage.Unusable(f"{probe}: invalid or duplicate related compile reference")
+                references.add(item["reference"])
+                indexed[module, item["reference"]].append({"probe": probe, **item})
     expected = {probe for probe in public if probe.split("/")[1] == "FirstAppInventory"
                 and probe.split("/")[2].startswith("compile_ownership_")}
     if missing := expected - seen:
@@ -267,7 +279,7 @@ def current_verdicts(root, paths, public, configured_targets):
     return why, label, on_target, set(observed)
 
 
-def resolved_property_chain(receiver, indices, property_types, known_types, collection_results):
+def resolved_property_chain(receiver, indices, property_types, known_types, collection_results, unwrap_final=False):
     """Follow every recorded intermediate member, or leave the origin unresolved."""
     parts = receiver.split(".")
     explicit = parts[0] if parts[0] in indices else None
@@ -282,7 +294,8 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
     current = ".".join(parts[:split])
     module = explicit
     used_app_property = False
-    for member in parts[split:]:
+    for position, member in enumerate(parts[split:], start=split):
+        unwrap = unwrap_final and position == len(parts) - 1
         path = current + "." + member
         qualified_path = module + "." + path if module else path
         if path in property_types or qualified_path in property_types:
@@ -290,6 +303,8 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
             if len(values) != 1 or next(iter(values)).endswith("."):
                 return None
             current = next(iter(values))
+            if unwrap:
+                current = current.removesuffix("?").removesuffix("!")
             module = None
             prefix, dot, base = current.partition(".")
             if dot and prefix in indices:
@@ -312,6 +327,8 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
                         for end in (" { get }", " { get set }"):
                             if declaration.startswith(start) and declaration.endswith(end):
                                 result = declaration[len(start):-len(end)]
+                                if unwrap:
+                                    result = result.removesuffix("?").removesuffix("!")
                                 if result in known_types:
                                     results.add((owner_module, result))
                                 elif result in collection_results:
@@ -323,6 +340,31 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
         # A different result type can belong to another module.
         module = owner_module if result in indices[owner_module][0] else None
     return current if module is None else module + "." + current, used_app_property
+
+
+def documented_argument_type(call, scope, suffixes, known_types, own):
+    """Resolve a single written argument against agreeing documented signatures."""
+    stem, labels = usage["call_parts"](call)
+    if labels is None or len(labels) != 1 or any(labels == candidate for name in (stem, "." + stem)
+                                                 for candidate in own.get(name, ())):
+        return None
+    results = set()
+    for module in scope:
+        for documented, entry in suffixes[module].get(stem, ()):
+            if documented != labels:
+                continue
+            # This is the documented declaration text, not Swift source. Only
+            # recognize a simple single parameter whose type is inventoried.
+            _, opening, rest = entry["declaration"].partition("(")
+            parameter, closing, _ = rest.partition(")")
+            spelling, colon, parameter_type = parameter.partition(": ")
+            words = spelling.split()
+            if not opening or not closing or not colon or not words or words[0] != labels[0] or parameter_type not in known_types:
+                return None
+            results.add((module, parameter_type))
+    if len(results) == 1:
+        return next(iter(results))[1]
+    return None
 
 
 def render(root, files, external, descriptions, ownership, oracle_probes, verdict_paths):
@@ -364,6 +406,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 imports = set(file["imports"]) - external
                 scopes[name, kind].update(imports)
     known_types = set().union(*(set(index[0]) for index in indices.values()))
+    known_types.update(name for _, entries, _, _ in indices.values() for name, group in entries.items()
+                       if any(entry["kind"] in usage["TYPE_KINDS"] for entry in group))
     known_types.update({"String", "Bool", "Int", "Double", "Float", "Array", "Dictionary", "Set", "Optional", "Result"})
     collection_results = {spelling: "Array<>" for element in known_types
                           for spelling in (f"[{element}]", f"[{element}]?", f"Array<{element}>", f"Array<{element}>?")}
@@ -371,7 +415,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
         implicit_untyped = written.startswith("!")
-        receiver, separator, member = written.removeprefix("!").partition("..")
+        expected_type = written.startswith("=")
+        attribute_context = written.startswith("&")
+        argument_context = written.startswith("^")
+        receiver, separator, member = written.lstrip("!=&^").partition("..")
         constructor = member.startswith("..")
         deep = member.startswith(".") and not constructor
         if constructor or deep:
@@ -390,17 +437,26 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 receiver, separator = "", ""
             else:
                 continue
+        scope = scopes[written, kind]
+        argument_result = None
+        if argument_context:
+            argument_result = documented_argument_type(receiver, scope, suffixes, known_types, own)
+            if argument_result:
+                receiver, deep, constructor = argument_result, False, False
+            else:
+                receiver, separator, implicit_untyped = "", "", True
         generic_receiver = "<>" in receiver
         receiver = receiver.replace("<>", "")
         documented_result = None
         if deep and not generated_owner:
-            resolved = resolved_property_chain(receiver, indices, property_types, known_types, collection_results)
+            resolved = resolved_property_chain(receiver, indices, property_types, known_types, collection_results, unwrap_final=expected_type)
             if resolved:
                 result, used_app_property = resolved
                 documented_result = receiver, used_app_property
                 receiver, deep = result, False
                 generic_receiver = "<>" in receiver
                 receiver = receiver.replace("<>", "")
+        expected_unresolved = expected_type and (deep or not separator)
         written_receiver = bool(separator and not deep and not constructor and not generated_owner)
         name = "." + member if member else receiver
         stem, labels = usage["call_parts"](name)
@@ -418,7 +474,6 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         root_name = (receiver if separator else stem).removeprefix("#").partition(".")[0]
         if kind == "types" and name in modules:
             continue  # the collector also visits a module qualifier as a bare name
-        scope = scopes[written, kind]
         explicit_module = root_name if root_name in modules and "." in (receiver if separator else stem) else None
         owners = dict(root_hints.get(root_name, {}))
         witnesses = {}
@@ -533,7 +588,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             if name.startswith("."):
                 # A method spelling can be a planning lead. A bare property can have an unrelated receiver.
                 owners = {module: evidence for module, evidence in member_hints.get(stem[1:], {}).items()
-                          if module in scope and labels is not None}
+                          if (module in scope or evidence.startswith("documented ownership:")) and labels is not None
+                          and (not written_receiver or module in receiver_modules)}
             if len(owners) == 1:
                 module, fallback = next(iter(owners.items()))
                 qualified = name.removeprefix(module + ".").removeprefix("#")
@@ -542,7 +598,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                                and not implicit_untyped and len(candidates) == 1 and bool(candidates[0][2])
                                and (not written_receiver or candidates[0][0] in receiver_modules
                                     or candidates[0][0] in direct_member_modules))
-        if (not candidates or len(candidates) > 1 or app_match
+        if (expected_unresolved or not candidates or len(candidates) > 1 or app_match
                 or (name.startswith(".") and fallback is None and candidates[0][0] not in witnesses
                     and not receiver_evidence and not inventory_candidate)):
             # Imports constrain where a reference might be visible, but cannot establish its owner.
@@ -583,7 +639,11 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                       "some" if found or target_passed else
                       "unknown" if passed and not has_target_witness else "no")
             detail = ", ".join(sorted(names))
-            if documented_result:
+            if argument_result:
+                detail += f" (documented argument type: {argument_result})"
+            elif attribute_context and separator:
+                detail += f" (attribute argument origin: {receiver})"
+            elif documented_result:
                 origin, app_property = documented_result
                 description = "resolved app property chain" if app_property else "documented receiver result"
                 detail += f" ({description}: {origin})"

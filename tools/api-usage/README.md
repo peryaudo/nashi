@@ -228,7 +228,15 @@ can supply an inventory receiver candidate when the app has no matching declarat
 and no directly written receiver contradicts that module. Receiver-less properties,
 initializers and implicit members without a type context still require a witness or
 receiver evidence. Source-only implicit member keys with no written type context
-carry `!` before the member to preserve that distinction. Multiple candidate modules
+carry `!` before the member to preserve that distinction. An assignment's implicit
+member key carries `=` and retains the assigned property's full chain. Its final
+written or documented property type supplies the expected type, with an optional
+wrapper removed. An unresolved assigned type cannot supply a module candidate.
+A single-argument method context carries `^` and its written call spelling; agreeing
+documented parameter types can establish the expected type. An attribute argument
+origin carries `&` followed by the attribute name. A directly returned implicit
+member uses the declared function result, including `Self` in an extension.
+Multiple candidate modules
 remain ambiguous. A directly
 typed receiver disambiguates app declarations on other types; app declarations on
 the written receiver and unresolved intermediate results retain their ambiguity. A shared
@@ -239,7 +247,9 @@ with `version`, `groups` and `aliases`. Each group has `module`, `basis` (`docum
 `source` (citation), `roots` (unqualified type or function names) and `members` (receiver-less
 member stems). Documented notes cite existing official-documentation summaries. Planned notes
 cite the project scope and are provisional leads for the subsequent official-documentation
-inventory work. The report marks their provenance explicitly and tallies planned ownership
+inventory work. A documented member note may establish a candidate through a
+re-export even when its module is not directly imported, provided the written
+receiver does not contradict it. The report marks their provenance explicitly and tallies planned ownership
 rows separately in the module summary. `aliases` entries identify a documented type alias
 (`module`, `name`) and its defining type (`targetModule`, `target`) with a `source` citation.
 When both are inventory candidates for an unqualified type reference, the defining type gets
@@ -251,7 +261,10 @@ unestablished even if a host witness passes. Mixed compile verdicts list each pr
 witness to its `probe` ID, syntactic `reference` spelling and `symbol` spelling on the
 observed receiver. An optional `targetProbe` names a current public target witness whose
 source also uses that reference; its passing verdict supplies declaration evidence, independently
-of the mapped compile probe's verdict. Entries are unique by probe ID, and every public `FirstAppInventory`
+of the mapped compile probe's verdict. An optional `related` array of `{reference, symbol}` objects records additional
+contextual references explicitly compiled by the same probe. The references within
+an entry are distinct, and a primary `targetProbe` is not copied to related
+references. Entries are unique by probe ID, and every public `FirstAppInventory`
 probe whose name starts with `compile_ownership_` needs a mapping. The report validates the current
 public oracle golden and requires a single boolean `compiles = true` record. Missing,
 stale or invalid goldens fail report generation. Type and macro entries supply ownership

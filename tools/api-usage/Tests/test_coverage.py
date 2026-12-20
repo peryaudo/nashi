@@ -81,6 +81,9 @@ class UsageCoverage(unittest.TestCase):
                   symbol("Value.missing", "property", compileProbe=None),
                   symbol("Value.shared", "property", declaration="class var shared: Value { get }", compileProbe=None),
                   symbol("Value.other", "property", declaration="var other: Reexported { get }", compileProbe=None),
+                  symbol("Value.target", "property", declaration="var target: OtherValue? { get set }", compileProbe=None),
+                  symbol("OtherValue.choice", "property", declaration="static var choice: OtherValue { get }", compileProbe=None),
+                  symbol("Value.convert(using:)", "method", declaration="static func convert(using value: OtherValue) -> Int", compileProbe=None),
                   symbol("OtherValue", "struct", compileProbe=None),
                   symbol("SharedName", "struct", compileProbe=None),
                   symbol("Value.action()", "method", compileProbe=None),
@@ -108,7 +111,15 @@ let x = Value.missing
 let absent = Value.notInventoried
 let sameType = Value.shared.notInventoried
 let optionalResult = Value().unlisted()
+Value.shared.target = .choice
+Value.shared.unknown = .choice
+let converted = Value.convert(using: .choice)
+struct Slot {
+    var selected: OtherValue?
+    func set() { self.selected = .choice }
+}
 let inferredReceiver = unknownReceiver.uniqueMethod()
+let documentedReexport = unknownReceiver.reexportedCall()
 let unrelated: Uncatalogued
 let contradictory = unrelated.uniqueMethod()
 let collection: [Value] = []
@@ -154,11 +165,14 @@ let explicitMember = planned.action()
 let wrapped: PlannedType<Own>
 let wrappedMember = wrapped.action()
 let localMember = planned.localMember()
-extension NewKit.PlannedType { func localMember() {} }
+extension NewKit.PlannedType {
+    func localMember() {}
+    func make() -> Self { return .init(get: {}, set: {}) }
+}
 let chain = planned.child.unlisted()
 let longChain = planned.one.two.newModifier()
 let multiple = PlannedType.multiple()
-@PlannedType actor Repo {}
+@PlannedType(.unique) actor Repo {}
 extension Repo {
     func use() { generated.newModifier() }
 }
@@ -176,7 +190,9 @@ let documentedChain = Value.shared.other.receiverMember()
 """)
         ownership = {"version": 2, "groups": [{
             "module": "NewKit", "basis": "planned", "source": "fixture planning list",
-            "roots": ["PlannedType", "PlannedOnly"], "members": ["newModifier"]}],
+            "roots": ["PlannedType", "PlannedOnly"], "members": ["newModifier"]}, {
+            "module": "Other", "basis": "documented", "source": "fixture documented member",
+            "roots": [], "members": ["reexportedCall"]}],
             "aliases": [{"module": "Kit", "name": "AliasValue", "targetModule": "Other", "target": "AliasValue",
                          "source": "fixture alias memo"}]}
         ownership_path = self.put("docs/first-app-ownership.json", json.dumps(ownership))
@@ -206,7 +222,8 @@ let documentedChain = Value.shared.other.receiverMember()
             golden_paths[probe] = self.put("conformance/goldens/" + probe + ".json", json.dumps(golden))
         self.put("conformance/PASSING.txt", "\n".join(sorted((PROBE, type_probe, multiple_one, targeted_target_probe))) + "\n")
         compile_map = {"version": 2, "entries": [
-            {"probe": type_probe, "reference": "PlannedType", "symbol": "PlannedType"},
+            {"probe": type_probe, "reference": "PlannedType", "symbol": "PlannedType",
+             "related": [{"reference": "PlannedType.unique", "symbol": "PlannedType(.unique)"}]},
             {"probe": member_probe, "reference": ".newModifier()", "symbol": "PlannedType.newModifier()"},
             {"probe": generated_probe, "reference": "PlannedType.generated", "symbol": "PlannedType.generated"},
             {"probe": multiple_one, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"},
@@ -230,11 +247,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
-        self.assertIn("| Kit | 11 | 29 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 14 | 20 | 2 | 2 | 1 |\n", report)
+        self.assertIn("| Kit | 17 | 41 | 3 | 2 | 0 |\n", report)
+        self.assertIn("| NewKit | 16 | 22 | 3 | 3 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
         self.assertIn("| .notInventoried | members | 1 | no | no entry | .notInventoried (documented receiver result: Value.shared) |\n", report)
+        self.assertIn("| .choice | members | 1 | no | no entry | OtherValue.choice (documented receiver result: Value.shared.target) |\n", report)
+        self.assertIn("| .choice | members | 1 | no | no entry | OtherValue.choice (written receiver root: OtherValue) |\n", report)
+        self.assertIn("| .choice | members | 1 | no | no entry | OtherValue.choice (documented argument type: OtherValue) |\n", report)
         self.assertIn(f"| PlannedType | types | 7 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
@@ -243,13 +263,16 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (resolved app property chain: Value.shared.next) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn("| .action() | members | 1 | no | no entry | .action() (written receiver root: PlannedType) |\n", report)
         self.assertIn("| .uniqueMethod() | members | 1 | no | no entry | Value.uniqueMethod() (inventory receiver candidate) |\n", report)
+        self.assertIn(f"| .unique | members | 1 | yes | yes | PlannedType(.unique) (attribute argument origin: PlannedType) (oracle compiles: {type_probe}) (receiver candidate) |\n", report)
+        self.assertIn("| .init(get:set:) | members | 1 | no | no entry | .init(get:set:) (written receiver root: PlannedType) |\n", report)
         self.assertIn(f"| PlannedType.generated | members | 1 | no | no | PlannedType.generated (oracle compiles: {generated_probe}) |\n", report)
         self.assertNotIn("| .unlisted() | members | 1 | no |", report)
         self.assertIn("| .child | members | 1 | no | no entry | .child (written receiver root: PlannedType) |\n", report)
         self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | some | some | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) (Linux: {multiple_one} PASS, {multiple_two} is not listed in conformance/PASSING.txt) |\n", report)
-        self.assertIn("| Other | 3 | 3 | 0 | 0 | 0 |\n", report)
+        self.assertIn("| Other | 4 | 4 | 0 | 0 | 0 |\n", report)
         self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
+        self.assertIn("| .reexportedCall() | members | 1 | no | no entry | .reexportedCall() (documented ownership: fixture documented member) |\n", report)
         self.assertIn("| .receiverMember() | members | 1 | no | no entry | .receiverMember() (documented receiver result: Value.shared.other) |\n", report)
         self.assertIn("| AliasValue | types | 1 | no | no entry | AliasValue; Kit.AliasValue aliases Other.AliasValue (fixture alias memo) |\n", report)
         self.assertIn("| Kit.AliasValue | types | 1 | no | no entry | AliasValue |\n", report)
@@ -267,13 +290,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn("| .ownMethod() | members | 1 | unknown | unknown | app declaration also matches; imports: NewKit |\n", unresolved)
         self.assertIn("| .unlisted() | members | 1 | unknown | unknown | imports: NewKit |\n", unresolved)
         self.assertIn("| .unlisted() | members | 1 | unknown | unknown | imports: Kit |\n", unresolved)
+        self.assertIn("| .choice | members | 1 | unknown | unknown | Kit: OtherValue.choice; long receiver chain root: Value.shared.unknown; imports: Kit |\n", unresolved)
         self.assertIn("| .notInventoried | members | 1 | unknown | unknown | imports: Kit, NewKit |\n", unresolved)
         self.assertIn("| .localMember() | members | 1 | unknown | unknown | app declaration also matches; NewKit: .localMember(); written receiver root: PlannedType; imports: NewKit |\n", unresolved)
         for app_name in ("appFunction(label:)", "ownMethod()", "callback()", "localCallback()",
                          "typedCallback()", "simpleCallback()", "closure(_:)", "simpleClosure(_:)",
                          "Value.appExtension()", "Value.appProperty", "Value.LocalNested"):
             self.assertNotIn("| " + app_name + " |", report)
-        self.assertIn("| OtherValue | types | 1 | yes | no entry | OtherValue |\n", report)
+        self.assertIn("| OtherValue | types | 2 | yes | no entry | OtherValue |\n", report)
         self.assertIn("| Value.init() | members | 2 | yes | yes | Value.init() |\n", report)
         self.assertIn("| Value.missing | members | 1 | no | no entry | Value.missing |\n", report)
         self.assertNotIn("Excluded", report)
@@ -301,6 +325,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"{member_probe}: missing or unusable oracle golden", result.stderr)
         self.assertEqual(output.read_text(), report)
         golden_paths[member_probe].write_text(json.dumps(golden_documents[member_probe]))
+        related = compile_map["entries"][0]["related"]
+        related.append(related[0])
+        map_path.write_text(json.dumps(compile_map))
+        result = run(command)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn(f"{type_probe}: invalid or duplicate related compile reference", result.stderr)
+        self.assertEqual(output.read_text(), report)
+        related.pop()
         compile_map["entries"].append(compile_map["entries"][0])
         map_path.write_text(json.dumps(compile_map))
         result = run(command)

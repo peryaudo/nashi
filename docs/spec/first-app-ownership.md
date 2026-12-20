@@ -148,6 +148,19 @@ receiver evidence, including when reached through a documented property result.
 Untyped implicit members, bare properties and initializer spellings still need
 receiver or oracle evidence. A root does not establish the exact declaring extension or overload. Public compile witnesses
 and declarations remain separate evidence for compile and target declaration status.
+For right-hand implicit members, the source tally retains the assigned property path,
+not just the owning object's type. The documented result of
+`URLSessionConfiguration.requestCachePolicy` is `NSURLRequest.CachePolicy`;
+`URLSessionConfiguration.urlCache` supplies `URLCache` after stripping its optional.
+The report therefore uses the existing Foundation inventory and compile probes for
+`returnCacheDataElseLoad` and `shared` on those types. A direct implicit initializer
+returned from a function uses its written result or the extended type for `Self`.
+The documented single `withAllowedCharacters:` parameter of
+`addingPercentEncoding` supplies `CharacterSet` for `.urlQueryAllowed`.
+The `SwiftData/FirstAppInventory/compile_ownership_macro_Attribute` source explicitly
+compiles `@Attribute(.unique)`. Its related contextual reference supplies the
+SwiftData candidate for this argument without attributing a nominal `Attribute`
+member declaration to the macro.
 
 ## Not probed
 
@@ -166,6 +179,12 @@ establish the typed CGRect result, selector, and coordinates for that encoding
 and two same-size non-rectangle encodings. Getter calls with 24-byte and
 40-byte encodings ended the process. See `docs/spec/Foundation/NSNumber.md`
 for the direct observations and the storage-size precondition.
+
+The app's `localizedStandardContains(_:)` string call is attributed to Foundation
+from the documented scope exclusion in `docs/spec/Foundation/String.md`; it
+remains uninventoried. A typed Foundation compile witness and value observations for case, diacritics, composed
+and decomposed characters, width, numeric substrings, empty needles and empty
+receivers would establish its public shape and behavior.
 
 ## Target observations
 

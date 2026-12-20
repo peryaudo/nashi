@@ -365,6 +365,16 @@ private final class Collector: SyntaxVisitor {
         return specialized ? path + "<>" : path
     }
 
+    private func propertyAnnotationRoot(_ type: TypeSyntax) -> String? {
+        if let optional = type.as(OptionalTypeSyntax.self) {
+            return annotationRoot(optional.wrappedType).map { $0 + "?" }
+        }
+        if let optional = type.as(ImplicitlyUnwrappedOptionalTypeSyntax.self) {
+            return annotationRoot(optional.wrappedType).map { $0 + "!" }
+        }
+        return annotationRoot(type)
+    }
+
     private func staticExpressionRoot(_ expression: ExprSyntax) -> String? {
         if let path = typePath(expression) { return path }
         if let access = expression.as(MemberAccessExprSyntax.self), let base = access.base {
@@ -559,12 +569,37 @@ private final class Collector: SyntaxVisitor {
                 let elements = Array(sequence.elements)
                 if elements.count == 3, elements[1].is(AssignmentExprSyntax.self),
                    let left = elements[0].as(MemberAccessExprSyntax.self), let base = left.base,
-                   let receiver = receiverRoot(base) {
-                    return receiver.hasSuffix(".") ? receiver : receiver + "."
+                   let receiver = receiverRoot(base), let property = identifier(left.declName.baseName) {
+                    let origin = receiver.split(separator: ".").joined(separator: ".")
+                    let intermediate = receiver.hasSuffix("..") ? ".<result>" : ""
+                    return "=" + origin + intermediate + "." + property + "."
                 }
             }
             if let argument = scope.as(LabeledExprSyntax.self) {
-                return callbackArgumentRoot(argument)
+                if let root = callbackArgumentRoot(argument) { return root }
+                if let attribute = argument.parent?.parent?.as(AttributeSyntax.self),
+                   let type = typePath(attribute.attributeName) { return "&" + type }
+                if let arguments = argument.parent?.as(LabeledExprListSyntax.self), arguments.count == 1,
+                   let call = arguments.parent?.as(FunctionCallExprSyntax.self),
+                   let member = call.calledExpression.as(MemberAccessExprSyntax.self),
+                   let name = identifier(member.declName.baseName) {
+                    return "^" + name + labels(call)
+                }
+                return nil
+            }
+            if let statement = scope.as(ReturnStmtSyntax.self),
+               statement.expression?.id == (call(of: node)?.id ?? node.id) {
+                var container = statement.parent
+                while let parent = container {
+                    if let function = parent.as(FunctionDeclSyntax.self), let type = function.signature.returnClause?.type {
+                        if type.as(IdentifierTypeSyntax.self)?.name.text == "Self" || type.trimmedDescription == "Self" {
+                            return enclosingTypes.last?.last
+                        }
+                        return annotationRoot(type)
+                    }
+                    if parent.is(ClosureExprSyntax.self) { return nil }
+                    container = parent.parent
+                }
             }
             if scope.is(SwitchCaseLabelSyntax.self) {
                 var container = scope.parent
@@ -684,7 +719,7 @@ private final class Collector: SyntaxVisitor {
             for binding in node.bindings {
                 if let name = binding.pattern.as(IdentifierPatternSyntax.self).flatMap({ identifier($0.identifier) }) {
                     recordDeclaredMember(name)
-                    if extendedReferences, let type = bindingRoot(name, in: node).root {
+                    if extendedReferences, let type = binding.typeAnnotation.flatMap({ propertyAnnotationRoot($0.type) }) ?? bindingRoot(name, in: node).root {
                         let owner = enclosingTypes.flatMap { $0 }.joined(separator: ".")
                         if !owner.isEmpty { facts.propertyTypes[owner + "." + name, default: []].insert(type) }
                     }
