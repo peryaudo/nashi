@@ -437,6 +437,17 @@ private final class Collector: SyntaxVisitor {
         return nil
     }
 
+    private func deepReceiverRoot(_ expression: ExprSyntax) -> String? {
+        if let root = receiverRoot(expression), isCapitalized(root) { return root }
+        if let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
+            return deepReceiverRoot(base)
+        }
+        if let optional = expression.as(OptionalChainingExprSyntax.self) {
+            return deepReceiverRoot(optional.expression)
+        }
+        return nil
+    }
+
     private func callbackArgumentRoot(_ argument: LabeledExprSyntax) -> String? {
         guard let arguments = argument.parent?.as(LabeledExprListSyntax.self),
               let call = arguments.parent?.as(FunctionCallExprSyntax.self),
@@ -698,7 +709,9 @@ private final class Collector: SyntaxVisitor {
                 let staticPath = node.base.flatMap { typePath($0) }
                 let receiver = extendedReferences && staticPath == nil
                     ? (node.base.flatMap { receiverRoot($0) } ?? (node.base == nil ? implicitRoot(node) : nil)) : nil
-                let prefix = staticPath ?? receiver.map { $0 + "." } ?? ""
+                let deep = extendedReferences && staticPath == nil && receiver == nil
+                    ? node.base.flatMap(deepReceiverRoot) : nil
+                let prefix = staticPath ?? receiver.map { $0 + "." } ?? deep.map { $0 + ".." } ?? ""
                 record(member: prefix + "." + name + arguments)
             }
         }

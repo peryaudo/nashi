@@ -140,6 +140,7 @@ let plannedOnly: PlannedOnly
 let member = PlannedType.missingMember
 let transformed = planned.newModifier()
 let chain = planned.child.unlisted()
+let longChain = planned.one.two.newModifier()
 let multiple = PlannedType.multiple()
 @PlannedType actor Repo {}
 extension Repo {
@@ -203,12 +204,13 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
         self.assertIn("| Kit | 6 | 13 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 10 | 13 | 1 | 1 | 1 |\n", report)
+        self.assertIn("| NewKit | 13 | 16 | 1 | 1 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
         self.assertIn(f"| PlannedType | types | 4 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (long receiver chain root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType.generated) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn(f"| PlannedType.generated | members | 1 | no | no | PlannedType.generated (oracle compiles: {generated_probe}) |\n", report)
         self.assertIn("| .unlisted() | members | 1 | no | no entry | .unlisted() (written receiver root: PlannedType) |\n", report)

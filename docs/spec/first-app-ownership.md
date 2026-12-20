@@ -9,9 +9,9 @@ references, including the explicit receiver spelling used in a member witness.
 
 ## Oracle answers
 
-The 212 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
+The 218 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
 UserNotifications, Dispatch, Foundation and Combine, plus two target-area Foundation
-witnesses (214 total), each have a current
+witnesses (220 total), each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
 
@@ -80,6 +80,13 @@ property and the call with a CGRect and `false`. These results establish public
 reference availability in the recorded contexts. Intermediate expression types
 and overload identities still require source-type evidence.
 
+The six later witnesses record `compiles = true` for `Path.addRoundedRect(in:cornerSize:)`
+with a CGRect and CGSize, Text's `onPreferenceChange` with a minimal PreferenceKey
+and trailing closure, `UNAuthorizationOptions.alert` and `.sound`,
+`UNNotificationRequest.content`, and `UNNotificationContent.userInfo`. Their probe
+IDs and written spellings are in the compile mapping. A longer receiver chain root
+can help distinguish a same-spelled app member when a matching module witness exists.
+
 ## Source receiver evidence
 
 The source-only collector retains roots from explicit type annotations, constructor
@@ -101,8 +108,8 @@ nested type such as `EnvironmentValues.Diff` is excluded from the framework inve
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/152 PASS` for SwiftUI, `0/24 PASS`
-for SwiftData, `0/17 PASS` for UIKit, and `0/12 PASS` for UserNotifications. Their
+The filtered Linux conform judges reported `0/154 PASS` for SwiftUI, `0/24 PASS`
+for SwiftData, `0/17 PASS` for UIKit, and `0/16 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.

@@ -299,6 +299,9 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
         receiver, separator, member = written.partition("..")
+        deep = member.startswith(".")
+        if deep:
+            member = member[1:]
         generated_owner = None
         if written.startswith("@"):
             property_name = receiver[1:]
@@ -343,7 +346,11 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             exact = oracle_probes.get((module, qualified), ())
             if separator:
                 receiver_member = receiver.removeprefix(module + ".") + name
-                exact = exact or oracle_probes.get((module, receiver_member), ())
+                direct_witness = oracle_probes.get((module, receiver_member), ())
+                if direct_witness:
+                    exact = direct_witness
+                elif labels is None and not deep:
+                    exact = tuple(entry for entry in exact if entry["symbol"] == receiver_member)
                 direct_matches = entries.get(receiver_member, []) or usage["match_member_call"](receiver_member, functions, methods)
                 if direct_matches or receiver_member in declarations[module]:
                     qualified = receiver_member
@@ -364,6 +371,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         # since another module may re-export an equally named declaration.
         if generated_owner:
             owners = {generated_owner: "attached attribute property witness"}
+        if deep and not any(module in witnesses for module in ({explicit_module} if explicit_module else owners)):
+            separator = ""
+            explicit_module = None
+            owners = {}
         if separator and not explicit_module and len(owners) == 1:
             receiver_module = next(iter(owners))
             if not witnesses or receiver_module in witnesses:
@@ -464,7 +475,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                       "unknown" if passed and not has_target_witness else "no")
             detail = ", ".join(sorted(names))
             if separator:
-                detail += f" (written receiver root: {receiver})"
+                detail += f" ({'long receiver chain root' if deep else 'written receiver root'}: {receiver})"
             if exact:
                 detail += " (oracle compiles: " + ", ".join(entry["probe"] for entry in exact) + ")"
                 if name.startswith("."):

@@ -283,10 +283,11 @@ public enum Scan {
                 } else if isOwn(reference), let separator = reference.name.range(of: "..") {
                     let owner = String(reference.name[..<separator.lowerBound])
                     let bases = inherited[owner, default: []].subtracting(topLevel)
-                    let member = String(reference.name[separator.upperBound...].prefix { $0 != "(" })
-                    let prefix = bases.count == 1 && !declares(owner, member: member)
+                    let tail = reference.name[separator.upperBound...]
+                    let member = String(tail.prefix { $0 != "(" })
+                    let prefix = !tail.hasPrefix(".") && bases.count == 1 && !declares(owner, member: member)
                         ? bases.first! + "." : ""
-                    tally.members[prefix + "." + reference.name[separator.upperBound...], default: 0] += count
+                    tally.members[prefix + "." + (tail.hasPrefix(".") ? tail.dropFirst() : tail), default: 0] += count
                 } else if reference.name.hasPrefix(".") || !isOwn(reference) {
                     tally.members[reference.name, default: 0] += count
                 }

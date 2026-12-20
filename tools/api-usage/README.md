@@ -192,7 +192,9 @@ per-file imports and adds qualified member and free function declaration spellin
 static path `Root.member(labels:)`. The root comes from a constructor, lexical type
 annotation, explicit receiver chain, or an implicit member's written type context.
 An app type with a single written external base or conformance can contribute that
-base as a receiver root. This is source evidence for module attribution; intermediate
+base as a receiver root. `Root...member(labels:)` retains a longer property chain
+root, which contributes module evidence only with a matching oracle witness. This
+is source evidence for module attribution; intermediate
 calls may return a different type. The report retains the root in the candidate column. Unbound bare value receivers
 are also recorded, and appear in the framework report when an inventory match or
 compile witness supplies ownership evidence. A key `@Attribute.property` or

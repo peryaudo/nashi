@@ -2,22 +2,26 @@
 # Known gaps: UserNotifications/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 12 probes wait for
+module in the filtered probe build, so these 16 probes wait for
 harness/first-app-modules and UserNotifications/FirstAppDeclarations.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
 
 Probe IDs below are relative to this area.
 
+- `compile_ownership_member_UNAuthorizationOptions_alert`
+- `compile_ownership_member_UNAuthorizationOptions_sound`
+- `compile_ownership_member_UNNotificationContent_userInfo`
+- `compile_ownership_member_UNNotificationRequest_content`
 - `compile_ownership_member_current`
 - `compile_ownership_member_getNotificationSettings`
 - `compile_ownership_member_notificationSettings`
 - `compile_ownership_member_requestAuthorization`
 - `compile_ownership_type_UNAuthorizationOptions`
 - `compile_ownership_type_UNAuthorizationStatus`
-- `compile_ownership_type_UNNotification`
 - `compile_ownership_type_UNNotificationPresentationOptions`
 - `compile_ownership_type_UNNotificationResponse`
 - `compile_ownership_type_UNNotificationSettings`
-- `compile_ownership_type_UNUserNotificationCenter`
+- `compile_ownership_type_UNNotification`
 - `compile_ownership_type_UNUserNotificationCenterDelegate`
+- `compile_ownership_type_UNUserNotificationCenter`

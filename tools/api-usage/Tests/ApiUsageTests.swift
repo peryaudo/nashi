@@ -87,7 +87,7 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertNil(result.members["queue"])
         XCTAssertEqual(result.members["Options..banner"], 1)
         XCTAssertEqual(result.members["Options..sound"], 1)
-        XCTAssertEqual(result.members[".map()"], 1)
+        XCTAssertEqual(result.members["Queue...map()"], 1)
         XCTAssertNil(result.members["Queue..map()"])
     }
 
