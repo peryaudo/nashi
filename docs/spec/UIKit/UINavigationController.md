@@ -325,6 +325,21 @@ top item keeps its identity, and the requested back title and visible back label
 the visible top title remains "Map". The target updates the bar's item stack and lays out its labels even when the displayed
 top controller's identity does not change.
 
+### Landing pass-rate comparison
+
+The repeated public judge reported 277/321 PASS. The 44 failures consist of the 43 compile probes awaiting types
+and the pushed-back structural snapshot listed in the gaps file. These make up 13.7% of the public denominator.
+The protected coverage samples navigation behavior and has no compile probes. Reapplying the existing comparator
+to the cached landing results confirms the rejected comparison and that the public failure fraction is the larger one.
+The coverage imbalance accounts for the rejection. The protected observations are under
+`conformance/holdout/` and `conformance/goldens/_holdout/`.
+
+The item's goal preserves the gaps and their probes and goldens. Adding observations of unavailable
+types to the protected sample would duplicate excluded behavior to affect the pass-rate comparison. The original
+compile inventory and behavioral observations remain necessary for their later implementation. The comparison identified
+no additional in-scope behavior requiring correction. Resolution of the area-wide landing criterion needs a
+planner decision about the existing documented scope and the way its coverage is judged.
+
 ## Ended the process
 
 Oracle request `001797759264156-dbb49288` observed the following calls terminating the app with an uncaught exception.
