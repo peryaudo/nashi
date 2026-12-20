@@ -792,6 +792,8 @@ class UniquePlistDictionary(dict):
 
 
 def application_info(package, settings, name):
+    generate = settings.get("GENERATE_INFOPLIST_FILE") == "YES"
+    info = {}
     if settings.get("INFOPLIST_FILE"):
         path = regular_file(package / expand_build_settings(settings["INFOPLIST_FILE"], settings))
         info = plistlib.loads(path.read_bytes(), dict_type=UniquePlistDictionary)
@@ -800,17 +802,30 @@ def application_info(package, settings, name):
         info = expand_build_settings(info, settings)
         if info.get("CFBundleExecutable", name) != name:
             raise ValueError(f"{path} must describe the executable {name}")
-    elif settings.get("GENERATE_INFOPLIST_FILE") == "YES":
-        info = {"CFBundleExecutable": name, "CFBundleIdentifier": settings["PRODUCT_BUNDLE_IDENTIFIER"],
-                "CFBundleName": name, "CFBundlePackageType": "APPL",
-                "CFBundleShortVersionString": settings["MARKETING_VERSION"],
-                "CFBundleVersion": settings["CURRENT_PROJECT_VERSION"]}
-        info = expand_build_settings(info, settings)
-    else:
+    elif not generate:
         raise ValueError("expected generated application Info.plist or INFOPLIST_FILE")
-    if settings.get("GENERATE_INFOPLIST_FILE") == "YES":
+    if generate:
+        info.setdefault("CFBundleExecutable", name)
+        info.setdefault("CFBundleName", name)
+        info.setdefault("CFBundlePackageType", "APPL")
+        for key, setting in (("CFBundleIdentifier", "PRODUCT_BUNDLE_IDENTIFIER"),
+                             ("CFBundleShortVersionString", "MARKETING_VERSION"),
+                             ("CFBundleVersion", "CURRENT_PROJECT_VERSION")):
+            if setting in settings:
+                info[key] = expand_build_settings(settings[setting], settings)
+            elif key not in info:
+                raise ValueError(f"missing build setting {setting} or Info.plist key {key}")
         generated_info_settings(settings, info)
     return info
+
+
+def compilation_conditions(plan, target, settings):
+    key = "SWIFT_ACTIVE_COMPILATION_CONDITIONS"
+    inherited = ""
+    if key in target["target_build_settings"]:
+        inherited = plan["project_build_settings"].get(key, "")
+        inherited = inherited.replace("$(inherited)", "").replace("${inherited}", "")
+    return expand_build_settings(settings.get(key, ""), {**settings, "inherited": inherited}).split()
 
 
 def build_xcode_app(args, project, *, quiet=False):
@@ -833,6 +848,7 @@ def build_xcode_app(args, project, *, quiet=False):
     resources = [package / resource for resource in target["resources"]]
     settings.update(PRODUCT_NAME=name, EXECUTABLE_NAME=name)
     info = application_info(package, settings, name)
+    conditions = compilation_conditions(plan, target, settings)
     flags = target_flags()
     directory = package / ".build" / "nashi" / args.configuration
     directory.mkdir(parents=True, exist_ok=True)
@@ -849,9 +865,8 @@ def build_xcode_app(args, project, *, quiet=False):
                    "-I", str(scratch), "-module-name", name, "-swift-version", mode,
                    settings.get("SWIFT_OPTIMIZATION_LEVEL",
                                 "-O" if args.configuration == "release" else "-Onone")]
-        for condition in settings.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "").split():
-            if condition != "$(inherited)":
-                command += ["-D", condition]
+        for condition in conditions:
+            command += ["-D", condition]
         if not any(source.name == "main.swift" for source in sources):
             command.append("-parse-as-library")
         subprocess.run([*command, *map(str, sources), *map(str, objects), *flags["link_flags"],

@@ -64,6 +64,11 @@ layout as SwiftPM app builds. Direct `.xcodeproj` arguments retain plan output.
 
 The application compiler uses `-Onone` and `-O` as the Debug and Release defaults
 when `SWIFT_OPTIMIZATION_LEVEL` is omitted. An explicit setting takes precedence.
+For `SWIFT_ACTIVE_COMPILATION_CONDITIONS`, a target's `$(inherited)` expands to
+the selected project configuration's conditions; at project level it expands
+to an empty string. Other references use the merged build settings and fail
+with a named diagnostic when undefined. The resulting whitespace-separated
+conditions are passed individually to the Swift compiler.
 For generated Info.plist files, `INFOPLIST_KEY_UIApplicationSceneManifest_Generation`
 selects an empty scene manifest dictionary for `YES` and omits it for `NO`.
 The presence of the dictionary opts into the scene lifecycle as described in
@@ -71,8 +76,8 @@ The presence of the dictionary opts into the scene lifecycle as described in
 settings generate individual unsupported-setting diagnostics. This includes the
 first app's launch screen, indirect input and device-specific orientation settings.
 
-An application target may supply `INFOPLIST_FILE` instead of generating its
-metadata. The build reads the named regular property-list file relative to the
+An application target may supply `INFOPLIST_FILE` with or without generated
+metadata enabled. The build reads the named regular property-list file relative to the
 source root (or at an absolute path). String values, including those inside
 arrays and dictionaries, expand `$(SETTING)` and `${SETTING}` references using
 the merged project and target settings. `TARGET_NAME`, `PRODUCT_NAME`,
@@ -83,6 +88,11 @@ values retain their original types, and version keys supplied only in the file
 are preserved. The expanded dictionary is written to the staged bundle, leaving
 the source plist unchanged. The existing minimal oracle scenario fixture and
 the explicit plist build test exercise this supported build path.
+When `GENERATE_INFOPLIST_FILE` is also `YES`, the build fills missing executable,
+name and package type keys from the application product. The bundle identifier
+and version settings take precedence when supplied, and their file values are
+used otherwise. A missing identifier or version in both sources is diagnosed.
+Supported generated `INFOPLIST_KEY_*` settings are then applied as above.
 
 ## Pinned application build verification
 

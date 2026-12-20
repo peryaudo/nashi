@@ -146,6 +146,66 @@ class XcodeProjectTests(unittest.TestCase):
                                                      b"<key>CFBundleName</key><string>Duplicate</string></dict>\n</plist>"))
         self.assertIn("duplicate property list key CFBundleName", self.build(self.root, status=1))
 
+    def test_directory_build_merges_generated_and_explicit_info_plist(self):
+        settings = ('PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; '
+                    'INFOPLIST_FILE = Info.plist; PRODUCT_BUNDLE_IDENTIFIER = org.example.demo; '
+                    'MARKETING_VERSION = 2.3; CURRENT_PROJECT_VERSION = 45; '
+                    'INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;')
+        project = (PROJECT.replace('packageProductDependencies = (product,);', '')
+                   .replace('buildPhases = (sources, resources);', 'buildPhases = (sources);')
+                   .replace('settings = { COMPILER_FLAGS = "-D FEATURE"; };', '')
+                   .replace('OTHER = target; CUSTOM = (one, "two words");', settings))
+        self.file.write_text(project)
+        (self.root / "Source Files/main.swift").write_text('print("application target")\n')
+        path = self.root / "Info.plist"
+        path.write_bytes(plistlib.dumps({"Custom": [True, "$(PRODUCT_NAME)"]}))
+        executable = Path(self.build(self.root)["executable"])
+        expected = {"CFBundleExecutable": "Demo", "CFBundleIdentifier": "org.example.demo",
+                    "CFBundleName": "Demo", "CFBundlePackageType": "APPL",
+                    "CFBundleShortVersionString": "2.3", "CFBundleVersion": "45",
+                    "Custom": [True, "Demo"], "UIApplicationSceneManifest": {}}
+        self.assertEqual(plistlib.loads((executable.parent / "Info.plist").read_bytes()), expected)
+
+        self.file.write_text(project.replace('MARKETING_VERSION = 2.3; CURRENT_PROJECT_VERSION = 45;', ''))
+        path.write_bytes(plistlib.dumps({"Custom": [True, "$(PRODUCT_NAME)"],
+                                         "CFBundleShortVersionString": "3.4", "CFBundleVersion": "56"}))
+        self.build(self.root)
+        self.assertEqual(plistlib.loads((executable.parent / "Info.plist").read_bytes()),
+                         {**expected, "CFBundleShortVersionString": "3.4", "CFBundleVersion": "56"})
+
+    def test_directory_build_inherits_compilation_conditions(self):
+        settings = ('PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; '
+                    'PRODUCT_BUNDLE_IDENTIFIER = org.example.demo; MARKETING_VERSION = 1.0; '
+                    'CURRENT_PROJECT_VERSION = 1;')
+        project = (PROJECT.replace('packageProductDependencies = (product,);', '')
+                   .replace('buildPhases = (sources, resources);', 'buildPhases = (sources);')
+                   .replace('settings = { COMPILER_FLAGS = "-D FEATURE"; };', '')
+                   .replace('OTHER = debug;', 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";')
+                   .replace('OTHER = release;', 'SWIFT_ACTIVE_COMPILATION_CONDITIONS = RELEASE;')
+                   .replace('OTHER = target; CUSTOM = (one, "two words");', settings +
+                            ' SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) $(MY_FLAGS)"; MY_FLAGS = FEATURE;')
+                   .replace('SWIFT_VERSION = 6.0;', 'SWIFT_VERSION = 6.0; ' + settings +
+                            ' SWIFT_ACTIVE_COMPILATION_CONDITIONS = FEATURE;'))
+        self.file.write_text(project)
+        (self.root / "Source Files/main.swift").write_text('''
+#if DEBUG
+print("debug")
+#endif
+#if RELEASE
+print("release")
+#endif
+#if FEATURE
+print("feature")
+#endif
+''')
+        debug = Path(self.build(self.root)["executable"])
+        release = Path(self.build(self.root, "--configuration", "release")["executable"])
+        self.assertEqual(subprocess.check_output([debug], text=True), "debug\nfeature\n")
+        self.assertEqual(subprocess.check_output([release], text=True), "feature\n")
+        self.file.write_text(project.replace('$(MY_FLAGS)', '$(MISSING_FLAGS)'))
+        self.assertIn("undefined build setting MISSING_FLAGS", self.build(self.root, status=1))
+        self.assertEqual(subprocess.check_output([debug], text=True), "debug\nfeature\n")
+
     def test_explicit_phases_and_configurations(self):
         debug = self.build(self.project, "--plan")
         release = self.build(self.project, "--configuration", "release")
