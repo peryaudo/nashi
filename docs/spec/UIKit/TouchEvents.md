@@ -3,7 +3,7 @@
 
 Spec memo for the delivery of one touch: finding the view under a point, the touch and event objects, the responder
 chain, and the tap recognizer with its action. "Documented behavior" holds own-words summaries of the cited pages.
-No oracle observation exists yet for this area; every question below is open until a golden is cited for it.
+Oracle observations for public calls that ended the process are recorded below. Other questions are open until a golden is cited for them.
 The area has two halves (ADR-0261, amendment of 2026-12-19): what a probe in the host app
 can observe, judged by probes; and the delivery of an injected tap, built after the documentation and shown by unit tests only.
 
@@ -277,9 +277,22 @@ Q12 to Q18 can be answered only under a real tap. They are kept here for `UIKit/
   view with `require(toFail:)`, one tap: the single tap comes, and only after a wait. The length of the wait is a question of
   its own: bound it by a few run loop limits, record only which of them it stayed within.
 
-## Not probed
+## Ended the process
 
-Nothing has been asked of the oracle for this area, so there is no answer to state.
+Oracle request `001797725034757-9a1a976f` recorded these exceptions on 2026-12-19:
+
+- `UIApplication.shared.sendAction(_:to:from:for:)` with an explicit `NSObject` target that does not implement the selector,
+  nil sender and nil event, ended with `NSInvalidArgumentException` (unrecognized selector). An explicit target must handle
+  the selector. `application_action_selector_availability` checks selector availability before dispatch and sends the supported
+  selector with the same nil arguments. `application_send_nil_target` covers the nil-target case.
+- `UITapGestureRecognizer.location(ofTouch:in:)` on a newly initialized recognizer with zero touches, index 0 and nil view,
+  ended with `NSRangeException`. A touch index must be less than `numberOfTouches`. `recognizer_idle_locations` records the
+  count and unindexed locations with and without attachment. No valid touch index exists in an idle recognizer, and a delivered
+  touch is outside the probe scope.
+
+The two crashing probes were discarded using `tools/conform --discard`. The replacement probes avoid the calls that ended the process.
+
+## Not probed
 
 - Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
 - The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
@@ -304,7 +317,7 @@ forwarding, recognizer attachment and ownership, idle state during configuration
 point containment with eligibility flags, and action dispatch.
 
 Q12–Q18 have no probes, by the bounds of the area. The direct forwarding probes
-exercise Q10 only and provide no evidence about the delivery of a touch. No oracle results have been recorded yet.
+exercise Q10 only and provide no evidence about the delivery of a touch.
 
 ## Holdout coverage
 
