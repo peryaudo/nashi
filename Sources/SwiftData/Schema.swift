@@ -5,7 +5,42 @@ internal import NashiRuntime
 
 public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unchecked Sendable {
     public init(_ types: [any PersistentModel.Type], version: Schema.Version = Version(1, 0, 0)) {
-        nashiUnimplemented("Schema.init(_:version:)")
+        self.version = version
+        var queue = types
+        var visited = Set<ObjectIdentifier>()
+        while let type = queue.first {
+            queue.removeFirst()
+            guard visited.insert(ObjectIdentifier(type)).inserted else { continue }
+            let entity = Entity(String(describing: type))
+            entity.propertyOrder = type.schemaMetadata.map(\.name)
+            for item in type.schemaMetadata {
+                let valueType = Swift.type(of: item.keypath).valueType
+                if let target = destination(valueType) {
+                    queue.append(target)
+                    let property = item.metadata as? Relationship ?? Relationship()
+                    property.name = item.name
+                    property.keypath = item.keypath
+                    property.valueType = valueType
+                    property.destination = String(describing: target)
+                    if property.isToOneRelationship { property.minimumModelCount = nil; property.maximumModelCount = nil }
+                    entity.relationships.insert(property)
+                } else {
+                    let property = item.metadata as? Attribute ?? Attribute()
+                    property.name = item.name
+                    property.valueType = valueType
+                    entity.attributes.insert(property)
+                }
+            }
+            entities.append(entity)
+        }
+        for entity in entities {
+            for relation in entity.relationships {
+                guard let target = entitiesByName[relation.destination] else { continue }
+                let candidates = target.relationships.filter { $0.destination == entity.name }
+                let inverse = candidates.first { $0.keypath == relation.inverseKeyPath || $0.inverseKeyPath == relation.keypath } ?? (candidates.count == 1 ? candidates.first : nil)
+                relation.inverseName = inverse?.name
+            }
+        }
     }
 
     public var debugDescription: String {
@@ -21,40 +56,33 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
     }
 
     public static func == (lhs: Schema, rhs: Schema) -> Bool {
-        nashiUnimplemented("Schema.==(_:_:)")
+        lhs.version == rhs.version && lhs.entities == rhs.entities
     }
 
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("Schema.hash(into:)")
+        hasher.combine(version)
+        hasher.combine(entities)
     }
 
-    public init(_ entities: Schema.Entity..., version: Schema.Version = Version(1, 0, 0)) {
-        nashiUnimplemented("Schema.init(_:version:)")
-    }
+    public init(_ entities: Schema.Entity..., version: Schema.Version = Version(1, 0, 0)) { nashiUnimplemented("Schema.init(_:version:)") }
 
-    public convenience init(_ types: any PersistentModel.Type..., version: Schema.Version = Version(1, 0, 0)) {
-        nashiUnimplemented("Schema.init(_:version:)")
-    }
+    public convenience init(_ types: any PersistentModel.Type..., version: Schema.Version = Version(1, 0, 0)) { self.init(types, version: version) }
 
     public init() {
-        nashiUnimplemented("Schema.init()")
+        self.version = Version(1, 0, 0)
     }
 
     public convenience init(versionedSchema: any VersionedSchema.Type) {
         nashiUnimplemented("Schema.init(versionedSchema:)")
     }
 
-    public var entities: [Schema.Entity] {
-        nashiUnimplemented("Schema.entities")
-    }
+    public private(set) var entities: [Schema.Entity] = []
 
     public var entitiesByName: [String : Schema.Entity] {
-        nashiUnimplemented("Schema.entitiesByName")
+        Dictionary(uniqueKeysWithValues: entities.map { ($0.name, $0) })
     }
 
-    public var version: Schema.Version {
-        nashiUnimplemented("Schema.version")
-    }
+    public private(set) var version: Schema.Version = Version(1, 0, 0)
 
     public var encodingVersion: Schema.Version {
         nashiUnimplemented("Schema.encodingVersion")
@@ -65,11 +93,11 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
     }
 
     public func entity<T>(for type: T.Type) -> Schema.Entity? where T: PersistentModel {
-        nashiUnimplemented("Schema.entity(for:)")
+        entitiesByName[Self.entityName(for: type)]
     }
 
     public static func entityName<T>(for type: T.Type) -> String where T: PersistentModel {
-        nashiUnimplemented("Schema.entityName(for:)")
+        String(describing: type)
     }
 
     public func save(to toURL: URL) throws {
@@ -82,31 +110,28 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
 
     public struct Version: Hashable, Comparable, Codable, CustomStringConvertible, Sendable {
         public init(_ major: Int, _ minor: Int, _ patch: Int) {
-            nashiUnimplemented("Schema.Version.init(_:_:_:)")
+            precondition(major >= 0 && minor >= 0 && patch >= 0)
+            self.major = major
+            self.minor = minor
+            self.patch = patch
         }
 
-        public var major: Int {
-            nashiUnimplemented("Schema.Version.major")
-        }
+        public private(set) var major: Int = 0
 
-        public var minor: Int {
-            nashiUnimplemented("Schema.Version.minor")
-        }
+        public private(set) var minor: Int = 0
 
-        public var patch: Int {
-            nashiUnimplemented("Schema.Version.patch")
-        }
+        public private(set) var patch: Int = 0
 
         public var description: String {
-            nashiUnimplemented("Schema.Version.description")
+            "\(major).\(minor).\(patch)"
         }
 
         public static func == (lhs: Schema.Version, rhs: Schema.Version) -> Bool {
-            nashiUnimplemented("Schema.Version.==(_:_:)")
+            lhs.major == rhs.major && lhs.minor == rhs.minor && lhs.patch == rhs.patch
         }
 
         public static func < (lhs: Schema.Version, rhs: Schema.Version) -> Bool {
-            nashiUnimplemented("Schema.Version.<(_:_:)")
+            (lhs.major, lhs.minor, lhs.patch) < (rhs.major, rhs.minor, rhs.patch)
         }
 
         public init(from decoder: any Decoder) throws {
@@ -118,7 +143,9 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         }
 
         public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("Schema.Version.hash(into:)")
+            hasher.combine(major)
+            hasher.combine(minor)
+            hasher.combine(patch)
         }
     }
 
@@ -136,15 +163,19 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         }
 
         public static func == (lhs: Schema.Attribute, rhs: Schema.Attribute) -> Bool {
-            nashiUnimplemented("Schema.Attribute.==(_:_:)")
+            lhs.name == rhs.name && lhs.valueType == rhs.valueType && lhs.options == rhs.options
         }
 
         public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("Schema.Attribute.hash(into:)")
+            hasher.combine(name)
+            hasher.combine(ObjectIdentifier(valueType))
+            hasher.combine(options)
         }
 
         public init(_ options: Schema.Attribute.Option..., originalName: String? = nil, hashModifier: String? = nil) {
-            nashiUnimplemented("Schema.Attribute.init(_:originalName:hashModifier:)")
+            self.options = options
+            self.originalName = originalName ?? ""
+            self.hashModifier = hashModifier
         }
 
         public init(
@@ -155,50 +186,39 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
             defaultValue: Any? = nil,
             hashModifier: String? = nil
         ) {
-            nashiUnimplemented("Schema.Attribute.init(name:originalName:options:valueType:defaultValue:hashModifier:)")
+            self.name = name
+            self.originalName = originalName ?? name
+            self.options = options
+            self.valueType = valueType
+            self.defaultValue = defaultValue
+            self.hashModifier = hashModifier
         }
 
-        public var defaultValue: Any? {
-            get { nashiUnimplemented("Schema.Attribute.defaultValue") }
-            set { nashiUnimplemented("Schema.Attribute.defaultValue") }
-        }
+        public var defaultValue: Any? = nil
 
-        public var options: [Schema.Attribute.Option] {
-            get { nashiUnimplemented("Schema.Attribute.options") }
-            set { nashiUnimplemented("Schema.Attribute.options") }
-        }
+        public var options: [Schema.Attribute.Option] = []
 
-        public var hashModifier: String? {
-            get { nashiUnimplemented("Schema.Attribute.hashModifier") }
-            set { nashiUnimplemented("Schema.Attribute.hashModifier") }
-        }
+        public var hashModifier: String? = nil
 
         public var isTransformable: Bool {
             nashiUnimplemented("Schema.Attribute.isTransformable")
         }
 
         public var isUnique: Bool {
-            nashiUnimplemented("Schema.Attribute.isUnique")
+            options.contains(.unique)
         }
 
-        public var name: String {
-            get { nashiUnimplemented("Schema.Attribute.name") }
-            set { nashiUnimplemented("Schema.Attribute.name") }
-        }
+        public var name: String = ""
 
-        public var originalName: String {
-            get { nashiUnimplemented("Schema.Attribute.originalName") }
-            set { nashiUnimplemented("Schema.Attribute.originalName") }
-        }
+        public var originalName: String = ""
 
-        public var valueType: any Any.Type {
-            get { nashiUnimplemented("Schema.Attribute.valueType") }
-            set { nashiUnimplemented("Schema.Attribute.valueType") }
-        }
+        public var valueType: any Any.Type = Any.self
 
         public struct Option: Hashable, Codable, CustomDebugStringConvertible, Sendable {
+            private let kind: String
+            private init(_ kind: String) { self.kind = kind }
             public static var unique: Schema.Attribute.Option {
-                nashiUnimplemented("Schema.Attribute.Option.unique")
+                Self("unique")
             }
 
             public var debugDescription: String {
@@ -214,11 +234,11 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
             }
 
             public static func == (lhs: Schema.Attribute.Option, rhs: Schema.Attribute.Option) -> Bool {
-                nashiUnimplemented("Schema.Attribute.Option.==(_:_:)")
+                lhs.kind == rhs.kind
             }
 
             public func hash(into hasher: inout Hasher) {
-                nashiUnimplemented("Schema.Attribute.Option.hash(into:)")
+                hasher.combine(kind)
             }
 
             public static var allowsCloudEncryption: Schema.Attribute.Option {
@@ -265,11 +285,12 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         }
 
         public static func == (lhs: Schema.Relationship, rhs: Schema.Relationship) -> Bool {
-            nashiUnimplemented("Schema.Relationship.==(_:_:)")
+            lhs.name == rhs.name && lhs.destination == rhs.destination
         }
 
         public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("Schema.Relationship.hash(into:)")
+            hasher.combine(name)
+            hasher.combine(destination)
         }
 
         public init(
@@ -281,76 +302,46 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
             inverse: AnyKeyPath? = nil,
             hashModifier: String? = nil
         ) {
-            nashiUnimplemented("Schema.Relationship.init(_:deleteRule:minimumModelCount:maximumModelCount:originalName:inverse:hashModifier:)")
+            self.options = options
+            self.deleteRule = deleteRule
+            self.minimumModelCount = minimumModelCount
+            self.maximumModelCount = maximumModelCount
+            self.originalName = originalName ?? ""
+            self.inverseKeyPath = inverse
+            self.hashModifier = hashModifier
         }
 
-        public var keypath: AnyKeyPath? {
-            get { nashiUnimplemented("Schema.Relationship.keypath") }
-            set { nashiUnimplemented("Schema.Relationship.keypath") }
-        }
+        public var keypath: AnyKeyPath? = nil
 
-        public var destination: String {
-            get { nashiUnimplemented("Schema.Relationship.destination") }
-            set { nashiUnimplemented("Schema.Relationship.destination") }
-        }
+        public var destination: String = ""
 
-        public var inverseName: String? {
-            get { nashiUnimplemented("Schema.Relationship.inverseName") }
-            set { nashiUnimplemented("Schema.Relationship.inverseName") }
-        }
+        public var inverseName: String? = nil
 
-        public var inverseKeyPath: AnyKeyPath? {
-            get { nashiUnimplemented("Schema.Relationship.inverseKeyPath") }
-            set { nashiUnimplemented("Schema.Relationship.inverseKeyPath") }
-        }
+        public var inverseKeyPath: AnyKeyPath? = nil
 
-        public var deleteRule: Schema.Relationship.DeleteRule {
-            get { nashiUnimplemented("Schema.Relationship.deleteRule") }
-            set { nashiUnimplemented("Schema.Relationship.deleteRule") }
-        }
+        public var deleteRule: Schema.Relationship.DeleteRule = .nullify
 
         public var isToOneRelationship: Bool {
-            nashiUnimplemented("Schema.Relationship.isToOneRelationship")
+            (valueType as? any ModelReference.Type)?.multiple != true
         }
 
-        public var options: [Schema.Relationship.Option] {
-            get { nashiUnimplemented("Schema.Relationship.options") }
-            set { nashiUnimplemented("Schema.Relationship.options") }
-        }
+        public var options: [Schema.Relationship.Option] = []
 
-        public var hashModifier: String? {
-            get { nashiUnimplemented("Schema.Relationship.hashModifier") }
-            set { nashiUnimplemented("Schema.Relationship.hashModifier") }
-        }
+        public var hashModifier: String? = nil
 
-        public var maximumModelCount: Int? {
-            get { nashiUnimplemented("Schema.Relationship.maximumModelCount") }
-            set { nashiUnimplemented("Schema.Relationship.maximumModelCount") }
-        }
+        public var maximumModelCount: Int? = 0
 
-        public var minimumModelCount: Int? {
-            get { nashiUnimplemented("Schema.Relationship.minimumModelCount") }
-            set { nashiUnimplemented("Schema.Relationship.minimumModelCount") }
-        }
+        public var minimumModelCount: Int? = 0
 
         public var isUnique: Bool {
-            nashiUnimplemented("Schema.Relationship.isUnique")
+            false
         }
 
-        public var name: String {
-            get { nashiUnimplemented("Schema.Relationship.name") }
-            set { nashiUnimplemented("Schema.Relationship.name") }
-        }
+        public var name: String = ""
 
-        public var originalName: String {
-            get { nashiUnimplemented("Schema.Relationship.originalName") }
-            set { nashiUnimplemented("Schema.Relationship.originalName") }
-        }
+        public var originalName: String = ""
 
-        public var valueType: any Any.Type {
-            get { nashiUnimplemented("Schema.Relationship.valueType") }
-            set { nashiUnimplemented("Schema.Relationship.valueType") }
-        }
+        public var valueType: any Any.Type = Any.self
 
         public struct Option: Hashable, Codable, CustomDebugStringConvertible {
             public var debugDescription: String {
@@ -384,6 +375,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
     }
 
     public final class Entity: Hashable, Codable, CustomDebugStringConvertible, @unchecked Sendable {
+        internal var propertyOrder: [String] = []
         public var debugDescription: String {
             nashiUnimplemented("Schema.Entity.debugDescription")
         }
@@ -397,15 +389,15 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         }
 
         public static func == (lhs: Schema.Entity, rhs: Schema.Entity) -> Bool {
-            nashiUnimplemented("Schema.Entity.==(_:_:)")
+            lhs.name == rhs.name && lhs.attributes == rhs.attributes && lhs.relationships == rhs.relationships
         }
 
         public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("Schema.Entity.hash(into:)")
+            hasher.combine(name)
         }
 
         public init(_ name: String) {
-            nashiUnimplemented("Schema.Entity.init(_:)")
+            self.name = name
         }
 
         public init(_ name: String, properties: any SchemaProperty...) {
@@ -416,33 +408,24 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
             nashiUnimplemented("Schema.Entity.init(_:subentities:properties:)")
         }
 
-        public var name: String {
-            get { nashiUnimplemented("Schema.Entity.name") }
-            set { nashiUnimplemented("Schema.Entity.name") }
-        }
+        public var name: String = ""
 
-        public var attributes: Set<Schema.Attribute> {
-            get { nashiUnimplemented("Schema.Entity.attributes") }
-            set { nashiUnimplemented("Schema.Entity.attributes") }
-        }
+        public var attributes: Set<Schema.Attribute> = []
 
         public var attributesByName: [String : Schema.Attribute] {
-            get { nashiUnimplemented("Schema.Entity.attributesByName") }
+            get { Dictionary(uniqueKeysWithValues: attributes.map { ($0.name, $0) }) }
             set { nashiUnimplemented("Schema.Entity.attributesByName") }
         }
 
-        public var relationships: Set<Schema.Relationship> {
-            get { nashiUnimplemented("Schema.Entity.relationships") }
-            set { nashiUnimplemented("Schema.Entity.relationships") }
-        }
+        public var relationships: Set<Schema.Relationship> = []
 
         public var relationshipsByName: [String : Schema.Relationship] {
-            get { nashiUnimplemented("Schema.Entity.relationshipsByName") }
+            get { Dictionary(uniqueKeysWithValues: relationships.map { ($0.name, $0) }) }
             set { nashiUnimplemented("Schema.Entity.relationshipsByName") }
         }
 
         public var properties: [any SchemaProperty] {
-            nashiUnimplemented("Schema.Entity.properties")
+            storedProperties
         }
 
         public var inheritedProperties: [any SchemaProperty] {
@@ -456,7 +439,13 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         }
 
         public var storedProperties: [any SchemaProperty] {
-            get { nashiUnimplemented("Schema.Entity.storedProperties") }
+            get {
+                let byName: [String: any SchemaProperty] = Dictionary(uniqueKeysWithValues:
+                    attributes.map { ($0.name, $0 as any SchemaProperty) } +
+                    relationships.map { ($0.name, $0 as any SchemaProperty) })
+                let ordered = propertyOrder.compactMap { byName[$0] }
+                return ordered + byName.keys.filter { !propertyOrder.contains($0) }.sorted().compactMap { byName[$0] }
+            }
             set { nashiUnimplemented("Schema.Entity.storedProperties") }
         }
 
@@ -466,7 +455,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         }
 
         public var uniquenessConstraints: [[String]] {
-            get { nashiUnimplemented("Schema.Entity.uniquenessConstraints") }
+            get { attributes.filter(\.isUnique).map { [$0.name] } }
             set { nashiUnimplemented("Schema.Entity.uniquenessConstraints") }
         }
 
@@ -492,13 +481,18 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
     }
 
     public struct PropertyMetadata {
+        internal let name: String
+        internal let keypath: AnyKeyPath
+        internal let metadata: (any SchemaProperty)?
         public init(
             name: String,
             keypath: AnyKeyPath,
             defaultValue: Any? = nil,
             metadata: (any SchemaProperty)? = nil
         ) {
-            nashiUnimplemented("Schema.PropertyMetadata.init(name:keypath:defaultValue:metadata:)")
+            self.name = name
+            self.keypath = keypath
+            self.metadata = metadata
         }
     }
 }
@@ -516,19 +510,19 @@ public protocol SchemaProperty: Decodable, Encodable, Hashable {
 
 extension SchemaProperty {
     public var isAttribute: Bool {
-        nashiUnimplemented("SchemaProperty.isAttribute")
+        self is Schema.Attribute
     }
 
     public var isOptional: Bool {
-        nashiUnimplemented("SchemaProperty.isOptional")
+        valueType is any OptionalType.Type
     }
 
     public var isRelationship: Bool {
-        nashiUnimplemented("SchemaProperty.isRelationship")
+        false
     }
 
     public var isTransient: Bool {
-        nashiUnimplemented("SchemaProperty.isTransient")
+        false
     }
 }
 
@@ -538,3 +532,6 @@ public protocol VersionedSchema: SendableMetatype {
 }
 
 public protocol SchemaMigrationPlan: SendableMetatype {}
+
+internal protocol OptionalType {}
+extension Optional: OptionalType {}

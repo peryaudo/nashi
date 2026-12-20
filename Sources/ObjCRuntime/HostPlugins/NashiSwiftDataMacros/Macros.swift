@@ -12,7 +12,38 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
         guard let model = declaration.as(ClassDeclSyntax.self) else {
             throw MacroExpansionErrorMessage("@Model requires a class")
         }
+        let fields = model.memberBlock.members.flatMap { member -> [(String, String)] in
+            guard let variable = member.decl.as(VariableDeclSyntax.self),
+                  variable.bindingSpecifier.tokenKind == .keyword(.var),
+                  !variable.modifiers.contains(where: { ["static", "class"].contains($0.name.text) }),
+                  !variable.attributes.contains(where: { attribute in
+                      guard case .attribute(let syntax) = attribute else { return false }
+                      return ["Transient", "ObservationIgnored", "ObservationTracked"].contains(syntax.attributeName.trimmedDescription.split(separator: ".").last.map(String.init) ?? "")
+                  }) else { return [] }
+            return variable.bindings.compactMap { binding in
+                if let block = binding.accessorBlock {
+                    guard case .accessors(let accessors) = block.accessors,
+                          accessors.allSatisfy({ ["willSet", "didSet"].contains($0.accessorSpecifier.text) }) else { return nil }
+                }
+                guard let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text else { return nil }
+                let metadata = variable.attributes.compactMap { attribute -> String? in
+                    guard case .attribute(let syntax) = attribute else { return nil }
+                    let kind = syntax.attributeName.trimmedDescription.split(separator: ".").last
+                    guard kind == "Attribute" || kind == "Relationship" else { return nil }
+                    return "SwiftData.Schema.\(kind!)(" + (syntax.arguments?.trimmedDescription ?? "") + ")"
+                }.first ?? "nil"
+                return (name, metadata)
+            }
+        }
+        let name = model.name.text
+        let seed = fields.map { "data.setTransformableValue(forKey: \\\(name).\($0.0), to: _\($0.0))" }.joined(separator: "; ")
+        let restore = fields.map { "_\($0.0) = backingData.getTransformableValue(forKey: \\\(name).\($0.0))" }.joined(separator: "; ")
+        let metadata = fields.map { "SwiftData.Schema.PropertyMetadata(name: \"\($0.0)\", keypath: \\\(name).\($0.0), metadata: \($0.1))" }.joined(separator: ", ")
         return [
+            DeclSyntax(stringLiteral: "private var _$backingData: (any SwiftData.BackingData<\(name)>)? = nil"),
+            DeclSyntax(stringLiteral: "public var persistentBackingData: any SwiftData.BackingData<\(name)> { get { if let data = _$backingData { return data }; let data = \(name).createBackingData(); \(seed.isEmpty ? "" : seed + "; ")_$backingData = data; return data } set { _$backingData = newValue } }"),
+            DeclSyntax(stringLiteral: "public static var schemaMetadata: [SwiftData.Schema.PropertyMetadata] { [\(metadata)] }"),
+            DeclSyntax(stringLiteral: "public required init(backingData: any SwiftData.BackingData<\(name)>) { \(restore.isEmpty ? "" : restore + "; ")_$backingData = backingData }"),
             "private let _$observationRegistrar = Observation.ObservationRegistrar()",
             // Swift ObservationTracked asks its owning type whether to notify on assignment.
             // Persistent equality is owned by the store, so every assignment is observable here.
@@ -49,10 +80,7 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
                   guard case .attribute(let syntax) = attribute else { return false }
                   return ["Transient", "ObservationIgnored", "ObservationTracked"].contains(syntax.attributeName.trimmedDescription.split(separator: ".").last.map(String.init) ?? "")
               }) else { return [] }
-        if variable.bindings.contains(where: { $0.accessorBlock != nil }) {
-            return ["@NashiSwiftDataSupport.NashiTrackedStoredProperty"]
-        }
-        return ["@Observation.ObservationTracked"]
+        return ["@NashiSwiftDataSupport.NashiTrackedStoredProperty"]
     }
 
     public static func expansion(
@@ -93,13 +121,13 @@ public struct TrackedStoredPropertyMacro: AccessorMacro, PeerMacro {
             """
             get {
                 access(keyPath: \\.\(name))
-                return \(storage)
+                return getTransformableValue(forKey: \\.\(name))
             }
             """,
             """
             set {
                 withMutation(keyPath: \\.\(name)) {
-                    \(storage) = newValue
+                    setTransformableValue(forKey: \\.\(name), to: newValue)
                 }
             }
             """,
@@ -108,7 +136,9 @@ public struct TrackedStoredPropertyMacro: AccessorMacro, PeerMacro {
                 access(keyPath: \\.\(name))
                 _$observationRegistrar.willSet(self, keyPath: \\.\(name))
                 defer { _$observationRegistrar.didSet(self, keyPath: \\.\(name)) }
-                yield &\(storage)
+                var value = getTransformableValue(forKey: \\.\(name))
+                defer { setTransformableValue(forKey: \\.\(name), to: value) }
+                yield &value
             }
             """
         ]
@@ -148,9 +178,11 @@ public struct ModelActorMacro: MemberMacro, ExtensionMacro {
     ) throws -> [DeclSyntax] {
         [
             "public nonisolated let modelContainer: SwiftData.ModelContainer",
+            "public nonisolated let modelExecutor: any SwiftData.ModelExecutor",
             """
             public init(modelContainer: SwiftData.ModelContainer) {
                 self.modelContainer = modelContainer
+                self.modelExecutor = SwiftData.DefaultSerialModelExecutor(modelContext: SwiftData.ModelContext(modelContainer))
             }
             """
         ]

@@ -5,9 +5,9 @@ The area covers a store held in memory ([memo](../../spec/SwiftData/Store.md)). 
 
 ## Declared, and trapping
 
-- **A store on disk:** a `ModelConfiguration` that is not in memory, its `url` initializer and `url`,
-  `ModelContainer.erase()` and `deleteAllData()`, group containers and CloudKit databases and their
-  identifiers.
+- **A store on disk:** a container with a configuration that is not in memory,
+  the configuration's `url` initializer and on-disk `url`,
+  `ModelContainer.erase()` and `deleteAllData()`, group container and CloudKit storage.
 - **Migration:** `Schema.init(versionedSchema:)`, a container's `migrationPlan`, `Schema.save(to:)`,
   `load(from:)`, `encodingVersion`, `schemaEncodingVersion`, the coding of the schema types, and
   `originalName` and `hashModifier` beyond being kept. `SchemaMigrationPlan` is declared without its
@@ -32,8 +32,6 @@ given a plan) must trap too.
 - **Delete rules beyond the default:** `cascade`, `deny` and `noAction`, and the other conformances of
   `Schema.Relationship.DeleteRule`. An enum case has no body that could trap, so the cases wait for
   `SwiftData/DeleteRules`, with the enum's raw type, which no page gives.
-- `PersistentModel.createBackingData()`: its opaque result needs a concrete type (memo, D1). The implementation
-  of this area adds it.
 - `ModelConfiguration`'s conformance to `Identifiable`: the type of `id` is not documented (memo, U4).
 - `ModelContext.NotificationKey`: its raw type and the text of its keys are not documented. The domain has to
   be recorded whole, one text for each case, when notifications are implemented.
@@ -49,3 +47,8 @@ None of the types named here as missing has an `api-docs` entry yet, unless its 
 - The condition under which `Array` and `Optional` conform to `RelationshipCollection` (memo, U11).
 - `ModelConfiguration.name` has no page of its own: see
   [FirstAppInventory](FirstAppInventory.md#undocumented-member).
+
+Autosave scheduling, unknown-identifier materialization, and relationship count
+constraints remain outside the implemented runtime behavior.
+
+All public Store probes passed on the target after implementation.

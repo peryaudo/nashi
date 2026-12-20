@@ -3,8 +3,7 @@
 
 The store of SwiftData, as far as it is held in memory: schema, configuration, container, context,
 fetch, save, uniqueness, relationships with an inverse, and the model actor. The macros are
-`SwiftData/Macros`, `@Query` is `SwiftData/Query`. The oracle has not run for this area: nothing below is
-an observation except where a golden of `SwiftData/FirstAppInventory` is named.
+`SwiftData/Macros`, `@Query` is `SwiftData/Query`. The public oracle observations used by the implementation are recorded below.
 
 ## Sources
 
@@ -277,13 +276,24 @@ only type-check them, within closures that are never called.
 
 ## Not probed
 
-- Everything under "Unspecified": no golden of this area exists.
+- Excluding pending changes in a fetch when a saved model was modified: record
+  whether the returned instance is identical to the modified one, its context,
+  and whether the original retains its changed value and pending state after
+  the fetch. Do the same for a pending deletion.
+- An entity whose property declaration order differs from its name order:
+  record storedProperties and relationship order to distinguish the two.
+- For an in-memory configuration with allowsSave false, identify the specific
+  SwiftDataError constant from the outer container initializer catch.
+- Negative fetchLimit and fetchOffset: observe each on a bounded saved and
+  pending data set, separately for fetch and fetchCount.
+
+- The variants listed under "Unspecified" beyond the observations below remain unprobed.
 - Whether two in-memory containers alive at once can disturb each other in a probe process; U5's pair of
   containers with equal configurations settles it and should be recorded first.
 - Constraint counts of relationships (`minimumModelCount`, `maximumModelCount`): a to-many with a minimum of 1
   saved empty and with a maximum of 2 saved with three, recording the error and the state after it.
 
-## Probe coverage awaiting oracle
+## Public probe coverage
 
 Public probes now exercise versions, schema and entity metadata, configuration values,
 container and context identity and isolation, insert lifecycle, sorted and paginated
@@ -293,7 +303,7 @@ rollback, model identity, context visibility, the model actor and a value-kind
 round trip. Compile probes reference the current declarations, including the
 members outside the runtime implementation scope. The holdout set samples fetch
 predicates and windows, uniqueness replacement, inverse maintenance, transactions, model identity, rollback and pending
-changes with other inputs. All observations await the oracle.
+changes with other inputs. The public goldens now record the observations below.
 
 The remaining variants within U4–U12 and U15 include invalid-schema cases, additional unique-collision cases, actor subscript
 runtime behavior, autosave timing, and additional value-kind boundary and optional
@@ -324,3 +334,63 @@ request requires a limit when an offset is present, then ended the process.
 For counting, avoid a positive offset without a positive limit. The repaired
 probe records the fetch window at these inputs, and counts at zero offset or
 with positive limits (including the nearest offset of one).
+
+
+## Public oracle observations
+
+- U1: `version_components` records numeric tuple precedence and dotted descriptions.
+- U2: `schema_entities` records both related entities even when only the root
+  is supplied, and default version 1.0.0.
+- U3: `entity_metadata` records that transients are excluded, optional
+  attributes and to-one relationships are optional, and uniqueness is listed
+  for the unique attribute. Stored property records follow declaration order
+  in this case. Both relationship properties report isRelationship false despite appearing in relationships. To-one counts
+  are nil, and the to-many counts are zero.
+- U4: `configuration_values` records default name "default", preserves an
+  empty supplied name, leaves schema nil and uses /dev/null in memory.
+- U5: `container_context`, `container_isolation`, and
+  `container_configurations` record identity, separate stores, autosave
+  defaults and partition counts. `container_duplicate_name` permits two
+  configurations with the same name and different schemas.
+- U6: `insert_lifecycle` records a changed identifier on save, registration
+  only under the new identifier, and a detached model after deletion.
+  Assigning the same value still marks a model changed.
+- U7: `fetch_window` records nil default limit, zero default offset, zero
+  limit meaning unlimited, and count respecting the window. `sort_optional`
+  places nil keys first ascending and last descending. `sort_strings`
+  records natural, case-insensitive ordering by default and lexical ordering
+  when requested. `fetch_pending` matches stored values when pending changes
+  are excluded, and returns stored property values for a changed model that no
+  longer matches. Identity and the fate of pending changes after that fetch
+  are unrecorded.
+- U7a: `predicate_conditional`, `predicate_localized`,
+  `predicate_optional_array`, and `predicate_relationship` record agreement
+  with in-memory predicate evaluation for their tested expressions.
+- U8: `unique_replace` records both objects before save and the existing
+  object's identity and new values afterward; the incoming object remains
+  attached. `unique_cross_context` records a stale held value until refetch.
+  `unique_modify_collision` records a successful save and the
+  existing model's label surviving. `unique_shared_commit` records one value per
+  unique key, without specifying which competing value survives.
+- U9: `relationship_inverse` and `relationship_inferred` record both inverse
+  directions before insertion. `relationship_move` records removal from the
+  previous owner and deduplication. `relationship_nullify` records a reference
+  cleared after saving a deletion.
+- U10: `transaction_throw` records the original error and both pending inserts
+  remaining unsaved. `transaction_nested` records that the inner transaction
+  saves pending work. `read_only_save` records SwiftDataError in the outer
+  catch. The matching source digest establishes that the throw occurs before
+  the inner save call, during container initialization. The documentation
+  describes configuration read-only behavior through allowsSave, but the
+  simulator refuses this in-memory configuration at initialization. The error
+  constant is unrecorded.
+  `rollback_changes` records restored values and detached unsaved inserts.
+- U12: `actor_context` records a stable executor context with autosave off
+  and visibility of the actor's save in the main context.
+- U13: `context_visibility` records stale held values until fetch and retained
+  object identity on refetch.
+- U14: `model_identity` records distinct object equality across contexts,
+  identical hashes for the same saved record, and a stable set membership
+  through the first save.
+- U15: `value_roundtrip` records value equality on fetch from a second
+  context, with negative zero becoming positive zero.

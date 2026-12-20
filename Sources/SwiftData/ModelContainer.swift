@@ -10,16 +10,17 @@ public protocol DataStoreConfiguration: Hashable {
 
 public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConvertible, Sendable {
     public static func == (lhs: ModelConfiguration, rhs: ModelConfiguration) -> Bool {
-        nashiUnimplemented("ModelConfiguration.==(_:_:)")
+        lhs.name == rhs.name && lhs.schema == rhs.schema && lhs.isStoredInMemoryOnly == rhs.isStoredInMemoryOnly && lhs.allowsSave == rhs.allowsSave
     }
 
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("ModelConfiguration.hash(into:)")
+        hasher.combine(name)
+        hasher.combine(schema)
+        hasher.combine(isStoredInMemoryOnly)
+        hasher.combine(allowsSave)
     }
 
-    public var name: String {
-        nashiUnimplemented("ModelConfiguration.name")
-    }
+    public private(set) var name: String = "default"
 
     public init(
         _ name: String? = nil,
@@ -29,7 +30,12 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
         groupContainer: ModelConfiguration.GroupContainer = .automatic,
         cloudKitDatabase: ModelConfiguration.CloudKitDatabase = .automatic
     ) {
-        nashiUnimplemented("ModelConfiguration.init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)")
+        self.name = name ?? "default"
+        self.schema = schema
+        self.isStoredInMemoryOnly = isStoredInMemoryOnly
+        self.allowsSave = allowsSave
+        self.groupContainer = groupContainer
+        self.cloudKitDatabase = cloudKitDatabase
     }
 
     public var debugDescription: String {
@@ -37,11 +43,11 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
     }
 
     public init(isStoredInMemoryOnly: Bool = false) {
-        nashiUnimplemented("ModelConfiguration.init(isStoredInMemoryOnly:)")
+        self.init(nil, isStoredInMemoryOnly: isStoredInMemoryOnly)
     }
 
     public init(for forTypes: any PersistentModel.Type..., isStoredInMemoryOnly: Bool = false) {
-        nashiUnimplemented("ModelConfiguration.init(for:isStoredInMemoryOnly:)")
+        self.init(nil, schema: Schema(forTypes), isStoredInMemoryOnly: isStoredInMemoryOnly)
     }
 
     public init(
@@ -55,91 +61,97 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
     }
 
     public var url: URL {
-        nashiUnimplemented("ModelConfiguration.url")
+        guard isStoredInMemoryOnly else { nashiUnimplemented("ModelConfiguration.url") }
+        return URL(fileURLWithPath: "/dev/null")
     }
 
-    public var allowsSave: Bool {
-        nashiUnimplemented("ModelConfiguration.allowsSave")
-    }
+    public private(set) var allowsSave: Bool = true
 
-    public var isStoredInMemoryOnly: Bool {
-        nashiUnimplemented("ModelConfiguration.isStoredInMemoryOnly")
-    }
+    public private(set) var isStoredInMemoryOnly: Bool = false
 
     public var cloudKitContainerIdentifier: String? {
-        nashiUnimplemented("ModelConfiguration.cloudKitContainerIdentifier")
+        cloudKitDatabase.identifier
     }
 
-    public var cloudKitDatabase: ModelConfiguration.CloudKitDatabase {
-        nashiUnimplemented("ModelConfiguration.cloudKitDatabase")
-    }
+    public private(set) var cloudKitDatabase: ModelConfiguration.CloudKitDatabase = .automatic
 
     public var groupAppContainerIdentifier: String? {
-        nashiUnimplemented("ModelConfiguration.groupAppContainerIdentifier")
+        groupContainer.identifier
     }
 
-    public var groupContainer: ModelConfiguration.GroupContainer {
-        nashiUnimplemented("ModelConfiguration.groupContainer")
-    }
+    public private(set) var groupContainer: ModelConfiguration.GroupContainer = .automatic
 
-    public var schema: Schema? {
-        get { nashiUnimplemented("ModelConfiguration.schema") }
-        set { nashiUnimplemented("ModelConfiguration.schema") }
-    }
+    public var schema: Schema? = nil
 
     public struct GroupContainer: Sendable {
+        internal let identifier: String?
         public static var automatic: ModelConfiguration.GroupContainer {
-            nashiUnimplemented("ModelConfiguration.GroupContainer.automatic")
+            Self(identifier: nil)
         }
 
         public static var none: ModelConfiguration.GroupContainer {
-            nashiUnimplemented("ModelConfiguration.GroupContainer.none")
+            Self(identifier: nil)
         }
 
         public static func identifier(_ groupName: String) -> ModelConfiguration.GroupContainer {
-            nashiUnimplemented("ModelConfiguration.GroupContainer.identifier(_:)")
+            Self(identifier: groupName)
         }
     }
 
     public struct CloudKitDatabase: Sendable {
+        internal let identifier: String?
         public static var automatic: ModelConfiguration.CloudKitDatabase {
-            nashiUnimplemented("ModelConfiguration.CloudKitDatabase.automatic")
+            Self(identifier: nil)
         }
 
         public static var none: ModelConfiguration.CloudKitDatabase {
-            nashiUnimplemented("ModelConfiguration.CloudKitDatabase.none")
+            Self(identifier: nil)
         }
 
         public static func `private`(_ privateDBName: String) -> ModelConfiguration.CloudKitDatabase {
-            nashiUnimplemented("ModelConfiguration.CloudKitDatabase.private(_:)")
+            Self(identifier: privateDBName)
         }
     }
 }
 
 public class ModelContainer: Equatable, @unchecked Sendable {
+    internal let storeID = UUID().uuidString
+    internal let lock = NSRecursiveLock()
+    internal var records: [MemoryRecord] = []
+
     public init(
         for givenSchema: Schema,
         migrationPlan: (any SchemaMigrationPlan.Type)? = nil,
         configurations: [ModelConfiguration]
     ) throws {
-        nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)")
+        guard migrationPlan == nil, !configurations.isEmpty, configurations.allSatisfy(\.isStoredInMemoryOnly) else { nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)") }
+        guard configurations.allSatisfy(\.allowsSave) else { throw SwiftDataError.loadIssueModelContainer }
+        for entity in givenSchema.entities {
+            for relation in entity.relationships {
+                guard (relation.minimumModelCount ?? 0) == 0, (relation.maximumModelCount ?? 0) == 0 else {
+                    nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)")
+                }
+            }
+        }
+        self.schema = givenSchema
+        self.configurations = Set(configurations)
     }
 
-    public init(for givenSchema: Schema, configurations: [any DataStoreConfiguration]) throws {
-        nashiUnimplemented("ModelContainer.init(for:configurations:)")
+    public convenience init(for givenSchema: Schema, configurations: [any DataStoreConfiguration]) throws {
+        guard let configs = configurations as? [ModelConfiguration] else { nashiUnimplemented("ModelContainer.init(for:configurations:)") }
+        try self.init(for: givenSchema, migrationPlan: nil, configurations: configs)
     }
 
-    public var configurations: Set<ModelConfiguration> {
-        get { nashiUnimplemented("ModelContainer.configurations") }
-        set { nashiUnimplemented("ModelContainer.configurations") }
-    }
+    public var configurations: Set<ModelConfiguration> = []
 
-    @MainActor public var mainContext: ModelContext {
-        nashiUnimplemented("ModelContainer.mainContext")
-    }
+    @MainActor public private(set) lazy var mainContext: ModelContext = {
+        let context = ModelContext(self)
+        context.autosaveEnabled = true
+        return context
+    }()
 
     public static func == (lhs: ModelContainer, rhs: ModelContainer) -> Bool {
-        nashiUnimplemented("ModelContainer.==(_:_:)")
+        lhs === rhs
     }
 
     public convenience init(
@@ -147,7 +159,7 @@ public class ModelContainer: Equatable, @unchecked Sendable {
         migrationPlan: (any SchemaMigrationPlan.Type)? = nil,
         configurations: ModelConfiguration...
     ) throws {
-        nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)")
+        try self.init(for: Schema(forTypes), migrationPlan: migrationPlan, configurations: configurations)
     }
 
     public convenience init(
@@ -155,22 +167,21 @@ public class ModelContainer: Equatable, @unchecked Sendable {
         migrationPlan: (any SchemaMigrationPlan.Type)? = nil,
         configurations: ModelConfiguration...
     ) throws {
-        nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)")
+        try self.init(for: givenSchema, migrationPlan: migrationPlan, configurations: configurations)
     }
 
     public convenience init(
         for forTypes: any PersistentModel.Type...,
         configurations: any DataStoreConfiguration...
     ) throws {
-        nashiUnimplemented("ModelContainer.init(for:configurations:)")
+        guard let configs = configurations as? [ModelConfiguration] else { nashiUnimplemented("ModelContainer.init(for:configurations:)") }
+        try self.init(for: Schema(forTypes), migrationPlan: nil, configurations: configs)
     }
 
-    public var schema: Schema {
-        nashiUnimplemented("ModelContainer.schema")
-    }
+    public private(set) var schema: Schema = Schema()
 
     public var migrationPlan: (any SchemaMigrationPlan.Type)? {
-        nashiUnimplemented("ModelContainer.migrationPlan")
+        nil
     }
 
     public func deleteAllData() {
@@ -183,79 +194,81 @@ public class ModelContainer: Equatable, @unchecked Sendable {
 }
 
 public struct SwiftDataError: Error, Hashable, Sendable {
+    private let code: String
+    private init(_ code: String) { self.code = code }
     public static func == (lhs: SwiftDataError, rhs: SwiftDataError) -> Bool {
-        nashiUnimplemented("SwiftDataError.==(_:_:)")
+        lhs.code == rhs.code
     }
 
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("SwiftDataError.hash(into:)")
+        hasher.combine(code)
     }
 
     public static var includePendingChangesWithBatchSize: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.includePendingChangesWithBatchSize")
+        Self("includePendingChangesWithBatchSize")
     }
 
     public static var sortingPendingChangesWithIdentifiers: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.sortingPendingChangesWithIdentifiers")
+        Self("sortingPendingChangesWithIdentifiers")
     }
 
     public static var unsupportedKeyPath: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.unsupportedKeyPath")
+        Self("unsupportedKeyPath")
     }
 
     public static var unsupportedPredicate: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.unsupportedPredicate")
+        Self("unsupportedPredicate")
     }
 
     public static var unsupportedSortDescriptor: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.unsupportedSortDescriptor")
+        Self("unsupportedSortDescriptor")
     }
 
     public static var historyTokenExpired: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.historyTokenExpired")
+        Self("historyTokenExpired")
     }
 
     public static var invalidTransactionFetchRequest: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.invalidTransactionFetchRequest")
+        Self("invalidTransactionFetchRequest")
     }
 
     public static var configurationFileNameContainsInvalidCharacters: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.configurationFileNameContainsInvalidCharacters")
+        Self("configurationFileNameContainsInvalidCharacters")
     }
 
     public static var configurationFileNameTooLong: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.configurationFileNameTooLong")
+        Self("configurationFileNameTooLong")
     }
 
     public static var configurationSchemaNotFoundInContainerSchema: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.configurationSchemaNotFoundInContainerSchema")
+        Self("configurationSchemaNotFoundInContainerSchema")
     }
 
     public static var duplicateConfiguration: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.duplicateConfiguration")
+        Self("duplicateConfiguration")
     }
 
     public static var loadIssueModelContainer: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.loadIssueModelContainer")
+        Self("loadIssueModelContainer")
     }
 
     public static var modelValidationFailure: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.modelValidationFailure")
+        Self("modelValidationFailure")
     }
 
     public static var missingModelContext: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.missingModelContext")
+        Self("missingModelContext")
     }
 
     public static var backwardMigration: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.backwardMigration")
+        Self("backwardMigration")
     }
 
     public static var unknownSchema: SwiftDataError {
-        nashiUnimplemented("SwiftDataError.unknownSchema")
+        Self("unknownSchema")
     }
 
     public static func ~= (lhs: SwiftDataError, rhs: any Error) -> Bool {
-        nashiUnimplemented("SwiftDataError.~=(_:_:)")
+        lhs == (rhs as? SwiftDataError)
     }
 }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Declarations: docs/spec/SwiftData/Store.md and api-docs/SwiftData.json.
 import Foundation
+import Dispatch
 internal import NashiRuntime
 
 public protocol ModelActor: Actor {
@@ -10,15 +11,15 @@ public protocol ModelActor: Actor {
 
 extension ModelActor {
     public var modelContext: ModelContext {
-        nashiUnimplemented("ModelActor.modelContext")
+        modelExecutor.modelContext
     }
 
     public nonisolated var unownedExecutor: UnownedSerialExecutor {
-        nashiUnimplemented("ModelActor.unownedExecutor")
+        (modelExecutor as! any SerialModelExecutor).asUnownedSerialExecutor()
     }
 
     public subscript<T>(id: PersistentIdentifier, as `as`: T.Type) -> T? where T: PersistentModel {
-        nashiUnimplemented("ModelActor.subscript(_:as:)")
+        modelContext.lookup(id) as? T
     }
 }
 
@@ -29,19 +30,19 @@ public protocol ModelExecutor: Executor {
 public protocol SerialModelExecutor: ModelExecutor, SerialExecutor {}
 
 public class DefaultSerialModelExecutor: SerialModelExecutor, @unchecked Sendable {
+    private let queue = DispatchQueue(label: "SwiftData.ModelExecutor")
     public init(modelContext: ModelContext) {
-        nashiUnimplemented("DefaultSerialModelExecutor.init(modelContext:)")
+        self.modelContext = modelContext
     }
 
-    public var modelContext: ModelContext {
-        nashiUnimplemented("DefaultSerialModelExecutor.modelContext")
-    }
+    public let modelContext: ModelContext
 
     public func enqueue(_ job: consuming ExecutorJob) {
-        nashiUnimplemented("DefaultSerialModelExecutor.enqueue(_:)")
+        let job = UnownedJob(job)
+        queue.async { job.runSynchronously(on: self.asUnownedSerialExecutor()) }
     }
 
     public func asUnownedSerialExecutor() -> UnownedSerialExecutor {
-        nashiUnimplemented("DefaultSerialModelExecutor.asUnownedSerialExecutor()")
+        UnownedSerialExecutor(ordinary: self)
     }
 }
