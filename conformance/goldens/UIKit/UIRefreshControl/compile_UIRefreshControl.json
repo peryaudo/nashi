@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIRefreshControl/compile_UIRefreshControl",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3321ec6b79588e5f2bf89131f512cebafb636c03e6ad39f45c7714376af4c74"
+}
