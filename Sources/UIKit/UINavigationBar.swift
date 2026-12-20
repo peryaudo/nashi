@@ -33,7 +33,7 @@ open class UINavigationBar: UIView {
         backTitleContainer?.removeFromSuperview()
         backTitleContainer = nil
         let backWidth = layoutBackTitle()
-        backButton.frame = CGRect(x: 16, y: 0, width: backWidth, height: 44)
+        backButton.frame = CGRect(x: horizontalMargin, y: 0, width: backWidth, height: 44)
         for container in titleContainers { container.removeFromSuperview() }
         titleContainers.removeAll()
         guard let item = topItem else { return }
@@ -45,11 +45,14 @@ open class UINavigationBar: UIView {
         if !largeInline && !title.isEmpty { addTitle(title, size: 17, large: false) }
         content.insertSubview(backButton, belowSubview: foreground)
     }
+    // The oracle records 16-point margins at the pinned screen width,
+    // and 20-point margins when the window is wider (N35).
+    private var horizontalMargin: CGFloat { bounds.width > UIScreen.main.bounds.width ? 20 : 16 }
     private func layoutBackTitle() -> CGFloat {
         guard showsBackButton, let item = backItem,
               item.backButtonDisplayMode == .default,
               let title = item.backButtonTitle, !title.isEmpty else { return 44 }
-        let font = UIFont.systemFont(ofSize: 17, weight: .semibold)
+        let font = UIFont.navigationFont(ofSize: 17, weight: .medium)
         let measured = (title as NSString).size(withAttributes: [.font: font])
         // The explicit title occupies space beside the indicator. N35 records
         // the combined hit frame, while the label's leading offset is N30.
@@ -60,7 +63,7 @@ open class UINavigationBar: UIView {
         // The leading item and title need the bar's 16-point edge margins
         // and 12-point spacing on either side of the title (N35).
         let inlineTitleWidth = ((topItem?.title ?? "") as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 17, weight: .semibold)]).width
-        let titleAndMargins = inlineTitleWidth + 2 * (16 + 12)
+        let titleAndMargins = inlineTitleWidth + 2 * (horizontalMargin + 12)
         guard buttonWidth + titleAndMargins <= bounds.width else { return 44 }
         let extraPixels = buttonPixels - widthPixels - 154
         let x = (103 + ceil(extraPixels / 2)) / 3
@@ -78,13 +81,13 @@ open class UINavigationBar: UIView {
     }
     private var showsBackButton: Bool { backItem != nil && topItem?.hidesBackButton == false }
     private func addTitle(_ title: String, size: CGFloat, large: Bool) {
-        let font = UIFont.systemFont(ofSize: size, weight: large ? .bold : .semibold)
+        let font = UIFont.navigationFont(ofSize: size, weight: large ? .bold : .semibold)
         let firstLine = String(title.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).first ?? "")
         let measured = (firstLine as NSString).size(withAttributes: [.font: font])
-        let left: CGFloat = large || !showsBackButton ? 16 : backButton.frame.maxX + 12
-        let width = max(0, min(bounds.width - left - 16, ceil(measured.width * 3) / 3))
+        let left: CGFloat = large || !showsBackButton ? horizontalMargin : backButton.frame.maxX + 12
+        let width = max(0, min(bounds.width - left - horizontalMargin, ceil(measured.width * 3) / 3))
         let height: CGFloat = large ? 122 / 3 : 62 / 3
-        let x = large ? left : max(left, min(bounds.width - 16 - width, floor((bounds.width - width) * 1.5) / 3))
+        let x = large ? left : max(left, min(bounds.width - horizontalMargin - width, floor((bounds.width - width) * 1.5) / 3))
         let largeY: CGFloat = usesLargeTitle ? 173 / 3 : 5 / 3
         let inlineY: CGFloat = usesLargeTitle ? 80 / 3 : 35 / 3
         let y = large ? largeY : inlineY
