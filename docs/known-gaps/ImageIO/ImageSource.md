@@ -31,6 +31,14 @@ all ordinary PNG and JPEG drawn probes, and `decode_jpeg_cmyk_provider`.
 The unsupported drawing operations are recorded in
 `docs/known-gaps/CoreGraphics/ImageDrawing.md`.
 
+Animated PNG container properties remain unimplemented. In U21–U22,
+`properties_png_sequence_10` and `sequence_loop_png_three` record FileSize
+321 and a `{PNG}` dictionary with canvas 48 × 32, two frame delays 0.05
+and 0.11 seconds and LoopCount 3. `CGImageSourceCopyProperties` now traps
+for animated PNG rather than returning only FileSize. The
+`properties_png_sequence_*` and `sequence_loop_png_*` probes listed below
+await the container and frame property dictionaries as well as CoreFoundation.
+
 For `decode_jpeg_cmyk`, the oracle records a 48 × 32 GenericCMYK image
 with 8-bit components and a 192-byte stride. The first drawn sRGB sample
 is (0.733333, 0.27451, 0.282353, 1). The target passes the separate

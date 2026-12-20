@@ -195,7 +195,8 @@ public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
 }
 public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDictionary?) -> CFDictionary? {
     guard let type = source.type else { return nil }
-    guard type == "public.png" || type == "public.jpeg" else {
+    // U21–U22: animated PNG has container metadata beyond FileSize.
+    guard type == "public.jpeg" || (type == "public.png" && PNGAnimation(source.data) == nil) else {
         nashiUnimplemented("CGImageSourceCopyProperties")
     }
     return [kCGImagePropertyFileSize: source.data.count]
