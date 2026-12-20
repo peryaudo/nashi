@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SceneLifecycle/paired_paper_sequence",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["first", "second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b557d3260d4c3e8186302174e6c88a5f1021961c1a3648324115ab9c099b6a"
+}

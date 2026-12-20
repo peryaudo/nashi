@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/detach_shown_window",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [true, false, true, true, true]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, false, true, true, true]
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [false, false, false, true, false]
+    },
+    {
+      "key": "reattached",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2639cfc4cb97bb0c3a940dbf85214599c904fc5019ab8753c9bbd16cb2169bd"
+}

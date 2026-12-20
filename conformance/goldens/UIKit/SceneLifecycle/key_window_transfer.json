@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SceneLifecycle/key_window_transfer",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "first"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "second"
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": "first"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a082100ddfe5276fa62a15907e0f4250326fad01a186e6e3e99958e1939e341"
+}

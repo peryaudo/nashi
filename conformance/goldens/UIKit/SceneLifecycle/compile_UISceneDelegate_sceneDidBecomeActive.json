@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_UISceneDelegate_sceneDidBecomeActive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c5abfbdebf0aab6323c796a99a85ac395606d9350792259415111803f69d389"
+}

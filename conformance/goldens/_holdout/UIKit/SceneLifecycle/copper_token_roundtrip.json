@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SceneLifecycle/copper_token_roundtrip",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [2, 0, -1, 1]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-3, 4]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "578ad9187b6888cc6c33355a74c80856f9df5382cd72a284784a56fa21af4585"
+}

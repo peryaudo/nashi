@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_UIScene_ActivationState_foregroundActive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c6d6f7e28ab6924d1b331463bb9fa121501d3c0df6dfb9cb802f954cd07d618"
+}

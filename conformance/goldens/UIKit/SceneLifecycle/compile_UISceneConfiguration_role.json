@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_UISceneConfiguration_role",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fb15081294b02af9cae1800450a5150fa4ad1978bb55b4cfea14309aff3ba87"
+}

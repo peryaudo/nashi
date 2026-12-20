@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SceneLifecycle/window_order",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["first", "second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ab40af3d2d6700a94aa625fa493572c5190fb66afd0e480d18d6930c6208fbb"
+}

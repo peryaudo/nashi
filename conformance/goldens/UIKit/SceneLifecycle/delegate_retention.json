@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/delegate_retention",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "614e2a85432db22a5045af88dc1c811c21b4adf5d9a1137447a2ba97e746314c"
+}

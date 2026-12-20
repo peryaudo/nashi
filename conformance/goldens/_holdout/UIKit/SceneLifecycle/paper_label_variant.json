@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/paper_label_variant",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "role",
+      "kind": "value",
+      "value": "UIWindowSceneSessionRoleApplication"
+    },
+    {
+      "key": "sceneClassNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delegateClassNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "windowSceneClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "132c65f54b6e2ea335366a85e0d15413a14f150b10737e0590264498dfe4eb30"
+}

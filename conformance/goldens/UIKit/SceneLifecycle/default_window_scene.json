@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SceneLifecycle/default_window_scene",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "006818527d3761ed267f4cbeea4a4d73287323669a4474e27bcca4b28cb53989"
+}

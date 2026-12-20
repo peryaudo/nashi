@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_type_UIScene_ActivationState",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a857fbae378f6e3db8e00e78dc2c5ad4199d07512fd956cba0f5a004e0faa9d"
+}

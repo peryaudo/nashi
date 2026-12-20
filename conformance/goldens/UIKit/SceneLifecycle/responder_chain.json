@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/responder_chain",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "windowNext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sceneNext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sceneNextNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "withDelegate",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4cb700941b9d8e817995af28c937a74b682d3c7f6d6f8dcc6d560047202c237"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/SceneLifecycle/connected_scene",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sharedIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "windowScene",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sessionBackReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "role",
+      "kind": "value",
+      "value": "UIWindowSceneSessionRoleApplication"
+    },
+    {
+      "key": "nameNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sceneClassNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delegateClassNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6d4aa2a3657b4870fea77304cfd5546820c4510f665d4236ad3420f5dd2d37b"
+}

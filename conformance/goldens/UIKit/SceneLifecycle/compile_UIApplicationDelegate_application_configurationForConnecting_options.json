@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_UIApplicationDelegate_application_configurationForConnecting_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a7f750a9746c559aeff533188d97b040f3feadc6a081cd2bc4fbee0bc8076d4"
+}

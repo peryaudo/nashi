@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SceneLifecycle/scene_class_assignment",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "336ff9c2ca71d5f271ebd6b136cd3ade746281c35b4e3f4af22505ab619a41e1"
+}

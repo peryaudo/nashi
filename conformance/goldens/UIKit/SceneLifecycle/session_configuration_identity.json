@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/SceneLifecycle/session_configuration_identity",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "role",
+      "kind": "value",
+      "value": "UIWindowSceneSessionRoleApplication"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97badb1a1bf454a5507d42f1ef6036283fe10358fadb917203f4e969bf2daeae"
+}

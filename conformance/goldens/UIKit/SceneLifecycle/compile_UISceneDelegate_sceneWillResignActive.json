@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_UISceneDelegate_sceneWillResignActive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a0dc45c53949bbcd1aecc5e22b3987f146023cfd18ff16d57851cab196ed29a"
+}

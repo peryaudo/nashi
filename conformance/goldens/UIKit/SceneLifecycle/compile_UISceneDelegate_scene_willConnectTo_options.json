@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_UISceneDelegate_scene_willConnectTo_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d15c3dd606906f460f3752ce98e814fa26b1d62c15e6b61f22a0ef12c7ad73fd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_UISceneDelegate_sceneWillEnterForeground",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "702b67fba211a95f7ad7f96452d5edaf2bc58f0465b76ac17f7b10cd3986af69"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/folded_sheet_cycle",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [true, true, false, false, true]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true, false, false, true]
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [false, true, false, false, false]
+    },
+    {
+      "key": "reattached",
+      "kind": "value",
+      "value": [true, true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072b40704f1c406795196051e8e21edaa6d109da6f2a53cbcb43b770fd74d55c"
+}

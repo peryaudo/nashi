@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SceneLifecycle/delegate_class_assignment",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e11608f4dde35500baaf70f9dc5e1b85b5c1dec9ddcc4f98503a7cbf20f5580"
+}

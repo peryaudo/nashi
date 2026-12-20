@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SceneLifecycle/alternate_stamp_exchange",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0bbca895a46585f04ff637f5d1a16b52c3a7b2c3aba6a5a358a7b016204d3f7"
+}

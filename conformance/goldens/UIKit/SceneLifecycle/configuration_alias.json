@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SceneLifecycle/configuration_alias",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "observed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e8465cac3160cb5d17c4aaf12f5da964772e14a5bfa9bea5609bb88911d8b0"
+}

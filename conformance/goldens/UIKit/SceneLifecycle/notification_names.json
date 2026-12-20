@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/notification_names",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["UISceneWillConnectNotification", "UISceneWillEnterForegroundNotification", "UISceneDidActivateNotification", "UISceneWillDeactivateNotification", "UIApplicationWillResignActiveNotification"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b6f5a477d2c2df0a6455cb39e32414ae3b12490992bc2e22b506b2111add30"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SceneLifecycle/scene_screen",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mainScreen",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef35fa6fc0ea984323a8fc643c20cdd73f5b06a7f04f12a4c3878e3497778467"
+}

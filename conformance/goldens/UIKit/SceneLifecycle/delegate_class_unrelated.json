@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/SceneLifecycle/delegate_class_unrelated",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e87cb170e6f20b5f99e3be32f04be8affdca6ced8e599f5c654ade538a595d2"
+}

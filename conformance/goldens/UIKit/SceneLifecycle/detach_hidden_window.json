@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/detach_hidden_window",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [true, true, false, false, true]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true, false, false, true]
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [false, true, false, false, false]
+    },
+    {
+      "key": "reattached",
+      "kind": "value",
+      "value": [true, true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c42980c13a28186ec531aa4d978b0d62df8367c22afa52765b7a2cedecd675cf"
+}

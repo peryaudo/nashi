@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SceneLifecycle/ink_imprint_check",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["desk", "desk", "lamp", ""]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5db5acab21bd238f239d73d9a8a4584da358b9be627f82a78e64baf99735d0f"
+}

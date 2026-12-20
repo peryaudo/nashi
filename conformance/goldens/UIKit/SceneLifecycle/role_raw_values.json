@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SceneLifecycle/role_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["UIWindowSceneSessionRoleApplication", "UIWindowSceneSessionRoleApplication", "other", ""]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c30cc4b2285266e5da6de543f4b8010bf646d6e70dddae8f29b927125038d10b"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/configuration_named",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "role",
+      "kind": "value",
+      "value": "UIWindowSceneSessionRoleApplication"
+    },
+    {
+      "key": "sceneClassNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delegateClassNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "windowSceneClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96cb6044754e3d311514c9d17ba996b7c272ecbff3a1e90bf548c17dd402fe7a"
+}

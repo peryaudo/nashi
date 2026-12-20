@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/SceneLifecycle/window_membership",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": [true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d22ccab47c0dc461de5aacf5638b5dac92e47bce6770e2ebd222c3df6abeced3"
+}

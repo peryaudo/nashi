@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SceneLifecycle/compile_type_UIWindowScene",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d83e038996f4659eea1ee1f175a5f166a39903ec1696b029973090981386a8f8"
+}
