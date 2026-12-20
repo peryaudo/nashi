@@ -481,6 +481,15 @@ The window has an explicit frame and is shown with the container as its root; th
   (`replace_root_from_presenter_will_disappear`). Also record the state and callback log after explicit layout of the window and
   D's view, to observe any remaining attachment or callback changes.
 
+- A18. Attach child B once during the first appearance of root A, from each of A's `viewWillAppear(_:)`,
+  `viewIsAppearing(_:)`, `viewDidLayoutSubviews()` and `viewDidAppear(_:)`, in separate public probes
+  (`child_from_will_appear`, `child_from_is_appearing`, `child_from_did_layout`, `child_from_did_appear`).
+  Record both controllers' containment, appearance, safe-area and layout callbacks with moving flags, including markers
+  before and after attachment and on return from `addSubview(_:)` and `didMove(toParent:)`. This distinguishes callbacks
+  forwarded as part of A's current appearance from a separate appearance of B after A's current callback, including
+  whether either form repeats or omits a phase. Record final parent membership and attachment after the run loop.
+  The four callback orders await oracle observation.
+
 ### Presentation styles
 
 - P1. `rawValue` of each of the ten cases: the domain must be recorded whole. `init(rawValue:)` for each recorded number, and for
