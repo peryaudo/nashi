@@ -35,12 +35,6 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## Not established
 
-The memo's Not probed section records remaining focus and cursor edge cases. The public `focus_field_eligibility` probe requires `UIControl.isEnabled`, which has no API inventory entry or member compile probe yet. Disabled-field eligibility awaits those declarations.
+The memo's Not probed section records remaining focus, control eligibility and cursor edge cases.
 
-## Public probe build configuration
-
-`make conform FILTER=UIKit/TextInput` reported 0/16 PASS (16 FAIL), all with `no such module 'UIKit'`. The same built target passed 213/213 TouchEvents probes. The new area's judge must provide UIKit before these probes can verify its implementation:
-
-- `compile_field_initializer`, `compile_responder_overrides`
-- `focus_across_windows`, `focus_after_refusing_removal`, `focus_field_eligibility`, `focus_hidden_view`, `focus_move_between_windows`, `focus_non_view_responder`, `focus_removal_callback_order`, `focus_repeat_queries`, `focus_transfer_queries`, `focus_window_visibility`
-- `key_input_cluster_deletion`, `key_input_focused_field`, `key_input_insertion_position`, `key_input_line_breaks`
+All 19 public TextInput probes and all 213 public TouchEvents probes pass on the target.

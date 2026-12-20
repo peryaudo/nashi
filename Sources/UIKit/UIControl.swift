@@ -9,6 +9,9 @@ internal import NashiRuntime
 @MainActor
 @objc(UIControl)
 open class UIControl: UIView {
+    // TextInput: default and assignment recorded by the control_enabled probes.
+    open var isEnabled: Bool = true
+
     public override init(frame: CGRect) { super.init(frame: frame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIControl.init(coder:)") }
 }

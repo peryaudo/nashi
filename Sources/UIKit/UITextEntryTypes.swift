@@ -161,7 +161,7 @@ open class UITextField: UIControl, UIKeyInput {
         }
     }
     open override var canBecomeFirstResponder: Bool {
-        delegate?.textFieldShouldBeginEditing?(self) ?? true
+        isEnabled && (delegate?.textFieldShouldBeginEditing?(self) ?? true)
     }
     open var hasText: Bool { !storedText.isEmpty }
     open func insertText(_ text: String) {

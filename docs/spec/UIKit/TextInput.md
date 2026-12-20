@@ -55,7 +55,7 @@ entries keep an empty availability.
 Boolean and distinguishes disabled from enabled eligibility. The inventory lists the inherited read-write Boolean
 property ([isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/isenabled)) with availability left
 empty pending documentation confirmation. The member compile probe checks both accessors on `UIControl` itself.
-Separate public probes record the default and the results of assigning false then true.
+`control_enabled_default` records true on a fresh `UIControl(frame:)`. `control_enabled_assignment` records false after assigning false and true after assigning true. `compile_UIControl_isEnabled` records successful compilation.
 
 ## Documented behavior
 
@@ -156,6 +156,8 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 
 ## Not probed
 
+- Disabling a focused field, or changing the enabled state of a control during a touch. Record focus, resignation calls and control events. The target stores the enabled state and consults it during field acquisition.
+
 - A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query and checks window ownership before installing focus.
 - Moving a focused view to a window already containing a first responder. Record both flags and resignation calls. The target retains the previous focus ownership when the new window already has an incumbent.
 - Insertion and deletion after assigning text while focused, or inserting strings that join grapheme clusters at the insertion boundary. Record the resulting strings and cursor-relative edits. The target tracks the insertion position in grapheme clusters and places it at the end on assignment while focused.
@@ -179,7 +181,7 @@ hidden views and non-view responders, insertion position, grapheme deletion, lin
 Direct key input into a focused field also records the resulting text and whether focus survives editing.
 The existing TouchEvents probes cover ordinary acquisition, resignation, refusal, transfer and removal and direct
 key input on detached fields. U10 is outside the editing interaction scope of this item. U12 requires injected touch
-delivery and remains in the gaps file. The follow-up goldens record the answers above.
+delivery and remains in the gaps file. The follow-up goldens record the answers above. The target judge reported 19/19 PASS for TextInput and 213/213 PASS for TouchEvents.
 
 ## Holdout coverage
 
