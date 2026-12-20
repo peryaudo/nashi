@@ -509,3 +509,26 @@ contain an entry for its underlying generic type, `_ViewModifier_Content`. Likew
 typed buildEither witnesses confirm its result and constraints, but no type entry
 declares `_ConditionalContent`. These signatures await their type declarations.
 `PreviewProvider` now refines the entered `_PreviewProvider` protocol.
+
+### Result type and collection witness entries
+
+The two recorded generic result types now have inventory declarations and View conformance
+entries, each linked to its existing oracle compile witness. The documented
+[`buildEither(first:)`](https://developer.apple.com/documentation/swiftui/viewbuilder/buildeither(first:))
+result and request `001797747826108-31536f0e` establish the two generic arguments, the View
+constraints of the builder and the result's View conformance. The public
+[`ViewModifier.Content`](https://developer.apple.com/documentation/swiftui/viewmodifier/content)
+alias and `compile_ViewModifier_content_type` establish the single modifier specialization,
+its actual type name and its View conformance through the conformer's body. The entries use
+struct declarations to represent these observed interfaces. The oracle witnesses do not
+independently establish the declaration kind, attributes, additional conformances or
+members. Membership is incomplete for both types.
+
+The public standard-library requirement
+[`Collection.formIndex(after:)`](https://developer.apple.com/documentation/swift/collection/formindex(after:))
+takes an inout Index. The inventory adds the corresponding `Binding` witness under its
+established `Value : MutableCollection` constraint, with `Value.Index` as the index type.
+`compile_Binding_formIndex_after` checks the signature for both a generic mutable collection
+and `Binding<[Int]>` without running the collection operation. Its oracle golden is pending.
+The optimized target compiler issue remains for the landing judge to verify after the
+explicit witness is declared.

@@ -39,17 +39,17 @@ This is a compiler diagnostic, independent of the conformance judge.
   conformances. The added inventory establishes the associated-type relationships
   and index declarations. However, an optimized target build still aborts in the
   default `Collection.formIndex(after:)` witness with a SIL memory lifetime verifier
-  error. The explicit formIndex witness is not in the inventory.
+  error. The explicit formIndex witness is now in the inventory, with its oracle golden pending. The optimized target build still needs verification.
 - `compile_ViewBuilder_buildEither_first`, `compile_ViewBuilder_buildEither_second`,
   `compile_ViewBuilder_conditional_type`, and `compile_ViewBuilder_conditional_constraint`
   need the declaration of `_ConditionalContent`. Its use in the signature and its
-  View constraints are established, but the type itself has no inventory entry.
+  View constraints are established, and the type and conformance entries are now present. The target declaration still needs implementation and verification.
 - `compile_ViewModifier_body_never`, `compile_conformances_ModifiedContent`,
   `compile_ownership_member_modifier`, `compile_requirements_EnvironmentalModifier`,
   `compile_requirements_ViewModifier`, `compile_type_ModifiedContent`, and
   `compile_ViewModifier_content_type` need the underlying generic
   `_ViewModifier_Content` type declaration. The oracle now records the alias's
-  underlying type name, but there is no type inventory entry.
+  underlying type name, and the type and conformance entries are now present. The target declaration still needs implementation and verification.
 
 The additional raw-value, identifiable, interpolation and builder expression witnesses
 now have corresponding declarations and produced no diagnostic in the direct target
