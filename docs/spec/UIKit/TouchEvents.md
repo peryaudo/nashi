@@ -207,7 +207,9 @@ Without a delivered touch: values and types
   `UIGestureRecognizer.State`, and of `recognized` and `stylus`. No rule on the pages generates them; record each
   enumeration whole. `init(rawValue:)` for -1 and for the number after the largest: nil or a value without a name. The same for a
   number in a gap, if there is one. `ButtonMask`: the raw values of `primary`, `secondary`, `button(1)`, `button(2)` and
-  `button(3)`; `button(0)` and `button(-1)` as independent dangerous probes. The raw masks for `Int.min`, 63, 64, 65 and `Int.max` distinguish behavior at the integer and mask-width boundaries. Each of these inputs is probed separately. Record each raw mask for buttons 4 through 62 to locate the upper button boundary.
+  `button(3)`; `button(0)` and `button(-1)` as independent dangerous probes. Further button numbers are recorded by the
+  `button_mask_*` probes on the branch, which stay as they are. The range of supported numbers is not settled in this area
+  (ADR-0261, amendments of 2026-12-20): write no further probe of button masks, of integer extremes or of non-finite points.
 - Q2. Whether `recognizer.state = .failed` compiles with only `import UIKit`. A compile probe of the getter passes either way, so the
   setter needs a probe of its own; its diagnostic settles whether the public declaration keeps the setter.
 - Q3. A new `UITapGestureRecognizer()`, and one made with a target and an action: `state`, `view`, `isEnabled`, the three touch flags,
@@ -283,14 +285,14 @@ Q12 to Q18 can be answered only under a real tap. They are kept here for `UIKit/
 
 ## Ended the process
 
-Oracle request `001797725034757-9a1a976f` recorded these exceptions on 2026-12-19:
+Oracle request `001797725034757-9a1a976f` recorded on 2026-12-19 that the process ended in these calls:
 
 - `UIApplication.shared.sendAction(_:to:from:for:)` with an explicit `NSObject` target that does not implement the selector,
-  nil sender and nil event, ended with `NSInvalidArgumentException` (unrecognized selector). An explicit target must handle
+  nil sender and nil event, ended the process. An explicit target must handle
   the selector. `application_action_selector_availability` checks selector availability before dispatch and sends the supported
   selector with the same nil arguments. `application_send_nil_target` covers the nil-target case.
 - `UITapGestureRecognizer.location(ofTouch:in:)` on a newly initialized recognizer with zero touches, index 0 and nil view,
-  ended with `NSRangeException`. A touch index must be less than `numberOfTouches`. `recognizer_idle_locations` records the
+  ended the process. A touch index must be less than `numberOfTouches`. `recognizer_idle_locations` records the
   count and unindexed locations with and without attachment. No valid touch index exists in an idle recognizer, and a delivered
   touch is outside the probe scope.
 
@@ -307,12 +309,14 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q10. `responder_forwarding_empty` and `responder_forwarding_chain` show no forwarding of empty sets, refining D21. `responder_forwarding_touch` records all four forwarded messages with the same touch and event through an overridden `next`. `responder_forwarding_chain_touch` records view, controller, window in that order, preserving set size, touch and event identity for both nil and nonnil events.
 - Q11. `recognizer_attachment`, `recognizer_array_assignment`, `recognizer_retention`, `recognizer_target_lifetime`, `recognizer_delegate_lifetime`, `recognizer_view_should_begin` show strong view ownership, weak view, target and delegate links, transfer on add, assignment ignoring recognizers attached elsewhere, and true shouldBegin. `application_send_action`, `application_action_selector_availability` and `application_send_nil_target` show the three selector forms and false for the recorded nil-target case with a selector absent from the chain. `application_send_nil_target_delegate` records that the responder delegate is next but receives no action, and dispatch returns false with nil target, sender and event.
 
-- Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. `button_mask_intermediate_values` records each mask from 4 through 62, all equal to 2 raised to the button number minus one. Together the records establish a contiguous supported range from zero through 62 (zero and one share bit zero), with the recorded outside values returning zero.
+- Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. `button_mask_intermediate_values` records each mask from 4 through 62, all equal to 2 raised to the button number minus one. The target gives these recorded masks. The records cover -1, 0 to 65, `Int.min` and `Int.max` only. What the numbers between the observed values give (66 to `Int.max` - 1, and `Int.min` + 1 to -2), and so the supported range as a rule, is not established; the gaps file names it and `UIKit/ButtonMaskRange` takes it.
 - Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
 
 - Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. First-responder selection remains outside the current implementation.
 
 ## Not probed
+
+- The button numbers outside the recorded ones (see Q1 above): a recording of their masks would settle them, but not in this area.
 - Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
 - The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
   stepped across the limit; a single `tap()` cannot settle them.
