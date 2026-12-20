@@ -5,8 +5,7 @@ Spec memo for how SwiftUI sizes and places views: `VStack`, `HStack` and `ZStack
 `aspectRatio`, `ignoresSafeArea`, and `GeometryReader` among them. How the tree is evaluated, how the hosting controller sizes its root, and what it does
 with a root of several views is in [ViewCore](ViewCore.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Layout.md).
 
-The oracle has not run for this area. "Documented behavior" summarizes the cited pages and talks. "Recorded by earlier areas" cites goldens. Everything under
-"Unspecified: confirm with a probe" is open.
+The oracle has recorded public goldens for this area. "Documented behavior" summarizes the cited pages and talks. The observations below cite the public probes.
 
 ## Scope
 
@@ -129,11 +128,10 @@ That the implicit stack at the root equals a `VStack` written out is not recorde
 - `EdgeInsets`, `Edge.Set` and the alignments lacked members that a probe of this area needs. Added with entries: the five missing combinations at top and bottom,
   `horizontal`, `vertical` and the initializer of `Alignment`; `HorizontalAlignment.trailing`; `VerticalAlignment.top` and `bottom`; `Edge.Set.vertical` and
   `init(_:)`; the four insets and the initializer of `EdgeInsets`; `Spacer.minLength`; `SafeAreaRegions.container` and `keyboard`; and
-  `View.padding(_:)` for insets. These entries now link to compile probes in this area. The oracle has yet to compile them.
-- The static members are `static let` on the pages and computed on the target while they trap. The implementation may make them stored.
+  `View.padding(_:)` for insets. These entries now link to compile probes in this area. Their compile probes have oracle goldens.
+- The alignment and safe-area static members are stored constants.
 - The pages show no `body` for the stacks, `Spacer` and `Divider`; their witness is `Never` ([WitnessInventory](WitnessInventory.md)).
-- `background(_:ignoresSafeAreaEdges:)` is marked as disfavored on the target, so a `Color`, which is a view and a style, takes
-  `background(_:alignment:)`. No page says which overload the pinned compiler takes: see G4. The two differ at the edge of the safe area (D19, D20).
+- `background(_:alignment:)` is marked as disfavored on the target because the pinned compiler takes the style overload (background_overload) for a Color. The two differ at the edge of the safe area (D19, D20).
 
 ### Which area the entries are under
 
@@ -153,7 +151,7 @@ Six types that this area uses are not transcribed whole: `Alignment`, `Horizonta
 - Make the numbers such that rounding shows: the pixel is a third of a point. Compare frames in global coordinates and sizes from the proxy; only one of them may be rounded.
 - Leaves are `Color` and `Rectangle`. `Text` and `Image` trap in this area.
 
-## Unspecified: confirm with a probe
+## Questions and corresponding oracle observations
 
 ### Values
 
@@ -270,3 +268,32 @@ Padding probes vary edges, lengths, insets, composition and proposal size. Fixed
 The holdout samples the public mounted behaviors with other inputs, including default and explicit stack spacing, alignment, empty children, flexible shares, spacers, padding, fixed and maximum frames, backgrounds, hidden children, aspect ratios, safe area, geometry placement and state-driven changes. Sources are under the area's protected holdout directory.
 
 The oracle has not run. All the unspecified answers remain open until a golden answers them. The flexible frame with every argument nil is described as invalid in D18; it is outside ordinary use and has no runtime probe. The gaps file records the other points left out by the goal.
+
+## Recorded by this area
+
+Names below are public probes in SwiftUI/Layout.
+
+- A1–A3: edge_values records raw values 0 through 3 in declaration order, edge_set_values records the four individual bits and their unions, and safe_area_values records container 1, keyboard 2, all UInt.max.
+- A6: content_mode_cases records fit then fill.
+- S1–S4: vstack_default_spacing has gaps of 8; hstack_spacing_after_spacer records no gap beside the spacer. hstack_flexible_shares records three equal shares after subtracting spacing. S8: hstack_fractional_children records exact fractional geometry, contrary to applying pixel rounding to the recorded proxy frames.
+- P1–P5: spacer_cross_axis records zero cross-axis size, spacer_root fills both axes, spacer_equal_shares records equal shares between two spacers with fixed content, and spacer_unbounded records a fitted width of 72 for fixed widths 21 and 43. spacer_shares records the three spacers at their minima beside a flexible color.
+- Q1: padding_default_edges records 16 points on each selected edge.
+- F4: frame_min_fixed records the minimum width of 45 at offers of 30, 60 and 100; frame_min_flexible records widths of 45, 60 and 100. frame_max_fixed records widths of 30, 60 and 75 at these offers, for maximum 75.
+- G3: background_preference_order records back before front. G4: background_overload records equality with the style overload and inequality with the explicit view overload. G6: hidden_siblings records the hidden child's original size and preferences.
+- T7: safe_area_geometry_comparison records a reader outside the modifier at 402 by 778 and the extended child at 402 by 874.
+- Z2: geometry_fixed_child records the fixed child at the reader's top leading corner.
+
+- A4–A5: edge_insets_values and alignment_values record the zero initializer, equality of insets, and the combinations of horizontal and vertical alignments. spacer_min_length records nil, zero and the explicit minimum.
+- S5–S7: the overflow and alignment probes record that fixed child dimensions are retained even when the sum exceeds the proposal, with cross-axis alignment supplied by the stack.
+- P4: spacer_layered and spacer_background record the background or layered spacer at the fixed foreground's size.
+- Q2–Q5: padding_exceeds_offer, padding_lengths, padding_insets, padding_composition and padding_sibling_spacing record the child's proposal after subtracting insets, including zero and negative lengths, and the outer size.
+- F1–F3 and F6–F7: frame_fixed_alignments, frame_overflow_alignments, frame_maximum_alignment, frame_nested, frame_padding_order, frame_no_arguments record the fixed frame's size and the aligned child's size, including overflow.
+- F5: frame_ideal_unbounded records the specified ideal dimensions where both bounds are absent; frame_ideal_fixed and frame_ideal_flexible show ideal dimensions do not override ordinary offers.
+- R1–R6: rectangle_root, rectangle_in_stack, aspect_fit_wide, aspect_fill_wide, aspect_nil_ideal, aspect_fixed_child, aspect_stack, aspect_unbounded_both and aspect_unbounded_height record shape expansion, the aspect-adjusted proposals, and the unchanged size of a fixed child. With both bounds absent, aspect_unbounded_both records the ideal 10 by 10 content size plus the safe-area insets.
+- T1–T5: safe_area_edges, safe_area_fixed_edges, safe_area_stack_edge, safe_area_padding, safe_area_frame_inside, safe_area_frame_outside, safe_area_regions record extension only at contacted safe edges and fixed views remaining centered at their original size. D25 does not describe the recorded fixed-size behavior.
+- U: update_spacing, update_alignment and update_padding record an initial refresh of the body of a child containing a frame on its first changed input revision. update_frame and update_aspect_ratio record no initial refresh for a plain Rectangle child.
+
+## Not probed
+
+- The size of a ZStack containing only a Spacer, compared with one that has a fixed sibling, would settle the isolated spacer sizing rule.
+- A stack including a flexible bounded frame and several unequal spacer minima would distinguish allocation of remaining space after the bounded frame from equal shares among all children.

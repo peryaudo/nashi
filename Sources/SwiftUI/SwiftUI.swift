@@ -27,25 +27,18 @@ public enum PreviewLayout: Sendable {
 }
 
 @frozen public struct Alignment: BitwiseCopyable, Equatable, Sendable {
-    public static var bottomTrailing: Alignment { nashiUnimplemented("Alignment.bottomTrailing") }
-    public static var center: Alignment { nashiUnimplemented("Alignment.center") }
-    public static var leading: Alignment { nashiUnimplemented("Alignment.leading") }
-    public static var trailing: Alignment { nashiUnimplemented("Alignment.trailing") }
-    public static var topLeading: Alignment { nashiUnimplemented("Alignment.topLeading") }
-    public static var top: Alignment { nashiUnimplemented("Alignment.top") }
-    public static var topTrailing: Alignment { nashiUnimplemented("Alignment.topTrailing") }
-    public static var bottomLeading: Alignment { nashiUnimplemented("Alignment.bottomLeading") }
-    public static var bottom: Alignment { nashiUnimplemented("Alignment.bottom") }
-    public var horizontal: HorizontalAlignment {
-        get { nashiUnimplemented("Alignment.horizontal") }
-        set { nashiUnimplemented("Alignment.horizontal") }
-    }
-    public var vertical: VerticalAlignment {
-        get { nashiUnimplemented("Alignment.vertical") }
-        set { nashiUnimplemented("Alignment.vertical") }
-    }
-    public init(horizontal: HorizontalAlignment, vertical: VerticalAlignment) { nashiUnimplemented("Alignment.init(horizontal:vertical:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Alignment.==") }
+    public var horizontal: HorizontalAlignment
+    public var vertical: VerticalAlignment
+    public init(horizontal: HorizontalAlignment, vertical: VerticalAlignment) { self.horizontal = horizontal; self.vertical = vertical }
+    public static let center = Alignment(horizontal: .center, vertical: .center)
+    public static let leading = Alignment(horizontal: .leading, vertical: .center)
+    public static let trailing = Alignment(horizontal: .trailing, vertical: .center)
+    public static let top = Alignment(horizontal: .center, vertical: .top)
+    public static let bottom = Alignment(horizontal: .center, vertical: .bottom)
+    public static let topLeading = Alignment(horizontal: .leading, vertical: .top)
+    public static let topTrailing = Alignment(horizontal: .trailing, vertical: .top)
+    public static let bottomLeading = Alignment(horizontal: .leading, vertical: .bottom)
+    public static let bottomTrailing = Alignment(horizontal: .trailing, vertical: .bottom)
 }
 
 public protocol Animatable {}
@@ -160,7 +153,7 @@ public enum ColorScheme: CaseIterable, Equatable, Hashable, Sendable {
 }
 
 @frozen public enum ContentMode: BitwiseCopyable, CaseIterable, Equatable, Hashable, Sendable {
-    public static var allCases: [ContentMode] { nashiUnimplemented("ContentMode.allCases") }
+    public static var allCases: [ContentMode] { [.fit, .fill] }
     case fit
     case fill
 }
@@ -226,48 +219,33 @@ public protocol DynamicProperty {
 
     public typealias RawValue = Int8
     public typealias AllCases = [Edge]
-    public static var allCases: [Edge] { nashiUnimplemented("Edge.allCases") }
-    public var rawValue: Int8 { nashiUnimplemented("Edge.rawValue") }
-    public init?(rawValue: Int8) { nashiUnimplemented("Edge.init(rawValue:)") }
-
-    @frozen public struct Set: BitwiseCopyable, Equatable, Sendable, OptionSet {
-        public typealias RawValue = Int8
-        public var rawValue: Int8 { nashiUnimplemented("Edge.Set.rawValue") }
-        public init(rawValue: Int8) { nashiUnimplemented("Edge.Set.init(rawValue:)") }
-        public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Edge.Set.==") }
-        public static var top: Edge.Set { nashiUnimplemented("Edge.Set.top") }
-        public static var leading: Edge.Set { nashiUnimplemented("Edge.Set.leading") }
-        public static var bottom: Edge.Set { nashiUnimplemented("Edge.Set.bottom") }
-        public static var trailing: Edge.Set { nashiUnimplemented("Edge.Set.trailing") }
-        public static var horizontal: Edge.Set { nashiUnimplemented("Edge.Set.horizontal") }
-        public static var vertical: Edge.Set { nashiUnimplemented("Edge.Set.vertical") }
-        public init(_ e: Edge) { nashiUnimplemented("Edge.Set.init(_:)") }
-        public static var all: Edge.Set { nashiUnimplemented("Edge.Set.all") }
+    public static let allCases: [Edge] = [.top, .leading, .bottom, .trailing]
+    public var rawValue: Int8 { switch self { case .top: 0; case .leading: 1; case .bottom: 2; case .trailing: 3 } }
+    public init?(rawValue: Int8) {
+        guard Self.allCases.indices.contains(Int(rawValue)) else { return nil }
+        self = Self.allCases[Int(rawValue)]
     }
-    public nonisolated static func == (lhs: Edge, rhs: Edge) -> Bool { nashiUnimplemented("Edge.==") }
-    public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Edge.hash(into:)") }
+    @frozen public struct Set: BitwiseCopyable, Equatable, Sendable, OptionSet {
+        public let rawValue: Int8
+        public init(rawValue: Int8) { self.rawValue = rawValue }
+        public init(_ e: Edge) { self.init(rawValue: 1 << e.rawValue) }
+        public static let top = Set(.top)
+        public static let leading = Set(.leading)
+        public static let bottom = Set(.bottom)
+        public static let trailing = Set(.trailing)
+        public static let horizontal: Set = [.leading, .trailing]
+        public static let vertical: Set = [.top, .bottom]
+        public static let all: Set = [.horizontal, .vertical]
+    }
 }
 
 @frozen public struct EdgeInsets: Animatable, BitwiseCopyable, Equatable, Sendable {
-    public init() { nashiUnimplemented("EdgeInsets.init()") }
-    public init(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) { nashiUnimplemented("EdgeInsets.init(top:leading:bottom:trailing:)") }
-    public var top: CGFloat {
-        get { nashiUnimplemented("EdgeInsets.top") }
-        set { nashiUnimplemented("EdgeInsets.top") }
-    }
-    public var leading: CGFloat {
-        get { nashiUnimplemented("EdgeInsets.leading") }
-        set { nashiUnimplemented("EdgeInsets.leading") }
-    }
-    public var bottom: CGFloat {
-        get { nashiUnimplemented("EdgeInsets.bottom") }
-        set { nashiUnimplemented("EdgeInsets.bottom") }
-    }
-    public var trailing: CGFloat {
-        get { nashiUnimplemented("EdgeInsets.trailing") }
-        set { nashiUnimplemented("EdgeInsets.trailing") }
-    }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("EdgeInsets.==") }
+    public var top: CGFloat
+    public var leading: CGFloat
+    public var bottom: CGFloat
+    public var trailing: CGFloat
+    public init() { self.init(top: 0, leading: 0, bottom: 0, trailing: 0) }
+    public init(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) { self.top = top; self.leading = leading; self.bottom = bottom; self.trailing = trailing }
 }
 
 @frozen public nonisolated struct EmptyView: BitwiseCopyable, Sendable, View {
@@ -413,14 +391,17 @@ public struct GroupedListStyle: ListStyle {
 }
 
 @frozen public struct HorizontalAlignment: BitwiseCopyable, Equatable, Sendable {
-    public static var leading: HorizontalAlignment { nashiUnimplemented("HorizontalAlignment.leading") }
-    public static var center: HorizontalAlignment { nashiUnimplemented("HorizontalAlignment.center") }
-    public static var trailing: HorizontalAlignment { nashiUnimplemented("HorizontalAlignment.trailing") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("HorizontalAlignment.==") }
+    @usableFromInline internal let fraction: CGFloat
+    public static let leading = HorizontalAlignment(fraction: 0.0)
+    public static let center = HorizontalAlignment(fraction: 0.5)
+    public static let trailing = HorizontalAlignment(fraction: 1.0)
 }
 
 @frozen public nonisolated struct HStack<Content> where Content : View {
-    public nonisolated init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) { nashiUnimplemented("HStack.init(alignment:spacing:content:)") }
+    @usableFromInline internal let alignment: VerticalAlignment
+    @usableFromInline internal let content: Content
+    @usableFromInline internal let spacing: CGFloat?
+    public nonisolated init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) { self.alignment = alignment; self.content = content(); self.spacing = spacing }
 }
 
 @frozen public nonisolated struct Image: Equatable, Sendable {
@@ -538,7 +519,7 @@ public nonisolated struct ProgressView<Label, CurrentValueLabel>: View where Lab
 @MainActor @preconcurrency public protocol ProgressViewStyle {}
 
 @frozen public nonisolated struct Rectangle: BitwiseCopyable, InsettableShape, Sendable {
-    public init() { nashiUnimplemented("Rectangle.init()") }
+    public init() {  }
     public nonisolated var body: EmptyView { return nashiUnimplemented("Rectangle.body", returning: EmptyView.self) }
     public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("Rectangle.path(in:)") }
     public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { return nashiUnimplemented("Rectangle.inset(by:)", returning: RoundedRectangle.self) }
@@ -557,13 +538,11 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
 }
 
 @frozen public struct SafeAreaRegions: BitwiseCopyable, Equatable, Sendable, OptionSet {
-    public typealias RawValue = UInt
-    public var rawValue: UInt { nashiUnimplemented("SafeAreaRegions.rawValue") }
-    public init(rawValue: UInt) { nashiUnimplemented("SafeAreaRegions.init(rawValue:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("SafeAreaRegions.==") }
-    public static var all: SafeAreaRegions { nashiUnimplemented("SafeAreaRegions.all") }
-    public static var container: SafeAreaRegions { nashiUnimplemented("SafeAreaRegions.container") }
-    public static var keyboard: SafeAreaRegions { nashiUnimplemented("SafeAreaRegions.keyboard") }
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public static let container = SafeAreaRegions(rawValue: 1)
+    public static let keyboard = SafeAreaRegions(rawValue: 2)
+    public static let all = SafeAreaRegions(rawValue: .max)
 }
 
 @MainActor @preconcurrency public protocol Scene {
@@ -601,11 +580,8 @@ public nonisolated struct Slider<Label, ValueLabel>: View where Label : View, Va
 }
 
 @frozen public nonisolated struct Spacer: BitwiseCopyable, Sendable {
-    public init(minLength: CGFloat? = nil) { nashiUnimplemented("Spacer.init(minLength:)") }
-    public var minLength: CGFloat? {
-        get { nashiUnimplemented("Spacer.minLength") }
-        set { nashiUnimplemented("Spacer.minLength") }
-    }
+    public var minLength: CGFloat?
+    public init(minLength: CGFloat? = nil) { self.minLength = minLength }
 }
 
 public struct StackNavigationViewStyle: NavigationViewStyle {
@@ -703,10 +679,10 @@ public struct ToolbarItemPlacement {
 }
 
 @frozen public struct VerticalAlignment: BitwiseCopyable, Equatable, Sendable {
-    public static var center: VerticalAlignment { nashiUnimplemented("VerticalAlignment.center") }
-    public static var top: VerticalAlignment { nashiUnimplemented("VerticalAlignment.top") }
-    public static var bottom: VerticalAlignment { nashiUnimplemented("VerticalAlignment.bottom") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("VerticalAlignment.==") }
+    @usableFromInline internal let fraction: CGFloat
+    public static let top = VerticalAlignment(fraction: 0.0)
+    public static let center = VerticalAlignment(fraction: 0.5)
+    public static let bottom = VerticalAlignment(fraction: 1.0)
 }
 
 @MainActor @preconcurrency public protocol View {
@@ -741,7 +717,10 @@ public extension ViewModifier where Body == Never {
 }
 
 @frozen public nonisolated struct VStack<Content> where Content : View {
-    public nonisolated init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) { nashiUnimplemented("VStack.init(alignment:spacing:content:)") }
+    @usableFromInline internal let alignment: HorizontalAlignment
+    @usableFromInline internal let content: Content
+    @usableFromInline internal let spacing: CGFloat?
+    public nonisolated init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) { self.alignment = alignment; self.content = content(); self.spacing = spacing }
 }
 
 public nonisolated struct WindowGroup<Content>: Scene where Content : View {
@@ -751,15 +730,17 @@ public nonisolated struct WindowGroup<Content>: Scene where Content : View {
 }
 
 @frozen public nonisolated struct ZStack<Content> where Content : View {
-    public nonisolated init(alignment: Alignment = .center, @ViewBuilder content: () -> Content) { nashiUnimplemented("ZStack.init(alignment:content:)") }
+    @usableFromInline internal let alignment: Alignment
+    @usableFromInline internal let content: Content
+    public nonisolated init(alignment: Alignment = .center, @ViewBuilder content: () -> Content) { self.alignment = alignment; self.content = content() }
 }
 
 public extension View {
     nonisolated func animation(_ animation: Animation?) -> some View { nashiUnimplemented("View.animation(_:)") }
-    nonisolated func aspectRatio(_ aspectRatio: CGFloat? = nil, contentMode: ContentMode) -> some View { nashiUnimplemented("View.aspectRatio(_:contentMode:)") }
-    nonisolated func background<Background>(_ background: Background, alignment: Alignment = .center) -> some View where Background : View { nashiUnimplemented("View.background(_:alignment:)") }
-    @_disfavoredOverload nonisolated func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)") }
-    nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { nashiUnimplemented("View.background(alignment:content:)") }
+    nonisolated func aspectRatio(_ aspectRatio: CGFloat? = nil, contentMode: ContentMode) -> some View { LayoutModifierView(content: self, operation: .aspect(aspectRatio, contentMode)) }
+    @_disfavoredOverload nonisolated func background<Background>(_ background: Background, alignment: Alignment = .center) -> some View where Background : View { LayeredLayoutView(content: self, background: background, alignment: alignment) }
+    nonisolated func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges) }
+    nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment) }
     nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { nashiUnimplemented("View.blur(radius:opaque:)") }
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { nashiUnimplemented("View.colorScheme(_:)") }
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:eoFill:)") }
@@ -767,11 +748,11 @@ public extension View {
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { nashiUnimplemented("View.equatable()") }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { nashiUnimplemented("View.flipsForRightToLeftLayoutDirection(_:)") }
-    nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { nashiUnimplemented("View.frame(width:height:alignment:)") }
-    nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { nashiUnimplemented("View.frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)") }
-    nonisolated func hidden() -> some View { nashiUnimplemented("View.hidden()") }
+    nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(fixed: width), AxisConstraint(fixed: height), alignment)) }
+    nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(minimum: minWidth, ideal: idealWidth, maximum: maxWidth), AxisConstraint(minimum: minHeight, ideal: idealHeight, maximum: maxHeight), alignment)) }
+    nonisolated func hidden() -> some View { LayoutModifierView(content: self, operation: .hidden) }
     nonisolated func id<ID>(_ id: ID) -> some View where ID : Hashable { IdentityView(content: self, id: id) }
-    nonisolated func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View { nashiUnimplemented("View.ignoresSafeArea(_:edges:)") }
+    nonisolated func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View { LayoutModifierView(content: self, operation: .safe(regions, edges)) }
     nonisolated func listStyle<S>(_ style: S) -> some View where S : ListStyle { nashiUnimplemented("View.listStyle(_:)") }
     nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> { ModifiedContent(content: self, modifier: modifier) }
     nonisolated func multilineTextAlignment(_ alignment: TextAlignment) -> some View { nashiUnimplemented("View.multilineTextAlignment(_:)") }
@@ -791,9 +772,9 @@ public extension View {
     nonisolated func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { nashiUnimplemented("View.onTapGesture(count:perform:)") }
     nonisolated func opacity(_ opacity: Double) -> some View { nashiUnimplemented("View.opacity(_:)") }
     nonisolated func overlay<Overlay>(_ overlay: Overlay, alignment: Alignment = .center) -> some View where Overlay : View { nashiUnimplemented("View.overlay(_:alignment:)") }
-    nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { nashiUnimplemented("View.padding(_:_:)") }
-    nonisolated func padding(_ length: CGFloat) -> some View { nashiUnimplemented("View.padding(_:)") }
-    nonisolated func padding(_ insets: EdgeInsets) -> some View { nashiUnimplemented("View.padding(_:)") }
+    nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { LayoutModifierView(content: self, operation: .padding(EdgeInsets(top: edges.contains(.top) ? length ?? 16 : 0, leading: edges.contains(.leading) ? length ?? 16 : 0, bottom: edges.contains(.bottom) ? length ?? 16 : 0, trailing: edges.contains(.trailing) ? length ?? 16 : 0))) }
+    nonisolated func padding(_ length: CGFloat) -> some View { padding(.all, length) }
+    nonisolated func padding(_ insets: EdgeInsets) -> some View { LayoutModifierView(content: self, operation: .padding(insets)) }
     nonisolated func pickerStyle<S>(_ style: S) -> some View where S : PickerStyle { nashiUnimplemented("View.pickerStyle(_:)") }
     nonisolated func preference<K>(key: K.Type = K.self, value: K.Value) -> some View where K : PreferenceKey { PreferenceView<Self, K>(content: self, value: value) }
     nonisolated func previewLayout(_ value: PreviewLayout) -> some View { nashiUnimplemented("View.previewLayout(_:)") }

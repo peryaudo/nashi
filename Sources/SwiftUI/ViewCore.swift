@@ -650,6 +650,14 @@ private typealias Preferences = [ObjectIdentifier: PreferenceValue]
 
 @MainActor private struct ViewLayout {
     var count = 0
+    var sizing: ((CGSize) -> CGSize)? = nil
+    var members: [ViewLayout]? = nil
+    var spacer = false
+    func size(_ offer: CGSize) -> CGSize {
+        if let sizing { return sizing(offer) }
+        if count == 0 { return .zero }
+        return CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
+    }
     var measurementCount: Int { measuredLeaves ?? count }
     var minimumHeight: CGFloat { minimum ?? CGFloat(max(0, measurementCount - 1)) * 8 }
     var idealHeight: CGFloat { ideal ?? CGFloat(max(1, measurementCount)) * 10 + minimumHeight }
@@ -686,7 +694,7 @@ extension _ViewModifier_Content: LayoutView {
         let modifier = owner.value!
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
-        return ViewLayout(count: child.count == 0 ? 0 : 1, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.render)
+        return ViewLayout(count: child.count == 0 ? 0 : 1, sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.render)
     }
 }
 
@@ -834,7 +842,8 @@ extension GeometryReader: LayoutView {
                 }
             }
             return EvaluationContext.overlaysContent.withValue(true) {
-                engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision).render(in: rect)
+                let child = engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
+                return child.render(in: placed(child.size(rect.size), in: rect, alignment: .topLeading, environment: environment))
             }
         })
     }
@@ -877,6 +886,12 @@ extension GeometryReader: LayoutView {
         func contentProposal(_ dimension: CGFloat, inset: CGFloat) -> CGFloat {
             if !dimension.isFinite || dimension == .greatestFiniteMagnitude { return dimension }
             return max(0, dimension - inset)
+        }
+        if layout.sizing != nil {
+            let size = layout.size(CGSize(width: proposal.width.isFinite ? contentProposal(proposal.width, inset: horizontal) : CGFloat.nan, height: proposal.height.isFinite ? contentProposal(proposal.height, inset: vertical) : CGFloat.nan))
+            let scale = UIScreen.main.scale
+            return CGSize(width: ((size.width + horizontal) * scale).rounded(.up) / scale,
+                          height: ((size.height + vertical) * scale).rounded(.up) / scale)
         }
         let count = max(1, layout.measurementCount)
         let spacing = layout.minimumHeight
@@ -928,7 +943,9 @@ extension GeometryReader: LayoutView {
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
             _ = EvaluationContext.atRoot {
-                build(currentView, node: root, environment: rootEnvironment(), revision: rootRevision).render(in: currentFrame)
+                let environment = rootEnvironment()
+                let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
+                return layout.render(in: placed(layout.size(currentFrame.size), in: currentFrame, alignment: .center, environment: environment))
             }
             finish(root)
             let actions = preferenceActions
@@ -980,7 +997,12 @@ extension GeometryReader: LayoutView {
                 : visible.reduce(gaps) { $0 + $1.minimumHeight }
             let ideal = overlays ? visible.map(\.idealHeight).max() ?? 10
                 : (visible.isEmpty ? 10 : visible.reduce(gaps) { $0 + $1.idealHeight })
-            return ViewLayout(count: count, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect in
+            if visible.contains(where: { $0.sizing != nil }) {
+                var layout = stackLayout(visible.flatMap { $0.members ?? [$0] }, axis: overlays ? nil : false, spacing: nil, alignment: .center, environment: environment)
+                layout.members = visible.flatMap { $0.members ?? [$0] }
+                return layout
+            }
+            return ViewLayout(count: count, members: visible.flatMap { $0.members ?? [$0] }, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect in
                 if overlays {
                     var preferences: Preferences = [:]
                     for child in children { merge(&preferences, child.render(in: rect)) }
@@ -998,9 +1020,15 @@ extension GeometryReader: LayoutView {
             })
         }
         if view is EmptyView { return ViewLayout() }
+        if view is Rectangle {
+            return ViewLayout(count: 1, draw: { rect in
+                self.drawColor(.black, in: rect)
+                return [:]
+            })
+        }
         if let color = view as? Color {
             return ViewLayout(count: 1, draw: { rect in
-                if let host = self.host {
+                if !HiddenLayout.active, let host = self.host {
                     let layer: CALayer
                     if let resolved = color.color {
                         layer = CALayer()
@@ -1021,6 +1049,14 @@ extension GeometryReader: LayoutView {
         return buildBody(view, node: node, environment: environment, revision: revision)
     }
 
+    fileprivate func drawColor(_ color: UIColor, in rect: CGRect) {
+        guard !HiddenLayout.active, let host else { return }
+        let layer = CALayer()
+        layer.backgroundColor = color.cgColor
+        layer.frame = host.convert(rect, from: host.window)
+        host.layer.addSublayer(layer)
+        colorLayers.append(layer)
+    }
     // Field offsets come from the official Swift ReflectionMirror.swift SPI.
     // Work on an independent value copy; the typed assignment also replaces immutable stored fields.
     private func transformProperties<V>(_ input: V, _ transform: (any DynamicProperty, Int) -> any DynamicProperty) -> V {
@@ -1111,5 +1147,259 @@ private final class UnresolvedRedLayer: CALayer {
                           width: max(0, bounds.width - safe.left - safe.right),
                           height: max(0, bounds.height - safe.top - safe.bottom))
         engine.render(root, in: convert(rect, to: window))
+    }
+}
+
+internal struct AxisConstraint {
+    var minimum: CGFloat? = nil
+    var ideal: CGFloat? = nil
+    var maximum: CGFloat? = nil
+    var fixed: CGFloat? = nil
+
+    func proposal(_ offered: CGFloat) -> CGFloat {
+        if let fixed { return fixed }
+        let value = offered.isNaN || offered == .greatestFiniteMagnitude ? ideal ?? offered : offered
+        if value.isNaN { return value }
+        return min(max(value, minimum ?? 0), maximum ?? .infinity)
+    }
+
+    func answer(_ offered: CGFloat, child: CGFloat) -> CGFloat {
+        if let fixed { return fixed }
+        if offered.isNaN || offered == .greatestFiniteMagnitude { return min(max(child, minimum ?? 0), maximum ?? .infinity) }
+        let bounded = proposal(offered)
+        switch (minimum, maximum) {
+        case (.some, .some): return bounded
+        case (.some, nil): return max(child, minimum!)
+        case (nil, .some): return min(max(child, bounded), maximum!)
+        case (nil, nil): return child
+        }
+    }
+}
+
+internal enum LayoutOperation {
+    case frame(AxisConstraint, AxisConstraint, Alignment)
+    case padding(EdgeInsets)
+    case aspect(CGFloat?, ContentMode)
+    case hidden
+    case safe(SafeAreaRegions, Edge.Set)
+}
+
+private func idealDimension(_ value: CGFloat) -> CGFloat {
+    value.isNaN || value == .greatestFiniteMagnitude ? 10 : max(0, value)
+}
+
+@MainActor private func placed(_ size: CGSize, in rect: CGRect, alignment: Alignment, environment: EnvironmentValues) -> CGRect {
+    let x = environment.layoutDirection == .rightToLeft ? 1 - alignment.horizontal.fraction : alignment.horizontal.fraction
+    return CGRect(x: rect.minX + (rect.width - size.width) * x, y: rect.minY + (rect.height - size.height) * alignment.vertical.fraction, width: size.width, height: size.height)
+}
+
+internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView, InitialInputRefresh {
+    let content: Content
+    let operation: LayoutOperation
+    fileprivate var requiresInitialRefresh: Bool {
+        if case .frame = operation { return true }
+        return false
+    }
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        switch operation {
+        case let .frame(x, y, alignment):
+            func childSize(_ offer: CGSize) -> CGSize {
+                child.size(CGSize(width: x.proposal(offer.width), height: y.proposal(offer.height)))
+            }
+            return ViewLayout(count: child.count, sizing: { offer in
+                let size = childSize(offer)
+                return CGSize(width: x.answer(offer.width, child: size.width), height: y.answer(offer.height, child: size.height))
+            }, draw: { rect in
+                child.render(in: placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment))
+            })
+        case let .padding(insets):
+            let left = environment.layoutDirection == .rightToLeft ? insets.trailing : insets.leading
+            let horizontal = insets.leading + insets.trailing
+            let vertical = insets.top + insets.bottom
+            return ViewLayout(count: child.count, sizing: { offer in
+                let size = child.size(CGSize(width: max(0, offer.width - horizontal), height: max(0, offer.height - vertical)))
+                return CGSize(width: max(0, size.width + horizontal), height: max(0, size.height + vertical))
+            }, draw: { rect in
+                child.render(in: CGRect(x: rect.minX + left, y: rect.minY + insets.top,
+                                        width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)))
+            })
+        case let .aspect(ratio, mode):
+            let ideal = child.size(CGSize(width: CGFloat.nan, height: CGFloat.nan))
+            let aspect = ratio ?? (ideal.height > 0 ? ideal.width / ideal.height : 1)
+            func proposed(_ offer: CGSize) -> CGSize {
+                guard aspect.isFinite && aspect > 0 else { return offer }
+                let absentWidth = offer.width.isNaN || offer.width == .greatestFiniteMagnitude
+                let absentHeight = offer.height.isNaN || offer.height == .greatestFiniteMagnitude
+                if absentWidth && absentHeight { return ideal }
+                if absentWidth && !absentHeight { return CGSize(width: offer.height * aspect, height: offer.height) }
+                if absentHeight && !absentWidth { return CGSize(width: offer.width, height: offer.width / aspect) }
+                let w = absentWidth ? ideal.width : offer.width
+                let h = absentHeight ? ideal.height : offer.height
+                let height = mode == .fit ? min(w / aspect, h) : max(w / aspect, h)
+                return CGSize(width: height * aspect, height: height)
+            }
+            return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, draw: child.render)
+        case .hidden:
+            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, draw: { rect in
+                HiddenLayout.$active.withValue(true) { child.render(in: rect) }
+            })
+        case let .safe(regions, edges):
+            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, draw: { rect in
+                guard regions.contains(.container), let host = engine.host, let window = host.window else { return child.render(in: rect) }
+                let bounds = host.convert(host.bounds, to: window)
+                let safe = host.safeAreaInsets
+                var expanded = rect
+                if edges.contains(.top), rect.minY <= bounds.minY + safe.top {
+                    expanded.origin.y = bounds.minY
+                    expanded.size.height += rect.minY - bounds.minY
+                }
+                if edges.contains(.bottom), rect.maxY >= bounds.maxY - safe.bottom {
+                    expanded.size.height = bounds.maxY - expanded.minY
+                }
+                if edges.contains(.leading), rect.minX <= bounds.minX + safe.left {
+                    expanded.origin.x = bounds.minX
+                    expanded.size.width += rect.minX - bounds.minX
+                }
+                if edges.contains(.trailing), rect.maxX >= bounds.maxX - safe.right {
+                    expanded.size.width = bounds.maxX - expanded.minX
+                }
+                return child.render(in: placed(child.size(expanded.size), in: expanded, alignment: .center, environment: environment))
+            })
+        }
+    }
+}
+
+internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: View, LayoutView {
+    let content: Content
+    let background: Background
+    let alignment: Alignment
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        let layer = EvaluationContext.overlaysContent.withValue(true) {
+            stackAxis.$value.withValue(nil) {
+                engine.build(background, node: node.child(1), environment: environment, revision: revision)
+            }
+        }
+        return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, draw: { rect in
+            var preferences = layer.render(in: placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment))
+            merge(&preferences, child.render(in: rect))
+            return preferences
+        })
+    }
+}
+
+internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: View, LayoutView {
+    let content: Content
+    let style: Style
+    let edges: Edge.Set
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        guard let color = style as? Color else { nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)") }
+        return LayeredLayoutView(content: content, background: color.ignoresSafeArea(.container, edges: edges), alignment: .center)
+            .layout(engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+extension Spacer: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let axis = stackAxis.value
+        let minimum = minLength ?? 8
+        return ViewLayout(count: 1, sizing: { offer in
+            func length(_ dimension: CGFloat) -> CGFloat {
+                !dimension.isNaN && dimension != .greatestFiniteMagnitude ? max(minimum, dimension) : minimum
+            }
+            return CGSize(width: axis == false ? 0 : length(offer.width), height: axis == true ? 0 : length(offer.height))
+        }, spacer: true)
+    }
+}
+
+private enum HiddenLayout {
+    @TaskLocal static var active = false
+}
+
+private enum stackAxis {
+    @TaskLocal static var value: Bool? = nil
+}
+
+@MainActor private func stackLayout(_ children: [ViewLayout], axis: Bool?, spacing: CGFloat?, alignment: Alignment, environment: EnvironmentValues) -> ViewLayout {
+    let children = children.filter { $0.count > 0 }
+    func sizes(_ offer: CGSize) -> ([CGSize], CGSize) {
+        guard let axis else {
+            let primary = children.filter { !$0.spacer }
+            let measured = (primary.isEmpty ? children : primary).map { $0.size(offer) }
+            let size = CGSize(width: measured.map(\.width).max() ?? 0, height: measured.map(\.height).max() ?? 0)
+            return (children.map { $0.size(size) }, size)
+        }
+        func main(_ size: CGSize) -> CGFloat { axis ? size.width : size.height }
+        func cross(_ size: CGSize) -> CGFloat { axis ? size.height : size.width }
+        func make(_ main: CGFloat, _ cross: CGFloat) -> CGSize { axis ? CGSize(width: main, height: cross) : CGSize(width: cross, height: main) }
+        let gaps = children.indices.dropLast().map { spacing ?? (children[$0].spacer || children[$0 + 1].spacer ? 0 : 8) }
+        let gapTotal = gaps.reduce(0, +)
+        let available = main(offer)
+        let other = cross(offer)
+        var remaining = available - gapTotal
+        var result = Array(repeating: CGSize.zero, count: children.count)
+        let order = children.indices.sorted {
+            if children[$0].spacer != children[$1].spacer { return !children[$0].spacer }
+            if children[$0].spacer {
+                return main(children[$0].size(make(0, other))) > main(children[$1].size(make(0, other)))
+            }
+            @MainActor func flexibility(_ index: Int) -> CGFloat {
+                let low = main(children[index].size(make(0, other)))
+                let high = main(children[index].size(make(.infinity, other)))
+                return high - low
+            }
+            return flexibility($0) < flexibility($1)
+        }
+        for (rank, index) in order.enumerated() {
+            let pending = order[rank...]
+            let peers = pending.filter { children[$0].spacer == children[index].spacer }
+            let reserved = pending.filter { children[$0].spacer && !children[index].spacer }
+                .map { main(children[$0].size(make(0, other))) }.reduce(0, +)
+            let share = available.isFinite && available != .greatestFiniteMagnitude ? max(0, (remaining - reserved) / CGFloat(peers.count)) : CGFloat.nan
+            result[index] = children[index].size(make(share, other))
+            remaining -= main(result[index])
+        }
+        return (result, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
+    }
+    return ViewLayout(count: 1, sizing: { sizes($0).1 }, draw: { rect in
+        let (answers, _) = sizes(rect.size)
+        var preferences: Preferences = [:]
+        let rtl = environment.layoutDirection == .rightToLeft
+        var offset: CGFloat = 0
+        for index in children.indices {
+            let size = answers[index]
+            var childRect = placed(size, in: rect, alignment: alignment, environment: environment)
+            if let axis {
+                if axis { childRect.origin.x = rtl ? rect.maxX - offset - size.width : rect.minX + offset }
+                else { childRect.origin.y = rect.minY + offset }
+                offset += axis ? size.width : size.height
+                if index + 1 < children.count { offset += spacing ?? (children[index].spacer || children[index + 1].spacer ? 0 : 8) }
+            }
+            merge(&preferences, children[index].render(in: childRect))
+        }
+        return preferences
+    })
+}
+
+extension VStack: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let child = stackAxis.$value.withValue(false) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        return stackLayout(child.members ?? [child], axis: false, spacing: spacing, alignment: Alignment(horizontal: alignment, vertical: .center), environment: environment)
+    }
+}
+extension HStack: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let child = stackAxis.$value.withValue(true) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        return stackLayout(child.members ?? [child], axis: true, spacing: spacing, alignment: Alignment(horizontal: .center, vertical: alignment), environment: environment)
+    }
+}
+extension ZStack: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let child = stackAxis.$value.withValue(nil) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        return stackLayout(child.members ?? [child], axis: nil, spacing: nil, alignment: alignment, environment: environment)
     }
 }
