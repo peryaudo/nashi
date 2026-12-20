@@ -141,15 +141,16 @@ The other four individual failures in that run were build errors:
 `apng_default_excluded`, `frame_order_png_over`, `subsample_jpeg_odd_8`
 and `subsample_png_2`. Their Data-based repairs now compile.
 
-## Latest follow-up target verdicts
+## Previous follow-up target verdicts
 
 In 46 individual public target runs, 36 passed and ten did not. All 34
 repaired legacy probes compiled and 30 passed. The remaining legacy
 failures are:
 
-- `apng_default_excluded`: index zero gives green (80,220,120) on the
-  target and purple (105,40,190) in the oracle. The purple frame is second
-  in the fixture's animation payloads; the index mapping is unresolved.
+- `apng_default_excluded` previously returned green (80,220,120) at
+  index zero rather than the oracle's purple (105,40,190). The new
+  separate-default indexing observations settle this mismatch and the
+  probe now passes.
 - `frame_order_png_over`: sequential frame 2 has red 134 on the target
   versus 135 on the oracle. The other recorded access order has 134.
 - `subsample_jpeg_odd_4`: the first provider red byte is 206 rather than
@@ -182,9 +183,21 @@ the separate final reruns of `jpeg_gray_ac_unit`, `decode_jpeg_gray_provider`,
 `jpeg_ycbcr_rounding` and `decode_jpeg_cmyk_provider` passed after
 clamping the inverse-transform result before byte conversion.
 
-The list above names the 299 remaining public sources with CoreFoundation
-imports. The full-area judge was not repeated because this shared
-dependency still affects more probes than its 200-build retry limit.
+## Latest target verdicts
+
+The target build passed. Of 21 individual public target runs, 20 passed.
+All 15 new or repaired probes passed, including the three separate-default
+APNG fixtures, the Adobe-marker CMYK comparison and the repaired float,
+cache-option and later-frame probes. The previously failing
+`apng_default_excluded` now passes, as do `source_png`, `source_jpeg`,
+`decode_jpeg_cmyk_provider` and `frame_order_png_background`.
+The only failure in this selection is the previously recorded
+`frame_order_png_over` (sequential frame 2 expected red 135, got 134).
+The exact subsampling, grayscale inverse-transform and GenericCMYK
+color-conversion failures recorded above remain outstanding.
+
+The list above names the 288 public sources that still have
+CoreFoundation import dependencies.
 
 The supported-identifier inventory is declared; GIF and WebP image and frame
 decoding remain outstanding. Thumbnail creation, detailed image properties and

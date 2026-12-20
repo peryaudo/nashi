@@ -439,6 +439,10 @@ dictionaries, layouts and sample values.
 - JPEG with 12 bits or arithmetic coding, lossless JPEG.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.
+- APNG with a separate default image followed by a partial second frame:
+  sample outside that frame at indices zero and one with the preceding
+  frame using each disposal operation. The target composites encoded
+  frames through the mapped index as with an included default image.
 - Use from several threads.
 ## Follow-up oracle observations
 
@@ -552,7 +556,7 @@ dictionaries, layouts and sample values.
 - Alternate grayscale coefficient and CMYK ramp fixtures cover the same
   behavior in the holdout set under `conformance/holdout/`.
 
-## Further follow-up probes awaiting oracle observations
+## Further follow-up oracle observations
 
 - U27: `apng_separate_default_one`, `apng_separate_default_two` and
   `apng_separate_default_three` use a separate RGB8 default IDAT without
@@ -564,7 +568,13 @@ dictionaries, layouts and sample values.
   index. Each index request uses a fresh source to isolate the mapping
   from the prior access order. The frame colors distinguish the default,
   first, second and third animation frames; local fixture decoding
-  verifies their encoded order.
+  verifies their encoded order. The one-frame golden returns its only
+  animation frame at index zero. In the two- and three-frame goldens,
+  both index zero and index one return the second encoded animation
+  frame, with index two returning the third in the three-frame case.
+  Primary index is zero, count is the number of animation frames and
+  an index equal to count returns nil in all three records. The target
+  uses this index mapping when the default IDAT precedes the first fcTL.
 - The legacy `float_rgb16_*`, `float_sixteen_*`,
   `option_kCGImageSourceShould*` and `later_frame_png` probes now use
   Foundation Data to read provider bytes, preserving the existing layout,
@@ -579,7 +589,11 @@ dictionaries, layouts and sample values.
   `jpeg_cmyk_drawn_ramps` golden records complemented provider components
   and a reversed decode array for the Adobe-marked JPEG. The new pair
   distinguishes marker-dependent inversion from a fixed component
-  convention without depending on the drawing conversion.
+  convention without depending on the drawing conversion. Both variants
+  record the same GenericCMYK name and model, identical complemented
+  provider components and the reversed decode array [1,0,1,0,1,0,1,0].
+  The target therefore installs the reversed decode intervals for CMYK
+  without requiring the Adobe marker.
 - Alternate default-image APNG and marker comparison fixtures cover
   the same behaviors in the holdout set under `conformance/holdout/`.
 
@@ -654,3 +668,11 @@ two CMYK traps, two legacy APNG differences and two legacy subsampling
 differences are named in the known-gaps file. The final build and four
 individual regression reruns pass after clamping the inverse-transform
 result before byte conversion.
+
+
+The latest target build and 20 of 21 individual public runs passed. All
+15 new and repaired probes passed, including the separate-default frame
+mapping and identical CMYK decode metadata with or without an Adobe marker.
+The previously failing `apng_default_excluded` passed. The retained
+`frame_order_png_over` access-order difference is the only failure in
+this selection.

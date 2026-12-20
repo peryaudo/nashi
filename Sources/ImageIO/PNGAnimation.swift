@@ -19,6 +19,7 @@ struct PNGAnimation {
     let height: Int
     private let header: CFData
     private let sharedChunks: CFData
+    private let separateDefault: Bool
     let frames: [Frame]
 
     private static func integer(_ bytes: CFData, _ offset: Int) -> Int {
@@ -34,6 +35,7 @@ struct PNGAnimation {
         var frames: [Frame] = []
         var animated = false
         var sawImageData = false
+        var separateDefault = false
         chunks: while offset <= data.count - 12 {
             let length = Self.integer(data, offset)
             guard length <= data.count - offset - 12 else { break }
@@ -52,7 +54,8 @@ struct PNGAnimation {
                                     disposal: body[24], blend: body[25]))
             case "IDAT":
                 sawImageData = true
-                if !frames.isEmpty { frames[frames.count - 1].compressed.append(body) }
+                if frames.isEmpty { separateDefault = true }
+                else { frames[frames.count - 1].compressed.append(body) }
             case "fdAT":
                 guard length >= 4, !frames.isEmpty else { return nil }
                 frames[frames.count - 1].compressed.append(body.subdata(in: 4..<body.count))
@@ -75,6 +78,7 @@ struct PNGAnimation {
         self.header = header
         sharedChunks = shared
         self.frames = frames
+        self.separateDefault = separateDefault
     }
 
     private static func encoded(_ value: Int) -> CFData {
@@ -105,11 +109,15 @@ struct PNGAnimation {
 
     func image(at index: Int) -> CGImage? {
         guard frames.indices.contains(index) else { return nil }
+        // U27: when the default image is separate, index zero selects
+        // the second animation frame if there is one. Other indices retain
+        // their encoded animation index.
+        let frameIndex = separateDefault ? max(index, min(1, frames.count - 1)) : index
         let (row, rowOverflow) = width.multipliedReportingOverflow(by: 4)
         let (size, sizeOverflow) = row.multipliedReportingOverflow(by: height)
         guard !rowOverflow, !sizeOverflow else { return nil }
         var canvas = CFData(count: size)
-        for number in 0...index {
+        for number in 0...frameIndex {
             let frame = frames[number]
             guard let image = decodeSourceImage(frameData(frame), type: "public.png", straightAlpha: true),
                   let bytes = image.dataProvider?.data else { return nil }
@@ -141,7 +149,7 @@ struct PNGAnimation {
                     }
                 }
             }
-            if number == index { break }
+            if number == frameIndex { break }
             if let previous { canvas = previous }
             else if frame.disposal == 1 {
                 for y in frame.y..<(frame.y + frame.height) {

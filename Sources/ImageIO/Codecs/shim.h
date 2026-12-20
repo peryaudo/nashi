@@ -17,7 +17,7 @@ typedef struct {
     unsigned char *pixels;
     size_t width, height, stride;
     unsigned depth, channels, gray, bitmap;
-    unsigned cmyk, cmyk_inverted, palette_count;
+    unsigned cmyk, palette_count;
     unsigned char palette[768];
 } NashiSourcePixels;
 
@@ -332,8 +332,6 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     jpeg_read_header(jpeg, TRUE);
     out->gray = jpeg->jpeg_color_space == JCS_GRAYSCALE;
     out->cmyk = jpeg->jpeg_color_space == JCS_CMYK || jpeg->jpeg_color_space == JCS_YCCK;
-    // The Adobe CMYK fixture's provider retains complemented components (U24).
-    out->cmyk_inverted = out->cmyk && jpeg->saw_Adobe_marker;
     int ycbcr = jpeg->jpeg_color_space == JCS_YCbCr;
     int fullChroma = ycbcr && jpeg->num_components == 3;
     for (int c = 0; fullChroma && c < jpeg->num_components; ++c)
