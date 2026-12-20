@@ -200,3 +200,23 @@ The target decides these by the documentation, and where it is silent by the cho
 | A state written by the action | the view updates, as after any write ([ViewCore](ViewCore.md)) | |
 
 What would settle them on the oracle is a real tap from outside the process, by XCUITest, at the center, at the edge and just beyond it, and in a gap between two children, with a counter on screen.
+
+## Probe coverage
+
+The public set measures fixed, flexible, empty and multi-child button labels, stack
+spacing, the test-font environment and label updates. It measures circular progress
+at different proposals, style inheritance, spacing, replacement and idle turns.
+Image probes measure intrinsic point size and orientation, resizing proposals,
+stack sharing, aspect fitting and filling, modifier order, cap insets, equality
+and replacement. Gesture and blur probes measure layout, structure and updates,
+including grouped children. The compile probes check the control signatures and
+the circular style members.
+
+The holdout set repeats behaviors from these public probes with different inputs:
+fixed button labels and label updates, progress proposals and spacing, intrinsic
+and resizable image offers and aspect filling, gesture layout and grouped children,
+and blur layout and radius updates. Its sources are under `conformance/holdout/`.
+
+I10 (an empty image) is deferred as degenerate input within the item's bound.
+B5 (blur pixels) is deferred because this item observes size, frames and structure.
+The oracle has yet to verify the measurements.

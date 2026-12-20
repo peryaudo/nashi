@@ -47,4 +47,4 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## Open until the oracle has run
 
-All questions U1 to B5 of the memo.
+The oracle has not answered the measured questions in the memo. I10 is deferred within the degenerate-input bound. B5 (the Gaussian pixel profile) remains open outside this item’s size, frame and structure measurements.
