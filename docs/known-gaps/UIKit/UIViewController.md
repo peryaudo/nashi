@@ -75,18 +75,16 @@ area's probes reported (see "Target diagnostics"); a later judge's output replac
   `insetsLayoutMarginsFromSafeArea` and the margins are not.
 - The status bar, the home indicator, system gestures, pointer lock, focus, key commands, memory warnings, missing content,
   extensions, scene accessories, interaction tracking, `ViewLoading`.
-- The responder chain: `UIResponder` has no members in the module yet.
+- The responder chain beyond `next`, which `docs/spec/UIKit/TouchEvents.md` specifies.
 - The conformances to UIKit's protocols. The existing Foundation declaration of
   `NSExtensionRequestHandling` is adopted.
-- `UIEdgeInsetsEqualToEdgeInsets(_:_:)` (deprecated), `CGRect.inset(by:)`, and the two string conversions of `NSCoder`, which the page
-  https://developer.apple.com/documentation/uikit/uiedgeinsets names and which belong to other types.
 
 ## Entries without a declaration on the target
 
 Their types are not in the module, so their compile probes fail there: `UIStoryboard` and the segue types,
 `NSDirectionalEdgeInsets`, `NSDirectionalRectEdge`, `UIRectEdge`, the interface orientation types, `UIModalTransitionStyle`, the
 transitioning protocols, the presentation controllers, `UISplitViewController`, `UINavigationController`, `UINavigationItem`,
-`UITabBarController`, `UITab`, `UITabBarItem`, `UIBarButtonItem`, `UIScrollView`, `UIContentConfiguration`,
+`UITabBarController`, `UITab`, `UITabBarItem`, `UIBarButtonItem`, `UIContentConfiguration`,
 `UIContentUnavailableConfigurationState`, `UIUserInterfaceStyle`, `UITraitOverrides`, the status bar types, `UIKeyCommand`,
 `UIViewControllerRestoration`. The nested types `Transition`, `ViewLoading` and `ShowDetailTargetDidChangeMessage` are not declared either.
 
@@ -106,7 +104,7 @@ The compile probes waiting for these types are named below (the
   `supportedInterfaceOrientations`, `traitOverrides`,
   `overrideUserInterfaceStyle`, `preferredScreenEdgesDeferringSystemGestures`,
   `preferredStatusBarStyle`, `preferredStatusBarUpdateAnimation`,
-  `contentScrollView_for`, `setContentScrollView`, `setContentScrollView_for`.
+  `contentScrollView_for`, `setContentScrollView_for`.
 - Storyboard, restoration and configuration types: `storyboard`,
   `prepare_for_sender`, `unwind_for_towards`,
   `allowedChildrenForUnwinding_from`, `childContaining`,
@@ -147,11 +145,14 @@ The compile probes waiting for these types are named below (the
 
 ## Without a documentation page
 
-- The raw values of `UIModalPresentationStyle` and the encoded form of `UIEdgeInsets` are on no page read. The public oracle answers are in the memo (P1, E3).
+- The raw values of `UIModalPresentationStyle` are on no page read. The public oracle answers are in the memo (P1).
 
 ## Target diagnostics
 
-- After freezing `UIEdgeInsets` and `UIModalPresentationStyle`, `add_child_order`,
+These runs were made before the branch took over the `UIEdgeInsets` of `UIKit/UIScrollView` and before `setContentScrollView(_:)` was
+declared. The counts are of that time, and a new run replaces them.
+
+- With `UIModalPresentationStyle` frozen, `add_child_order`,
   `style_raw_domain`, `edge_codable`, `edge_values` and `compile_immutable_values`
   pass. The full area run builds in two attempts and reports 88 compile failures,
   all in the groups of missing types listed above. The 19 recorder crashes are resolved,

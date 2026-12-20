@@ -604,6 +604,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var presentingViewController: UIViewController? { presenter ?? container?.presentingViewController }
     open var presentedViewController: UIViewController? { presented ?? container?.presentedViewController }
     open var parent: UIViewController? { container }
+    open func setContentScrollView(_ scrollView: UIScrollView?) { nashiUnimplemented("UIViewController.setContentScrollView(_:)") }
     open var hidesBottomBarWhenPushed: Bool {
         get { nashiUnimplemented("UIViewController.hidesBottomBarWhenPushed") }
         set { nashiUnimplemented("UIViewController.hidesBottomBarWhenPushed") }

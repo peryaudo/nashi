@@ -240,6 +240,8 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 
 ### Edge insets values
 
+The type's owner is `UIKit/UIScrollView`; these are what the probes of this area also record of it.
+
 - E1. -0 equals 0, and a value with a NaN does not equal itself; a difference in any one edge makes two values unequal (`edge_values`).
 - E2. Setting one field leaves the others (`edge_mutation`).
 - E3. The encoded form is an array of four numbers: top, left, bottom, right. A short or empty array gives `valueNotFound`, an object
@@ -280,7 +282,6 @@ Read 2026-12-19, one page at a time, in their JSON form under
 | [safeVC] | V/viewsafeareainsetsdidchange() |
 | [safeView] | U/uiview/safeareainsets, U/uiview/safeareainsetsdidchange() |
 | [safe] | U/positioning-content-relative-to-the-safe-area |
-| [insets] | U/uiedgeinsets and its members |
 | [title] | V/title |
 
 ## Scope
@@ -295,7 +296,7 @@ In scope, with behavior to implement on the target:
   `presentingViewController`, `isBeingPresented`, `isBeingDismissed`, `modalPresentationStyle` with the enum, for the styles
   `fullScreen` and `overFullScreen`, and for `automatic`, `pageSheet` and `formSheet` on the pinned iPhone in portrait as far as
   "Sheets" below says.
-- Safe area: `UIEdgeInsets`, `additionalSafeAreaInsets`, `viewSafeAreaInsetsDidChange()`, and of `UIView`
+- Safe area: `additionalSafeAreaInsets`, `viewSafeAreaInsetsDidChange()`, and of `UIView`
   `safeAreaInsets` and `safeAreaInsetsDidChange()`.
 - Stored values without further effect here: `title`, `isModalInPresentation`, `definesPresentationContext`, `nibName` and
   `nibBundle` of a controller without a nib, `hierarchyInconsistencyException` as a name.
@@ -308,19 +309,25 @@ Every other member has an entry and, where its types exist, a declaration that t
   (U/uiviewcontroller-deprecated-symbols) list, with the nested types `Transition`, `ViewLoading` and
   `ShowDetailTargetDidChangeMessage`. A member is marked deprecated only if its page says so for iOS; some are deprecated for
   visionOS alone.
-- `UIModalPresentationStyle` and `UIEdgeInsets` had no area and belong to this one.
+- `UIModalPresentationStyle` had no area and belongs to this one.
+- `UIEdgeInsets` belongs to `UIKit/UIScrollView` (`docs/spec/UIKit/UIScrollView.md`, "Edge insets"), with its entries, its compile
+  probes and its declaration: a C structure that `UIKit` gives its public name. This area declares no type of that name and no
+  member of it, and only uses it, in `additionalSafeAreaInsets` and `UIView.safeAreaInsets`.
+- A public override that the target adds in a subclass is a symbol of its own, and has an entry under the subclass's name with the URL of
+  the inherited member's page. `UIWindow.frame` is one: the page U/uiview/frame describes it, and no page under `UIWindow` does. Its
+  compile probe is `compile_ownership_member_UIWindow_frame` of `UIKit/FirstAppInventory`, which has a golden.
 - `parent` is weak on its page: a child does not keep its container.
 - The pages show `hierarchyInconsistencyException` as `class let`, which Swift source can only write as a class property.
 - `completion` of both `present` and `dismiss` defaults to nil.
 - `UIModalPresentationStyle` is an enum with an `Int` raw value on its page, and no page gives the numbers. The oracle makes a value from
   numbers that have no case (P1), which a Swift enum with those cases cannot hold. The target therefore declares a structure with
   a raw value and a constant for each case, as `UIView.ContentMode` is. `blurOverFullScreen` is for tvOS only [styles].
-- The public value types of this area with a `BitwiseCopyable` conformance, `UIEdgeInsets` and `UIModalPresentationStyle`, are
-  `@frozen`. This is a rule of Nashi's build and not a fact of the pages: without it the module's clients see a resilient type, and the
+- The public value types that this area declares with a `BitwiseCopyable` conformance are `@frozen`. Today that is
+  `UIModalPresentationStyle` alone. This is a rule of Nashi's build and not a fact of the pages: without it the module's clients see a resilient type, and the
   compiler aborts without a diagnostic in a client that holds one in a `let` (ADR-0262, second amendment). Any value type added here
   with that conformance follows the rule, and its stored properties are then part of its fixed layout.
-  `compile_immutable_value_fields` records successful compilation of a client aggregate with both types as immutable stored fields.
-- `UIEdgeInsets` is `Codable`. No page says in what form it is encoded; E3 records it.
+  `compile_immutable_value_fields` records successful compilation of a client aggregate with that type and `UIEdgeInsets` as
+  immutable stored fields.
 
 ## Documented behavior
 
@@ -389,7 +396,7 @@ Every other member has an entry and, where its types exist, a declaration that t
 
 ### Edge insets
 
-- D27. `UIEdgeInsets()` and `zero` have 0 on each edge. A positive value shrinks a rectangle, a negative one enlarges it [insets].
+- D27. Documented under D19–D23 of `docs/spec/UIKit/UIScrollView.md`, which owns the type.
 
 ### Title
 
@@ -561,6 +568,8 @@ The presenting controller A is the root of a visible key window of the screen's 
 - I9. `safeAreaInsets` of the view of a controller presented `fullScreen`, not animated, at the end.
 
 ### Edge insets values
+
+Answered, and kept as the description of the existing probes. Further questions about the type go to `UIKit/UIScrollView`.
 
 - E1. `zero`, `UIEdgeInsets()`, the four fields of a value made by the long initializer, and equality for values that differ in one edge,
   for -0 against 0, and for a NaN against itself.

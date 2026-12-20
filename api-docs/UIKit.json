@@ -24277,6 +24277,16 @@
       "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/init(rawvalue:)",
       "area": "UIKit/UIViewController",
       "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_init_rawValue"
+    },
+    {
+      "name": "UIWindow.frame",
+      "kind": "property",
+      "declaration": "var frame: CGRect { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/frame",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_ownership_member_UIWindow_frame"
     }
   ]
 }
