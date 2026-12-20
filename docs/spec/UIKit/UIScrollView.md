@@ -316,3 +316,31 @@ remain separate.
   minimum overflowing thumb even when wider or taller than the viewport.
   `snapshot_indicator_late_subview` shows ordinary insertion order: a child
   added after the indicators stays above them.
+
+## Further safe-area and indicator probes awaiting oracle answers
+
+- S18: `adjusted_size_after_entry_leading` and `adjusted_size_after_entry_nonleading`
+  start with an empty scroll view in a shown window, at its leading offset and with
+  an explicitly assigned nonleading offset, respectively. They record adjusted insets
+  and offset before setting a tall content size, immediately afterward and after layout.
+  `adjusted_size_after_entry_reduce` reduces tall content to fitting content.
+  `adjusted_vertical_bounce_after_entry`, `adjusted_horizontal_bounce_after_entry` and
+  `adjusted_always_after_entry` change the adjustment conditions with fitting content.
+  `adjusted_frame_safe_area_transition` moves and resizes a scroll view from inside
+  the safe area to fill the window, then returns it inside. Each records offset and
+  adjusted insets before and immediately after the transition and after layout.
+- D15: The `safe_area_view_*` and `safe_area_scroll_*` frame probes measure plain
+  views and scroll views partially overlapping either vertical safe-area boundary,
+  short views within either excluded region, and views extending outside either
+  vertical window edge. The plain-view removal and hiding probes vary whether the
+  property was read beforehand. `safe_area_view_parent_moved` records the child's
+  safe-area insets as its parent moves partially and wholly inside the safe area
+  and returns. These distinguish the geometric overlap and retention rules for
+  the two receiver types.
+- S23: `snapshot_indicator_inset_moves_empty` and `snapshot_indicator_window_entry`
+  record the hierarchy after automatic offset movement from an inset change on
+  an empty view and from entering a shown window with tall content.
+  `snapshot_indicator_bounds_origin` and `snapshot_indicator_equal_offset` record
+  the structure after assigning a bounds origin or reassigning the existing offset.
+  These observations distinguish indicator creation caused by geometry changes
+  from creation caused by an explicit offset assignment.
