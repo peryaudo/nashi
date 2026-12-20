@@ -275,7 +275,7 @@ Names below are public probes in SwiftUI/Layout.
 
 - A1–A3: edge_values records raw values 0 through 3 in declaration order, edge_set_values records the four individual bits and their unions, and safe_area_values records container 1, keyboard 2, all UInt.max.
 - A6: content_mode_cases records fit then fill.
-- S1–S4: vstack_default_spacing has gaps of 8; hstack_spacing_after_spacer records no gap beside the spacer. hstack_flexible_shares records three equal shares after subtracting spacing. S8: hstack_fractional_children records exact fractional geometry, contrary to applying pixel rounding to the recorded proxy frames.
+- S1–S4: vstack_default_spacing has gaps of 8; hstack_spacing_after_spacer records no gap beside the spacer. hstack_spacing_after_nested and vstack_spacing_after_nested record no gap adjacent to the trailing spacer of a same-axis nested stack. The nested stack retains its ordinary share of the offered size. hstack_flexible_shares records three equal shares after subtracting spacing. S8: hstack_fractional_children records exact fractional geometry, contrary to applying pixel rounding to the recorded proxy frames.
 - P1–P5: spacer_cross_axis records zero cross-axis size, spacer_root fills both axes, spacer_equal_shares records equal shares between two spacers with fixed content, and spacer_unbounded records a fitted width of 72 for fixed widths 21 and 43. spacer_shares records the three spacers at their minima beside a flexible color.
 - Q1: padding_default_edges records 16 points on each selected edge.
 - F4: frame_min_fixed records the minimum width of 45 at offers of 30, 60 and 100; frame_min_flexible records widths of 45, 60 and 100. frame_max_fixed records widths of 30, 60 and 75 at these offers, for maximum 75.

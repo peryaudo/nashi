@@ -653,6 +653,7 @@ private typealias Preferences = [ObjectIdentifier: PreferenceValue]
     var sizing: ((CGSize) -> CGSize)? = nil
     var members: [ViewLayout]? = nil
     var spacer = false
+    var zeroSpacingEdges: Edge.Set = []
     func size(_ offer: CGSize) -> CGSize {
         if let sizing { return sizing(offer) }
         if count == 0 { return .zero }
@@ -1242,11 +1243,11 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             }
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, draw: child.render)
         case .hidden:
-            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, draw: { rect in
+            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, draw: { rect in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect) }
             })
         case let .safe(regions, edges):
-            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, draw: { rect in
+            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, draw: { rect in
                 guard regions.contains(.container), let host = engine.host, let window = host.window else { return child.render(in: rect) }
                 let bounds = host.convert(host.bounds, to: window)
                 let safe = host.safeAreaInsets
@@ -1283,7 +1284,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                 engine.build(background, node: node.child(1), environment: environment, revision: revision)
             }
         }
-        return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, draw: { rect in
+        return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, draw: { rect in
             var preferences = layer.render(in: placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment))
             merge(&preferences, child.render(in: rect))
             return preferences
@@ -1312,7 +1313,7 @@ extension Spacer: LayoutView {
                 !dimension.isNaN && dimension != .greatestFiniteMagnitude ? max(minimum, dimension) : minimum
             }
             return CGSize(width: axis == false ? 0 : length(offer.width), height: axis == true ? 0 : length(offer.height))
-        }, spacer: true)
+        }, spacer: true, zeroSpacingEdges: .all)
     }
 }
 
@@ -1326,6 +1327,23 @@ private enum stackAxis {
 
 @MainActor private func stackLayout(_ children: [ViewLayout], axis: Bool?, spacing: CGFloat?, alignment: Alignment, environment: EnvironmentValues) -> ViewLayout {
     let children = children.filter { $0.count > 0 }
+    let firstEdge: Edge.Set = axis == true ? .leading : .top
+    let lastEdge: Edge.Set = axis == true ? .trailing : .bottom
+    var zeroSpacingEdges: Edge.Set = []
+    if axis != nil {
+        if children.first?.zeroSpacingEdges.contains(firstEdge) == true {
+            zeroSpacingEdges.insert(firstEdge)
+        }
+        if children.last?.zeroSpacingEdges.contains(lastEdge) == true {
+            zeroSpacingEdges.insert(lastEdge)
+        }
+    }
+    func gap(after index: Int) -> CGFloat {
+        if let spacing { return spacing }
+        let before = children[index].zeroSpacingEdges.contains(lastEdge)
+        let after = children[index + 1].zeroSpacingEdges.contains(firstEdge)
+        return before || after ? 0 : 8
+    }
     func sizes(_ offer: CGSize) -> ([CGSize], CGSize) {
         guard let axis else {
             let primary = children.filter { !$0.spacer }
@@ -1336,7 +1354,7 @@ private enum stackAxis {
         func main(_ size: CGSize) -> CGFloat { axis ? size.width : size.height }
         func cross(_ size: CGSize) -> CGFloat { axis ? size.height : size.width }
         func make(_ main: CGFloat, _ cross: CGFloat) -> CGSize { axis ? CGSize(width: main, height: cross) : CGSize(width: cross, height: main) }
-        let gaps = children.indices.dropLast().map { spacing ?? (children[$0].spacer || children[$0 + 1].spacer ? 0 : 8) }
+        let gaps = children.indices.dropLast().map { gap(after: $0) }
         let gapTotal = gaps.reduce(0, +)
         let available = main(offer)
         let other = cross(offer)
@@ -1359,13 +1377,20 @@ private enum stackAxis {
             let peers = pending.filter { children[$0].spacer == children[index].spacer }
             let reserved = pending.filter { children[$0].spacer && !children[index].spacer }
                 .map { main(children[$0].size(make(0, other))) }.reduce(0, +)
-            let share = available.isFinite && available != .greatestFiniteMagnitude ? max(0, (remaining - reserved) / CGFloat(peers.count)) : CGFloat.nan
+            let share: CGFloat
+            if available == .infinity {
+                share = .infinity
+            } else if available.isFinite && available != .greatestFiniteMagnitude {
+                share = max(0, (remaining - reserved) / CGFloat(peers.count))
+            } else {
+                share = .nan
+            }
             result[index] = children[index].size(make(share, other))
             remaining -= main(result[index])
         }
         return (result, make(result.map(main).reduce(gapTotal, +), result.map(cross).max() ?? 0))
     }
-    return ViewLayout(count: 1, sizing: { sizes($0).1 }, draw: { rect in
+    return ViewLayout(count: 1, sizing: { sizes($0).1 }, zeroSpacingEdges: zeroSpacingEdges, draw: { rect in
         let (answers, _) = sizes(rect.size)
         var preferences: Preferences = [:]
         let rtl = environment.layoutDirection == .rightToLeft
@@ -1377,7 +1402,7 @@ private enum stackAxis {
                 if axis { childRect.origin.x = rtl ? rect.maxX - offset - size.width : rect.minX + offset }
                 else { childRect.origin.y = rect.minY + offset }
                 offset += axis ? size.width : size.height
-                if index + 1 < children.count { offset += spacing ?? (children[index].spacer || children[index + 1].spacer ? 0 : 8) }
+                if index + 1 < children.count { offset += gap(after: index) }
             }
             merge(&preferences, children[index].render(in: childRect))
         }
