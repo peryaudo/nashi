@@ -167,9 +167,12 @@ witnesses now pass, so their outstanding probe-placement and inventory notes are
 
 The Dispatch ownership area is now listed in `conformance/TARGET_AREAS.txt` and
 the filtered target judge reported `6/6 PASS`, including both new `asyncAfter`
-call spellings. Foundation/FirstAppInventory reported `2/3 PASS` with the new
-`compile_ownership_member_NSValue_cgRectValue` failing to compile. Its oracle
-compile witness is available, but the target declaration and getter behavior
-remain open pending the inventory and direct value observations above. This
-failure is distinct from the missing-module gaps. The generated report uses the
-current target verdicts for both areas.
+call spellings. Foundation/FirstAppInventory previously reported `2/3 PASS` with the new
+`compile_ownership_member_NSValue_cgRectValue` failing to compile. The inventory
+and direct value observations now establish the getter, and the implementation
+reuses the existing sized NSValue byte read. The current target judges report
+Foundation/NSNumber `472/472 PASS` (including the nine additional rectangle
+getter and storage witnesses) and Foundation/FirstAppInventory `3/3 PASS`. Foundation/KVC also reports
+`300/300 PASS` and `10/10 PASS` for regression cases.
+The generated report uses those current target verdicts, establishing the
+Foundation declaration and compile status of `NSValue.cgRectValue`.

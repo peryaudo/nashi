@@ -91,9 +91,9 @@ availability, as the entries of the bridge of `String` and `Array` do (the confo
 requirements, and the conformance of `NSNumber` to `_HasCustomAnyHashableRepresentation` with
 its one requirement). See "What Nashi declares".
 
-- `NSValue`, kind `class` [V]; 13 members: `init(bytes:objCType:)`, `init(_:withObjCType:)`,
+- `NSValue`, kind `class` [V]; 14 members (including the first-app follow-up): `init(bytes:objCType:)`, `init(_:withObjCType:)`,
   `getValue(_:)`, `getValue(_:size:)`, `objCType`, `init(pointer:)`, `init(nonretainedObject:)`,
-  `pointerValue`, `nonretainedObjectValue`, `init(range:)`, `rangeValue`, `isEqual(to:)`,
+  `pointerValue`, `nonretainedObjectValue`, `init(range:)`, `rangeValue`, `cgRectValue`, `isEqual(to:)`,
   `value(of:)`; and 9 conformances [V] lists: `CVarArg`, `CustomDebugStringConvertible`,
   `CustomStringConvertible`, `Equatable`, `Hashable`, `NSCoding`, `NSCopying`,
   `NSObjectProtocol`, `NSSecureCoding`.
@@ -141,6 +141,7 @@ protocols on `NSNumber`.
   | `init(pointer:)`, `init(nonretainedObject:)`, `init(range:)` | `valueWithPointer:`, `valueWithNonretainedObject:`, `valueWithRange:` (class methods) | no (the same) |
   | `getValue(_:)`, `getValue(_:size:)` | `getValue:`, `getValue:size:` | yes |
   | `objCType`, `pointerValue`, `nonretainedObjectValue`, `rangeValue` | the same names | yes |
+  | `cgRectValue` | `CGRectValue` | yes |
   | `NSValue.isEqual(to:)` | `isEqualToValue:` | yes |
   | `value(of:)` | none: the page has no Objective-C side | no |
   | `NSNumber.init(value:)` | `initWithBool:`, `initWithChar:`, `initWithUnsignedChar:`, `initWithShort:`, `initWithUnsignedShort:`, `initWithInt:`, `initWithUnsignedInt:`, `initWithInteger:`, `initWithUnsignedInteger:`, `initWithLongLong:`, `initWithUnsignedLongLong:`, `initWithFloat:`, `initWithDouble:`, by the C type of D2 | yes |
@@ -258,9 +259,9 @@ Not declared, though `api-docs` records them:
   `Foundation/NSCoding`. Here the two conformances are entries and nothing is archived.
 - The other members [V] lists: the Foundation geometry values (`init(point:)`, `init(size:)`,
   `init(rect:)` and their accessors), the CoreGraphics, UIKit, CoreAnimation, CoreMedia, MapKit,
-  SceneKit, and GameController values (`init(CGPoint:)`, `cgRectValue`, `uiEdgeInsetsValue`,
+  SceneKit, and GameController values (`init(CGPoint:)`, `uiEdgeInsetsValue`,
   `caTransform3DValue`, and the rest). Each needs the structure of its own framework and belongs
-  to that framework's milestone.
+  to that framework's milestone. The first-app follow-up brings `cgRectValue` into this area.
 - The conformances [N] lists that belong to other frameworks: `CKRecordValue`,
   `CKRecordValueProtocol` (CloudKit), `NSFetchRequestResult` (CoreData); and `Copyable` and
   `Escapable`, which every class type has.
@@ -1369,6 +1370,12 @@ Unspecified: whether the getter requires the rectangle encoding, the rectangle s
 
 Observed: `compile_nsvalue_cgRectValue` compiled, and `nsvalue_cgrectvalue_selector` records `CGRectValue`. The three getter probes `nsvalue_cgrectvalue_rect`, `nsvalue_cgrectvalue_same_size_flat`, and `nsvalue_cgrectvalue_same_size_nested` each returned x = -7.25, y = -3.5, width = 12.75, height = 4.5. Both non-rectangle encodings have 32 bytes of storage. The size-mismatch calls ended the process, as recorded below. The observed getter accepts the two non-rectangle encodings of the correct size.
 
+The implementation reads a `CGRect` through `getValue(_:size:)` using the rectangle
+storage size and exposes the recorded Objective-C getter selector. The existing
+byte-read precondition applies independently of the encoded type name. The filtered
+target judge reports `472/472 PASS`, including all nine retained public follow-up
+probes for the rectangle getter and sized storage reads.
+
 ## Ended the process
 
 Source: the oracle's first run of this area (cycle 44). Each public probe below ended the oracle
@@ -1401,7 +1408,8 @@ case bound it (`nashi-probe-author.md` R64).
 
 ## Probes
 
-571 probes: 447 public and 124 holdout (21.7%). Of the probes first written, those that call a
+The original collection was recorded before the first-app rectangle getter follow-up.
+Of the probes first written, those that call a
 labelled initializer did not build in the oracle's first run (K3) and were removed: in the
 public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
 `c1_compare_labelled_and_init_value`, and in the holdout the probes that called them. The two

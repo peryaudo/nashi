@@ -9,6 +9,7 @@
 
 import ObjectiveC
 import FoundationEssentials
+import CoreGraphics
 internal import NashiRuntime
 
 @objc(NSValue)
@@ -154,6 +155,15 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
             fatalError("NSValue.rangeValue: the value must hold an item of the size of a range")
         }
         return storage.load(as: NSRange.self)
+    }
+
+    // The getter reads the rectangle-sized bytes, regardless of the encoding name.
+    // docs/spec/Foundation/NSNumber.md, First app inventory follow-up.
+    @objc(CGRectValue)
+    open var cgRectValue: CGRect {
+        var rect = CGRect.zero
+        getValue(&rect, size: MemoryLayout<CGRect>.size)
+        return rect
     }
 
     /// The type and the contents are compared, as the page says: the two encodings character
