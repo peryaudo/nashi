@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_Binding_formIndex_after",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ff890cd997bf95fff6ee474deeb3a9211c441633d479264ae7ac7a6a1ee655d"
+}
