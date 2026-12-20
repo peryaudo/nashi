@@ -29,7 +29,7 @@ No probe can deliver a touch in the oracle's host app ([TouchEvents](../../spec/
 - `NavigationView`, `navigationViewStyle(_:)` (declared), `StackNavigationViewStyle` (declared), `NavigationViewStyle` and its other styles. The backlog item `SwiftUI/NavigationView` has them.
 - The bar: `navigationBarTitleDisplayMode(_:)`, `navigationBarBackButtonHidden(_:)`, `navigationBarHidden(_:)`, `navigationBarItems`, `navigationBarTitle(_:displayMode:)`, `NavigationBarItem`, `toolbarTitleDisplayMode(_:)`, `navigationSubtitle(_:)`,
   `navigationDocument(_:)`, the title menu, `toolbarRole(_:)`, and the visibility, background and color scheme of a toolbar.
-- `navigationTitle(_:)` and `navigationBarTitle(_:)` with a `Text`, a `LocalizedStringResource` or a binding, and `navigationTitle(_:)` with an actions closure.
+- `navigationTitle(_:)` and `navigationBarTitle(_:)` with a `Text`, a `LocalizedStringResource` or a binding.
 - `toolbar(content:)` whose content is plain views without a `ToolbarItem`, `toolbar(id:content:)`, `toolbar(removing:)`.
 - Other toolbar content: `ToolbarItemGroup`, `ToolbarItem` with an id, `ToolbarSpacer`, `DefaultToolbarItem`, `ToolbarTitleMenu`, `ToolbarOverflowMenu`, `CustomizableToolbarContent`, and the modifiers of `ToolbarContent`. Two or more items in one
   `toolbar` closure and an `if` in it need `buildBlock` with two to ten parameters, `buildIf`, `buildEither` and `buildLimitedAvailability` of `ToolbarContentBuilder`.
