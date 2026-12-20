@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_ownership_member_UIWindow_windowLevel_typed",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb472b9cf1b96a03b5ee8dfda4cbd7b6686a7448c86f44862dd4848d0e07b3fa"
+}

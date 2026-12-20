@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_ownership_member_UIImpactFeedbackGenerator_init_medium",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9feb06d1a9e49b4c36e4b31b36476b3fc7a4c47dfb102e152c53534815f63833"
+}
