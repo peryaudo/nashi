@@ -141,6 +141,37 @@ app reaches them through SwiftUI.
   `StackNavigationViewStyle`, `Section.init(header:content:)`, `PreviewProvider` and more) is current on the
   pinned runtime. The entry says `deprecated` with the version in `deprecatedAt`.
 
+## Generic conformances
+
+Reviewed the generic types and their conformance entries against their type pages. The constraint
+on a generic type's own declaration applies to its extensions, including `Button`, `EquatableView`,
+`GeometryReader`, the stacks, `List`, `NavigationLink`, `Picker`, `ProgressView`, `Slider`, `Toggle`,
+and `WindowGroup`. `Group`, `ForEach`, `Section`, `ModifiedContent` and `Optional` already have
+conditional conformance entries. The main-actor declarations of `PreviewTrait` and
+`UIApplicationDelegateAdaptor` give their values actor isolation independently of their generic argument.
+
+The [Binding page](https://developer.apple.com/documentation/swiftui/binding) explicitly restricts
+its `Sendable` conformance to sendable wrapped values. Its reference for
+[`id`](https://developer.apple.com/documentation/swiftui/binding/id) requires `Value : Identifiable`.
+The page lists the collection conformances without their conditions. The inventory records
+`Value : MutableCollection` for `Sequence` and `Collection`, with `BidirectionalCollection` or
+`RandomAccessCollection` additionally required for those traversal conformances. These are proposed
+minimum conditions awaiting U12, since a binding to an array exercises all four at once.
+
+The [State](https://developer.apple.com/documentation/swiftui/state) and
+[Environment](https://developer.apple.com/documentation/swiftui/environment) pages list `Sendable`
+without a condition. The inventory provisionally restricts both to `Value : Sendable` (U13).
+`SendableMetatype` is separate from value sendability. The
+[ToolbarItem page](https://developer.apple.com/documentation/swiftui/toolbaritem) constrains the
+unidentified initializer to `ID == ()` and the identified initializer to `ID == String`.
+Its `Identifiable` relationship has no stated condition. The inventory provisionally requires
+`ID : Hashable` (U14). The type declaration already requires `Content : View`.
+
+The goldens `compile_conformances_Binding`, `compile_conformances_State`,
+`compile_conformances_Environment` and `compile_conformances_ToolbarItem` each record `compiles: true`.
+They establish the conformances only for the concrete arguments in those probes. The memo and
+entry notes distinguish the documented conditions from the proposed ones.
+
 ## Compile probes
 
 Each type-checks a reference, runs none of it and records `compiles`. 180 were on main with goldens
@@ -175,10 +206,11 @@ an entry that names another. They are not changed. The new ones, by family:
 - U5. Whether `PreviewTrait`, `Preview.ViewTraits` and the struct `Preview` can be named with `import SwiftUI`
   alone, as `PreviewLayout` can (golden `compile_ownership_member_PreviewLayout_fixed`).
 - U6. For which arguments `ModifiedContent` is a `View`. Its page states `Content : DynamicViewContent` [MC],
-  while `modifier(_:)` returns it for any view. The probe passes `ModifiedContent<Text, M>` with a modifier
-  `M`, `Text` being no `DynamicViewContent`: if it compiles, the entry's constraint (`Content : View`) holds.
-- U7. `Optional : View` has no constraint on [Optional]. The probe passes `Optional<Text>`, and whether
-  `Optional<Int>` is refused stays open.
+  while `modifier(_:)` returns it for any view. The golden `compile_conformances_ModifiedContent`
+  records that `ModifiedContent<Text, M>` compiles as a `View`, so the page's `DynamicViewContent`
+  restriction is contradicted for that input. The inventory uses `Content : View`.
+- U7. `Optional : View` has no constraint on [Optional]. The golden `compile_conformances_Optional`
+  records that `Optional<Text>` compiles as a `View`. Whether `Optional<Int>` is refused stays open.
 - U8. The type of `ContentSizeCategory.allCases`: [CI] gives the associated type only. The existing golden shows
   that the member exists, not its type.
 - U9. The result builder methods with a parameter pack in `SceneBuilder`, and whether a `ToolbarContentBuilder`
@@ -187,6 +219,17 @@ an entry that names another. They are not changed. The new ones, by family:
   typed `@Sendable () -> Int` and `@Sendable (Int) -> Void`, which every spelling accepts.
 - U11. Whether the conformances the pages give without a version (an entry then has that of its type) are all
   in the pinned SDK; the type's conformance probe names the missing one in its diagnostic.
+- U12. For each of `Binding : Sequence`, `Collection`, `BidirectionalCollection` and
+  `RandomAccessCollection`, type-check a generic helper using only the proposed minimum conditions
+  above. Also test conformance for a read-only collection (such as `Range<Int>`), a sequence without
+  collection conformance, and `Int`. Record the conformance results or the compiler's missing constraints.
+- U13. Check `State`, `Environment` and `Binding` against `Sendable` with a generic unconstrained
+  `Value`, with `Value : Sendable`, and with a non-sendable reference type, using strict Swift
+  concurrency diagnostics. Check `SendableMetatype` separately with an unconstrained `Value`.
+- U14. Check `ToolbarItem<ID, Text> : Identifiable` in a generic helper with `ID : Hashable`,
+  including `Int`, and check `ID == ()`. Check `ToolbarItem<Void, Text> : ToolbarContent` separately.
+- U15. Check unconstrained `T` in `TupleView<T> : View` and unconstrained `Data` in
+  `NavigationStack<Data, Text> : View`, and record any additional constraints the compiler requires.
 
 ## Pinned compiler observations
 

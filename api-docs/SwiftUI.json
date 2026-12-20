@@ -796,6 +796,8 @@
       "name": "Binding:BidirectionalCollection",
       "kind": "conformance",
       "declaration": "extension Binding : BidirectionalCollection",
+      "where": "Value : MutableCollection, Value : BidirectionalCollection",
+      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -814,6 +816,8 @@
       "name": "Binding:Collection",
       "kind": "conformance",
       "declaration": "extension Binding : Collection",
+      "where": "Value : MutableCollection",
+      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -850,6 +854,8 @@
       "name": "Binding:Identifiable",
       "kind": "conformance",
       "declaration": "extension Binding : Identifiable",
+      "where": "Value : Identifiable",
+      "note": "The documentation for Binding.id requires Value : Identifiable.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -868,6 +874,8 @@
       "name": "Binding:RandomAccessCollection",
       "kind": "conformance",
       "declaration": "extension Binding : RandomAccessCollection",
+      "where": "Value : MutableCollection, Value : RandomAccessCollection",
+      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -886,6 +894,8 @@
       "name": "Binding:Sendable",
       "kind": "conformance",
       "declaration": "extension Binding : Sendable",
+      "where": "Value : Sendable",
+      "note": "The Binding overview states the condition explicitly.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -922,6 +932,8 @@
       "name": "Binding:Sequence",
       "kind": "conformance",
       "declaration": "extension Binding : Sequence",
+      "where": "Value : MutableCollection",
+      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -2922,6 +2934,8 @@
       "name": "Environment:Sendable",
       "kind": "conformance",
       "declaration": "extension Environment : Sendable",
+      "where": "Value : Sendable",
+      "note": "The type page omits the constraint. This proposed condition still needs a generic oracle check.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -7291,6 +7305,8 @@
       "name": "State:Sendable",
       "kind": "conformance",
       "declaration": "extension State : Sendable",
+      "where": "Value : Sendable",
+      "note": "The type page omits the constraint. This proposed condition still needs a generic oracle check.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -8054,6 +8070,8 @@
       "name": "ToolbarItem:Identifiable",
       "kind": "conformance",
       "declaration": "extension ToolbarItem : Identifiable",
+      "where": "ID : Hashable",
+      "note": "The type page omits the constraint. This proposed condition still needs a generic oracle check with a non-String Hashable ID.",
       "availability": {
         "iOS": "14.0",
         "iPadOS": "14.0",
