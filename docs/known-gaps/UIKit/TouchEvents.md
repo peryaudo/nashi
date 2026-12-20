@@ -97,3 +97,6 @@ These probes await UIKit/TextInput:
 - `key_input_empty_delete`, `key_input_insert`, `key_input_unicode_delete`, `key_input_nil_text`
 
 UIKit sessions reject text requests until that area implements focus and key input.
+
+After deferring text input, `make conform FILTER=UIKit/TouchEvents` reported 185/213 PASS and 28 FAIL.
+The 28 failures are exactly the probes listed above.
