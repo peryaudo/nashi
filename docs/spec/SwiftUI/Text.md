@@ -226,14 +226,15 @@ Remaining observations include the compile acceptance of Bool and Character inte
 - K9: `lookup_empty` records widths 30 for the translated empty key and 50 for the key whose translation is empty, consistent with fallback to the key in the latter case.
 - K10: `key_equality` records plain equality true and all comparisons involving independently interpolated keys false. `text_equality` distinguishes literal from verbatim, equates stored and verbatim, and distinguishes fonts, emphasis and table. `text_bundle_equality` distinguishes bundles.
 - F1/F5: `SystemFont/font_nil_inheritance` records nil font as body inside an inherited title environment. `SystemFont/font_precedence` records the first font modifier's size when two are applied.
+- F2/F3: `SystemFont/bold_styles` records the widths of emphasized largeTitle, title and title2 equal to explicit bold, and those of the other eight styles equal to semibold. The target uses UIFont symbolic traits for emphasis. The target family only provides one bold face for the two weights, so its width comparisons cannot distinguish them.
 - F4: `SystemFont/weight_order` records the first weight or emphasis modifier's width when both are applied.
-- F6: `custom_face` confirms the 70-point width matches UIFont. `custom_bold` records testFontAvailable false and does not establish the bold-face rule.
+- F6: `custom_face` confirms the 70-point width matches UIFont. `custom_bold` records testFontAvailable false and does not establish the bold-face rule. `SystemFont/unknown_face_comparison` records a height within one point of UIFont.systemFont at size 20 but a width differing by more than one point; it does not establish which fallback face was chosen.
 - F8: `font_equality` records equal body fonts and hashes, unequal styles and emphasis, and headline unequal to weighted body.
 - L1/L2: `line_rounding` records 17-point heights and `explicit_lines` records 20 points per line at size 20. `empty_content` records 14-point height and width zero for empty text. `whitespace` records trailing spaces and a trailing newline as contributing to size.
 - L3/L4: `wrap_threshold` records wrapping below the ideal 70-point width and single line at 70. `wrap_words` records widths 110, 80 and 40 for progressively narrower proposals, consistent with the inclusion of the breaking space on a wrapped line. `wrapped_alignment` contradicts D22 in one case: the leading and center results have width 50 and trailing width 60. These widths are consistent with aligning the visible line widths while including trailing breaking space in the resulting bounds. Further observations would settle the general rule.
 - L13: the mounted text probes record the private hosting view with no UIKit children.
 
-- L9: `SystemFont/vertical_style_spacing` records gaps consistent with the following font's leading rounded up to the pixel, clamped at zero in all eleven styles. The title/body pairs of `SystemFont/mixed_neighbor_spacing` follow the same pattern. `SystemFont/horizontal_style_spacing` records eight points for all styles. The general rule for gaps between text and a non-text view remains open.
+- L9: `SystemFont/vertical_style_spacing` records gaps consistent with the following font's leading rounded up to the pixel, clamped at zero in all eleven styles. The title/body pairs of `SystemFont/mixed_neighbor_spacing` follow the same pattern. `SystemFont/horizontal_style_spacing` records eight points for all styles. The general rule for gaps between text and a non-text view remains open. The body/color pair records 10.642415 after text and 6.433919 before text; the target still uses the eight-point general stack spacing.
 
 ### Remaining unprobed inputs
 
@@ -244,3 +245,5 @@ Remaining observations include the compile acceptance of Bool and Character inte
 
 - U1/U2/U3: the `update_*` goldens record settled counts and frames after each change. `update_environment_font` records child counts 1, 2, 2 while owner counts progress 1, 2, 3, with widths increasing at each step.
 - Short final words: `lookup_positional` and `wrapped_alignment` have a narrower final word than the preceding word, while `wrap_words` has equal-width words. The target moves a preceding word onto a strictly narrower single-word last line when both fit; further mixed word sizes would settle the general rule and the alignment-dependent width.
+
+- The target measures a custom face with the same HarfBuzz font backend as UIKit and CoreText. When a cluster is absent it tries the configured system face. This matters for the French numeric grouping character; the oracle font fallback and any exact fallback glyph widths are not established by `number_locale`.

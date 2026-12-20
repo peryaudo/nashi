@@ -1079,6 +1079,45 @@ precondition(germanSize.width > englishSize.width)
             self.assertIn("unsupported string catalog kind variations", rejected.stderr)
             self.assertEqual((bundle / "NashiAppIcons/AppIcon/AppIcon.png").read_bytes(), image)
 
+    def test_swiftui_text_line_alignment(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-text-line-alignment-") as scratch:
+            scratch = Path(scratch)
+            source = scratch / "TextLineAlignment.swift"
+            executable = scratch / "text-line-alignment"
+            source.write_text('''// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+
+@main struct TextLineAlignment {
+    static func main() {
+        let widths: [(full: CGFloat, visible: CGFloat)] = [(40, 30), (50, 50)]
+        func frames(_ alignment: TextAlignment, _ direction: LayoutDirection) -> [CGRect] {
+            Text.alignedLineFrames(widths, lineHeight: 20, alignment: alignment, direction: direction)
+        }
+        let leading = [CGRect(x: 0, y: 0, width: 40, height: 20), CGRect(x: 0, y: 20, width: 50, height: 20)]
+        let centered = [CGRect(x: 10, y: 0, width: 40, height: 20), CGRect(x: 0, y: 20, width: 50, height: 20)]
+        let trailing = [CGRect(x: 20, y: 0, width: 40, height: 20), CGRect(x: 0, y: 20, width: 50, height: 20)]
+        precondition(frames(.leading, .leftToRight) == leading)
+        precondition(frames(.center, .leftToRight) == centered)
+        precondition(frames(.trailing, .leftToRight) == trailing)
+        precondition(frames(.leading, .rightToLeft) == trailing)
+        precondition(frames(.trailing, .rightToLeft) == leading)
+        precondition(frames(.center, .rightToLeft) == centered)
+    }
+}
+''')
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            module_sources = REPOSITORY / "Sources/SwiftUI"
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-module-name", "SwiftUI", "-parse-as-library", *flags["swiftc_flags"],
+                 str(module_sources / "SwiftUI.swift"), str(module_sources / "ViewCore.swift"),
+                 str(module_sources / "TextLayout.swift"), str(source), *flags["link_flags"],
+                 "-o", str(executable)], capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=10)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.stdout, "")
+
     def test_resource_compiler_rejects_invalid_inputs(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         with tempfile.TemporaryDirectory(prefix="nashi-resource-validation-") as scratch:

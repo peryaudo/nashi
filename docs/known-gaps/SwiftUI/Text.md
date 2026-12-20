@@ -48,3 +48,11 @@ These get at most the probes that the first review round holds, and those may fa
 
 `appendInterpolation(_:)` for a value and `appendInterpolation(_:specifier:)` omit the constraint `_FormatSpecifiable` ([SignatureTypesInventory](SignatureTypesInventory.md)).
 Its requirements and conforming types have no documentation.
+
+## Public probe observations pending resolution
+
+- `custom_bold`: the oracle records only `testFontAvailable: false`. The target registers the two faces and records mounted frames, counts and a snapshot. A successful oracle setup is needed to compare the bold-face behavior.
+- `environment_defaults`: the oracle records the mounted font as nil and alignment as leading. The target traps at the setup's `View.onAppear(perform:)`. Observation through an implemented entry point or the appearance lifecycle item is needed.
+- `height_constraint` (default truncation, outside the goal): the oracle records a 50-by-40-point inner frame at a 45-point proposed height. The target measures the two fitting lines as 30 by 40, without truncation markers. The golden remains unchanged.
+
+See [SystemFont](SystemFont.md) for the additional system-font probe results.

@@ -1112,8 +1112,11 @@ extension GeometryReader: LayoutView {
         if view is EmptyView { return ViewLayout() }
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
-            let font = text.resolvedFont(in: environment)
-            return ViewLayout(count: 1, sizing: { Text.measure(content, font: font, proposal: $0, alignment: environment.multilineTextAlignment, direction: environment.layoutDirection) }, textLeading: font.leading)
+            let resolved = text.resolvedFont(in: environment)
+            return ViewLayout(count: 1, sizing: {
+                Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
+                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
+            }, textLeading: resolved.font.leading)
         }
         if view is Rectangle {
             return ViewLayout(count: 1, draw: { rect in

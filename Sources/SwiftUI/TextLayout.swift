@@ -3,10 +3,12 @@
 import Foundation
 import UIKit
 import CoreGraphics
+internal import NashiFontBackend
+internal import NashiRuntime
 
 // Font and localization resolution are deferred until the view is placed in its environment.
 extension Font {
-    internal func resolved() -> UIFont {
+    private func resolvedUIFont() -> UIFont {
         let styles: [String: UIFont.TextStyle] = [
             "largeTitle": .largeTitle, "title": .title1, "title2": .title2, "title3": .title3,
             "headline": .headline, "body": .body, "subheadline": .subheadline,
@@ -34,6 +36,16 @@ extension Font {
         }
         return base
     }
+
+    internal func resolved() -> (font: UIFont, face: FontFace) {
+        let font = resolvedUIFont()
+        if fixedSize != nil, FontRegistry.shared.lookup(name) != nil,
+           let face = FontRegistry.shared.lookup(font.fontName) {
+            return (font, face)
+        }
+        let bold = font.fontDescriptor.symbolicTraits.contains(.traitBold)
+        return (font, bold ? SystemFontFaces.bold : SystemFontFaces.regular)
+    }
 }
 
 extension Text {
@@ -47,24 +59,51 @@ extension Text {
         return String(format: format, locale: environment.locale, arguments: localized.arguments)
     }
 
-    internal func resolvedFont(in environment: EnvironmentValues) -> UIFont {
+    internal func resolvedFont(in environment: EnvironmentValues) -> (font: UIFont, face: FontFace) {
         var font = (selectedFont ?? environment.font) ?? .body
         if emphasis { font = font.bold() }
         if let weight { font = font.weight(weight) }
         return font.resolved()
     }
 
-    @MainActor internal static func measure(_ text: String, font: UIFont, proposal: CGSize,
+    @MainActor internal static func measure(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                             alignment: TextAlignment, direction: LayoutDirection) -> CGSize {
         let scale = UIScreen.main.scale
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
         guard !text.isEmpty else { return CGSize(width: 0, height: 14) }
+        func supports(_ face: FontFace, _ text: String) -> Bool {
+            face.supports(text, canonicalForms: {
+                [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+            })
+        }
+        func advance(_ text: String, in face: FontFace) -> CGFloat {
+            face.measure(text, member: "Text glyph measurement").0 * font.pointSize / CGFloat(face.units)
+        }
+        func widthWithFallback(_ text: String) -> CGFloat {
+            if supports(face, text) { return advance(text, in: face) }
+            let fallback = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? SystemFontFaces.bold : SystemFontFaces.regular
+            var width: CGFloat = 0
+            var run = ""
+            var current = face
+            for character in text {
+                let cluster = String(character)
+                let selected = supports(face, cluster) ? face : fallback
+                guard supports(selected, cluster) else { nashiUnimplemented("Text glyph fallback") }
+                if selected !== current {
+                    width += advance(run, in: current)
+                    run = ""
+                    current = selected
+                }
+                run += cluster
+            }
+            return width + advance(run, in: current)
+        }
         func width(_ line: String) -> CGFloat {
             let segments = line.split(separator: "\t", omittingEmptySubsequences: false)
             var advance: CGFloat = 0
             for (index, segment) in segments.enumerated() {
                 if index > 0 { advance = (advance / 28).rounded(.down) * 28 + 28 }
-                advance += (String(segment) as NSString).size(withAttributes: [.font: font]).width
+                advance += widthWithFallback(String(segment))
             }
             return advance
         }
@@ -120,18 +159,24 @@ extension Text {
         } else {
             count = widths.count
         }
-        let visibleWidth = widths.prefix(count).map { $0.visible }.max() ?? 0
+        let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: lineHeight,
+                                       alignment: alignment, direction: direction)
+        let boundsWidth = frames.map(\.maxX).max() ?? 0
+        return CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: CGFloat(count) * lineHeight)
+    }
+
+    internal static func alignedLineFrames(_ widths: [(full: CGFloat, visible: CGFloat)], lineHeight: CGFloat,
+                                           alignment: TextAlignment, direction: LayoutDirection) -> [CGRect] {
+        let visibleWidth = widths.map { $0.visible }.max() ?? 0
         let fraction: CGFloat
         switch alignment {
         case .leading: fraction = direction == .leftToRight ? 0 : 1
         case .center: fraction = 0.5
         case .trailing: fraction = direction == .leftToRight ? 1 : 0
         }
-        let lineFrames = widths.prefix(count).enumerated().map { index, line in
+        return widths.enumerated().map { index, line in
             CGRect(x: (visibleWidth - line.visible) * fraction, y: CGFloat(index) * lineHeight,
                    width: line.full, height: lineHeight)
         }
-        let boundsWidth = lineFrames.map(\.maxX).max() ?? 0
-        return CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: CGFloat(count) * lineHeight)
     }
 }
