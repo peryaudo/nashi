@@ -271,6 +271,9 @@ no late evaluation was recorded in these probes.
   Repeat these reads with the deferred view stored in a custom container and with a modifier wrapping its content alongside a sibling.
   Count the owner, wrapper, modifier and deferred closures separately after two changes
   (`geometry_deferred_container`, `geometry_deferred_modifier`, `foreach_deferred_container`, `foreach_deferred_modifier`).
+  Compare containers storing escaping ViewBuilder closures, invoked directly in their bodies or inside GeometryReader content.
+  Read the owner's state only in the stored builder, directly or via its projected binding, and count owner, container, builder and leaf evaluations
+  after state changes and an unrelated owner update (`builder_direct_state`, `builder_direct_binding`, `builder_geometry_state`, `builder_geometry_binding`).
   Also compare a deferred environment read conditional on GeometryReader width (E1).
   Compare changes to state and environment values after the latest body evaluation stops reading them,
   then resumes reading them. Also compare a mounted State write from a background queue followed by run-loop turns.
@@ -300,6 +303,8 @@ no late evaluation was recorded in these probes.
   Record their displayed elements in sorted order (`child_dictionary_set_custom_equality`).
   Compare an Equatable class payload rebuilt on each parent evaluation, the same stored instance passed on unchanged, and a custom Equatable struct
   with a String field across equal rebuilds, two ignored-field changes and a compared-field change (`child_reference_custom_equality`).
+  Compare reused and rebuilt Equatable inputs with a Bool field followed by a short String across unrelated parent changes and independent changes
+  of the Bool and String (`child_bool_string_payload`).
   Compare concrete class metatype and `Any.Type` inputs across unrelated parent updates and changes of the represented class
   (`child_metatype_inputs`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
@@ -378,6 +383,9 @@ no late evaluation was recorded in these probes.
   receiving explicit nil, then a new value and nil again.
   Also measure an isolated optional default reader after unrelated parent evaluations with no scoped override anywhere.
 - E4. Which of two nested modifiers for one key the view sees (D18 says the inner), and what `transformEnvironment` inside and outside of them gets.
+  Read the owner's state only within a transform, change it twice, and compare evaluations and displayed values after unrelated sibling and owner changes
+  (`environment_transform_deferred_state`). Also assign a newly built callback inside the transform and compare the same update sources
+  (`environment_transform_callback_value`).
 - E5. The defaults of a new `EnvironmentValues()` for `colorScheme`, `layoutDirection`, `locale`, `sizeCategory` and `accessibilityEnabled`, and the same
   values in a mounted view.
   Compare bare and mounted locale values with Locale.current and test identifier emptiness. Compare default
