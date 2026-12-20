@@ -429,6 +429,11 @@ The window has an explicit frame and is shown with the container as its root; th
   `viewDidDisappear(_:)` (`replace_root_from_will_disappear`, `replace_root_from_did_disappear`). Record all three controllers'
   callback logs, the selected root on entry to and return from the nested assignment, and root identity and view attachment
   after the outer assignment returns and after the run loop.
+- A16. With A as the visible root and B presented without animation, replace the root with D. Use `fullScreen` and `overFullScreen`
+  in separate probes (`replace_root_presented_fullscreen`, `replace_root_presented_overfullscreen`). Record the callback order, selected
+  root, presentation references and view attachment of A, B and D after the assignment and after the run loop. In a third probe,
+  `dismiss_after_root_replacement`, dismiss full-screen B after that replacement has settled. Record its completion, the callbacks,
+  references and attachment of all three to see whether A returns despite D being the selected root.
 
 ### Presentation styles
 
