@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/nsvalue_cgrectvalue_smaller_storage",
+  "records": [
+    {
+      "key": "encoding",
+      "kind": "value",
+      "value": "{NashiTriple=ddd}"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 24
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [-7.25, -3.5, 12.75]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "035b322c59fc142fb2571264b56fd01056268cc35d5330e8086b03c467c52f2a"
+}

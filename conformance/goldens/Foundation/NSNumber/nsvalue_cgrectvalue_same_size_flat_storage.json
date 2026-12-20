@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/nsvalue_cgrectvalue_same_size_flat_storage",
+  "records": [
+    {
+      "key": "encoding",
+      "kind": "value",
+      "value": "{NashiQuad=dddd}"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [-7.25, -3.5, 12.75, 4.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9cbc2739f77018fb1fe9a683893b77f0ff6cdac866a5044e63b813c779f2aa4"
+}

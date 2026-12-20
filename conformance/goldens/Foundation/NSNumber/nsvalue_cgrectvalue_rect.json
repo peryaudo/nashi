@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/nsvalue_cgrectvalue_rect",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": -7.25
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": -3.5
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 12.75
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 4.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78aeb6d3fb15a08d9a4d22479218df8622b48d65180e83ec4f4cfdab674264d7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/nsvalue_cgrectvalue_same_size_nested_storage",
+  "records": [
+    {
+      "key": "encoding",
+      "kind": "value",
+      "value": "{NashiFrame={NashiOrigin=dd}{NashiSize=dd}}"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [-7.25, -3.5, 12.75, 4.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "827fb02d4e88eb59302cf69da0ed21996d9a1ca794171d1e9112af2844e3d12f"
+}

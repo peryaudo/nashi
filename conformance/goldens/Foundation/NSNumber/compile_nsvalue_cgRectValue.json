@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/compile_nsvalue_cgRectValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "854b4599c8d50bfeea7a551eb0b126ad2e9e4ca5d3231d47c73cce9ff5f8502b"
+}

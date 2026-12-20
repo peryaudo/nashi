@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSNumber/nsvalue_cgrectvalue_selector",
+  "records": [
+    {
+      "key": "getter",
+      "kind": "value",
+      "value": "CGRectValue"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d5d32df279088cd1c7e1ac32561c77c91de721d605ee39b5ef7ae7374239c93"
+}

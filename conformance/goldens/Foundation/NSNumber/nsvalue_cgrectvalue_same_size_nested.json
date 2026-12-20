@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSNumber/nsvalue_cgrectvalue_same_size_nested",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": -7.25
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": -3.5
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 12.75
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 4.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b96586238640829eb4aa25411f1063024294d6140e0ea1027a3c847fe981820"
+}

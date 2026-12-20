@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSNumber/nsvalue_cgrectvalue_larger_storage",
+  "records": [
+    {
+      "key": "encoding",
+      "kind": "value",
+      "value": "{NashiFive=ddddd}"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": [-7.25, -3.5, 12.75, 4.5, 8.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ed9b035d55a9eccb6a54844da7b9a71f4da965dff221cdfe8bd75123c69e6e3"
+}
