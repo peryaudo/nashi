@@ -65,6 +65,7 @@ public final class CGContext: Hashable {
     }
 
     package private(set) var imageWeightComputations = 0
+    package private(set) var imageComponentConversions = 0
 
     private struct State {
         var shouldAntialias = true
@@ -366,6 +367,7 @@ public final class CGContext: Hashable {
     private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, allowScaling: Bool,
                            sourceMap: LayerImageSourceMap? = nil) {
         imageWeightComputations = 0
+        imageComponentConversions = 0
         guard validTransform, !rect.isNull, !rect.isInfinite,
               rect.origin.x.isFinite, rect.origin.y.isFinite,
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
@@ -435,16 +437,17 @@ public final class CGContext: Hashable {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
 
-        func sample(_ x: Int, _ y: Int) -> SIMD4<Double> {
+        func decodePixel(_ x: Int, _ y: Int) -> SIMD4<Double> {
             let base = y*image.bytesPerRow + x*components*sampleBytes
-            func component(_ index: Int) -> CGFloat {
+            func component(_ index: Int) -> Double {
                 let index = little32 ? components-1-index : index
                 let offset = base + index*sampleBytes
                 guard offset >= 0, offset + sampleBytes <= bytes.count else { return 0 }
-                if sourceBits == 8 { return CGFloat(bytes[offset])/255 }
+                imageComponentConversions += 1
+                if sourceBits == 8 { return Double(bytes[offset])/255 }
                 let high = Int(bytes[offset + (little16 ? 1 : 0)])
                 let low = Int(bytes[offset + (little16 ? 0 : 1)])
-                return CGFloat(high*256+low)/65535
+                return Double(high*256+low)/65535
             }
             let a = hasAlpha ? component(first ? 0 : components-1) : 1
             let start = first ? 1 : 0
@@ -452,15 +455,35 @@ public final class CGContext: Hashable {
             if let table = indexedTable {
                 let index = Int((component(0)*255).rounded())*3
                 guard index+2 < table.count else { return .zero }
-                rgb = SIMD3(Double(CGFloat(table[index])/255),
-                            Double(CGFloat(table[index+1])/255), Double(CGFloat(table[index+2])/255))
+                rgb = SIMD3(Double(table[index])/255,
+                            Double(table[index+1])/255, Double(table[index+2])/255)
             } else if space.model == .monochrome {
-                rgb = SIMD3(repeating: Double(component(start)))
+                rgb = SIMD3(repeating: component(start))
             } else {
-                rgb = SIMD3(Double(component(start)), Double(component(start+1)), Double(component(start+2)))
+                rgb = SIMD3(component(start), component(start+1), component(start+2))
             }
-            let color = premultiplied ? rgb : rgb * Double(a)
-            return SIMD4(color.x, color.y, color.z, Double(a))
+            let color = premultiplied ? rgb : rgb * a
+            return SIMD4(color.x, color.y, color.z, a)
+        }
+
+        // Reduction filters revisit source pixels for overlapping taps. Decode
+        // once per draw, keeping the same premultiplied Double samples.
+        let decoded: [SIMD4<Double>]
+        if reduceX || reduceY || sourceMap != nil {
+            decoded = Array(unsafeUninitializedCapacity: image.width * image.height) { buffer, count in
+                for y in 0..<image.height {
+                    for x in 0..<image.width {
+                        buffer.baseAddress!.advanced(by: y * image.width + x).initialize(to: decodePixel(x, y))
+                    }
+                }
+                count = buffer.count
+            }
+        } else {
+            decoded = []
+        }
+        func sample(_ x: Int, _ y: Int) -> SIMD4<Double> {
+            if decoded.isEmpty { return decodePixel(x, y) }
+            return decoded[y * image.width + x]
         }
 
         // LayerContents U22 observes the whole phase staircase in a magnified
@@ -558,7 +581,7 @@ public final class CGContext: Hashable {
                     let (ix, wx) = horizontal.tap(column, aligned: aligned)
                     let rgba = sample(horizontal.offset + ix, vertical.offset + iy)
                     let weight = Double(wx * wy)
-                    for channel in 0..<4 { result[channel] += rgba[channel] * weight }
+                    result += rgba * weight
                 }
             }
             let alpha = Self.clamp(CGFloat(result[3]))

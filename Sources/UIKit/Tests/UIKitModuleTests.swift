@@ -463,6 +463,9 @@ final class UIKitImportTests: XCTestCase {
                 if \(countWork) {
                     if size != 4 {
                         precondition(ctx.imageWeightComputations > 0 && ctx.imageWeightComputations <= 2 * size)
+                        if size < 4 {
+                            precondition(ctx.imageComponentConversions > 0 && ctx.imageComponentConversions <= bytes.count)
+                        }
                         // Layer source mappings use the same axis cache.
                         ctx.drawLayerImage(image, in: CGRect(x: 0, y: 0, width: size, height: size)) { u, v in
                             let scale = CGFloat(size) / 4
@@ -470,6 +473,9 @@ final class UIKitImportTests: XCTestCase {
                                     LayerImageAxisSample(coordinate: v * 4, offset: 0, count: 4, deviceScale: scale), true)
                         }
                         precondition(ctx.imageWeightComputations > 0 && ctx.imageWeightComputations <= 2 * size)
+                        if size < 4 {
+                            precondition(ctx.imageComponentConversions > 0 && ctx.imageComponentConversions <= bytes.count)
+                        }
                     }
                 } else {
                     // Captured from the drawing implementation before axis filters were cached.
