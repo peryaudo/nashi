@@ -54,8 +54,9 @@ static inline double nashi_icc_fixed(const unsigned char *p) {
 }
 
 // Recognize the sRGB matrix/TRC encoding, not the profile's descriptive name.
-// Matrix values are the Bradford D50-adapted sRGB primaries. Allow for the
-// rounding of the reference illuminant and fixed-point matrix coefficients.
+// The matrix is computed from the sRGB primaries at the D65 white point
+// using the Bradford transform to the D50 white point.
+// Allow for rounding of the illuminant and fixed-point coefficients.
 static inline int nashi_icc_srgb(const unsigned char *profile, size_t size) {
     if (size < 132 || nashi_be32(profile) != size || memcmp(profile + 36, "acsp", 4) ||
         memcmp(profile + 16, "RGB XYZ ", 8)) return 0;

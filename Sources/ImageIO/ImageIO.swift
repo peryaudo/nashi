@@ -2,11 +2,11 @@
 public import CoreGraphics
 internal import CNashiImageCodecs
 internal import NashiRuntime
-public import Foundation
+public import FoundationEssentials
 
 public typealias CFTypeID = UInt
 
-public typealias CFArray = NSArray
+public typealias CFArray = [Any]
 
 extension CGImageSourceStatus: RawRepresentable {
     public init?(rawValue: Int32) {
@@ -178,7 +178,7 @@ public func CGImageSourceGetStatusAtIndex(_ source: CGImageSource, _ index: Int)
 }
 // The platform type-identifier inventory recorded in memo U5.
 public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
-    CFArray(array: [
+    [
         "public.jpeg", "public.png", "com.compuserve.gif",
         "com.canon.tif-raw-image", "com.adobe.raw-image", "com.dxo.raw-image",
         "com.canon.cr2-raw-image", "com.canon.cr3-raw-image", "com.leafamerica.raw-image",
@@ -199,7 +199,7 @@ public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
         "com.truevision.tga-image", "com.ilm.openexr-image", "org.webmproject.webp",
         "public.radiance", "public.pbm", "public.mpo-image",
         "public.pvr", "com.microsoft.dds",
-    ])
+    ]
 }
 public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDictionary?) -> CFDictionary? {
     guard let type = source.type else { return nil }

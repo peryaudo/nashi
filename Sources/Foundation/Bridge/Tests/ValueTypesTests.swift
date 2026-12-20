@@ -433,12 +433,12 @@ private func clientAnswer(of out: URL, printing expression: String, in top: URL)
 /// what they declare themselves, and an output directory of its own.
 private final class StandIn {
     static let imports = "import _FoundationCShims\nimport _FoundationCollections\n"
-    // CoreGraphics also consumes Data and URL from FoundationEssentials. Provide
-    // the shapes it builds against without bringing the full dependency into this fixture.
+    // CoreGraphics and ImageIO also consume Data and URL from FoundationEssentials.
+    // Provide the shapes they build against without bringing the full dependency into this fixture.
     static let other = """
         public func other() -> Int { essential() }
 
-        public struct Data: RandomAccessCollection, MutableCollection {
+        public struct Data: RandomAccessCollection, MutableCollection, RangeReplaceableCollection {
             private var bytes: [UInt8]
             public init() { bytes = [] }
             public init(count: Int) { bytes = Array(repeating: 0, count: count) }
@@ -468,6 +468,16 @@ private final class StandIn {
             public mutating func append(_ byte: UInt8) { bytes.append(byte) }
             public mutating func append(_ pointer: UnsafePointer<UInt8>, count: Int) {
                 bytes.append(contentsOf: UnsafeBufferPointer(start: pointer, count: count))
+            }
+            public mutating func append(_ data: Data) {
+                bytes.append(contentsOf: data)
+            }
+            public mutating func replaceSubrange<C: Collection>(_ subrange: Range<Int>, with newElements: C) where C.Element == UInt8 {
+                bytes.replaceSubrange(subrange, with: newElements)
+            }
+            public mutating func resetBytes(in range: Range<Int>) {
+                if range.upperBound > count { count = range.upperBound }
+                for index in range { bytes[index] = 0 }
             }
             public func subdata(in range: Range<Int>) -> Data {
                 var result = Data()
