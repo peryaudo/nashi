@@ -1,0 +1,120 @@
+{
+  "probe": "UIKit/UIScrollView/snapshot_indicator_safe_area_full_automatic",
+  "records": [
+    {
+      "key": "structure",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [20.0, 35.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 0.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 3.0, 653.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                "bounds": [0.0, 0.0, 3.0, 653.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 3.0, 653.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 3.0, 653.0],
+                  "cornerRadius": 1.5,
+                  "opacity": 1.0,
+                  "position": [1.5, 326.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [396.0, 137.333333, 3.0, 653.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [416.0, 172.333333, 3.0, 653.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 3.0, 653.0],
+              "cornerRadius": 0.0,
+              "opacity": 0.0,
+              "position": [417.5, 498.833333],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [396.0, 137.333333, 3.0, 653.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 0.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 182.333333, 3.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                "bounds": [0.0, 0.0, 182.333333, 3.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 182.333333, 3.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 182.333333, 3.0],
+                  "cornerRadius": 1.5,
+                  "opacity": 1.0,
+                  "position": [91.166667, 1.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [74.0, 868.0, 182.333333, 3.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [94.0, 903.0, 182.333333, 3.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 182.333333, 3.0],
+              "cornerRadius": 0.0,
+              "opacity": 0.0,
+              "position": [185.166667, 904.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [74.0, 868.0, 182.333333, 3.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIScrollView",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [20.0, 35.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "adjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20482cfa307b024517af6ea19cc911b40ef38679611a397dad55058ed90fe49b"
+}
