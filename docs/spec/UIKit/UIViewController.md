@@ -510,6 +510,15 @@ The window has an explicit frame and is shown with the container as its root; th
   forwarded as part of A's current appearance from a separate appearance of B after A's current callback, including
   whether either form repeats or omits a phase. Record final parent membership and attachment after the run loop.
   All five attachment points are answered in A18 under "Recorded answers".
+- A19. Remove B before its appearance finishes, following the ordinary removal sequence of D4. Start with visible root A,
+  attach B and immediately remove it in the same run-loop turn. In one probe let the removal settle before attaching B again
+  (`child_remove_before_appearance_reattach_later`); in another reattach B immediately in that same turn
+  (`child_remove_before_appearance_reattach_immediate`). In a third probe attach B in A's `viewDidLoad()`, remove it
+  immediately after `makeKeyAndVisible()` returns, and reattach it after the run loop settles (`child_remove_during_initial_appearance`).
+  Record both controllers' joint callback log, moving flags and view attachment at the same call boundaries as A4 and A18,
+  including the final parent membership and attachment after reappearance. This distinguishes an interrupted appearance that
+  completes before disappearance from one that omits its completion, and whether reattachment cancels a deferred disappearance
+  or starts a new appearance. The three orders await oracle observation.
 
 ### Presentation styles
 
