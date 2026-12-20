@@ -160,3 +160,4 @@ SwiftData/Query
 SwiftUI/Controls
 SwiftUI/Appearance
 SwiftData/StoreOnDisk
+UIKit/KeyboardNotifications

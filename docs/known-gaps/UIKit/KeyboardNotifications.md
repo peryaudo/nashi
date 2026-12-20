@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/KeyboardNotifications
 
-The area covers the eleven constants of [the memo](../../spec/UIKit/KeyboardNotifications.md). Until they are implemented and
-their probes pass, reading one on the target stops the process.
+The area covers the eleven constants of [the memo](../../spec/UIKit/KeyboardNotifications.md).
 
 ## Left to `UIKit/TextInput`
 

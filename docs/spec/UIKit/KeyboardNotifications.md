@@ -2,8 +2,7 @@
 # UIKit/KeyboardNotifications
 
 Spec memo for the names of the keyboard's notifications and the keys of their user info, all declared by `UIResponder`.
-"Documented behavior" holds own-words summaries of the cited pages. The area has no golden yet, so every question under
-"Unspecified" is open.
+"Documented behavior" holds own-words summaries of the cited pages. The public oracle goldens resolve Q1–Q4 below.
 
 ## Sources
 
@@ -62,19 +61,29 @@ The user info
 - D3. Both rectangles are in the screen's coordinates for the device's current orientation, so an app converts them to its view
   and intersects before it uses them [begin] [end].
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-No page gives the text of a name or key. No rule generates the texts, so the domain of eleven strings must be recorded whole.
+Q1 and Q2. The eleven strings are recorded individually in the corresponding `raw_<member>` public probes.
 
-- Q1. Unspecified: confirm with a probe. The `rawValue` of each of the six names, recorded as a string. The open answers are the
-  constant's own spelling, that spelling with a `UI` prefix, or another text.
-- Q2. Unspecified: confirm with a probe. The text of each of the five keys, recorded as a string, with the same open answers.
-- Q3. Unspecified: confirm with a probe. Whether a name read through a subclass (`UIApplication`, `UIView`) equals the one read
-  through `UIResponder`. The open answers are equal or a text of its own; record the text.
-- Q4. Unspecified: confirm with a probe. Whether an observer added for a name receives a notification the probe itself posts under it,
-  with `object` and user info unchanged, and whether an observer of another of the six names stays silent. Record which of
-  six observers is called for each of six posts, on a `NotificationCenter` of the probe's own so that the system's posts cannot
-  enter. The open answers are only the matching observer, or more than one if two names share a text.
+| Member (probe suffix) | Recorded value |
+|---|---|
+| `keyboardWillShowNotification` | `UIKeyboardWillShowNotification` |
+| `keyboardDidShowNotification` | `UIKeyboardDidShowNotification` |
+| `keyboardWillHideNotification` | `UIKeyboardWillHideNotification` |
+| `keyboardDidHideNotification` | `UIKeyboardDidHideNotification` |
+| `keyboardWillChangeFrameNotification` | `UIKeyboardWillChangeFrameNotification` |
+| `keyboardDidChangeFrameNotification` | `UIKeyboardDidChangeFrameNotification` |
+| `keyboardFrameBeginUserInfoKey` | `UIKeyboardFrameBeginUserInfoKey` |
+| `keyboardFrameEndUserInfoKey` | `UIKeyboardFrameEndUserInfoKey` |
+| `keyboardAnimationDurationUserInfoKey` | `UIKeyboardAnimationDurationUserInfoKey` |
+| `keyboardAnimationCurveUserInfoKey` | `UIKeyboardAnimationCurveUserInfoKey` |
+| `keyboardIsLocalUserInfoKey` | `UIKeyboardIsLocalUserInfoKey` |
+
+Q3. Each `inherited_<member>` golden records the same string through `UIResponder`, `UIApplication` and `UIView`.
+
+Q4. Each `post_<member>` golden for the six notification names records one call to the matching observer, with the posted
+name, identical sender, five user-info entries and all five original string payloads. Each of the other five observers records
+zero calls. Existing `NotificationCenter` delivery handles app-created notifications using these names and keys.
 
 ## Compile probes
 

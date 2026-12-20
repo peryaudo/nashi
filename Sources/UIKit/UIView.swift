@@ -10,18 +10,18 @@ internal import NashiRuntime
 @MainActor
 @objc(UIResponder)
 open class UIResponder: NSObject {
-    // FirstAppInventory: inherited keyboard constants, pending their runtime area.
-    nonisolated public class var keyboardWillShowNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillShowNotification") }
-    nonisolated public class var keyboardWillHideNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillHideNotification") }
-    nonisolated public class var keyboardFrameEndUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardFrameEndUserInfoKey") }
-    nonisolated public class var keyboardDidShowNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardDidShowNotification") }
-    nonisolated public class var keyboardDidHideNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardDidHideNotification") }
-    nonisolated public class var keyboardWillChangeFrameNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillChangeFrameNotification") }
-    nonisolated public class var keyboardDidChangeFrameNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardDidChangeFrameNotification") }
-    nonisolated public class var keyboardFrameBeginUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardFrameBeginUserInfoKey") }
-    nonisolated public class var keyboardAnimationDurationUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardAnimationDurationUserInfoKey") }
-    nonisolated public class var keyboardAnimationCurveUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardAnimationCurveUserInfoKey") }
-    nonisolated public class var keyboardIsLocalUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardIsLocalUserInfoKey") }
+    // KeyboardNotifications Q1–Q3: oracle-recorded names and user-info keys.
+    nonisolated public class var keyboardWillShowNotification: NSNotification.Name { NSNotification.Name("UIKeyboardWillShowNotification") }
+    nonisolated public class var keyboardWillHideNotification: NSNotification.Name { NSNotification.Name("UIKeyboardWillHideNotification") }
+    nonisolated public class var keyboardFrameEndUserInfoKey: String { "UIKeyboardFrameEndUserInfoKey" }
+    nonisolated public class var keyboardDidShowNotification: NSNotification.Name { NSNotification.Name("UIKeyboardDidShowNotification") }
+    nonisolated public class var keyboardDidHideNotification: NSNotification.Name { NSNotification.Name("UIKeyboardDidHideNotification") }
+    nonisolated public class var keyboardWillChangeFrameNotification: NSNotification.Name { NSNotification.Name("UIKeyboardWillChangeFrameNotification") }
+    nonisolated public class var keyboardDidChangeFrameNotification: NSNotification.Name { NSNotification.Name("UIKeyboardDidChangeFrameNotification") }
+    nonisolated public class var keyboardFrameBeginUserInfoKey: String { "UIKeyboardFrameBeginUserInfoKey" }
+    nonisolated public class var keyboardAnimationDurationUserInfoKey: String { "UIKeyboardAnimationDurationUserInfoKey" }
+    nonisolated public class var keyboardAnimationCurveUserInfoKey: String { "UIKeyboardAnimationCurveUserInfoKey" }
+    nonisolated public class var keyboardIsLocalUserInfoKey: String { "UIKeyboardIsLocalUserInfoKey" }
 
     open var next: UIResponder? { /* TouchEvents D24: a plain responder has no next responder. */ nil }
     open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesBegan(touches, with: event) } }
