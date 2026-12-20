@@ -13873,7 +13873,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/list/init(_:rowcontent:)-3vn6i",
-      "area": "SwiftUI/ListType"
+      "area": "SwiftUI/ListType",
+      "compileProbe": "SwiftUI/List/compile_list_identifiable"
     },
     {
       "name": "List.init(_:rowContent:)",
@@ -13891,7 +13892,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/list/init(_:rowcontent:)-9jce2",
-      "area": "SwiftUI/ListType"
+      "area": "SwiftUI/ListType",
+      "compileProbe": "SwiftUI/List/compile_list_range"
     },
     {
       "name": "ListStyle.grouped",
@@ -13907,7 +13909,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/liststyle/grouped",
-      "area": "SwiftUI/ListStyle"
+      "area": "SwiftUI/ListStyle",
+      "compileProbe": "SwiftUI/List/compile_style_grouped"
     },
     {
       "name": "Section.init(content:)",
@@ -13926,6 +13929,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section/init(content:)",
       "area": "SwiftUI/Section",
+      "compileProbe": "SwiftUI/List/compile_section_content",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
     },
     {
@@ -13945,6 +13949,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section/init(content:header:)",
       "area": "SwiftUI/Section",
+      "compileProbe": "SwiftUI/List/compile_section_header",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content or the header; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
     },
     {
@@ -13964,6 +13969,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section/init(_:content:)",
       "area": "SwiftUI/Section",
+      "compileProbe": "SwiftUI/List/compile_section_key",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
     },
     {
@@ -13983,6 +13989,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section/init(_:content:)-3saon",
       "area": "SwiftUI/Section",
+      "compileProbe": "SwiftUI/List/compile_section_string",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
     }
   ]

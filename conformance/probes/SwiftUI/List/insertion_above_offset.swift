@@ -1,0 +1,151 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+import ProbeKit
+
+private struct Reading: Equatable, Sendable {
+    let name: String
+    let frame: [Double]
+}
+
+private struct Frames: PreferenceKey {
+    static let defaultValue: [Reading] = []
+    static func reduce(value: inout [Reading], nextValue: () -> [Reading]) {
+        value.append(contentsOf: nextValue())
+    }
+}
+
+private final class Journal: @unchecked Sendable {
+    var counts: [String: Int] = [:]
+    var local: [String: [Double]] = [:]
+    var outer: [Reading] = []
+    var advance: ((Int) -> Void)?
+    var rowWrites: [Int: () -> Void] = [:]
+    var events: [String] = []
+}
+
+private struct Marker: View {
+    let name: String
+    var body: some View {
+        GeometryReader { proxy in
+            let rect = proxy.frame(in: .global)
+            Color.clear.preference(key: Frames.self, value: [Reading(name: name, frame: [
+                Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)
+            ])])
+        }
+    }
+}
+
+private struct Row: View {
+    let journal: Journal
+    let name: String
+    var width: CGFloat? = nil
+    var height: CGFloat? = 20
+
+    var body: some View {
+        journal.counts[name, default: 0] += 1
+        return Color.red.frame(width: width, height: height)
+            .background { Marker(name: name) }
+            .onPreferenceChange(Frames.self) { values in
+                for value in values { journal.local[value.name] = value.frame }
+            }
+    }
+}
+
+private struct Counted<Content: View>: View {
+    let journal: Journal
+    let content: Content
+    var body: some View {
+        journal.counts["owner", default: 0] += 1
+        return content
+    }
+}
+
+@MainActor
+private func scrollViews(_ view: UIView, depth: Int = 0) -> [(UIScrollView, Int)] {
+    let own: [(UIScrollView, Int)] = (view as? UIScrollView).map { [($0, depth)] } ?? []
+    return own + view.subviews.flatMap { scrollViews($0, depth: depth + 1) }
+}
+
+@MainActor
+private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
+                              steps: [(UIScrollView?) -> Void] = [], fit: CGSize? = nil) {
+    let host = UIHostingController(rootView: Counted(journal: journal, content: root)
+        .onPreferenceChange(Frames.self) { journal.outer = $0 })
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    defer {
+        journal.advance = nil
+        journal.rowWrites.removeAll()
+        window.isHidden = true
+        window.rootViewController = nil
+    }
+    window.rootViewController = host
+    window.makeKeyAndVisible()
+    func capture(_ phase: String) {
+        window.layoutIfNeeded()
+        ProbeRunLoop.run(for: 0.08)
+        window.layoutIfNeeded()
+        r.record(phase + "Counts", journal.counts)
+        r.record(phase + "PreferenceOrder", journal.outer.map { $0.name })
+        let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) }, uniquingKeysWith: { _, new in new })
+        r.record(phase + "OuterFrames", outer, as: .geometry)
+        r.record(phase + "LocalFrames", journal.local, as: .geometry)
+        r.record(phase + "Events", journal.events)
+        let scrolls = scrollViews(host.view)
+        r.record(phase + "ScrollDepths", scrolls.map { $0.1 })
+        r.record(phase + "ScrollGeometry", scrolls.map { scroll, _ in
+            let frame = scroll.convert(scroll.bounds, to: window)
+            let inset = scroll.contentInset
+            let adjusted = scroll.adjustedContentInset
+            return [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height),
+                    Double(scroll.contentSize.width), Double(scroll.contentSize.height),
+                    Double(scroll.contentOffset.x), Double(scroll.contentOffset.y),
+                    Double(inset.top), Double(inset.left), Double(inset.bottom), Double(inset.right),
+                    Double(adjusted.top), Double(adjusted.left), Double(adjusted.bottom), Double(adjusted.right)]
+        }, as: .geometry)
+        r.snapshotCurrent(phase + "Tree", host.view)
+    }
+    capture("initial")
+    if let fit {
+        let size = host.sizeThatFits(in: fit)
+        r.record("fit", [Double(size.width), Double(size.height)], as: .geometry)
+    }
+    for (index, step) in steps.enumerated() {
+        step(scrollViews(host.view).first?.0)
+        capture("step" + String(index))
+    }
+}
+
+private struct ScrollRow: View {
+    let journal: Journal
+    let id: Int
+    @State private var extra: CGFloat = 0
+
+    var body: some View {
+        journal.counts["state:" + String(id), default: 0] += 1
+        if id == 5 { journal.rowWrites[id] = { extra += 15 } }
+        return Row(journal: journal, name: String(id), width: 40, height: 44 + extra)
+            .onAppear { if id == 5 { journal.events.append("appear") } }
+            .onDisappear { if id == 5 { journal.events.append("disappear") } }
+    }
+}
+
+private struct ScrollList: View {
+    let journal: Journal
+    @State private var ids = Array(0..<100)
+    var body: some View {
+        journal.counts["listOwner", default: 0] += 1
+        journal.advance = { _ in ids.insert(100, at: 0) }
+        return List(ids, id: \.self) { id in ScrollRow(journal: journal, id: id) }
+    }
+}
+
+@MainActor
+func probe_SwiftUI_List_insertion_above_offset(_ r: Recorder) {
+    let journal = Journal()
+    observe(r, journal, ScrollList(journal: journal), steps: [
+        { scroll in scroll?.setContentOffset(CGPoint(x: 0, y: 600), animated: false) },
+        { _ in journal.advance?(0) }
+    ])
+}

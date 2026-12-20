@@ -100,7 +100,7 @@ Not shown there: headers, the grouped style, rows that scroll, a list without na
 
 - Declared before: `List.init(content:)`, `List.init(_:id:rowContent:)`, `List.body`, `Section.init(header:content:)`, `GroupedListStyle`, `ListStyle`, `View.listStyle(_:)`.
 - Added with entries: `List.init(_:rowContent:)` for identifiable data and for a range; `Section.init(content:)`, `init(content:header:)` and the two `init(_:content:)` for a key and a string;
-  `ListStyle.grouped`. They have no compile probe yet.
+  `ListStyle.grouped`. Each now has a positive compile probe in this area.
 - The pages of the `Section` initializers name only `Parent` and `Footer` in their constraints. `Content : View`, and `Parent : View` for a header closure, are added, since the pinned `ViewBuilder` requires
   them, as the goldens for `ForEach` and `Group` show ([FirstAppInventory](FirstAppInventory.md)). To be confirmed (C1).
 - The string form of `Section.init(_:content:)` is marked as disfavored on the target, as `Text.init(_:)` is, so that a literal makes a key. That a literal does so in Apple's SDK is C2.
@@ -194,6 +194,18 @@ Not shown there: headers, the grouped style, rows that scroll, a list without na
 - U8. The content offset after an insertion above the visible rows: kept as a number, or the visible row kept in place.
 - U9. The order in which `onAppear` of the owner and of the rows is called at mounting.
 
+## Probe coverage before the oracle run
+
+Each mounted probe records the counts of the views it instruments, the outer preference's order and frames, the most recent locally delivered frame per content identifier, the scroll containers' depths and geometry, and the structural snapshot. Local readings are retained after a row leaves the screen, so they are last-delivered readings. The outer preference is recorded separately to establish L2. UIKit traversal tests the public `UIScrollView` class and snapshots use ProbeKit's public-class representation.
+
+The public set includes fixed, flexible, fractional and empty row content, the four collection/static constructor forms, compound children, headers and headerless sections, nested sections and nested collections, grouped style and its propagation to two lists, bounded and sibling layouts, fitting, and scrolling with both styles. Updates cover an unrelated owner change, changed row height, insertion at each position, removal, reversal after a local state change, a row-local height change, conditional sections and changing headers, and insertion above the visible region. A long list records state and appearance of a particular row after scrolling away and back.
+
+The holdout set (under `conformance/holdout/`) samples the same behaviors with alternate inputs: fixed and fractional rows, minimum height in grouped style, width proposals, empty children, identified data, grouped and headerless sections, nested collections, compound headers, bounded layout and fitting, scrolling, and state through reversal.
+
 ## Not probed
 
-Nothing has been probed yet; all questions above are open. The order of use: L2, then L1, L3, L10 and S1, on which the others rest. The probe author lists here what is left out, with the inputs that would settle it.
+- C1: the positive compile probes constrain the resulting types; rejection of non-view builder expressions still needs a compiler diagnostic. C2: explicit key and string overloads compile, but a localized literal whose translation differs from its spelling is needed to distinguish their overload selection.
+- S6: the two closure/value header forms are mounted with fixed content. A title against a text header and header environment readings still need system-font coverage.
+- G2: propagation through a parent of two lists is covered; competing styles need another in-scope distinct style.
+
+Oracle results have not yet been supplied. All observations remain questions until the oracle runs.
