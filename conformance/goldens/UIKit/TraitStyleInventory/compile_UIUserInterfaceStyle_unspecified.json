@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_unspecified",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e7462621495023a9c434e2cf2de3263fe48d41d61b6f746f04a6fe695bf3773"
+}

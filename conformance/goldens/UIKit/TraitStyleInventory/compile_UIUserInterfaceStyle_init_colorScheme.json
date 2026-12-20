@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_init_colorScheme",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "391f064cec08f126db88ec15513e8a4153753ab96ecea821a8cb3204b448a4fd"
+}

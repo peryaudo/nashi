@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_dark",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4312b9e05ef069b8a376e2922c25d536440ec4749c9ab1d913c21b16dec73a4"
+}

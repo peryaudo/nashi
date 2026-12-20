@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_light",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "819597c237612c5d4597c31a38a528776c340b69b7c7bfc78c47a062232e503d"
+}
