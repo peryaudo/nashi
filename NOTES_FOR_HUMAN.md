@@ -19,6 +19,8 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 
 ## Open observations
 
+- **A question on §2.3a; nothing waits for it.** May Nashi declare a type under Apple's name when the official documentation names it only in the signatures of other symbols and gives it no page? The case is `_ConditionalContent`, which the pages of `ViewBuilder.buildEither` give as their result. Until you say yes, `SwiftUI/FirstAppDeclarations` returns a documented type such as `AnyView` in its place (ADR-0261); the cost is a few failing compile probes named in the gaps file, and that an app which spells the name does not compile. The first app does not spell it.
+
 - **Objective-C block literal storage still needs simulator observations.** The public N9 probes confirm that `__NSStackBlock__` and `__NSGlobalBlock__` are registered directly under `NSBlock`. The remaining coverage gap is the dynamic class and chain of an uncopied capturing Objective-C literal and a file-scope Objective-C literal. See [the probe requirements](docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
 
 - **CGFloat reflection needs CoreGraphics.** The target judge reports 207/209 public probes passing for `Foundation/CGFloat`. The remaining probes expect the type to belong to `CoreGraphics` in both direct and generic reflection. ADR-0131 assigns that module to M5. It needs a public API catalog from the spec author before the implementer can move the declaration and re-export it from Foundation.
