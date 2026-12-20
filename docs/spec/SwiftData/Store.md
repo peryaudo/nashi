@@ -708,24 +708,15 @@ shared relationship behavior:
   Removing one membership removes only the matching inverse link. Deleting
   a shared member and saving clears its links from both remaining groups
   and detaches the member.
-
-The general inference rule when several unpaired relationships point to the
-same type remains unprobed. A model with two optional references to another
-model that has one optional reference back, with no explicit inverse,
-would establish whether either relationship is inferred and whether assignment
-updates the other model.
+- `relationship_unpaired_optional_inference`: two undecorated optional
+  relationships from one model to another and one optional relationship back
+  have no inferred inverse in either direction, both before and after
+  container construction. Assigning or clearing any of these relationships
+  leaves the other two unchanged, both detached and attached. Assigning both
+  forward references and saving preserves both assignments with a nil back
+  reference on a fresh-context fetch.
 
 The in-memory implementation indexes records and held instances by stable
 identifier token, retaining their ordered collections for iteration. A
 materialization traversal refreshes each clean registered model at most
 once per fetch, save, rollback or lookup, including cyclic and shared graphs.
-
-`relationship_unpaired_optional_inference` tests the remaining ambiguous
-inverse inference case. All three relationships are undecorated and optional:
-Owner declares secondary followed by primary, both to Target, and Target
-has one owner reference. The case records schema inverse names before and
-after container construction and the values of all three references when each
-is assigned and cleared independently, both detached and attached. It also
-assigns both forward references, clears the back reference, and observes a
-save and fresh-context fetch with both forward assignments. The oracle answer
-is pending.

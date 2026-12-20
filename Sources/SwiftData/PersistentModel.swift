@@ -380,10 +380,9 @@ internal func inverseProperty(
     }) { return incoming }
     guard candidates.count == 1, let candidate = candidates.first,
           (candidate.metadata as? Schema.Relationship)?.inverseKeyPath == nil,
-          !properties.contains(where: {
-              $0.keypath != key &&
-                  ($0.metadata as? Schema.Relationship)?.inverseKeyPath == candidate.keypath
-          }) else { return nil }
+          properties.filter({
+              destination(Swift.type(of: $0.keypath).valueType) == target
+          }).count == 1 else { return nil }
     return candidate
 }
 
