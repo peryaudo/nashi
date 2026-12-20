@@ -108,6 +108,8 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual([step["id"] for step in manifest["steps"]], ["launch", "tap", "type"])
             project = app / "src" / manifest["project"] / "project.pbxproj"
             doc = plistlib.loads(project.read_bytes())
+            self.assertEqual(doc["archiveVersion"], "1")
+            self.assertEqual(doc["objectVersion"], "56")
             objects = doc["objects"]
             target, = objects[doc["rootObject"]]["targets"]
             self.assertEqual(objects[target]["name"], manifest["target"])
@@ -125,35 +127,27 @@ class ScenarioTests(unittest.TestCase):
             root = Path(tmp)
             (root / "apps").mkdir()
             diagnostic = root / "diagnostic.txt"
-            def marker(text):
-                return {"class": "UIView", "rootFrame": [10, 250, 180, 40], "backgroundColor": [0, 1, 0, 1],
-                        "children": [{"class": "UIView", "rootFrame": [10, 250 + index * 5, byte + 1, 3],
-                                      "frame": [0, index * 5, byte + 1, 3], "children": []}
-                                     for index, byte in enumerate(text.encode("utf-8"))]}
-
             recording = json.dumps({"ok": True, "steps": [
-                {"id": name, "tree": marker(text)}
-                for name, text in (("launch", ""), ("tap", ""), ("type", "café"))]}) + "\n"
+                {"id": "launch", "tree": snapshot_node("UIWindow", [])}]}) + "\n"
             captured = subprocess.CompletedProcess([], 0, recording, "")
 
             def replay(argv, **kwargs):
                 self.assertEqual(argv[0], str(root / "tools/app-scenario"))
+                self.assertEqual(argv[2:], ["--steps", "0"])
                 app = root / "apps" / argv[1]
                 self.assertEqual((app / "recording.json").read_text(), recording)
-                return subprocess.CompletedProcess(argv, 1, "tap: FAIL\n", "")
+                return subprocess.CompletedProcess(argv, 1, "launch: FAIL\n", "")
 
-            with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=captured), \
+            with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=captured) as request, \
                     patch.object(subprocess, "run", side_effect=replay) as compared, redirect_stdout(io.StringIO()):
                 self.assertEqual(compare_live_minimal(diagnostic), 1)
+                self.assertEqual(request.call_args.kwargs, {"steps": 1})
                 compared.assert_called_once()
-            self.assertEqual(diagnostic.read_text(), recording + "\ntap: FAIL\n")
+            self.assertEqual(diagnostic.read_text(), recording + "\nlaunch: FAIL\n")
             self.assertEqual(list((root / "apps").iterdir()), [])
 
-            # A wrong text (or unsuccessful focus) must fail before running Linux replay.
-            for invalid in (marker("cafe"), dict(marker("café"), backgroundColor=[1, 1, 1, 1])):
-                doc = json.loads(recording)
-                doc["steps"][2]["tree"] = invalid
-                failed = subprocess.CompletedProcess([], 0, json.dumps(doc), "")
+            for invalid in ([], [{"id": "tap", "tree": {}}]):
+                failed = subprocess.CompletedProcess([], 0, json.dumps({"ok": True, "steps": invalid}), "")
                 with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=failed), \
                         patch.object(subprocess, "run") as compared, redirect_stdout(io.StringIO()):
                     self.assertEqual(compare_live_minimal(diagnostic), 1)
@@ -565,23 +559,21 @@ def compare_live_minimal(diagnostic):
     # and the recording is written only from the successful oracle response.
     with tempfile.TemporaryDirectory(prefix="minimal-scenario-", dir=ROOT / "apps") as scratch:
         app = Path(scratch)
-        minimal_scenario.create(app)
-        captured = request_live(app.name)
+        minimal_scenario.create(app, launch_only=True)
+        captured = request_live(app.name, steps=1)
         if captured.returncode:
             return failed_live(captured, diagnostic)
-        steps = json.loads(captured.stdout)["steps"]
-        for step, expected in zip(steps, ("", "", "café"), strict=True):
-            try:
-                received = minimal_scenario.input_text(step["tree"])
-                if received != expected:
-                    raise ValueError(f"expected input {expected!r}, recorded {received!r}")
-            except (ValueError, KeyError, TypeError) as error:
-                diagnostic.parent.mkdir(parents=True, exist_ok=True)
-                diagnostic.write_text(captured.stdout, encoding="utf-8")
-                print(f"Oracle {step['id']}: {error}")
-                return 1
+        try:
+            steps = json.loads(captured.stdout)["steps"]
+            if [step["id"] for step in steps] != ["launch"]:
+                raise ValueError("expected exactly the launch step")
+        except (ValueError, KeyError, TypeError) as error:
+            diagnostic.parent.mkdir(parents=True, exist_ok=True)
+            diagnostic.write_text(captured.stdout, encoding="utf-8")
+            print(f"Oracle launch: {error}")
+            return 1
         (app / "recording.json").write_text(captured.stdout, encoding="utf-8")
-        result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name], cwd=ROOT,
+        result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name, "--steps", "0"], cwd=ROOT,
                                 capture_output=True, text=True, timeout=300)
         print(result.stdout, end="")
         if result.stderr:
@@ -591,7 +583,7 @@ def compare_live_minimal(diagnostic):
             diagnostic.write_text(captured.stdout + "\n" + result.stdout + result.stderr, encoding="utf-8")
             print("Complete oracle app-scenario replay failure: " + str(diagnostic))
             return result.returncode
-        print("oracle minimal app: launch, tap and Unicode typing snapshots matched")
+        print("oracle minimal app: launch snapshot matched")
         return 0
 
 

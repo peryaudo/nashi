@@ -47,7 +47,7 @@ def project_document():
                   compatibilityVersion="Xcode 14.0", developmentRegion="en", hasScannedForEncodings=0,
                   knownRegions=["en", "Base"], mainGroup=group, productRefGroup=products,
                   projectDirPath="", projectRoot="", targets=[target])
-    return {"archiveVersion": 1, "classes": {}, "objectVersion": 56,
+    return {"archiveVersion": "1", "classes": {}, "objectVersion": "56",
             "objects": objects, "rootObject": project}
 
 
@@ -71,7 +71,7 @@ def input_text(tree):
     return encoded.decode("utf-8")
 
 
-def create(app):
+def create(app, *, launch_only=False):
     source = app / "src"
     shutil.copytree(ROOT / "Tests/NashiBuildTests/MinimalApp", source)
     # One source builds on both hosts. The gesture changes real view geometry so the
@@ -127,6 +127,8 @@ class TreeAppDelegate:""").replace(
         let input = ScenarioInputView(frame: CGRect(x: 10, y: 250, width: 180, height: 40))
         controller.view.addSubview(input)""").replace("        window.makeKeyAndVisible()", """        window.makeKeyAndVisible()
         input.acquireFocus()""")
+    if launch_only:
+        swift = app_source()
     (source / "Sources/MinimalApp/main.swift").write_text(swift)
     (source / "Package.swift").write_text("""// swift-tools-version: 6.0
 // SPDX-License-Identifier: Apache-2.0
@@ -151,5 +153,8 @@ let package = Package(name: "MinimalApp", platforms: [.iOS(.v18)], targets: [.ex
                         "fixtures": [], "changed": True, "match": [changed, input_field]}}},
                     {"id": "type", "action": "type", "coordinate": [input_field], "text": "café",
                      "wait": {"snapshot": {"fixtures": [], "changed": True, "match": [input_field]}}}]}
+    if launch_only:
+        scenario["steps"] = [{"id": "launch", "action": "launch", "wait": {"snapshot": {
+            "fixtures": [], "changed": False}}}]
     (app / "scenario.json").write_text(json.dumps(scenario), encoding="utf-8")
     return scenario

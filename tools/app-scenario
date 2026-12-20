@@ -40,8 +40,11 @@ def recording(path, manifest, data, pin_data, count):
             or report.get("unmatched_requests") != [] or not isinstance(report.get("steps"), list)):
         raise ValueError(f"{path}: invalid or stale scenario recording")
     steps = report["steps"]
-    if not count <= len(steps) <= len(manifest["steps"]):
-        raise ValueError(f"{path}: recording does not cover the selected steps")
+    if len(steps) > len(manifest["steps"]):
+        raise ValueError(f"{path}: recording contains extra steps")
+    if len(steps) < count:
+        missing = manifest["steps"][len(steps)]["id"]
+        raise ValueError(f"{path}: recording does not cover step {missing}")
     for expected, step in zip(manifest["steps"], steps):
         if not isinstance(step, dict) or step.get("id") != expected["id"]:
             raise ValueError(f"{path}: recording steps differ from the manifest")
@@ -181,17 +184,23 @@ def replay_steps(command, steps, recordings):
     # The isolated working directory selects only this session for input commands.
     for step, recorded in zip(steps, recordings):
         if step.get("reactivate"):
-            raise ValueError("launch reactivation is unavailable through nashi")
+            raise ValueError(f"{step['id']}: launch reactivation is unavailable through nashi")
         if step["action"] != "launch":
             point = element(tree, step["element"]) if "element" in step else None
             if point is None:
                 point = coordinate(tree, step.get("coordinate", []))
             if point is None:
                 raise ValueError(f"{step['id']}: no matching input target")
-            command("tap", f"{point[0]},{point[1]}")
-            if step["action"] == "type":
-                command("type", "--", step["text"])
-        tree, ready = capture(command, step["wait"], previous)
+            try:
+                command("tap", f"{point[0]},{point[1]}")
+                if step["action"] == "type":
+                    command("type", "--", step["text"])
+            except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+                raise ValueError(f"{step['id']}: {error}") from error
+        try:
+            tree, ready = capture(command, step["wait"], previous)
+        except (OSError, ValueError, compare.Malformed, subprocess.TimeoutExpired) as error:
+            raise ValueError(f"{step['id']}: {error}") from error
         previous = structure(tree)
         differences = []
         compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel)

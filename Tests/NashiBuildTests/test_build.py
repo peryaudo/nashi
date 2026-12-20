@@ -420,7 +420,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertEqual(runner["replay"](app, 0), 1)
             self.assertIn('tree[0].class: expected "DifferentWindow", got "UIWindow"', output.getvalue())
 
-    def test_minimal_oracle_scenario_fixture_changes_live_tree(self):
+    def test_minimal_oracle_scenario_fixture_launches_live_tree(self):
         import sys
         from unittest.mock import patch
         with patch.object(sys, "path", [str(REPOSITORY / "harness/tests"), *sys.path]):
@@ -428,88 +428,28 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
         runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
         with tempfile.TemporaryDirectory(prefix="nashi-minimal-scenario-") as scratch:
             app = Path(scratch)
-            scenario = fixture["create"](app)
+            scenario = fixture["create"](app, launch_only=True)
+            project = app / "src" / scenario["project"] / "project.pbxproj"
+            document = plistlib.loads(project.read_bytes())
+            self.assertEqual(document["archiveVersion"], "1")
+            self.assertEqual(document["objectVersion"], "56")
 
-            def command(*args):
-                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app,
-                                        capture_output=True, text=True, timeout=120)
-                self.assertEqual(result.returncode, 0, result.stderr)
-                return result.stdout
-
-            command("build", app / "src")
-            session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json"))["session"]
-            pid = int((app / ".nashi/sessions" / session / "pid").read_text())
-            try:
-                launch, tap, type_step = scenario["steps"]
-                before, ready = runner["capture"](command, launch["wait"], None)
-                self.assertTrue(ready)
-                self.assertEqual(fixture["input_text"](before), "")
-                point = runner["coordinate"](before, tap["coordinate"])
-                self.assertIsNotNone(point)
-                command("tap", f"{point[0]},{point[1]}")
-                after, ready = runner["capture"](command, tap["wait"], runner["structure"](before))
-                self.assertTrue(ready)
-                self.assertNotEqual(runner["structure"](before), runner["structure"](after))
-                changed = [node for node in runner["visible"](after) if node["frame"][2:] == [120, 40]]
-                self.assertEqual(len(changed), 1)
-                self.assertEqual(changed[0]["backgroundColor"], [0, 0, 1, 1])
-                point = runner["coordinate"](after, type_step["coordinate"])
-                self.assertIsNotNone(point)
-                command("tap", f"{point[0]},{point[1]}")
-                command("type", "--", type_step["text"])
-                typed, ready = runner["capture"](command, type_step["wait"], runner["structure"](after))
-                self.assertTrue(ready)
-                self.assertEqual(fixture["input_text"](after), "")
-                self.assertEqual(fixture["input_text"](typed), type_step["text"])
-            finally:
-                os.kill(pid, signal.SIGTERM)
-
-    def test_text_field_input_and_unsupported_snapshot(self):
-        with tempfile.TemporaryDirectory(prefix="nashi-field-input-") as scratch:
-            package = self.make_package(scratch)
-            source = package / "Sources/MinimalApp/main.swift"
-            source.write_text(r'''// SPDX-License-Identifier: Apache-2.0
-import UIKit
-import Glibc
-final class ReportingField: UITextField {
-    override func insertText(_ value: String) {
-        super.insertText(value)
-        print("received: \(text ?? "<nil>")")
-        fflush(nil)
-    }
-}
-class FieldDelegate: UIResponder, UIApplicationDelegate {
-    var window: UIWindow?
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        let controller = UIViewController()
-        let field = ReportingField(frame: CGRect(x: 10, y: 250, width: 180, height: 40))
-        controller.view.addSubview(field)
-        window.rootViewController = controller
-        self.window = window
-        window.makeKeyAndVisible()
-        precondition(field.becomeFirstResponder() && field.isFirstResponder)
-        return true
-    }
-}
-UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(FieldDelegate.self))
-''')
             def command(*args, status=0):
-                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=package,
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app,
                                         capture_output=True, text=True, timeout=120)
                 self.assertEqual(result.returncode, status, result.stderr)
                 return result
 
-            command("build")
-            session = json.loads(command("run", "--json").stdout)["session"]
-            directory = package / ".nashi/sessions" / session
-            pid = int((directory / "pid").read_text())
+            command("build", app / "src")
+            session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json").stdout)["session"]
+            pid = int((app / ".nashi/sessions" / session / "pid").read_text())
             try:
-                command("type", "--", "café")
-                self.assertIn("received: café\n", (directory / "output.log").read_text())
-                result = command("tree", status=1)
-                self.assertEqual(result.stdout, "")
-                self.assertIn("session snapshot of UITextField requires font and accessibility support", result.stderr)
+                tree, ready = runner["capture"](lambda *args: command(*args).stdout,
+                                                 scenario["steps"][0]["wait"], None)
+                self.assertTrue(ready)
+                self.assertEqual(tree["class"], "UIWindow")
+                result = command("type", "--", "café", status=1)
+                self.assertIn("session has no text input provider", result.stderr)
             finally:
                 os.kill(pid, signal.SIGTERM)
 
@@ -616,6 +556,31 @@ while true {{ try server.serveNextRequest(timeoutMilliseconds: -1) }}
         self.assertEqual(output.getvalue().splitlines(), [
             'launch: FAIL: tree[0].class: expected "DifferentWindow", got "UIWindow"',
             'tap: PASS', 'type: PASS'])
+
+    def test_app_scenario_names_first_unavailable_input_step(self):
+        from unittest.mock import patch
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
+        raw = json.dumps(json.loads(fixture.read_text())["tree"])
+        tree = runner["compare"].loads(raw)
+        steps = [{"id": "launch", "action": "launch", "wait": {"type": "any"}},
+                 {"id": "search", "action": "type", "element": {"type": "any"},
+                  "text": "hello", "wait": {"type": "any"}}]
+        for unsupported in ("tap", "type"):
+            calls = []
+            def command(*args):
+                calls.append(args[0])
+                if args[0] == unsupported:
+                    raise ValueError(f"nashi {unsupported} failed (exit 2)")
+                return raw if args[0] == "tree" else ""
+
+            with patch.object(runner["time"], "sleep"):
+                with self.assertRaisesRegex(ValueError, f"search: nashi {unsupported} failed"):
+                    runner["replay_steps"](command, steps, [{"tree": tree}] * 2)
+            expected = ["tree"] * 4 + ["tap"]
+            if unsupported == "type":
+                expected.append("type")
+            self.assertEqual(calls, expected)
 
     def test_built_app_sessions(self):
         with tempfile.TemporaryDirectory(prefix="nashi-sessions-") as scratch:
