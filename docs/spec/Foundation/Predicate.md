@@ -52,13 +52,22 @@ properties, and capture values outside the predicate closure.
   `captured.flatMap { codes in codes.contains(input.code) } == true` with
   the struct code `AB` and captured
   optional arrays nil, empty, `["CD", "AB"]`, and `["CD", "ab"]`. The
-  separately recorded results distinguish missing, empty, matching, and
-  nonmatching captured arrays. Oracle answers are pending. The original
-  form `captured?.contains($0.code) == true` did not build on the oracle.
-  The macro diagnostic rejects optional chaining in that position and
-  directs the caller to use `flatMap(_:)` explicitly, as this probe now does.
+  golden records false for the missing and empty captured arrays, true for
+  the matching array, and false for the nonmatching array. This demonstrates
+  comparison of the optional membership result with `true`.
+  The probe author reports that the original form
+  `captured?.contains($0.code) == true` did not build on the oracle. The
+  recorded compiler diagnostic rejects optional chaining in that position
+  and directs the caller to use `flatMap(_:)` explicitly, as this probe does.
+  The golden records evaluation of the explicit `flatMap` form.
 
 ## Not probed
 
+The named-parameter optional chaining form
+`input in captured?.contains(input.code) == true` lacks a golden. The diagnostic
+reported by the probe author concerns the shorthand `$0` form. A target
+smoke test with named input and code `AB` produced false, false, true and
+false for nil, empty, matching and nonmatching captures. The target compiler
+rejected the shorthand form with the same recommendation to use `flatMap(_:)`.
 Other expression families and conversions awaiting coverage are listed in
 `docs/known-gaps/Foundation/Predicate.md`.

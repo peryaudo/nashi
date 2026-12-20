@@ -2,9 +2,15 @@
 
 The public oracle probes cover integer comparisons, collection emptiness,
 optional array membership using optional chaining and nil coalescing,
-localized standard search and ternary conditionals. Localized search also has
-public StringProtocol probes in Foundation/String. Other current locales are
-outside that oracle coverage.
+localized standard search and ternary conditionals. The app-shaped probes also
+cover property access, equality against a captured String, and an explicit
+`if`/`else` with `return` in both branches. That conditional checks `isEmpty` on
+a captured String and returns either literal `true` or localized standard
+search of an input property using the captured needle. The captured optional
+array probe covers explicit `flatMap` with `contains(input.code)` and comparison
+of its optional result with `true`. Localized search also has public StringProtocol
+probes in Foundation/String. Other current locales are outside that oracle
+coverage.
 
 ## Expressions without public oracle coverage
 
@@ -14,7 +20,8 @@ public Foundation/Predicate probes.
 
 - Logical conjunction (`&&`), disjunction (`||`) and negation (`!`).
 - Nested member access.
-- Optional bindings (`if let`), `flatMap`, nil literals and force unwraps.
+- Optional bindings (`if let`), `flatMap` beyond the captured-array membership
+  form, nil literals and force unwraps.
 - Arithmetic, including unary minus, division and remainder, and closed and
   half-open ranges.
 - Sequence `contains(where:)`, `starts(with:)`, `allSatisfy`, `filter`, `min`
@@ -24,14 +31,18 @@ public Foundation/Predicate probes.
   evaluation.
 - Predicate archiving and descriptions.
 
-The public oracle probes now cover property access and an explicit `if`/`else`
-form over a struct input. The target unit-test program also exercises
-conjunction, which still has no corresponding oracle result in this area.
+The target unit-test program also exercises conjunction, which still has no
+corresponding oracle result in this area.
 
-The oracle macro rejects `captured?.contains($0.code) == true` when the
-optional array is captured and its membership argument accesses the predicate
-input. The compiler recommends explicit `flatMap(_:)`; the repaired public
-probe asks for the corresponding evaluation results.
+The probe author reports that the oracle macro rejects
+`captured?.contains($0.code) == true` when the optional array is captured and
+its membership argument accesses the predicate input. The compiler recommends
+explicit `flatMap(_:)`. The repaired public probe has a golden for that form,
+including missing, empty, matching and nonmatching captures. The shorthand optional
+chaining form has no evaluation golden because the oracle compiler rejects it.
+The named-parameter form `input in captured?.contains(input.code) == true`
+has no public oracle probe yet. The named-parameter form compiles and runs on
+the target, and the unit-test program checks the four capture cases locally.
 
 ## Unavailable on the target
 
