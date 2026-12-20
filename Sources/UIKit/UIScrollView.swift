@@ -14,6 +14,10 @@ public protocol UIScrollViewDelegate: NSObjectProtocol {}
 @MainActor
 @objc(UIScrollView)
 open class UIScrollView: UIView {
+    open var refreshControl: UIRefreshControl? {
+        get { nashiUnimplemented("UIScrollView.refreshControl") }
+        set { nashiUnimplemented("UIScrollView.refreshControl") }
+    }
     /// Not retained (docs/spec/UIKit/UIScrollView.md, D18).
     open var delegate: (any UIScrollViewDelegate)? {
         get { nashiUnimplemented("UIScrollView.delegate") }

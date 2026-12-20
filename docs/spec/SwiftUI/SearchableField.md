@@ -81,7 +81,7 @@ node is recorded as `UIRefreshControl`. Not shown there: an empty toolbar item, 
 
 ## Declarations
 
-All are declared already and have entries; this item adds none.
+The SwiftUI entries below were declared already and have entries; the UIKit types the probes walk are added below.
 
 | Entry | Area | Target |
 |---|---|---|
@@ -93,7 +93,38 @@ All are declared already and have entries; this item adds none.
 
 `ToolbarItem { }` needs the empty `ViewBuilder.buildBlock()`, which is declared and has its entry under `SwiftUI/ViewBuilder`. The other overloads of `searchable` (prompt as a key or a string, tokens, scopes,
 `isPresented`), `RefreshAction` and `EnvironmentValues.refresh` have no declaration; see the gaps file. `SearchFieldPlacement` has more members than `automatic`, so its entries stay
-under its own non-target area and this area adds no entries to `api-docs`.
+under its own non-target area and this area adds no SwiftUI entries to `api-docs`.
+
+### UIKit types of the probes
+
+The UIKit walks (`searchable_uikit_*`, `refreshable_uikit_*`) name four UIKit members the target lacked. They are now declared with the signatures of their documentation pages,
+each in the area that owns its type and outside `conformance/TARGET_AREAS.txt`, except `UIScrollView.refreshControl`, whose entry `UIKit/UIScrollView` already held. Bodies are
+`nashiUnimplemented`; the implementer makes real what the at-rest cases need (listed below). Pages: <https://developer.apple.com/documentation/uikit/uirefreshcontrol>,
+<https://developer.apple.com/documentation/uikit/uisearchbar>, <https://developer.apple.com/documentation/uikit/uisearchtextfield>,
+<https://developer.apple.com/documentation/uikit/uiscrollview/refreshcontrol>, <https://developer.apple.com/documentation/uikit/uitextfield/placeholder>.
+
+- `UIRefreshControl` (`UIKit/UIRefreshControl`, all documented members): a `UIControl` subclass, iOS 6. The documented plain initializer and `tintColor` come from
+  `UIView` in Nashi and get no declaration of their own. Declared: `attributedTitle` (styled title, optional), `beginRefreshing()` (a refresh started from code),
+  `endRefreshing()` (the refresh is over), `isRefreshing` (read-only flag: a refresh was triggered and is running).
+- `UIScrollView.refreshControl` (`UIKit/UIScrollView`): optional, settable; the scroll view's refresh control, iOS 10.
+- `UISearchBar` (`UIKit/UISearchBar`, members not whole): a `UIView` subclass. Initializers and `tintColor` are inherited. Declared: `placeholder`, `prompt`, `text`,
+  `searchTextField` (read-only, iOS 13), `isEnabled` (iOS 16.4), `barTintColor`, `searchBarStyle` with the nested `Style` (`default`, `prominent`, `minimal`; raw type
+  `UInt`, raw values not documented), `isTranslucent`, `barStyle`, the bookmark, cancel and search-results button flags with `setShowsCancelButton(_:animated:)`, the
+  background image property and its per-position, per-metrics getter and setter, the scope titles, selected index, `showsScopeBar`, `setShowsScope(_:animated:)`,
+  `scopeBarBackgroundImage`, and `isLookToDictateEnabled` (iOS 17). Left out are the members that name types Nashi lacks; see the gaps file.
+- `UISearchTextField` (`UIKit/UISearchTextField`, members not whole): a `UITextField` subclass, iOS 13. Declared: `allowsDeletingTokens`, `allowsCopyingTokens`,
+  `tokenBackgroundColor`. The token and suggestion members are left out; see the gaps file. `text` and `placeholder` are those of `UITextField`.
+- `UITextField.placeholder` (`UIKit/UITextField`): optional string shown while the field has no other text.
+
+What the at-rest cases need of these, from the goldens cited under "Oracle answers" (S8, R3–R4):
+
+- With `searchable` in a titled stack the tree holds one `UISearchTextField` and no `UISearchBar`; the field's frame, `text` and `placeholder` are those S8 cites.
+  So the search capsule of the target must be an instance of `UISearchTextField`, with `UITextField.placeholder` and `text` readable.
+- With `refreshable` on the list the tree holds one `UIRefreshControl`, and exactly one scroll view returns it from `refreshControl`, at the frame R3 cites; with
+  `refreshable` on a fixed-size view neither exists. So `UIScrollView.refreshControl` must be readable, and the refresh region of the target must be that control.
+- Unspecified: confirm with a probe — `isRefreshing` of that control at rest: `false` (as the documentation's meaning implies with no refresh triggered) or `true`.
+  Not probed; a walk that reads it at rest settles it.
+- Unspecified: confirm with a probe — the raw values of `UISearchBar.Style` cases: `0, 1, 2` in declaration order, or other. Not probed.
 
 ## How to observe
 

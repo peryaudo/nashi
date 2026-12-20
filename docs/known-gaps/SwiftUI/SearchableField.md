@@ -30,8 +30,17 @@ The navigation list's top material and search field's bottom material are not fu
 
 ## UIKit control inspection
 
-- `searchable_uikit_default` and `searchable_uikit_prompt` await the UIKit declarations of `UISearchBar` and `UISearchTextField`, including text and placeholder access. The oracle records zero search bars and one search text field at (33, 803, 336, 38) with empty text and the respective placeholders "Search" and "Find". The target fails to compile these walks.
-- `refreshable_uikit_list` and `refreshable_uikit_fixed` await `UIRefreshControl` and `UIScrollView.refreshControl` (see [UIScrollView](../UIKit/UIScrollView.md)). The oracle records one control and one attached scroll view for the list, with the control at (0, 116, 402, 60), and zero controls and attachments for the fixed view. The target fails to compile these walks.
+- The types the walks name are declared now (see "UIKit types of the probes" in the [memo](../../spec/SwiftUI/SearchableField.md)). Until the implementer makes them
+  real, `UIScrollView.refreshControl` and `UITextField.placeholder` end the process when read. The oracle records for `searchable_uikit_default` and
+  `searchable_uikit_prompt` zero search bars and one search text field at (33, 803, 336, 38) with empty text and the placeholders "Search" and "Find"; for
+  `refreshable_uikit_list` one control at (0, 116, 402, 60) attached to one scroll view; for `refreshable_uikit_fixed` none of either.
+- Not declared, because they name types Nashi lacks: of `UISearchBar`, `delegate` with `UISearchBarDelegate`, `inputAssistantItem`, `inputAccessoryView`, the members that
+  take `UIControl.State`, `UIOffset` or `UISearchBar.Icon` (icon images and position adjustments, the search field background image and its adjustments, the scope
+  bar button images, dividers and title attributes) and `UILookToDictateCapable`; of `UISearchTextField`, `tokens`, `insertToken(_:at:)`, `removeToken(at:)`,
+  `tokens(in:)`, `positionOfToken(at:)`, `replaceTextualPortion(of:with:at:)`, `textualRange`, `searchSuggestions`, `UISearchTextFieldDelegate` and
+  `UISearchTextFieldPasteItem`.
+- `UISearchBar` and `UISearchTextField` members other than the ones the at-rest walks read stay `nashiUnimplemented`; `UIRefreshControl`'s refresh methods and title
+  belong to the pull gesture, which is out of this area.
 
 ## Public probe differences
 

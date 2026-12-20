@@ -145,6 +145,10 @@ open class UITextField: UIControl, UIKeyInput {
         public var rawValue: Int { nashiUnimplemented("UITextField.DidEndEditingReason.rawValue") }
     }
 
+    open var placeholder: String? {
+        get { nashiUnimplemented("UITextField.placeholder") }
+        set { nashiUnimplemented("UITextField.placeholder") }
+    }
     open var delegate: (any UITextFieldDelegate)? {
         get { nashiUnimplemented("UITextField.delegate") }
         set { nashiUnimplemented("UITextField.delegate") }

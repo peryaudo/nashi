@@ -35622,6 +35622,749 @@
       "url": "https://developer.apple.com/documentation/uikit/uikeyinput/deletebackward()",
       "area": "UIKit/UITextView",
       "compileProbe": "UIKit/KeyboardNotifications/compile_UITextView_deleteBackward"
+    },
+    {
+      "name": "UIRefreshControl",
+      "kind": "class",
+      "declaration": "@MainActor class UIRefreshControl",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol",
+      "area": "UIKit/UIRefreshControl",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIRefreshControl.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/init()",
+      "area": "UIKit/UIRefreshControl",
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+    },
+    {
+      "name": "UIRefreshControl.tintColor",
+      "kind": "property",
+      "declaration": "var tintColor: UIColor! { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/tintcolor",
+      "area": "UIKit/UIRefreshControl",
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+    },
+    {
+      "name": "UIRefreshControl.attributedTitle",
+      "kind": "property",
+      "declaration": "var attributedTitle: NSAttributedString? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/attributedtitle",
+      "area": "UIKit/UIRefreshControl"
+    },
+    {
+      "name": "UIRefreshControl.beginRefreshing()",
+      "kind": "method",
+      "declaration": "func beginRefreshing()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/beginrefreshing()",
+      "area": "UIKit/UIRefreshControl"
+    },
+    {
+      "name": "UIRefreshControl.endRefreshing()",
+      "kind": "method",
+      "declaration": "func endRefreshing()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/endrefreshing()",
+      "area": "UIKit/UIRefreshControl"
+    },
+    {
+      "name": "UIRefreshControl.isRefreshing",
+      "kind": "property",
+      "declaration": "var isRefreshing: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/isrefreshing",
+      "area": "UIKit/UIRefreshControl"
+    },
+    {
+      "name": "UISearchTextField",
+      "kind": "class",
+      "declaration": "@MainActor class UISearchTextField",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield",
+      "area": "UIKit/UISearchTextField",
+      "note": "Declared: the class and the token flags and color; the members that name UISearchToken, UITextRange, UITextPosition or UISearchSuggestion are not (docs/known-gaps/SwiftUI/SearchableField.md).",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISearchTextField.allowsDeletingTokens",
+      "kind": "property",
+      "declaration": "var allowsDeletingTokens: Bool { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield/allowsdeletingtokens",
+      "area": "UIKit/UISearchTextField"
+    },
+    {
+      "name": "UISearchTextField.allowsCopyingTokens",
+      "kind": "property",
+      "declaration": "var allowsCopyingTokens: Bool { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield/allowscopyingtokens",
+      "area": "UIKit/UISearchTextField"
+    },
+    {
+      "name": "UISearchTextField.tokenBackgroundColor",
+      "kind": "property",
+      "declaration": "var tokenBackgroundColor: UIColor! { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield/tokenbackgroundcolor",
+      "area": "UIKit/UISearchTextField"
+    },
+    {
+      "name": "UISearchBar",
+      "kind": "class",
+      "declaration": "@MainActor class UISearchBar",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar",
+      "area": "UIKit/UISearchBar",
+      "note": "Declared: the members whose types Nashi has; delegate, inputAssistantItem, inputAccessoryView and the members naming UIControl.State, UIOffset or UISearchBar.Icon are not (docs/known-gaps/SwiftUI/SearchableField.md).",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISearchBar.init()",
+      "kind": "init",
+      "declaration": "convenience init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/init()",
+      "area": "UIKit/UISearchBar",
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+    },
+    {
+      "name": "UISearchBar.init(frame:)",
+      "kind": "init",
+      "declaration": "init(frame: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/init(frame:)",
+      "area": "UIKit/UISearchBar",
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+    },
+    {
+      "name": "UISearchBar.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/init(coder:)",
+      "area": "UIKit/UISearchBar",
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+    },
+    {
+      "name": "UISearchBar.tintColor",
+      "kind": "property",
+      "declaration": "var tintColor: UIColor! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/tintcolor",
+      "area": "UIKit/UISearchBar",
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+    },
+    {
+      "name": "UISearchBar.placeholder",
+      "kind": "property",
+      "declaration": "var placeholder: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/placeholder",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.prompt",
+      "kind": "property",
+      "declaration": "var prompt: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/prompt",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.text",
+      "kind": "property",
+      "declaration": "var text: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/text",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.searchTextField",
+      "kind": "property",
+      "declaration": "var searchTextField: UISearchTextField { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/searchtextfield",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.isEnabled",
+      "kind": "property",
+      "declaration": "var isEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "16.4",
+        "iPadOS": "16.4",
+        "macCatalyst": "16.4",
+        "tvOS": "16.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/isenabled",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.barTintColor",
+      "kind": "property",
+      "declaration": "var barTintColor: UIColor? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/bartintcolor",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.searchBarStyle",
+      "kind": "property",
+      "declaration": "var searchBarStyle: UISearchBar.Style { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/searchbarstyle",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.isTranslucent",
+      "kind": "property",
+      "declaration": "var isTranslucent: Bool { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/istranslucent",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.barStyle",
+      "kind": "property",
+      "declaration": "var barStyle: UIBarStyle { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/barstyle",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.showsBookmarkButton",
+      "kind": "property",
+      "declaration": "var showsBookmarkButton: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showsbookmarkbutton",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.showsCancelButton",
+      "kind": "property",
+      "declaration": "var showsCancelButton: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showscancelbutton",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.setShowsCancelButton(_:animated:)",
+      "kind": "method",
+      "declaration": "func setShowsCancelButton(_ showsCancelButton: Bool, animated: Bool)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/setshowscancelbutton(_:animated:)",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.showsSearchResultsButton",
+      "kind": "property",
+      "declaration": "var showsSearchResultsButton: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showssearchresultsbutton",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.isSearchResultsButtonSelected",
+      "kind": "property",
+      "declaration": "var isSearchResultsButtonSelected: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/issearchresultsbuttonselected",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.backgroundImage",
+      "kind": "property",
+      "declaration": "var backgroundImage: UIImage? { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/backgroundimage",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.backgroundImage(for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func backgroundImage(for barPosition: UIBarPosition, barMetrics: UIBarMetrics) -> UIImage?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/backgroundimage(for:barmetrics:)",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.setBackgroundImage(_:for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func setBackgroundImage(_ backgroundImage: UIImage?, for barPosition: UIBarPosition, barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/setbackgroundimage(_:for:barmetrics:)",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.scopeButtonTitles",
+      "kind": "property",
+      "declaration": "var scopeButtonTitles: [String]? { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/scopebuttontitles",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.selectedScopeButtonIndex",
+      "kind": "property",
+      "declaration": "var selectedScopeButtonIndex: Int { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/selectedscopebuttonindex",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.showsScopeBar",
+      "kind": "property",
+      "declaration": "var showsScopeBar: Bool { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showsscopebar",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.setShowsScope(_:animated:)",
+      "kind": "method",
+      "declaration": "func setShowsScope(_ show: Bool, animated animate: Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/setshowsscope(_:animated:)",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.scopeBarBackgroundImage",
+      "kind": "property",
+      "declaration": "var scopeBarBackgroundImage: UIImage? { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/scopebarbackgroundimage",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.isLookToDictateEnabled",
+      "kind": "property",
+      "declaration": "var isLookToDictateEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/islooktodictateenabled",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style",
+      "kind": "enum",
+      "declaration": "enum Style",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
+      "area": "UIKit/UISearchBar",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UISearchBar.Style:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UISearchBar.Style : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UISearchBar.Style : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UISearchBar.Style : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UISearchBar.Style : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UISearchBar.Style : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UISearchBar.Style : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/default",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style.prominent",
+      "kind": "case",
+      "declaration": "case prominent",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/prominent",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style.minimal",
+      "kind": "case",
+      "declaration": "case minimal",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/minimal",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/init(rawvalue:)",
+      "area": "UIKit/UISearchBar"
+    },
+    {
+      "name": "UISearchBar.Style.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UISearchBar",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextField.placeholder",
+      "kind": "property",
+      "declaration": "var placeholder: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/placeholder",
+      "area": "UIKit/UITextField"
     }
   ]
 }
