@@ -1688,6 +1688,69 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    func testBlurRasterizationReportsUnsupportedViewContent() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            @MainActor func verify() {
+                let host = UIHostingController(rootView: Toggle(isOn: .constant(true)) {
+                    Text("Toggle")
+                }.blur(radius: 4))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                if CommandLine.arguments[1] == "render" {
+                    let context = CGContext(data: nil, width: 16, height: 16, bitsPerComponent: 8,
+                                            bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    host.view.layer.render(in: context)
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-blur-view-content", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let layout = try execute([program.path, "layout"])
+        XCTAssertTrue(layout.silentSuccess, layout.everything)
+        let render = try execute([program.path, "render"])
+        XCTAssertTrue(render.signalled, render.everything)
+        XCTAssertTrue(render.everything.contains("nashi: unimplemented API reached: View.blur(radius:opaque:) (declared at "), render.everything)
+    }
+
+    func testDrawHierarchyReportsUnsupportedContextAndBounds() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            @MainActor func verify() {
+                let rect = CGRect(x: 0, y: 0, width: 16, height: 16)
+                if CommandLine.arguments[1] == "no-context" {
+                    let view = UIView(frame: rect)
+                    _ = view.drawHierarchy(in: rect, afterScreenUpdates: true)
+                } else {
+                    let view = UIView(frame: .zero)
+                    _ = UIGraphicsImageRenderer(size: rect.size).image { _ in
+                        _ = view.drawHierarchy(in: rect, afterScreenUpdates: true)
+                    }
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "draw-hierarchy-unsupported", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        for mode in ["no-context", "empty-bounds"] {
+            let result = try execute([program.path, mode])
+            XCTAssertTrue(result.signalled, result.everything)
+            XCTAssertTrue(result.everything.contains("nashi: unimplemented API reached: UIView.drawHierarchy(in:afterScreenUpdates:) (declared at "), result.everything)
+        }
+    }
+
     func testHostedFormControlBindingsByTouch() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

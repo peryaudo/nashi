@@ -132,6 +132,7 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2); th
 - `colorSchemeContrast`, asset catalogue colours, and the `Color` system colours such as `.primary` (their pixels beneath a scheme).
 
 - Hierarchy compositing precision beyond the recorded swatches: the public `translucent_compositing` probe adds three alpha values and two coloured backgrounds. Other source colours, partially transparent destinations, and transparency layer combinations remain unmeasured.
+- UIKit-backed blur content (controls and subtrees that redirect drawing into another view) is outside the layer-only rasterization coverage. Its layout is retained, with an unsupported-operation diagnostic at rasterization. Similarly, hierarchy capture without a current image-renderer bitmap or with empty bounds is outside this area's capture coverage.
 - Blur outside ordinary sizes: negative, NaN and infinite radii, very large finite radii and view extents, and fractional device-pixel sampling. Nashi treats nonpositive and nonfinite radii as an identity, and limits raster allocation and convolution to ordinary extents. Inputs at the boundaries and a rendered asymmetric image would settle the remaining rendering choices.
 
 ## Oracle answers used in the implementation

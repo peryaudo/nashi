@@ -36,6 +36,8 @@ The public blur probes complete with the oracle's frames, structural snapshots a
 
 ## Not named by the goal
 
+- Positive-radius blurs of UIKit-backed controls and views that switch rendering destinations preserve layout, and trap when rasterized until Nashi can composite those subtrees. `UIView.drawHierarchy(in:afterScreenUpdates:)` also traps without an active image-renderer bitmap or with empty bounds. The public probes render layer-backed content into a nonempty bitmap.
+
 - A dark host appearance: the probes run in the simulator's default style and do not change it.
 - `colorSchemeContrast`, `dynamicTypeSize` and `DynamicTypeSize`, `ContentSizeCategory.isAccessibilityCategory`, `ContentSizeCategory.init(_:)`,
   `ColorScheme.init(_:)` and `LayoutDirection.init(_:)` from UIKit traits, and the comparison operators of `ContentSizeCategory`.

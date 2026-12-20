@@ -1068,7 +1068,12 @@ extension GeometryReader: LayoutView {
     fileprivate var isBuildingList = false
     fileprivate var isDiscoveringListRows = false
     fileprivate var isMeasuringListRow = false
-    fileprivate var drawingView: UIView?
+    private var drawingDestinationRevision = 0
+    fileprivate var drawingView: UIView? {
+        didSet {
+            if oldValue !== drawingView { drawingDestinationRevision &+= 1 }
+        }
+    }
     fileprivate struct HitMask {
         let rect: CGRect
         let path: Path
@@ -1435,13 +1440,26 @@ extension GeometryReader: LayoutView {
         colorLayers.append(layer)
     }
     fileprivate func withBlur(_ radius: CGFloat, opaque: Bool, in rect: CGRect, _ draw: () -> Preferences) -> Preferences {
+        guard radius.isFinite, radius > 0, !rect.isEmpty, let host, !HiddenLayout.active else { return draw() }
+        let destination = drawingView ?? host
+        let destinationRevision = drawingDestinationRevision
+        let hostSubviews = host.subviews.map(ObjectIdentifier.init)
+        let destinationSubviews = destination.subviews.map(ObjectIdentifier.init)
         let start = colorLayers.count
         let preferences = draw()
-        guard radius.isFinite, radius > 0, !rect.isEmpty, let host else { return preferences }
-        let destination = drawingView ?? host
         let layers = Array(colorLayers.dropFirst(start))
-        guard !layers.isEmpty else { return preferences }
         let frame = destination.convert(rect, from: host.window)
+        if destinationRevision != drawingDestinationRevision || hostSubviews != host.subviews.map(ObjectIdentifier.init)
+            || destinationSubviews != destination.subviews.map(ObjectIdentifier.init)
+            || layers.contains(where: { $0.superlayer !== destination.layer }) {
+            // Preserve layout and report unsupported content when the hierarchy is rasterized.
+            let marker = UnresolvedBlurLayer()
+            marker.frame = frame
+            destination.layer.insertSublayer(marker, at: 0)
+            colorLayers.append(marker)
+            return preferences
+        }
+        guard !layers.isEmpty else { return preferences }
         let group = CALayer()
         group.frame = frame
         for layer in layers {
@@ -1577,6 +1595,13 @@ private final class UnresolvedRedLayer: CALayer {
     override var backgroundColor: CGColor? {
         get { nashiUnimplemented("Color.red resolution") }
         set { nashiUnimplemented("Color.red resolution") }
+    }
+}
+
+private final class UnresolvedBlurLayer: CALayer {
+    override var backgroundColor: CGColor? {
+        get { nashiUnimplemented("View.blur(radius:opaque:)") }
+        set { nashiUnimplemented("View.blur(radius:opaque:)") }
     }
 }
 

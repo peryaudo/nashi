@@ -773,8 +773,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func decodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.decodeRestorableState(with:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }
     @MainActor @preconcurrency open func drawHierarchy(in rect: CGRect, afterScreenUpdates afterUpdates: Bool) -> Bool {
-        guard let context = UIGraphicsImageRenderer.currentBitmap, !bounds.isEmpty else { return false }
+        guard let context = UIGraphicsImageRenderer.currentBitmap else {
+            nashiUnimplemented("UIView.drawHierarchy(in:afterScreenUpdates:)")
+        }
         if afterUpdates { layoutIfNeeded() }
+        guard !bounds.isEmpty else { nashiUnimplemented("UIView.drawHierarchy(in:afterScreenUpdates:)") }
         context.saveGState()
         context.translateBy(x: rect.minX, y: rect.minY)
         context.scaleBy(x: rect.width / bounds.width, y: rect.height / bounds.height)
