@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+import ProbeKit
+
+@MainActor
+func probe_SwiftUI_Shapes_fill_style_equality(_ r: Recorder) {
+    let initial = FillStyle()
+    r.record("equal", [initial == FillStyle(), initial == FillStyle(eoFill: true),
+        initial == FillStyle(antialiased: false)])
+}

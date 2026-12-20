@@ -214,6 +214,21 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2).
 - T1. The six properties of `StrokeStyle()` (D20) and of one with all arguments, and after each was set. `==` when one of them differs.
 - T2. The two properties of `FillStyle()` (D21), after each was set, and `==`.
 
+## Probe coverage
+
+The public set records rectangle construction, degenerate rectangles, transforms,
+rounded-corner coordinate tables and limits, empty and composed paths, value
+semantics, string round trips and malformed strings, shape paths and insets,
+style defaults and mutations, and style equality. Mounted probes record frames,
+body counts and hosting snapshots for fixed and unbounded proposals, stacks,
+layers, hidden shapes, custom shapes, content shapes and state changes.
+The holdout set samples rectangle construction, circular and continuous rounded
+corners, inset paths, absolute paths, path composition and style values, along
+with mounted fill, stroke, inset fill, custom shapes, content shapes, and
+updates to the shape or its frame. These are also observed by the public set.
+
+The oracle has yet to establish the recorded values.
+
 ## Not probed: hit testing
 
 No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md), [Controls](Controls.md)). A probe of the modifier sees the layout only. What would settle the rest is a real tap from outside of the process, by XCUITest, with a counter on
