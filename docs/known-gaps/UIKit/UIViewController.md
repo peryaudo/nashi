@@ -68,4 +68,14 @@ transitioning protocols, the presentation controllers, `UISplitViewController`, 
 
 ## Without a documentation page
 
-- The raw values of `UIModalPresentationStyle` and the encoded form of `UIEdgeInsets` are on no page read. The memo asks for them (P1, E3).
+- The raw values of `UIModalPresentationStyle` and the encoded form of `UIEdgeInsets` are on no page read. The public oracle answers are in the memo (P1, E3).
+
+## Unresolved target diagnostics
+
+- `add_child_order`, `style_raw_domain` and `edge_codable`: the isolated conformance
+  runs report a build error with no compiler error located in a probe.
+- `edge_values`: the isolated run crashes in ProbeKit while recording
+  the `values` array of CGFloat values.
+- The area run reached the judge's 200-build limit with 110 of 281
+  probes classified as not compiling. The judge did not print their
+  individual names, so the remaining failures have not been classified.
