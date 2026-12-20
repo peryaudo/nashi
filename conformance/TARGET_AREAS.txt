@@ -161,3 +161,4 @@ SwiftUI/Controls
 SwiftUI/Appearance
 SwiftData/StoreOnDisk
 UIKit/KeyboardNotifications
+SwiftUI/List

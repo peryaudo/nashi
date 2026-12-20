@@ -422,7 +422,7 @@ public struct GeometryProxy {
 }
 
 public struct GroupedListStyle: ListStyle {
-    public init() { nashiUnimplemented("GroupedListStyle.init()") }
+    public init() {}
 }
 
 @frozen public struct HorizontalAlignment: BitwiseCopyable, Equatable, Sendable {
@@ -471,17 +471,18 @@ public enum LayoutDirection: CaseIterable, Equatable, Hashable, Sendable {
 }
 
 public nonisolated struct List<SelectionValue, Content>: View where SelectionValue : Hashable, Content : View {
-    public nonisolated init(@ViewBuilder content: () -> Content) where SelectionValue == Never { nashiUnimplemented("List.init(content:)") }
-    public nonisolated init<Data, ID, RowContent>(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where SelectionValue == Never, Content == ForEach<Data, ID, RowContent>, Data: RandomAccessCollection, ID: Hashable, RowContent: View { nashiUnimplemented("List.init(_:id:rowContent:)") }
-    public nonisolated init<Data, RowContent>(_ data: Data, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where SelectionValue == Never, Content == ForEach<Data, Data.Element.ID, RowContent>, Data: RandomAccessCollection, RowContent: View, Data.Element: Identifiable { nashiUnimplemented("List.init(_:rowContent:)") }
-    public nonisolated init<RowContent>(_ data: Range<Int>, @ViewBuilder rowContent: @escaping (Int) -> RowContent) where SelectionValue == Never, Content == ForEach<Range<Int>, Int, RowContent>, RowContent: View { nashiUnimplemented("List.init(_:rowContent:)") }
-    public nonisolated var body: some View { return nashiUnimplemented("List.body", returning: EmptyView.self) }
+    internal let content: Content
+    public nonisolated init(@ViewBuilder content: () -> Content) where SelectionValue == Never { self.content = content() }
+    public nonisolated init<Data, ID, RowContent>(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where SelectionValue == Never, Content == ForEach<Data, ID, RowContent>, Data: RandomAccessCollection, ID: Hashable, RowContent: View { content = ForEach(data, id: id, content: rowContent) }
+    public nonisolated init<Data, RowContent>(_ data: Data, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where SelectionValue == Never, Content == ForEach<Data, Data.Element.ID, RowContent>, Data: RandomAccessCollection, RowContent: View, Data.Element: Identifiable { content = ForEach(data, content: rowContent) }
+    public nonisolated init<RowContent>(_ data: Range<Int>, @ViewBuilder rowContent: @escaping (Int) -> RowContent) where SelectionValue == Never, Content == ForEach<Range<Int>, Int, RowContent>, RowContent: View { content = ForEach(data, content: rowContent) }
+    public nonisolated var body: some View { ListLayoutView(content: content) }
 }
 
 public protocol ListStyle {}
 
 extension ListStyle where Self == GroupedListStyle {
-    public static var grouped: GroupedListStyle { nashiUnimplemented("ListStyle.grouped") }
+    public static var grouped: GroupedListStyle { GroupedListStyle() }
 }
 
 @frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringInterpolation {
@@ -677,11 +678,13 @@ public struct SearchFieldPlacement: Sendable {
 }
 
 public struct Section<Parent, Content, Footer> {
-    public init(header: Parent, @ViewBuilder content: () -> Content) where Parent : View, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(header:content:)") }
-    public init(@ViewBuilder content: () -> Content) where Parent == EmptyView, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(content:)") }
-    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Parent : View, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(content:header:)") }
-    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Parent == Text, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(_:content:)") }
-    @_disfavoredOverload public init<S>(_ title: S, @ViewBuilder content: () -> Content) where Parent == Text, Content : View, Footer == EmptyView, S : StringProtocol { nashiUnimplemented("Section.init(_:content:)") }
+    internal let header: Parent
+    internal let content: Content
+    public init(header: Parent, @ViewBuilder content: () -> Content) where Parent : View, Content : View, Footer == EmptyView { self.header = header; self.content = content() }
+    public init(@ViewBuilder content: () -> Content) where Parent == EmptyView, Content : View, Footer == EmptyView { self.init(header: EmptyView(), content: content) }
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Parent : View, Content : View, Footer == EmptyView { self.init(header: header(), content: content) }
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Parent == Text, Content : View, Footer == EmptyView { self.init(header: Text(titleKey), content: content) }
+    @_disfavoredOverload public init<S>(_ title: S, @ViewBuilder content: () -> Content) where Parent == Text, Content : View, Footer == EmptyView, S : StringProtocol { self.init(header: Text(title), content: content) }
 }
 
 public struct SegmentedPickerStyle: PickerStyle {
@@ -919,7 +922,7 @@ public extension View {
     nonisolated func hidden() -> some View { LayoutModifierView(content: self, operation: .hidden) }
     nonisolated func id<ID>(_ id: ID) -> some View where ID : Hashable { IdentityView(content: self, id: id) }
     nonisolated func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View { LayoutModifierView(content: self, operation: .safe(regions, edges)) }
-    nonisolated func listStyle<S>(_ style: S) -> some View where S : ListStyle { nashiUnimplemented("View.listStyle(_:)") }
+    nonisolated func listStyle<S>(_ style: S) -> some View where S : ListStyle { ListStyleView(content: self, style: style) }
     nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> { ModifiedContent(content: self, modifier: modifier) }
     nonisolated func multilineTextAlignment(_ alignment: TextAlignment) -> some View { environment(\.multilineTextAlignment, alignment) }
     nonisolated func navigationBarTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationBarTitle(_:)") }

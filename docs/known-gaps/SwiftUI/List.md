@@ -41,3 +41,21 @@ These get at most the probes that the first review round holds, and those may fa
 
 - Feedback that does not come to rest: a row whose height follows its own measured frame, data that grow when the last row appears.
 - Non-finite and degenerate input: two elements with one id, a range with a changing count in `List(_:rowContent:)` for a range, rows of zero, negative or infinite height, a list in a frame of zero size.
+
+## Public probe results awaiting further observations
+
+The target build succeeded without errors or warnings. The public List judge reported 51/56 PASS. No List probe was on the passing list before this item. The following probes remain unskipped.
+
+| Public probe | Oracle and target result |
+|---|---|
+| `list_sibling` | The oracle records the sibling/list layout. The target cannot compile the probe because `Color.blue` is undeclared. The setup can use a color constructed from `UIColor` or an existing SwiftUI color. |
+| `value_without_height_change` | The oracle records the row counts and frames after toggling the value. The target cannot compile the probe because `Color.blue` is undeclared. Two distinct declared colors can serve the same purpose. |
+| `removal` | After the 0.08-second wait, the oracle snapshot contains three public row backing views and the indicator thumb, including the removed row at its old frame. The target contains the two remaining row backing views and the indicator thumb. |
+| `section_updates` | On hiding the second section, the oracle snapshot has three public UIViews and the target has two. On showing the section again, the oracle's counts of the row and header of that section remain one, while the target's become two. |
+| `scroll_rows` | The oracle retains a backing view at global y = 245 after the return to the start, alongside the newly attached rows. The target retains the unused backing at y = 911. The counts, preferences, content frames and scroll geometry agree. |
+
+For removal and conditional section changes, the oracle needs snapshots and counts after transition work has ended to establish the lifetime of cached backing views. For the scrolling round trip, the selection and order of unused reusable backing views need repeated observations.
+
+The collection implementation defers body evaluation for elements whose static structure gives one row, retains measured heights and local state, and estimates unmeasured rows at the minimum height. Static lists that exceed the viewport and distant headers of collection-generated sections still need demand observations. The target builds their bodies eagerly.
+
+The adjustment after insertion above the viewport models the change from the previously measured row height at the insertion position to the estimate for the new row. The uniform-height case is recorded in `insertion_above_offset`; the rule for varying heights and other positions remains to be established.
