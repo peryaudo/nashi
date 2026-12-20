@@ -389,10 +389,28 @@ SystemFont tolerance for their text and frame fields, because the comparator app
 only. The full, untitled inline pop snapshot records the whole mounted navigation hierarchy with no title labels. The prior full
 snapshot observations remain in the oracle history. The existing untitled inline and hidden-back-button snapshots also remain.
 
-The latest `UIKit/SystemFont/navigation_font_hits_fit_short_near_high` and `navigation_font_hits_fit_nil_near_high` goldens show a 288 2/3-point button for a requested title measured at 231.317871 points using the plain system font, including a 237 1/3-point label. With an inline title measured at 33.319336 points the explicit button is present; `navigation_font_hits_wide_back` rejects the same requested title with a 61.143555-point inline title. All three long-inline-title cases omit the explicit back title. The target uses a fit rule reserving the observed 16-point outer margins and 12-point content spacing on both sides of the inline title, so the leading button plus inline title must fit into the remaining width. This is a layout rule consistent with these observations; the precise rejection boundary between the accepted and rejected sums is under Not probed below. The label uses the bar's 17-point semibold title font and back-label padding observed in N35. The oracle measures the shown high title larger than the independently requested plain system font, consistent with a heavier face. Button sizing and centering use whole display pixels at the pinned scale.
+The latest `UIKit/SystemFont/navigation_font_hits_fit_short_near_high` and `navigation_font_hits_fit_nil_near_high` goldens show a 288 2/3-point button for a requested title measured at 231.317871 points using the plain system font, including a 237 1/3-point label. With an inline title measured at 33.319336 points the explicit button is present; `navigation_font_hits_wide_back` rejects the same requested title with a 61.143555-point inline title. All three long-inline-title cases omit the explicit back title. The target uses a fit rule reserving the observed 16-point outer margins and 12-point content spacing on both sides of the inline title, so the leading button plus inline title must fit into the remaining width. This is a layout rule consistent with these observations; the precise rejection boundary between the accepted and rejected sums is the subject of the follow-up probes below. The label uses the bar's 17-point semibold title font and back-label padding observed in N35. The oracle measures the shown high title larger than the independently requested plain system font, consistent with a heavier face. Button sizing and centering use whole display pixels at the pinned scale.
+
+### Boundary and font-selection follow-up (awaiting oracle verification)
+
+- `labels_embedded_newline` now observes balanced margins, centered placement, and whether the label frame matches the width and height
+  measured for its first line using the label's own font. It retains the full label text and clipping relation. The absolute margins
+  remain in `UIKit/SystemFont/navigation_font_labels_embedded_newline`.
+- N35: the new `UIKit/SystemFont/navigation_font_fit_*` probes hold the requested back title fixed at the same text whose earlier
+  shown button was 288 2/3 points wide. At width 402 they vary the inline title across the observed short/long transition, including
+  successive small changes in glyph widths. With inline titles "Map" and "Chapter" they vary the window and bar width in small steps,
+  including one-point steps around the provisional budget inferred from the earlier measurements. They record actual bar width,
+  both requested title widths using the regular and semibold system fonts, the actual inline label's measured and frame sizes, the
+  presence and geometry of the back label and leading button, and the labels' descriptor traits. They can distinguish a fixed title
+  limit from dependence on the inline title and the available bar width. Absolute font measures remain in the SystemFont area.
+  The holdout samples both width variables with alternate inputs.
+- The four SystemFont companions identified by the latest judge now also record the actual label font's `fontDescriptor.symbolicTraits`
+  and descriptor point size. They compare the traits and font equality to regular, medium, semibold and bold system font candidates
+  of the same point size, using the public descriptor operations documented in `docs/spec/UIKit/UIFontTextStyles.md` (D4, D14–D15).
+  No literal face name is compared. Symbolic traits alone need not distinguish adjacent weights, so the candidate comparison can help
+  identify selection of a different font separately from a difference in substitute-face measurements. The new fit probes record
+  the same observations. Oracle and target results are needed to settle the reported four failures.
 
 ### Not probed
-
-For the explicit back-title fit rule, vary the inline title width around the acceptance boundary for the 288 2/3-point leading button, and vary bar width with the same two titles. Record the requested widths and the displayed button frame. These would establish whether the full margin and spacing budget or another rule determines the transition.
 
 Stack assignment can call client code from willMove and didMove. A replacement superseded by a nested replacement stops reconciling its old array; containment is reconciled against the actual children. The target unit test `testReentrantNavigationStackReplacementKeepsContainmentConsistent` checks both insertion and removal reentrancy. Title labels supply values and layout only; glyph rasterization and the back-indicator drawing remain absent as recorded in the gaps file.

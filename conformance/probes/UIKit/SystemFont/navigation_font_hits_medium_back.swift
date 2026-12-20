@@ -17,6 +17,18 @@ private func measure(_ r: Recorder, _ key: String, _ width: CGFloat, _ height: C
     r.record(key, text: TextMeasurement(lines: [.init(location: 0, length: length, width: w, height: h)], width: w, height: h))
 }
 
+private func recordDescriptor(_ r: Recorder, _ key: String, _ font: UIFont) {
+    let descriptor = font.fontDescriptor
+    r.record(key + ".symbolicTraits", descriptor.symbolicTraits.rawValue)
+    r.record(key + ".descriptorPointSize", Double(descriptor.pointSize))
+    let weights: [UIFont.Weight] = [.regular, .medium, .semibold, .bold]
+    let candidates = weights.map { UIFont.systemFont(ofSize: font.pointSize, weight: $0) }
+    r.record(key + ".sameDescriptorTraitsAsWeights", candidates.map {
+        $0.fontDescriptor.symbolicTraits == descriptor.symbolicTraits
+    })
+    r.record(key + ".sameFontAsWeights", candidates.map { $0 == font })
+}
+
 @MainActor
 private func leadingHitFrame(_ bar: UINavigationBar) -> CGRect? {
     let point = CGPoint(x: bar.bounds.minX + 24, y: bar.bounds.minY + 20)
@@ -48,6 +60,7 @@ private func backLayout(_ r: Recorder, _ bar: UINavigationBar, title: String) {
         if let label = view as? UILabel, label.text == title, let font = label.font {
             let prefix = "backLabel" + String(count)
             count += 1
+            recordDescriptor(r, prefix, font)
             let frame = label.convert(label.bounds, to: bar)
             let size = (title as NSString).size(withAttributes: [.font: font])
             measure(r, prefix + ".measured", size.width, size.height, length: title.utf16.count)

@@ -36,10 +36,13 @@ private func labels(_ r: Recorder, _ key: String, _ bar: UINavigationBar) {
                 row["clipped"] = clipped
                 row["fitsMeasuredWidth"] = abs(frame.width - measured.width) <= 1
                 if !clipped { row["widthMinusMeasurement"] = Double(frame.width - measured.width) }
-                if clipped || !((row["centered"] as? Bool) ?? false) {
-                    row["leadingMargin"] = Double(leading)
-                    if clipped { row["trailingMargin"] = Double(trailing) }
-                }
+                let text = label.text ?? ""
+                let firstLine = text.components(separatedBy: "\n").first ?? text
+                let firstSize = (firstLine as NSString).size(withAttributes: [.font: font])
+                row["balancedMargins"] = abs(leading - trailing) <= 1
+                row["fitsFirstLineWidth"] = abs(frame.width - firstSize.width) <= 1
+                row["fitsFirstLineHeight"] = abs(frame.height - firstSize.height) <= 1
+                row["firstLineWidthResidual"] = Double(frame.width - firstSize.width)
             }
             values.append(row)
         }
@@ -47,11 +50,11 @@ private func labels(_ r: Recorder, _ key: String, _ bar: UINavigationBar) {
     }
     visit(bar, hidden: false)
     r.record(key + ".labels", values.map { row in
-        row.filter { ["text", "size", "hidden", "centered", "clipped", "fitsMeasuredWidth"].contains($0.key) }
+        row.filter { ["text", "size", "hidden", "centered", "clipped", "fitsMeasuredWidth", "balancedMargins", "fitsFirstLineWidth", "fitsFirstLineHeight"].contains($0.key) }
     })
     if !values.isEmpty {
         r.record(key + ".layout", values.map { row in
-            row.filter { !["text", "size", "hidden", "centered", "clipped", "fitsMeasuredWidth"].contains($0.key) }
+            row.filter { !["text", "size", "hidden", "centered", "clipped", "fitsMeasuredWidth", "balancedMargins", "fitsFirstLineWidth", "fitsFirstLineHeight"].contains($0.key) }
         }, as: .geometry)
     }
 }
