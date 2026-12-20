@@ -301,3 +301,10 @@ in a structural snapshot. Its detailed observations are under `conformance/holdo
 
 Syntax parsing on Linux precedes the oracle. Compiler acceptance of the public APIs, the actual
 measurements, and the goldens remain to be established by the simulator.
+
+Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
+and display, and after a run-loop turn for each scale and image assignment. Q37 additionally
+has a shown-window probe for both initialization and assignment of an animated image, including
+the image identity, animation array identities, duration, running state and layer row immediately
+and after display and a run-loop turn. Both duration inputs use identical frames to avoid sampling
+an animation phase selected by elapsed time.

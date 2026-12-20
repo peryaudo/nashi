@@ -52,16 +52,24 @@ func probe_UIKit_UIImageView_ginkgo_hazel_thimble(_ r: Recorder) {
                 "opaque": l.isOpaque, "masks": l.masksToBounds, "redraw": l.needsDisplayOnBoundsChange,
                 "subviews": v.subviews.count, "sublayers": l.sublayers?.count ?? 0]
     }
+    func observe(_ key: String, _ v: UIImageView, _ image: UIImage) {
+        r.record(key, layerRow(v, image))
+        v.layoutIfNeeded()
+        v.layer.displayIfNeeded()
+        r.record(key + "_display", layerRow(v, image))
+        ProbeRunLoop.turn(1)
+        r.record(key + "_turn", layerRow(v, image))
+    }
     for kind in ["A","B"] {
         let image = bitmap(kind, scale: kind == "B" ? 2 : 1)
-        let v = UIImageView()
+        let v = UIImageView(frame: CGRect(x: 0, y: 0, width: 96, height: 80))
         v.contentScaleFactor = 3
         v.image = image
-        r.record(kind + "_before", layerRow(v,image))
+        observe(kind + "_before", v, image)
         v.contentScaleFactor = 2
-        r.record(kind + "_after", layerRow(v,image))
+        observe(kind + "_after", v, image)
         v.image = nil
         v.image = image
-        r.record(kind + "_reset", layerRow(v,image))
+        observe(kind + "_reset", v, image)
     }
 }
