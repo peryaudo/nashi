@@ -70,7 +70,7 @@ conversions of S21 and S23.
 
 Without `NASHI_SYSTEM_FONT_REGULAR` or `NASHI_SYSTEM_FONT_BOLD` an app ends at its first system font of that face. Nashi looks for no
 font of the host in their place (amendment of ADR-0261 in `DECISIONS.md`). The probe host and unit tests set the regular and bold paths.
-The comparison launcher `tools/app-scenario` needs the same setting in a separate harness item; until then its caller supplies these paths in the environment.
+The comparison launcher `tools/app-scenario` gets the same setting from `fix harness/app-scenario-fonts` in `BACKLOG.md`; until then its caller supplies these paths in the environment.
 
 ## Public judge results
 

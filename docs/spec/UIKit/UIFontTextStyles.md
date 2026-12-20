@@ -145,8 +145,8 @@ record of all seven metrics of a system font that is not the fallback of an unkn
 The target has no Apple font. These are choices of Nashi, not statements about Apple.
 
 - T1. Nashi names, finds and requires no font. The host's user gives the font files by a setting, one path for each face (T6).
-  The advances of the glyphs, the kerning and the shaping are those of the file given, unchanged. Tests, probes and the tools that
-  run apps for comparison give the regular and bold faces of Liberation Sans in `conformance/fonts/`, as the
+  The advances of the glyphs, the kerning and the shaping are those of the file given, unchanged. Unit tests and probe runs
+  give the regular and bold faces of Liberation Sans in `conformance/fonts/`, as the
   [trial](system-font-trial.md) settles; every statement below on widths, and every judge result, is of these files.
 - T2. The vertical metrics that `UIFont` reports for a system font are the observed ones, by the linear rule above, not those of
   the file given. The trial names this as what removes the height differences from layout. If S5 or S6 disproves the rule at a size
@@ -185,7 +185,8 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - T9. The sources of the backend under `Sources/ObjCRuntime` use no `NSLock`, `FileManager` or other Foundation-only API where the value types are built
   without Foundation, or lie outside that build.
 - T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`), for unit tests the test
-  itself. `nashi run` hands its own environment on to the app and adds no font. `tools/app-scenario` is to give it for its runs.
+  itself. `nashi run` hands its own environment on to the app and adds no font. The tools that run an app for comparison
+  (`tools/app-scenario` and its like) are outside this area; `fix harness/app-scenario-fonts` in `BACKLOG.md` makes them give it.
 
 ## How the probes are to record
 
