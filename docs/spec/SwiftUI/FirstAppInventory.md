@@ -85,7 +85,8 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/List` | `List`, `Section`, `ListStyle`, `GroupedListStyle` |
 | `SwiftUI/NavigationStack` | `NavigationStack`, `NavigationPath`, `NavigationLink`, the navigation view style, the toolbar types |
 | `SwiftUI/Searchable` | `SearchFieldPlacement` |
-| `SwiftUI/AppScene` | `App`, `Scene`, `SceneBuilder`, `WindowGroup`, `UIApplicationDelegateAdaptor` |
+| `SwiftUI/AppScene` | `App`, the conformance of `Never` to `Scene` |
+| `SwiftUI/<Type>`, one unlisted area per type ([AppScene](AppScene.md), "Which area the entries are under") | `Scene`, `SceneBuilder`, `WindowGroup`, `UIApplicationDelegateAdaptor` |
 | `SwiftUI/EnvironmentTypes` | `ColorScheme`, `LayoutDirection`, `ContentSizeCategory` |
 | `SwiftUI/Color` | `Color`, `ShapeStyle` |
 | `SwiftUI/Shapes` | `Shape`, `InsettableShape`, `RoundedRectangle`, `RoundedCornerStyle`, `Path`, `StrokeStyle`, `FillStyle`, `Animatable` |

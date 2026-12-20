@@ -6613,7 +6613,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/Scene",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Scene",
       "membersTranscribed": false
     },
@@ -6632,7 +6632,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/body-swift.associatedtype",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/Scene",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_Scene"
     },
     {
@@ -6650,7 +6650,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/body-swift.property",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/Scene",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_Scene"
     },
     {
@@ -6668,7 +6668,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenebuilder",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/SceneBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_SceneBuilder",
       "membersTranscribed": false
     },
@@ -6687,7 +6687,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenebuilder/buildblock(_:)",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/SceneBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_SceneBuilder_buildBlock_pack"
     },
     {
@@ -6705,7 +6705,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenebuilder/buildblock(_:)-6oxnt",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/SceneBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_SceneBuilder_buildBlock"
     },
     {
@@ -6723,7 +6723,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scenebuilder/buildexpression(_:)",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/SceneBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_SceneBuilder_buildExpression"
     },
     {
@@ -8211,7 +8211,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uiapplicationdelegateadaptor",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/UIApplicationDelegateAdaptor",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_UIApplicationDelegateAdaptor",
       "membersTranscribed": false
     },
@@ -8228,7 +8228,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uiapplicationdelegateadaptor",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/UIApplicationDelegateAdaptor",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_UIApplicationDelegateAdaptor"
     },
     {
@@ -8244,7 +8244,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uiapplicationdelegateadaptor",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/UIApplicationDelegateAdaptor",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_UIApplicationDelegateAdaptor"
     },
     {
@@ -8260,7 +8260,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uiapplicationdelegateadaptor",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/UIApplicationDelegateAdaptor",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_UIApplicationDelegateAdaptor"
     },
     {
@@ -8276,7 +8276,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uiapplicationdelegateadaptor/init(_:)-59sfu",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/UIApplicationDelegateAdaptor",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_UIApplicationDelegateAdaptor_init"
     },
     {
@@ -8292,7 +8292,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uiapplicationdelegateadaptor/wrappedvalue",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/UIApplicationDelegateAdaptor",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_UIApplicationDelegateAdaptor_wrappedValue"
     },
     {
@@ -9647,7 +9647,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/windowgroup",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/WindowGroup",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_WindowGroup",
       "membersTranscribed": false
     },
@@ -9666,7 +9666,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/windowgroup",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/WindowGroup",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_WindowGroup"
     },
     {
@@ -9693,7 +9693,7 @@
         "watchOS": "11.0"
       },
       "url": "https://developer.apple.com/documentation/swiftui/windowgroup/init(content:)",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/WindowGroup",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_WindowGroup_init_content"
     },
     {
@@ -9712,7 +9712,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/windowgroup/init(makecontent:)",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/WindowGroup",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_WindowGroup_init"
     },
     {
@@ -11223,7 +11223,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/scene/body-swift.property",
-      "area": "SwiftUI/AppScene",
+      "area": "SwiftUI/WindowGroup",
       "compileProbe": "SwiftUI/WitnessInventory/compile_WindowGroup_body",
       "note": "The member has no page under WindowGroup; the page is that of the Scene requirement. Availability is that of the entry WindowGroup:Scene."
     },
