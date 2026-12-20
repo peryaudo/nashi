@@ -107,10 +107,27 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
 
 
 
+private struct Root: View {
+    let journal: Journal
+    @State private var value = 0.25
+    var body: some View {
+        journal.counts["owner", default: 0] += 1
+        journal.model = String(value)
+        let binding = Binding<Double>(get: { value }, set: { next in
+            journal.writes.append(String(next))
+            value = next
+        })
+        return VStack {
+            Slider(value: .constant(value), in: 0...1).measured("continuous")
+            Slider(value: binding, in: 0...1, step: 0.25).measured("stepped")
+        }.frame(width: 240).onAppear {
+            journal.advance = { _ in value = 0.375 }
+        }
+    }
+}
+
 @MainActor
 func probe_SwiftUI_FormControls_slider_step_layout(_ r: Recorder) {
-    observe(r, VStack {
-        Slider(value: Binding<Double>.constant(0.375), in: 0...1).measured("continuous")
-        Slider(value: Binding<Double>.constant(0.375), in: 0...1, step: 0.25).measured("stepped")
-    }.frame(width: 240), values: true)
+    let journal = Journal()
+    observe(r, Root(journal: journal), journal: journal, steps: 1, values: true)
 }
