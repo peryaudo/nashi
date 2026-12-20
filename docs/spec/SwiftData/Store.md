@@ -579,7 +579,9 @@ The additional review cases have oracle goldens:
   name reverts to the stale original. When the attribute change saves last,
   the updated name remains and the relationship change persists. Committing
   an unchanged relationship therefore retains the current stored membership,
-  refreshing the saving instance, whereas attributes save the held snapshot.
+  refreshing the saving instance, and a model marked changed saves its held
+  attribute snapshot. The later sequential required-child case distinguishes
+  an inverse-only update, which refreshes the held attributes as well.
 
 The exact generated saved and temporary URI contents remain unprobed.
 The factory representation is now established for the fixed input by
@@ -949,7 +951,14 @@ through a required initializer without refetching the parent. It records the
 held name, change flags and membership before insertion, before save and after
 save, the save outcome, and the stored name, membership, parent identifier
 and child inverse in a fresh context. There are no competing pending edits.
-The oracle answer is pending.
+The `context_sequential_required_child_parent_name` golden records that the
+held name remains original before save, the parent has no changes and is not
+listed among changed models. The save succeeds, refreshes the held name to
+the second context's updated value, and retains the inserted child and its
+parent identity. A fresh context observes the updated name and the new
+membership, including the child's required inverse. An inverse-only update
+therefore retains the saved attributes and refreshes the held parent, while
+a model marked changed saves its held attribute snapshot.
 
 ## Cross-context competing to-one edits
 

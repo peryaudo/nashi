@@ -469,10 +469,10 @@ public class ModelContext: Equatable {
     private func stage(_ model: any PersistentModel) throws {
         let state = model.memory
         if let previous = container.record(for: state.identifier) {
-            // Attributes save the held snapshot, whereas untouched relationships
-            // retain their current committed values.
+            // A changed model saves its held attributes. An inverse-only update
+            // refreshes them from the store along with untouched relationships.
             for (key, value) in resolvedValues(previous, excluding: state.changedKeys) where
-                destination(Swift.type(of: key).valueType) != nil && !state.changedKeys.contains(key) {
+                !state.changedKeys.contains(key) && (!state.dirty || destination(Swift.type(of: key).valueType) != nil) {
                 state.values[key] = value
             }
             try discardMissingMergeReferences(of: model)
