@@ -1,0 +1,30 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_range_nan_maximum",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.254902, 0.039216, 1.0],
+        [0.25098, 0.254902, 0.039216, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ae70039de2e0a053f7fc343a4a43a267cffa85dd8a354a56dcd35d83ed32381"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_little_endian_first_blue",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.4, 1.0],
+        [0.156863, 0.392157, 0.705882, 1.0],
+        [0.156863, 0.705882, 0.392157, 1.0],
+        [0.156863, 0.705882, 0.862745, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e69ab87503b63a9958a34de7d30262290e971214b80a9fddcc1b6434b123fb0"
+}

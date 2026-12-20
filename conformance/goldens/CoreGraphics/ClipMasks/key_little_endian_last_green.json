@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_little_endian_last_green",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.392157, 0.156863, 0.705882, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.156863, 0.705882, 0.392157, 1.0],
+        [0.156863, 0.705882, 0.862745, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f79f67313d37169f8e2aedb19d22ac414af44da51408fdc4190106fdd6e28e12"
+}

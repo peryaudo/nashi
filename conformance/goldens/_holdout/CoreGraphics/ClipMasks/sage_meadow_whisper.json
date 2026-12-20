@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/sage_meadow_whisper",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.392157, 0.156863, 0.705882, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.156863, 0.705882, 0.392157, 1.0],
+        [0.156863, 0.705882, 0.862745, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e58f59b1a1f63309c3222d352074fb75fc0de6c341b3b7a1c579013918592c5"
+}

@@ -1,0 +1,30 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_range_negative_infinity_minimum",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.752941, 0.254902, 0.039216, 1.0],
+        [1.0, 0.254902, 0.039216, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98c66f192b0e0294a35d8c61a6b2376b97cbf4c2d10077b45d891be4c242172f"
+}
