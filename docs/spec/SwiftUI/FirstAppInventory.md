@@ -655,6 +655,14 @@ records `true` in `navigation_path_is_empty_initial` and `false` in
 `navigation_path_is_empty_after_append` (appending the integer 7). The target
 stores appended hashable values and reports whether its storage is empty.
 
-Not probed: emptiness after appending a non-Codable Hashable value and after
-mutating a copy of a path; equality of two paths containing the same or different
-values. Equality remains unimplemented.
+Two additional public value probes exercise the documented append overloads
+([Hashable](https://developer.apple.com/documentation/swiftui/navigationpath/append(_:)-64o0f),
+[Codable and Hashable](https://developer.apple.com/documentation/swiftui/navigationpath/append(_:))).
+`navigation_path_is_empty_after_hashable_append` records `isEmpty` after
+appending a custom `Hashable` struct without `Codable` conformance.
+`navigation_path_is_empty_after_copy_append` records `originalIsEmpty` and
+`copyIsEmpty` after appending an integer to a copy of an initially empty path.
+The oracle results for these two probes are pending.
+
+Not probed: equality of two paths containing the same or different values.
+Equality remains unimplemented.
