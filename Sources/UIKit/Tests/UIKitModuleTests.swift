@@ -304,7 +304,14 @@ final class UIKitImportTests: XCTestCase {
 
             let _: PersistentIdentifier.Type = DBModel.Country.ID.self
             let country = requireModel(DBModel.Country(code: "FR"))
-            if CommandLine.arguments.contains("identity") { _ = identity(country) }
+            if CommandLine.arguments.contains("identity") {
+                let identifier = identity(country)
+                precondition(identifier == country.persistentModelID)
+                precondition(identifier == identity(country))
+                let other = requireModel(DBModel.Country(code: "DE"))
+                precondition(identifier != identity(other))
+                print("identity verified")
+            }
             let region = requireModel(DBModel.Region(name: "Europe"))
             let language = requireModel(DBModel.Language(code: "fr"))
             country.regions.append(region)
@@ -344,8 +351,10 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertEqual(ran.errors, "")
 
         let identity = try execute([compiled.program.path, "identity"])
-        XCTAssertNotEqual(identity.status, 0, identity.everything)
-        XCTAssertTrue(identity.errors.contains("nashi: unimplemented API reached: PersistentModel.id (declared at "), identity.everything)
+        XCTAssertEqual(identity.status, 0, identity.everything)
+        XCTAssertFalse(identity.signalled)
+        XCTAssertEqual(identity.output, "identity verified\nmacros expanded\n")
+        XCTAssertEqual(identity.errors, "")
     }
 
     func testUIKitReexportsQuartzCoreAndFoundation() throws {
