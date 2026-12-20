@@ -52,6 +52,13 @@ class ScenarioTests(unittest.TestCase):
                   "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [],
                   "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
 
+        # ProbeKit's schema writes non-finite floating-point values as these exact strings.
+        child = snapshot_node("<private>", [])
+        child["layer"]["transform"][:3] = ["NaN", "+Infinity", "-Infinity"]
+        child["layer"]["cornerRadius"] = "NaN"
+        child["rootFrame"][0] = "+Infinity"
+        report["steps"][0]["tree"]["children"].append(child)
+
         def snapshot(run, worktree, archive_path, synced):
             with tarfile.open(archive_path, "w") as archive:
                 archive.add(ROOT / path, arcname=path)
@@ -63,6 +70,16 @@ class ScenarioTests(unittest.TestCase):
             remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
             self.assertEqual(daemon.job_app_scenario(job), report)
             self.assertTrue(remote.call_args.args[0].endswith("--app clean-architecture-swiftui --steps 1"))
+            for invalid in (None, True, "Infinity", "nan", "0", {}, 1e309):
+                with self.subTest(invalid=invalid):
+                    child["layer"]["transform"][0] = invalid
+                    # A JSON exponent which overflows float must still fail validation.
+                    encoded = json.dumps(report).replace("[Infinity,", "[1e309,")
+                    remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, encoded.encode(), "")]
+                    rejected = daemon.job_app_scenario(job)
+                    self.assertEqual(rejected["exit"], 4)
+                    self.assertIn("step launch.tree.children[0].layer.transform", rejected["error"])
+            child["layer"]["transform"][0] = "NaN"
             report["steps"].append({"id": "search", "tree": snapshot_node("UIWindow", [])})
             remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
             self.assertIn("wrong inputs or steps", daemon.job_app_scenario(job)["error"])

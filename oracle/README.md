@@ -91,7 +91,9 @@ When the app-tree runner, request, capture sources, pinned environment, ProbeKit
 app fixture change, `make check` also runs `python3 harness/tests/test_oracle_app_tree.py --live`.
 It builds the minimal app fixture with a window and view and asserts the returned tree's class,
 color and geometry. As in probe snapshots, the class list controls which class names are recorded,
-including the window's class.
+including the window's class. The daemon accepts the ProbeKit numeric strings
+`"NaN"`, `"+Infinity"` and `"-Infinity"` in snapshot numeric fields, as defined
+in `conformance/ProbeKit/README.md`, "Snapshot node".
 
 The live judge uses `oracle-request --kind app-tree --checkout-daemon --app-source <file>`.
 When the daemon script differs from main's, this verification mode passes the same app-tree job

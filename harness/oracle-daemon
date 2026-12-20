@@ -1060,9 +1060,11 @@ def job_app_tree(job):
         return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
 
 
-def check_app_node(node):
+def check_app_node(node, path="tree"):
     def number(value):
-        return type(value) is int or (type(value) is float and math.isfinite(value))
+        # ProbeKit encodes non-finite floating-point values as strings (ProbeKit/README.md).
+        return (type(value) is int or (type(value) is float and math.isfinite(value))
+                or (type(value) is str and value in ("NaN", "+Infinity", "-Infinity")))
 
     def vector(value, size):
         return isinstance(value, list) and len(value) == size and all(number(item) for item in value)
@@ -1074,13 +1076,19 @@ def check_app_node(node):
             or not isinstance(node.get("children"), list) or type(node.get("isHidden")) is not bool
             or not number(node.get("alpha")) or not all(vector(node.get(key), 4) for key in ("frame", "bounds", "rootFrame"))
             or not all(key in node and color(node[key]) for key in ("backgroundColor", "tintColor"))):
-        raise ValueError("the app-tree report contains an invalid snapshot node")
+        raise ValueError("the app-tree report contains an invalid snapshot node at " + path)
     layer = node.get("layer")
-    if (not isinstance(layer, dict) or not vector(layer.get("position"), 2) or not vector(layer.get("bounds"), 4)
-            or not vector(layer.get("transform"), 16) or not number(layer.get("cornerRadius")) or not number(layer.get("opacity"))):
-        raise ValueError("the app-tree report contains an invalid snapshot layer")
-    for child in node["children"]:
-        check_app_node(child)
+    if not isinstance(layer, dict):
+        raise ValueError("the app-tree report contains an invalid snapshot layer at " + path)
+    for field, size in (("position", 2), ("bounds", 4), ("transform", 16),
+                        ("cornerRadius", None), ("opacity", None)):
+        value = layer.get(field)
+        valid = number(value) if size is None else vector(value, size)
+        if not valid:
+            raise ValueError("the app-tree report contains an invalid snapshot layer at "
+                             + path + ".layer." + field)
+    for index, child in enumerate(node["children"]):
+        check_app_node(child, "%s.children[%d]" % (path, index))
 
 
 def job_app_scenario(job):
@@ -1138,7 +1146,7 @@ def job_app_scenario(job):
                         or [step["id"] for step in report["steps"]] != [step["id"] for step in selected]):
                     raise ValueError("scenario report has the wrong inputs or steps")
                 for step in report["steps"]:
-                    check_app_node(step.get("tree"))
+                    check_app_node(step.get("tree"), "step " + step["id"] + ".tree")
                 unmatched = report.get("unmatched_requests")
                 if (not isinstance(unmatched, list) or any(
                         not isinstance(request, dict) or set(request) != {"method", "url"}
