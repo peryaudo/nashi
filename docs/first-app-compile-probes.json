@@ -107,6 +107,7 @@
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_Spacer_init", "reference": "Spacer.init()", "symbol": "Spacer.init()"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_Spacer_init_minLength", "reference": "Spacer.init(minLength:)", "symbol": "Spacer.init(minLength:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_StackNavigationViewStyle_init", "reference": "StackNavigationViewStyle.init()", "symbol": "StackNavigationViewStyle.init()"},
+    {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_State_init_initialValue", "reference": "State.init(initialValue:)", "symbol": "State.init(initialValue:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_StrokeStyle_init_lineWidth", "reference": "StrokeStyle.init(lineWidth:)", "symbol": "StrokeStyle.init(lineWidth:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_TextAlignment_center", "reference": ".center", "symbol": "TextAlignment.center"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_Text_init", "reference": "Text.init(_:)", "symbol": "Text.init(_:)"},

@@ -159,8 +159,8 @@ The three assignments to `_countriesState`, `_details` and `_image` in the app
 refer to backing storage of properties with the written `@State` attribute.
 The `State` type witness establishes the SwiftUI type candidate, so the report
 attributes the three implicit `init(initialValue:)` calls to that type and omits
-the app-specific storage names. The initializer itself still needs a typed compile
-witness.
+the app-specific storage names. The oracle golden for `SwiftUI/FirstAppInventory/compile_ownership_member_State_init_initialValue`
+records successful compilation of `SwiftUI.State<Int>(initialValue: 1)`.
 The documented single `withAllowedCharacters:` parameter of
 `addingPercentEncoding` supplies `CharacterSet` for `.urlQueryAllowed`.
 The `SwiftData/FirstAppInventory/compile_ownership_macro_Attribute` source explicitly
@@ -194,7 +194,7 @@ or receiver returned false. See `docs/spec/Foundation/String.md`.
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/173 PASS` for SwiftUI, `0/24 PASS`
+The filtered Linux conform judges reported `0/174 PASS` for SwiftUI (including the State initializer witness), `0/24 PASS`
 for SwiftData, `0/18 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
