@@ -186,6 +186,32 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual(seen.read_text().splitlines(), [f"NASHI_SYSTEM_FONT_BOLD={fonts[0]}",
                                                              f"NASHI_SYSTEM_FONT_REGULAR={fonts[1]}"])
 
+    def test_a_failed_replay_prints_the_end_of_what_the_app_wrote(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory() as scratch:
+            app = Path(scratch, "app")
+            (app / "src").mkdir(parents=True)
+            shutil.copytree(ROOT / "apps/clean-architecture-swiftui/fixtures", app / "fixtures")
+            for name in ("scenario.json", "recorded-trees.json"):
+                shutil.copy2(ROOT / "apps/clean-architecture-swiftui" / name, app)
+            nashi = Path(scratch, "nashi")
+            for life in ("exit 1", "sleep 30"):
+                nashi.write_text(f"""#!/bin/sh
+if [ $1 = tree ]; then exit 1; fi
+if [ $1 = run ]; then
+  id={'a' * 32}; mkdir -p .nashi/sessions/$id
+  head -c 9000 /dev/zero | tr '\\0' x > .nashi/sessions/$id/output.log
+  echo "unimplemented API reached: M.f()" >> .nashi/sessions/$id/output.log
+  (sleep 0.2; {life}) >/dev/null 2>&1 & echo $! > .nashi/sessions/$id/pid
+  echo "{{\\"session\\": \\"$id\\"}}"
+fi
+""")
+                nashi.chmod(0o755)
+                with self.subTest(life=life), redirect_stderr(io.StringIO()) as error, self.assertRaisesRegex(ValueError, "launch: nashi tree failed"):
+                    runner["replay"](app, 0, nashi=nashi)
+                self.assertTrue(error.getvalue().endswith("xunimplemented API reached: M.f()\n"), error.getvalue()[-200:])
+                self.assertLess(len(error.getvalue()), 4200)
+
     def test_committed_recording_is_accepted_for_launch_replay(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
         app = ROOT / first_app_trees.APP

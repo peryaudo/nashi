@@ -221,6 +221,17 @@ def run_environment(pin):
     return env
 
 
+def app_output(path, limit=4000):
+    """Prints the end of what the app wrote, which names the API it stopped at (nashiUnimplemented)."""
+    try:
+        with open(path, "rb") as log:
+            log.seek(max(0, os.fstat(log.fileno()).st_size - limit))
+            text = log.read().decode("utf-8", "replace").strip()
+    except OSError as error:
+        text = f"cannot be read ({error.strerror})"
+    print("app-scenario: the app's output ends with:\n" + (text or "(nothing)"), file=sys.stderr)
+
+
 def replay(app, limit, *, nashi=ROOT / "nashi"):
     manifest, data = app_scenario.manifest(directory(app))
     count = len(manifest["steps"]) if limit is None else limit + 1
@@ -247,14 +258,20 @@ def replay(app, limit, *, nashi=ROOT / "nashi"):
         session = json.loads(command("run", source, "--fixtures", app / "fixtures", *launch_args, "--json"))["session"]
         if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
             raise ValueError("invalid nashi session ID")
-        pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+        running = Path(scratch) / ".nashi/sessions" / session
+        pid = int((running / "pid").read_text())
         try:
             pidfd = os.pidfd_open(pid)
         except ProcessLookupError as error:
+            app_output(running / "output.log")
             raise ValueError("scenario app exited before replay") from error
+        status = 1
         try:
-            return replay_steps(command, manifest["steps"][:count], steps)
+            status = replay_steps(command, manifest["steps"][:count], steps)
+            return status
         finally:
+            if status:
+                app_output(running / "output.log")
             try:
                 signal.pidfd_send_signal(pidfd, signal.SIGTERM)
                 poller = select.poll()
