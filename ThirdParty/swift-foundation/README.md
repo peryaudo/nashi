@@ -1051,7 +1051,7 @@ Files added: `Sources/Foundation/PredicateLocalizedString.swift`.
 
 ### `predicate-framework-macro-host`
 
-Take the three Swift sources of `Sources/FoundationMacros` from the pinned
+Take the Swift sources listed below from `Sources/FoundationMacros` at the pinned
 commit and build the shared library for the compilation host with
 `FOUNDATION_FRAMEWORK` and `FOUNDATION_MACROS_LIBRARY`. The framework configuration
 permits localizedStandardContains in predicate closures and names Foundation in
