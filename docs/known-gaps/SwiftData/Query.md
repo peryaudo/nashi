@@ -34,3 +34,10 @@ most the probes of the first review round, which may fail on the target with the
 ## Open points
 
 The points in the memo under "Not probed" remain open. `unordered_results` and `remote_delete` are quarantined and have no oracle golden, so their oracle answers are unavailable.
+
+## Public probe results on the target
+
+The area conformance run reported 47 passes, one failure and two quarantined probes.
+
+- `actor_insert`: the oracle records three cumulative body evaluations and `[[], ["actor"], ["actor"]]` immediately after the awaited writer finishes. The target records one evaluation and `[[]]` at that point. After subsequent run-loop turns the target records the same three evaluations and values as the oracle, with the actor reporting successful completion on both. Delivery of the background save to the hosting view is later on the target.
+- `remote_delete` and `unordered_results`: quarantined, with no oracle golden or judged target comparison.
