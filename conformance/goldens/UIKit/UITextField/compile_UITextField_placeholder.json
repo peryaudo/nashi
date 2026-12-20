@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UITextField/compile_UITextField_placeholder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1627797549f50804be366c88ee7b01c61e2d13dfb5d3745fa337b9f50c0f30d"
+}
