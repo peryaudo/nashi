@@ -47,8 +47,9 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - A7. Hiding and showing the window sends no callback (`hide_show_window`).
 - A8. Replacing a visible root: old `viewWillDisappear` > new from loading to its layout callbacks > old `viewDidDisappear` > new
   `viewDidAppear`. Setting nil then gives `viewWillDisappear`, `viewDidDisappear` (`root_replacement`).
-- A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`). Its log starts
-  after the container's own appearance, so what the child hears then is not recorded.
+- A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`).
+  `forwarding_disabled_initial` records no automatic callbacks during the container's appearance, and records
+  `willAppear`, `isAppearing`, `didAppear` in the subsequent manual transition.
 - A11. Outside a window, begin(true) loads the view and sends `viewWillAppear`; end sends `viewIsAppearing` and `viewDidAppear`.
   begin(false) sends `viewWillDisappear`, end sends `viewDidDisappear` (`manual_transition`).
 - A12. begin(true) twice with two ends gives one appearance (`nested_transition_repeat`). begin(true), begin(false), end gives
@@ -110,14 +111,17 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   (`presented_safe_area`).
 - I2. Window (0, 100, 300, 600): root top 62, window all 0 (`window_below_top`). Window (0, 0, 300, 500): top 62, bottom 0 for both
   (`window_above_bottom`). Window (30, 140, 150, 200): all 0 for both, and no safe-area callback (`window_middle`).
+  Moving the first window to x 40, then narrowing it to 150, preserves root top 62 and zero window insets (`window_horizontal_overlap`).
 - I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window they are zero, also with
   additional insets (`unattached_safe_area`).
 - I4. Additional insets are added edge by edge, at once in the setter, and the sum can be negative (`additional_before_show`,
   `additional_after_show`, `additional_negative`).
+  The sum may also exceed the root's dimensions: `additional_exceeds_dimensions` records (946, 422, 938, 442) immediately and after layout.
 - I5. First appearance: one `viewSafeAreaInsetsDidChange()`, between `viewWillAppear` and `viewIsAppearing`, followed by the root
   view's `safeAreaInsetsDidChange()`. A setter that changes the value gives the same pair (`safe_area_callback_order`).
 - I6. A subview that fills the root has the root's insets. One wholly inside has 0. One from y 20 has top 42. One that begins 30 above the
   root has top 62, not 92: the superview's inset is the limit. A frame change shows at once (`subview_safe_area`).
+  A zero-height controller view at the root's origin has top 62 (`uncontained_view`).
 - I7. A child over the lower half has bottom 34. Container's and child's additional insets both count: (10, 20, 30, 40) and
   (5, 6, 7, 8) give the child (5, 26, 71, 48) (`child_safe_area`).
 - I8. The numbers for a rotated view and a shifted bounds origin are in `transformed_safe_area`.
@@ -435,17 +439,10 @@ The presenting controller A is the root of a visible key window of the screen's 
 
 - The root controller's top inset can differ from its window's inset
   (`window_below_top` records 62 and 0 respectively).
-  The new public probe `window_horizontal_overlap` varies x origin and width
-  independently of y origin and height. It and the matching holdout coverage
-  await oracle answers.
-- Additional safe-area insets containing NaN or infinity, and insets
-  larger than the root view's dimensions. The new public probe
-  `additional_exceeds_dimensions` records the finite oversized case and awaits
-  the oracle. NaN and infinity still need separate observations.
+  Varying x and width at fixed y and height does not change this result (`window_horizontal_overlap`).
+  The vertical rule remains unsettled: vary y and height independently, holding x and width fixed, and record both root and window insets.
+- Additional safe-area insets containing NaN or infinity still need observations.
 
-- The child's callbacks while a container with forwarding off appears (A10).
-  The new public probe `forwarding_disabled_initial` records the automatic
-  callbacks and the explicit transition separately and awaits the oracle.
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
 - The end of an animated `dismiss` called directly after an animated `present`: the fixed 0.7 seconds of

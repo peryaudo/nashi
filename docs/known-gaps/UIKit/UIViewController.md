@@ -93,9 +93,22 @@ The compile probes waiting for these types are named below (the
   `conforms_UIResponderStandardEditActions`, `conforms_UIStateRestoring`,
   `conforms_UITraitChangeObservable`, `conforms_UITraitEnvironment`,
   `conforms_UIUserActivityRestoring`.
-- All member probes of the absent nested types `Transition`, `ViewLoading`
-  and `ShowDetailTargetDidChangeMessage`, and their type and conformance
-  probes (including the nested zoom option and provider context types).
+- Nested types: `ShowDetailTargetDidChangeMessage_conforms_NotificationCenter_MainActorMessage`,
+  `ShowDetailTargetDidChangeMessage_init_viewController`, `ShowDetailTargetDidChangeMessage_viewController`,
+  `Transition_ZoomOptions_AlignmentRectContext_sourceView`, `Transition_ZoomOptions_AlignmentRectContext_zoomedViewController`,
+  `Transition_ZoomOptions_InteractionContext_location`, `Transition_ZoomOptions_InteractionContext_velocity`,
+  `Transition_ZoomOptions_InteractionContext_willBegin`, `Transition_ZoomOptions_alignmentRectProvider`,
+  `Transition_ZoomOptions_conforms_NSCopying`, `Transition_ZoomOptions_dimmingColor`,
+  `Transition_ZoomOptions_dimmingVisualEffect`, `Transition_ZoomOptions_interactiveDismissShouldBegin`,
+  `Transition_ZoomSourceViewProviderContext_sourceViewController`, `Transition_ZoomSourceViewProviderContext_zoomedViewController`,
+  `Transition_coverVertical`, `Transition_crossDissolve`, `Transition_flipHorizontal`,
+  `Transition_partialCurl`, `Transition_zoom_options_sourceBarButtonItemProvider`,
+  `Transition_zoom_options_sourceViewProvider`, `ViewLoading_init`, `ViewLoading_init_wrappedValue`.
+- The `compile_conformances_UIViewController_` and `compile_type_UIViewController_`
+  prefixes both apply to these missing types: `ShowDetailTargetDidChangeMessage`,
+  `Transition`, `Transition_ZoomOptions`, `Transition_ZoomOptions_AlignmentRectContext`,
+  `Transition_ZoomOptions_InteractionContext`, `Transition_ZoomSourceViewProviderContext`.
+  `compile_type_UIViewController_ViewLoading` also waits for its type.
 
 ## Entries without a compile probe
 
@@ -109,13 +122,23 @@ The compile probes waiting for these types are named below (the
 
 - The raw values of `UIModalPresentationStyle` and the encoded form of `UIEdgeInsets` are on no page read. The public oracle answers are in the memo (P1, E3).
 
-## Unresolved target diagnostics
+## Target diagnostics
 
-- `add_child_order`, `style_raw_domain` and `edge_codable` gave a build error with no located compiler error while
-  `UIEdgeInsets` and `UIModalPresentationStyle` were not `@frozen` (ADR-0262, second amendment). Both are now; the judge has not run since.
-- `edge_values`: the isolated run crashes in ProbeKit while recording
-  the `values` array of CGFloat values. The probe now records those same
-  components as Double values, awaiting the oracle and target judges.
-- The area run reached the judge's 200-build limit with 110 of 281
-  probes classified as not compiling. The judge did not print their
-  individual names, so the remaining failures have not been classified.
+- After freezing `UIEdgeInsets` and `UIModalPresentationStyle`, `add_child_order`,
+  `style_raw_domain`, `edge_codable`, `edge_values` and `compile_immutable_values`
+  pass. The full area run builds in two attempts and reports 88 compile failures,
+  all in the groups of missing types listed above. The final public judge reported
+  176/285 passing, with 109 failures consisting of those compile failures and
+  the 21 behavioral diagnostics below.
+- These behavioral probes crashed in the recorder while passing CGFloat arrays:
+  `additional_after_show`, `additional_before_show`, `additional_negative`,
+  `child_resize`, `child_safe_area`, `edge_mutation`, `hidden_safe_area`,
+  `hierarchy_fullScreen`, `hierarchy_overFullScreen`, `presented_safe_area`,
+  `root_safe_area`, `safe_area_callback_order`, `sheet_structure`,
+  `subview_safe_area`, `transformed_safe_area`, `unattached_safe_area`,
+  `window_above_bottom`, `window_below_top`, and `window_middle`.
+  The values need recording as Double components, as in `edge_values`.
+- `present_then_dismiss_animated` records a partially completed dismissal on the
+  oracle, while the target completes the transition at once on the virtual clock.
+- `window_horizontal_overlap` exposes an unsettled vertical rule for the root's
+  top inset. See the memo under Not probed.

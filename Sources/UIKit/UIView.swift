@@ -36,6 +36,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var cachedSubviews: [UIView]?
     private weak var attachedWindow: UIWindow?
     private var hasAttachedWindow = false
+    internal var enclosingController: UIViewController? {
+        owningController ?? superview?.enclosingController
+    }
     private var establishedSafeAreaInsets: UIEdgeInsets = .zero
     private var geometricSafeAreaInsets: UIEdgeInsets = .zero
     private struct ScrollInsetGeometry: Equatable {
@@ -478,8 +481,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     internal func setSafeArea(_ insets: UIEdgeInsets) {
         guard insets != establishedSafeAreaInsets else { return }
         establishedSafeAreaInsets = insets
-        safeAreaInsetsDidChange()
         owningController?.viewSafeAreaInsetsDidChange()
+        safeAreaInsetsDidChange()
     }
     private func applyControllerSafeAreaInsets() -> Bool {
         let previous = establishedSafeAreaInsets
@@ -489,21 +492,17 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let safe = parent.safeAreaInsets
             let base = parent.geometricSafeAreaInsets
             let rect = convert(bounds, to: parent)
-            func projected(_ inset: CGFloat, distance: CGFloat, length: CGFloat) -> CGFloat {
-                max(0, min(inset, length, inset - distance))
+            func projected(_ inset: CGFloat, distance: CGFloat) -> CGFloat {
+                max(0, min(inset, inset - distance))
             }
             let top = rect.minY - parent.bounds.minY
             let left = rect.minX - parent.bounds.minX
             let bottom = parent.bounds.maxY - rect.maxY
             let right = parent.bounds.maxX - rect.maxX
-            insets.top += projected(safe.top, distance: top, length: bounds.height)
-                - projected(base.top, distance: top, length: bounds.height)
-            insets.left += projected(safe.left, distance: left, length: bounds.width)
-                - projected(base.left, distance: left, length: bounds.width)
-            insets.bottom += projected(safe.bottom, distance: bottom, length: bounds.height)
-                - projected(base.bottom, distance: bottom, length: bounds.height)
-            insets.right += projected(safe.right, distance: right, length: bounds.width)
-                - projected(base.right, distance: right, length: bounds.width)
+            insets.top += projected(safe.top, distance: top) - projected(base.top, distance: top)
+            insets.left += projected(safe.left, distance: left) - projected(base.left, distance: left)
+            insets.bottom += projected(safe.bottom, distance: bottom) - projected(base.bottom, distance: bottom)
+            insets.right += projected(safe.right, distance: right) - projected(base.right, distance: right)
         }
         if let extra = owningController?.additionalSafeAreaInsets {
             insets.top += extra.top
@@ -1022,7 +1021,12 @@ open class UIWindow: UIView {
     }
     open override func layoutSubviews() {
         super.layoutSubviews()
+        let resizedController = presentedController.flatMap { controller in
+            controller.appeared && controller.viewIfLoaded?.frame.size != bounds.size ? controller : nil
+        }
+        resizedController?.viewWillLayoutSubviews()
         resizeRoot()
+        resizedController?.viewDidLayoutSubviews()
     }
 }
 
