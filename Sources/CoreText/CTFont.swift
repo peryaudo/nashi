@@ -7,21 +7,24 @@ internal import NashiFontBackend
 
 public class CTFont: Hashable {
     internal let face: FontFace
+    internal let isSystem: Bool
     internal let size: CGFloat
     internal let matrix: CGAffineTransform
     internal var scale: CGFloat { size / CGFloat(face.units) }
 
-    internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform) {
+    internal init(face: FontFace, size: CGFloat, matrix: CGAffineTransform, isSystem: Bool = false) {
         self.face = face
+        self.isSystem = isSystem
         self.size = size
         self.matrix = matrix
     }
 
     public static func == (lhs: CTFont, rhs: CTFont) -> Bool {
-        lhs.face.postScript == rhs.face.postScript && lhs.size == rhs.size && lhs.matrix == rhs.matrix
+        lhs.isSystem == rhs.isSystem && lhs.face.postScript == rhs.face.postScript && lhs.size == rhs.size && lhs.matrix == rhs.matrix
     }
 
     public func hash(into hasher: inout Hasher) {
+        hasher.combine(isSystem)
         hasher.combine(face.postScript)
         hasher.combine(size)
     }
@@ -38,7 +41,9 @@ public func CTFontCreateWithName(
     precondition(size.isFinite && size >= 0)
     let transform = matrix?.pointee ?? .identity
     guard transform == .identity else { nashiUnimplemented("CTFontCreateWithName(_:_:_:)") }
-    return CTFont(face: FontRegistry.shared.match(name), size: size == 0 ? 12 : size, matrix: transform)
+    let face = FontRegistry.shared.lookup(name)
+    return CTFont(face: face ?? SystemFontFaces.regular, size: size == 0 ? 12 : size,
+                  matrix: transform, isSystem: face == nil)
 }
 
 public func CTFontGetSize(_ font: CTFont) -> CGFloat { font.size }
@@ -58,6 +63,6 @@ public func CTFontGetCapHeight(_ font: CTFont) -> CGFloat {
 public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
     font.face.xHeight * font.scale
 }
-public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.face.postScript }
-public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.face.family }
+public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont-Regular" : font.face.postScript }
+public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.isSystem ? "NashiSystemFont" : font.face.family }
 public let kCTFontAttributeName: CFString = "NSFont"

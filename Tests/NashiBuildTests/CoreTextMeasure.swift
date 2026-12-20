@@ -3,6 +3,7 @@
 import CoreText
 import CoreGraphics
 import Foundation
+import UIKit
 
 // Expectations come from Liberation Sans design units and assumptions A1-A4
 // in docs/spec/CoreText/LineMeasure.md. This is a target-only test.
@@ -13,6 +14,12 @@ func testMeasurement() {
     precondition(scopes.map { $0.rawValue } == [0, 1, 2, 2])
     precondition(scopes.allSatisfy { CTFontManagerScope(rawValue: $0.rawValue)?.hashValue == $0.hashValue })
     precondition(CommandLine.arguments.count == 3)
+    let fallback = CTFontCreateWithName("MissingFont", 17, nil)
+    precondition(CTFontCopyPostScriptName(fallback) == "NashiSystemFont-Regular")
+    precondition(CTFontCopyFamilyName(fallback) == "NashiSystemFont")
+    precondition(UIFont(name: "LiberationSans", size: 17) == nil)
+    precondition(UIFont.systemFont(ofSize: 17).pointSize == 17)
+    precondition(UIFont.boldSystemFont(ofSize: 17).pointSize == 17)
     var sourceDirectory = URL(fileURLWithPath: #filePath)
     for _ in 0..<3 { sourceDirectory.deleteLastPathComponent() }
     let bundledFont = sourceDirectory.appendingPathComponent("conformance/fonts/BIZUDGothic-Regular.ttf")
@@ -153,7 +160,16 @@ func testUnsupported(_ mode: String) {
 }
 
 if CommandLine.arguments.count == 4 {
-    testUnsupported(CommandLine.arguments[3])
+    switch CommandLine.arguments[3] {
+    case "systemRegular":
+        _ = UIFont.systemFont(ofSize: 17)
+    case "systemBold":
+        _ = UIFont.boldSystemFont(ofSize: 17)
+    case "systemFallback":
+        _ = CTFontCreateWithName("MissingFont", 17, nil)
+    default:
+        testUnsupported(CommandLine.arguments[3])
+    }
 } else {
     testMeasurement()
 }

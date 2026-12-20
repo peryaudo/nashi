@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/SystemFont
 
-The Nashi-target judge reports 47/60 PASS and 13 FAIL. The system font is
+With the setting in effect, the Nashi-target judge reports 47/60 PASS and 13 FAIL. The system font is
 the regular and bold face of Liberation Sans, which the probe host gives by the
 setting of T6 in `docs/spec/UIKit/UIFontTextStyles.md` from `conformance/fonts`; shaping
 uses the shared HarfBuzz backend. These measurements exceed the SystemFont width

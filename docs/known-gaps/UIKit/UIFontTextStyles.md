@@ -59,24 +59,27 @@ fail for this reason alone, and stay with their goldens:
 | Probes | The oracle records | The target gives |
 |---|---|---|
 | `style_traits_*_italic`, `weight_traits_*_italic`, `system_factory_traits_italic`, `bold_system_factory_traits_italic` | a descriptor and an italic font, with the weights of S21 | a trap naming the variable |
-| `*_chain_*`, all of which have an italic step | the fonts of S23 | a trap naming the variable |
+| `style_chain_<style>_<sequence>` for all 13 styles | the fonts of S23 | a trap naming the variable |
+| `style_descriptor_chain_<style>_<sequence>` for body, callout, caption1, caption2, footnote, headline, title1 | the fonts of S23 | a trap naming the variable |
+| `<factory>_chain_<sequence>` and `<factory>_descriptor_chain_<sequence>` for system, bold_system, weighted_system | the fonts of S23 | a trap naming the variable |
+
+Each sequence is `bold_then_italic`, `combined_then_empty`, or `italic_then_bold`. Together with the 13 style, nine weight and two factory italic trait probes, these are the 102 traps reported by the configured-font judge.
 
 `named_descriptor_*_italic` are not among them: they ask the registered BIZ family, which gives nil. A user who sets the two variables gets the
 conversions of S21 and S23.
 
 Without `NASHI_SYSTEM_FONT_REGULAR` or `NASHI_SYSTEM_FONT_BOLD` an app ends at its first system font of that face. Nashi looks for no
-font of the host in their place (amendment of ADR-0261 in `DECISIONS.md`).
+font of the host in their place (amendment of ADR-0261 in `DECISIONS.md`). The probe host and unit tests set the regular and bold paths.
+The comparison launcher `tools/app-scenario` needs the same setting in a separate harness item; until then its caller supplies these paths in the environment.
 
 ## Public judge results
 
-The results of this section are of a run before the setting existed, with all four faces of Liberation Sans taken from the host. The next
-run replaces them; the italic probes above then fail.
-
-The Nashi-target judge reports 549/557 PASS and 8 FAIL. The independent
-vertical metrics for light, regular and bold at all seven first-app sizes pass. All optical-size,
-custom-weight, font-resize, descriptor metric, trait-conversion and
-named-font behavioral probes pass. The fractional-anchor optical model
-resolves the 60 prior rounding failures.
+With `NASHI_SYSTEM_FONT_REGULAR` and `NASHI_SYSTEM_FONT_BOLD` set to the test
+copies, the Nashi-target judge reports 447/557 PASS and 110 FAIL. The independent
+vertical metrics for light, regular and bold at all seven first-app sizes pass,
+as do the eight preferred styles and their bold variants, and the named-font
+metrics and measurements. The failures consist of the 102 italic-dependent
+probes above, the two missing-type compile probes and the six width comparisons below.
 
 The two missing-type compile probes remain known gaps:
 `compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics` and
@@ -109,7 +112,7 @@ the system-font allowance.
 These kinds are no part of what must match ("What must match" in the memo). Their probes
 stay unchanged with their goldens and get no further ones. By the judge run above
 the target gives what the oracle records for all of them except the width
-comparisons; without italic faces the probes of the section on faces trap. A probe of these kinds that fails in a later run is entered here with
+comparisons and the italic-dependent probes, which trap as described above. A probe of these kinds that fails in a later run is entered here with
 both values. `fix UIKit/SystemFontMetricsModel` takes up the metrics model.
 
 | Kind | Probes | What the oracle records |

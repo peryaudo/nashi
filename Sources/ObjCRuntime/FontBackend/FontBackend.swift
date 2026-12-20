@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import CoreGraphics
-import Foundation
+import Glibc
+internal import Synchronization
 internal import NashiRuntime
 internal import CNashiHarfBuzz
 
@@ -16,7 +17,9 @@ public final class FontFace: @unchecked Sendable {
     public let units: UInt32
 
     public init?(path: String) {
-        guard let blob = hb_blob_create_from_file_or_fail(path) else { return nil }
+        var status = stat()
+        guard stat(path, &status) == 0, status.st_mode & S_IFMT == S_IFREG,
+              let blob = hb_blob_create_from_file_or_fail(path) else { return nil }
         defer { hb_blob_destroy(blob) }
         let face = hb_face_create(blob, 0)!
         guard hb_face_get_glyph_count(face) > 0 else {
@@ -88,13 +91,12 @@ public final class FontFace: @unchecked Sendable {
         return scalar.value == 0x2011 && hasGlyph(0x2010)
     }
 
-    public func supports(_ text: String) -> Bool {
+    public func supports(_ text: String, canonicalForms: (String) -> [String]) -> Bool {
         text.allSatisfy { character in
             if character.isNewline || character.unicodeScalars.allSatisfy(supportsScalar) { return true }
             // HarfBuzz can compose or decompose canonically equivalent glyphs.
             let cluster = String(character)
-            return cluster.precomposedStringWithCanonicalMapping.unicodeScalars.allSatisfy(supportsScalar)
-                || cluster.decomposedStringWithCanonicalMapping.unicodeScalars.allSatisfy(supportsScalar)
+            return canonicalForms(cluster).contains { $0.unicodeScalars.allSatisfy(supportsScalar) }
         }
     }
 
@@ -128,49 +130,58 @@ public enum FontRegistrationFailure: Int {
     case alreadyRegistered = 105
 }
 
-public final class FontRegistry: @unchecked Sendable {
+// Each configured face is loaded lazily, at the first request for that face.
+public enum SystemFontFaces {
+    public static let regular = load("NASHI_SYSTEM_FONT_REGULAR")
+    public static let bold = load("NASHI_SYSTEM_FONT_BOLD")
+    public static let italic = load("NASHI_SYSTEM_FONT_ITALIC")
+    public static let boldItalic = load("NASHI_SYSTEM_FONT_BOLD_ITALIC")
+
+    private static func load(_ variable: String) -> FontFace {
+        guard let value = getenv(variable) else { fatalError("\(variable) is absent") }
+        let path = String(cString: value)
+        guard !path.isEmpty else { fatalError("\(variable) is empty") }
+        guard path.hasPrefix("/") else { fatalError("\(variable) is not an absolute path") }
+        guard let face = FontFace(path: path) else { fatalError("\(variable) names no readable font file") }
+        return face
+    }
+}
+
+public final class FontRegistry: Sendable {
     public static let shared = FontRegistry()
-    private let lock = NSLock()
-    private var faces: [String: FontFace] = [:]
+    private let faces = Mutex<[String: FontFace]>([:])
 
     public func register(_ path: String) -> FontRegistrationFailure? {
         guard let face = FontFace(path: path) else {
-            return FileManager.default.fileExists(atPath: path) ? .invalidFontData : .fileNotFound
+            return access(path, F_OK) == 0 ? .invalidFontData : .fileNotFound
         }
-        lock.lock()
-        defer { lock.unlock() }
-        guard faces[face.postScript.lowercased()] == nil else { return .alreadyRegistered }
-        faces[face.postScript.lowercased()] = face
-        return nil
+        return faces.withLock { faces in
+            let key = face.postScript.lowercased()
+            guard faces[key] == nil else { return .alreadyRegistered }
+            faces[key] = face
+            return nil
+        }
     }
 
     public func lookup(_ name: String) -> FontFace? {
-        lock.lock()
-        defer { lock.unlock() }
-        let key = name.lowercased()
-        if let exact = faces[key] { return exact }
-        if let full = faces.values.first(where: { $0.fullName.lowercased() == key }) { return full }
-        let family = faces.values.filter { $0.family.lowercased() == key }
-        if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
-        if let first = family.sorted(by: { $0.postScript < $1.postScript }).first { return first }
-        return nil
+        faces.withLock { faces in
+            let key = name.lowercased()
+            if let exact = faces[key] { return exact }
+            if let full = faces.values.first(where: { $0.fullName.lowercased() == key }) { return full }
+            let family = faces.values.filter { $0.family.lowercased() == key }
+            if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
+            return family.sorted(by: { $0.postScript < $1.postScript }).first
+        }
     }
 
     public func variant(of face: FontFace, bold: Bool, italic: Bool) -> FontFace? {
-        lock.lock()
-        defer { lock.unlock() }
-        return faces.values.filter {
-            let subfamily = $0.subfamily.lowercased()
-            return $0.family == face.family
-                && subfamily.contains("bold") == bold
-                && subfamily.contains("italic") == italic
-        }.sorted { $0.postScript < $1.postScript }.first
-    }
-
-    public func match(_ name: String) -> FontFace {
-        if let face = lookup(name) { return face }
-        // Use the installed Linux sans-serif fallback for unavailable names.
-        if let fallback = FontFace(path: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") { return fallback }
-        nashiUnimplemented("CTFontCreateWithName(_:_:_:)")
+        faces.withLock { faces in
+            faces.values.filter {
+                let subfamily = $0.subfamily.lowercased()
+                return $0.family == face.family
+                    && subfamily.contains("bold") == bold
+                    && subfamily.contains("italic") == italic
+            }.sorted { $0.postScript < $1.postScript }.first
+        }
     }
 }

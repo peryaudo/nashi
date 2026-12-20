@@ -260,12 +260,11 @@ fractional anchors stored in the implementation. The anchors are one
 feasible set bounded by the public records; they are not values read
 from Apple font data or a uniquely recovered internal representation.
 An independent calculation reproduces all 1,384 public optical and
-custom-weight records from S16/S22. The Nashi-target judge reports
-549/557 PASS with no optical, resize or descriptor metric failures;
-the six remaining width comparisons and two missing-type compile
-probes are listed in the gaps file. That run took the faces, italic ones
-included, from the host's font directories; with the setting of T6 the
-probes that need an italic face trap (see the gaps file).
+custom-weight records from S16/S22. With the setting of T6 pointing to
+the regular and bold test files, the Nashi-target judge reports 447/557 PASS.
+The six width comparisons, two missing-type compile probes and 102 probes
+that need an italic or bold italic face are listed in the gaps file. All
+M1-M3 probes and the named-font measurements of M4 pass.
 
 ## Additional first-app oracle observations
 

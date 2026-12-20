@@ -122,10 +122,30 @@ class BuildTests(unittest.TestCase):
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             command = [executable, REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf",
                        REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"]
-            result = subprocess.run(command, capture_output=True, text=True, timeout=10)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+            result = subprocess.run(command, env=environment, capture_output=True, text=True, timeout=10)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, "")
             self.assertEqual(result.stderr, "")
+            for mode, variable in (("systemRegular", "NASHI_SYSTEM_FONT_REGULAR"),
+                                   ("systemBold", "NASHI_SYSTEM_FONT_BOLD"),
+                                   ("systemFallback", "NASHI_SYSTEM_FONT_REGULAR")):
+                for value, diagnostic in ((None, "is absent"), ("", "is empty"),
+                                          ("relative.ttf", "is not an absolute path"),
+                                          (str(Path(scratch) / "absent.ttf"), "names no readable font file"),
+                                          (scratch, "names no readable font file")):
+                    with self.subTest(mode=mode, value=value):
+                        settings = dict(environment)
+                        if value is None:
+                            del settings[variable]
+                        else:
+                            settings[variable] = value
+                        rejected = subprocess.run([*command, mode], cwd=scratch, env=settings,
+                                                  capture_output=True, text=True, timeout=10)
+                        self.assertNotEqual(rejected.returncode, 0)
+                        self.assertIn(f"{variable} {diagnostic}", rejected.stderr)
             for mode, member in (("missingFont", "CTLineCreateWithAttributedString(_:)"),
                                  ("mixedFonts", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("otherAttribute", "CTLineCreateWithAttributedString(_:)"),
@@ -136,7 +156,7 @@ class BuildTests(unittest.TestCase):
                                  ("narrowSpace", "CTLineCreateWithAttributedString(_:)"),
                                  ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)")):
                 with self.subTest(mode=mode):
-                    rejected = subprocess.run([*command, mode], cwd=scratch,
+                    rejected = subprocess.run([*command, mode], cwd=scratch, env=environment,
                                               capture_output=True, text=True, timeout=10)
                     self.assertNotEqual(rejected.returncode, 0)
                     self.assertIn(f"nashi: unimplemented API reached: {member} (declared at ", rejected.stderr)

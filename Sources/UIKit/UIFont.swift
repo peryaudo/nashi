@@ -64,26 +64,12 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         let effectiveWeight = weight.clampedToSystemRange
         let face: FontFace
         if italic {
-            face = effectiveWeight >= .semibold ? systemBoldItalicFace : systemItalicFace
+            face = effectiveWeight >= .semibold ? SystemFontFaces.boldItalic : SystemFontFaces.italic
         } else {
-            face = effectiveWeight >= .semibold ? systemBoldFace : systemRegularFace
+            face = effectiveWeight >= .semibold ? SystemFontFaces.bold : SystemFontFaces.regular
         }
         return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, style: style, boldFactory: boldFactory)
     }
-    private static let systemRegularFace = installedFace(variant: "Regular")
-    private static let systemBoldFace = installedFace(variant: "Bold")
-    private static let systemItalicFace = installedFace(variant: "Italic")
-    private static let systemBoldItalicFace = installedFace(variant: "BoldItalic")
-
-    private static func installedFace(variant: String) -> FontFace {
-        for directory in ["/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/liberation2"] {
-            if let face = FontFace(path: directory + "/LiberationSans-" + variant + ".ttf") {
-                return face
-            }
-        }
-        nashiUnimplemented("UIFont.systemFont(ofSize:weight:)")
-    }
-
     internal var traits: UIFontDescriptor.SymbolicTraits {
         var result: UIFontDescriptor.SymbolicTraits = []
         if weight >= .semibold { result.insert(.traitBold) }
@@ -352,7 +338,9 @@ extension NSString {
         let lines = (self as String).split(omittingEmptySubsequences: false, whereSeparator: { $0.isNewline })
         let width = lines.map { line -> CGFloat in
             let text = String(line)
-            guard font.face.supports(text) else { nashiUnimplemented("NSString.size(withAttributes:)") }
+            guard font.face.supports(text, canonicalForms: {
+                [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+            }) else { nashiUnimplemented("NSString.size(withAttributes:)") }
             return font.face.measure(text, member: "NSString.size(withAttributes:)").0
                 * font.pointSize / CGFloat(font.face.units)
         }.max() ?? 0

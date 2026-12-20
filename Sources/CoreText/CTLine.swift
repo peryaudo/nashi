@@ -26,7 +26,9 @@ internal func lineFont(_ text: NSAttributedString, member: String) -> CTFont? {
         selected = font
         location = NSMaxRange(range)
     }
-    guard let selected, selected.face.supports(text.string) else { nashiUnimplemented(member) }
+    guard let selected, selected.face.supports(text.string, canonicalForms: {
+        [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
+    }) else { nashiUnimplemented(member) }
     return selected
 }
 

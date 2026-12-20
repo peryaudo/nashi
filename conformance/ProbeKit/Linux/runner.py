@@ -2073,6 +2073,11 @@ class Runner:
     def host_environment(self, timezone):
         environment = {key: value for key, value in os.environ.items() if not key.startswith("LC_") and key not in ("LANG", "LANGUAGE")}
         environment.update(TZ=timezone, LANG="C", LC_ALL="C", SWIFT_BACKTRACE="enable=no")
+        fonts = os.path.join(self.root, "conformance", "fonts")
+        environment["NASHI_SYSTEM_FONT_REGULAR"] = os.path.join(fonts, "LiberationSans-Regular.ttf")
+        environment["NASHI_SYSTEM_FONT_BOLD"] = os.path.join(fonts, "LiberationSans-Bold.ttf")
+        environment.pop("NASHI_SYSTEM_FONT_ITALIC", None)
+        environment.pop("NASHI_SYSTEM_FONT_BOLD_ITALIC", None)
         environment.pop(DETERMINISTIC_HASHING, None)
         if self.pinned_hashing:
             environment[DETERMINISTIC_HASHING] = "1"
