@@ -81,24 +81,27 @@ build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.
 
-The latest filtered judges additionally reported Dispatch `4/4 PASS`, Combine
-`1/1 PASS` and Foundation `1/2 PASS`. Their JSON documents have empty `target_areas`,
-so these runs established Linux host compile verdicts. The report overlays those
-current public results on the recorded passing list and leaves target declaration
-status unknown for a host pass without source or target-compile evidence. Existing
-public target witnesses `Combine/FoundationIntegration/compile_dispatch_with_combine_and_dispatch`
-(qualified module import and `DispatchQueue.main`) and `Combine/FoundationIntegration/dispatch_now`
+The earlier filtered judges reported Dispatch `4/4 PASS`, Combine `1/1 PASS`
+and Foundation's host-only FirstAppInventory `1/2 PASS`. Their JSON documents had empty
+`target_areas`; the Foundation host failure was the qualified `ObservableObject` reference.
+Existing public target witnesses
+`Combine/FoundationIntegration/compile_dispatch_with_combine_and_dispatch` (qualified
+module import and `DispatchQueue.main`) and `Combine/FoundationIntegration/dispatch_now`
 (`DispatchTime.now()` and the queue time) are listed in `PASSING.txt` and have current
 oracle goldens. They establish the corresponding Dispatch declarations on the target,
-independently of the four new host compile passes. `NSUserCancelledError` has a host compile pass and the new target-listed
-`Foundation/NSError/compile_ownership_constant_NSUserCancelledError` records a Linux
-build error, so the report distinguishes the mixed compile verdict from the absent
-target declaration. The original Foundation host failure is `Foundation/FirstAppInventory/compile_ownership_type_ObservableObject`
-on the host-only build. The target source already declares the alias and the
-`Foundation/CombineAliases/compile_typealias_ObservableObject` target probe is in
-`PASSING.txt`. The new qualified witness in `Foundation/CombineAliases` reports
-`1/1 PASS` on the target, while the original host-only witness remains a failing
-public probe (see `docs/known-gaps/Foundation/FirstAppInventory.md`). The new
-`Foundation/NSError` target judge reports `0/1 PASS` with a build error. The constant
-is absent from the target API inventory; neither compile golden records its numeric
-value (see `docs/known-gaps/Foundation/NSError.md`).
+independently of the four host compile passes.
+
+The follow-up `Foundation/NSError/nsusercancellederror_value` golden records
+`NSUserCancelledError` and `CocoaError.Code.userCancelled.rawValue` both as 3072,
+and equality as true. The implementation declares the global as that raw value;
+see `docs/spec/Foundation/NSError.md`. Both Foundation FirstAppInventory references
+now have declarations under Sources/Foundation, so the item lists that area in
+`conformance/TARGET_AREAS.txt` for target judgment as well. This retains every public
+probe and oracle golden, and routes the original qualified alias witness through the
+Foundation implementation that declares it.
+
+The current target judges reported Foundation/FirstAppInventory `2/2 PASS`,
+Foundation/CombineAliases `29/29 PASS` and Foundation/NSError `526/526 PASS`, including
+the compile and value probes of `NSUserCancelledError`. The report overlays these
+current public results on the recorded passing list. The formerly failing Foundation
+witnesses now pass, so their outstanding probe-placement and inventory notes are resolved.

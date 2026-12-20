@@ -197,7 +197,9 @@ documentation page were added for the last point below.
   reads as `""` (X8).
 - **The constants.** The 13 keys and the four domains are global `let` constants of type
   `String` with the values of V1 and V2. `NSErrorDomain` is a global alias and
-  `NSError.UserInfoKey` a member alias, both of `NSString`.
+  `NSError.UserInfoKey` a member alias, both of `NSString`. The first app inventory
+  follow-up also declares `NSUserCancelledError` as a global `let` of type `Int`
+  (see the observation at the end of this memo).
 - **`LocalizedError` is not declared.** The value types of the target are Apple's
   swift-foundation (ADR-0041), whose module `FoundationEssentials` declares the protocol with its
   four members and gives each a default that returns `nil` (`ThirdParty/swift-foundation`,
@@ -2039,16 +2041,15 @@ probe of (h5) or of Q5 is added to the holdout.
 The public golden `Foundation/NSError/compile_ownership_constant_NSUserCancelledError`
 records `compiles = true` for assigning the qualified Foundation global to an `Int`.
 `Foundation/FirstAppInventory/compile_ownership_constant_NSUserCancelledError`
-records the same observation in the host inventory area. Neither golden records
-the value. The filtered target judge reported `0/1 PASS` with a build error for
-the new NSError probe. The inventory entry in `api-docs/Foundation.json` uses the
-oracle-confirmed readable `Int` reference and links to the related Cocoa error code
+records the same observation. The inventory entry in `api-docs/Foundation.json` uses
+the oracle-confirmed readable `Int` reference and links to related Cocoa error code
 documentation [CEC]. The standalone global documentation page could not be confirmed,
 and platform introduction versions are left unspecified.
 
-Unspecified: the value of `Foundation.NSUserCancelledError`, and whether it equals
-`CocoaError.Code.userCancelled.rawValue`, need a public value probe. Apple's vendored
-Swift Foundation OSS `ThirdParty/swift-foundation/Sources/FoundationEssentials/Error/ErrorCodes.swift`
-states the latter raw value as 3072; that file does not declare the global constant.
-The public probe `Foundation/NSError/nsusercancellederror_value` records both integer
-values and their equality. Its oracle answer is pending.
+Observed: `Foundation/NSError/nsusercancellederror_value` records the global constant
+and `CocoaError.Code.userCancelled.rawValue` both as 3072, and equality as true.
+Apple's vendored Swift Foundation OSS
+`ThirdParty/swift-foundation/Sources/FoundationEssentials/Error/ErrorCodes.swift`
+also defines the Cocoa code with raw value 3072. Nashi declares the constant as the
+raw value of that existing code. The target judge reported 526/526 public probes
+passing for `Foundation/NSError`, including both the compile and value witnesses.

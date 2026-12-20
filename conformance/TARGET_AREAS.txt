@@ -123,6 +123,7 @@ Combine/SequenceOperators
 Combine/Timing
 Foundation/Predicate
 UIKit/TouchEvents
+Foundation/FirstAppInventory
 
 CoreText/LineMeasure
 
