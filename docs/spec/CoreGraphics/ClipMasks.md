@@ -522,24 +522,28 @@ N3 is confirmed for matching-size images (U27) and for the larger
 mask case (U29), but refuted as a general scaling rule by the other
 one-row cases in U29.
 
+## Follow-up probes awaiting oracle answers
+
+- U3. Both gray and image masks at 2 and 4 bits use ascending, reversed and
+  shuffled permutations of the complete sample domain in rows with two
+  extra padding bytes. This separates coverage depending on sample value
+  from coverage depending on position or stride.
+- U23. Mixed RGB colors include half-intensity primaries, secondary colors
+  and asymmetric triplets to distinguish conversion rules.
+- U29. A 4 by 3 source with a 2 by 2 gray mask and the reverse use a common
+  4 by 6 sampling grid, with centers away from the edges of either grid.
+- U41. The 16-bit gray range variants use [64,128] and [0.25,0.5] with
+  both low stored samples and the original 0, 16384, 32768 and 65535 values.
+- U45. Separate narrow red, green and blue ranges test both little-endian
+  skip-first and skip-last layouts with exactly one pixel matching each range.
+- Non-finite color-key endpoints are tested separately for NaN, positive
+  infinity and negative infinity as the lower or upper bound of a red
+  component range. Each probe records nil or draws through the returned image.
+
 ## Not probed
 
 Each point names inputs that would settle it.
 
-- **RGB clip conversion (U23)**: additional mixed RGB triplets, including (128, 0, 0),
-  (0, 128, 0), (0, 0, 128), and (255, 128, 64), to distinguish component conversion rules.
-- **Packed clip samples (U3)**: repeat the 2-bit and 4-bit domains in reversed
-  and shuffled order, with padded rows, to determine whether the anomalous
-  coverage follows the sample value or its location in the packed row.
-- **Unequal mask heights (U29)**: draw a 4 by 3 source with a 2 by 2 mask of
-  four distinct samples, then a 2 by 2 source with a 4 by 3 mask. Sample
-  each cell of both grids to establish the vertical placement and coverage.
-- **16-bit gray color key (U41)**: compare the same four stored samples with
-  ranges [64,128] and [0.25,0.5], to distinguish unsupported masking from alternative units.
-- **Little-endian key ordering (U45)**: narrow each component separately with
-  distinct red, green and blue values, to distinguish component order for byteOrder32Little.
-- **Non-finite color-key ranges**: NaN and both infinities separately as a minimum
-  and maximum, recording nil or painted samples.
 - **Edges**: the outer edge of the mask's rectangle at fractional positions and under rotation, and the
   boundaries between mask cells. `MG` at x offsets of 1/8, recorded as whole rows.
 - **The filters** that scale a mask when it is interpolated: the row 0, 255 enlarged by 16 under each
@@ -571,6 +575,9 @@ alpha and compositing, transforms, mask intersection and path clips, state
 restoration and reset, clear and repeated fills, transparency layers, interpolation,
 masked-image sizing, alpha, blending, cropping and clipping, and color-key ranges,
 decode, component units, drawing alpha and blend modes with other inputs.
+Follow-up holdout coverage also includes padded packed rows, mixed RGB
+conversion, unequal mask heights, 16-bit gray key units and little-endian
+component ordering.
 
 For U17 the public probes record a fill after reset within a saved state and,
 separately, a fill after restoring that state. U32's 4-bit domain and U35's
