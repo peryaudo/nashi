@@ -2496,6 +2496,8 @@ inputs just named.
 `StringProtocol.localizedStandardContains(_:)` is part of the Foundation/String
 inventory for the predicate macro's closure type checking. Its Swift API page is
 https://developer.apple.com/documentation/swift/stringprotocol/localizedstandardcontains(_:).
+The page gives availability from iOS and iPadOS 9.0, Mac Catalyst 9.0,
+macOS 10.11, tvOS 9.0, visionOS 1.0 and watchOS 2.0.
 The generic StringProtocol receiver and argument combinations are checked by
 `compile_localizedStandardContains`, whose golden records successful compilation.
 

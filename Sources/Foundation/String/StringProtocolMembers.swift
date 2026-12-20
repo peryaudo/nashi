@@ -211,6 +211,7 @@ extension StringProtocol {
                                          matchingPredicate: aSet.contains)
     }
 
+    @available(iOS 9.0, macOS 10.11, macCatalyst 9.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
     public func localizedStandardContains<T>(_ string: T) -> Bool where T: StringProtocol {
         guard !isEmpty, !string.isEmpty else { return false }
         return range(of: string, options: [.caseInsensitive, .diacriticInsensitive], locale: .current) != nil
