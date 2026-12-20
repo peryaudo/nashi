@@ -1,0 +1,122 @@
+{
+  "probe": "SwiftData/Store/context_stale_append_after_deletion",
+  "records": [
+    {
+      "key": "initial.memberCounts",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "initial.containsOld",
+      "kind": "value",
+      "value": [
+        [true, true],
+        [true, true]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "firstSaved.memberCounts",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "firstSaved.containsOld",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, true]
+      ]
+    },
+    {
+      "key": "firstSaved.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "appended.memberCounts",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "appended.containsOld",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, true]
+      ]
+    },
+    {
+      "key": "appended.changes",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "heldContainsAdded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondSaved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondSave.memberCounts",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "afterSecondSave.containsOld",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, true]
+      ]
+    },
+    {
+      "key": "afterSecondSave.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "heldAddedAfterSave",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "storedParentCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedMembershipCounts",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [false, true, true]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [20, 30]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbd5f27857dc3e26d057b162126a60f072862a20885b232f0c2fd66c1d0a10ef"
+}

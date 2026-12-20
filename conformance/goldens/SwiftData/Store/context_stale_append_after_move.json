@@ -1,0 +1,120 @@
+{
+  "probe": "SwiftData/Store/context_stale_append_after_move",
+  "records": [
+    {
+      "key": "initial.firstMembership",
+      "kind": "value",
+      "value": [
+        [10],
+        [20]
+      ]
+    },
+    {
+      "key": "initial.secondMembership",
+      "kind": "value",
+      "value": [
+        [10],
+        [20]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "firstSaved.firstMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10, 20]
+      ]
+    },
+    {
+      "key": "firstSaved.secondMembership",
+      "kind": "value",
+      "value": [
+        [10],
+        [20]
+      ]
+    },
+    {
+      "key": "firstSaved.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "appended.firstMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10, 20]
+      ]
+    },
+    {
+      "key": "appended.secondMembership",
+      "kind": "value",
+      "value": [
+        [10, 30],
+        [20]
+      ]
+    },
+    {
+      "key": "appended.changes",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "secondSaved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondSave.firstMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10, 20]
+      ]
+    },
+    {
+      "key": "afterSecondSave.secondMembership",
+      "kind": "value",
+      "value": [
+        [10, 30],
+        [20]
+      ]
+    },
+    {
+      "key": "afterSecondSave.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "storedParentCodes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [10, 30],
+        [20]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": [1, 2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dd27258939b7d17732f68250b37a2053268eb320e14228953e4c262a434c56f"
+}

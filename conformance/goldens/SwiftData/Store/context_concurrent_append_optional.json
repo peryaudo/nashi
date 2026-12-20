@@ -1,0 +1,97 @@
+{
+  "probe": "SwiftData/Store/context_concurrent_append_optional",
+  "records": [
+    {
+      "key": "initial.members",
+      "kind": "value",
+      "value": [
+        [10],
+        [10]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "appended.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "appended.changes",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "newParents",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "firstSaved.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "firstSaved.changes",
+      "kind": "value",
+      "value": [false, true, false, true]
+    },
+    {
+      "key": "secondSaved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondSave.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "afterSecondSave.changes",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "heldNewParents",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "storedParentCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [10, 30]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": [1, null, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92bb455d154b5b79c272a5ec0aedb6f73b5a92216a10c903b5a6dbed31fd7772"
+}
