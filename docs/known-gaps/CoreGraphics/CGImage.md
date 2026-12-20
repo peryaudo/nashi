@@ -11,7 +11,8 @@ Non-finite crop input (allowed by the item goal).
 
 - `crop_nan`
 
-Mutable CFData requires preserving the bridged NSData reference. The current Data alias copies the value.
+Mutable CFData requires preserving the bridged NSData reference. These two probes are accepted gaps
+in the CGImageOnTarget item goal. The current Data alias copies the value.
 A C reference declaration with an Objective-C bridge attribute still leaves `Data as CFData` and
 `NSMutableData as CFData` rejected by the target compiler. The bridge needs a reference representation
 shared with Foundation without breaking its Data value semantics.
