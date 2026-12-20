@@ -242,16 +242,18 @@ probes are listed in the gaps file.
 
 ## Unspecified: confirm with a probe
 
-Both lie inside the goal. The oracle has not been asked.
+Both lie inside the goal. The probes below have been written and await oracle observations.
 
 - S24. Do `pointSize`, `ascender`, `descender` and `lineHeight` of `systemFont(ofSize:weight:)` follow the linear rule of M1 in
   light and in bold at 28, 16, 15, 13, 12 and 11? The ascent, descent and line height of these two weights are recorded from the
   weighted factory at 17 only; at other sizes `xHeight` alone is. Recording the four metrics for each pair of weight and size
-  tells a rule without weight from one that changes with it.
+  tells a rule without weight from one that changes with it. The `weighted_vertical_*` probes record these four metrics
+  independently for light, regular and bold at all seven distinct first-app sizes.
 - S25. What width and height does one line have in `subheadline`, and in `systemFont(ofSize:weight:)` with light and with bold?
   `UIKit/SystemFont` holds the six strings of the trial for the other seven styles only. The same strings in `subheadline`, and
   in light and bold at 17, recorded as `text`, tell which strings the replacement faces bring within the tolerance (T5) and whether
-  the height is the `lineHeight` of M1 there too. The target has no lighter face than regular (T4).
+  the height is the `lineHeight` of M1 there too. The target has no lighter face than regular (T4). The new
+  `subheadline_*`, `weighted_light_*` and `weighted_bold_*` probes record the six strings separately.
 
 ## Not probed
 
@@ -271,7 +273,11 @@ Both lie inside the goal. The oracle has not been asked.
 
 ## Probe coverage
 
-The public set records S1–S23; S24 and S25 are open. The system-font width comparisons in S7–S9
+The public set records S1–S23; the new S24 and S25 probes await goldens. The `vertical_metrics_*` and
+`bold_vertical_metrics_*` probes isolate the four required metrics for each of the eight first-app styles,
+including availability and the bold trait for the descriptor variant. The `bold_factory_vertical_*` probes
+record the same metrics for the bold system factory at first-app sizes. The existing compile probes cover
+the declarations used here. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. Each of the seven styles of the trial has independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
@@ -286,7 +292,10 @@ and resizing across the optical-size transition. Further samples exercise
 resize and descriptor-size boundaries and nonfinite system weights. Further
 samples cover descriptor trait conversion at other system-font sizes. Additional
 samples exercise finer optical and weight steps, named-font italic and combined
-trait requests at other sizes, and successive system descriptor conversions. Its
+trait requests at other sizes, and successive system descriptor conversions. New coverage samples
+the four required vertical metrics when the weighted size comes from a preferred style, bold descriptor
+conversion at the explicit style size, bold system factory metrics, and single-line text in subheadline
+and the light and bold weighted fonts using other strings. Its
 full sources are under
 `conformance/holdout/`.
 
