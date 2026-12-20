@@ -352,11 +352,10 @@ target name (`target`), and two arrays:
   specify an `element`, and type specifies nonempty `text`. Launch may specify
   Boolean `reactivate` to press Home after launch, wait for the app to enter
   the background, then activate the same app before waiting for its content.
-  The Countries app blurs its content until its scene activation handler sets
-  the active state (`RootViewModifier.swift` and `SystemEventsHandler.swift`).
-  The oracle landing run reported the country-list fixture served but only
-  the environment controls in the accessibility tree. The scenario requests
-  reactivation to exercise the normal scene lifecycle.
+  The Countries scenario launches directly. The oracle landing run reported
+  the country-list fixture served but only the environment controls in the
+  accessibility tree. A failed-wait capture provides the scene state and
+  window hierarchy needed to diagnose that observation.
   An element
   query has a `type` (`staticText`, `button`, `searchField`, `image`, or `any`),
   and optionally either a `label` identifying the element or a `labelPrefix`

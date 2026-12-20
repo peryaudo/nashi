@@ -22,7 +22,7 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual([step["id"] for step in doc["steps"]],
                          ["launch", "search", "country", "flag", "close", "back"])
         self.assertEqual(len(doc["fixtures"]), 3)
-        self.assertIs(doc["steps"][0]["reactivate"], True)
+        self.assertNotIn("reactivate", doc["steps"][0])
         self.assertEqual(doc["steps"][0]["wait"], {"type": "any", "labelPrefix": "Canada"})
 
     def test_invalid_inputs(self):
