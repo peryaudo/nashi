@@ -54,7 +54,21 @@ snapshot is 7.333333 points wide on the oracle and 9.666667 on the target:
 - `fixed_flag_default`, `inner_style`, `titled_default`
 - `title_change_default`, `untitled_default`, `untitled_fixed`
 
+The longer-settle records in `titled_default`, `untitled_default` and
+`title_change_default` retain the initial blank bar through the additional
+0.30-second observation interval. The judge reports the same blank-label width
+difference in these second snapshots.
+
 In `title_change_default` the large title B after the update is 22.333333
 points wide on the oracle and 24.666667 on the target. The judge limits the
 reported differences per probe. The bar and content frames, preferences,
 title values, and evaluation counts have no reported differences.
+
+## Open behavior beyond the closed probe set
+
+The automatic container initially defers title and toolbar publication until
+its root input revision changes. The longer-settle recordings confirm the
+initial state through the observed interval, and the title-change recording
+confirms publication on an owner state change affecting the title. Whether a
+change of unrelated owner state or a title change from an independently
+updating child has the same effect remains open.

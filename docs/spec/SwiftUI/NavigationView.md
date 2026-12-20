@@ -70,9 +70,9 @@ The public goldens record the following observations at 402 by 874 points.
 
 ### Layout and structure
 
-- V1, V6. `titled_stack_style` and `titled_explicit_style` record a bar at (0,62,402,106), content at (0,168,402,672), and toolbar item at (342,69,40,30). Both record title A and two A labels. In contrast, `titled_default` records the same bar and content, but an empty controller title, one space label and no item preference or item body evaluation.
+- V1, V6. `titled_stack_style` and `titled_explicit_style` record a bar at (0,62,402,106), content at (0,168,402,672), and toolbar item at (342,69,40,30). Both record title A and two A labels. In contrast to the documented title behavior in D4, `titled_default` records the same bar and content, but an empty controller title, one space label and no item preference or item body evaluation. A second capture after an additional 0.30 seconds of run-loop driving records the same values and structural snapshot.
 - `fixed_flag_content` records centered 300 by 200 content at (51,404), with the toolbar button content at (336,69,40,30). `fixed_flag_default` has the same content frame but the blank bar.
-- V2. `untitled_default` and `untitled_fixed` retain the blank large bar. `untitled_stack_style` has no bar and content begins at y=62. `untitled_toolbar` records a 54-point bar and content starting at y=116, with no title labels.
+- V2. `untitled_default` and `untitled_fixed` retain the blank large bar; `untitled_default` also records unchanged frames, label, controller count, root and owner counts and snapshot at the longer settle. `untitled_stack_style` has no bar and content begins at y=62. `untitled_toolbar` records a 54-point bar and content starting at y=116, with no title labels.
 - V3. `stack_flag_default` and `stack_flag_explicit_style` have identical recorded frames, title, label text and counts; the stack's item body runs twice.
 - V4. `two_builder_children` records only the first child's frame and body, no title and no bar.
 - V5. `inner_style` records the same initial blank bar and root frame as the default container.
@@ -80,14 +80,14 @@ The public goldens record the following observations at 402 by 874 points.
 
 ### Evaluation
 
-- E1. Styled NavigationView cases evaluate owner, root and item once each. Default cases initially evaluate owner and root once with no item evaluation.
-- E2. `title_change_styled` changes the title from A to B, owner count from one to two, and leaves root and item at one. `title_change_default` changes from the initial blank bar to B with two B labels and the first item evaluation; root remains at one and owner becomes two.
+- E1. Styled NavigationView cases evaluate owner, root and item once each. Default cases initially evaluate owner and root once with no item evaluation. The longer-settle readings of `titled_default`, `untitled_default` and `title_change_default` still have the same counts.
+- E2. `title_change_styled` changes the title from A to B, owner count from one to two, and leaves root and item at one. `title_change_default` retains the blank bar through the additional settled capture, then changes to B with two B labels and the first item evaluation on the owner update; root remains at one and owner becomes two.
 - E3. `item_resize` changes the item width from 40 to 50 and x from 342 to 332, with item count two and owner and root still one.
 
 ## Not probed
 
 Pushing inside a `NavigationView` needs a tap, which no public call on the oracle's host delivers
-([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here. The first oracle recordings show a blank bar at the initial capture and a title after an owner update in `title_change_default`. They do not establish that the blank bar persists at rest. The revised default-style probes capture the same observations a second time after an additional 0.30 seconds of run-loop driving and before any state change. The second oracle recording is needed to establish whether the bar, frames, snapshot and body counts remain unchanged during that interval. Whether an unrelated owner update or an independently updating child title causes the same transition is unprobed.
+([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here. The longer-settle readings establish that the initial blank bar persists through the additional 0.30-second interval in the three revised probes. Longer intervals are unprobed. Whether an unrelated owner update or an independently updating child title causes the same transition is unprobed.
 
 ## Declarations
 
@@ -115,7 +115,7 @@ The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, 
 - V3: `stack_flag_default` and `stack_flag_explicit_style` mount the same flag-shaped root in a `NavigationStack` with and without the modifier.
 - V4: `two_builder_children` gives only the second view a title and records whether each child evaluates and lays out.
 - V5: `inner_style` applies the style on the content inside the builder.
-- E2 and E3: `title_change_default`, `title_change_styled`, and `item_resize` record mounting and one state change, including all three body counts and the geometry and title after each step.
+- E2 and E3: `title_change_default`, `title_change_styled`, and `item_resize` record mounting and one state change, including all three body counts and the geometry and title after each step. The revised `title_change_default`, `titled_default` and `untitled_default` add a second capture after a longer settle before any state change.
 - The holdout covers titled mounting with the explicit stack style and a differently sized toolbar item, untitled fixed content, a title change with the shorthand style, and state-driven resizing of a toolbar item. Its public counterparts vary the inputs and record the same observations.
 
 The mounted probes use UIApplication.windows to save the previous key window. Its documented membership includes hidden and shown app-owned windows (UIKit/FirstAppInventory.md, B1); the target tracks live windows weakly at creation, in creation order for the currently supported normal window level. Ordering across levels and lifetime observations of this application-wide property remain unprobed.
