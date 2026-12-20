@@ -5,141 +5,119 @@
 https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-19), except `Copyable` and
 `Escapable`. The memo is `docs/spec/UIKit/UIImageView.md`.
 
-## Linux baseline
+## Target run
 
-2026-12-19: `make conform FILTER=UIKit/UIImageView` exited 2 and reported
-`UIKit/UIImageView: public 0/126 PASS (126 FAIL)` and
-`conform: 0/126 PASS (126 FAIL); not everything passes`.
-The compiler diagnostic is `no such module 'UIKit'`. There were no TRAP or NO_GOLDEN results.
-The later area item owes all 126 public probes when UIKit and its image, view, layer and
-rendering prerequisites are available. Each probe below has result FAIL.
+The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
+warnings, and `make conform FILTER=UIKit/UIImageView` exited 2. Final target judgement: `66/126 PASS (44 FAIL, 16 TRAP)`.
+The probes and their goldens remain unchanged. The following nonpassing probes are grouped
+by the actual target result, with oracle answers cited from the area memo.
 
-- `alignment_samples`
-- `alpha_compositing_false`
-- `alpha_compositing_true`
+### Deferred animation
+
+`UIImage.animatedImage(with:duration:)` traps on the target:
+
 - `animated_distinct_frame_values`
-- `animated_image_in_window`
 - `animated_image_values`
+
+The oracle preserves the animated image identity and reports a still view's values, with
+32×16 sizing (Q37). The distinct-frame probe also records both frame identities and durations
+1 and 0.066667.
+
+`UIImageView.startAnimating()` traps when an animation array is selected:
+
 - `animation_change_array`
 - `animation_change_duration`
 - `animation_change_highlight`
 - `animation_change_image`
 - `animation_change_repeat`
-- `animation_duration_values`
-- `animation_model_pixels`
 - `animation_size_selection`
 - `animation_sizes`
 - `animation_start_stop`
-- `aspect_fill_square_overflow`
-- `assigned_identity`
-- `cap_samples_center`
-- `cap_samples_scaleAspectFit`
-- `cap_samples_scaleToFill`
-- `cap_template`
+- `highlighted_animation`
+- `shown_window_animation`
+- `window_animation_array_states`
+
+The oracle reports true after starting with a selected array, including an empty one, and
+false after stopping. Changing array, duration, repeat or highlight stops animation; changing
+the still image does not. The first applicable array image determines sizing (Q8, Q34–Q35).
+The target implements property storage and sizing, but has no animation playback.
+
+`animated_image_in_window` and `animation_model_pixels` fail to compile because their layer
+recorders import the absent CoreFoundation module. Oracle Q36–Q37 records the model image
+and contents identity before, during and after animation, and animated UIImage view values.
+
+### Symbol and range declarations
+
+The following compile probes record successful compilation on the oracle; the target lacks
+Symbols, or in the dynamic range case lacks the view properties:
+
 - `compile_UIImageView_addSymbolEffect_discrete`
 - `compile_UIImageView_addSymbolEffect_discrete_indefinite`
 - `compile_UIImageView_addSymbolEffect_indefinite`
-- `compile_UIImageView_adjustsImageSizeForAccessibilityContentSizeCategory`
-- `compile_UIImageView_animationDuration`
-- `compile_UIImageView_animationImages`
-- `compile_UIImageView_animationRepeatCount`
-- `compile_UIImageView_highlightedAnimationImages`
-- `compile_UIImageView_highlightedImage`
-- `compile_UIImageView_image`
-- `compile_UIImageView_imageDynamicRange`
-- `compile_UIImageView_init_image`
-- `compile_UIImageView_init_image_highlightedImage`
-- `compile_UIImageView_isAnimating`
-- `compile_UIImageView_isHighlighted`
-- `compile_UIImageView_isUserInteractionEnabled`
-- `compile_UIImageView_preferredImageDynamicRange`
-- `compile_UIImageView_preferredSymbolConfiguration`
 - `compile_UIImageView_removeAllSymbolEffects`
 - `compile_UIImageView_removeSymbolEffect_discrete`
 - `compile_UIImageView_removeSymbolEffect_discrete_indefinite`
 - `compile_UIImageView_removeSymbolEffect_indefinite`
 - `compile_UIImageView_setSymbolImage`
-- `compile_UIImageView_startAnimating`
-- `compile_UIImageView_stopAnimating`
-- `compile_UIImageView_tintColor`
-- `compile_conformances_UIImageView`
-- `compile_type_UIImageView`
-- `constraints_resize`
-- `content_modes_layer`
-- `contents_identity_changes`
-- `contents_scale`
-- `contents_scale_reversed`
-- `defaults`
-- `draw_override`
-- `duration_infinity`
-- `duration_nan`
-- `duration_negative_infinity`
-- `fitting_proposals`
-- `hierarchy_tint_highlight`
-- `highlight_fallback`
-- `highlight_order`
-- `highlight_switch`
-- `highlight_template`
-- `highlighted_animation`
-- `highlighted_sizes`
-- `initializer_images`
-- `intrinsic_sizes`
-- `layer_contents`
-- `manual_gravity`
-- `mode_samples_0`
-- `mode_samples_1`
-- `mode_samples_10`
-- `mode_samples_11`
-- `mode_samples_12`
-- `mode_samples_2`
-- `mode_samples_3`
-- `mode_samples_4`
-- `mode_samples_5`
-- `mode_samples_6`
-- `mode_samples_7`
-- `mode_samples_8`
-- `mode_samples_9`
-- `mode_sizes`
-- `opaque_state`
-- `orientation_down`
-- `orientation_downMirrored`
-- `orientation_left`
-- `orientation_leftMirrored`
-- `orientation_right`
-- `orientation_rightMirrored`
-- `orientation_up`
-- `orientation_upMirrored`
-- `overflow_clipping`
-- `repeat_values`
-- `resize_to_fit`
-- `scaled_mode_samples_1`
-- `scaled_mode_samples_12`
-- `scaled_mode_samples_2`
-- `scaled_mode_samples_4`
-- `scaled_mode_samples_9`
-- `shown_window_animation`
-- `shown_window_layer`
-- `shown_window_template`
-- `snapshot_child`
-- `snapshot_empty`
-- `snapshot_highlight`
-- `snapshot_ordinary`
-- `snapshot_rounded`
-- `snapshot_tinted`
-- `tint_inheritance`
-- `tint_samples_alwaysOriginal`
-- `tint_samples_alwaysTemplate`
-- `tint_samples_automatic`
-- `tinted_copy`
-- `user_interaction_values`
-- `values_animationImages`
-- `values_highlightedAnimationImages`
-- `window_animation_array_states`
-- `window_highlight_layer`
-- `window_layer_replacement`
-- `window_modes_0_3`
-- `window_modes_4_8`
-- `window_modes_9_12`
+- `compile_UIImageView_imageDynamicRange`
+- `compile_UIImageView_preferredImageDynamicRange`
+
+`mode_sizes` records 32×16 for all modes and after symbol configuration (Q8). The target
+cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
+
+### Tint and hierarchy rendering
+
+- `cap_template`, `shown_window_template`, `tint_samples_alwaysTemplate`,
+  `tint_samples_alwaysOriginal`, `tint_samples_automatic`: target compilation fails at
+  `import CoreFoundation`. The oracle records original CGImage identity and center for
+  cap images, tint multiplied by template alpha, and unchanged automatic/original colors
+  (Q24–Q29).
+- `highlight_template`: oracle uses blue tint on highlighted T (Q29); target traps in
+  `CALayer.render(in:)` for template contents.
+- `tinted_copy`: oracle records red original and blue template pixels with preserved
+  alpha (Q28); target traps in `UIImage.withTintColor(_:renderingMode:)`.
+- `hierarchy_tint_highlight`: oracle records unchanged highlighted A and tinted template
+  pixels (Q21, Q26); target traps in `UIGraphicsImageRenderer.init(size:format:)`.
+
+### Missing prerequisites in other areas
+
+- `compile_conformances_UIImageView`: oracle compiles all inherited conformances (Q coverage).
+  Target lacks `CALayerDelegate`, `UIAccessibilityIdentification`,
+  `UIActivityItemsConfigurationProviding`, `UIAppearance`, `UIAppearanceContainer`,
+  `UICoordinateSpace`, `UIDynamicItem`, `UIFocusEnvironment`, `UIFocusItem`,
+  `UIFocusItemContainer`, `UILargeContentViewerItem`, `UIPasteConfigurationSupporting`,
+  `UIPopoverPresentationControllerSourceItem`, `UIResponderStandardEditActions`,
+  `UITraitChangeObservable`, `UITraitEnvironment`, `UIUserActivityRestoring`, and
+  `UIAccessibilityContentSizeCategoryImageAdjusting`.
+- `constraints_resize`: oracle frame stays (0,0,32,16) with two pinned edges (Q9);
+  target lacks `NSLayoutConstraint` and the leading and top anchors.
+
+### Layer recorder setup
+
+The following probes fail at `import CoreFoundation`; the subjects are UIKit views and
+CoreGraphics images, so their recorder can use the target's image representation. This is
+reported to the probe author.
+
+- `defaults`: Q2 records the empty view and layer defaults, including priorities which
+  also await UIKit's layout priority declarations.
+- `layer_contents`, `window_layer_replacement`: Q10 records original CGImage identity,
+  scale, center and opacity on image assignment, and nil contents on clearing.
+- `contents_scale`, `contents_scale_reversed`, `shown_window_layer`: Q11 records image
+  scale after assignment and view scale after setting that property.
+- `content_modes_layer`, `window_modes_0_3`, `window_modes_4_8`, `window_modes_9_12`:
+  Q12 records all mode gravities and redraw behavior.
+- `contents_identity_changes`: Q16 records unchanged CGImage identity across mode and size changes.
+- `cap_samples_center`, `cap_samples_scaleAspectFit`, `cap_samples_scaleToFill`: Q17
+  records center metadata and sampled nine-part colors.
+- `orientation_down`, `orientation_downMirrored`, `orientation_left`,
+  `orientation_leftMirrored`, `orientation_right`, `orientation_rightMirrored`,
+  `orientation_up`, `orientation_upMirrored`: Q18 records CGImage identity and the
+  corresponding corner colors.
+- `highlight_switch`, `window_highlight_layer`: Q20 records immediate A,H,A contents and
+  corresponding samples.
+
+All thirteen mode sample probes, the five scaled mode sample probes, overflow, ordinary
+highlight and sizing probes passed. Non-finite animation-duration value probes also passed.
 
 ## Entries without specified behavior
 

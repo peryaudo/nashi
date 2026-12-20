@@ -107,10 +107,11 @@ private func rgba(_ color: UIColor?) throws -> String {
 @MainActor
 private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
     let children = try view.subviews.map { try snapshot($0, in: window) }
-    // UIView and UIWindow are the currently implemented public view classes.
     let name: String
     if type(of: view) == UIView.self {
         name = "UIView"
+    } else if type(of: view) == UIImageView.self {
+        name = "UIImageView"
     } else if type(of: view) == UIWindow.self {
         name = "UIWindow"
     } else {

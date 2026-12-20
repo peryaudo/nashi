@@ -315,6 +315,14 @@ public final class CGContext: Hashable {
     // ImageDrawing N1–N2 and U24–U26: sample in user space, convert to
     // premultiplied RGBA, and composite through the bitmap's existing Pixman path.
     public func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool = false) {
+        drawImage(image, in: rect, byTiling: byTiling, allowScaling: false)
+    }
+
+    package func drawLayerImage(_ image: CGImage, in rect: CGRect) {
+        drawImage(image, in: rect, byTiling: false, allowScaling: true)
+    }
+
+    private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, allowScaling: Bool) {
         guard validTransform, !rect.isNull, !rect.isInfinite,
               rect.origin.x.isFinite, rect.origin.y.isFinite,
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
@@ -344,10 +352,11 @@ public final class CGContext: Hashable {
         let a = ctm.a * sx, b = ctm.b * sx
         let c = ctm.c * sy, d = ctm.d * sy
         let origin = rect.origin.applying(ctm)
-        guard ((abs(a) == 1 && b == 0 && c == 0 && abs(d) == 1) ||
-               (a == 0 && abs(b) == 1 && abs(c) == 1 && d == 0)),
-              origin.x.isFinite, origin.y.isFinite,
-              origin.x == origin.x.rounded(), origin.y == origin.y.rounded() else {
+        let unitMapping = ((abs(a) == 1 && b == 0 && c == 0 && abs(d) == 1) ||
+                           (a == 0 && abs(b) == 1 && abs(c) == 1 && d == 0)) &&
+            origin.x.isFinite && origin.y.isFinite &&
+            origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
+        guard allowScaling || unitMapping else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
         let inverse = ctm.inverted()

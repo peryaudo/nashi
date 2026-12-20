@@ -94,6 +94,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     private let orientation: Orientation
     private let mode: RenderingMode
     private let alignment: UIEdgeInsets
+    private let storedCaps: UIEdgeInsets
+    private let storedResizingMode: ResizingMode
 
     public override init() {
         backing = nil
@@ -101,6 +103,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         orientation = .up
         mode = .automatic
         alignment = .zero
+        storedCaps = .zero
+        storedResizingMode = .tile
         super.init()
     }
 
@@ -110,6 +114,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         orientation = .up
         mode = .automatic
         alignment = .zero
+        storedCaps = .zero
+        storedResizingMode = .tile
         super.init()
     }
 
@@ -119,15 +125,19 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         self.orientation = orientation
         mode = .automatic
         alignment = .zero
+        storedCaps = .zero
+        storedResizingMode = .tile
         super.init()
     }
 
-    private init(backing: CGImage?, scale: CGFloat, orientation: Orientation, mode: RenderingMode, alignment: UIEdgeInsets) {
+    private init(backing: CGImage?, scale: CGFloat, orientation: Orientation, mode: RenderingMode, alignment: UIEdgeInsets, caps: UIEdgeInsets, resizingMode: ResizingMode) {
         self.backing = backing
         storedScale = scale
         self.orientation = orientation
         self.mode = mode
         self.alignment = alignment
+        storedCaps = caps
+        storedResizingMode = resizingMode
         super.init()
     }
 
@@ -138,6 +148,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         orientation = decoded.orientation
         mode = .automatic
         alignment = .zero
+        storedCaps = .zero
+        storedResizingMode = .tile
         super.init()
     }
 
@@ -148,6 +160,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         orientation = decoded.orientation
         mode = .automatic
         alignment = .zero
+        storedCaps = .zero
+        storedResizingMode = .tile
         super.init()
     }
 
@@ -182,8 +196,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
 
     open var renderingMode: RenderingMode { mode }
-    open var capInsets: UIEdgeInsets { .zero }
-    open var resizingMode: ResizingMode { .tile }
+    open var capInsets: UIEdgeInsets { storedCaps }
+    open var resizingMode: ResizingMode { storedResizingMode }
     open var alignmentRectInsets: UIEdgeInsets { alignment }
     // docs/spec/UIKit/UIImage.md, D29 and U10: supported bitmap images have no animations.
     open var images: [UIImage]? { nil }
@@ -200,7 +214,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
 
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIImage else { return false }
-        return self === other || (backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment)
+        return self === other || (backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && storedCaps == other.storedCaps && storedResizingMode == other.storedResizingMode)
     }
 
     open override var hash: Int { backing.map { ObjectIdentifier($0).hashValue } ?? 0 }
@@ -215,18 +229,21 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
     open func withRenderingMode(_ renderingMode: RenderingMode) -> UIImage {
         if mode == renderingMode { return self }
-        return UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: renderingMode, alignment: alignment)
+        return UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: renderingMode, alignment: alignment, caps: storedCaps, resizingMode: storedResizingMode)
     }
     open func withTintColor(_ color: UIColor) -> UIImage { nashiUnimplemented("UIImage.withTintColor(_:)") }
     open func withTintColor(_ color: UIColor, renderingMode: RenderingMode) -> UIImage { nashiUnimplemented("UIImage.withTintColor(_:renderingMode:)") }
-    open func resizableImage(withCapInsets capInsets: UIEdgeInsets) -> UIImage { nashiUnimplemented("UIImage.resizableImage(withCapInsets:)") }
-    open func resizableImage(withCapInsets capInsets: UIEdgeInsets, resizingMode: ResizingMode) -> UIImage { nashiUnimplemented("UIImage.resizableImage(withCapInsets:resizingMode:)") }
+    open func resizableImage(withCapInsets capInsets: UIEdgeInsets) -> UIImage { resizableImage(withCapInsets: capInsets, resizingMode: .tile) }
+    open func resizableImage(withCapInsets capInsets: UIEdgeInsets, resizingMode: ResizingMode) -> UIImage {
+        UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: mode,
+                alignment: alignment, caps: capInsets, resizingMode: resizingMode)
+    }
     open func withAlignmentRectInsets(_ alignmentInsets: UIEdgeInsets) -> UIImage {
-        UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: mode, alignment: alignmentInsets)
+        UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: mode, alignment: alignmentInsets, caps: storedCaps, resizingMode: storedResizingMode)
     }
     open func withHorizontallyFlippedOrientation() -> UIImage {
         let flipped = Orientation(rawValue: orientation.rawValue ^ 4)!
-        return UIImage(backing: backing, scale: storedScale, orientation: flipped, mode: mode, alignment: alignment)
+        return UIImage(backing: backing, scale: storedScale, orientation: flipped, mode: mode, alignment: alignment, caps: storedCaps, resizingMode: storedResizingMode)
     }
     open func draw(at point: CGPoint) { nashiUnimplemented("UIImage.draw(at:)") }
     open func draw(at point: CGPoint, blendMode: CGBlendMode, alpha: CGFloat) { nashiUnimplemented("UIImage.draw(at:blendMode:alpha:)") }

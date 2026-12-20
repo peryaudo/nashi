@@ -247,19 +247,19 @@ open class CALayer: NSObject, NSSecureCoding {
     public init(remoteClientId client_id: UInt32) { nashiUnimplemented("CALayer.init(remoteClientId:)") }
     open func presentation() -> Self? { nashiUnimplemented("CALayer.presentation()") }
     open func model() -> Self { nashiUnimplemented("CALayer.model()") }
-    open var contents: Any? {
-        get { nashiUnimplemented("CALayer.contents") }
-        set { nashiUnimplemented("CALayer.contents") }
+    // LayerContents U1–U4 and UIImageView Q10–Q18.
+    open var contents: Any?
+    open var contentsRect = CGRect(x: 0, y: 0, width: 1, height: 1)
+    open var contentsCenter = CGRect(x: 0, y: 0, width: 1, height: 1)
+    open var contentsGravity: CALayerContentsGravity = .resize {
+        didSet { if !CALayerContentsGravity.values.contains(contentsGravity) { contentsGravity = .center } }
     }
-    open var contentsRect: CGRect {
-        get { nashiUnimplemented("CALayer.contentsRect") }
-        set { nashiUnimplemented("CALayer.contentsRect") }
-    }
-    open var contentsCenter: CGRect {
-        get { nashiUnimplemented("CALayer.contentsCenter") }
-        set { nashiUnimplemented("CALayer.contentsCenter") }
-    }
-    open func display() { nashiUnimplemented("CALayer.display()") }
+    package var contentsTransform = CGAffineTransform.identity
+    package var contentsSwapsAxes = false
+    package var contentsUsesTemplate = false
+    package var contentsCapInsets = CGRect.zero
+    private var displayPending = false
+    open func display() { displayPending = false }
     open func draw(in ctx: CGContext) { nashiUnimplemented("CALayer.draw(in:)") }
     open var mask: CALayer? {
         get { nashiUnimplemented("CALayer.mask") }
@@ -336,18 +336,12 @@ open class CALayer: NSObject, NSSecureCoding {
         get { nashiUnimplemented("CALayer.rasterizationScale") }
         set { nashiUnimplemented("CALayer.rasterizationScale") }
     }
-    open var contentsScale: CGFloat {
-        get { nashiUnimplemented("CALayer.contentsScale") }
-        set { nashiUnimplemented("CALayer.contentsScale") }
-    }
-    open func setNeedsDisplay() { nashiUnimplemented("CALayer.setNeedsDisplay()") }
-    open func setNeedsDisplay(_ r: CGRect) { nashiUnimplemented("CALayer.setNeedsDisplay(_:)") }
-    open var needsDisplayOnBoundsChange: Bool {
-        get { nashiUnimplemented("CALayer.needsDisplayOnBoundsChange") }
-        set { nashiUnimplemented("CALayer.needsDisplayOnBoundsChange") }
-    }
-    open func displayIfNeeded() { nashiUnimplemented("CALayer.displayIfNeeded()") }
-    open func needsDisplay() -> Bool { nashiUnimplemented("CALayer.needsDisplay()") }
+    open var contentsScale: CGFloat = 1
+    open func setNeedsDisplay() { displayPending = true }
+    open func setNeedsDisplay(_ r: CGRect) { displayPending = true }
+    open var needsDisplayOnBoundsChange = false
+    open func displayIfNeeded() { if displayPending { display() } }
+    open func needsDisplay() -> Bool { displayPending }
     open class func needsDisplay(forKey key: String) -> Bool { nashiUnimplemented("CALayer.needsDisplay(forKey:)") }
     open func removeAllAnimations() { nashiUnimplemented("CALayer.removeAllAnimations()") }
     open func removeAnimation(forKey key: String) { nashiUnimplemented("CALayer.removeAnimation(forKey:)") }
@@ -408,6 +402,60 @@ open class CALayer: NSObject, NSSecureCoding {
         renderSubtree(in: ctx)
     }
 
+    private func renderContents(in ctx: CGContext) {
+        guard let image = contents as? CGImage, contentsScale.isFinite, contentsScale > 0,
+              bounds.width.isFinite, bounds.height.isFinite, !bounds.isEmpty else { return }
+        if contentsUsesTemplate { nashiUnimplemented("CALayer.render(in:)") }
+        var size = CGSize(width: CGFloat(image.width) / contentsScale, height: CGFloat(image.height) / contentsScale)
+        if contentsSwapsAxes { size = CGSize(width: size.height, height: size.width) }
+        switch contentsGravity {
+        case .resize: size = bounds.size
+        case .resizeAspect, .resizeAspectFill:
+            let x = bounds.width / size.width, y = bounds.height / size.height
+            let scale = contentsGravity == .resizeAspect ? min(x, y) : max(x, y)
+            size = CGSize(width: size.width * scale, height: size.height * scale)
+        default: break
+        }
+        var x = bounds.midX - size.width / 2, y = bounds.midY - size.height / 2
+        switch contentsGravity {
+        case .left, .topLeft, .bottomLeft: x = bounds.minX
+        case .right, .topRight, .bottomRight: x = bounds.maxX - size.width
+        default: break
+        }
+        switch contentsGravity {
+        case .bottom, .bottomLeft, .bottomRight: y = bounds.minY
+        case .top, .topLeft, .topRight: y = bounds.maxY - size.height
+        default: break
+        }
+        ctx.saveGState()
+        defer { ctx.restoreGState() }
+        ctx.translateBy(x: x, y: y)
+        ctx.scaleBy(x: size.width, y: size.height)
+        ctx.concatenate(contentsTransform)
+        let caps = contentsCapInsets
+        if caps == .zero {
+            ctx.drawLayerImage(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        } else {
+            guard !contentsSwapsAxes, contentsTransform == CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 1),
+                  size.width >= caps.origin.x + caps.size.width, size.height >= caps.origin.y + caps.size.height else {
+                nashiUnimplemented("CALayer.render(in:)")
+            }
+            let sourceX = [0, caps.origin.x * contentsScale, CGFloat(image.width) - caps.size.width * contentsScale, CGFloat(image.width)]
+            let sourceY = [0, caps.origin.y * contentsScale, CGFloat(image.height) - caps.size.height * contentsScale, CGFloat(image.height)]
+            let destX = [0, caps.origin.x / size.width, 1 - caps.size.width / size.width, 1]
+            let destY = [0, caps.origin.y / size.height, 1 - caps.size.height / size.height, 1]
+            for row in 0..<3 {
+                for column in 0..<3 {
+                    let crop = CGRect(x: sourceX[column], y: sourceY[row], width: sourceX[column+1] - sourceX[column], height: sourceY[row+1] - sourceY[row])
+                    if let part = image.cropping(to: crop) {
+                        let target = CGRect(x: destX[column], y: 1 - destY[row+1], width: destX[column+1] - destX[column], height: destY[row+1] - destY[row])
+                        ctx.drawLayerImage(part, in: target)
+                    }
+                }
+            }
+        }
+    }
+
     // SolidColorViews U1–U5: opacity fades the composed subtree.
     private func renderSubtree(in ctx: CGContext) {
         guard !isHidden, opacity > 0 else { return }
@@ -434,6 +482,7 @@ open class CALayer: NSObject, NSSecureCoding {
         if masksToBounds && finiteRenderingRadius && cornerRadius > 0 {
             ctx.clipLayerBounds(bounds, radius: cornerRadius)
         }
+        renderContents(in: ctx)
         for child in children {
             guard !child.isHidden, child.opacity > 0 else { continue }
             guard child.zPosition == 0, CATransform3DIsAffine(child.transform) else {

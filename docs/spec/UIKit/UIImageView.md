@@ -2,11 +2,12 @@
 # UIKit/UIImageView
 
 Spec memo for the view that shows an image: its images and highlight, its sizes, what its layer holds
-for each content mode, the tint of template images and the animation properties as values (PROMPT.md
-§7.6 step 2, a baseline area: nothing under `Sources/`).
+for each content mode, the tint of template images and the animation properties as values
+(PROMPT.md §7.6 step 2).
 
-State of this memo (2026-12-19): documented behavior and simulator observations from the committed
-public goldens. Linux baseline results are recorded in the known-gaps memo.
+State of this memo (2026-12-20): documented behavior and simulator observations from the committed
+public goldens, with the ordinary bitmap slice implemented on the target. Target results are recorded
+in the known-gaps memo.
 
 ## Sources
 
@@ -472,8 +473,8 @@ restore window visibility. The hierarchy capture additionally observes tint and 
 relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
-additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The Linux baseline remains
-outstanding as an implementation obligation.
+additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
+66/126 PASS, with 44 FAIL and 16 TRAP, as detailed in the known-gaps memo.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment in both scale orders.
@@ -481,3 +482,22 @@ Q37 includes a shown-window probe reading the image identity, animation arrays, 
 running state and layer row for identical frames. The distinct-frame probe additionally verifies
 the animated UIImage's frame identities and duration and reads the view's values detached,
 shown and after a turn. Neither probe measures on-screen playback over time.
+
+## Target bitmap slice
+
+The implementation uses Q1–Q7 for initialization, identity and sizing, Q10–Q22 for
+layer state and ordinary bitmap placement, Q31 for opacity, and Q40 for display
+invalidation without calling the view's drawing override. The view's layer renders its
+contents with the existing bitmap compositor. Resizable image metadata follows UIImage
+U33 and the center and placement observations in Q17.
+
+### Not probed
+
+- A highlighted image replaced or cleared while the view is already displaying a
+  highlighted image, and a repeated assignment of the same highlight flag. Q22 observes
+  only the first assignment of a highlighted image while displaying the ordinary fallback.
+- The exact filtering at a source cell boundary when the destination has fractional
+  pixel coordinates. Q13 observes cell interiors. A two-color image scaled by a
+  nonintegral factor with samples on both sides of the boundary would distinguish filters.
+- A resizable image in a view smaller than its caps, or caps on an oriented image.
+  The sampled rectangles of Q17 use an upright image and nonoverlapping caps.

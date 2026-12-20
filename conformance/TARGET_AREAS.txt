@@ -153,3 +153,4 @@ UIKit/SystemFont
 UIKit/UIImage
 SwiftData/Store
 SwiftUI/AppScene
+UIKit/UIImageView
