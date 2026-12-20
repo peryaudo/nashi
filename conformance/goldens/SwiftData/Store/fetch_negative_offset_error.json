@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/fetch_negative_offset_error",
+  "records": [
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSSQLiteErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 20
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45ef6f573c749d22cb069a08e484158d0ed7192c602b5f4ecd965ee811f02fee"
+}
