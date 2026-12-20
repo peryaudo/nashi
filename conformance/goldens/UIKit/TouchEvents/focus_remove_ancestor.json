@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/TouchEvents/focus_remove_ancestor",
+  "records": [
+    {
+      "key": "willingAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "willingFocusedBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "willingWindowAfterRemoval",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "willingFocusedAfterRemoval",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "willingQueriesAfterRemoval",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "willingCallsAfterRemoval",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "willingWindowAfterReattachment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "willingFocusedAfterReattachment",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "willingQueriesAfterReattachment",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "willingCallsAfterReattachment",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "refusingAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refusingFocusedBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refusingWindowAfterRemoval",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refusingFocusedAfterRemoval",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refusingQueriesAfterRemoval",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "refusingCallsAfterRemoval",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "refusingWindowAfterReattachment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refusingFocusedAfterReattachment",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refusingQueriesAfterReattachment",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "refusingCallsAfterReattachment",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2982e419529dc459d217bc870209bc9d244e3ab9203b2d24cbb60d6523ce9709"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TouchEvents/key_input_nil_text",
+  "records": [
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "initialHasText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assignedNilText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "assignedNilHasText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyInsertionText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "emptyInsertionHasText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deletionText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "deletionHasText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nonemptyInsertionText",
+      "kind": "value",
+      "value": "é"
+    },
+    {
+      "key": "nonemptyInsertionHasText",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd6cdb63ba497b97ef160e6b03060f0579978ef1b2656ae7c902a1d4be25e96b"
+}

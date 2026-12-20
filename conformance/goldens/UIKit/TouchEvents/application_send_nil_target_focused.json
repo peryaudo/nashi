@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TouchEvents/application_send_nil_target_focused",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focusedBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "senderNextIsParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "commonHandled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "commonFocusedCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "commonSenderParentCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "focusedAfterCommon",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "senderOnlyHandled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "senderOnlyParentCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "focusedAfterSenderOnly",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "516afe8e9562858c9f9275d2f397b287a321bf24363cfba88f777a714e674ec6"
+}
