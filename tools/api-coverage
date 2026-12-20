@@ -237,6 +237,17 @@ def load_verdicts(root, path):
         if passing is None:
             raise Unusable("%s does not exist: no run is recorded in this tree; give --verdicts the document of `tools/conform --json`" % label)
         return (lambda probe: None if probe in passing else "is not listed in %s" % label), label
+    results, _ = read_verdicts(path)
+
+    def why(probe):
+        if probe not in results:
+            return "has no verdict in the document"
+        return None if results[probe] == judge.PASS else "is %s" % results[probe]
+    return why, path
+
+
+def read_verdicts(path):
+    """Read validated public results and the target areas field of a tools/conform --json document."""
     try:
         # O_NONBLOCK: a FIFO is told from a file after it is opened, and must not be waited for.
         handle = os.open(path, os.O_RDONLY | os.O_NONBLOCK | os.O_CLOEXEC)
@@ -267,11 +278,7 @@ def load_verdicts(root, path):
             raise Unusable("%s: %s has two verdicts" % (what, item["id"]))
         results[item["id"]] = item["result"]
 
-    def why(probe):
-        if probe not in results:
-            return "has no verdict in the document"
-        return None if results[probe] == judge.PASS else "is %s" % results[probe]
-    return why, path
+    return results, document.get("target_areas")
 
 
 def source_files(root, top, *, required=False):

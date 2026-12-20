@@ -131,10 +131,10 @@ def load_ownership(root):
     if data is None:
         raise coverage.Unusable(f"{'/'.join(path)} is missing")
     document = coverage.parsed(data, "/".join(path))
-    if (type(document) is not dict or set(document) != {"version", "groups"}
-            or type(document["version"]) is not int or document["version"] != 1
-            or type(document["groups"]) is not list):
-        raise coverage.Unusable("invalid first-app ownership format (expected version 1)")
+    if (type(document) is not dict or set(document) != {"version", "groups", "aliases"}
+            or type(document["version"]) is not int or document["version"] != 2
+            or type(document["groups"]) is not list or type(document["aliases"]) is not list):
+        raise coverage.Unusable("invalid first-app ownership format (expected version 2)")
     roots = defaultdict(dict)
     members = defaultdict(dict)
     for group in document["groups"]:
@@ -154,7 +154,19 @@ def load_ownership(root):
                 if module in index[name]:
                     raise coverage.Unusable(f"duplicate ownership name {module}.{name}")
                 index[name][module] = evidence
-    return roots, members
+    aliases = {}
+    for entry in document["aliases"]:
+        if (type(entry) is not dict or set(entry) != {"module", "name", "targetModule", "target", "source"}
+                or any(type(entry[key]) is not str or not entry[key].isidentifier()
+                       for key in ("module", "name", "targetModule", "target"))
+                or entry["module"] == entry["targetModule"]
+                or type(entry["source"]) is not str or not entry["source"].strip()):
+            raise coverage.Unusable("invalid first-app alias ownership note")
+        key = entry["module"], entry["name"]
+        if key in aliases:
+            raise coverage.Unusable(f"duplicate alias ownership note {'.'.join(key)}")
+        aliases[key] = (entry["targetModule"], entry["target"], entry["source"])
+    return roots, members, aliases
 
 
 def load_compile_probes(root):
@@ -165,15 +177,17 @@ def load_compile_probes(root):
         raise coverage.Unusable(f"{'/'.join(path)} is missing")
     document = coverage.parsed(data, "/".join(path))
     if (type(document) is not dict or set(document) != {"version", "entries"}
-            or type(document["version"]) is not int or document["version"] != 1
+            or type(document["version"]) is not int or document["version"] != 2
             or type(document["entries"]) is not list):
-        raise coverage.Unusable("invalid first-app compile probe format (expected version 1)")
+        raise coverage.Unusable("invalid first-app compile probe format (expected version 2)")
     indexed = defaultdict(list)
     seen = set()
     judge = coverage.judge
     public = set(coverage.public_probes(root))
+    targets = target_probe_areas(root)
     for entry in document["entries"]:
-        if (type(entry) is not dict or set(entry) != {"probe", "reference", "symbol"}
+        if (type(entry) is not dict or set(entry) not in ({"probe", "reference", "symbol"},
+                                                         {"probe", "reference", "symbol", "targetProbe"})
                 or any(type(value) is not str or not value or not coverage.writable(value)
                        for value in entry.values())
                 or not judge.PROBE_ID.fullmatch(entry["probe"])):
@@ -192,6 +206,13 @@ def load_compile_probes(root):
         if (len(records) != 1 or records[0].get("key") != "compiles"
                 or records[0].get("kind") != "value" or records[0].get("value") is not True):
             raise coverage.Unusable(f"{probe}: oracle golden does not record compiles = true")
+        target_probe = entry.get("targetProbe")
+        if target_probe is not None:
+            if target_probe not in public or target_probe.rsplit("/", 1)[0] not in targets:
+                raise coverage.Unusable(f"{probe}: {target_probe} is not a public target probe")
+            _, _, refused = judge.usable_golden(root, judge.PUBLIC, target_probe)
+            if refused:
+                raise coverage.Unusable(f"{target_probe}: missing or unusable target oracle golden ({refused})")
         indexed[module, entry["reference"]].append(entry)
     expected = {probe for probe in public if probe.split("/")[1] == "FirstAppInventory"
                 and probe.split("/")[2].startswith("compile_ownership_")}
@@ -200,9 +221,49 @@ def load_compile_probes(root):
     return indexed
 
 
-def render(root, files, external, descriptions, ownership, oracle_probes):
+def target_probe_areas(root):
+    judge = coverage.judge
+    data = coverage.read(root, judge.TARGET_AREAS_FILE, judge.TARGET_AREAS)
+    if data is None:
+        raise coverage.Unusable(f"{judge.TARGET_AREAS} is missing")
+    return set(judge.parse_target_areas(coverage.decoded(data, judge.TARGET_AREAS)))
+
+
+def current_verdicts(root, paths, public, configured_targets):
+    recorded, label = coverage.load_verdicts(root, None)
+    observed = {}
+    observed_target = set()
+    for path in paths:
+        results, target_areas = coverage.read_verdicts(path)
+        if (type(target_areas) is not list or any(type(area) is not str for area in target_areas)
+                or len(set(target_areas)) != len(target_areas)
+                or set(target_areas) - configured_targets
+                or set(target_areas) - {probe.rsplit("/", 1)[0] for probe in results}):
+            raise coverage.Unusable(f"{path}: invalid current target areas")
+        if results.keys() - public:
+            raise coverage.Unusable(f"{path}: verdicts include non-public probes")
+        if results.keys() & observed.keys():
+            raise coverage.Unusable(f"{path}: duplicate current verdicts")
+        observed.update(results)
+        observed_target.update(probe for probe in results if probe.rsplit("/", 1)[0] in target_areas)
+    if observed:
+        areas = sorted({probe.rsplit("/", 1)[0] for probe in observed})
+        label += "; current public conform --json for " + ", ".join(areas)
+
+    def why(probe):
+        if probe in observed:
+            return None if observed[probe] == coverage.judge.PASS else "is " + observed[probe]
+        return recorded(probe)
+
+    def on_target(probe):
+        return probe in observed_target if probe in observed else probe.rsplit("/", 1)[0] in configured_targets
+
+    return why, label, on_target
+
+
+def render(root, files, external, descriptions, ownership, oracle_probes, verdict_paths):
     imported = set().union(*(set(file["imports"]) for file in files)) - external
-    root_hints, member_hints = ownership
+    root_hints, member_hints, aliases = ownership
     noted_modules = {module for index in (root_hints, member_hints)
                      for group in index.values() for module in group}
     modules = imported | noted_modules | {module for module, _ in oracle_probes} | {
@@ -219,8 +280,9 @@ def render(root, files, external, descriptions, ownership, oracle_probes):
             stem, labels = usage["call_parts"](symbol["name"])
             if "." in stem:
                 suffixes[module][stem.rpartition(".")[2]].append((labels, symbol))
-    why, verdicts = coverage.load_verdicts(root, None)
     public = set(coverage.public_probes(root))
+    target_areas = target_probe_areas(root)
+    why, verdicts, on_target = current_verdicts(root, verdict_paths, public, target_areas)
     counts = Counter()
     scopes = defaultdict(set)
     own = defaultdict(list)
@@ -261,7 +323,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes):
             if root_name in types or root_name in declarations[module]:
                 owners[module] = "receiver type inventory or declaration"
             exact = oracle_probes.get((module, qualified), ())
-            if exact and (not name.startswith(".") or module in scope):
+            if exact:
+                # The mapping is an explicit witness for the written call, including re-exported names.
                 witnesses[module] = exact
             matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
             if name.startswith(".") and module in scope:
@@ -278,6 +341,26 @@ def render(root, files, external, descriptions, ownership, oracle_probes):
         if explicit_module:
             candidates = [item for item in candidates if item[0] == explicit_module]
             owners = {explicit_module: "explicit module qualifier"}
+        alias_notes = []
+        if kind == "types" and not explicit_module and len(candidates) > 1:
+            candidate_keys = {(module, qualified) for module, qualified, _ in candidates}
+            removable = {}
+            for module, qualified, matches in candidates:
+                note = aliases.get((module, qualified))
+                if note and (note[0], note[1]) in candidate_keys and matches and all(
+                        entry["kind"] == "typealias" for entry in matches):
+                    removable[module, qualified] = note
+            remaining = [item for item in candidates if (item[0], item[1]) not in removable]
+            if len(remaining) == 1 and all((note[0], note[1]) == remaining[0][:2] for note in removable.values()):
+                candidates = remaining
+                for (module, qualified), note in sorted(removable.items()):
+                    detail = f"{module}.{qualified} aliases {note[0]}.{note[1]} ({note[2]})"
+                    for entry in witnesses.get(module, ()):
+                        probe = entry["probe"]
+                        reason = why(probe)
+                        result = "PASS" if reason is None else reason
+                        detail += f"; oracle compiles: {probe}, Linux {result}"
+                    alias_notes.append(detail)
         if app_match and not stem.startswith(".") and not candidates:
             # The app declares this bare function or qualified member spelling.
             continue
@@ -318,16 +401,26 @@ def render(root, files, external, descriptions, ownership, oracle_probes):
             passed = {probe for probe in probes if probe in public and why(probe) is None}
             checked = "yes" if passed == probes else "some" if passed else "no" if probes - {None} else "no entry"
             found = {symbol for symbol in names if symbol in declarations[module]}
-            status = "yes" if found == names or checked == "yes" else "some" if found or passed else "no"
+            target_witnesses = {entry["symbol"]: entry["targetProbe"] for entry in exact
+                                if "targetProbe" in entry and on_target(entry["targetProbe"])
+                                and why(entry["targetProbe"]) is None}
+            found.update(names & target_witnesses.keys())
+            target_passed = {probe for probe in passed if on_target(probe)}
+            status = ("yes" if found == names or target_passed == probes else
+                      "some" if found or target_passed else "unknown" if passed else "no")
             detail = ", ".join(sorted(names))
             if exact:
                 detail += " (oracle compiles: " + ", ".join(entry["probe"] for entry in exact) + ")"
                 if name.startswith("."):
                     detail += " (receiver candidate)"
+            if target_witnesses:
+                detail += " (target evidence: " + ", ".join(sorted(set(target_witnesses.values()))) + ")"
             if fallback:
                 detail += f" ({fallback})"
                 if fallback.startswith("planned ownership:"):
                     planned_counts[module] += 1
+            if alias_notes:
+                detail += "; " + "; ".join(alias_notes)
             rows[module].append((name, kind, count, status, checked, detail))
     lines = ["# First app framework references", "", "Generated by `tools/api-usage/first-app`.",
              "", "| Module | Reference rows | References | Declared (yes) | Compile probe passes (yes) | Planned ownership rows |",
@@ -341,12 +434,14 @@ def render(root, files, external, descriptions, ownership, oracle_probes):
                   f"Compile verdicts: `{verdicts}`.", "",
                   "Names are syntactic references. Inventory matches and public source declarations establish",
                   "candidate ownership. All `#if` branches are included. A declaration is counted when",
-                  "the public Swift source declares the name or all matching compile probes pass.",
+                  "public Swift source declares the name, or current target probe evidence establishes it.",
+                  "A host-only compile pass leaves declaration status unknown without source or target evidence.",
                   "App-declared functions and qualified members are excluded. Missing inventory rows use",
                   "explicit module qualifiers, receiver type ownership, or `docs/first-app-ownership.json`.",
                   "`docs/first-app-compile-probes.json` links spellings to current oracle compile goldens.",
                   "Receiver candidates demonstrate public calls on the recorded receiver and argument shape.",
                   "The Linux compile verdict remains independent of the oracle observation.",
+                  "Documented aliases with equal type identity are counted with their underlying type for unqualified references.",
                   "Planned ownership is provisional project scope awaiting official documentation review.",
                   "Rows with genuinely ambiguous ownership are listed once under Unresolved, outside module counts.",
                   "See `tools/api-usage/README.md` for limitations."])
@@ -364,6 +459,7 @@ def main():
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--app", type=Path)
     parser.add_argument("--packages", type=Path)
+    parser.add_argument("--verdicts", action="append", default=[], help="current public tools/conform --json result, repeatable")
     args = parser.parse_args()
     root = args.root.resolve()
     app = (args.app or root / "apps/clean-architecture-swiftui/src").absolute()
@@ -372,7 +468,7 @@ def main():
         ownership = load_ownership(root)
         oracle_probes = load_compile_probes(root)
         files, external, descriptions = inputs(app, packages)
-        markdown = render(root, files, external, descriptions, ownership, oracle_probes)
+        markdown = render(root, files, external, descriptions, ownership, oracle_probes, args.verdicts)
         report["write"](root, markdown, ("docs", "first-app.md"))
     except (coverage.Unusable, coverage.judge.ConformError, OSError, KeyError, TypeError, ValueError) as error:
         print(f"first-app: {error}", file=sys.stderr)

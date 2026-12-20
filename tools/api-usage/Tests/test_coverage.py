@@ -83,7 +83,8 @@ class UsageCoverage(unittest.TestCase):
                   symbol("SharedName", "struct", compileProbe=None),
                   symbol("Value.action()", "method", compileProbe=None),
                   symbol("callback()", "function", compileProbe=None),
-                  symbol("localCallback()", "function", compileProbe=None))
+                  symbol("localCallback()", "function", compileProbe=None),
+                  symbol("AliasValue", "typealias", declaration="typealias AliasValue = Other.AliasValue", compileProbe=None))
         self.put("Sources/Kit/Value.swift", "public struct OtherValue {}\n")
         self.put("app/Package.swift", """// swift-tools-version: 6.1
 import PackageDescription
@@ -96,7 +97,8 @@ let package = Package(name: "Fixture", dependencies: [
 """)
         self.put("api-docs/Other.json", json.dumps(dict(module="Other", symbols=[
             symbol("Reexported", "struct", area="Other/Main", compileProbe=None),
-            symbol("SharedName", "struct", area="Other/Main", compileProbe=None)])))
+            symbol("SharedName", "struct", area="Other/Main", compileProbe=None),
+            symbol("AliasValue", "struct", area="Other/Main", compileProbe=None)])))
         self.put("app/Sources/Fixture/App.swift", """import Kit
 let v = Value()
 let x = Value.missing
@@ -106,6 +108,8 @@ let reexported: Reexported
 let unknown: Uncatalogued
 let never: Never
 let shared: SharedName
+let alias: AliasValue
+let explicitAlias: Kit.AliasValue
 struct Own {
     func ownMethod() { appFunction(label: 1) }
     func action() {}
@@ -137,28 +141,39 @@ let member = PlannedType.missingMember
 let transformed = planned.newModifier()
 let multiple = PlannedType.multiple()
 """)
-        ownership = {"version": 1, "groups": [{
+        ownership = {"version": 2, "groups": [{
             "module": "NewKit", "basis": "planned", "source": "fixture planning list",
-            "roots": ["PlannedType", "PlannedOnly"], "members": ["newModifier"]}]}
+            "roots": ["PlannedType", "PlannedOnly"], "members": ["newModifier"]}],
+            "aliases": [{"module": "Kit", "name": "AliasValue", "targetModule": "Other", "target": "AliasValue",
+                         "source": "fixture alias memo"}]}
         ownership_path = self.put("docs/first-app-ownership.json", json.dumps(ownership))
         type_probe = "NewKit/FirstAppInventory/compile_ownership_type_PlannedType"
         member_probe = "NewKit/FirstAppInventory/compile_ownership_member_newModifier"
         multiple_one = "NewKit/FirstAppInventory/compile_ownership_member_multiple_one"
         multiple_two = "NewKit/FirstAppInventory/compile_ownership_member_multiple_two"
+        host_probe = "HostKit/FirstAppInventory/compile_ownership_type_HostType"
+        targeted_host_probe = "HostKit/FirstAppInventory/compile_ownership_type_TargetedType"
+        targeted_target_probe = "Kit/Main/compile_HostKit_TargetedType"
+        self.put("app/Sources/Fixture/Host.swift", "import HostKit\nlet host: HostKit.HostType\nlet targeted: HostKit.TargetedType\n")
+        self.put(TARGETS, "Kit/Main\nNewKit/FirstAppInventory\n")
         golden_paths = {}
         golden_documents = {}
-        for probe in (type_probe, member_probe, multiple_one, multiple_two):
+        for probe in (type_probe, member_probe, multiple_one, multiple_two, host_probe, targeted_host_probe, targeted_target_probe):
             source = "// Fixture compile witness " + probe + "\n"
+            if probe == targeted_target_probe:
+                source += "import HostKit\nlet _: HostKit.TargetedType.Type = HostKit.TargetedType.self\n"
             self.put("conformance/probes/" + probe + ".swift", source)
             golden = {"schema": 1, "probe": probe, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
                       "records": [{"key": "compiles", "kind": "value", "value": True}], "screenshots": []}
             golden_documents[probe] = golden
             golden_paths[probe] = self.put("conformance/goldens/" + probe + ".json", json.dumps(golden))
-        self.put("conformance/PASSING.txt", "\n".join(sorted((PROBE, type_probe, multiple_one))) + "\n")
-        compile_map = {"version": 1, "entries": [
+        self.put("conformance/PASSING.txt", "\n".join(sorted((PROBE, type_probe, multiple_one, targeted_target_probe))) + "\n")
+        compile_map = {"version": 2, "entries": [
             {"probe": type_probe, "reference": "PlannedType", "symbol": "PlannedType"},
             {"probe": member_probe, "reference": ".newModifier()", "symbol": "PlannedType.newModifier()"},
             {"probe": multiple_one, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"},
+            {"probe": host_probe, "reference": "HostType", "symbol": "HostType"},
+            {"probe": targeted_host_probe, "reference": "TargetedType", "symbol": "TargetedType", "targetProbe": targeted_target_probe},
             {"probe": multiple_two, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"}]}
         map_path = self.put("docs/first-app-compile-probes.json", json.dumps(compile_map))
         self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
@@ -175,7 +190,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
-        self.assertIn("| Kit | 5 | 12 | 3 | 2 | 0 |\n", report)
+        self.assertIn("| Kit | 6 | 13 | 3 | 2 | 0 |\n", report)
         self.assertIn("| NewKit | 6 | 8 | 1 | 1 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
@@ -184,8 +199,12 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | some | some | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
-        self.assertIn("| Other | 1 | 1 | 0 | 0 | 0 |\n", report)
+        self.assertIn("| Other | 2 | 2 | 0 | 0 | 0 |\n", report)
         self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
+        self.assertIn("| AliasValue | types | 1 | no | no entry | AliasValue; Kit.AliasValue aliases Other.AliasValue (fixture alias memo) |\n", report)
+        self.assertIn("| Kit.AliasValue | types | 1 | no | no entry | AliasValue |\n", report)
+        self.assertIn(f"| HostKit.HostType | types | 1 | no | no | HostType (oracle compiles: {host_probe}) |\n", report)
+        self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | no | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         unresolved = report.split("## Unresolved\n", 1)[1]
         self.assertIn("| Uncatalogued | types | 1 | unknown | unknown | imports: Kit |\n", unresolved)
         self.assertIn("| Never | types | 1 | unknown | unknown | imports: Kit |\n", unresolved)
@@ -200,6 +219,20 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn("| Value.missing | members | 1 | no | no entry | Value.missing |\n", report)
         self.assertNotIn("Excluded", report)
         self.assertNotIn("old report", report)
+        verdict_path = self.put("current.json", json.dumps({"probes": [
+            {"id": host_probe, "result": "PASS"}, {"id": targeted_host_probe, "result": "PASS"},
+            {"id": type_probe, "result": "PASS"}, {"id": multiple_one, "result": "FAIL"}], "target_areas": []}))
+        result = run(command + ["--verdicts", verdict_path])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = output.read_text()
+        self.assertIn(f"| HostKit.HostType | types | 1 | unknown | yes | HostType (oracle compiles: {host_probe}) |\n", report)
+        self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | yes | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
+        self.assertIn(f"| PlannedType.multiple() | members | 1 | no | no | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 3 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        result = run(command + ["--verdicts", verdict_path, "--verdicts", verdict_path])
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn("duplicate current verdicts", result.stderr)
+        self.assertEqual(output.read_text(), report)
         golden_paths[member_probe].unlink()
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)

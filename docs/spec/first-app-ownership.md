@@ -9,8 +9,8 @@ references, including the explicit receiver spelling used in a member witness.
 
 ## Oracle answers
 
-The 167 public probes under `SwiftUI/FirstAppInventory`, `SwiftData/FirstAppInventory`,
-`UIKit/FirstAppInventory` and `UserNotifications/FirstAppInventory` each have a current
+The 184 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
+UserNotifications, Dispatch, Foundation and Combine each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
 
@@ -39,6 +39,20 @@ report checks the golden against the source hash before using it.
   `Path(rect)` and `Path(path)` with a `CGRect` and `CGPath`, respectively. Both
   witness the written initializer spelling `Path.init(_:)`, without identifying
   which overload the source expression selects.
+- The further 17 witnesses compile the @Entry application to `EnvironmentValues`,
+  `#Preview` with a `Text` and a preview with fixed-layout traits, `withAnimation`
+  and `Animation.easeInOut(duration:)`, the typed `Text.font` and `Text.fontWeight`
+  calls, the `Rectangle.fill` and `Rectangle.stroke` calls, and the view's
+  `modelContainer(_:)` call with a `SwiftData.ModelContainer`. The Dispatch witnesses
+  compile `DispatchQueue`, `DispatchTime`, `DispatchQueue.main` and `DispatchTime.now()`.
+  `Foundation/FirstAppInventory/compile_ownership_constant_NSUserCancelledError`
+  compiles an `Int` reference to that constant. Both the Foundation and Combine
+  `compile_ownership_type_ObservableObject` goldens record `compiles = true`.
+  [FOO] and U1 of `docs/spec/Foundation/CombineAliases.md` establish that these
+  spellings refer to the same underlying Combine protocol, based on the documentation
+  and the `Foundation/CombineAliases/observable_object_same_type_as_combine` and
+  `observable_object_type_name` oracle records. The report therefore counts an
+  unqualified reference once under Combine, retaining the Foundation alias evidence.
 - The observations establish availability of these public references on the oracle.
   They do not establish overload identity, underlying declaring extension, behavior,
   or availability on the Linux target. The public passing list supplies the separate
@@ -57,8 +71,25 @@ nested type such as `EnvironmentValues.Diff` is excluded from the framework inve
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/120 PASS` for SwiftUI, `0/20 PASS`
+The filtered Linux conform judges reported `0/130 PASS` for SwiftUI, `0/20 PASS`
 for SwiftData, `0/15 PASS` for UIKit, and `0/12 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.
+
+The latest filtered judges additionally reported Dispatch `4/4 PASS`, Combine
+`1/1 PASS` and Foundation `1/2 PASS`. Their JSON documents have empty `target_areas`,
+so these runs established Linux host compile verdicts. The report overlays those
+current public results on the recorded passing list and leaves target declaration
+status unknown for a host pass without source or target-compile evidence. Existing
+public target witnesses `Combine/FoundationIntegration/compile_dispatch_with_combine_and_dispatch`
+(qualified module import and `DispatchQueue.main`) and `Combine/FoundationIntegration/dispatch_now`
+(`DispatchTime.now()` and the queue time) are listed in `PASSING.txt` and have current
+oracle goldens. They establish the corresponding Dispatch declarations on the target,
+independently of the four new host compile passes. `NSUserCancelledError` has only a
+host compile pass here, so the report leaves its target declaration status unknown. The
+Foundation failure is `Foundation/FirstAppInventory/compile_ownership_type_ObservableObject`
+on the host-only build. The target source already declares the alias and the
+`Foundation/CombineAliases/compile_typealias_ObservableObject` target probe is in
+`PASSING.txt`. The new qualified witness needs appropriate target placement (see
+`docs/known-gaps/Foundation/FirstAppInventory.md`).

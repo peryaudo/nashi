@@ -2,13 +2,17 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 120 probes wait for
+module in the filtered probe build, so these 130 probes wait for
 harness/first-app-modules and SwiftUI/FirstAppDeclarations.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
 
 Probe IDs below are relative to this area.
 
+- `compile_ownership_function_withAnimation`
+- `compile_ownership_macro_Entry`
+- `compile_ownership_macro_Preview`
+- `compile_ownership_member_Animation_easeInOut_duration`
 - `compile_ownership_member_Animation_linear_duration`
 - `compile_ownership_member_Button_init_action_label`
 - `compile_ownership_member_CircularProgressViewStyle_init`
@@ -35,6 +39,7 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_Path_init`
 - `compile_ownership_member_Path_init_cgPath`
 - `compile_ownership_member_Path_init_rect`
+- `compile_ownership_member_Preview_fixedLayout`
 - `compile_ownership_member_ProgressView_init`
 - `compile_ownership_member_Rectangle_init`
 - `compile_ownership_member_RoundedRectangle_init_cornerRadius`
@@ -56,11 +61,15 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_bold`
 - `compile_ownership_member_environment`
 - `compile_ownership_member_equatable`
+- `compile_ownership_member_fill`
+- `compile_ownership_member_font`
+- `compile_ownership_member_fontWeight`
 - `compile_ownership_member_frame_maxWidth`
 - `compile_ownership_member_frame_maxWidth_maxHeight`
 - `compile_ownership_member_frame_width_height`
 - `compile_ownership_member_hidden`
 - `compile_ownership_member_ignoresSafeArea`
+- `compile_ownership_member_modelContainer`
 - `compile_ownership_member_modifier`
 - `compile_ownership_member_multilineTextAlignment`
 - `compile_ownership_member_navigationBarTitle`
@@ -78,6 +87,7 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_resizable`
 - `compile_ownership_member_searchable`
 - `compile_ownership_member_sheet`
+- `compile_ownership_member_stroke`
 - `compile_ownership_member_toolbar`
 - `compile_ownership_type_Animation`
 - `compile_ownership_type_App`

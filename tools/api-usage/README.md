@@ -195,22 +195,35 @@ It matches documented names, including argument labels using the cumulative cove
 above. Receiver-less members are matched by suffix only to suggest candidates. A shared
 import does not establish ownership, since modules can re-export names. A missing inventory
 entry can still be attributed using an explicit module qualifier, an inventoried receiver type,
-or an ownership note in `docs/first-app-ownership.json`. The latter is version 1, an object
-with `version` and `groups`. Each group has `module`, `basis` (`documented` or `planned`),
+or an ownership note in `docs/first-app-ownership.json`. The latter is version 2, an object
+with `version`, `groups` and `aliases`. Each group has `module`, `basis` (`documented` or `planned`),
 `source` (citation), `roots` (unqualified type or function names) and `members` (receiver-less
 member stems). Documented notes cite existing official-documentation summaries. Planned notes
 cite the project scope and are provisional leads for the subsequent official-documentation
 inventory work. The report marks their provenance explicitly and tallies planned ownership
-rows separately in the module summary. `no` only describes the absence of a target declaration.
-`docs/first-app-compile-probes.json` (version 1, `entries` array) maps each public compile
+rows separately in the module summary. `aliases` entries identify a documented type alias
+(`module`, `name`) and its defining type (`targetModule`, `target`) with a `source` citation.
+When both are inventory candidates for an unqualified type reference, the defining type gets
+the row and the alias evidence is retained. A qualified alias reference keeps its module.
+`no` describes the absence of target declaration evidence; a host-only pass without source
+or target proof yields `unknown`.
+`docs/first-app-compile-probes.json` (version 2, `entries` array) maps each public compile
 witness to its `probe` ID, syntactic `reference` spelling and `symbol` spelling on the
-observed receiver. Entries are unique by probe ID, and every public `FirstAppInventory`
+observed receiver. An optional `targetProbe` names a current public target witness whose
+source also uses that reference; its passing verdict supplies declaration evidence, independently
+of the mapped compile probe's verdict. Entries are unique by probe ID, and every public `FirstAppInventory`
 probe whose name starts with `compile_ownership_` needs a mapping. The report validates the current
 public oracle golden and requires a single boolean `compiles = true` record. Missing,
 stale or invalid goldens fail report generation. Type and macro entries supply ownership
 for their exact names; member entries witness only the receiver and call form recorded.
 A bare member with a witness is shown as a receiver candidate, not a resolved overload.
 The Linux passing list independently determines whether the mapped compile probe passes.
+To incorporate current filtered Linux verdicts, pass `--verdicts <file>` for each public
+`tools/conform --filter <Module>/<Area> --json` result. The tool overlays these results on
+the recorded list without modifying it. The report names the covered areas. Distinct files
+must not overlap, and no verdict for a non-public probe is accepted. The JSON
+`target_areas` identifies actual target verdicts, checked against `TARGET_AREAS.txt`.
+For recorded verdicts the configured target areas supply that distinction.
 See `docs/spec/first-app-ownership.md` for the oracle observations. Missing member entries of known receivers inherit the
 receiver's ownership for planning; extensions may need further review. References without
 unique ownership evidence appear once under Unresolved, with candidate inventory names,
@@ -219,8 +232,8 @@ excluded from framework counts. SwiftSyntax cannot determine receiver types,
 resolve overloads, or discover the exports of frameworks whose inventory is absent. Some
 local members and standard-library references can occur among unresolved rows.
 `swift-decls` supplies public source declaration names, including inactive branches.
-A passing public compile probe from `conformance/PASSING.txt` is target evidence,
-including TypeIndex compile probes. `some` means only some matching entries qualify;
+A passing public compile probe from a listed target area is target evidence,
+including TypeIndex compile probes. A host pass is reported independently. `some` means only some matching entries qualify;
 `no entry` means there is no compile probe specified. Missing inventories are expected
 for modules still awaiting their first inventory items. Counts describe reference rows,
 not distinct overloads.

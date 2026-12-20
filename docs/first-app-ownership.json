@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "groups": [
     {
       "module": "UIKit",
@@ -119,6 +119,15 @@
       "source": "BACKLOG.md, UserNotifications/Center",
       "roots": ["UNUserNotificationCenter"],
       "members": ["requestAuthorization", "getNotificationSettings"]
+    }
+  ],
+  "aliases": [
+    {
+      "module": "Foundation",
+      "name": "ObservableObject",
+      "targetModule": "Combine",
+      "target": "ObservableObject",
+      "source": "docs/spec/Foundation/CombineAliases.md, FOO and U1"
     }
   ]
 }
