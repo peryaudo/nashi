@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TextInput/focus_move_to_occupied_window",
+  "records": [
+    {
+      "key": "firstAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focusedBeforeMove",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focusedAfterMove",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "moverResignation",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "incumbentResignation",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7c04e8f655a84ab710ee22b93fc65a120f4d8280555a3824d7315eda8cda3c2"
+}

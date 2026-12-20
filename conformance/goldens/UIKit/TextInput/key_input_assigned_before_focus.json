@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TextInput/key_input_assigned_before_focus",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeEdit",
+      "kind": "value",
+      "value": "abcd"
+    },
+    {
+      "key": "afterInsert",
+      "kind": "value",
+      "value": "abcdXY"
+    },
+    {
+      "key": "afterFirstDelete",
+      "kind": "value",
+      "value": "abcdX"
+    },
+    {
+      "key": "afterSecondDelete",
+      "kind": "value",
+      "value": "abcd"
+    },
+    {
+      "key": "afterThirdDelete",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "stillFocused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2aef1e09846cc4c515bf0970f6ef580bce0d94f52585321a313054e90742a5e"
+}

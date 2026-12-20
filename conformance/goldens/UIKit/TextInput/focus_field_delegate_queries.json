@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/TextInput/focus_field_delegate_queries",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligibilityCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acquisitionCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stillFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refusalCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focusedAfterRefusal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dc18b5b35ffeffd6fb1923816ca9523964582403d5ba0eec86523dc44a46df3"
+}
