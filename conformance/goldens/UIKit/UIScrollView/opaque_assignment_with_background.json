@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIScrollView/opaque_assignment_with_background",
+  "records": [
+    {
+      "key": "solidInitial",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "solidAfterFalse",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "solidAfterTrue",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "translucentInitial",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "translucentAfterFalse",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "translucentAfterTrue",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e97570ef4a3dd8f34a033879c94ab559ef76baee86867ee353326a70b431990"
+}

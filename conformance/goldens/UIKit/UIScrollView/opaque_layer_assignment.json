@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/opaque_layer_assignment",
+  "records": [
+    {
+      "key": "afterLayerFalse",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "afterLayerTrue",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "149bf65a3d305bcbce5dc69837c1b132b8af9b4fa534d900ceadf9b6fb0cce4f"
+}
