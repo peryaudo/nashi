@@ -90,6 +90,29 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(live(), 0)
                 compared.assert_called_once_with(root / '.build/oracle-app-scenario-live-failure.txt')
 
+    def test_live_retains_failed_and_incomplete_responses(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            recorded = root / '.build/oracle-app-scenario-recorded-trees.json'
+            failed = json.dumps({"ok": False, "error": "search: typing failed"})
+            incomplete = json.dumps({"ok": True, "schema": 1, "unmatched_requests": [],
+                                     "steps": [{"id": "launch"}]})
+            with patch(__name__ + '.ROOT', root), patch.object(subprocess, 'run') as command, \
+                    redirect_stdout(io.StringIO()) as output:
+                command.side_effect = [subprocess.CompletedProcess([], 0),
+                                       subprocess.CompletedProcess([], 1, failed, '')]
+                self.assertEqual(live(), 1)
+                self.assertEqual(recorded.read_text(), failed)
+                self.assertIn(str(recorded), output.getvalue())
+                output.truncate(0)
+                output.seek(0)
+                command.side_effect = [subprocess.CompletedProcess([], 0),
+                                       subprocess.CompletedProcess([], 0, incomplete, '')]
+                with self.assertRaises(AssertionError):
+                    live()
+                self.assertEqual(recorded.read_text(), incomplete)
+                self.assertIn(str(recorded), output.getvalue())
+
     def test_tree_inventory_rejects_invalid_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -755,8 +778,13 @@ def live():
     if clone.returncode:
         return clone.returncode
     done = request_live("clean-architecture-swiftui")
+    recorded.parent.mkdir(parents=True, exist_ok=True)
+    recorded.write_text(done.stdout, encoding="utf-8")
     if done.returncode:
-        return failed_live(done, diagnostic)
+        status = failed_live(done, diagnostic)
+        print(f"Live oracle result retained at {recorded}.", flush=True)
+        return status
+    print(f"Live oracle result retained at {recorded}.", flush=True)
     result = json.loads(done.stdout)
     test = unittest.TestCase()
     test.assertIs(result["ok"], True)
@@ -764,8 +792,6 @@ def live():
     test.assertIsInstance(result["unmatched_requests"], list)
     test.assertEqual([step["id"] for step in result["steps"]],
                      ["launch", "search", "country", "flag", "close", "back"])
-    recorded.parent.mkdir(parents=True, exist_ok=True)
-    recorded.write_text(done.stdout, encoding="utf-8")
     try:
         live_inventory = first_app_trees.render_file(recorded, ROOT)
     except (OSError, ValueError, KeyError, TypeError) as error:
@@ -780,7 +806,6 @@ def live():
             raise ValueError('the committed tree inventory differs from its recorded trees')
     except (OSError, ValueError, KeyError, TypeError) as error:
         print(f'first-app-trees: {error}')
-        print(f'Live oracle result retained at {recorded}.')
         print(live_inventory)
         return 1
     print("oracle app-scenario: all step snapshots validated")

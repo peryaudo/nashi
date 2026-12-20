@@ -257,7 +257,7 @@ def main():
         results += linting.result()
     # The live scenario restores a clone and replays on the built target. Finish
     # the other checks, including API usage, before it changes the app workspace.
-    if built[0][1] == 0 and scenario_live:
+    if scenario_live:
         results += phase("app-scenario", [APP_SCENARIO_LIVE], phases)
     for directory in ("tools", "harness", ".claude/hooks", "harness/git-hooks"):
         for name in sorted(os.listdir(os.path.join(WT, directory))):
