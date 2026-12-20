@@ -123,8 +123,8 @@ What the at-rest cases need of these, from the goldens cited under "Oracle answe
 - With `refreshable` on the list the tree holds one `UIRefreshControl`, and exactly one scroll view returns it from `refreshControl`, at the frame R3 cites; with
   `refreshable` on a fixed-size view neither exists. So `UIScrollView.refreshControl` must be readable, and the refresh region of the target must be that control.
 - Unspecified: confirm with a probe — `isRefreshing` of that control at rest: `false` (as the documentation's meaning implies with no refresh triggered) or `true`.
-  Not probed; a walk that reads it at rest settles it.
-- Unspecified: confirm with a probe — the raw values of `UISearchBar.Style` cases: `0, 1, 2` in declaration order, or other. Not probed.
+  The public `refreshable_idle_flag` walk reads it at rest; oracle answer pending.
+- Unspecified: confirm with a probe — the raw values of `UISearchBar.Style` cases: `0, 1, 2` in declaration order, or other. `UIKit/UISearchBar/Style_raw_values` records all three; oracle answer pending.
 
 ## How to observe
 
@@ -207,4 +207,4 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
 
 ## Probe coverage
 
-The mounted public cases record the titled list without modifiers and with each modifier, the search modifier on the stack, untitled and fixed-color roots, explicit automatic placement, a custom prompt, and a list outside a navigation container. Empty builder, explicit empty view and counted empty content distinguish the toolbar cases. The complete chain and its reordered form cover the first screen. Separate UIKit walks observe search and refresh controls by their public types. Each mount records binding writes, refresh calls, counts, geometry preferences, public navigation bar frames and the structural snapshot at rest. The oracle results are summarized above.
+The mounted public cases record the titled list without modifiers and with each modifier, the search modifier on the stack, untitled and fixed-color roots, explicit automatic placement, a custom prompt, and a list outside a navigation container. Empty builder, explicit empty view and counted empty content distinguish the toolbar cases. The complete chain and its reordered form cover the first screen. Separate UIKit walks observe search and refresh controls by their public types. Each mount records binding writes, refresh calls, counts, geometry preferences, public navigation bar frames and the structural snapshot at rest. The oracle results are summarized above. The UIKit declarations have compile probes in `UIKit/UIRefreshControl`, `UIKit/UISearchBar`, `UIKit/UISearchTextField` and `UIKit/UITextField`; the existing `UIKit/UIScrollView` compile probe covers `refreshControl`. The new compile probes reference typed getters, setters, methods and initializers without executing them.

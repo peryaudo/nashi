@@ -35636,7 +35636,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol",
       "area": "UIKit/UIRefreshControl",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "UIKit/UIRefreshControl/compile_UIRefreshControl"
     },
     {
       "name": "UIRefreshControl.init()",
@@ -35651,7 +35652,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/init()",
       "area": "UIKit/UIRefreshControl",
-      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own.",
+      "compileProbe": "UIKit/UIRefreshControl/compile_UIRefreshControl"
     },
     {
       "name": "UIRefreshControl.tintColor",
@@ -35666,7 +35668,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/tintcolor",
       "area": "UIKit/UIRefreshControl",
-      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own.",
+      "compileProbe": "UIKit/UIRefreshControl/compile_UIRefreshControl"
     },
     {
       "name": "UIRefreshControl.attributedTitle",
@@ -35680,7 +35683,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/attributedtitle",
-      "area": "UIKit/UIRefreshControl"
+      "area": "UIKit/UIRefreshControl",
+      "compileProbe": "UIKit/UIRefreshControl/compile_UIRefreshControl"
     },
     {
       "name": "UIRefreshControl.beginRefreshing()",
@@ -35694,7 +35698,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/beginrefreshing()",
-      "area": "UIKit/UIRefreshControl"
+      "area": "UIKit/UIRefreshControl",
+      "compileProbe": "UIKit/UIRefreshControl/compile_UIRefreshControl"
     },
     {
       "name": "UIRefreshControl.endRefreshing()",
@@ -35708,7 +35713,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/endrefreshing()",
-      "area": "UIKit/UIRefreshControl"
+      "area": "UIKit/UIRefreshControl",
+      "compileProbe": "UIKit/UIRefreshControl/compile_UIRefreshControl"
     },
     {
       "name": "UIRefreshControl.isRefreshing",
@@ -35722,7 +35728,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uirefreshcontrol/isrefreshing",
-      "area": "UIKit/UIRefreshControl"
+      "area": "UIKit/UIRefreshControl",
+      "compileProbe": "UIKit/UIRefreshControl/compile_UIRefreshControl"
     },
     {
       "name": "UISearchTextField",
@@ -35738,7 +35745,8 @@
       "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield",
       "area": "UIKit/UISearchTextField",
       "note": "Declared: the class and the token flags and color; the members that name UISearchToken, UITextRange, UITextPosition or UISearchSuggestion are not (docs/known-gaps/SwiftUI/SearchableField.md).",
-      "membersTranscribed": false
+      "membersTranscribed": false,
+      "compileProbe": "UIKit/UISearchTextField/compile_UISearchTextField"
     },
     {
       "name": "UISearchTextField.allowsDeletingTokens",
@@ -35752,7 +35760,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield/allowsdeletingtokens",
-      "area": "UIKit/UISearchTextField"
+      "area": "UIKit/UISearchTextField",
+      "compileProbe": "UIKit/UISearchTextField/compile_UISearchTextField"
     },
     {
       "name": "UISearchTextField.allowsCopyingTokens",
@@ -35766,7 +35775,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield/allowscopyingtokens",
-      "area": "UIKit/UISearchTextField"
+      "area": "UIKit/UISearchTextField",
+      "compileProbe": "UIKit/UISearchTextField/compile_UISearchTextField"
     },
     {
       "name": "UISearchTextField.tokenBackgroundColor",
@@ -35780,7 +35790,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchtextfield/tokenbackgroundcolor",
-      "area": "UIKit/UISearchTextField"
+      "area": "UIKit/UISearchTextField",
+      "compileProbe": "UIKit/UISearchTextField/compile_UISearchTextField"
     },
     {
       "name": "UISearchBar",
@@ -35796,7 +35807,8 @@
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar",
       "area": "UIKit/UISearchBar",
       "note": "Declared: the members whose types Nashi has; delegate, inputAssistantItem, inputAccessoryView and the members naming UIControl.State, UIOffset or UISearchBar.Icon are not (docs/known-gaps/SwiftUI/SearchableField.md).",
-      "membersTranscribed": false
+      "membersTranscribed": false,
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.init()",
@@ -35811,7 +35823,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/init()",
       "area": "UIKit/UISearchBar",
-      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own.",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.init(frame:)",
@@ -35826,7 +35839,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/init(frame:)",
       "area": "UIKit/UISearchBar",
-      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own.",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.init(coder:)",
@@ -35841,7 +35855,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/init(coder:)",
       "area": "UIKit/UISearchBar",
-      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own.",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.tintColor",
@@ -35856,7 +35871,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/tintcolor",
       "area": "UIKit/UISearchBar",
-      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own."
+      "note": "Inherited in Nashi from the UIView declaration; no declaration of its own.",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.placeholder",
@@ -35870,7 +35886,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/placeholder",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.prompt",
@@ -35884,7 +35901,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/prompt",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.text",
@@ -35898,7 +35916,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/text",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.searchTextField",
@@ -35912,7 +35931,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/searchtextfield",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.isEnabled",
@@ -35927,7 +35947,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/isenabled",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.barTintColor",
@@ -35941,7 +35962,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/bartintcolor",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.searchBarStyle",
@@ -35955,7 +35977,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/searchbarstyle",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.isTranslucent",
@@ -35969,7 +35992,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/istranslucent",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.barStyle",
@@ -35983,7 +36007,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/barstyle",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.showsBookmarkButton",
@@ -35997,7 +36022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showsbookmarkbutton",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.showsCancelButton",
@@ -36011,7 +36037,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showscancelbutton",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.setShowsCancelButton(_:animated:)",
@@ -36025,7 +36052,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/setshowscancelbutton(_:animated:)",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.showsSearchResultsButton",
@@ -36039,7 +36067,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showssearchresultsbutton",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.isSearchResultsButtonSelected",
@@ -36053,7 +36082,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/issearchresultsbuttonselected",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.backgroundImage",
@@ -36067,7 +36097,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/backgroundimage",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.backgroundImage(for:barMetrics:)",
@@ -36081,7 +36112,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/backgroundimage(for:barmetrics:)",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.setBackgroundImage(_:for:barMetrics:)",
@@ -36095,7 +36127,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/setbackgroundimage(_:for:barmetrics:)",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.scopeButtonTitles",
@@ -36109,7 +36142,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/scopebuttontitles",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.selectedScopeButtonIndex",
@@ -36123,7 +36157,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/selectedscopebuttonindex",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.showsScopeBar",
@@ -36137,7 +36172,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/showsscopebar",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.setShowsScope(_:animated:)",
@@ -36152,7 +36188,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/setshowsscope(_:animated:)",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.scopeBarBackgroundImage",
@@ -36166,7 +36203,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/scopebarbackgroundimage",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.isLookToDictateEnabled",
@@ -36180,7 +36218,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/islooktodictateenabled",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar"
     },
     {
       "name": "UISearchBar.Style",
@@ -36195,7 +36234,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
       "area": "UIKit/UISearchBar",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style:BitwiseCopyable",
@@ -36209,7 +36249,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style:Equatable",
@@ -36223,7 +36264,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style:Hashable",
@@ -36237,7 +36279,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style:RawRepresentable",
@@ -36251,7 +36294,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style:Sendable",
@@ -36265,7 +36309,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style:SendableMetatype",
@@ -36279,7 +36324,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style.default",
@@ -36293,7 +36339,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/default",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style.prominent",
@@ -36307,7 +36354,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/prominent",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style.minimal",
@@ -36321,7 +36369,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/minimal",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style.init(rawValue:)",
@@ -36335,7 +36384,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisearchbar/style/init(rawvalue:)",
-      "area": "UIKit/UISearchBar"
+      "area": "UIKit/UISearchBar",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UISearchBar.Style.rawValue",
@@ -36350,7 +36400,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UISearchBar",
-      "requirementOf": "RawRepresentable"
+      "requirementOf": "RawRepresentable",
+      "compileProbe": "UIKit/UISearchBar/compile_UISearchBar_Style"
     },
     {
       "name": "UITextField.placeholder",
@@ -36364,7 +36415,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/placeholder",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/UITextField/compile_UITextField_placeholder"
     }
   ]
 }
