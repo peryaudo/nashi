@@ -193,9 +193,14 @@ qualified app property names to their written type or initializer origin spellin
 ordinary whole-app tallies retain their original JSON fields. In this source-only mode, a member key
 `Root..member(labels:)` retains a written receiver root separately from an ordinary
 static path `Root.member(labels:)`. The root comes from a lexical type annotation, cast, conditional binding,
-app property declaration, or an implicit member's written type context. A bare
+app property declaration, or an implicit member's written type context. A written
+generic specialization is retained as `Root<>` in receiver and property-type keys,
+including array and dictionary syntax.
+It keeps same-spelled app members ambiguous unless evidence identifies the member
+on the receiver itself, since the specialization may supply a wrapped-value member. A bare
 call in an extension is an intermediate-origin candidate until matching member
-evidence establishes its receiver.
+evidence establishes its receiver. An unbound bare property used as a receiver
+in an external extension retains that extension type as its chain origin.
 An app type with a single written external base or conformance can contribute that
 base as a receiver root. `Root.property.chain...member(labels:)` retains all written intermediate property
 names. An intervening call or inferred result with no written type is represented
@@ -218,7 +223,13 @@ when the qualified property itself has a public oracle witness.
 The report lists references after excluding syntactically identified app declarations,
 including qualified extension members and bare calls through lexical parameters or locals.
 It matches documented names, including argument labels using the cumulative coverage rules
-above. Receiver-less members are matched by suffix only to suggest candidates. A directly
+above. Receiver-less calls with a unique module among matching inventory entries
+can supply an inventory receiver candidate when the app has no matching declaration
+and no directly written receiver contradicts that module. Receiver-less properties,
+initializers and implicit members without a type context still require a witness or
+receiver evidence. Source-only implicit member keys with no written type context
+carry `!` before the member to preserve that distinction. Multiple candidate modules
+remain ambiguous. A directly
 typed receiver disambiguates app declarations on other types; app declarations on
 the written receiver and unresolved intermediate results retain their ambiguity. A shared
 import does not establish ownership, since modules can re-export names. A missing inventory

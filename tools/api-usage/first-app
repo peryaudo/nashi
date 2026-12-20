@@ -267,7 +267,7 @@ def current_verdicts(root, paths, public, configured_targets):
     return why, label, on_target, set(observed)
 
 
-def resolved_property_chain(receiver, indices, property_types, known_types):
+def resolved_property_chain(receiver, indices, property_types, known_types, collection_results):
     """Follow every recorded intermediate member, or leave the origin unresolved."""
     parts = receiver.split(".")
     explicit = parts[0] if parts[0] in indices else None
@@ -314,6 +314,8 @@ def resolved_property_chain(receiver, indices, property_types, known_types):
                                 result = declaration[len(start):-len(end)]
                                 if result in known_types:
                                     results.add((owner_module, result))
+                                elif result in collection_results:
+                                    results.add((owner_module, collection_results[result]))
         if len(results) != 1:
             return None
         owner_module, result = results.pop()
@@ -362,10 +364,14 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 imports = set(file["imports"]) - external
                 scopes[name, kind].update(imports)
     known_types = set().union(*(set(index[0]) for index in indices.values()))
+    known_types.update({"String", "Bool", "Int", "Double", "Float", "Array", "Dictionary", "Set", "Optional", "Result"})
+    collection_results = {spelling: "Array<>" for element in known_types
+                          for spelling in (f"[{element}]", f"[{element}]?", f"Array<{element}>", f"Array<{element}>?")}
     rows = defaultdict(list)
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
-        receiver, separator, member = written.partition("..")
+        implicit_untyped = written.startswith("!")
+        receiver, separator, member = written.removeprefix("!").partition("..")
         constructor = member.startswith("..")
         deep = member.startswith(".") and not constructor
         if constructor or deep:
@@ -384,13 +390,18 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 receiver, separator = "", ""
             else:
                 continue
+        generic_receiver = "<>" in receiver
+        receiver = receiver.replace("<>", "")
         documented_result = None
         if deep and not generated_owner:
-            resolved = resolved_property_chain(receiver, indices, property_types, known_types)
+            resolved = resolved_property_chain(receiver, indices, property_types, known_types, collection_results)
             if resolved:
                 result, used_app_property = resolved
                 documented_result = receiver, used_app_property
                 receiver, deep = result, False
+                generic_receiver = "<>" in receiver
+                receiver = receiver.replace("<>", "")
+        written_receiver = bool(separator and not deep and not constructor and not generated_owner)
         name = "." + member if member else receiver
         stem, labels = usage["call_parts"](name)
         own_stems = [stem] if "." in stem else [stem, "." + stem]
@@ -411,6 +422,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         explicit_module = root_name if root_name in modules and "." in (receiver if separator else stem) else None
         owners = dict(root_hints.get(root_name, {}))
         witnesses = {}
+        direct_member_modules = set()
         for module, (types, entries, functions, methods) in indices.items():
             qualified = name.removeprefix(module + ".").removeprefix("#")
             root_probes = oracle_probes.get((module, root_name), ())
@@ -429,6 +441,9 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 direct_matches = entries.get(receiver_member, []) or usage["match_member_call"](receiver_member, functions, methods)
                 if direct_matches or receiver_member in declarations[module]:
                     qualified = receiver_member
+                    direct_member_modules.add(module)
+                if any(entry["symbol"] == receiver_member for entry in exact):
+                    direct_member_modules.add(module)
             if exact:
                 # The mapping is an explicit witness for the written call, including re-exported names.
                 witnesses[module] = exact
@@ -472,8 +487,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             owners = {explicit_module: "explicit module qualifier"}
             if separator and not candidates:
                 candidates = [(explicit_module, name, [])]
-        if receiver_evidence and app_match and ((not deep and not constructor)
-                                                or any(module in supported_modules for module in owners)):
+        if receiver_evidence and app_match and ((not deep and not constructor and not generic_receiver)
+                                                or any(module in (direct_member_modules if generic_receiver else supported_modules) for module in owners)):
             # A same-spelled app member on another type is no ambiguity for a
             # written receiver unless the app extends that receiver itself.
             receiver_names = {receiver + stem}
@@ -523,8 +538,13 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 module, fallback = next(iter(owners.items()))
                 qualified = name.removeprefix(module + ".").removeprefix("#")
                 candidates = [(module, qualified, [])]
+        inventory_candidate = (name.startswith(".") and labels is not None and stem != ".init"
+                               and not implicit_untyped and len(candidates) == 1 and bool(candidates[0][2])
+                               and (not written_receiver or candidates[0][0] in receiver_modules
+                                    or candidates[0][0] in direct_member_modules))
         if (not candidates or len(candidates) > 1 or app_match
-                or (name.startswith(".") and fallback is None and candidates[0][0] not in witnesses and not receiver_evidence)):
+                or (name.startswith(".") and fallback is None and candidates[0][0] not in witnesses
+                    and not receiver_evidence and not inventory_candidate)):
             # Imports constrain where a reference might be visible, but cannot establish its owner.
             # Receiver-less members likewise cannot be attributed from their spelling alone.
             evidence = []
@@ -540,7 +560,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             elif owners:
                 evidence.append("receiver or prefix: " + ", ".join(sorted(owners)))
             if separator:
-                origin = "constructor origin" if constructor else "long receiver chain root" if deep else "written receiver root"
+                origin = "constructor origin" if constructor else "long receiver chain root" if deep else "written generic receiver root" if generic_receiver else "written receiver root"
                 evidence.append(origin + ": " + receiver)
             if scope:
                 evidence.append("imports: " + ", ".join(sorted(scope)))
@@ -570,6 +590,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             elif separator:
                 description = "constructor origin" if constructor else "long receiver chain root" if deep else "written receiver root"
                 detail += f" ({description}: {receiver})"
+            if inventory_candidate and not receiver_evidence and not exact:
+                detail += " (inventory receiver candidate)"
             if exact:
                 detail += " (oracle compiles: " + ", ".join(entry["probe"] for entry in exact) + ")"
                 if name.startswith("."):

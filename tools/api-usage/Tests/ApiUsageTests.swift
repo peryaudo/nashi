@@ -81,8 +81,8 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertEqual(result.members["Queue.main...schedule()"], 1)
         XCTAssertEqual(result.members[".schedule()"], 1)
         XCTAssertEqual(result.members["Widget....render()"], 1)
-        XCTAssertEqual(result.members["Configuration...configure()"], 1)
-        XCTAssertEqual(result.members["Factory...activate()"], 1)
+        XCTAssertEqual(result.members["Configuration.standard...configure()"], 1)
+        XCTAssertEqual(result.members["Factory.<result>...activate()"], 1)
         XCTAssertEqual(result.members["generatedValue"], 1)
         XCTAssertNil(result.members["queue"])
         XCTAssertEqual(result.members["Options..banner"], 1)
@@ -116,7 +116,7 @@ final class ApiUsageCollectorTests: XCTestCase {
             extension Screen {
                 func run() { self.worker.visit(); self.flag.toggle(); self._flag = State(wrappedValue: true) }
             }
-            extension FrameworkCenter { func run() { publisher(for: 1) } }
+            extension FrameworkCenter { func run() { publisher(for: 1); shared.activate() } }
             """
         let files = try [declarations, uses].map { try XCTUnwrap(FileFacts.collect(source: $0, extendedReferences: true)) }
         var result = AppTally(name: "app", commit: Tree.commit(0))
@@ -130,6 +130,7 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertEqual(result.members["Bool..toggle()"], 1)
         XCTAssertEqual(result.members["._flag"], 1)
         XCTAssertEqual(result.members["FrameworkCenter...publisher(for:)"], 1)
+        XCTAssertEqual(result.members["FrameworkCenter.shared...activate()"], 1)
         XCTAssertNil(result.members["FrameworkView..visit()"])
         XCTAssertNil(result.members["FrameworkView.._flag"])
     }

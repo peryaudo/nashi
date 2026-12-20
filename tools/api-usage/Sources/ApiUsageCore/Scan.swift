@@ -261,7 +261,7 @@ public enum Scan {
             return types.count == 1 ? types.first : nil
         }
         func isOwn(_ reference: ScopedName) -> Bool {
-            let root = String(reference.name.prefix { $0 != "." })
+            let root = String(reference.name.prefix { $0 != "." && $0 != "<" })
             return topLevel.contains(root) || reference.enclosing.contains { nested[$0]?.contains(root) ?? false }
         }
         for file in files {
@@ -308,12 +308,20 @@ public enum Scan {
                     if !ownProperty, attached.count == 1, let attribute = attached.first {
                         tally.members["@" + attribute + "." + bareRoot + suffix, default: 0] += count
                     } else if suffix.hasPrefix("..") {
-                        tally.members["." + suffix.drop(while: { $0 == "." }), default: 0] += count
+                        let externalOwners = reference.enclosing.filter { owner in
+                            !topLevel.contains(owner) && !nested.values.contains { $0.contains(owner) }
+                        }
+                        let tail = suffix.drop(while: { $0 == "." })
+                        if !ownProperty, externalOwners.count == 1, let owner = externalOwners.first {
+                            tally.members[owner + "." + bareRoot + "..." + tail, default: 0] += count
+                        } else {
+                            tally.members["." + tail, default: 0] += count
+                        }
                     } else if !ownProperty {
                         tally.members[reference.name, default: 0] += count
                     }
                 } else if isOwn(reference), let separator = reference.name.range(of: "..") {
-                    let owner = String(reference.name[..<separator.lowerBound])
+                    let owner = String(reference.name[..<separator.lowerBound]).replacingOccurrences(of: "<>", with: "")
                     let bases = inherited[owner, default: []].subtracting(topLevel)
                     let tail = reference.name[separator.upperBound...]
                     let memberTail = tail.drop(while: { $0 == "." })

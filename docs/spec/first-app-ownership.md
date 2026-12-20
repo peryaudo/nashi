@@ -127,7 +127,15 @@ an uninventoried type with a qualified module or an oracle type witness supplies
 a provisional source candidate. App member name ambiguity is retained on the directly written receiver itself
 and when an intermediate result is unresolved. A directly typed receiver whose
 member is declared by the app only on another type supplies a module candidate
-even before its framework inventory is complete. A root does not establish the exact declaring extension or overload. Public compile witnesses
+even before its framework inventory is complete. A written generic specialization
+keeps the app-member ambiguity without evidence on that receiver itself: the source
+uses `Binding<Routing>.detailsSheet`, where `detailsSheet` belongs to the app's
+Routing value. A single module among inventory suffix candidates for a receiver-less call supplies
+a candidate when no app declaration matches and no reliable written receiver
+contradicts that module. A written array or dictionary type preserves collection
+receiver evidence, including when reached through a documented property result.
+Untyped implicit members, bare properties and initializer spellings still need
+receiver or oracle evidence. A root does not establish the exact declaring extension or overload. Public compile witnesses
 and declarations remain separate evidence for compile and target declaration status.
 
 ## Not probed
@@ -147,6 +155,16 @@ establish the typed CGRect result, selector, and coordinates for that encoding
 and two same-size non-rectangle encodings. Getter calls with 24-byte and
 40-byte encodings ended the process. See `docs/spec/Foundation/NSNumber.md`
 for the direct observations and the storage-size precondition.
+
+The remaining source call `response.notification.request` has no direct typed
+request-property witness yet. Compile a `UNNotification.request` read returning
+`UNNotificationRequest` (and the preceding `UNNotificationResponse.notification`
+read returning `UNNotification`) to establish this intermediate member. The app
+also uses implicit SwiftUI alignment, edge, layout direction, color scheme, and
+font-weight values. Qualified references for `HorizontalAlignment.leading`,
+`Alignment.leading`, `Edge.Set.leading`, `LayoutDirection.leftToRight`,
+`ColorScheme.light`, `ColorScheme.dark`, `Font.Weight.light`, and
+`TextAlignment.center` would establish the missing receiver candidates.
 
 ## Target observations
 

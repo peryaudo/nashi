@@ -228,7 +228,7 @@
     {"probe": "UserNotifications/FirstAppInventory/compile_ownership_member_UNUserNotificationCenter_delegate_set", "reference": ".delegate", "symbol": "UNUserNotificationCenter.delegate"},
     {"probe": "UserNotifications/FirstAppInventory/compile_ownership_member_current", "reference": "UNUserNotificationCenter.current()", "symbol": "UNUserNotificationCenter.current()"},
     {"probe": "UserNotifications/FirstAppInventory/compile_ownership_member_getNotificationSettings", "reference": ".getNotificationSettings()", "symbol": "UNUserNotificationCenter.getNotificationSettings()"},
-    {"probe": "UserNotifications/FirstAppInventory/compile_ownership_member_notificationSettings", "reference": "notificationSettings()", "symbol": "UNUserNotificationCenter.notificationSettings()"},
+    {"probe": "UserNotifications/FirstAppInventory/compile_ownership_member_notificationSettings", "reference": "UNUserNotificationCenter.notificationSettings()", "symbol": "UNUserNotificationCenter.notificationSettings()"},
     {"probe": "UserNotifications/FirstAppInventory/compile_ownership_member_requestAuthorization", "reference": ".requestAuthorization(options:)", "symbol": "UNUserNotificationCenter.requestAuthorization(options:)"},
     {"probe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNAuthorizationOptions", "reference": "UNAuthorizationOptions", "symbol": "UNAuthorizationOptions"},
     {"probe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNAuthorizationStatus", "reference": "UNAuthorizationStatus", "symbol": "UNAuthorizationStatus"},

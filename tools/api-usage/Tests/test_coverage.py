@@ -84,6 +84,7 @@ class UsageCoverage(unittest.TestCase):
                   symbol("OtherValue", "struct", compileProbe=None),
                   symbol("SharedName", "struct", compileProbe=None),
                   symbol("Value.action()", "method", compileProbe=None),
+                  symbol("Value.uniqueMethod()", "method", compileProbe=None),
                   symbol("callback()", "function", compileProbe=None),
                   symbol("localCallback()", "function", compileProbe=None),
                   symbol("AliasValue", "typealias", declaration="typealias AliasValue = Other.AliasValue", compileProbe=None))
@@ -107,6 +108,12 @@ let x = Value.missing
 let absent = Value.notInventoried
 let sameType = Value.shared.notInventoried
 let optionalResult = Value().unlisted()
+let inferredReceiver = unknownReceiver.uniqueMethod()
+let unrelated: Uncatalogued
+let contradictory = unrelated.uniqueMethod()
+let collection: [Value] = []
+let contradictoryCollection = collection.uniqueMethod()
+let implicitFactory = .uniqueMethod()
 let local: Value.LocalNested
 let reexported: Reexported
 let unknown: Uncatalogued
@@ -144,6 +151,8 @@ let plannedOnly: PlannedOnly
 let member = PlannedType.missingMember
 let transformed = planned.newModifier()
 let explicitMember = planned.action()
+let wrapped: PlannedType<Own>
+let wrappedMember = wrapped.action()
 let localMember = planned.localMember()
 extension NewKit.PlannedType { func localMember() {} }
 let chain = planned.child.unlisted()
@@ -221,18 +230,19 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
-        self.assertIn("| Kit | 10 | 27 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 14 | 19 | 2 | 2 | 1 |\n", report)
+        self.assertIn("| Kit | 11 | 29 | 3 | 2 | 0 |\n", report)
+        self.assertIn("| NewKit | 14 | 20 | 2 | 2 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
         self.assertIn("| .notInventoried | members | 1 | no | no entry | .notInventoried (documented receiver result: Value.shared) |\n", report)
-        self.assertIn(f"| PlannedType | types | 6 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 7 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (long receiver chain root: PlannedType.one.two) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType.generated) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (resolved app property chain: Value.shared.next) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn("| .action() | members | 1 | no | no entry | .action() (written receiver root: PlannedType) |\n", report)
+        self.assertIn("| .uniqueMethod() | members | 1 | no | no entry | Value.uniqueMethod() (inventory receiver candidate) |\n", report)
         self.assertIn(f"| PlannedType.generated | members | 1 | no | no | PlannedType.generated (oracle compiles: {generated_probe}) |\n", report)
         self.assertNotIn("| .unlisted() | members | 1 | no |", report)
         self.assertIn("| .child | members | 1 | no | no entry | .child (written receiver root: PlannedType) |\n", report)
@@ -246,10 +256,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| HostKit.HostType | types | 1 | no | no | HostType (oracle compiles: {host_probe}) |\n", report)
         self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | no | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         unresolved = report.split("## Unresolved\n", 1)[1]
-        self.assertIn("| Uncatalogued | types | 1 | unknown | unknown | imports: Kit |\n", unresolved)
+        self.assertIn("| Uncatalogued | types | 2 | unknown | unknown | imports: Kit |\n", unresolved)
         self.assertIn("| Never | types | 1 | unknown | unknown | imports: Kit |\n", unresolved)
         self.assertIn("| SharedName | types | 1 | unknown | unknown | Kit: SharedName; Other: SharedName; imports: Kit |\n", unresolved)
         self.assertIn("| .action() | members | 2 | unknown | unknown | app declaration also matches; Kit: Value.action(); imports: Kit, NewKit |\n", unresolved)
+        self.assertIn("| .action() | members | 1 | unknown | unknown | app declaration also matches; NewKit: .action(); written generic receiver root: PlannedType; imports: NewKit |\n", unresolved)
+        self.assertIn("| .uniqueMethod() | members | 1 | unknown | unknown | Kit: Value.uniqueMethod(); written receiver root: Uncatalogued; imports: Kit |\n", unresolved)
+        self.assertIn("| .uniqueMethod() | members | 1 | unknown | unknown | Kit: Value.uniqueMethod(); written generic receiver root: Array; imports: Kit |\n", unresolved)
+        self.assertIn("| .uniqueMethod() | members | 1 | unknown | unknown | Kit: Value.uniqueMethod(); imports: Kit |\n", unresolved)
         self.assertIn("| .ownMethod() | members | 1 | unknown | unknown | app declaration also matches; imports: NewKit |\n", unresolved)
         self.assertIn("| .unlisted() | members | 1 | unknown | unknown | imports: NewKit |\n", unresolved)
         self.assertIn("| .unlisted() | members | 1 | unknown | unknown | imports: Kit |\n", unresolved)
@@ -275,7 +289,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| HostKit.HostType | types | 1 | unknown | yes | HostType (oracle compiles: {host_probe}) |\n", report)
         self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | yes | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | no | no | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
-        self.assertIn(f"| PlannedType | types | 6 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 7 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| HostKit.MixedType | types | 1 | no | some | MixedType (oracle compiles: {mixed_host_probe}, {mixed_target_probe}) (Linux: {mixed_host_probe} PASS, {mixed_target_probe} is FAIL) |\n", report)
         result = run(command + ["--verdicts", verdict_path, "--verdicts", verdict_path])
         self.assertEqual(result.returncode, 3, result.stderr)

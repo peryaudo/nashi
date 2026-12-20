@@ -57,7 +57,7 @@ private func isCapitalized(_ name: String) -> Bool {
 }
 
 private func root(_ name: String) -> String {
-    String(name.prefix { $0 != "." })
+    String(name.prefix { $0 != "." && $0 != "<" })
 }
 
 /// `A.B` for a type written as a dotted path of identifiers; generic arguments are left out.
@@ -357,7 +357,12 @@ private final class Collector: SyntaxVisitor {
     /// A written type annotation can also be an opaque result type.
     private func annotationRoot(_ type: TypeSyntax) -> String? {
         if let opaque = type.as(SomeOrAnyTypeSyntax.self) { return annotationRoot(opaque.constraint) }
-        return typePath(type)
+        if type.is(ArrayTypeSyntax.self) { return "Array<>" }
+        if type.is(DictionaryTypeSyntax.self) { return "Dictionary<>" }
+        guard let path = typePath(type) else { return nil }
+        let specialized = type.as(IdentifierTypeSyntax.self)?.genericArgumentClause != nil
+            || type.as(MemberTypeSyntax.self)?.genericArgumentClause != nil
+        return specialized ? path + "<>" : path
     }
 
     private func staticExpressionRoot(_ expression: ExprSyntax) -> String? {
@@ -368,19 +373,26 @@ private final class Collector: SyntaxVisitor {
         return nil
     }
 
-    private func expressionOrigin(_ expression: ExprSyntax) -> String? {
+    private func expressionOrigin(_ expression: ExprSyntax, allowLocalMember: Bool = false) -> String? {
         if let cast = expression.as(AsExprSyntax.self) { return annotationRoot(cast.type) }
         if let sequence = expression.as(SequenceExprSyntax.self),
            let type = sequence.elements.last?.as(TypeExprSyntax.self),
            sequence.elements.dropLast().last?.is(UnresolvedAsExprSyntax.self) == true {
             return annotationRoot(type.type)
         }
-        if let call = expression.as(FunctionCallExprSyntax.self), let type = typePath(call.calledExpression) {
-            return type + ".."
+        if expression.is(ArrayExprSyntax.self) { return "Array<>" }
+        if expression.is(DictionaryExprSyntax.self) { return "Dictionary<>" }
+        if let call = expression.as(FunctionCallExprSyntax.self) {
+            if call.calledExpression.is(ArrayExprSyntax.self) { return "Array<>" }
+            if call.calledExpression.is(DictionaryExprSyntax.self) { return "Dictionary<>" }
+            if let type = typePath(call.calledExpression) { return type + ".." }
+            return staticExpressionRoot(call.calledExpression).map { $0 + ".<result>." }
         }
-        let callee = expression.as(FunctionCallExprSyntax.self)?.calledExpression ?? expression
-        if callee.is(MemberAccessExprSyntax.self) || expression.is(FunctionCallExprSyntax.self) {
-            return staticExpressionRoot(callee).map { $0 + "." }
+        if let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
+            if let type = typePath(base), let name = identifier(member.declName.baseName) {
+                return type + "." + name + "."
+            }
+            if allowLocalMember { return receiverRoot(expression) }
         }
         return nil
     }
@@ -392,7 +404,7 @@ private final class Collector: SyntaxVisitor {
                 let type = binding.typeAnnotation.flatMap { annotationRoot($0.type) }
                 let origin = binding.initializer.flatMap { initializer in
                     if let call = initializer.value.as(FunctionCallExprSyntax.self), let type = typePath(call.calledExpression) { return type }
-                    return expressionOrigin(initializer.value)
+                    return expressionOrigin(initializer.value, allowLocalMember: true)
                 }
                 return (true, type ?? origin)
             }
@@ -403,7 +415,7 @@ private final class Collector: SyntaxVisitor {
     private func bindingRoot(_ name: String, in variable: VariableDeclSyntax) -> (matched: Bool, root: String?) {
         for binding in variable.bindings where binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name {
             if let type = binding.typeAnnotation?.type { return (true, annotationRoot(type)) }
-            return (true, binding.initializer.flatMap { expressionOrigin($0.value) })
+            return (true, binding.initializer.flatMap { expressionOrigin($0.value, allowLocalMember: !isMember(variable)) })
         }
         return (false, nil)
     }
@@ -493,7 +505,7 @@ private final class Collector: SyntaxVisitor {
             }
             if let owner = receiverRoot(base, allowMember: false), isCapitalized(owner) {
                 let origin = owner.split(separator: ".").joined(separator: ".")
-                let interveningResult = owner.hasSuffix(".") ? ".<result>" : ""
+                let interveningResult = owner.hasSuffix("..") ? ".<result>" : ""
                 return origin + interveningResult + "." + property + "."
             }
             if let owner = receiverRoot(base, allowMember: false) { return owner + "." }
@@ -800,7 +812,8 @@ private final class Collector: SyntaxVisitor {
                 let deep = extendedReferences && staticPath == nil && receiver == nil
                     ? node.base.flatMap(deepReceiverRoot) : nil
                 let prefix = staticPath ?? receiver.map { $0 + "." } ?? deep.map { $0 + ".." } ?? ""
-                record(member: prefix + "." + name + arguments)
+                let implicit = extendedReferences && node.base == nil && receiver == nil ? "!" : ""
+                record(member: implicit + prefix + "." + name + arguments)
             }
         }
         if let base = node.base {
