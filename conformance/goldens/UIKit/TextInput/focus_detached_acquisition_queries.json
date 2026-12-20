@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextInput/focus_detached_acquisition_queries",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inputAcquired",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inputReads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inputFocused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fieldAcquired",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fieldReads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "delegateCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fieldFocused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88ad7d06ad1c209aca35ceb7bf93d44d1d16832a2926b7cf9049cceea025ab1d"
+}

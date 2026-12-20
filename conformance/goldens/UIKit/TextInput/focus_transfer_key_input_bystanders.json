@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TextInput/focus_transfer_key_input_bystanders",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transfer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["candidateEligibility", "resign", "canResign", "resignReturned", "incumbentEligibility", "candidateEligibility", "incumbentEligibility", "candidateEligibility", "incumbentEligibility", "candidateEligibility", "incumbentEligibility", "candidateEligibility"]
+    },
+    {
+      "key": "incumbentEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 4]
+    },
+    {
+      "key": "candidateEligibilityReads",
+      "kind": "value",
+      "value": [1, 0, 4]
+    },
+    {
+      "key": "keyInputBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 4]
+    },
+    {
+      "key": "plainBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "fieldBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "otherWindowBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd1c7dbd569a78371df4361e99c81a58fd9d986c5dc5624bdb1c249f881042cf"
+}

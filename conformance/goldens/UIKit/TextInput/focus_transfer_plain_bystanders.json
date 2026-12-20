@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TextInput/focus_transfer_plain_bystanders",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transfer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["candidateEligibility", "resign", "canResign", "resignReturned"]
+    },
+    {
+      "key": "incumbentEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "candidateEligibilityReads",
+      "kind": "value",
+      "value": [1, 0, 0]
+    },
+    {
+      "key": "keyInputBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "plainBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "fieldBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "otherWindowBystanderEligibilityReads",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5880f06ef74c48939d3dff2b9d2885af4806d82a027680e9d86abd6b4739fa79"
+}

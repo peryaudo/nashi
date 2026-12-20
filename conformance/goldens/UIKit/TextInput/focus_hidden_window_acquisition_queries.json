@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextInput/focus_hidden_window_acquisition_queries",
+  "records": [
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "inputAcquired",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inputReads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inputFocused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fieldAcquired",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fieldReads",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "delegateCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "fieldFocused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b0d5cbfd1c407e424f03a6ced3dbd14eedd839e5db99c1ba8179c55fa9ab008"
+}
