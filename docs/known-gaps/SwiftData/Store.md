@@ -57,6 +57,39 @@ None of the types named here as missing has an `api-docs` entry yet, unless its 
 Autosave scheduling, unknown-identifier materialization, and relationship count
 constraints remain outside the implemented runtime behavior.
 
-All judged public Store probes passed on the target after implementation.
+## Saves of two contexts with competing edits
+
+The area is required to match for one writer at a time. Two contexts that changed the same models or
+the same relationship before either saved are outside it. The probes below hold what the oracle
+records of such saves; they stay unchanged with their goldens, may fail on the target and get no
+further probes here. `SwiftData/StoreConcurrentContexts` takes up the rule of reconciliation. The
+memo gives the answers in more detail under its headings on cross-context changes.
+
+| Probe (`context_` + name) | What the oracle records |
+|---|---|
+| `disjoint_changes` | the later save succeeds and stores its whole attribute snapshot; the other context's change to another property is lost |
+| `attribute_relationship_changes`, `relationship_attribute_changes` | the later save succeeds; both children are related in either order; the stored name is the one the later context held, stale or not |
+| `update_deleted` | the later save succeeds; the deleted record does not come back |
+| `concurrent_append_optional`, `concurrent_to_one_optional` | the later save succeeds and its membership is stored; the other context's child stays, with a nil parent |
+| `concurrent_append_required` | the later save throws NSCocoaErrorDomain 1570; the first save stands |
+| `concurrent_to_one_required` | the later save succeeds; both children are stored with their parent |
+| `stale_append_after_move`, `stale_to_one_after_move` | the later save succeeds; the moved child is back with its original parent |
+| `stale_append_after_removal` | the later save succeeds; the removed membership is back |
+| `stale_append_after_deletion` | the later save succeeds; the deleted child does not come back |
+| `required_remove_after_append`, `required_remove_before_append`, `required_remove_after_remote_move`, `required_remove_after_remote_delete` | the save of the removal throws `SwiftDataError.modelValidationFailure`; the other context's save stands |
+| `concurrent_move_optional`, `concurrent_move_required` | the later save succeeds; the child is stored under its parent of the later save only |
+| `concurrent_move_then_clear` | the later save succeeds; the child is stored without a parent, and no parent lists it |
+
+What the target gives: the implementation was changed to reproduce every row but the last two, as the
+memo describes; the target's results for the rows are not recorded here. The goldens of the last two
+rows are later than the last change of the implementation. `make conform FILTER=SwiftData/Store`
+settles each row, and a probe that differs is to be named here with the target's answer.
+
+Not observed: competing edits of one-to-one, many-to-many or unpaired relationships, a deletion
+against other changes than those above, competing values of a unique attribute, and more than two
+contexts.
+
+## Probe status
+
 `relationship_required_one_to_one_reassign_optional` is quarantined because
 three oracle runs disagreed. It awaits repair and a stable oracle result.

@@ -51,6 +51,13 @@ Implemented and probed in this area: what the sections "Documented behavior" and
 Every other member of a type the area owns is declared and traps; the list is in
 [the gaps file](../../known-gaps/SwiftData/Store.md).
 
+The area requires its behavior for one writer at a time: each context saves or rolls back before
+another one edits, another context sees what was saved, and the inverse of a relationship is kept
+within a context. How competing edits of two contexts are reconciled is recorded below as far as it
+was observed; matching it is not required here, and
+[the gaps file](../../known-gaps/SwiftData/Store.md#saves-of-two-contexts-with-competing-edits)
+lists the probes concerned. `SwiftData/StoreConcurrentContexts` takes it up.
+
 The area owns, and `api-docs` has whole: `Schema`, `Schema.Version`, `Schema.Attribute` and its `Option`,
 `Schema.Relationship` and its `Option`, `Schema.Entity`, `Schema.PropertyMetadata`, `SchemaProperty`,
 `ModelConfiguration` with `GroupContainer` and `CloudKitDatabase`, `ModelContainer`, `ModelContext`,
@@ -938,4 +945,22 @@ context and model change flags and membership in changedModelsArray after
 assignments and saves. They record the second save's outcome, NSError domain
 and code and comparison with modelValidationFailure, and fetch all stored
 parents and their memberships and the child's parent and identifier in a
-third context. These cases await oracle goldens.
+third context. The goldens record the following.
+
+- In the two move probes the second save succeeds. The store holds the child
+  once, with its original identifier, under the third parent; the first and
+  second parents have no child. The required and the optional reference give
+  the same answer.
+- In `context_concurrent_move_then_clear` the second save succeeds too. The
+  stored child remains, its parent is nil and no parent lists it.
+- In all three the first context keeps its held view after the second save:
+  the second parent lists the child and the child references that parent. The
+  second context keeps its own edit. Every change flag is false afterwards.
+- Before the second save, the second context lists as changed the child, its
+  old parent and, in the moves, its new one. The second parent, which only
+  the first context changed, is not listed there, although after the save its
+  stored membership no longer holds the child.
+
+For these inputs the to-one value of the later save therefore decides, and
+every stored inverse follows it, including that of a parent the saving
+context did not touch.
