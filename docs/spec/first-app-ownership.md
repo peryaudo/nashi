@@ -181,10 +181,9 @@ and two same-size non-rectangle encodings. Getter calls with 24-byte and
 for the direct observations and the storage-size precondition.
 
 The app's `localizedStandardContains(_:)` string call is attributed to Foundation
-from the documented scope exclusion in `docs/spec/Foundation/String.md`; it
-remains uninventoried. A typed Foundation compile witness and value observations for case, diacritics, composed
-and decomposed characters, width, numeric substrings, empty needles and empty
-receivers would establish its public shape and behavior.
+and now has its documented StringProtocol inventory entry in Foundation/String.
+The typed compile witness and locale-independent matching, nonmatching and boundary
+probes are pending oracle observation. See `docs/spec/Foundation/String.md`.
 
 ## Target observations
 

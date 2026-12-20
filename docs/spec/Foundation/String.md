@@ -119,9 +119,9 @@ Not in this area, and absent from `api-docs` until their own areas add them:
 
 - The three `contains(_:)` of [SP]. Which module's overload a call picks cannot be told from a
   probe, and two of the three have no description.
-- The localized members (`localizedCapitalized`, `localizedCompare(_:)`,
+- The other localized members (`localizedCapitalized`, `localizedCompare(_:)`,
   `capitalized(with:)`, `lowercased(with:)`, and the like;
-  `localizedStringWithFormat(_:_:)` was added later, see above): they read the current locale, which a probe
+  `localizedStringWithFormat(_:_:)` and `localizedStandardContains(_:)` were added later, see above and below): they read the current locale, which a probe
   may not depend on (PROMPT.md §7.1).
 - The file and URL members (`write(to:atomically:encoding:)`, `init(contentsOf:)`, ...), the
   path members of `NSString`, the C-string members (`cString(using:)`, `getCString`,
@@ -129,6 +129,14 @@ Not in this area, and absent from `api-docs` until their own areas add them:
   members, linguistic tagging, and `completePath`.
 - `CharacterSet`, `Data`, `Locale`, `ComparisonResult`, and `NSNumber` are inputs and outputs
   here and areas of their own; a difference in them shows up in these probes too.
+
+## First app inventory follow-up: localized standard search
+
+The [StringProtocol member reference](https://developer.apple.com/documentation/swift/stringprotocol/localizedstandardcontains(_:)) and the related [NSString member reference](https://developer.apple.com/documentation/foundation/nsstring/localizedstandardcontains(_:)), fetched 2026-12-19, specify the generic StringProtocol argument, a Bool result, and a search influenced by the current locale. The NSString reference specifies that letter case and diacritics are ignored in its standard search.
+
+The new inventory entry uses the StringProtocol declaration and its documented availability. The compile probe checks the generic signature for String and Substring in both receiver and argument positions.
+
+The first app follow-up probes cover ordinary matching and nonmatching substring results, case differences for locale-invariant ASCII letters, empty arguments and receivers, and search within a Substring. Their ASCII inputs avoid locale-sensitive letters, accent distinctions, and language-specific collation rules, so their results do not depend on a host locale. They do not establish how other locale-specific searches behave. See also the existing oracle observations under “Added for Foundation/Predicate” below.
 
 ## Classification under ADR-0155
 
