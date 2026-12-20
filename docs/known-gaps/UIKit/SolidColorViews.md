@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/SolidColorViews
 
-The latest target conformance run reported 444/460 PASS (16 FAIL).
+The latest target conformance run reported 460/476 PASS (16 FAIL), including
+all sixteen ordinary-radius probes added for U25.
 `conformance/TARGET_AREAS.txt` already lists this area. All 398 baseline
 probes pass, including the oversized-radius grids with ordinary view geometry.
 The item leaves extreme and nonfinite radii outside its required range.

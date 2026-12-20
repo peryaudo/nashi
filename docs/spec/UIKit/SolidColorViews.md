@@ -6,7 +6,7 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-19): all 460 public probes have oracle goldens. The Linux baseline
+State of this memo (2026-12-19): all 476 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 The target conformance run on 2026-12-19 reported 398/398 public probes passing.
@@ -17,7 +17,8 @@ The target conformance run for these additions reported 424/424 public probes pa
 The radius-range refinement probes have oracle goldens (U24). The target run
 reported 441/460 PASS (19 FAIL), with all 398 baseline probes passing. After
 correcting rectangular fills for finite negative radii beyond Float range,
-the target reported 444/460 PASS (16 FAIL). The remaining
+the target reported 444/460 PASS (16 FAIL). With U25 the target reported
+460/476 PASS (16 FAIL), including all sixteen new ordinary-radius probes. The remaining
 failures involve extreme positive finite radii and are recorded in
 [known gaps](../../known-gaps/UIKit/SolidColorViews.md).
 
@@ -181,6 +182,8 @@ follow the answers.
 | U23 | The eight `radius_extreme_*` goldens preserve the assigned finite radius. At 1000 and 1e6 all eight background samples are red, and the clip samples are blue at the first seven points and red at the last point. At 1e39 and `CGFloat.greatestFiniteMagnitude`, all background samples are white, and clipping gives blue at the first seven points and white at the last point, consistent with the positive-infinity behavior in U21. The model classifies the radius using a single-precision conversion while retaining the original radius for finite contour geometry. The observed values do not locate the transition precisely. |
 | U24 | `radius_range_1e8_background` and `radius_range_1e8_clip` retain the filled-background pattern of U23. The paired `radius_range_*` goldens for 1e12, 1e16, 1e17, 1e18, 1e25, 1e37, `float_max`, `float_midpoint_below`, `float_midpoint` and `float_midpoint_above` all have white background samples and seven blue followed by one white clip sample. The background is absent at tested positive radii well within finite Float range. All seven `radius_range_negative_*` pairs record three red followed by five white background samples, and three blue followed by five white clip samples, including `negative_greatest_finite`. The sampled positive transition lies between 1e8 and 1e12, and the tested negative finite radii give rectangular coverage even beyond Float range. |
 
+| U25 | The sixteen `ordinary_radius_*` goldens record binary coverage at their sampled positions, and the current unclamped cubic contour matches them in the target judge. See "Ordinary finite radii" below for the geometries and limits. |
+
 | Id | Question | What tells the answers apart |
 |---|---|---|
 | U1 | Is a view with `alpha` below 1 blended as a group by `render(in:)`, or is each layer faded alone? | Red parent at 0.5 over a white root, opaque blue child inside. In the child: group (0.5, 0.5, 1), each alone (0.5, 0.25, 0.75). Also two overlapping opaque children of a parent without color. |
@@ -332,7 +335,7 @@ public goldens establish the sampled behavior in U24 above. The exact positive
 transition and general behavior outside ordinary view geometry remain unspecified
 and outside the target requirement for this item.
 
-### Ordinary finite radii (U25, pending oracle)
+### Ordinary finite radii (U25)
 
 The ordinary-radius review asks whether the unclamped nonzero-winding contour in U11–U13
 also accounts for coverage at other finite radii and view sizes. The public
@@ -365,8 +368,13 @@ nonzero even winding test the nonzero rule against parity; exterior points with 
 test whether coverage is intersected with the rectangular bounds. Exterior zero-winding
 points near the corners also test the additional coverage suggested by the historical U11–U13
 observations. A red background sample and blue clip sample at the same point establish shared
-coverage; differences establish distinct background and clipping rules. The oracle must confirm
-binary coverage and resolve these candidate rules before the working model is revised.
+coverage; differences establish distinct background and clipping rules.
+
+All sixteen `ordinary_radius_*_background` and `ordinary_radius_*_clip` goldens record
+binary coverage. The target matches all sixteen with the existing unclamped cubic contour
+and nonzero-winding fill. These observations extend the sampled domain of U11–U13 to the
+eight geometries above, including fractional radii. They do not establish an alternative
+coverage rule for ordinary radii or resolve the exterior deviation documented above.
 
 ## How every probe records
 
@@ -397,7 +405,7 @@ for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 pai
 large-radius grid probes for U11 and U13, six nonfinite-radius probes for U21, twelve
 empty-bounds probes for U22, eight extreme finite-radius probes for U23 and 36 range
 refinement probes for U24 and 16 ordinary finite-radius probes for U25.
-The first 460 have oracle goldens, and U25 is pending. The latest oversized-radius grids have binary
+All 476 have oracle goldens. The latest oversized-radius grids have binary
 coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
 the interiors of regions separated by the rectangular, rounded, and transformed outlines,
 including possible untransformed placements. The clearance limits of oversized exterior contours
