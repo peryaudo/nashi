@@ -584,10 +584,22 @@ fractionally enlarged, and fractionally reduced destinations. Overlapping, negat
 or fractional source-pixel caps, zero centers at the outer source edge, and reduction
 of a band in a zero-center image are unsupported.
 
+### Additional Q13 signed impulse observations awaiting the oracle
+
+- `reduction_signed_8`, `reduction_signed_11` and `reduction_signed_13` reduce
+  a 32×32 opaque mid-gray (128) bitmap to square destinations of width 8, 11
+  and 13 with `shouldInterpolate` true. Each records a uniform baseline row, then
+  replaces each source column in turn with white (255) and with black (0). The
+  complete central destination row includes both outermost pixel centers. Deltas
+  from the baseline expose negative as well as positive filter responses. The
+  two impulse polarities also constrain output quantization and the treatment
+  of coefficients near the source edges. The sampled byte values will constrain
+  the signed coefficient rounding rules, although coefficients finer than the
+  quantization of the output may remain indistinguishable.
+
 ### Not probed
 
 - Interpolated reduction to a destination axis smaller than two pixels (which the
-  target rejects), and exact signed coefficient values (a gray background with white
-  and black impulses would expose those).
+  target rejects).
 - A resizable image in a view smaller than its caps, or caps on an oriented image.
   The sampled rectangles of Q17 use an upright image and nonoverlapping caps.
