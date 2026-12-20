@@ -14744,6 +14744,24 @@
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/removelast(_:)",
       "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/NavigationStack/compile_path_sequence"
+    },
+    {
+      "name": "GeometryProxy.safeAreaInsets",
+      "kind": "property",
+      "declaration": "var safeAreaInsets: EdgeInsets { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/geometryproxy/safeareainsets",
+      "area": "SwiftUI/GeometryProxy",
+      "compileProbe": "SwiftUI/NavigationStack/compile_geometry_proxy_insets"
     }
   ]
 }
