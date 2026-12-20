@@ -466,15 +466,16 @@ remain separate.
   no new geometry in the old hierarchy before removal or transfer;
   attachment establishes the new hierarchy's viewport insets.
 
-## Not probed
+## Nested content boundary and explicit inset probes awaiting oracle answers
 
-- For a full-screen outer scroll view of content size (402, 1474), with
-  adjustment disabled, place a 180-point child at y = 1294 and record its
-  bottom safe inset before and after scrolling to the end. The origin
-  probes do not establish the lower boundary of the content coordinate
-  exclusion region.
-- With the child at the content origin and adjustment disabled, assign
-  the outer scroll view positive content insets (top 10, bottom 20).
-  Record the child's safe and adjusted insets after layout, including
-  after switching the outer adjustment to automatic. The observations
-  above use zero explicit content insets.
+- D15: `safe_area_nested_plain_bottom_never` places a 180-point child at
+  y = 1294 in a full-screen outer scroll view of content height 1474,
+  with adjustment disabled. It records the child's safe-area insets and
+  the outer offset before scrolling to the end, immediately afterward,
+  and after layout. This tests the lower content-coordinate exclusion boundary.
+- S18: `safe_area_nested_explicit_insets` places a nested scroll view at
+  the content origin and records its safe and adjusted insets after layout
+  before and after assigning outer content insets of top 10 and bottom 20
+  under never adjustment, then after switching to automatic. It also records
+  the outer adjusted insets. The observations distinguish explicit inset
+  consumption from consumption of the automatic safe-area contribution.
