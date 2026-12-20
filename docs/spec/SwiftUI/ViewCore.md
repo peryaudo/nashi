@@ -253,6 +253,8 @@ no late evaluation was recorded in these probes.
 - V7. Whether the evaluation happens inside the assignment, at `layoutIfNeeded()`, or in a later turn (D14).
 - V8. A child with a stored value that changed and one with equal values, under a re-evaluated parent: which are evaluated. Also a child that
   holds a closure, and one that holds a reference.
+  Compare a stored callback passed unchanged, a captureless closure literal, and a closure capturing the changed parent value
+  (`child_closure_stable_inputs`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
   after an unrelated parent state change and after a change to the underlying state.
   Compare an Equatable stored input with custom equality that ignores one field, and an Equatable child view
@@ -285,6 +287,9 @@ no late evaluation was recorded in these probes.
   under an updated parent, and whether state inside the modifier persists across those steps. Compare removal and
   reinsertion of an optional containing the modifier (S4), including the modifier's delivered preference values.
   Compare mounted member frames when a modifier wraps a Group of two colors in a custom view, alone and beside another child.
+  Compare a wrapper holding the modifier's content across changes of the modifier's own state (`modifier_stored_content`).
+  Compare a container holding an environment-modified reader across unrelated parent changes and actual environment changes
+  (`container_stored_environment_content`). Record the wrapper, modifier, container and child body counts and frames after each step.
 - S11. The number, frames and background of the UIKit views under the hosting view for `EmptyView`, `Color.red` and two colors.
 
 ### State and bindings
@@ -303,6 +308,8 @@ no late evaluation was recorded in these probes.
 ### Environment
 
 - E1. Evaluations after an environment value changes, for a view that reads it, one that does not, and one that reads another key.
+  Compare readers with an unused declaration of the changed key, directly under the updated parent and below an intermediate view
+  with unchanged inputs. Change the value repeatedly, with an actual reader as control (`environment_never_read`).
   In a GeometryReader closure that reads an environment value only above a width threshold, change the value
   below that threshold, resize above it, change the value again and record owner and closure counts and shown values (V5).
 - E2. Whether setting an equal value evaluates the readers, for a type that is `Equatable` and one that is not.
