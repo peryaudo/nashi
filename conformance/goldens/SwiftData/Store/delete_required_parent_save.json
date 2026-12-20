@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftData/Store/delete_required_parent_save",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "saveErrorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterSave",
+      "kind": "value",
+      "value": [true, true, false, true]
+    },
+    {
+      "key": "storedParentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "storedChildCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3341e812d9324bc8ad6cf8a5eda34bf42443ca394470e45e66365bfd62345b64"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/delete_required_parent_child_reference",
+  "records": [
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c914d3168eecf76f6233a12e3f51f9d417f54def2671f409406d938a0c889e4b"
+}

@@ -1,0 +1,95 @@
+{
+  "probe": "SwiftData/Store/delete_saved_required_child",
+  "records": [
+    {
+      "key": "initial.members",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initial.contains",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "initial.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial.pending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deleted.members",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deleted.contains",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deleted.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved.members",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "saved.contains",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "saved.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.pending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedMembers",
+      "kind": "value",
+      "value": [
+        [2]
+      ]
+    },
+    {
+      "key": "storedChildren",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c8a0f277e39aaf9aff9c1d7b106e9c1c7da2cd1905237931a4f9d009972089"
+}

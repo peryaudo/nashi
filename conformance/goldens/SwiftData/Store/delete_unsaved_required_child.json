@@ -1,0 +1,145 @@
+{
+  "probe": "SwiftData/Store/delete_unsaved_required_child",
+  "records": [
+    {
+      "key": "inserted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inserted.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inserted.changes",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "inserted.arrays",
+      "kind": "value",
+      "value": [1, 0, 0]
+    },
+    {
+      "key": "inserted.listed",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "inserted.parentMembers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "inserted.parentContains",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inserted.childParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.changes",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "deleted.arrays",
+      "kind": "value",
+      "value": [1, 0, 1]
+    },
+    {
+      "key": "deleted.listed",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "deleted.parentMembers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deleted.parentContains",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deleted.childParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "saved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "saved.listed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "saved.parentMembers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "saved.parentContains",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "saved.childParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedParents",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "storedMembers",
+      "kind": "value",
+      "value": [
+        [1]
+      ]
+    },
+    {
+      "key": "storedChildren",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec47f37f361fc4249ffd8df134c00963eff6d059671e86ac693997f026e51b7e"
+}
