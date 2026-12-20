@@ -91,7 +91,7 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   previews are `always`, and `providesAppNotificationSettings` is false. All eleven notification settings are
   `notSupported`, including `notificationCenterSetting`, so D8's documented default does not describe the fresh state.
 - Q5. `fresh_settings_async` records the same fifteen values. `settings_equality` records distinct objects that
-  compare equal and have equal hashes.
+  compare equal and have equal hashes. A private concrete fresh-settings class implements these inherited NSObject behaviors.
 - Q6. `zz_request_async` and `zz_request_completion` record no answer for an alert and sound request within
   the bounded wait, with a successful settings callback and unchanged `notDetermined` status.
 - Q7. `zz_request_z_empty_async` and `zz_request_z_empty_completion` record that both requests were made from
@@ -168,6 +168,8 @@ that are never called and with annotated types, as in the inventory.
   optional Swift requirements and defers the shared selector to the delivery implementation.
 
 ## Not probed
+
+- The concrete runtime class of the returned settings objects (the probes compare settings values, identity, and equality).
 
 - The two async delegate compile probes record compilation only. Selector strings and whether a delegate
   implementing either spelling responds to the other selector would need to be recorded for delivery

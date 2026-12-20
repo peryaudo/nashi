@@ -34,14 +34,14 @@ public class UNUserNotificationCenter: NSObject {
 
     public func getNotificationSettings(completionHandler: @escaping @Sendable (UNNotificationSettings) -> Void) {
         Self.responseQueue.async {
-            completionHandler(UNNotificationSettings(fresh: ()))
+            completionHandler(FreshNotificationSettings(fresh: ()))
         }
     }
 
     public nonisolated(nonsending) func notificationSettings() async -> UNNotificationSettings {
         await withCheckedContinuation { continuation in
             Self.responseQueue.async {
-                continuation.resume(returning: UNNotificationSettings(fresh: ()))
+                continuation.resume(returning: FreshNotificationSettings(fresh: ()))
             }
         }
     }
@@ -160,12 +160,6 @@ public protocol UNUserNotificationCenterDelegate: NSObjectProtocol {
 public class UNNotificationSettings: NSObject, NSCopying, NSSecureCoding {
     fileprivate init(fresh: Void) { super.init() }
 
-    public override func isEqual(_ object: Any?) -> Bool {
-        object is UNNotificationSettings
-    }
-
-    public override var hash: Int { authorizationStatus.hashValue }
-
     public var authorizationStatus: UNAuthorizationStatus {
         .notDetermined
     }
@@ -241,6 +235,14 @@ public class UNNotificationSettings: NSObject, NSCopying, NSSecureCoding {
     public func copy(with zone: NSZone? = nil) -> Any {
         nashiUnimplemented("UNNotificationSettings.copy(with:)")
     }
+}
+
+private final class FreshNotificationSettings: UNNotificationSettings {
+    override func isEqual(_ object: Any?) -> Bool {
+        object is FreshNotificationSettings
+    }
+
+    override var hash: Int { authorizationStatus.hashValue }
 }
 
 @frozen public struct UNNotificationSetting: RawRepresentable, Hashable, Sendable, BitwiseCopyable {

@@ -1546,6 +1546,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 ## ADR-0268 — Expose both Swift notification delegate forms in the fresh center fake
 
+- Purpose: recognize conforming delegates written with either documented Swift method form while retaining the existing completion-handler requirements.
 - Context: the documented declarations of `UNUserNotificationCenterDelegate.userNotificationCenter(_:didReceive:)`
   and `userNotificationCenter(_:willPresent:)` are async alternatives to the completion-handler requirements,
   listed under the same Apple documentation pages (see `docs/spec/UserNotifications/Center.md`). The public
