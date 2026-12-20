@@ -350,7 +350,7 @@ The suggested size
   (0, 0) and size 0 by 0; one line at 39.5 and 40; two at 59 and 60. So a line counts only if all of it fits, by the
   extent of U28, where three lines need more than 60. U44 below narrows the threshold.
 - U30, U31. `suggest_ranges`, `suggest_empty`: the fit range starts at the location asked for, and length 0 runs to the end of the text; (0, 11)
-  answers as (0, 0). The empty string and the range (11, 0) give size 0 by 0 and a fit range of length 0 at the location.
+  gives the same size and fit range (0, 11) as a request of (0, 0). The empty string and the range (11, 0) give size 0 by 0 and a fit range of length 0 at the location.
 - U32. `suggested_frame_fit`: a frame of the suggested size shows all of the text, for the strings of U18 and U23.
 
 Frames
@@ -387,6 +387,13 @@ they do not show that Core Text does the same, and no text may call it matching.
 - A4. Lines break by the rules of U18 to U20, with the width of the kerned text.
 
 How a leading other than 0 enters the line height and the suggested height is unobserved. The target currently adds rounded leading to the rounded ascent and descent for the baseline step. The target test checks that a frame of its suggested size shows all of the text, with no fixed expected height. The font has to be found by explicit registration of its file (D5).
+
+## Target verification
+
+After the BIZ lookup repair and oracle refresh, `make conform FILTER=CoreText/LineMeasure` reported 133/133 PASS.
+`Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by `test_coretext_liberation_sans_measurement`, also passed
+with explicit registration of the Liberation Sans regular face. The unchanged proportional-font public probes
+still record unavailability, so their passing results do not verify proportional measurement against the oracle.
 
 ## Remaining observation needs
 

@@ -58,22 +58,10 @@ further probe that needs another font file inside the simulator is written.
 
 ## Public conformance
 
-The new BIZ probes answer U40 to U44 of the spec memo. The latest target run reported 91/133 PASS and 42 FAIL.
-The `scope_values` probe now passes after freezing the stored layout of `CTFontManagerScope` for cross-module
-`BitwiseCopyable` lowering. The target test `test_coretext_liberation_sans_measurement` passes, including explicit
-registration of the BIZ regular face from the source tree and a fractional-size frame measurement. The public
-behavior probes below return `testFontAvailable=false` instead of the BIZ measurements in the goldens. Their
-font setup needs to supply the font file to the target process. No probe or golden was changed by the implementation.
+After the probe font lookup repair and oracle refresh, the target judge reported 133/133 PASS. The BIZ
+measurement probes now locate the actual font files on both platforms. The `scope_values` probe passes after
+freezing the stored layout of `CTFontManagerScope` for cross-module `BitwiseCopyable` lowering.
+The target test `test_coretext_liberation_sans_measurement` also passes.
 
-- `break_below_glyph_width`, `break_bundled_paragraph`, `break_comma_context`, `break_exact_widths`, `break_forced`,
-  `break_fractional`, `break_long_words`, `break_multiple_spaces`, `break_punctuation`, `break_special_spaces`
-- `font_identity_matrix`, `font_metrics_bold`, `font_metrics_default_fractional`, `font_metrics_regular`, `font_name_matching`
-- `frame_cast_lines`, `frame_empty`, `frame_fractional_baselines`, `frame_height_limits`, `frame_height_thresholds`,
-  `frame_origin_buffer`, `frame_origins`, `frame_requested_ranges`
-- `line_bold_fractional`, `line_empty`, `line_fixed_width`, `line_fractional_width`, `line_metrics_glyphs`, `line_newlines`,
-  `line_optional_metric_pointers`, `line_trailing_spaces`, `line_unicode_composition`, `object_equality`
-- `suggest_empty`, `suggest_forced_breaks`, `suggest_fractional_baselines`, `suggest_height_limit`, `suggest_height_thresholds`,
-  `suggest_line_heights_fractional`, `suggest_ranges`, `suggest_widths`, `suggested_frame_fit`
-
-The Liberation Sans probes currently pass by recording unavailability on the target as well. The target test independently
-verifies actual measurement when the font file is supplied. They may fail after font setup is repaired, as allowed by the item.
+The unchanged Liberation Sans probes still record font unavailability on the target. The target test independently
+verifies actual measurement when the font file is supplied. Those probes do not establish simulator equivalence.
