@@ -530,13 +530,16 @@ remain separate.
   clearance when the perpendicular content axis overflows or the
   trailing safe-area padding does not cover the indicator thickness.
 
-## Perpendicular-axis indicator clearance probes awaiting oracle answers
+## Perpendicular-axis indicator clearance oracle answers
 
 - S23: `snapshot_indicator_never_vertical_only_end` and
   `snapshot_indicator_never_both_axes_end` use the same full-screen
   viewport, never adjustment, content height 900 and offset (0, 26).
-  Their content widths are 402 and 600, respectively. Each records
-  the complete hierarchy including both indicator frames, the bounds
-  origin and safe-area insets after layout. The matched pair distinguishes
-  trailing indicator clearance determined by perpendicular-axis overflow
-  from clearance based solely on the vertical content extent.
+  With content width 402 the vertical indicator root frame is
+  (396, 86 1/3, 3, 722 2/3), reaching the padded track end. With
+  width 600 the frame is (396, 82 2/3, 3, 722 2/3), leaving the
+  additional 3 2/3 points of clearance. The horizontal indicator
+  root frames are (65, 868, 272, 3) and (65, 868, 182 1/3, 3),
+  respectively. These matched observations establish perpendicular-axis
+  overflow as the distinguishing condition for the vertical trailing
+  clearance, consistent with the existing implementation.
