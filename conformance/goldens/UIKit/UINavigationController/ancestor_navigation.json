@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UINavigationController/ancestor_navigation",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "popped",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3708eca7064aad7567a30edfb3c2b610d658d8f27adc8564a0e027e086755a3"
+}

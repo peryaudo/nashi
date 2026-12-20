@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_conformances_UINavigationController",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be92e4b283c1be4bf2f9f93d26e290d5d876afd7e646afcb781c262858ee12d5"
+}

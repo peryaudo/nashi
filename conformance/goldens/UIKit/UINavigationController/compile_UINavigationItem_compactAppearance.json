@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_compactAppearance",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9b76146f2826bae09afb8cd07135c65283d9bb02d2b74256aa5f5a0ebf9aae3"
+}

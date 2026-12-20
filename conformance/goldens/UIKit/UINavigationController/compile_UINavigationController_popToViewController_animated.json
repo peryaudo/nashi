@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_popToViewController_animated",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a7ffcc227c9298139ecadbab9ecba33f9328f9e710a4bacfa597ce7be35a676"
+}

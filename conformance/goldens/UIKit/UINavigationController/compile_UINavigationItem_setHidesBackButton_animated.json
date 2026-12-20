@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_setHidesBackButton_animated",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e85538c5b81d308ea717bd460d9f582179be02a5b0ae1ffaebb6ca2fca08db7d"
+}

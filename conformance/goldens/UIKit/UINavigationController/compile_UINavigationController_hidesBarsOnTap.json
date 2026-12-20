@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsOnTap",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a52b59f313d0bcd97e0d3348bf00a0207db1f10b56599780bedaa55ed9afbb1"
+}

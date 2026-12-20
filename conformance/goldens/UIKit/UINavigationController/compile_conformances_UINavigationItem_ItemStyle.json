@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_ItemStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a06ff41a170d5e52cfaccca3648897f4ad0cde8288a52931da9d20e06f6b347"
+}

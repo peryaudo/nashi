@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsWhenKeyboardAppears",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66adc7a78eea94f08026c9ee16b5511765e13a1f8e2908050353a3a3c47472b1"
+}

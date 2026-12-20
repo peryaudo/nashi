@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationBar_backIndicatorTransitionMaskImage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d07ee60d67427d7f721c5eb32499c17baef5f3e13e882132c0e9f0784a51cc0d"
+}

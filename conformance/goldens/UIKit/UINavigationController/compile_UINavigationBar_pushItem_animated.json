@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationBar_pushItem_animated",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e954b8c1af32f68b8f0e2f47e62e1a9f377112d57b7a26d4a72fe13117ded752"
+}

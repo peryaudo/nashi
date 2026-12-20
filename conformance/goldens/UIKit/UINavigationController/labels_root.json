@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UINavigationController/labels_root",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [172.666667, 11.666667, 56.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Library"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d268c482678e2cb34126dcfa416241c7ec56b90a89ee2ab73c67cd525dd85ca"
+}

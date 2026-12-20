@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/geometry_large_never",
+  "records": [
+    {
+      "key": "shown.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "shown.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    },
+    {
+      "key": "shown.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "shown.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shown.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shown.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a3b8d1c3560b471e96b77b38f5bc91e6106e22d73c3fba14b0a3a356f1086ed"
+}

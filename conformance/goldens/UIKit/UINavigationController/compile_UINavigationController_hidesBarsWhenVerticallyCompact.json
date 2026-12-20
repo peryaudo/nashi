@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsWhenVerticallyCompact",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eebab2032ad8f4f9a08426afbf0dc1280466860c85cca90858fe27e9a00c7aec"
+}

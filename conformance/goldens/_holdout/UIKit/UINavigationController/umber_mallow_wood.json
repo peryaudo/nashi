@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/umber_mallow_wood",
+  "records": [
+    {
+      "key": "initial.offset",
+      "kind": "value",
+      "value": [0.0, -168.0]
+    },
+    {
+      "key": "initial.adjusted",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "initial.safe",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned.offset",
+      "kind": "value",
+      "value": [0.0, -168.0]
+    },
+    {
+      "key": "returned.adjusted",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned.safe",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70849dd2ae9931d4319ee1d08ce96444547c52ca5b20f101eee9030fac381846"
+}

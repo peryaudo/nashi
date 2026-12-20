@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_pinnedTrailingGroup",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc51c2daf4f8264d7fd6a88d6ca4659c40bbefdabbf30216e2d36564e52dfc00"
+}

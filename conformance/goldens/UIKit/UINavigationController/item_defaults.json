@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UINavigationController/item_defaults",
+  "records": [
+    {
+      "key": "explicit.title",
+      "kind": "value",
+      "value": "Station"
+    },
+    {
+      "key": "explicit.large",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "explicit.backTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "explicit.backMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "explicit.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controller.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "controller.large",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "controller.backTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "controller.backMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "controller.hidden",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aee2764b72bac0e26006c4d1c9c604b758252401a7b40beaac4b8df2d3bf15b"
+}

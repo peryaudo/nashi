@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_BackButtonDisplayMode_generic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05f5dc28435d0e3d9b57d2d0eac37bedd80baceeb682d3321ace7b5dc2dfef42"
+}

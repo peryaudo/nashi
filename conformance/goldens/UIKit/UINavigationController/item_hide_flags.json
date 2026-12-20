@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UINavigationController/item_hide_flags",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "showfalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hidefalse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "showtrue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hidetrue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90e3e0218e1851994f16d160f2e6b60d8fa7c5d9386a008c93d6cf4c6651625d"
+}

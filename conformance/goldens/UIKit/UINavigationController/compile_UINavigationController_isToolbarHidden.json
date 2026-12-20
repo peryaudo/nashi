@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_isToolbarHidden",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ab14f0c6774b8d1e61eba2d8c81864d99eb0621eeca2baefb4831af4f4ca4b"
+}

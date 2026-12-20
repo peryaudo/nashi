@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UILabel_text",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50c1d1ec5b08b8afcb458d91548cd64a04f26769a6151c79cc2381b4d5dcf4aa"
+}

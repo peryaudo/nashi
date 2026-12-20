@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UINavigationController/item_empty_title",
+  "records": [
+    {
+      "key": "initial.title",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "initial.large",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.backTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.backMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changed.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "changed.large",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "changed.backTitle",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "changed.backMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "changed.hidden",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcc836e05aeb23c6b334863e7f4be7fdd78b152d250d9084a2c5bc66e3dda972"
+}

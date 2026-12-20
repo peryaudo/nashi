@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UINavigationController/indigo_moon_glade",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Chapter"
+        },
+        {
+          "frame": [50.333333, 12.0, 67.666667, 20.333333],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Previous"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90433182c7aca33c7f13dbb7280a9227519836d8efa48ae7b1f35da3a026b22f"
+}

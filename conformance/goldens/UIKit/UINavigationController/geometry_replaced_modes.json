@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UINavigationController/geometry_replaced_modes",
+  "records": [
+    {
+      "key": "before.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "before.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    },
+    {
+      "key": "before.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "before.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "before.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "after.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "after.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "after.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "after.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "after.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "after.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72a2a4e18020adb1113af255bb67579057087528c3f04828d86f55e20b5723fa"
+}

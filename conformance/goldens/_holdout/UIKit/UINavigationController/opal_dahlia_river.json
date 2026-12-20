@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UINavigationController/opal_dahlia_river",
+  "records": [
+    {
+      "key": "initial.title",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "initial.large",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.backTitle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.backMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changed.title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "changed.large",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "changed.backTitle",
+      "kind": "value",
+      "value": "Earlier"
+    },
+    {
+      "key": "changed.backMode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "changed.hidden",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "306746a9dcff56329823a5d4f05ab7cc8c6b960ad995e5aaad4b2ccdc737d374"
+}

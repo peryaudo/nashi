@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_interactivePopGestureRecognizer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "992927747b3b11ceeb0fe9f49d1620982bebc4ceb3b8f7e6dc687465c33dbf8d"
+}

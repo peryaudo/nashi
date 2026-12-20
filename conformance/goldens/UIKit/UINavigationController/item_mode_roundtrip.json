@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UINavigationController/item_mode_roundtrip",
+  "records": [
+    {
+      "key": "large0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "large1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "large2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "large3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "back0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "back1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "back2",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2449f782314328b556292fa8c73e53cbcf2205d42ee1a408b4d206f1bed99374"
+}

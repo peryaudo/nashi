@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_type_UINavigationBar_NSToolbarSection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a91cebb2764822d602660acabfa05d5cd00ecf5afc4d6c01172d1983f13a28"
+}

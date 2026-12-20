@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_inline",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23e8e825378ec9de63c9139cdbfbd1e6a106301ad11213f07a0c8c496f1eb6f1"
+}

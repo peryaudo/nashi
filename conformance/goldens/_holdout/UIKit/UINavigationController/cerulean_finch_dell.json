@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/UINavigationController/cerulean_finch_dell",
+  "records": [
+    {
+      "key": "return.stack",
+      "kind": "value",
+      "value": ["West", "East"]
+    },
+    {
+      "key": "return.children",
+      "kind": "value",
+      "value": ["West", "East"]
+    },
+    {
+      "key": "return.top",
+      "kind": "value",
+      "value": "East"
+    },
+    {
+      "key": "return.visible",
+      "kind": "value",
+      "value": "East"
+    },
+    {
+      "key": "return.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "return.loaded",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "return.parent",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "return.attached",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "return.nav",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "return.items",
+      "kind": "value",
+      "value": ["West", "East"]
+    },
+    {
+      "key": "return.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnLog",
+      "kind": "value",
+      "value": ["East:willMove:true:in=false:out=false:nav=true"]
+    },
+    {
+      "key": "settled.stack",
+      "kind": "value",
+      "value": ["West", "East"]
+    },
+    {
+      "key": "settled.children",
+      "kind": "value",
+      "value": ["West", "East"]
+    },
+    {
+      "key": "settled.top",
+      "kind": "value",
+      "value": "East"
+    },
+    {
+      "key": "settled.visible",
+      "kind": "value",
+      "value": "East"
+    },
+    {
+      "key": "settled.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settled.loaded",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "settled.parent",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "settled.attached",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "settled.nav",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "settled.items",
+      "kind": "value",
+      "value": ["West", "East"]
+    },
+    {
+      "key": "settled.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["East:willMove:true:in=false:out=false:nav=true", "East:load:in=false:out=false:nav=true", "East:didLoad:in=false:out=false:nav=true", "West:willDisappear:false:in=false:out=false:nav=true", "East:willAppear:false:in=true:out=false:nav=true", "East:safeArea:in=false:out=false:nav=true", "West:didDisappear:false:in=false:out=false:nav=true", "East:isAppearing:false:in=true:out=false:nav=true", "East:didAppear:false:in=true:out=false:nav=true", "East:didMove:true:in=false:out=false:nav=true", "East:willLayout:in=false:out=false:nav=true", "East:didLayout:in=false:out=false:nav=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaca480ac992a7911f16b8bb01955aad25f0e400fb4650fe828e2a225f476dbe"
+}

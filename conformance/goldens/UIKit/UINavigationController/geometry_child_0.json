@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/geometry_child_0",
+  "records": [
+    {
+      "key": "shown.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "shown.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    },
+    {
+      "key": "shown.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "shown.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shown.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shown.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97694d490b70bf9fd0ef208773f00a1e73b42b29c761f472e09b71bc6cc3bc88"
+}

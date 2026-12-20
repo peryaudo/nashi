@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UINavigationController/visible_presented_by_top",
+  "records": [
+    {
+      "key": "presented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "topOfPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dismissed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce74632536d71b21c4761f1ddad960035752328ad72d9935d084912fbdddc4aa"
+}

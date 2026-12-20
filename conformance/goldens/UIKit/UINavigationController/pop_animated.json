@@ -1,0 +1,133 @@
+{
+  "probe": "UIKit/UINavigationController/pop_animated",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "return.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "return.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "return.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "return.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "return.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "return.loaded",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "return.parent",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "return.attached",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "return.nav",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "return.items",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "return.itemIdentity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returnLog",
+      "kind": "value",
+      "value": ["B:willMove:false:in=false:out=false:nav=true"]
+    },
+    {
+      "key": "settled.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "settled.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "settled.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "settled.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "settled.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settled.loaded",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "settled.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "settled.attached",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "settled.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "settled.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "settled.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["B:willMove:false:in=false:out=false:nav=true", "B:willDisappear:true:in=false:out=true:nav=true", "A:willAppear:true:in=false:out=false:nav=true", "A:isAppearing:true:in=false:out=false:nav=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea3e0c83578e14397bd74bf57dcfa64f9dc75dc609d8de012620637e0361f5bf"
+}

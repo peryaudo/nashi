@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_integratedCentered",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60babcb2013a2657b1e3049c1fe914135be4ea619888d82d4da79401b71787ec"
+}

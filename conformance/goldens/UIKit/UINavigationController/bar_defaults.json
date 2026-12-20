@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/bar_defaults",
+  "records": [
+    {
+      "key": "initial.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.back",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "large",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38de96e75c733f79f50d45600e25e1b4295354eaade2c5e7cf0abe5d79758084"
+}

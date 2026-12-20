@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationBar_preferredBehavioralStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87ca9c7ded2e0a6e2555101d1762f9b28274454a0326bdc4bd57a4aa75fae1f2"
+}

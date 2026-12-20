@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/geometry_small_window",
+  "records": [
+    {
+      "key": "shown.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 320.0, 54.0]
+    },
+    {
+      "key": "shown.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 320.0, 54.0]
+    },
+    {
+      "key": "shown.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 320.0, 600.0]
+    },
+    {
+      "key": "shown.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shown.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shown.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6c4d9d38f7c2daa2ced0f30e02bf08345d84bd175ee9924593f572b98789796"
+}

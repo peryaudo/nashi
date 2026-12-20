@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_leftItemsSupplementBackButton",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4f5444fd084e52fc61b73f9a03ccf458b122feae7fef0a16189e9282a9fcdd8"
+}

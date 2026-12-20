@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_protocols_UINavigationBar",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "395616406874c11a3a45617fa9876fa8411eef329455bdcb19890ce34c95d309"
+}

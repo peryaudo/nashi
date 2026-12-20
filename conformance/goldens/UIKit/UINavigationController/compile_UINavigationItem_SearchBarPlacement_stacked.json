@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_stacked",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c63235bbbaa5af0a968f081ab99bb7d85f8258be4c35a30d337e559cb85dece"
+}

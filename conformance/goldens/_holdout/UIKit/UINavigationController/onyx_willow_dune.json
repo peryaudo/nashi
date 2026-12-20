@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/onyx_willow_dune",
+  "records": [
+    {
+      "key": "shown.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 340.0, 54.0]
+    },
+    {
+      "key": "shown.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 340.0, 54.0]
+    },
+    {
+      "key": "shown.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 340.0, 680.0]
+    },
+    {
+      "key": "shown.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shown.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shown.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "112228f156c6a953e3c03e2de1386879d9d264f8e3cb1d25ea53c26eac598adc"
+}

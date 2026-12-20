@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_inline",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9d2a5757d90eaca094c5d728227538e83e9fbb8156307b7cf52f6c829fbf6ec"
+}

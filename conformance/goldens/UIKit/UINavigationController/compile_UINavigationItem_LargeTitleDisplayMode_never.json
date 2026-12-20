@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_never",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "111b98fcab52ec57b3ac93e29eea57faeb3d7546562ebe41e7017f0e21518d33"
+}

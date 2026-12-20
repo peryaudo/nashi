@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/lilac_sand_bay",
+  "records": [
+    {
+      "key": "shown.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "shown.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    },
+    {
+      "key": "shown.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "shown.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shown.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shown.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "489666ed1cf456f969492ed9c2016d683b5671c9114f74039a141143d4e0d759"
+}

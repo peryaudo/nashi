@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/scroll_subview_1400_large",
+  "records": [
+    {
+      "key": "initial.offset",
+      "kind": "value",
+      "value": [0.0, -168.0]
+    },
+    {
+      "key": "initial.adjusted",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "initial.safe",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned.offset",
+      "kind": "value",
+      "value": [0.0, -168.0]
+    },
+    {
+      "key": "returned.adjusted",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned.safe",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38bf0d30c8e5b49048c84c018636b9a4284a6c0131ae28f45884b655dbc49cf8"
+}

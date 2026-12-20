@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UINavigationController/title_before_item",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": "Station"
+    },
+    {
+      "key": "controller",
+      "kind": "value",
+      "value": "Station"
+    },
+    {
+      "key": "clearedItem",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "updated",
+      "kind": "value",
+      "value": "Next"
+    },
+    {
+      "key": "clearedController",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "897428d8c52167f130f645fb640279197b017171f5d39c5db3ce79946f466649"
+}

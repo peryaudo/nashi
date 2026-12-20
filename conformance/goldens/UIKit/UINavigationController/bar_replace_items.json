@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UINavigationController/bar_replace_items",
+  "records": [
+    {
+      "key": "assigned.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assigned.items",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "assigned.top",
+      "kind": "value",
+      "value": "B"
+    },
+    {
+      "key": "assigned.back",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "reversed.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reversed.items",
+      "kind": "value",
+      "value": ["B", "A"]
+    },
+    {
+      "key": "reversed.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "reversed.back",
+      "kind": "value",
+      "value": "B"
+    },
+    {
+      "key": "empty.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.back",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil.items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nil.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil.back",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97f411bdbc0ba32e8d0124950241fd4b31c54187947e97f6d22603e2a695630f"
+}

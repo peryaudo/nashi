@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UILabel_font",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "358aab52c4727dfc8b08fab9c72960da92ae21caf29397aaa823e1a83559f9b6"
+}

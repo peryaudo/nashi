@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_searchBarPlacementAllowsExternalIntegration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96097ad8b3d5ae62135fcede87d8fc214b69b4a784a2e7ade8516c6f8e0baf3b"
+}

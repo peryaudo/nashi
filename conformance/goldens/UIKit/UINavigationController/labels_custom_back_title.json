@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UINavigationController/labels_custom_back_title",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Chapter"
+        },
+        {
+          "frame": [50.333333, 12.0, 52.333333, 20.333333],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Return"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "577a6aec6f83c0fdff443d7a9d923897798f179a4edeaf9f661ce313a9b985e9"
+}

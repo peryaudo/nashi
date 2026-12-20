@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UINavigationController/bar_pop_last",
+  "records": [
+    {
+      "key": "last",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after.items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after.back",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "267910e3491598fa6d194c11292b3b74595065ce4981bd41d384bffa590df12e"
+}

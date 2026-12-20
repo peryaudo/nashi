@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/labels_nil",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b8bf66e334dc2710f2aae4de8123458fbef789e2b18121695322b23d5418880"
+}

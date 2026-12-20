@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_leadingItemGroups",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c887ee8cc7bed2b5fefa617f8c89421d0b6a9c4e83cf5707d1737459d193a4f8"
+}

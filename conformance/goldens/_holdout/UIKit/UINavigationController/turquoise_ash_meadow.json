@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UINavigationController/turquoise_ash_meadow",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "popped",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e6ebc6dfea19c94125159838972a9d334194d10709a09e67712d37f614b15f0"
+}

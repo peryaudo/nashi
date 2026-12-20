@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UINavigationController/bar_push_pop",
+  "records": [
+    {
+      "key": "one.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "one.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "one.back",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "two.items",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "two.top",
+      "kind": "value",
+      "value": "B"
+    },
+    {
+      "key": "two.back",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "after.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "after.back",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "600fce4b263cd611f1b9eef3849c9af64d88053e7f78bd02d63987ec7c255b53"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UINavigationController/labels_title_changes",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [172.666667, 11.666667, 56.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "itemReturn",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [172.666667, 11.666667, 56.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "itemLayout",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [179.0, 11.666667, 43.666667, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Index"
+        }
+      ]
+    },
+    {
+      "key": "controllerReturn",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [179.0, 11.666667, 43.666667, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Index"
+        }
+      ]
+    },
+    {
+      "key": "controllerLayout",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [170.333333, 11.666667, 61.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Preface"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b0571971325a6345e44a19192d3f93d5c5ff9fe58470ba82f86996027e300f5"
+}

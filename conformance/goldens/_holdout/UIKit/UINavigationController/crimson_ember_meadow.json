@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UINavigationController/crimson_ember_meadow",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": "Meadow"
+    },
+    {
+      "key": "controller",
+      "kind": "value",
+      "value": "Meadow"
+    },
+    {
+      "key": "clearedItem",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "updated",
+      "kind": "value",
+      "value": "Next"
+    },
+    {
+      "key": "clearedController",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3443dabd7ad49ff37c3028459cfba346c96ac99f899e762619276abd1532066"
+}

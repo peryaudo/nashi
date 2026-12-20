@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationBar_setBackgroundImage_for_barMetrics",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca25df115377a6274920bafb7a6b52d7f6f0dc038e4c22b8999a5adb7b6630fa"
+}

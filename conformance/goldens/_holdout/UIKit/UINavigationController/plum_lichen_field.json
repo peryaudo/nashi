@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/plum_lichen_field",
+  "records": [
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [16.0, 57.666667, 121.0, 40.666667],
+          "hidden": false,
+          "size": 34.0,
+          "text": "Archive"
+        },
+        {
+          "frame": [170.666667, 26.666667, 60.333333, 20.666667],
+          "hidden": true,
+          "size": 17.0,
+          "text": "Archive"
+        }
+      ]
+    },
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Chapter"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94e598b7fa377ec2f9533e2068992f7cb391346fa2e2e35b3a416c8f52ee0362"
+}

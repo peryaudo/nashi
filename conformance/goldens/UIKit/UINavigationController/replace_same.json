@@ -1,0 +1,123 @@
+{
+  "probe": "UIKit/UINavigationController/replace_same",
+  "records": [
+    {
+      "key": "return.stack",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "return.children",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "return.top",
+      "kind": "value",
+      "value": "C"
+    },
+    {
+      "key": "return.visible",
+      "kind": "value",
+      "value": "C"
+    },
+    {
+      "key": "return.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "return.loaded",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "return.parent",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "return.attached",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "return.nav",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "return.items",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "return.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settled.stack",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "settled.children",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "settled.top",
+      "kind": "value",
+      "value": "C"
+    },
+    {
+      "key": "settled.visible",
+      "kind": "value",
+      "value": "C"
+    },
+    {
+      "key": "settled.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settled.loaded",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "settled.parent",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "settled.attached",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "settled.nav",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "settled.items",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "settled.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36891a2f37a94095717ba2cc9ee354c4b6c9b49d5e162627ab31fbc49ce63053"
+}

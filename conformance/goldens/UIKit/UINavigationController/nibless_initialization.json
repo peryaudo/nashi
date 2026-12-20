@@ -1,0 +1,103 @@
+{
+  "probe": "UIKit/UINavigationController/nibless_initialization",
+  "records": [
+    {
+      "key": "empty.stack",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.children",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.visible",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.navLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.loaded",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "empty.parent",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "empty.attached",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "empty.nav",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "first.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "first.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "first.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "first.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "first.navLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first.loaded",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "first.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "first.attached",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "first.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["A:willMove:true:in=false:out=false:nav=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c7986f6e61a9b23066aa098287e98b00f02c556399e784294a45244831988ab"
+}

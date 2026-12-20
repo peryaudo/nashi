@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UINavigationController/saffron_willow_brook",
+  "records": [
+    {
+      "key": "assigned.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assigned.items",
+      "kind": "value",
+      "value": ["West", "East", "North"]
+    },
+    {
+      "key": "assigned.top",
+      "kind": "value",
+      "value": "North"
+    },
+    {
+      "key": "assigned.back",
+      "kind": "value",
+      "value": "East"
+    },
+    {
+      "key": "reversed.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reversed.items",
+      "kind": "value",
+      "value": ["North", "East"]
+    },
+    {
+      "key": "reversed.top",
+      "kind": "value",
+      "value": "East"
+    },
+    {
+      "key": "reversed.back",
+      "kind": "value",
+      "value": "North"
+    },
+    {
+      "key": "empty.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.back",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil.items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "nil.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil.back",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9177a80cff017a2a9ea0122830017e0c2002fcf4a9b2be2b45873a021b7cc536"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_hidesSearchBarWhenScrolling",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09ea9cb3adf8acf2202ae19f55b76ac5ad8bf6ec045416e8915122f26ea16fd9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_init_rootViewController",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7834bd7bef0dea0373fb6bcca2f5e33feabf20aa9e2082f7d0dca0dd90a9c9a3"
+}

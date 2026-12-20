@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/scroll_root_1400_inline",
+  "records": [
+    {
+      "key": "initial.offset",
+      "kind": "value",
+      "value": [0.0, -116.0]
+    },
+    {
+      "key": "initial.adjusted",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "initial.safe",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned.offset",
+      "kind": "value",
+      "value": [0.0, -116.0]
+    },
+    {
+      "key": "returned.adjusted",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned.safe",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d48b5a18cb0cc5d9e56e79ffd92b48d1ad8c46c4f28d42aa7315344fbe2b80d"
+}

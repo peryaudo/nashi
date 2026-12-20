@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_BackButtonDisplayMode_minimal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afc7dd02e5586c3e7848a305edf475b1daf71291a4f9fe4659156031089c33d8"
+}

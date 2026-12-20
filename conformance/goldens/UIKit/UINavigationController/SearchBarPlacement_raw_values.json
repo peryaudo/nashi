@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UINavigationController/SearchBarPlacement_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 2, 1, 1, 4, 3]
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c63520a757147ba5c0d9e7f7c54706cf14f4d3f2dab05c847ec67a8c5e143de"
+}

@@ -1,0 +1,218 @@
+{
+  "probe": "UIKit/UINavigationController/geometry_toggle_mode",
+  "records": [
+    {
+      "key": "initial.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "initial.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "initial.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "initial.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "initial.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "initial.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "return0.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "return0.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    },
+    {
+      "key": "return0.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "return0.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "return0.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "return0.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layout0.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "layout0.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    },
+    {
+      "key": "layout0.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "layout0.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "layout0.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "layout0.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "settled0.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 54.0]
+    },
+    {
+      "key": "settled0.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    },
+    {
+      "key": "settled0.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "settled0.contentInsets",
+      "kind": "value",
+      "value": [116.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "settled0.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "settled0.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "return1.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "return1.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "return1.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "return1.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "return1.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "return1.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layout1.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "layout1.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "layout1.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "layout1.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "layout1.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "layout1.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "settled1.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "settled1.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "settled1.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "settled1.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "settled1.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "settled1.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30792453935365562856ca4e576bf42c869d7c719ffc5784e51f97a1cc02c327"
+}

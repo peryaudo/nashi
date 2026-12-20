@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/geometry_offscreen",
+  "records": [
+    {
+      "key": "layout.barFrame",
+      "kind": "value",
+      "value": [0.0, 10.0, 350.0, 44.0]
+    },
+    {
+      "key": "layout.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 350.0, 44.0]
+    },
+    {
+      "key": "layout.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 350.0, 650.0]
+    },
+    {
+      "key": "layout.contentInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layout.navigationInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layout.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55f19a9a386018f4d89197111f0b5197b50886553cd4e4570b07781da6124f7a"
+}

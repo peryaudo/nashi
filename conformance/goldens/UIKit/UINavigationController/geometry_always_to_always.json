@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UINavigationController/geometry_always_to_always",
+  "records": [
+    {
+      "key": "root.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "root.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "root.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "root.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "root.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "root.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "pushed.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "pushed.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "pushed.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "pushed.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "pushed.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "pushed.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "popped.barFrame",
+      "kind": "value",
+      "value": [0.0, 62.0, 402.0, 106.0]
+    },
+    {
+      "key": "popped.barBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 106.0]
+    },
+    {
+      "key": "popped.contentFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "popped.contentInsets",
+      "kind": "value",
+      "value": [168.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "popped.navigationInsets",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "popped.barInsets",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "002f088ca196c6324f0b9d21eec8ad295d215205b923c4ac096b5646d6bd80d8"
+}

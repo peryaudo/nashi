@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/labels_large_to_inline",
+  "records": [
+    {
+      "key": "large",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [16.0, 57.666667, 111.666667, 40.666667],
+          "hidden": false,
+          "size": 34.0,
+          "text": "Library"
+        },
+        {
+          "frame": [172.666667, 26.666667, 56.333333, 20.666667],
+          "hidden": true,
+          "size": 17.0,
+          "text": "Library"
+        }
+      ]
+    },
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Chapter"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b818b612ba7095dee9a0e95f19dd264d9d1f081a6028a2947604db07728701e"
+}

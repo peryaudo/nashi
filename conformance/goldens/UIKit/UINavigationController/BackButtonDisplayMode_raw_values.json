@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UINavigationController/BackButtonDisplayMode_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42fec740cbbd2b0fe97b06a1a55b175be033c866c8102db60f900eb6f266d016"
+}

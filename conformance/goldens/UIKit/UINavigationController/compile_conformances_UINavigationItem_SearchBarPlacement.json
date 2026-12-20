@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_SearchBarPlacement",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aec5a2dc4d287a785c7d6034080df2ab495e97ba2fe18ecf2fd8c30616830634"
+}

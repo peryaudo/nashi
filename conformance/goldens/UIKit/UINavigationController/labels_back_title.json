@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UINavigationController/labels_back_title",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Chapter"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33139f41aba61a37a6d01e1b1b9e646494e94cc7333d6e51b27a2ceeeacce6b3"
+}

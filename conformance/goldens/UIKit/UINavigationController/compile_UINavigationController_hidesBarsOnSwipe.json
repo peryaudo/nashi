@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsOnSwipe",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e46629d2b81940c7175f9326ba3db0b748f1f5d668ab30fb6c024c4411c25dd7"
+}

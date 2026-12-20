@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UINavigationController/LargeTitleDisplayMode_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef415d55c31cb93c6f9912122c34c441ce8e0c12226a487b2ac73bf87cf5a4cf"
+}

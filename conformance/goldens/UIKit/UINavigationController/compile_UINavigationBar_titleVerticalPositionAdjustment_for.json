@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationBar_titleVerticalPositionAdjustment_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54ce754960aa6ed0ac5595fb2e77b582b448bc64ea485c3155a6946eaee6177e"
+}

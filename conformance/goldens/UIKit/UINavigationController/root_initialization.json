@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UINavigationController/root_initialization",
+  "records": [
+    {
+      "key": "before.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "before.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "before.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.loaded",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "before.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.attached",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "before.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["A:willMove:true:in=false:out=false:nav=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "808be2f38b3d1ee9e46a9336589cc562aa300a96a5a1324d5c29915f9627744a"
+}

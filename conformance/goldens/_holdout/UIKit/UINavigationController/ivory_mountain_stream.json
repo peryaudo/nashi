@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UINavigationController/ivory_mountain_stream",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [180.333333, 11.666667, 41.0, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Shelf"
+        }
+      ]
+    },
+    {
+      "key": "itemReturn",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [180.333333, 11.666667, 41.0, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Shelf"
+        }
+      ]
+    },
+    {
+      "key": "itemLayout",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [166.333333, 11.666667, 69.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Sections"
+        }
+      ]
+    },
+    {
+      "key": "controllerReturn",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [166.333333, 11.666667, 69.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Sections"
+        }
+      ]
+    },
+    {
+      "key": "controllerLayout",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [152.0, 11.666667, 97.666667, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Introduction"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b195aca9d17823f50fc9bcd1d1ec96f69f076dba594ee29f1185e1a027b8d21c"
+}

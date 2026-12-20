@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UINavigationController/Operation_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da2a337b4a17c1c64b0c971eaa4da27cd83c596ad7297f597d390269a9c48294"
+}

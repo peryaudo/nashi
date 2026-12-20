@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UINavigationController/bar_pop_empty",
+  "records": [
+    {
+      "key": "emptyPop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after.items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after.top",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after.back",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14b313a362d45fba96ef3fda2c505084ae2722931a8f3c2290b53bbb11c7da93"
+}

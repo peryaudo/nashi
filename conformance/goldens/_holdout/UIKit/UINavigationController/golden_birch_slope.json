@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UINavigationController/golden_birch_slope",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [40.333333, 11.666667, 321.333333, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "A much longer heading for the collection"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c524324fb40e25bf162899503f2bda10c80ba27464426e1de3b77cfc3f986476"
+}

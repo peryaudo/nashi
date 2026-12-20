@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/UINavigationController/pop_root_boundary",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "toRoot",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toSelf",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "after.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "after.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "after.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "after.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.loaded",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.attached",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "after.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70acf47302c4523c26dc1a7b9d39032e4d2e82c56750905b80a70d5a84fbb5f8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UILabel_init_coder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05bcd95cf828df352fefe09ed463042b25e094de78dfb36848f8d4b65f8966b4"
+}

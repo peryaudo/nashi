@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UINavigationController/window_root_replacement",
+  "records": [
+    {
+      "key": "removed.stack",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "removed.children",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "removed.top",
+      "kind": "value",
+      "value": "B"
+    },
+    {
+      "key": "removed.visible",
+      "kind": "value",
+      "value": "B"
+    },
+    {
+      "key": "removed.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed.loaded",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "removed.parent",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "removed.attached",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "removed.nav",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "removed.items",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "removed.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["B:willDisappear:false:in=false:out=false:nav=true", "C:load:in=false:out=false:nav=false", "C:didLoad:in=false:out=false:nav=false", "C:willAppear:false:in=false:out=false:nav=false", "C:safeArea:in=false:out=false:nav=false", "C:isAppearing:false:in=false:out=false:nav=false", "C:willLayout:in=false:out=false:nav=false", "C:didLayout:in=false:out=false:nav=false", "B:didDisappear:false:in=false:out=false:nav=true", "C:didAppear:false:in=false:out=false:nav=false"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81150b2b60484942f95359dc3d46cfc0ccd5d6aa1dfcf184b43d92b0e0539b50"
+}

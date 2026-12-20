@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationController_init_nibName_bundle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f684c5d0ab9c8f606b9fcc9f4fb5aa2635199f7d213e67c4c51903180862fd6"
+}

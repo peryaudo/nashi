@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UINavigationController/azure_bracken_marsh",
+  "records": [
+    {
+      "key": "one.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "one.items",
+      "kind": "value",
+      "value": ["Left"]
+    },
+    {
+      "key": "one.top",
+      "kind": "value",
+      "value": "Left"
+    },
+    {
+      "key": "one.back",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "two.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "two.items",
+      "kind": "value",
+      "value": ["Left", "Right"]
+    },
+    {
+      "key": "two.top",
+      "kind": "value",
+      "value": "Right"
+    },
+    {
+      "key": "two.back",
+      "kind": "value",
+      "value": "Left"
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.itemsNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after.items",
+      "kind": "value",
+      "value": ["Left"]
+    },
+    {
+      "key": "after.top",
+      "kind": "value",
+      "value": "Left"
+    },
+    {
+      "key": "after.back",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8efeca4ca4df4cd8d4cf8d883521ef6935275e169eafb8551a950033a1765d70"
+}

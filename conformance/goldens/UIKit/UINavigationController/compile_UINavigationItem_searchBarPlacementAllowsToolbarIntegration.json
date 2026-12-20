@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_searchBarPlacementAllowsToolbarIntegration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05581598f8c03b05567996c8744cf5680966a17c6a48db875be7293e6a3b0924"
+}

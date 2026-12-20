@@ -1,0 +1,113 @@
+{
+  "probe": "UIKit/UINavigationController/magenta_quail_canyon",
+  "records": [
+    {
+      "key": "unshown.stack",
+      "kind": "value",
+      "value": ["First", "Second", "Third"]
+    },
+    {
+      "key": "unshown.children",
+      "kind": "value",
+      "value": ["First", "Second", "Third"]
+    },
+    {
+      "key": "unshown.top",
+      "kind": "value",
+      "value": "Third"
+    },
+    {
+      "key": "unshown.visible",
+      "kind": "value",
+      "value": "Third"
+    },
+    {
+      "key": "unshown.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unshown.loaded",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "unshown.parent",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "unshown.attached",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "unshown.nav",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "shown.stack",
+      "kind": "value",
+      "value": ["First", "Second", "Third"]
+    },
+    {
+      "key": "shown.children",
+      "kind": "value",
+      "value": ["First", "Second", "Third"]
+    },
+    {
+      "key": "shown.top",
+      "kind": "value",
+      "value": "Third"
+    },
+    {
+      "key": "shown.visible",
+      "kind": "value",
+      "value": "Third"
+    },
+    {
+      "key": "shown.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shown.loaded",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "shown.parent",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "shown.attached",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "shown.nav",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "shown.items",
+      "kind": "value",
+      "value": ["First", "Second", "Third"]
+    },
+    {
+      "key": "shown.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["First:willMove:true:in=false:out=false:nav=true", "Second:willMove:true:in=false:out=false:nav=true", "Third:willMove:true:in=false:out=false:nav=true", "Third:load:in=false:out=false:nav=true", "Third:didLoad:in=false:out=false:nav=true", "Third:willAppear:false:in=true:out=false:nav=true", "Third:safeArea:in=false:out=false:nav=true", "Third:isAppearing:false:in=true:out=false:nav=true", "Third:willLayout:in=false:out=false:nav=true", "Third:didLayout:in=false:out=false:nav=true", "Third:didAppear:false:in=true:out=false:nav=true", "Third:didMove:true:in=false:out=false:nav=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ec9bbfc698638f5392a4777e0ae5f04d06a09e0f72064556cef67a451839df"
+}

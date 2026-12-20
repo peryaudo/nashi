@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationItem_init_title",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "219d6c8be6b965cbd3a03ef53db7b3ccbca8f616d7eb3cd2b5bcbb54a40899c1"
+}

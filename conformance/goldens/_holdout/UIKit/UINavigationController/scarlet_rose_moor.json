@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/UINavigationController/scarlet_rose_moor",
+  "records": [
+    {
+      "key": "single",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "toRoot",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "toSelf",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "after.stack",
+      "kind": "value",
+      "value": ["Start"]
+    },
+    {
+      "key": "after.children",
+      "kind": "value",
+      "value": ["Start"]
+    },
+    {
+      "key": "after.top",
+      "kind": "value",
+      "value": "Start"
+    },
+    {
+      "key": "after.visible",
+      "kind": "value",
+      "value": "Start"
+    },
+    {
+      "key": "after.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.loaded",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.attached",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "after.items",
+      "kind": "value",
+      "value": ["Start"]
+    },
+    {
+      "key": "after.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09f29832d95820e137298a2d92dd143e5aa6e1082e8f4d9fe31ebc1705e49244"
+}

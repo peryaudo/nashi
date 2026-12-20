@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UINavigationController/NSToolbarSection_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33f8e154683e2e4f10e0d9c2f8057e1fcc92ebee0691021c3b0e6728750673fa"
+}

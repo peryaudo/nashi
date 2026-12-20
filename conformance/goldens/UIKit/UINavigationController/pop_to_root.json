@@ -1,0 +1,133 @@
+{
+  "probe": "UIKit/UINavigationController/pop_to_root",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["B", "C", "D"]
+    },
+    {
+      "key": "return.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "return.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "return.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "return.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "return.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "return.loaded",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "return.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "return.attached",
+      "kind": "value",
+      "value": [false, false, false, true]
+    },
+    {
+      "key": "return.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "return.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "return.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnLog",
+      "kind": "value",
+      "value": ["B:willMove:false:in=false:out=false:nav=true", "B:didMove:false:in=false:out=false:nav=false", "C:willMove:false:in=false:out=false:nav=true", "C:didMove:false:in=false:out=false:nav=false", "D:willMove:false:in=false:out=false:nav=true"]
+    },
+    {
+      "key": "settled.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "settled.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "settled.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "settled.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "settled.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settled.loaded",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "settled.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "settled.attached",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "settled.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "settled.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "settled.itemIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["B:willMove:false:in=false:out=false:nav=true", "B:didMove:false:in=false:out=false:nav=false", "C:willMove:false:in=false:out=false:nav=true", "C:didMove:false:in=false:out=false:nav=false", "D:willMove:false:in=false:out=false:nav=true", "D:willDisappear:false:in=false:out=true:nav=true", "A:willAppear:false:in=false:out=false:nav=true", "A:isAppearing:false:in=false:out=false:nav=true", "D:didDisappear:false:in=false:out=true:nav=false", "D:didMove:false:in=false:out=false:nav=false", "A:didAppear:false:in=false:out=false:nav=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf3d520a96644c5fc9ff2714e5c0349d0c27aa3b6cc612806b1f6f55cd9b0b8d"
+}

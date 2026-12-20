@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UINavigationController/labels_long_title",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [16.0, 11.666667, 370.0, 20.666667],
+          "hidden": false,
+          "size": 17.0,
+          "text": "Long heading Long heading Long heading Long heading Long heading Long heading Long heading Long heading"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2838f2dad6d645a20624c09766e92f44cac92d85b4236d6216b24b0a9181066c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UINavigationBar_prefersLargeTitles",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77105c77e4a45eacc22ec4cd395b10ce6fa6e5bd5acc4acc5ddd6e64b90a76a7"
+}
