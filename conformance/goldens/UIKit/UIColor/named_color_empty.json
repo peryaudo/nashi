@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/named_color_empty",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bbce65c628a5a0c907e53c00dea7ba9f5acafca90e3fe59c1e85c43e7a65100"
+}
