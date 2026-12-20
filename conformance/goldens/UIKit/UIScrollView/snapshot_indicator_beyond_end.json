@@ -1,0 +1,105 @@
+{
+  "probe": "UIKit/UIScrollView/snapshot_indicator_beyond_end",
+  "records": [
+    {
+      "key": "structure",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [200.0, 320.0, 100.0, 80.0],
+        "children": [
+          {
+            "alpha": 0.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 3.0, 36.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                "bounds": [0.0, 0.0, 3.0, 36.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 3.0, 36.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 3.0, 36.0],
+                  "cornerRadius": 1.5,
+                  "opacity": 1.0,
+                  "position": [1.5, 18.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [294.0, 357.333333, 3.0, 36.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [294.0, 357.333333, 3.0, 36.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 3.0, 36.0],
+              "cornerRadius": 0.0,
+              "opacity": 0.0,
+              "position": [295.5, 375.333333],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [294.0, 357.333333, 3.0, 36.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 0.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 36.0, 3.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                "bounds": [0.0, 0.0, 36.0, 3.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 36.0, 3.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 36.0, 3.0],
+                  "cornerRadius": 1.5,
+                  "opacity": 1.0,
+                  "position": [18.0, 1.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [254.333333, 394.0, 36.0, 3.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [254.333333, 394.0, 36.0, 3.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 36.0, 3.0],
+              "cornerRadius": 0.0,
+              "opacity": 0.0,
+              "position": [272.333333, 395.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [254.333333, 394.0, 36.0, 3.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIScrollView",
+        "frame": [30.0, 40.0, 100.0, 80.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [200.0, 320.0, 100.0, 80.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 80.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [200.0, 320.0, 100.0, 80.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072778879e0b8d7524500076d42522a66ecdafa69aade8a8fe7531b9cdae97fc"
+}
