@@ -1,0 +1,127 @@
+{
+  "probe": "SwiftUI/NavigationStack/toolbar_outside",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "item": 1,
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialPathCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialPreferenceOrder",
+      "kind": "value",
+      "value": ["root", "item"]
+    },
+    {
+      "key": "initialOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "item": [-20.0, -15.0, 40.0, 30.0],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "item": [-20.0, -15.0, 40.0, 30.0],
+        "root": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialInsets",
+      "kind": "geometry",
+      "value": {
+        "item": [0.0, 0.0, 0.0, 0.0],
+        "root": [62.0, 0.0, 34.0, 0.0]
+      }
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["appear:root", "appear:item"]
+    },
+    {
+      "key": "initialEnabled",
+      "kind": "value",
+      "value": {
+        "item": true,
+        "root": true
+      }
+    },
+    {
+      "key": "initialControllerCounts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialTitles",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialBarLabelText",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialBarLabelSizes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialBarLabelHeights",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialBarLabelHidden",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cdf1883a31c928447d18a516f024b985f072a2ac3992addb0165acdcdf40cad"
+}

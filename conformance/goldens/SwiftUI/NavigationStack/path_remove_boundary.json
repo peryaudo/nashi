@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/NavigationStack/path_remove_boundary",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02eca16329f0848c0b0f85366b033edbad18adc802210532bc27fe746581e13d"
+}
