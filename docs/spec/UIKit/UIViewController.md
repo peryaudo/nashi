@@ -107,6 +107,15 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - A13. The default is true (`default_forwarding`).
 - A14. Resizing the window gives the container one pair of layout callbacks and the child none; its frame stays (`child_resize`).
 
+- A18. Attaching B from A's `viewWillAppear` before A enters the window produces B's `willAppear` after attachment and `didMove`,
+  with moving flags false, followed by the normal parent and child appearance and layout order (`child_from_will_appear`).
+  Attaching from A's `viewIsAppearing` or `viewDidLayoutSubviews` gives B `willAppear` during insertion, with `isMovingToParent`
+  true. After A's layout completes, B receives `viewIsAppearing` with the moving flag true, then its layout callbacks, A's
+  `viewDidAppear`, B's `viewDidAppear` with the moving flag true, and a second `didMove(toParent:)` (`child_from_is_appearing`,
+  `child_from_did_layout`). When attachment is from A's `viewDidAppear`, B's `willAppear` likewise comes during insertion, then
+  B receives `viewIsAppearing`, `viewDidAppear` and a second `didMove` after the attachment callback returns, followed by A's and
+  B's layout pairs (`child_from_did_appear`). In all four cases B is ultimately contained and attached.
+
 ### Presentation styles and stored values
 
 - P1. In declaration order, `automatic` -2, `none` -1, `fullScreen` 0, `pageSheet` 1, `formSheet` 2, `currentContext` 3, `custom` 4,
@@ -488,7 +497,7 @@ The window has an explicit frame and is shown with the container as its root; th
   before and after attachment and on return from `addSubview(_:)` and `didMove(toParent:)`. This distinguishes callbacks
   forwarded as part of A's current appearance from a separate appearance of B after A's current callback, including
   whether either form repeats or omits a phase. Record final parent membership and attachment after the run loop.
-  The four callback orders await oracle observation.
+  Answered in A18 under "Recorded answers".
 
 ### Presentation styles
 
@@ -598,6 +607,15 @@ Answered, and kept as the description of the existing probes. Further questions 
   frames and the time do not exist on the target.
 - The root view of a window filling the pinned device's screen must have the insets recorded in I1. Windows smaller than the screen
   or extending beyond it are covered by the retained I2 probes and the gaps file.
+- A18: a container still performing its initial appearance forwards the remaining phases to children attached from its callbacks,
+  including the moving flags of the newly attached child. An attachment made during `viewDidAppear` completes its appearance before
+  the next layout pass. A separately scheduled attachment to an already appeared container completes its own phases (A2), and the
+  container's forwarding pass does not complete it again. As required by AppLaunch D29, the target marks `viewIsAppearing` as sent
+  before entering the callback, so a root replacement that interrupts the same appearance cannot deliver it twice.
+- The target revalidates the presentation slot, containment, window and original root after loading a full-screen or over-full-screen
+  destination, since loading invokes client code. If a queued presentation still owns its references but cannot start in that window,
+  the target clears them and its presenting flag before removing its presentation container. The oracle behavior of these abandoned
+  attempts is unmeasured (see "Not probed").
 - During dismissal the target clears each old presentation relationship once before its completion callbacks, preserving any new
   presentation established by a callback (P23). During root replacement it invalidates the old appearance generation before sending
   the old root disappearance callbacks. The root property retains the old controller until the new assignment is installed. A nested
@@ -642,6 +660,13 @@ open and not requests; the gaps file says what the oracle records and what the t
   time for setup, teardown and recording under R19. The completed
   single-animation pairs are the available observations for the two
   corresponding callback sequences.
+- A18 measures four attachment callbacks but not insertion from `viewWillLayoutSubviews`, or insertion during an animated modal
+  appearance or manual appearance. Use the same markers and callback records as A18 with those inputs.
+- P23 and A17 do not measure presenting a second controller or replacing the root from the destination's `loadView` or `viewDidLoad`
+  of a nonanimated `fullScreen` or `overFullScreen` presentation. Record the callback and completion order, root identity, attachment,
+  all three controllers' presentation references and presenting flags at each return and after a run-loop turn. Attempt presentation of
+  the abandoned destination again after settling. Also detach the presenter before queued presentation begins with the root unchanged
+  and record the same state. The target preserves the presentation that acquired the slot and clears an abandoned transaction.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
 - A16 measures root replacement after presentation has settled; A17 measures replacement from the presented controller's appearance

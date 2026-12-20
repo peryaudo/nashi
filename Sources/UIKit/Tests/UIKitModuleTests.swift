@@ -1121,12 +1121,97 @@ final class UIKitAppLaunchTests: XCTestCase {
                     window.makeKeyAndVisible()
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                     let last = stage == "load" ? "didLoad" : stage
-                    precondition(old.events == Array(events.prefix(through: events.firstIndex(of: last)!)))
+                    precondition(old.events == Array(events.prefix(through: events.firstIndex(of: last)!)), "stage: \\(stage), events: \\(old.events)")
                     precondition(old.viewIfLoaded?.superview == nil)
                     precondition(window.rootViewController === replacement)
                     precondition(replacement.view.window === window)
                     precondition(replacement.events == events)
                     old.hook = nil
+                    window.isHidden = true
+                    window.rootViewController = nil
+                }
+
+                // D8: a late attachment still has a single ordered appearance of its own.
+                for stage in ["isAppearing", "willLayout", "didLayout", "didAppear"] {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let parent = Controller()
+                    let child = Controller()
+                    parent.hook = { name in
+                        guard name == stage else { return }
+                        parent.hook = nil
+                        parent.addChild(child)
+                        parent.view.addSubview(child.view)
+                        child.didMove(toParent: parent)
+                    }
+                    window.rootViewController = parent
+                    window.makeKeyAndVisible()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    precondition(child.view.window === window)
+                    let appearanceEvents = child.events.filter { ["willAppear", "isAppearing", "didAppear"].contains($0) }
+                    precondition(appearanceEvents == ["willAppear", "isAppearing", "didAppear"])
+                    let start = child.events.firstIndex(of: "isAppearing")!
+                    let end = child.events.firstIndex(of: "didAppear")!
+                    let layout = stage == "didAppear" ? child.events[end...] : child.events[start..<end]
+                    precondition(layout.contains("willLayout"))
+                    precondition(layout.contains("didLayout"))
+                    window.isHidden = true
+                    window.rootViewController = nil
+                }
+
+                // Reentrant loading must leave the presentation relationship consistent.
+                for style in [UIModalPresentationStyle.fullScreen, .overFullScreen] {
+                    for replacingRoot in [false, true] {
+                        let window = UIWindow(frame: UIScreen.main.bounds)
+                        let presenter = Controller()
+                        let destination = Controller()
+                        let other = Controller()
+                        window.rootViewController = presenter
+                        window.makeKeyAndVisible()
+                        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                        destination.modalPresentationStyle = style
+                        other.modalPresentationStyle = .overFullScreen
+                        destination.hook = { name in
+                            guard name == "didLoad" else { return }
+                            destination.hook = nil
+                            if replacingRoot { window.rootViewController = other }
+                            else { presenter.present(other, animated: false) }
+                        }
+                        presenter.present(destination, animated: false)
+                        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                        precondition(destination.presentingViewController == nil && !destination.isBeingPresented)
+                        if replacingRoot {
+                            precondition(window.rootViewController === other && presenter.presentedViewController == nil)
+                        } else {
+                            precondition(presenter.presentedViewController === other && other.presentingViewController === presenter)
+                            presenter.dismiss(animated: false)
+                            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                        }
+                        let source = replacingRoot ? other : presenter
+                        var completed = false
+                        source.present(destination, animated: false) { completed = true }
+                        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                        precondition(completed && destination.presentingViewController === source)
+                        source.dismiss(animated: false)
+                        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                        window.isHidden = true
+                        window.rootViewController = nil
+                    }
+                }
+
+                do {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let presenter = Controller()
+                    let destination = Controller()
+                    destination.modalPresentationStyle = .fullScreen
+                    window.rootViewController = presenter
+                    window.makeKeyAndVisible()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    presenter.present(destination, animated: false)
+                    presenter.view.removeFromSuperview()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    precondition(window.rootViewController === presenter)
+                    precondition(presenter.presentedViewController == nil)
+                    precondition(destination.presentingViewController == nil && !destination.isBeingPresented)
                     window.isHidden = true
                     window.rootViewController = nil
                 }

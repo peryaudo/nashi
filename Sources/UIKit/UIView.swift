@@ -1168,7 +1168,7 @@ open class UIWindow: UIView {
     private func finishAppearance(_ controller: UIViewController, _ generation: Int) {
         guard appearancePending, isPresenting(controller, generation) else { return }
         refreshSafeArea()
-        controller.viewIsAppearing(false)
+        controller.sendIsAppearing(false)
         guard isPresenting(controller, generation) else { return }
         controller.viewWillLayoutSubviews()
         guard isPresenting(controller, generation) else { return }

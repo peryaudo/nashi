@@ -27,7 +27,10 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private var appearanceDepth = 0
     internal private(set) var appeared = false
     private var awaitingMove = false
-    private var pendingAttachmentAppearance: (moving: Bool, laidOut: Bool)?
+    private var pendingAttachmentAppearance: (moving: Bool, laidOut: Bool, forwarded: Bool)?
+    private var attachmentAppearanceRoot = false
+    private var appearanceStarting = false
+    private var isAppearingSent = false
     private var pendingDetachmentAppearance: Bool?
 
     public init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
@@ -141,39 +144,59 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         guard presented == nil, target.presenter == nil else { return }
         loadViewIfNeeded()
         guard let window = viewIfLoaded?.window else { return }
+        let root = window.rootViewController
         let style = target.modalPresentationStyle
         let isSheet = style == .formSheet || style == .pageSheet
         guard isSheet || style == .fullScreen || style == .overFullScreen else {
             nashiUnimplemented("UIViewController.present(_:animated:completion:)")
         }
         if !isSheet { target.loadViewIfNeeded() }
+        // Loading can run client code that takes the presentation slot or changes the hierarchy.
+        guard presented == nil, target.presenter == nil, target.parent == nil, parent == nil,
+              viewIfLoaded?.window === window, window.rootViewController === root else { return }
         presented = target
         target.presenter = self
         target.presentationWindow = window
-        target.presentationRoot = window.rootViewController
+        target.presentationRoot = root
         target.presentationGeneration += 1
         let generation = target.presentationGeneration
-        let root = window.rootViewController
         target.presenting = true
         target.dismissing = false
         target.loadViewIfNeeded()
         RunLoop.main.perform { [weak self, weak target] in
             MainActor.assumeIsolated {
                 guard let self, let target else { return }
-                @MainActor func current() -> Bool {
-                    guard self.presented === target, target.presenter === self,
-                          target.presentationGeneration == generation else { return false }
-                    if window.rootViewController === root || window.isDisplacedPresentationRoot(root) { return true }
+                @MainActor func abandon() {
+                    let container = target.modalContainer
                     self.presented = nil
                     target.presenter = nil
                     target.presenting = false
                     target.presentationInProgress = false
-                    target.modalContainer?.removeFromSuperview()
-                    target.viewIfLoaded?.removeFromSuperview()
+                    target.presentationWindow = nil
+                    target.presentationRoot = nil
+                    target.presentationGeneration += 1
+                    target.dismissalPending = false
+                    target.dismissing = false
                     target.modalContainer = nil
+                    if let container {
+                        container.removeFromSuperview()
+                        if target.viewIfLoaded?.superview === container {
+                            target.viewIfLoaded?.removeFromSuperview()
+                        }
+                    }
+                }
+                @MainActor func current() -> Bool {
+                    guard self.presented === target, target.presenter === self,
+                          target.presentationGeneration == generation else { return false }
+                    if window.rootViewController === root || window.isDisplacedPresentationRoot(root) { return true }
+                    abandon()
                     return false
                 }
-                guard current(), self.viewIfLoaded?.window === window else { return }
+                guard current() else { return }
+                guard self.viewIfLoaded?.window === window else {
+                    abandon()
+                    return
+                }
                 target.presentationInProgress = true
                 let full = target.modalPresentationStyle == .fullScreen
                 if full {
@@ -430,23 +453,35 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     internal var appearanceChildren: [UIViewController] {
         shouldAutomaticallyForwardAppearanceMethods ? containedViewControllers : []
     }
+    private var forwardingAppearanceChildren: [UIViewController] {
+        appearanceChildren.filter { !$0.attachmentAppearanceRoot }
+    }
+    private var appearingChildren: [UIViewController] {
+        forwardingAppearanceChildren.filter { $0.appearanceStarting }
+    }
     internal func forwardWillAppear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
+        appearanceStarting = true
+        isAppearingSent = false
         viewWillAppear(animated)
-        for child in appearanceChildren {
+        for child in forwardingAppearanceChildren {
             guard whileCurrent() else { return }
-            child.forwardWillAppear(animated, whileCurrent: whileCurrent)
+            if child.pendingAttachmentAppearance?.forwarded != true || !child.appearanceStarting {
+                child.forwardWillAppear(animated, whileCurrent: whileCurrent)
+            }
         }
     }
     internal func forwardIsAppearing(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
-        for child in appearanceChildren {
+        for child in appearingChildren {
             guard whileCurrent() else { return }
             child.forwardIsAppearing(animated, whileCurrent: whileCurrent)
         }
         guard whileCurrent() else { return }
-        viewIsAppearing(animated)
+        sendIsAppearing(animated)
     }
     internal func forwardWillDisappear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
         appeared = false
+        appearanceStarting = false
+        attachmentAppearanceRoot = false
         pendingAttachmentAppearance = nil
         viewWillDisappear(animated)
         for child in appearanceChildren {
@@ -468,7 +503,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
     }
     internal func forwardLayoutAppearance(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
-        viewIsAppearing(animated)
+        sendIsAppearing(animated)
         guard whileCurrent() else { return }
         forwardLayout(animated, appearing: true, whileCurrent: whileCurrent)
     }
@@ -485,13 +520,20 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         let forwards = appearing && shouldAutomaticallyForwardAppearanceMethods
         for child in containedViewControllers {
             guard whileCurrent() else { return }
-            if forwards { child.forwardLayoutAppearance(animated, whileCurrent: whileCurrent) }
+            if forwards {
+                guard !child.attachmentAppearanceRoot, child.appearanceStarting else { continue }
+                child.forwardLayoutAppearance(animated, whileCurrent: whileCurrent)
+            }
             else { child.forwardLayout(animated, appearing: false, whileCurrent: whileCurrent) }
         }
     }
     internal func forwardDidAppear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
+        if pendingAttachmentAppearance?.forwarded == true, pendingAttachmentAppearance?.laidOut == false {
+            sendIsAppearing(animated)
+            guard whileCurrent() else { return }
+        }
         completeAppearance(animated)
-        for child in appearanceChildren {
+        for child in appearingChildren {
             guard whileCurrent() else { return }
             child.forwardDidAppear(animated, whileCurrent: whileCurrent)
         }
@@ -499,51 +541,70 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private func completeAppearance(_ animated: Bool) {
         let movedIn = pendingAttachmentAppearance?.moving == true
         pendingAttachmentAppearance = nil
+        attachmentAppearanceRoot = false
         appeared = true
         movingIn = movedIn
         viewDidAppear(animated)
         movingIn = false
+        appearanceStarting = false
         if movedIn && !awaitingMove { didMove(toParent: parent) }
     }
     internal var participatesInLayout: Bool {
-        if appeared || pendingAttachmentAppearance?.laidOut == true { return true }
+        if appeared { return true }
+        if let pending = pendingAttachmentAppearance, pending.laidOut && !pending.forwarded { return true }
         guard let parent, let parentView = parent.viewIfLoaded,
               viewIfLoaded?.isDescendant(of: parentView) == true else { return false }
         return parent.participatesInLayout
     }
+    internal func sendIsAppearing(_ animated: Bool) {
+        // A8: interrupting an appearance sends this phase only if it has not run yet.
+        guard !isAppearingSent else { return }
+        isAppearingSent = true
+        if let pending = pendingAttachmentAppearance {
+            pendingAttachmentAppearance?.laidOut = true
+            movingIn = pending.moving
+            viewIsAppearing(animated)
+            movingIn = false
+        } else {
+            viewIsAppearing(animated)
+        }
+    }
     internal func beginAttachmentLayout() -> Bool {
-        guard let pending = pendingAttachmentAppearance, !pending.laidOut else { return false }
-        pendingAttachmentAppearance?.laidOut = true
-        movingIn = pending.moving
-        viewIsAppearing(false)
-        movingIn = false
+        guard let pending = pendingAttachmentAppearance, !pending.laidOut, !pending.forwarded else { return false }
+        sendIsAppearing(false)
         return true
     }
-    private func prepareAttachmentAppearance(moving: Bool) {
-        pendingAttachmentAppearance = (moving, false)
-        for child in appearanceChildren { child.prepareAttachmentAppearance(moving: false) }
+    private func prepareAttachmentAppearance(moving: Bool, forwarded: Bool) {
+        pendingAttachmentAppearance = (moving, false, forwarded)
+        for child in forwardingAppearanceChildren { child.prepareAttachmentAppearance(moving: false, forwarded: forwarded) }
     }
     private func finishDetachmentAppearance() {
         guard pendingDetachmentAppearance != nil else { return }
         forwardDidDisappear(false)
     }
     internal func childViewWillAttach(to destination: UIView) {
-        guard !presenting, !appeared,
+        guard !presenting, !appeared, !appearanceStarting,
               let parent = parent ?? destination.enclosingController,
-              parent.appeared, parent.shouldAutomaticallyForwardAppearanceMethods,
+              parent.appeared || parent.appearanceStarting, parent.shouldAutomaticallyForwardAppearanceMethods,
               let parentView = parent.viewIfLoaded, destination.isDescendant(of: parentView) else { return }
         finishDetachmentAppearance()
         let moving = awaitingMove
-        prepareAttachmentAppearance(moving: moving)
+        // A18: while the container's first appearance is running, it owns the
+        // remaining phases of the newly attached child. An otherwise visible
+        // container schedules a distinct attachment appearance (A2).
+        let forwarded = parent.appearanceStarting && parent.pendingAttachmentAppearance?.forwarded != false
+        attachmentAppearanceRoot = !forwarded
+        prepareAttachmentAppearance(moving: moving, forwarded: forwarded)
         movingIn = moving
         forwardWillAppear(false)
         movingIn = false
+        guard !forwarded || parent.appeared else { return }
         RunLoop.main.perform { [weak self] in
             MainActor.assumeIsolated {
                 guard let self, self.viewIfLoaded?.window != nil,
                       self.viewIfLoaded?.isDescendant(of: parentView) == true else { return }
                 parentView.layoutIfNeeded()
-                guard self.pendingAttachmentAppearance != nil else { return }
+                guard !forwarded, self.pendingAttachmentAppearance != nil else { return }
                 self.forwardDidAppear(false)
             }
         }
@@ -595,9 +656,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
     }
     private func finishManualAppearance(_ animated: Bool) {
-        viewIsAppearing(animated)
+        sendIsAppearing(animated)
         completeAppearance(animated)
-        for child in appearanceChildren { child.finishManualAppearance(animated) }
+        for child in appearingChildren { child.finishManualAppearance(animated) }
     }
     open class var hierarchyInconsistencyException: NSExceptionName { NSExceptionName(rawValue: "UIViewControllerHierarchyInconsistency") }
     open func willMove(toParent parent: UIViewController?) { /* D2–D3: containment delivers this subclass callback. */ }
