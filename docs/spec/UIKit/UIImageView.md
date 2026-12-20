@@ -477,7 +477,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-67/128 PASS, with 45 FAIL and 16 TRAP, as detailed in the known-gaps memo.
+91/129 PASS, with 21 FAIL and 17 TRAP, as detailed in the known-gaps memo.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment in both scale orders.
@@ -508,19 +508,27 @@ U33 and the center and placement observations in Q17.
   (`magnification_linear`), whose full black/white edge trace observes successive component
   levels 0, 15, 31, 63, 127, 128, 192, 224, 240, 255. The target uses a phase-quantized
   two-axis interpolation model, with symmetric weights derived from that trace. The
-  precise phase boundaries between the recorded samples are an inference. The target
-  judge reports clear pixels for this probe because the image view is constructed at
-  8×8 and the sampled y coordinate 9 is outside the view; an explicit 19×19 frame
-  has now been set in the probe to judge the scaled renderer. The revised probe awaits the oracle.
+  precise phase boundaries between the recorded samples are an inference. The earlier
+  clear target samples were caused by missing initial layer contents: the image property
+  observer did not run during the convenience initializer. The corrected frame-and-image
+  assignment probe passes; `contents_identity_changes` and `content_modes_layer` now
+  also pass after explicitly publishing the initializer's image to the layer.
 
-- Q13, `reduction_filtering` (awaiting oracle): a 32×32 opaque bitmap has a repeating
-  white, black, black, black column pattern. Scaling it to 8×8 covers one white and
-  three black pixels per destination column; at each destination pixel center the two
-  adjacent source pixels are black. Scaling to 11×11 varies the footprint and sampling
-  phase. Samples across the interior row at both sizes and with both interpolation flags
-  distinguish a footprint average from interpolation of nearby source pixels.
+- Q13, `reduction_filtering`: a 32×32 opaque bitmap has a repeating white, black,
+  black, black column pattern. At 8×8, with `shouldInterpolate` false, the six sampled
+  gray bytes are all zero. At 11×11, the nine bytes are 240, 0, 0, 63, 127, 0, 0, 224, 15.
+  These agree with nearby-pixel phase interpolation. With `shouldInterpolate` true,
+  at 8×8 the bytes are 54, 64, 63, 63, 63, 68; at 11×11 they are 54, 60, 62, 69,
+  69, 61, 60, 65, 74. Alpha is 255 in every sample. The different values even for
+  identical interior source footprints show that a simple box average does not account
+  for the reduction filter. Its weights and treatment of image edges remain unsettled.
+  The target reports an unimplemented rendering operation for interpolated reduction.
 
 ### Not probed
 
+- The kernel used for interpolated reduction: a single opaque white column amid black
+  columns, moved across the source at each integer offset, with complete destination
+  row samples for 4:1 and a fractional reduction and with the column at the edges.
+  The periodic source of `reduction_filtering` cannot isolate individual kernel weights.
 - A resizable image in a view smaller than its caps, or caps on an oriented image.
   The sampled rectangles of Q17 use an upright image and nonoverlapping caps.

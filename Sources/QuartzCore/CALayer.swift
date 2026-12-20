@@ -254,12 +254,18 @@ open class CALayer: NSObject, NSSecureCoding {
     open var contentsGravity: CALayerContentsGravity = .resize {
         didSet { if !CALayerContentsGravity.values.contains(contentsGravity) { contentsGravity = .center } }
     }
-    package var contentsTransform = CGAffineTransform.identity
+    package var contentsOrientation = CGAffineTransform.identity
     package var contentsSwapsAxes = false
     package var contentsUsesTemplate = false
     package var contentsCapInsets = CGRect.zero
+    package var contentsCapCenter: CGRect?
+    package var displaysAssignedContents = false
     private var displayPending = false
-    open func display() { displayPending = false }
+    open func display() {
+        // UIImageView Q40: display leaves the selected image in contents.
+        guard displaysAssignedContents else { nashiUnimplemented("CALayer.display()") }
+        displayPending = false
+    }
     open func draw(in ctx: CGContext) { nashiUnimplemented("CALayer.draw(in:)") }
     open var mask: CALayer? {
         get { nashiUnimplemented("CALayer.mask") }
@@ -403,10 +409,17 @@ open class CALayer: NSObject, NSSecureCoding {
     }
 
     private func renderContents(in ctx: CGContext) {
-        guard let image = contents as? CGImage, contentsScale.isFinite, contentsScale > 0,
+        guard let image = contents as? CGImage,
               bounds.width.isFinite, bounds.height.isFinite, !bounds.isEmpty else { return }
-        if contentsUsesTemplate { nashiUnimplemented("CALayer.render(in:)") }
-        var size = CGSize(width: CGFloat(image.width) / contentsScale, height: CGFloat(image.height) / contentsScale)
+        let unit = CGRect(x: 0, y: 0, width: 1, height: 1)
+        // LayerContents U13, U14, U17: empty crop or zero scale is clear;
+        // negative crop dimensions standardize, and a negative scale uses natural size.
+        guard contentsScale.isFinite else { nashiUnimplemented("CALayer.render(in:)") }
+        if contentsRect.isEmpty || contentsScale == 0 { return }
+        guard !contentsUsesTemplate, contentsRect.standardized == unit,
+              contentsCenter == (contentsCapCenter ?? unit) else { nashiUnimplemented("CALayer.render(in:)") }
+        let scale = contentsScale < 0 ? 1 : contentsScale
+        var size = CGSize(width: CGFloat(image.width) / scale, height: CGFloat(image.height) / scale)
         if contentsSwapsAxes { size = CGSize(width: size.height, height: size.width) }
         switch contentsGravity {
         case .resize: size = bounds.size
@@ -431,17 +444,19 @@ open class CALayer: NSObject, NSSecureCoding {
         defer { ctx.restoreGState() }
         ctx.translateBy(x: x, y: y)
         ctx.scaleBy(x: size.width, y: size.height)
-        ctx.concatenate(contentsTransform)
+        ctx.concatenate(contentsOrientation)
+        // CGContext images have row zero at maximum y; layer contents have it at minimum y (U4, U6).
+        ctx.concatenate(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 1))
         let caps = contentsCapInsets
         if caps == .zero {
             ctx.drawLayerImage(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
         } else {
-            guard !contentsSwapsAxes, contentsTransform == CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 1),
+            guard !contentsSwapsAxes, contentsOrientation.isIdentity,
                   size.width >= caps.origin.x + caps.size.width, size.height >= caps.origin.y + caps.size.height else {
                 nashiUnimplemented("CALayer.render(in:)")
             }
-            let sourceX = [0, caps.origin.x * contentsScale, CGFloat(image.width) - caps.size.width * contentsScale, CGFloat(image.width)]
-            let sourceY = [0, caps.origin.y * contentsScale, CGFloat(image.height) - caps.size.height * contentsScale, CGFloat(image.height)]
+            let sourceX = [0, caps.origin.x * scale, CGFloat(image.width) - caps.size.width * scale, CGFloat(image.width)]
+            let sourceY = [0, caps.origin.y * scale, CGFloat(image.height) - caps.size.height * scale, CGFloat(image.height)]
             let destX = [0, caps.origin.x / size.width, 1 - caps.size.width / size.width, 1]
             let destY = [0, caps.origin.y / size.height, 1 - caps.size.height / size.height, 1]
             for row in 0..<3 {

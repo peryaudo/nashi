@@ -17,12 +17,15 @@ open class UIImageView: UIView {
         super.init(frame: frame)
         isUserInteractionEnabled = false
         layer.isOpaque = true
+        layer.displaysAssignedContents = true
     }
     public convenience init(image: UIImage?) { self.init(image: image, highlightedImage: nil) }
     public convenience init(image: UIImage?, highlightedImage: UIImage?) {
         self.init(frame: CGRect(origin: .zero, size: (image ?? highlightedImage)?.size ?? .zero))
         self.image = image
         self.highlightedImage = highlightedImage
+        // Initializer assignments do not run the image property observer.
+        updateContents()
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIImageView.init(coder:)") }
 
@@ -35,22 +38,23 @@ open class UIImageView: UIView {
             layer.contentsScale = shown.scale
             let orientation = shown.imageOrientation
             layer.contentsSwapsAxes = [.left, .right, .leftMirrored, .rightMirrored].contains(orientation)
-            // Normalized source coordinates use y up; view coordinates use y down.
+            // Orientations act on the layer's upright, normalized contents.
             switch orientation {
-            case .up: layer.contentsTransform = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 1)
-            case .down: layer.contentsTransform = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: 1, ty: 0)
-            case .left: layer.contentsTransform = CGAffineTransform(a: 0, b: -1, c: -1, d: 0, tx: 1, ty: 1)
-            case .right: layer.contentsTransform = CGAffineTransform(a: 0, b: 1, c: 1, d: 0, tx: 0, ty: 0)
-            case .upMirrored: layer.contentsTransform = CGAffineTransform(a: -1, b: 0, c: 0, d: -1, tx: 1, ty: 1)
-            case .downMirrored: layer.contentsTransform = .identity
-            case .leftMirrored: layer.contentsTransform = CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: 1, ty: 0)
-            case .rightMirrored: layer.contentsTransform = CGAffineTransform(a: 0, b: -1, c: 1, d: 0, tx: 0, ty: 1)
+            case .up: layer.contentsOrientation = .identity
+            case .down: layer.contentsOrientation = CGAffineTransform(a: -1, b: 0, c: 0, d: -1, tx: 1, ty: 1)
+            case .left: layer.contentsOrientation = CGAffineTransform(a: 0, b: -1, c: 1, d: 0, tx: 0, ty: 1)
+            case .right: layer.contentsOrientation = CGAffineTransform(a: 0, b: 1, c: -1, d: 0, tx: 1, ty: 0)
+            case .upMirrored: layer.contentsOrientation = CGAffineTransform(a: -1, b: 0, c: 0, d: 1, tx: 1, ty: 0)
+            case .downMirrored: layer.contentsOrientation = CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 1)
+            case .leftMirrored: layer.contentsOrientation = CGAffineTransform(a: 0, b: 1, c: 1, d: 0, tx: 0, ty: 0)
+            case .rightMirrored: layer.contentsOrientation = CGAffineTransform(a: 0, b: -1, c: -1, d: 0, tx: 1, ty: 1)
             default: nashiUnimplemented("UIImageView.imageOrientation")
             }
             let caps = shown.capInsets
             layer.contentsCapInsets = CGRect(x: caps.left, y: caps.top, width: caps.right, height: caps.bottom)
             if caps == .zero {
                 layer.contentsCenter = CGRect(x: 0, y: 0, width: 1, height: 1)
+                layer.contentsCapCenter = nil
             } else {
                 let adjustment: CGFloat = shown.resizingMode == .stretch ? 0.5 / shown.scale : 0
                 let size = shown.size
@@ -58,6 +62,7 @@ open class UIImageView: UIView {
                     y: (caps.top + adjustment) / size.height,
                     width: (size.width - caps.left - caps.right - 2 * adjustment) / size.width,
                     height: (size.height - caps.top - caps.bottom - 2 * adjustment) / size.height)
+                layer.contentsCapCenter = layer.contentsCenter
             }
         }
     }

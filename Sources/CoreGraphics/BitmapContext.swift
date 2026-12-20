@@ -359,6 +359,11 @@ public final class CGContext: Hashable {
         guard allowScaling || unitMapping else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
+        // UIImageView Q13: reduction with shouldInterpolate uses a wider,
+        // as yet undetermined filter, unlike the observed two-pixel phase model.
+        if allowScaling && image.shouldInterpolate && (a * a + b * b < 1 || c * c + d * d < 1) {
+            nashiUnimplemented("CALayer.render(in:)")
+        }
         let inverse = ctm.inverted()
         let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }

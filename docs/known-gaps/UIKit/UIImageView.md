@@ -9,7 +9,7 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 
 The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
 warnings. With the refreshed probes and goldens, `make conform FILTER=UIKit/UIImageView`
-exited 2 and reported `67/128 PASS (45 FAIL, 16 TRAP)`.
+exited 2 and reported `91/129 PASS (21 FAIL, 17 TRAP)`.
 The following nonpassing probes are grouped
 by the actual target result, with oracle answers cited from the area memo.
 
@@ -93,43 +93,29 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
 - `constraints_resize`: oracle frame stays (0,0,32,16) with two pinned edges (Q9);
   target lacks `NSLayoutConstraint` and the leading and top anchors.
 
-### Layer recorder setup
+### Layout priority prerequisite
 
-The following probes failed at `import CoreFoundation` in the last target run. The
-recorder's `os(Linux)` guard selected the simulator branch on the target. The revised
-recorder tests `canImport(Darwin)` and uses the checked `CGImage` cast when Darwin is
-unavailable. The ordinary bitmap probes in both sets now use this guard. The revised
-probes await the oracle and target judge.
+- `defaults`: Q2 records the empty view and layer defaults, including priorities. The
+  corrected recorder compiles its image type checks but the target lacks the layout priority
+  type and `contentHuggingPriority(for:)` and `contentCompressionResistancePriority(for:)`.
 
-- `defaults`: Q2 records the empty view and layer defaults, including priorities which
-  also await UIKit's layout priority declarations.
-- `layer_contents`, `window_layer_replacement`: Q10 records original CGImage identity,
-  scale, center and opacity on image assignment, and nil contents on clearing.
-- `contents_scale`, `contents_scale_reversed`, `shown_window_layer`: Q11 records image
-  scale after assignment and view scale after setting that property.
-- `content_modes_layer`, `window_modes_0_3`, `window_modes_4_8`, `window_modes_9_12`:
-  Q12 records all mode gravities and redraw behavior.
-- `contents_identity_changes`: Q16 records unchanged CGImage identity across mode and size changes.
-- `cap_samples_center`, `cap_samples_scaleAspectFit`, `cap_samples_scaleToFill`: Q17
-  records center metadata and sampled nine-part colors.
-- `orientation_down`, `orientation_downMirrored`, `orientation_left`,
-  `orientation_leftMirrored`, `orientation_right`, `orientation_rightMirrored`,
-  `orientation_up`, `orientation_upMirrored`: Q18 records CGImage identity and the
-  corresponding corner colors.
-- `highlight_switch`, `window_highlight_layer`: Q20 records immediate A,H,A contents and
-  corresponding samples.
+### Interpolated reduction
 
-### Fractional filtering probe setup
+- `reduction_filtering`: Q13 records all-zero interior gray samples at 4:1 and a phase
+  staircase at 32:11 when the image's interpolation flag is false. With the flag true,
+  both reductions record varying opaque grays around 0.25. The wider kernel and edge
+  handling cannot be isolated from the repeating source pattern; interpolated reduction
+  traps at `CALayer.render(in:)` on the target and is reported as a probe finding.
 
-- `fractional_filtering`: oracle Q13 records the same smoothed edge for both interpolation
-  flags, with gray bytes 31 and 192 at the two intermediate points. The target records
-  nine clear pixels for both flags. The probe constructs an 8×8 image view and never sets
-  its frame to the 19×19 destination; the sampled y coordinate 9 is outside the view's
-  initial bounds. The revised probe sets the frame explicitly to exercise the intended
-  scaled rendering on both platforms; a fresh oracle and target run are pending.
+The corrected `fractional_filtering` probe passed before the review fixes. The earlier clear
+pixels came from an image view whose convenience initializer did not publish the image to
+its layer. The recorder sets the view frame before rendering on both platforms. The initializer
+now explicitly updates layer contents, independent of property observers.
 
-All thirteen mode sample probes, the five scaled mode sample probes, overflow, ordinary
-highlight and sizing probes passed, as did the new `highlight_replacement` probe.
+The corrected ordinary layer recorders now compile and pass, including image assignment,
+content modes, cap insets, all eight orientations and highlight transitions. All thirteen
+mode sample probes, the five scaled mode sample probes, fractional magnification, overflow,
+ordinary highlight and sizing probes passed, as did `highlight_replacement`.
 Non-finite animation-duration value probes also passed.
 
 ## Entries without specified behavior

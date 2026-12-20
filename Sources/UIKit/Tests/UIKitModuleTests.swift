@@ -431,6 +431,54 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testBitmapLayerUsesUprightContentsAndImageInitializerInstallsContents() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                let bytes = Data([255, 0, 0, 255, 255, 0, 0, 255,
+                                  0, 0, 255, 255, 0, 0, 255, 255])
+                let image = CGImage(width: 2, height: 2, bitsPerComponent: 8, bitsPerPixel: 32,
+                                    bytesPerRow: 8, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                    provider: CGDataProvider(data: bytes)!, decode: nil,
+                                    shouldInterpolate: false, intent: .defaultIntent)!
+                let view = UIImageView(image: UIImage(cgImage: image))
+                precondition(view.layer.contents as? CGImage === image)
+                let bounds = CGRect(x: 0, y: 0, width: 4, height: 4)
+                let ctx = CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8,
+                                    bytesPerRow: 16, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                ctx.translateBy(x: 0, y: 4)
+                ctx.scaleBy(x: 1, y: -1)
+                let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                func expect(_ x: Int, _ y: Int, _ rgba: [UInt8]) {
+                    precondition((0..<4).map { pixels[y * ctx.bytesPerRow + x * 4 + $0] } == rgba)
+                }
+                let layer = CALayer()
+                layer.bounds = bounds
+                layer.contents = image
+                layer.contentsGravity = .center
+                layer.contentsScale = -1
+                layer.render(in: ctx)
+                expect(1, 1, [255, 0, 0, 255])
+                expect(1, 2, [0, 0, 255, 255])
+                expect(0, 0, [0, 0, 0, 0])
+                ctx.clear(bounds)
+                view.frame = bounds
+                view.layer.render(in: ctx)
+                expect(0, 0, [255, 0, 0, 255])
+                expect(0, 3, [0, 0, 255, 255])
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "bitmap-layer-orientation", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testTransparencyLayerSharesGraphicsStateStack() throws {
         let build = try ModuleBuild.made()
         let source = """
