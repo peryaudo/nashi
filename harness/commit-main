@@ -167,6 +167,23 @@ PY
         cp -- "$prepared/$path" "$path"
     done
 fi
+# The status block of README.md is generated from BACKLOG.md (tools/readme-status): a commit of
+# BACKLOG.md carries README.md with it whenever the block changes, so main never fails readme-check.
+if [ -z "$nightly" ] && [ -z "$flaky" ] && [ -f tools/readme-status ] && [ -f README.md ]; then
+    with_backlog= with_readme=
+    for path in "${paths[@]}"; do
+        case "${path#./}" in BACKLOG.md) with_backlog=1 ;; README.md) with_readme=1 ;; esac
+    done
+    if [ -n "$with_backlog" ] && { [ -n "$with_readme" ] || git diff --quiet HEAD -- README.md; }; then
+        said="$(python3 tools/readme-status 2>&1)" || {
+            echo "commit-main: cannot regenerate the status block of README.md: $said" >&2; exit 1;
+        }
+        if [ -z "$with_readme" ] && ! git diff --quiet HEAD -- README.md; then
+            paths+=(README.md)
+            echo "commit-main: README.md is committed too, its status block regenerated from BACKLOG.md" >&2
+        fi
+    fi
+fi
 other="$(GIT_OPTIONAL_LOCKS=0 git status --porcelain -- . "${paths[@]/#/:!}")"
 [ -z "$other" ] || { echo "commit-main: the root tree is dirty outside the given paths:" >&2; echo "$other" >&2; exit 1; }
 selected="$(git ls-files --cached --others --exclude-standard --with-tree=HEAD -- "${paths[@]}")"
