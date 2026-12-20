@@ -31,9 +31,10 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private var attachmentAppearanceRoot = false
     private var appearanceStarting = false
     private var isAppearingSent = false
-    private var pendingDetachmentAppearance: (moving: Bool, interrupted: Bool)?
+    private var pendingDetachmentAppearance: (moving: Bool, interrupted: Bool, movingIn: Bool)?
     private var attachmentGeneration = 0
-    private var resumesForwardedAppearance = false
+    private var suspendedForwardedAppearance: Bool?
+    private var needsLayoutAfterInterruptedChildAppearance = false
 
     public init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
         configuredNibName = nibNameOrNil
@@ -475,10 +476,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     }
     internal func forwardWillAppear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
         appearanceStarting = true
-        isAppearingSent = false
-        let resumes = resumesForwardedAppearance
-        resumesForwardedAppearance = false
-        if !resumes { viewWillAppear(animated) }
+        let resumes = suspendedForwardedAppearance != nil
+        suspendedForwardedAppearance = nil
+        if !resumes {
+            isAppearingSent = false
+            viewWillAppear(animated)
+        }
         for child in forwardingAppearanceChildren {
             guard whileCurrent() else { return }
             if child.pendingAttachmentAppearance?.forwarded != true || !child.appearanceStarting {
@@ -499,7 +502,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         appearanceStarting = false
         attachmentAppearanceRoot = false
         pendingAttachmentAppearance = nil
-        resumesForwardedAppearance = false
+        suspendedForwardedAppearance = nil
+        needsLayoutAfterInterruptedChildAppearance = false
         attachmentGeneration += 1
         viewWillDisappear(animated)
         for child in appearanceChildren {
@@ -508,13 +512,14 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
     }
     internal func forwardDidDisappear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
-        let movedOut = pendingDetachmentAppearance?.moving == true
+        let detachment = pendingDetachmentAppearance
+        let movedOut = detachment?.moving == true
         pendingDetachmentAppearance = nil
         movingOut = movedOut
         viewDidDisappear(animated)
         movingOut = false
         guard whileCurrent() else { return }
-        if movedOut && parent == nil { didMove(toParent: nil) }
+        if movedOut && (parent == nil || detachment?.interrupted == true) { didMove(toParent: parent) }
         for child in appearanceChildren {
             guard whileCurrent() else { return }
             child.forwardDidDisappear(animated, whileCurrent: whileCurrent)
@@ -543,6 +548,17 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 child.forwardLayoutAppearance(animated, whileCurrent: whileCurrent)
             }
             else { child.forwardLayout(animated, appearing: false, whileCurrent: whileCurrent) }
+        }
+        // A20: an interruption during a child's forwarded layout invalidates
+        // the container layout, which runs again before didAppear.
+        if needsLayoutAfterInterruptedChildAppearance {
+            needsLayoutAfterInterruptedChildAppearance = false
+            guard whileCurrent() else { return }
+            viewWillLayoutSubviews()
+            guard whileCurrent() else { return }
+            viewIfLoaded?.layoutIfNeeded()
+            guard whileCurrent() else { return }
+            viewDidLayoutSubviews()
         }
     }
     internal func forwardDidAppear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
@@ -593,7 +609,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         return true
     }
     private func prepareAttachmentAppearance(moving: Bool, forwarded: Bool) {
-        pendingAttachmentAppearance = (moving, false, forwarded)
+        let resumed = suspendedForwardedAppearance != nil
+        pendingAttachmentAppearance = (moving || suspendedForwardedAppearance == true, resumed && isAppearingSent, forwarded)
         for child in forwardingAppearanceChildren { child.prepareAttachmentAppearance(moving: false, forwarded: forwarded) }
     }
     private func finishDetachmentAppearance() {
@@ -607,6 +624,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
               let parentView = parent.viewIfLoaded, destination.isDescendant(of: parentView) else { return }
         // A19: a new attachment supersedes the deferred disappearance of an
         // appearance that was interrupted before didAppear.
+        let continuingMove = pendingDetachmentAppearance?.interrupted == true && pendingDetachmentAppearance?.movingIn == true
         if pendingDetachmentAppearance?.interrupted == true {
             pendingDetachmentAppearance = nil
         } else {
@@ -614,7 +632,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
         attachmentGeneration += 1
         let generation = attachmentGeneration
-        let moving = awaitingMove
+        let moving = awaitingMove || continuingMove || suspendedForwardedAppearance == true
         // A18: while the container's first appearance is running, it owns the
         // remaining phases of the newly attached child. An otherwise visible
         // container schedules a distinct attachment appearance (A2).
@@ -637,7 +655,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     }
     private func suspendForwardedAppearance() {
         appearanceStarting = false
-        resumesForwardedAppearance = true
+        suspendedForwardedAppearance = pendingAttachmentAppearance?.moving ?? false
         attachmentAppearanceRoot = false
         pendingAttachmentAppearance = nil
         attachmentGeneration += 1
@@ -654,9 +672,10 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         guard !dismissing, appeared || appearanceStarting else { return }
         let interrupted = !appeared
         if interrupted {
-            // A19: a child that only received its container's willAppear
-            // resumes that appearance on its next attachment.
-            if pendingAttachmentAppearance == nil, !isAppearingSent {
+            // A19–A20: a child in its container's forwarded appearance
+            // resumes at the phase already reached on its next attachment.
+            if pendingAttachmentAppearance?.forwarded != false {
+                if isAppearingSent { host.needsLayoutAfterInterruptedChildAppearance = true }
                 suspendForwardedAppearance()
                 return
             }
@@ -664,7 +683,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             forwardIsAppearing(false)
             guard attachmentGeneration == generation, appearanceStarting else { return }
         }
-        pendingDetachmentAppearance = (parent != nil, interrupted)
+        pendingDetachmentAppearance = (parent != nil, interrupted, pendingAttachmentAppearance?.moving == true)
         movingOut = parent != nil
         let generation = attachmentGeneration + 1
         forwardWillDisappear(false)

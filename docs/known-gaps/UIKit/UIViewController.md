@@ -156,9 +156,9 @@ All nine retained compile probes of `UIEdgeInsets` pass against the C structure 
 
 ## Target diagnostics
 
-The latest `make conform FILTER=UIKit/UIViewController` reports 285/374 passing after matching all five
-late child attachment observations (A18), all three interrupted child appearances (A19), and all ten interrupted-presentation
-observations (P24). The 89 failures
+The latest `make conform FILTER=UIKit/UIViewController` reports 291/380 passing after matching all five
+late child attachment observations (A18), all three interrupted child appearances (A19), all six view-only interruptions (A20),
+and all ten interrupted-presentation observations (P24). The 89 failures
 are the 87 missing-type and protocol compile probes listed above, `present_then_dismiss_animated`, and
 `sheet_structure`. No other probe fails.
 
@@ -169,8 +169,8 @@ are the 87 missing-type and protocol compile probes listed above, `present_then_
 - All `safe_area_after_*`, `safe_area_transform_then_*` and `safe_area_anchor_then_*` probes pass.
 - All containment, appearance, rapid-root replacement, manual-subtree and reentrant presentation and dismissal
   probes pass except the immediate pair of animated calls named above. All five A18 probes of child attachment
-  during initial appearance pass, as do all three A19 probes of interrupted child appearances and all ten P24 probes
-  of competing presentations, root replacement during loading and detachment after a presentation is queued.
+  during initial appearance pass, as do all three A19 probes of interrupted child appearances, all six A20 view-only interruption
+  probes and all ten P24 probes of competing presentations, root replacement during loading and detachment after a presentation is queued.
 - The targeted `UIKitAppLaunchTests.testReentrantRootReplacementStopsStalePresentation` regression test passes, including
   child attachment and reentrant presentation loading. All five `UIKitPublicSymbolTests` pass.
 - The earlier AppLaunch regression run reported 102/111 passing, with the nine failures already named in

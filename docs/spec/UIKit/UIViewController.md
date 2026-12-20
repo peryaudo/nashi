@@ -129,6 +129,24 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   `didMove`, with the moving-in flag true during the two appearance callbacks (`child_remove_during_initial_appearance`).
   All three probes record successful removal and eventual containment and attachment.
 
+- A20. Removing only B's view after adding B to visible A gives the same interrupted `viewIsAppearing` and `viewWillDisappear`
+  as A19, including moving flags. Reattaching in the same turn cancels deferred disappearance and B's second `viewWillAppear`,
+  `viewIsAppearing` and `viewDidAppear` all have the moving-in flag true, followed by `didMove(toParent: A)`
+  (`child_view_only_visible_reattach_immediate`). If B remains detached through settlement, A lays out, B receives `viewDidDisappear`
+  with the moving-out flag true, then `didMove(toParent: A)`. Later reattachment gives a new appearance with moving-in flag false
+  in every callback, and no further `didMove` (`child_view_only_visible_reattach_later`).
+  If B received its initial `viewWillAppear` from A, view-only removal before B's `viewIsAppearing` gives no disappearance callbacks,
+  and neither immediate nor later reattachment repeats `viewWillAppear`. Both finish with B's `viewIsAppearing`, layout and
+  `viewDidAppear`, without moving flags or another `didMove`. For immediate reattachment A's `viewDidAppear` precedes B's;
+  for deferred reattachment A has appeared before B is inserted again (`child_view_only_initial_reattach_immediate`,
+  `child_view_only_initial_reattach_later`). Removing B during its subsequent `viewWillLayoutSubviews` after its initial
+  `viewIsAppearing` gives no disappearance callbacks either. B finishes that layout pair (its view is detached during
+  `viewDidLayoutSubviews` if reattachment is delayed), then A receives another layout pair and `viewDidAppear`.
+  If B has been reattached it receives `viewDidAppear` next. Otherwise A lays out again upon later reattachment, then B receives
+  `viewDidAppear` without a second `viewIsAppearing`, child layout pair or `didMove` (`child_view_only_after_is_appearing_reattach_immediate`,
+  `child_view_only_after_is_appearing_reattach_later`). All six probes record final containment and attachment, with no containment
+  operations during the interruption.
+
 ### Presentation styles and stored values
 
 - P1. In declaration order, `automatic` -2, `none` -1, `fullScreen` 0, `pageSheet` 1, `formSheet` 2, `currentContext` 3, `custom` 4,
@@ -542,7 +560,7 @@ The window has an explicit frame and is shown with the container as its root; th
   Record both controllers' joint callback log, moving flags, membership and attachment before and after view removal and
   reinsertion, at settlement when applicable, and after the final run-loop turn. No containment operations accompany the
   removal or reinsertion. This distinguishes interruption of the appearance phase from completion, renewed appearance,
-  or deferred disappearance while containment persists. The six probes await oracle observation.
+  or deferred disappearance while containment persists. Answered in A20 under "Recorded answers".
 
 ### Presentation styles
 
@@ -678,6 +696,11 @@ Answered, and kept as the description of the existing probes. Further questions 
   container delivers `viewIsAppearing` and begins disappearance before removal, and its deferred disappearance is superseded
   by a new attachment in the same turn. A child whose initial forwarded appearance had only delivered `viewWillAppear` resumes
   the appearance at the next attachment without repeating that callback.
+- A20: the target preserves the interrupted attachment's moving-in flag if reinsertion cancels its deferred disappearance;
+  a completed deferred disappearance delivers `didMove(toParent:)` with the current parent even when containment was retained.
+  A suspended forwarded appearance keeps track of whether `viewIsAppearing` has already run. Interruption during its layout
+  invalidates the container's layout, so another container layout pair occurs before `viewDidAppear`. Resumption continues the
+  appearance without repeating phases already delivered.
 - P24: the target revalidates the presentation slot, containment, window and original root after loading a full-screen or
   over-full-screen destination, preserving a competing presentation or replacement root. Detaching the original root's view after
   `present` returns does not cancel the queued presentation while its original container remains in the window. For `fullScreen`
