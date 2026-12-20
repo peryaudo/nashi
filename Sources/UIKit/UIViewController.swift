@@ -470,17 +470,17 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         for child in appearanceChildren { child.forwardDidDisappear(false) }
         didMove(toParent: parent)
     }
-    internal func navigationWillDisappear(from navigation: UINavigationController, removing: Bool, animated: Bool) {
+    internal func navigationWillDisappear(from navigation: UINavigationController, removing: Bool, movingOut: Bool, animated: Bool) {
         navigationDuringRemoval = removing && navigation.topViewController != nil ? navigation : nil
-        movingOut = removing
+        self.movingOut = movingOut
         forwardWillDisappear(animated)
-        movingOut = false
+        self.movingOut = false
         navigationDuringRemoval = nil
     }
-    internal func navigationDidDisappear(removing: Bool, animated: Bool) {
-        movingOut = removing
+    internal func navigationDidDisappear(removing: Bool, movingOut: Bool, animated: Bool) {
+        self.movingOut = movingOut
         viewDidDisappear(animated)
-        movingOut = false
+        self.movingOut = false
         for child in appearanceChildren { child.forwardDidDisappear(animated) }
         if removing { didMove(toParent: nil) }
     }

@@ -21,6 +21,9 @@ open class UINavigationController: UIViewController {
     private var removedDisplayed: UIViewController?
     private weak var newlyAddedTop: UIViewController?
     private var pendingAnimated = false
+    private var stackGeneration = 0
+    private var notifyingRemoval: Set<ObjectIdentifier> = []
+    private var repositionedRemoval = false
 
     public init(rootViewController: UIViewController) {
         super.init(nibName: nil, bundle: nil)
@@ -54,27 +57,56 @@ open class UINavigationController: UIViewController {
     open func setViewControllers(_ viewControllers: [UIViewController], animated: Bool) {
         precondition(Set(viewControllers.map(ObjectIdentifier.init)).count == viewControllers.count)
         let old = stack
+        stackGeneration += 1
+        let generation = stackGeneration
         if old.last !== viewControllers.last {
             newlyAddedTop = viewControllers.last.flatMap { top in old.contains(where: { $0 === top }) ? nil : top }
         }
+        let isPop = viewControllers.count <= old.count && zip(viewControllers, old).allSatisfy { $0 === $1 }
+        let retainedTop = viewControllers.last.map { top in old.contains { $0 === top } } ?? false
         pendingAnimated = animated
+        repositionedRemoval = animated && !isPop && retainedTop
         stack = viewControllers
-        for child in old where !stack.contains(where: { $0 === child }) {
-            child.willMove(toParent: nil)
+        if let removedDisplayed, stack.contains(where: { $0 === removedDisplayed }) {
+            self.removedDisplayed = nil
+        }
+        for child in children where !stack.contains(where: { $0 === child }) {
+            guard generation == stackGeneration else { return }
+            let identity = ObjectIdentifier(child)
+            if notifyingRemoval.insert(identity).inserted {
+                child.willMove(toParent: nil)
+                notifyingRemoval.remove(identity)
+            }
+            guard generation == stackGeneration else { return }
             if child === displayed, viewIfLoaded?.window != nil {
-                child.detachNavigationChild()
+                if !repositionedRemoval { child.detachNavigationChild() }
                 removedDisplayed = child
             } else {
                 child.viewIfLoaded?.removeFromSuperview()
+                guard generation == stackGeneration else { return }
                 child.removeFromParent()
+                guard generation == stackGeneration else { return }
             }
         }
-        for child in stack where child.parent !== self {
+        for child in viewControllers where child.parent !== self {
+            guard generation == stackGeneration else { return }
             addChild(child)
+            guard generation == stackGeneration else {
+                if child.parent === self && !stack.contains(where: { $0 === child }) {
+                    child.willMove(toParent: nil)
+                    if child.parent === self && !stack.contains(where: { $0 === child }) {
+                        child.removeFromParent()
+                    }
+                }
+                return
+            }
             if appeared && child !== stack.last { child.didMove(toParent: self) }
+            guard generation == stackGeneration else { return }
         }
-        reorderNavigationChildren(stack)
+        let retainedRemoval = removedDisplayed.flatMap { $0.parent === self ? $0 : nil }
+        reorderNavigationChildren(retainedRemoval.map { [$0] + stack } ?? stack)
         bar.updateItems(stack.map(\.navigationItem))
+        guard generation == stackGeneration else { return }
         if appeared && animated && viewIfLoaded?.window != nil {
             prepareTopView()
             viewIfLoaded?.layoutIfNeeded()
@@ -136,11 +168,14 @@ open class UINavigationController: UIViewController {
             let removing = previous != nil && previous === removedDisplayed
             let transition = appeared && viewIfLoaded?.window != nil
             let animated = pendingAnimated
+            let repositioning = removing && repositionedRemoval
             pendingAnimated = false
+            repositionedRemoval = false
             managingTopAppearance = transition
             displayed = next
             if transition {
-                previous?.navigationWillDisappear(from: self, removing: removing, animated: animated)
+                if repositioning { previous?.didMove(toParent: self) }
+                previous?.navigationWillDisappear(from: self, removing: removing, movingOut: removing && !repositioning, animated: animated)
                 next?.navigationWillAppear(moving: next === newlyAddedTop, animated: animated)
             }
             if let content {
@@ -148,12 +183,15 @@ open class UINavigationController: UIViewController {
                 view.insertSubview(content, belowSubview: bar)
             }
             previous?.viewIfLoaded?.removeFromSuperview()
-            if removing { removedDisplayed = nil }
+            if removing {
+                if repositioning { previous?.detachNavigationChild() }
+                removedDisplayed = nil
+            }
             layoutNavigation()
             if transition {
                 if returning || animated { next?.navigationIsAppearing(animated: animated) }
                 if animated { next?.viewIfLoaded?.layoutIfNeeded() }
-                previous?.navigationDidDisappear(removing: removing, animated: animated)
+                previous?.navigationDidDisappear(removing: removing, movingOut: removing && !repositioning, animated: animated)
                 if !returning && !animated { next?.navigationIsAppearing(animated: false) }
                 next?.navigationDidAppear(animated: animated)
             } else if removing {

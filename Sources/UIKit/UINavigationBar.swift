@@ -49,16 +49,21 @@ open class UINavigationBar: UIView {
         guard showsBackButton, let item = backItem,
               item.backButtonDisplayMode == .default,
               let title = item.backButtonTitle, !title.isEmpty else { return 44 }
-        let font = UIFont.systemFont(ofSize: 17)
+        let font = UIFont.systemFont(ofSize: 17, weight: .semibold)
         let measured = (title as NSString).size(withAttributes: [.font: font])
         // The explicit title occupies space beside the indicator. N35 records
         // the combined hit frame, while the label's leading offset is N30.
-        let width = ceil(measured.width * 3) / 3
-        let buttonWidth = max(244 / 3, width + 154 / 3)
-        // Preserve space for the inline title when a back title fits.
+        let widthPixels = ceil(measured.width * 3)
+        let buttonPixels = max(244, widthPixels + 154)
+        let width = widthPixels / 3
+        let buttonWidth = buttonPixels / 3
+        // The leading item and title need the bar's 16-point edge margins
+        // and 12-point spacing on either side of the title (N35).
         let inlineTitleWidth = ((topItem?.title ?? "") as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 17, weight: .semibold)]).width
-        guard buttonWidth + inlineTitleWidth + 44 <= bounds.width else { return 44 }
-        let x = ceil((103 / 3 + (buttonWidth - width - 154 / 3) / 2) * 3) / 3
+        let titleAndMargins = inlineTitleWidth + 2 * (16 + 12)
+        guard buttonWidth + titleAndMargins <= bounds.width else { return 44 }
+        let extraPixels = buttonPixels - widthPixels - 154
+        let x = (103 + ceil(extraPixels / 2)) / 3
         let container = NavigationBarContent(frame: CGRect(x: x, y: 6, width: width, height: 97 / 3))
         container.isUserInteractionEnabled = false
         let label = UILabel(navigationFrame: CGRect(x: 0, y: 6, width: width, height: 61 / 3))

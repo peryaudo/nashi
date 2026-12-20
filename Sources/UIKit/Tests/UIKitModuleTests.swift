@@ -1815,6 +1815,53 @@ final class UIKitTouchDeliveryTests: XCTestCase {
 
 // Target-only back button delivery, documented in UINavigationController memo D26.
 final class UIKitNavigationTests: XCTestCase {
+    func testReentrantNavigationStackReplacementKeepsContainmentConsistent() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            import Foundation
+            final class MovingController: UIViewController {
+                var onMove: ((UIViewController?) -> Void)?
+                override func willMove(toParent parent: UIViewController?) {
+                    super.willMove(toParent: parent)
+                    let callback = onMove
+                    onMove = nil
+                    callback?(parent)
+                }
+            }
+            @MainActor func verify() {
+                let a = UIViewController()
+                let b = MovingController()
+                let c = UIViewController()
+                let navigation = UINavigationController(rootViewController: a)
+                b.onMove = { parent in
+                    precondition(parent === navigation)
+                    navigation.viewControllers = [a]
+                }
+                navigation.viewControllers = [a, b, c]
+                precondition(navigation.viewControllers == [a])
+                precondition(navigation.children == [a])
+                precondition(a.parent === navigation && b.parent == nil && c.parent == nil)
+
+                navigation.viewControllers = [a, b, c]
+                b.onMove = { parent in
+                    precondition(parent == nil)
+                    navigation.viewControllers = [a, b]
+                }
+                navigation.viewControllers = [a]
+                precondition(navigation.viewControllers == [a, b])
+                precondition(navigation.children == [a, b])
+                precondition(a.parent === navigation && b.parent === navigation && c.parent == nil)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "navigation-reentrant-stack", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testBackButtonTapPopsTopController() throws {
         let build = try ModuleBuild.made()
         var flags = build.flags

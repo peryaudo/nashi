@@ -33,7 +33,7 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
   `backIndicatorTransitionMaskImage`, `shadowImage`.
 - Not declared, for want of `UIBarStyle`, `UIBarMetrics` and `UIBarPosition`: `barStyle`,
   `titleVerticalPositionAdjustment(for:)` and its setter, `backgroundImage(for:)` and `backgroundImage(for:barMetrics:)` with their setters.
-- The glass look of the bar and its button, and the effect at the edge of scrolled content, are not drawn.
+- The glass look of the bar and its button, and the effect at the edge of scrolled content, are not drawn. The title and explicit back-title labels expose text, font and frames but do not rasterize glyphs. The back indicator is not drawn; its hit region and tap-to-pop behavior are implemented.
 - `UIViewController.extendedLayoutIncludesOpaqueBars` traps and `edgesForExtendedLayout` is not declared; the content always extends under the bar.
 
 ## Items beyond title and back button
@@ -66,7 +66,7 @@ members declared. `init(frame:)` and `init(coder:)` trap, so an app cannot make 
 
 ## Structural snapshots
 
-The target's ProbeKit records no text and no accessibility of a node. `snapshot_after_pop`, `snapshot_root_titled_inline`, `snapshot_root_titled_large` and `snapshot_root_untitled_large` include label text fields. The public `snapshot_pushed_back` waits for `UIImageView`, which the target does not declare. The memo's N30 to N35 compare titles and button as values.
+The latest titled and large-title structural probes record the bar/content hierarchy with separate label value observations. The public `snapshot_pushed_back` waits for `UIImageView`, which the target does not declare. The memo's N30 to N35 compare titles and button as values.
 
 ## Entries without a compile probe
 
@@ -88,11 +88,8 @@ not declare, so these two fail there, as do the compile probes of the members ca
 
 ## Public behavior probes requiring follow-up
 
-The preceding judge result predates the split in the spec memo. Navigation label and explicit-back-button probes now record
-font-independent layout relations; their SystemFont companions record the absolute font-dependent sizes using the SystemFont text
-measurement tolerance. The mixed animated push and animated replacement record completed state and journal. The titled, large-title
-and popped-root structural probes use actual bar/content hierarchy relations and the actual content snapshot, with separate label
-values and system font measurements. A full untitled inline pop snapshot adds coverage of the complete hierarchy. Fresh oracle and
-target results are needed for these revised probes. The missing-type gap for `snapshot_pushed_back` remains.
+The final navigation public judge reported 275/320 PASS and 45 FAIL. The 43 missing-type compile probes and `snapshot_pushed_back` are the known gaps named above. The latest shown-title and explicit back-title probes, including `labels_custom_back_title`, `hits_wide_back`, and the new fit cases, pass. They verify title text, visibility, font point size, placement and explicit back-title layout as independent values. `labels_embedded_newline` still compares absolute horizontal margins for a centered, clipped two-line string. Its first-line width depends on the configured system font, and the corresponding `UIKit/SystemFont/navigation_font_labels_embedded_newline` probe already records those absolute margins using the text-measurement tolerance. This is a probe finding, pending a font-independent geometric observation, and is not a permitted missing-type gap.
 
-All four revised scroll-subview probes passed the preceding public judge.
+The revised completed animated replacement and mixed push probe journals pass, as do the four scroll-subview probes.
+
+The separate `UIKit/SystemFont` judge reported 83/100 PASS and 17 FAIL. Four are navigation measurement companions: `navigation_font_hits_medium_back`, `navigation_font_labels_custom_back_title`, `navigation_font_labels_whitespace_only`, `navigation_font_value_root_untitled_large`. Their absolute substitute-font widths exceed the SystemFont tolerance. The remaining thirteen failures are in the separate system-font area. The navigation value probes for those titles and hit regions pass.
