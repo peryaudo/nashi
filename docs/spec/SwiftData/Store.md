@@ -960,6 +960,27 @@ membership, including the child's required inverse. An inverse-only update
 therefore retains the saved attributes and refreshes the held parent, while
 a model marked changed saves its held attribute snapshot.
 
+Three more strictly sequential U13 cases ask about interactions with the
+same deferred inverse mechanism:
+
+- `context_sequential_required_child_parent_fetch` reads the parent by an
+  unrestricted fetch and then a name predicate after inserting the child but
+  before saving. It records fetched names and identity and the held name,
+  membership and change flags at each point.
+- `context_sequential_required_child_insert_delete` begins with an existing
+  saved child. After the other context has changed and saved the name, the
+  first context inserts a new required child and deletes the existing child
+  before saving, then records the save outcome and held and stored names and
+  memberships.
+- `unique_sequential_required_parent_membership` saves two parents and a unique
+  child in the first context; the second context saves a different child at
+  the initially empty parent. The first context then inserts a duplicate of
+  the initial child whose required parent is the second parent. It records
+  save outcome, held memberships, and the stored membership and parent of
+  each child, including identifier preservation of the initial child.
+
+These cases await oracle results.
+
 ## Cross-context competing to-one edits
 
 `context_concurrent_move_optional` and `context_concurrent_move_required`
@@ -1236,3 +1257,23 @@ target had no stored row and which is accessed in the saving context after
 rollback. The implementation marks that relationship unresolved on rollback,
 without invalidating the owner's other properties or changing the committed
 row; assigning a valid target replaces the faulted relationship.
+
+
+## Model actor and context identifier lookups
+
+The `actor_subscript_*` cases extend U12 with a saved identifier supplied by
+another context. A model actor looks up a known identifier, a changed
+identifier after the writer saves again (with and without an earlier held
+reference in the actor), an identifier of a different model type, and an
+identifier of a model deleted by the writer (with and without a held
+reference). They record nil status, context attachment, identifier equality,
+held-object identity, and the label when accessing it is part of the case.
+For each deleted-identifier variant, value access has a separate probe from
+lookup and attachment, so a terminating read does not obscure whether the
+subscript returned a model. The actor's operations complete before the
+writer's next edit and save.
+
+`context_model_known_identifier` saves a model, calls `model(for:)` in a fresh
+context, and compares its type, label, context and identifier. It records
+`registeredModel(for:)` before and after lookup and identity with the model
+returned by a fetch. These cases await oracle results.
