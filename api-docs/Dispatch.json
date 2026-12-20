@@ -1,0 +1,50 @@
+{
+  "module": "Dispatch",
+  "symbols": [
+    {
+      "name": "DispatchQueue.main",
+      "kind": "property",
+      "declaration": "class var main: DispatchQueue { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/main",
+      "area": "Dispatch/FirstAppInventory",
+      "compileProbe": "Dispatch/FirstAppInventory/compile_DispatchQueue_main"
+    },
+    {
+      "name": "DispatchQueue.asyncAfter(deadline:execute:)",
+      "kind": "method",
+      "declaration": "func asyncAfter(deadline: DispatchTime, execute: DispatchWorkItem)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/asyncafter(deadline:execute:)",
+      "area": "Dispatch/FirstAppInventory",
+      "compileProbe": "Dispatch/FirstAppInventory/compile_DispatchQueue_asyncAfter_workItem"
+    },
+    {
+      "name": "DispatchQueue.asyncAfter(deadline:qos:flags:execute:)",
+      "kind": "method",
+      "declaration": "@preconcurrency func asyncAfter(deadline: DispatchTime, qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], execute work: @escaping @Sendable () -> Void)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchqueue/asyncafter(deadline:qos:flags:execute:)",
+      "area": "Dispatch/FirstAppInventory",
+      "compileProbe": "Dispatch/FirstAppInventory/compile_DispatchQueue_asyncAfter_closure"
+    },
+    {
+      "name": "DispatchTime.now()",
+      "kind": "method",
+      "declaration": "static func now() -> DispatchTime",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/dispatch/dispatchtime/now()",
+      "area": "Dispatch/FirstAppInventory",
+      "compileProbe": "Dispatch/FirstAppInventory/compile_DispatchTime_now"
+    }
+  ]
+}
