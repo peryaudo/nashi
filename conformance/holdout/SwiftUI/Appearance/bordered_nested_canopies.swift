@@ -93,5 +93,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Appearance_bordered_nested_canopies(_ r: Recorder) {
-    observe(r, HStack(spacing: 7) { Color.red.frame(width: 40, height: 24).measured("front").overlay(Color.blue.measured("inner"), alignment: .center).padding(13).overlay(Color.green.measured("outer"), alignment: .center).measured("combined"); Color.red.frame(width: 18, height: 13).measured("neighbor") }.measured("row"), label: "initial")
+    observe(r, HStack(spacing: 7) { Color.red.frame(width: 40, height: 24).measured("front").overlay(Color(UIColor.blue).measured("inner"), alignment: .center).padding(13).overlay(Color(UIColor.green).measured("outer"), alignment: .center).measured("combined"); Color.red.frame(width: 18, height: 13).measured("neighbor") }.measured("row"), label: "initial")
 }

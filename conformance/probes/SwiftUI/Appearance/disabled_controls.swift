@@ -98,7 +98,7 @@ func probe_SwiftUI_Appearance_disabled_controls(_ r: Recorder) {
             Color.red.frame(width: 40, height: 24).measured("color")
             Text("A").frame(width: 40, height: 24).measured("text")
             Button(action: {}) { Text("B") }.frame(width: 60, height: 30).measured("button")
-            Color.blue.frame(width: 30, height: 20).onTapGesture {}.measured("gesture")
+            Color(UIColor.blue).frame(width: 30, height: 20).onTapGesture {}.measured("gesture")
         }.disabled(value), label: value ? "disabled" : "enabled")
     }
 }

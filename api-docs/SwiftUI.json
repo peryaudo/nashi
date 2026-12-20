@@ -9288,6 +9288,16 @@
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_overlay_alignment"
     },
     {
+      "name": "View.overlay(_:ignoresSafeAreaEdges:)",
+      "kind": "method",
+      "declaration": "func overlay<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/overlay(_:ignoressafeareaedges:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Appearance/compile_View_overlay_style"
+    },
+    {
       "name": "View.padding(_:_:)",
       "kind": "method",
       "declaration": "nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View",

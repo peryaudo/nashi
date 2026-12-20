@@ -121,7 +121,7 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 - The entries are under `SwiftUI/View`, `SwiftUI/EnvironmentValues` and `SwiftUI/Animation`, which are not target areas, because `View`, `EnvironmentValues`, `Animation` and `Transaction`
   are not transcribed whole. `SwiftUI/Appearance` has no entry of its own. The compile probes of the entries declared before are in `SwiftUI/FirstAppInventory`.
 - `animation(_:)` exists twice: the deprecated one for every view and one for an `Equatable` view from iOS 15.0 [anim.eq]. Only the first is declared. Probes call it on views that are not `Equatable`.
-- `overlay(_:ignoresSafeAreaEdges:)` for a style is not declared; see O6.
+- `overlay(_:ignoresSafeAreaEdges:)` for a style is recorded under `SwiftUI/View` with a compile probe, following O6 and the oracle observation below. The target declaration is still missing. The introduction version is unverified.
 
 ## How to observe
 
@@ -146,7 +146,7 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 - O4. A `Group` of two views as the overlay: over one another, each aligned on its own, or stacked. And an overlay called on a `Group` of two views in a stack: one overlay for each member, or one for both.
 - O5. The order in which `reduce` sees the view's preference and the overlay's: the view first is expected, as the overlay is in front. Whether the overlay's preference reaches the parent.
 - O6. Whether `overlay(Color.red)` takes the form for a view or the one for a style: compare `type(of:)` of it with that of `overlay(Color.red, alignment: .center)`, and record only whether they are equal. For a
-  background the style won.
+  background the style won. The oracle golden for `SwiftUI/Appearance/overlay_overload` records false: the implicit color form and explicit alignment form return distinct types. The probe compares metatype identity through independent generic parameters. The compile probe exercises the additional style form with explicit safe-area edges; its oracle build remains to be verified. The official page is https://developer.apple.com/documentation/swiftui/view/overlay(_:ignoressafeareaedges:).
 - O7. Evaluations: a view with its own `body` as the overlay when only the input of the view below changes, and the reverse. Whether the state of both is kept.
 - O8. An overlay that comes and goes by an optional or an `if`: frames and counts after each step, and whether the view below keeps its state.
 

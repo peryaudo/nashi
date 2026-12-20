@@ -114,8 +114,8 @@ private struct Root: View {
         journal.counts["owner", default: 0] += 1
         journal.advance = { step += 1 }
         return VStack(spacing: 7) {
-            Leaf(journal: journal, name: "front", input: 0).background(step == 1 ? Color.blue : Color.green, ignoresSafeAreaEdges: []).measured("combined")
-            Color.blue.frame(width: 18, height: 13).measured("neighbor")
+            Leaf(journal: journal, name: "front", input: 0).background(step == 1 ? Color(UIColor.blue) : Color(UIColor.green), ignoresSafeAreaEdges: []).measured("combined")
+            Color(UIColor.blue).frame(width: 18, height: 13).measured("neighbor")
         }.measured("stack")
     }
 }

@@ -102,7 +102,7 @@ func probe_SwiftUI_Appearance_overlay_preference_order(_ r: Recorder) {
     let journal = Journal()
     observe(r, Color.red.frame(width: 40, height: 24)
         .preference(key: Order.self, value: ["base"])
-        .overlay(Color.blue.preference(key: Order.self, value: ["layer"]), alignment: .center)
+        .overlay(Color(UIColor.blue).preference(key: Order.self, value: ["layer"]), alignment: .center)
         .measured("combined")
         .onPreferenceChange(Order.self) { values in
             journal.events["baseIndex"] = values.firstIndex(of: "base") ?? -1

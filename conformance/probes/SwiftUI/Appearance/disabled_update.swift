@@ -114,7 +114,7 @@ private struct EnabledLeaf: View {
     var body: some View {
         journal.counts["enabled", default: 0] += 1
         journal.events["enabled"] = enabled ? 1 : 0
-        return Color.green.frame(width: CGFloat(20 + number), height: 20).measured("enabled")
+        return Color(UIColor.green).frame(width: CGFloat(20 + number), height: 20).measured("enabled")
             .onAppear { if number == 0 { number = 6 } }
     }
 }
@@ -126,7 +126,7 @@ private struct Root: View {
         journal.advance = { step += 1 }
         return VStack(spacing: 7) {
             VStack { Leaf(journal: journal, name: "front", input: 0); EnabledLeaf(journal: journal) }.disabled(step == 1)
-            Color.blue.frame(width: 18, height: 13).measured("neighbor")
+            Color(UIColor.blue).frame(width: 18, height: 13).measured("neighbor")
         }.measured("stack")
     }
 }

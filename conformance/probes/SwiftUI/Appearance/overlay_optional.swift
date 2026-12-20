@@ -117,7 +117,7 @@ private struct Root: View {
             Leaf(journal: journal, name: "front", input: 0).overlay(Group {
                 if step != 1 { Leaf(journal: journal, name: "layer", input: 0) }
             }, alignment: .center).measured("combined")
-            Color.blue.frame(width: 18, height: 13).measured("neighbor")
+            Color(UIColor.blue).frame(width: 18, height: 13).measured("neighbor")
         }.measured("stack")
     }
 }

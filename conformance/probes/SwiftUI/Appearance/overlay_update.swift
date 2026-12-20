@@ -115,7 +115,7 @@ private struct Root: View {
         journal.advance = { step += 1 }
         return VStack(spacing: 7) {
             Leaf(journal: journal, name: "front", input: step == 1 ? 3 : 0).overlay(Leaf(journal: journal, name: "layer", input: step == 2 ? 4 : 0), alignment: .bottomTrailing).measured("combined")
-            Color.blue.frame(width: 18, height: 13).measured("neighbor")
+            Color(UIColor.blue).frame(width: 18, height: 13).measured("neighbor")
         }.measured("stack")
     }
 }

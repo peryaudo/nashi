@@ -94,6 +94,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Appearance_overlay_large_alignments(_ r: Recorder) {
     for (index, alignment) in [Alignment.topLeading, .top, .topTrailing, .leading, .center, .trailing, .bottomLeading, .bottom, .bottomTrailing].enumerated() {
-        observe(r, HStack(spacing: 7) { Color.red.frame(width: 40, height: 24).measured("front").overlay(Color.blue.frame(width: 65, height: 41).measured("layer"), alignment: alignment).measured("combined"); Color.red.frame(width: 18, height: 13).measured("neighbor") }.measured("row"), label: "case" + String(index))
+        observe(r, HStack(spacing: 7) { Color.red.frame(width: 40, height: 24).measured("front").overlay(Color(UIColor.blue).frame(width: 65, height: 41).measured("layer"), alignment: alignment).measured("combined"); Color.red.frame(width: 18, height: 13).measured("neighbor") }.measured("row"), label: "case" + String(index))
     }
 }

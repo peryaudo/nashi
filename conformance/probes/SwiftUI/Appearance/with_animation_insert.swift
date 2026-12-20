@@ -115,7 +115,7 @@ private struct Root: View {
         journal.advance = { withAnimation(.linear(duration: 0.1)) { step += 1 } }
         return VStack(spacing: 7) {
             if step == 0 { Leaf(journal: journal, name: "front", input: 0) } else { Leaf(journal: journal, name: "replacement", input: 0) }
-            Color.blue.frame(width: 18, height: 13).measured("neighbor")
+            Color(UIColor.blue).frame(width: 18, height: 13).measured("neighbor")
         }.measured("stack")
     }
 }

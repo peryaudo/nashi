@@ -21,7 +21,7 @@ offset view takes a tap, and whether a view at opacity 0 or below an overlay tak
 
 ## Not named by the goal
 
-- `overlay(alignment:content:)`, `overlay(_:ignoresSafeAreaEdges:)` and `overlay(_:in:fillStyle:)`. The oracle records distinct result types in `overlay_overload` for the implicit and explicit alignment forms. The target currently declares only the view overload, so the types agree and safe-area style drawing is absent.
+- `overlay(alignment:content:)`, `overlay(_:ignoresSafeAreaEdges:)` and `overlay(_:in:fillStyle:)`. The oracle records distinct result types in `overlay_overload` for the implicit and explicit alignment forms. The target currently declares only the view overload, so the types agree and safe-area style drawing is absent. The new `compile_View_overlay_style` probe awaits the style overload in the owning View area.
 - `background(ignoresSafeAreaEdges:)` without a style, `background(_:in:fillStyle:)`, `containerShape(_:)`, and styles other than a color, such as `Material` and the hierarchical ones.
 - `animation(_:value:)`, `animation(_:body:)`, and `animation(_:)` for a view that conforms to `Equatable`, which is from iOS 15.0 and not deprecated. On the target such a view takes the deprecated form.
 - `Binding.animation(_:)`, `ViewModifier.animation(_:)`, `transition(_:)`, `contentTransition(_:)`, `matchedGeometryEffect`, `geometryGroup()`.
@@ -39,6 +39,8 @@ These get at most the probes that the first review round holds, and those may fa
 - Non-finite and degenerate input: an opacity below 0, above 1 or NaN; an offset, a delay or a duration that is negative, infinite or NaN.
 
 ## Public judge
+
+The color calls and the metatype comparison below have since been repaired. A fresh oracle and target run are pending.
 
 The public run reported 23/52 PASS. The following probes could not compile because the target lacks `Color.blue` and/or `Color.green`; the oracle records their mounted views and events, while the target gives a build error. The probe author can substitute `Color(UIColor.blue)` and `Color(UIColor.green)`. `overlay_overload` instead reports a compiler diagnostic for its type-comparison expression.
 

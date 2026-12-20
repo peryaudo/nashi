@@ -94,15 +94,15 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Appearance_painted_perimeter_choices(_ r: Recorder) {
     observe(r, VStack(spacing: 7) {
-        Color.red.measured("front").background(Color.blue, ignoresSafeAreaEdges: []).measured("combined")
-        Color.green.frame(height: 27).measured("neighbor")
+        Color.red.measured("front").background(Color(UIColor.blue), ignoresSafeAreaEdges: []).measured("combined")
+        Color(UIColor.green).frame(height: 27).measured("neighbor")
     }, label: "none")
     observe(r, VStack(spacing: 7) {
-        Color.red.measured("front").background(Color.blue, ignoresSafeAreaEdges: .top).measured("combined")
-        Color.green.frame(height: 27).measured("neighbor")
+        Color.red.measured("front").background(Color(UIColor.blue), ignoresSafeAreaEdges: .top).measured("combined")
+        Color(UIColor.green).frame(height: 27).measured("neighbor")
     }, label: "top")
     observe(r, VStack(spacing: 7) {
-        Color.red.measured("front").background(Color.blue).measured("combined")
-        Color.green.frame(height: 27).measured("neighbor")
+        Color.red.measured("front").background(Color(UIColor.blue)).measured("combined")
+        Color(UIColor.green).frame(height: 27).measured("neighbor")
     }, label: "default")
 }

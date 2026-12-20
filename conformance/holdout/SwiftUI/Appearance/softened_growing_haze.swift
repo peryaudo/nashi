@@ -115,7 +115,7 @@ private struct Root: View {
         journal.advance = { step += 1 }
         return VStack(spacing: 7) {
             Leaf(journal: journal, name: "front", input: 0).blur(radius: Double(step * 4), opaque: step == 1).measured("outside")
-            Color.blue.frame(width: 18, height: 13).measured("neighbor")
+            Color(UIColor.blue).frame(width: 18, height: 13).measured("neighbor")
         }.measured("stack")
     }
 }

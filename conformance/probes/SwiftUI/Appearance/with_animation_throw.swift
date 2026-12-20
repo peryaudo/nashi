@@ -116,7 +116,7 @@ private struct Root: View {
         journal.advance = { do { try withAnimation(nil) { step += 1; throw Failure.expected } } catch { journal.events["caught", default: 0] += 1 } }
         return VStack(spacing: 7) {
             Leaf(journal: journal, name: "front", input: step).frame(width: CGFloat(70 + step * 8)).padding(CGFloat(step * 2)).offset(x: CGFloat(step * 4), y: 0).opacity(step == 0 ? 1 : 0.5).measured("outside")
-            Color.blue.frame(width: 18, height: 13).measured("neighbor")
+            Color(UIColor.blue).frame(width: 18, height: 13).measured("neighbor")
         }.measured("stack")
     }
 }
