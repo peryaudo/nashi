@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SceneLifecycle/key_window_fallback",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "visible",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "afterFirst",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "afterThird",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterAll",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef52cb5cd0f7413b2e446a2be12ef3f8ecb8a8bcbc66e0103f0288e2d9e1fee"
+}

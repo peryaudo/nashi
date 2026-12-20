@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/SceneLifecycle/window_membership_lifetime",
+  "records": [
+    {
+      "key": "sceneCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "hiddenBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenAlive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hiddenAfter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shownBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shownAlive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shownAfter",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fe5b3655dd2aa172ba6db250ac0643c10568cb158f217d29ff87a8d912448b1"
+}
