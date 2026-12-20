@@ -435,13 +435,17 @@ The presenting controller A is the root of a visible key window of the screen's 
 
 - The root controller's top inset can differ from its window's inset
   (`window_below_top` records 62 and 0 respectively).
-  Vary the window's x origin and width independently of its y origin
-  and height to establish the root controller rule.
+  The new public probe `window_horizontal_overlap` varies x origin and width
+  independently of y origin and height. It and the matching holdout coverage
+  await oracle answers.
 - Additional safe-area insets containing NaN or infinity, and insets
-  larger than the root view's dimensions. Record the resulting values
-  or whether the setter ends the process.
+  larger than the root view's dimensions. The new public probe
+  `additional_exceeds_dimensions` records the finite oversized case and awaits
+  the oracle. NaN and infinity still need separate observations.
 
-- The child's callbacks while a container with forwarding off appears (A10). Inputs: `manual_forwarding` with the log kept from the start.
+- The child's callbacks while a container with forwarding off appears (A10).
+  The new public probe `forwarding_disabled_initial` records the automatic
+  callbacks and the explicit transition separately and awaits the oracle.
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
 - The end of an animated `dismiss` called directly after an animated `present`: the fixed 0.7 seconds of

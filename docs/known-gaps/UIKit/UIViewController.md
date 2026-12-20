@@ -114,7 +114,8 @@ The compile probes waiting for these types are named below (the
 - `add_child_order`, `style_raw_domain` and `edge_codable` gave a build error with no located compiler error while
   `UIEdgeInsets` and `UIModalPresentationStyle` were not `@frozen` (ADR-0262, second amendment). Both are now; the judge has not run since.
 - `edge_values`: the isolated run crashes in ProbeKit while recording
-  the `values` array of CGFloat values.
+  the `values` array of CGFloat values. The probe now records those same
+  components as Double values, awaiting the oracle and target judges.
 - The area run reached the judge's 200-build limit with 110 of 281
   probes classified as not compiling. The judge did not print their
   individual names, so the remaining failures have not been classified.
