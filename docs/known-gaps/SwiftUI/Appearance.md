@@ -21,7 +21,7 @@ offset view takes a tap, and whether a view at opacity 0 or below an overlay tak
 
 ## Not named by the goal
 
-- `overlay(alignment:content:)`, `overlay(_:ignoresSafeAreaEdges:)` and `overlay(_:in:fillStyle:)`. The oracle records distinct result types in `overlay_overload` for the implicit and explicit alignment forms. The target currently declares only the view overload, so the types agree and safe-area style drawing is absent. The new `compile_View_overlay_style` probe awaits the style overload in the owning View area.
+- `overlay(alignment:content:)` and `overlay(_:in:fillStyle:)`. The style overlay supports a color through the existing style layout; pixels at safe-area edges are outside the frame observations.
 - `background(ignoresSafeAreaEdges:)` without a style, `background(_:in:fillStyle:)`, `containerShape(_:)`, and styles other than a color, such as `Material` and the hierarchical ones.
 - `animation(_:value:)`, `animation(_:body:)`, and `animation(_:)` for a view that conforms to `Equatable`, which is from iOS 15.0 and not deprecated. On the target such a view takes the deprecated form.
 - `Binding.animation(_:)`, `ViewModifier.animation(_:)`, `transition(_:)`, `contentTransition(_:)`, `matchedGeometryEffect`, `geometryGroup()`.
@@ -40,36 +40,9 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## Public judge
 
-The color calls and the metatype comparison below have since been repaired. A fresh oracle and target run are pending.
+The revised public run reports 51/53 PASS. The style-overload compile and type checks pass, and the color substitutions resolve the earlier compilation failures. Two settled-animation comparisons still differ:
 
-The public run reported 23/52 PASS. The following probes could not compile because the target lacks `Color.blue` and/or `Color.green`; the oracle records their mounted views and events, while the target gives a build error. The probe author can substitute `Color(UIColor.blue)` and `Color(UIColor.green)`. `overlay_overload` instead reports a compiler diagnostic for its type-comparison expression.
+- `with_animation_appear`: the oracle records three front body evaluations and a front frame with x=189, width=40 (including reader size). The target records two evaluations, x=186.5 and width=45. Both show the root's animated change to step 2; the target also retains the leaf's width-increasing state write from `onAppear`.
+- `with_animation_nested`: after the outer linear animation contains an inner `withAnimation(nil)` and three increments, the oracle records five front and four owner evaluations, with front x=186.5, y=428, height=26. The target records three front and two owner evaluations, x=190.5, y=427.5, height=27. The target coalesces the writes and applies the final value of all three increments. The oracle's recorded frame corresponds to the geometry for two increments. The probe does not record the underlying state value or explain why the final geometry differs.
 
-- `animation_delayed_update`
-- `animation_linear_update`
-- `animation_nil_update`
-- `animation_plain_update`
-- `background_safe_area_edges`
-- `background_style_update`
-- `blur_update`
-- `disabled_controls`
-- `disabled_update`
-- `offset_update`
-- `opacity_update`
-- `opacity_zero_input`
-- `overlay_flexible`
-- `overlay_group_base`
-- `overlay_large_alignments`
-- `overlay_optional`
-- `overlay_overload`
-- `overlay_padding_order`
-- `overlay_preference_order`
-- `overlay_small_alignments`
-- `overlay_update`
-- `with_animation_appear`
-- `with_animation_consecutive`
-- `with_animation_delayed`
-- `with_animation_insert`
-- `with_animation_linear`
-- `with_animation_nested`
-- `with_animation_nil`
-- `with_animation_throw`
+These discrepancies remain open under the item's bound on probes of settled animations. The target preserves state writes and applies the final state immediately. The goldens do not establish a general rule for ordering or coalescing nested transactions or simultaneous appearance writes.

@@ -1555,10 +1555,14 @@ internal nonisolated struct StyleLayoutView<Content: View, Style: ShapeStyle>: V
     let content: Content
     let style: Style
     let edges: Edge.Set
+    var inFront = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        guard let color = style as? Color else { nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)") }
-        return LayeredLayoutView(content: content, background: color.ignoresSafeArea(.container, edges: edges), alignment: .center)
+        guard let color = style as? Color else {
+            if inFront { nashiUnimplemented("View.overlay(_:ignoresSafeAreaEdges:)") }
+            nashiUnimplemented("View.background(_:ignoresSafeAreaEdges:)")
+        }
+        return LayeredLayoutView(content: content, background: color.ignoresSafeArea(.container, edges: edges), alignment: .center, inFront: inFront)
             .layout(engine: engine, node: node, environment: environment, revision: revision)
     }
 }

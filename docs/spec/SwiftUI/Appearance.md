@@ -121,7 +121,7 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 - The entries are under `SwiftUI/View`, `SwiftUI/EnvironmentValues` and `SwiftUI/Animation`, which are not target areas, because `View`, `EnvironmentValues`, `Animation` and `Transaction`
   are not transcribed whole. `SwiftUI/Appearance` has no entry of its own. The compile probes of the entries declared before are in `SwiftUI/FirstAppInventory`.
 - `animation(_:)` exists twice: the deprecated one for every view and one for an `Equatable` view from iOS 15.0 [anim.eq]. Only the first is declared. Probes call it on views that are not `Equatable`.
-- `overlay(_:ignoresSafeAreaEdges:)` for a style is recorded under `SwiftUI/View` with a compile probe, following O6 and the oracle observation below. The target declaration is still missing. The introduction version is unverified.
+- `overlay(_:ignoresSafeAreaEdges:)` for a style is recorded under `SwiftUI/View` with a compile probe, following O6 and the oracle observation below. The target implements the color style with the same safe-area handling as the style background, drawn in front. The introduction version is unverified.
 
 ## How to observe
 
@@ -146,7 +146,7 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 - O4. A `Group` of two views as the overlay: over one another, each aligned on its own, or stacked. And an overlay called on a `Group` of two views in a stack: one overlay for each member, or one for both.
 - O5. The order in which `reduce` sees the view's preference and the overlay's: the view first is expected, as the overlay is in front. Whether the overlay's preference reaches the parent.
 - O6. Whether `overlay(Color.red)` takes the form for a view or the one for a style: compare `type(of:)` of it with that of `overlay(Color.red, alignment: .center)`, and record only whether they are equal. For a
-  background the style won. The oracle golden for `SwiftUI/Appearance/overlay_overload` records false: the implicit color form and explicit alignment form return distinct types. The probe compares metatype identity through independent generic parameters. The compile probe exercises the additional style form with explicit safe-area edges; its oracle build remains to be verified. The official page is https://developer.apple.com/documentation/swiftui/view/overlay(_:ignoressafeareaedges:).
+  background the style won. The oracle golden for `SwiftUI/Appearance/overlay_overload` records false: the implicit color form and explicit alignment form return distinct types. The probe compares metatype identity through independent generic parameters. The compile probe exercises the additional style form with explicit safe-area edges; its oracle golden records successful compilation. The official page is https://developer.apple.com/documentation/swiftui/view/overlay(_:ignoressafeareaedges:).
 - O7. Evaluations: a view with its own `body` as the overlay when only the input of the view below changes, and the reverse. Whether the state of both is kept.
 - O8. An overlay that comes and goes by an optional or an `if`: frames and counts after each step, and whether the view below keeps its state.
 
@@ -198,7 +198,7 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
 - N6. `animation(.linear)`, `animation(.default)`, `animation(.linear.delay(0.2))` and `animation(nil)` on a view whose frame, offset or opacity changes: frames and counts at rest. Also with a change made inside `withAnimation`, which the modifier overrides.
 - N7. A view inserted and one removed by an `if` in `withAnimation`: at rest the removed one is gone, the neighbors have moved, and `onAppear` and `onDisappear` each ran once. Not recorded: when.
 - N8. Two changes one after the other, the second before the first is at rest: the final state is that of the second.
-- N9. Several writes in one closure, and nested `withAnimation`: one evaluation of the owner for all, as without it.
+- N9. Several writes in one closure, and nested `withAnimation`: whether the owner is evaluated once for all.
 - N10. A state written in `withAnimation` from `onAppear`: frames and counts at rest.
 - N11. Equality: `Animation.default == .default`, and `.linear` against `.linear`, `.linear(duration: 0.35)`, `.linear(duration: 1)`, `.default`, `.linear.delay(0)`, `.linear.delay(0.5)`; two equal delays; `.linear.delay(0.2).delay(0.3)` against `.linear.delay(0.5)`.
   For equal pairs, whether the hash values agree. Only D23 is documented.
@@ -249,3 +249,5 @@ use a 0.1-second linear animation with a 0.2-second delay to leave settling marg
 - F1–F3 (`offset_frames`, `offset_overloads`): the inner frame translates by the exact distance, including fractional distances; the outer frame and neighbor remain in their place. F6 (`offset_group`): the group retains distinct members.
 - E1–E2 (`disabled_environment`, `disabled_nested`): the inherited enabled value is true only when neither nested modifier disables it.
 - N1 (`with_animation_return`): the three calls return 11, 22 and 33 and execute their closures three times total. At rest the target intentionally uses ordinary state updates, without interpolation.
+- N9 (`with_animation_nested`): the oracle records four cumulative owner and five front evaluations after three increments with an intervening `withAnimation(nil)`. The front height is 26, corresponding to two increments in the view's frame formula. This contradicts the initial expectation of one additional owner evaluation. No underlying final state value is recorded. The target coalesces the three increments and renders height 27.
+- N10 (`with_animation_appear`): the oracle records three front evaluations and width 40 after the root's animated appearance write and leaf's unanimated appearance write. The target executes the state writes and records two front evaluations and width 45. These two settled discrepancies are recorded in the gaps file. A direct record of both state values and their changes, together with the eventual frames for simultaneous appearance and nested animation transactions, would distinguish a deferred presentation change from a state change; no further probe is requested under the item's bound.
