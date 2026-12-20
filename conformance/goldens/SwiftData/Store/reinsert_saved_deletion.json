@@ -1,0 +1,138 @@
+{
+  "probe": "SwiftData/Store/reinsert_saved_deletion",
+  "records": [
+    {
+      "key": "deleted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.changes",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deleted.arrays",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "deleted.listed",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "deleted.sameIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deletionSaved.attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deletionSaved.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deletionSaved.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "deletionSaved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "deletionSaved.listed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "deletionSaved.sameIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reinserted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reinserted.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reinserted.changes",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "reinserted.arrays",
+      "kind": "value",
+      "value": [1, 0, 0]
+    },
+    {
+      "key": "reinserted.listed",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "reinserted.sameIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "saved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "saved.listed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "saved.sameIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50e0f9e8b882826888fd7fa599ce27058113e36f6aa4fdecd1e093e03f1b87f7"
+}

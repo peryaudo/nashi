@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftData/Store/unique_replacement_nil_to_one",
+  "records": [
+    {
+      "key": "heldParent",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "heldNil",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "heldMembers",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "storedParent",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "storedIdentity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedMembers",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adaadff37cb54e09cfb33c8b8943b4d5351b2cf3893c970da7de8994522028c3"
+}

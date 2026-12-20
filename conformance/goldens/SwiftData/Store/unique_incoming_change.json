@@ -1,0 +1,93 @@
+{
+  "probe": "SwiftData/Store/unique_incoming_change",
+  "records": [
+    {
+      "key": "replacementSaved.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "replacementSaved.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replacementSaved.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "replacementSaved.labels",
+      "kind": "value",
+      "value": ["replacement", "replacement"]
+    },
+    {
+      "key": "replacementSaved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "mutation.changes",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "mutation.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "mutation.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "mutation.labels",
+      "kind": "value",
+      "value": ["replacement", "later"]
+    },
+    {
+      "key": "mutation.arrays",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "saved.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "saved.labels",
+      "kind": "value",
+      "value": ["replacement", "later"]
+    },
+    {
+      "key": "saved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["replacement"]
+    },
+    {
+      "key": "storedIdentity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1af2dcdccd603742949a34f50e1ab61cfd23798f0e8508db02e65edcb6deb43"
+}

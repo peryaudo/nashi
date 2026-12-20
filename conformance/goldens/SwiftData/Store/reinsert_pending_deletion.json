@@ -1,0 +1,108 @@
+{
+  "probe": "SwiftData/Store/reinsert_pending_deletion",
+  "records": [
+    {
+      "key": "deleted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.changes",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deleted.arrays",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "deleted.listed",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "deleted.sameIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reinserted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reinserted.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reinserted.changes",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "reinserted.arrays",
+      "kind": "value",
+      "value": [1, 0, 1]
+    },
+    {
+      "key": "reinserted.listed",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "reinserted.sameIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved.changes",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "saved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "saved.listed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "saved.sameIdentifier",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a56fe8dd65bad49c040e3b7be5438acfa12e510a3e383bf3498580252ac4981"
+}

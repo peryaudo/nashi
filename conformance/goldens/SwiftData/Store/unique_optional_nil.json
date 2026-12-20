@@ -1,0 +1,26 @@
+{
+  "probe": "SwiftData/Store/unique_optional_nil",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "nilCodes",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25c3d4b22134cfe120000be80e15f043961fc47586c4234e6714982ccb82e4f7"
+}

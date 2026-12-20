@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftData/Store/unique_incoming_delete",
+  "records": [
+    {
+      "key": "replacementSaved.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "replacementSaved.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replacementSaved.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "replacementSaved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "deletion.changes",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "deletion.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deletion.deleted",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "deletion.arrays",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "saved.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "saved.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "saved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["replacement"]
+    },
+    {
+      "key": "storedIdentity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "570db8fae003270c518bcb1929c09d43565d7eda1ce85f04c11b8d26ca206aa0"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/unique_replacement_nil_attribute",
+  "records": [
+    {
+      "key": "heldNotes",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "storedNotes",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "storedIdentity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70200cf0a2dbe86a0f009e237bbbab3df05e7133b2d70baafa5add9f404fd141"
+}

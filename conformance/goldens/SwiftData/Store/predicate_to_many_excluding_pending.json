@@ -1,0 +1,90 @@
+{
+  "probe": "SwiftData/Store/predicate_to_many_excluding_pending",
+  "records": [
+    {
+      "key": "before.scores",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "before.changed",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "true.codes",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "true.relatedValues",
+      "kind": "value",
+      "value": [
+        [1]
+      ]
+    },
+    {
+      "key": "true.parentIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    },
+    {
+      "key": "true.childIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    },
+    {
+      "key": "true.after.scores",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "true.after.changed",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "false.codes",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "false.relatedValues",
+      "kind": "value",
+      "value": [
+        [1]
+      ]
+    },
+    {
+      "key": "false.parentIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    },
+    {
+      "key": "false.childIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    },
+    {
+      "key": "false.after.scores",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "false.after.changed",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc3d5b8a76b33eceafe1b58e77c00207b2199efd8bed3468db2a5bf4a962d45c"
+}

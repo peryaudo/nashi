@@ -1,0 +1,116 @@
+{
+  "probe": "SwiftData/Store/relationship_optional_many_nil",
+  "records": [
+    {
+      "key": "beforeNil.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeNil.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "beforeEmpty.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeEmpty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "insertedNil.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "insertedNil.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "insertedEmpty.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "insertedEmpty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "savedNil.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "savedNil.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "savedEmpty.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "savedEmpty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "refetched.empty.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refetched.empty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "refetched.nil.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refetched.nil.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    },
+    {
+      "key": "reader.empty.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reader.empty.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "reader.nil.nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reader.nil.count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8378728a49ec609f2dbdb8c308fb44025875303ef60458c00e0772f4fb23c458"
+}
