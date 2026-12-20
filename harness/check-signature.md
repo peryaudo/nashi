@@ -74,6 +74,11 @@ earlier failure line in order, then one line starting with
 cut stays whole at the start of the tail. A fragment of ordinary output
 continues on the marker line. The reader ignores that line, even for
 lints. Output within the limit has no marker.
+The live app-scenario command retains its complete diagnostic instead.
+The scenario runner shortens the Xcode output before adding the app state,
+unmatched requests, standard error, crash reports and failed-wait snapshot.
+Those records remain intact even when their combined length exceeds the
+ordinary tail limit. The same redaction and indentation rules apply.
 
 Both judges indent command output beginning with `$ ` or `make check:`
 by one space so nested command traces stay inside their block. A line

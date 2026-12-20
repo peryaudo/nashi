@@ -3,6 +3,7 @@
 import re
 
 CUT = "make check: ... earlier output omitted ..."
+APP_SCENARIO_LIVE = "python3 harness/tests/test_oracle_app_scenario.py --live"
 PRELAND_REPORT = "preland-lints: report version 2"
 PRELAND_COMPLETE = "preland-lints: complete"
 AREA = r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*"
@@ -139,6 +140,10 @@ def failed_output(command, text, held):
         # Normalize the transcript before redaction or truncation splits it.
         text = "\n".join(without_unittest_chatter(text.split("\n")))
     text = public_output(command, text, held).rstrip("\n")
+    # The scenario runner has already shortened the Xcode output. Its
+    # preceding app diagnostics may be longer than the ordinary tail limit.
+    if command == APP_SCENARIO_LIVE:
+        return text
     cut = len(text) - 20000
     if cut <= 0:
         return text

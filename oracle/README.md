@@ -399,7 +399,9 @@ The diagnostic records scene activation states and whether a key window
 exists, then lists the snapshot's views in tree order with class, frame,
 hidden flag, alpha and recorded text. If no key window exists, the failure
 capture uses an available scene window. If no window can be captured,
-the diagnostic states that explicitly.
+the diagnostic states that explicitly. Only the Xcode output is shortened.
+The live judge prints the decoded failure diagnostic in full, and
+`tools/check` retains it using the rules in `harness/check-signature.md`.
 No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live`; the ordinary
 test mode checks the fixture and scenario format without a Mac.

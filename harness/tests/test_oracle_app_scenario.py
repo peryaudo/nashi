@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Scenario format and live contract (oracle/README.md)."""
 import json
+import io
+from contextlib import redirect_stdout
 import plistlib
 from pathlib import Path
 import subprocess
@@ -14,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
 import app_scenario
 import app_tree
+sys.path.insert(0, str(ROOT / "harness"))
+from check_details import APP_SCENARIO_LIVE, failed_output
 
 
 class ScenarioTests(unittest.TestCase):
@@ -132,11 +136,46 @@ class ScenarioTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app_scenario.failed_wait_snapshot(exchange)
 
-    def test_failed_live_result_excerpt_preserves_both_ends(self):
-        short = "App state: launch: runningForeground"
-        self.assertEqual(failure_excerpt(short), short)
-        long = short + "\n" + "x" * 20000 + "\nServed fixtures: []"
-        self.assertEqual(failure_excerpt(long), long[:4000] + "\n[...]\n" + long[-14000:])
+    def test_failed_live_result_preserves_full_diagnostic_head(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            exchange = root / "exchange"
+            exchange.mkdir()
+            (exchange / "app-state.txt").write_text("launch: runningForeground (4)\n")
+            (exchange / "app-stderr.txt").write_text("App loading countries\n" * 250)
+            (exchange / "failed-wait.txt").write_text("0")
+            (exchange / "scene-state.txt").write_text("Scene states: foregroundActive")
+            request = {"method": "GET", "url": "https://example.invalid/missing"}
+            (exchange / "unmatched-a.json").write_text(json.dumps(request))
+            labels = [{"class": "UILabel", "frame": [10, index * 40, 300, 40],
+                       "alpha": 1, "isHidden": False, "children": [],
+                       "text": {"string": "Country row %d" % index}} for index in range(80)]
+            window = {"class": "UIWindow", "frame": [0, 0, 390, 844], "alpha": 1,
+                      "isHidden": False, "children": labels}
+            tree = {"schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
+                    "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": window}]}
+            (exchange / "tree-0.json").write_text(json.dumps(tree))
+            xcode = "Earlier Xcode build output\n" + ("Xcode log " + "x" * 89 + "\n") * 160
+            with patch.object(app_scenario.run, "tool", return_value=(1, xcode, "")):
+                with self.assertRaises(app_scenario.run.Stop) as failure:
+                    app_scenario.command(["xcodebuild"])
+            message = failure.exception.message
+            self.assertIn("[...]", message)
+            self.assertNotIn("Earlier Xcode build output", message)
+            self.assertEqual(len(message.split("[...]\n", 1)[1]), 15999)
+            diagnostic = app_scenario.failure_diagnostics(exchange, set(), "Example", message)
+            self.assertGreater(len(diagnostic), 20000)
+            self.assertIn('text="Country row 79"', diagnostic)
+            raw = json.dumps({"ok": False, "exit": 3, "error": diagnostic})
+            capture = io.StringIO()
+            with patch(__name__ + ".ROOT", root), patch.object(subprocess, "run", side_effect=[
+                    subprocess.CompletedProcess([], 0),
+                    subprocess.CompletedProcess([], 3, raw, "")]), redirect_stdout(capture):
+                self.assertEqual(live(), 3)
+            self.assertEqual((root / ".build/oracle-app-scenario-live-failure.txt").read_text(), raw)
+            printed = capture.getvalue()
+            self.assertTrue(printed.startswith(diagnostic + "\n"))
+            self.assertEqual(failed_output(APP_SCENARIO_LIVE, printed, None), printed.rstrip("\n"))
 
     def test_build_uses_probe_kit_deployment_and_work_directory_caches(self):
         pin = {"runtime": {"version": "26.2"}, "locale": "en_US", "timezone": "UTC"}
@@ -213,14 +252,6 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual(project_file.read_bytes(), original)
 
 
-def failure_excerpt(text):
-    # tools/check retains the final 20,000 characters of the command output.
-    # Keep its copy of the state and the final Xcode diagnostic within that limit.
-    if len(text) <= 18000:
-        return text
-    return text[:4000] + "\n[...]\n" + text[-14000:]
-
-
 def live():
     diagnostic = ROOT / ".build/oracle-app-scenario-live-failure.txt"
     diagnostic.unlink(missing_ok=True)
@@ -234,8 +265,17 @@ def live():
         output = done.stdout + done.stderr
         diagnostic.parent.mkdir(parents=True, exist_ok=True)
         diagnostic.write_text(output, encoding="utf-8")
+        try:
+            result = json.loads(done.stdout)
+            if not isinstance(result, dict) or result.get("ok") is not False or not isinstance(result.get("error"), str):
+                raise ValueError("missing failure diagnostic")
+            print(result["error"])
+            if done.stderr:
+                print(done.stderr)
+        except ValueError as error:
+            print("Invalid oracle app-scenario failure response: " + str(error))
+            print(output)
         print("Complete oracle app-scenario failure: " + str(diagnostic))
-        print(failure_excerpt(output))
         return done.returncode
     result = json.loads(done.stdout)
     test = unittest.TestCase()
