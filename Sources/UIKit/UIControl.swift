@@ -10,7 +10,13 @@ internal import NashiRuntime
 @objc(UIControl)
 open class UIControl: UIView {
     // TextInput: default and assignment recorded by the control_enabled probes.
-    open var isEnabled: Bool = true
+    open var isEnabled: Bool = true {
+        didSet {
+            if oldValue != isEnabled { enabledDidChange() }
+        }
+    }
+    internal func enabledDidChange() {}
+    internal override var preliminaryFocusEligibilityChecks: Int { self is UIKeyInput ? 4 : 0 }
 
     public override init(frame: CGRect) { super.init(frame: frame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIControl.init(coder:)") }

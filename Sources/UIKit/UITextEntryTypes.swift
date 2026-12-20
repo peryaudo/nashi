@@ -151,7 +151,12 @@ open class UITextField: UIControl, UIKeyInput {
     private var cursor = 0
 
     private func singleLine(_ text: String) -> String {
-        String(text.map { $0.isNewline ? " " : $0 })
+        String(text.map { character in
+            switch character {
+            case "\r", "\n", "\r\n": return " "
+            default: return character
+            }
+        })
     }
     open var text: String? {
         get { storedText }
@@ -164,6 +169,15 @@ open class UITextField: UIControl, UIKeyInput {
         isEnabled && (delegate?.textFieldShouldBeginEditing?(self) ?? true)
     }
     internal override var additionalFocusEligibilityChecks: Int { 0 }
+    internal override var preliminaryFocusEligibilityChecks: Int { 0 }
+    internal override var permitsFocusResignation: Bool {
+        delegate?.textFieldShouldEndEditing?(self) ?? true
+    }
+    internal override func enabledDidChange() {
+        if !isEnabled, isFirstResponder, canResignFirstResponder, isFirstResponder {
+            _ = resignFirstResponder()
+        }
+    }
     internal override func didAcquireFocus() {
         cursor = storedText.count
     }

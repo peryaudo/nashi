@@ -69,8 +69,8 @@ a vertical axis (from iOS 27) they say nothing about the pinned iOS 26.2.
   `UIKit/UINavigationControllerDelegate` with `membersTranscribed` false.
 - `UILabel` is declared with `text`, `font` and its two initializers, with entries under `UIKit/UILabel` and `membersTranscribed` false.
   No public API says what text the bar shows or where. A probe can find the label among the bar's subviews by a
-  cast to `UILabel` and read both. Both initializers trap on the target, so that an app's own label fails loudly instead of
-  staying blank; the bar makes its label through an internal initializer.
+  cast to `UILabel` and read both. The bar makes its label through an internal initializer. TextInput R1 also supports
+  constructing the label with `init(frame:)`; the coder initializer still traps and label drawing is a gap.
 
 - Seven types that members of the bar and the item name are declared without behavior: see "Types declared for the members that name them".
 
@@ -355,7 +355,7 @@ The public behavioral probes cover N1–N37: enum domains, item defaults and rou
 stack replacement and lifecycle callbacks, modal visibility, standalone bar operations, detached and window geometry, scroll insets,
 label text and visibility, hit relations and snapshots. The calls in N37 have separate probes because a rejected call could end the process.
 Animation probes record the state at return and after a bounded run-loop interval. The label observations use the bar's own labels;
-the standalone label initializers remain outside the implemented behavior as stated in the gaps file.
+the standalone frame initializer is covered for responder behavior by TextInput R1, and the coder initializer remains outside the implemented behavior.
 
 The back-title source is also observed before and after replacing the controller below an unchanged top controller
 (D14, D23, N15 and N30). The public probe `back_title_after_replacement` records the identity and explicit title of the

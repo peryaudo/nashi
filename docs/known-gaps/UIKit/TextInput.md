@@ -7,7 +7,8 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 - The editing state of `UITextField`: `isEditing`, the delegate's begin/end/should-change/return/clear messages, the
   `.editingDidBegin`, `.editingChanged`, `.editingDidEnd` and `.editingDidEndOnExit` control events, and
-  `UITextField.textDidBeginEditingNotification` and its siblings. The delegate is consulted for acquisition eligibility.
+  `UITextField.textDidBeginEditingNotification` and its siblings. The delegate's should-begin and should-end decisions
+  are consulted for acquisition and resignation respectively.
 - Focus by tapping a field (memo D12, U12): the target delivers no touch to a field's control tracking.
 - `attributedText`, `placeholder`, `font`, `textColor`, `textAlignment`, `clearButtonMode`, `clearsOnBeginEditing` and the
   overlay views are not declared.
@@ -35,7 +36,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## Not established
 
-The memo's per-rule "Unspecified" items and its Not probed section record the remaining focus, control eligibility,
-line-break and insertion-point cases.
+The memo's Not probed section records the remaining focus and cursor cases. U10 and U12 remain outside the rules.
 
-All 24 public TextInput probes and all 213 public TouchEvents probes pass on the target.
+`make conform FILTER=UIKit/TextInput` reported 49/49 public probes passing, and
+`make conform FILTER=UIKit/TouchEvents` reported 213/213 public probes passing.

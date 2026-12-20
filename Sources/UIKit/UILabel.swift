@@ -6,11 +6,11 @@ import Foundation
 import CoreGraphics
 internal import NashiRuntime
 
-/// Only what the title of a navigation bar needs.
+/// Text and font storage, and the inherited view hierarchy and responder behavior.
 @MainActor
 @objc(UILabel)
 open class UILabel: UIView {
-    public override init(frame: CGRect) { nashiUnimplemented("UILabel.init(frame:)") }
+    public override init(frame: CGRect) { super.init(frame: frame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
     internal init(navigationFrame: CGRect) { super.init(frame: navigationFrame) }
     open var text: String?

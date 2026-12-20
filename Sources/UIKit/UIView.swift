@@ -34,21 +34,24 @@ open class UIResponder: NSObject {
     private var focusWindow: UIWindow? {
         if let window = self as? UIWindow { return window }
         if let view = self as? UIView { return view.window }
-        if let controller = self as? UIViewController { return controller.viewIfLoaded?.window }
         return nil
     }
-    internal var focusEligibility: Bool { /* TextInput D3, O2: responders are ineligible by default. */ false }
+    internal var focusEligibility: Bool { /* TextInput R1. */ false }
     open var canBecomeFirstResponder: Bool { focusEligibility }
     open var canResignFirstResponder: Bool { /* TextInput D4, O2: default resignation is permitted. */ true }
     open var isFirstResponder: Bool { focusOwner?.focusedResponder === self }
-    // TextInput U1 and U11: custom responders recheck eligibility, while a field
-    // consults its editing delegate once per acquisition.
-    internal var additionalFocusEligibilityChecks: Int { 4 }
+    // TextInput R4: key-input views recheck eligibility during acquisition.
+    internal var preliminaryFocusEligibilityChecks: Int { 0 }
+    internal var additionalFocusEligibilityChecks: Int { self is UIKeyInput ? 4 : 0 }
+    internal var permitsFocusResignation: Bool { true }
     internal func didAcquireFocus() {}
     open func becomeFirstResponder() -> Bool {
         if isFirstResponder { return true }
         guard let window = focusWindow, !window.isHidden,
               canBecomeFirstResponder, focusWindow === window else { return false }
+        for _ in 0..<preliminaryFocusEligibilityChecks {
+            guard canBecomeFirstResponder, focusWindow === window else { return false }
+        }
         if isFirstResponder { return true }
         if let previous = window.focusedResponder, previous.focusWindow === window {
             guard previous.resignFirstResponder(), focusWindow === window else { return false }
@@ -56,7 +59,8 @@ open class UIResponder: NSObject {
         for _ in 0..<additionalFocusEligibilityChecks {
             guard canBecomeFirstResponder, focusWindow === window else { return false }
         }
-        guard window.focusedResponder == nil || window.focusedResponder === self ||
+        guard !window.isHidden,
+              window.focusedResponder == nil || window.focusedResponder === self ||
               window.focusedResponder?.focusWindow !== window else { return false }
         window.focusedResponder = self
         focusOwner = window
@@ -65,7 +69,8 @@ open class UIResponder: NSObject {
     }
     open func resignFirstResponder() -> Bool {
         guard let window = focusOwner, window.focusedResponder === self,
-              canResignFirstResponder, window.focusedResponder === self else { return false }
+              canResignFirstResponder, window.focusedResponder === self,
+              permitsFocusResignation, window.focusedResponder === self else { return false }
         window.focusedResponder = nil
         focusOwner = nil
         return true
@@ -286,7 +291,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         if let newWindow {
             moveFocus(to: newWindow)
-            owningController?.moveFocus(to: newWindow)
         }
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
@@ -510,7 +514,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     private func relinquishFocusForRemoval() {
         if let responder = window?.focusedResponder,
-           let focusedView = (responder as? UIView) ?? (responder as? UIViewController)?.viewIfLoaded,
+           let focusedView = responder as? UIView,
            focusedView.isDescendant(of: self) {
             if !responder.resignFirstResponder(), responder.isFirstResponder {
                 _ = responder.resignFirstResponder()

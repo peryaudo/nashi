@@ -76,8 +76,9 @@ probe, and have their entries under an area of their own name (`UIKit/UIBarMetri
 
 ## The label
 
-`UILabel` is there for the title of the bar only. Its entry is under `UIKit/UILabel` with `membersTranscribed` false; `text` and `font` are the
-members declared. `init(frame:)` and `init(coder:)` trap, so an app cannot make one. No backlog item owns the class on 2026-12-20.
+`UILabel` supports the title of the bar and inherited responder behavior (TextInput R1). Its entry is under `UIKit/UILabel` with
+`membersTranscribed` false; `text` and `font` are the members declared. `init(frame:)` constructs the view, while `init(coder:)`
+traps. Text drawing and the remaining label-specific behavior are gaps.
 
 ## Structural snapshots
 

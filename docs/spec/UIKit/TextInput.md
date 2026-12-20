@@ -110,8 +110,8 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
   custom view that was first responder and has already resigned).
 - Evidence: TouchEvents `focus_default_responder`, `focus_resignation`, `focus_text_field`, `focus_refusal`; TextInput
   `focus_field_eligibility`.
-- Unspecified: confirm with a probe — the base `canBecomeFirstResponder` of a plain `UIControl`, a `UILabel` and a
-  `UIImageView` (each `true` or `false`); `resignFirstResponder()` on a never-focused field (`true` or `false`).
+- `focus_plain_kinds` confirms false eligibility, true resignation eligibility and no focus for plain responder,
+  control, label and image view. `focus_never_focused_field` confirms resignation returns false attached or detached.
 
 ### R2 Where acquisition can succeed
 
@@ -124,8 +124,8 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
 - A detached field stays eligible (R1) but is not focused.
 - Evidence: TouchEvents `focus_detached`, `focus_acquisition`, `focus_text_field`; TextInput `focus_window_visibility`,
   `focus_hidden_view`, `focus_non_view_responder`, `focus_field_eligibility`.
-- Unspecified: confirm with a probe — acquisition by a view whose ancestor (not itself) is hidden; by a view with
-  `alpha == 0`; by a field with no window (answer and `isFirstResponder`, expected by the rule `false`/`false`).
+- `focus_hidden_ancestor` and `focus_zero_alpha` confirm successful acquisition and focus in both cases.
+  `focus_detached_field_acquisition` confirms eligibility true, acquisition and focus false.
 
 ### R3 One first responder per window, and repeat acquisition
 
@@ -135,7 +135,8 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
   focused, and its `canBecomeFirstResponder`, `canResignFirstResponder` and `resignFirstResponder()` are not called — even
   when its eligibility has become `false` meanwhile. For a field, its delegate's begin-editing method is not called either.
 - Evidence: TouchEvents `focus_acquisition`; TextInput `focus_across_windows`, `focus_repeat_queries`,
-  `focus_field_delegate_queries`, `focus_field_override_queries`.
+  `focus_field_delegate_queries`, `focus_field_override_queries`, `focus_repeated_field_delegate_refusal`,
+  `focus_independent_mixed_windows`.
 
 ### R4 Transfer within a window: order and refusal
 
@@ -143,24 +144,25 @@ When a candidate asks while another responder of the same window is first respon
 
 1. The candidate's `canBecomeFirstResponder` is read first. If `false`, the call answers `false` and the incumbent is not
    asked at all (no `resignFirstResponder()`, no `canResignFirstResponder` read); the incumbent stays focused.
-2. Otherwise the incumbent's `resignFirstResponder()` is called once; the base implementation reads its
+2. Otherwise eligibility checks specific to the candidate kind may precede the incumbent's `resignFirstResponder()`.
+   That method is called once; the base implementation reads its
    `canResignFirstResponder` once. If the incumbent refuses, the candidate's call answers `false`, the incumbent stays
-   focused, and the candidate's eligibility is not read again.
+   focused, and the candidate's eligibility is not read again after the refusal.
 3. If the incumbent gives way, it is no longer focused and the candidate is; the call answers `true`.
 
 - The base `resignFirstResponder()` on the first responder answers what `canResignFirstResponder` answers: `true` gives
   the role up, `false` keeps it.
-- Reads of the candidate's `canBecomeFirstResponder` during one call: for a custom view, 1 when the candidate refuses
+- Reads of the candidate's `canBecomeFirstResponder` during one call: for a non-control custom view, 1 when the candidate refuses
   or the incumbent refuses, and 5 when the acquisition succeeds (with or without an incumbent). For a field subclass
   whose override returns `super.canBecomeFirstResponder`, 1 for a successful acquisition and 1 for a refused one, with one
   delegate begin-editing call each time. A direct read of a field's `canBecomeFirstResponder` makes one delegate call.
 - Evidence: TouchEvents `focus_transfer`, `focus_transfer_blocked`, `focus_transfer_candidate_refuses`,
   `focus_resignation_refused`; TextInput `focus_transfer_queries`, `focus_field_delegate_queries`,
   `focus_field_override_queries`.
-- Unspecified: confirm with a probe — the read count for a successful acquisition by a `UIView` subclass that overrides
-  `canBecomeFirstResponder` but does not adopt `UIKeyInput` (5, 1 or other), and by a `UIControl` subclass that does
-  (same question); whether these reads happen before or after the incumbent's `resignFirstResponder()` (log order);
-  transfer from a field incumbent to a custom view and back (calls of the field delegate's should-end-editing method).
+- `focus_plain_candidate_order` records one eligibility read before resignation for a non-key-input view.
+  `focus_control_candidate_order` records five before resignation and four after for a key-input control.
+  `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
+  permission transferring it, and one should-begin-editing call on transfer back.
 
 ### R5 Field eligibility
 
@@ -171,9 +173,10 @@ When a candidate asks while another responder of the same window is first respon
 - `UIControl.isEnabled` starts `true` on `UIControl(frame:)` and reads back what was last assigned.
 - Evidence: TextInput `focus_field_eligibility`, `focus_field_delegate_queries`, `control_enabled_default`,
   `control_enabled_assignment`.
-- Unspecified: confirm with a probe — whether a disabled field's delegate is still asked (delegate call count 0 or 1);
-  whether a detached field asks its delegate when `canBecomeFirstResponder` is read; disabling a focused field
-  (`isFirstResponder` afterwards, resignation calls made).
+- `focus_disabled_delegate_queries` records no begin query on either eligibility or acquisition while disabled.
+  `focus_detached_delegate_queries` records one begin query per eligibility read, with the delegate's answer returned.
+  `focus_disable_incumbent` records loss of focus upon disabling a focused field, with one resignation eligibility
+  read, a resignation call, and another resignation eligibility read in that order.
 
 ### R6 Leaving a window, and moving between windows
 
@@ -192,16 +195,15 @@ When a candidate asks while another responder of the same window is first respon
 - Evidence: TouchEvents `focus_remove_from_window`, `focus_remove_ancestor`, `focus_text_field`; TextInput
   `focus_removal_callback_order`, `focus_after_refusing_removal`, `focus_move_between_windows`,
   `focus_move_to_occupied_window`.
-- Unspecified: confirm with a probe — the call order for a view that gives way on removal (resign before or after
-  `willMove(toWindow:)`); hiding the window of the first responder (`isFirstResponder` afterwards and calls made);
-  removing a focused view from one superview to another in the same window (calls made, focus kept); removing a focused
-  field (expected by the rule: one resignation, unfocused).
+- `focus_removal_willing_order` and `focus_remove_field_order` record resignation, willingness read, window detach,
+  then no focus. `focus_hide_incumbent_window` and `focus_move_same_window` record retained focus and no calls.
 
 ### R7 Nil-target actions reach the first responder
 
 - With a focused view, a nil-target `sendAction` whose selector the focused view implements answers `true` and calls it
   once; a selector only the sender's parent implements answers `false` with no call. Focus is unchanged.
-- Evidence: TouchEvents `application_send_nil_target_focused` (TouchEvents memo, Q11).
+- Evidence: TouchEvents `application_send_nil_target_focused` (TouchEvents memo, Q11), TextInput
+  `focus_action_field_receiver`, `focus_action_field_sender_parent`.
 
 ### R8 Field text storage
 
@@ -211,8 +213,9 @@ When a candidate asks while another responder of the same window is first respon
   space (U+0020); other characters are kept as given.
 - Evidence: TouchEvents `key_input_nil_text`, `key_input_insert`, `key_input_empty_delete`; TextInput
   `key_input_line_breaks`, `key_input_insertion_position`.
-- Unspecified: confirm with a probe — a CR LF pair, U+2028, U+2029, U+0085, U+000B and U+000C each, assigned and inserted
-  (scalars of `text`: one space, two spaces, or kept); a tab (kept or replaced).
+- `key_input_separator_scalars` confirms both assignment and insertion replace CR LF with one space and preserve
+  U+2028, U+2029, U+0085, U+000B, U+000C and tab. `key_input_storage_transitions` confirms the getter and `hasText`
+  across successive assignments, including normalized whitespace and nil.
 
 ### R9 Insertion and deletion through `UIKeyInput` on a field
 
@@ -231,10 +234,10 @@ When a candidate asks while another responder of the same window is first respon
 - Evidence: TouchEvents `key_input_nil_text`, `key_input_insert`, `key_input_empty_delete`, `key_input_unicode_delete`;
   TextInput `key_input_insertion_position`, `key_input_focused_field`, `key_input_cluster_deletion`,
   `key_input_assigned_before_focus`, `key_input_assigned_during_focus`.
-- Unspecified: confirm with a probe — on an unfocused field after `text = "ab"`, `deleteBackward()` (text stays `"ab"`
-  or becomes `"a"`) and two insertions `"c"`, `"d"` (`"cdab"` or `"dcab"`); after the field resigns, where the point is
-  (insert into `"ab"` gives `"abX"` or `"Xab"`); an insertion whose first scalar joins the cluster before the point
-  (`"e"` then insert U+0301: one cluster deleted or two).
+- `key_input_unfocused_cursor` confirms deletion at the start leaves text unchanged and two insertions advance the
+  point. `key_input_cursor_after_resignation` confirms insertion at the former end after resignation.
+  `key_input_joining_scalar` confirms an inserted combining accent joins the preceding cluster, deleted together;
+  `key_input_zwj_empty_insert` confirms empty insertion preserves text and deletion removes a whole ZWJ cluster.
 
 ## Unspecified (outside the rules)
 
@@ -246,6 +249,13 @@ When a candidate asks while another responder of the same window is first respon
 
 - A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder
   reentrantly: record the call log, the answers and both responders' `isFirstResponder`.
+- A key-input control acquiring without an incumbent or with an unwilling incumbent: record eligibility reads and
+  resignation order. For a key-input non-control view, record the order of reads in successful transfer.
+- Read a field's `canResignFirstResponder` with an unwilling end-editing delegate, then disable the focused field;
+  record delegate queries, resignation eligibility reads, resignation calls and remaining focus.
+- Attempt acquisition by an eligible view controller of an attached view; record acquisition and focus.
+- Insert a scalar at the start of unfocused text whose first cluster can join the new scalar (for example, a leading
+  combining mark), then insert or delete again; record text scalars and whether deletion removes the joined cluster.
 - Typing through the system or a hardware keyboard into a focused field (only via the XCUITest route of
   `harness/tests/minimal_scenario.py`, see the TouchEvents memo): log each `insertText(_:)` argument per typed key.
 - `attributedText` after `text` is set (D11), and the field's display of the text.
@@ -256,9 +266,9 @@ When a candidate asks while another responder of the same window is first respon
 The member and type compile probes in TouchEvents and KeyboardNotifications stay the compile probes that
 `api-docs/UIKit.json` names; TextInput adds compile probes for subclass overrides of the five responder members, for the
 inherited frame initializer of the field, and for `UIControl.isEnabled`. The public behavior probes listed in each rule's
-evidence line cover R1–R9; each "Unspecified" item under a rule is a case a further probe should vary.
+evidence line cover R1–R9.
 
-Further public cases awaiting oracle observation:
+Further public cases with oracle goldens:
 
 | Rule | Public cases |
 |---|---|
