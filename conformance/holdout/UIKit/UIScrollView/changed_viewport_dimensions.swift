@@ -11,5 +11,5 @@ func probe_UIKit_UIScrollView_changed_viewport_dimensions(_ r: Recorder) {
     v.contentSize = CGSize(width: 300, height: 400)
     v.contentOffset = CGPoint(x: 60, y: 70)
     v.frame.size = CGSize(width: 160, height: 130)
-    r.record("offset", v.contentOffset, as: .geometry)
+    r.record("offset", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
 }

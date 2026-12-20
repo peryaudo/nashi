@@ -10,6 +10,6 @@ func probe_UIKit_UIScrollView_size_storage(_ r: Recorder) {
     let v = UIScrollView(frame: CGRect(x: 30, y: 40, width: 100, height: 80))
     v.contentSize = CGSize(width: 300, height: 400)
     v.contentSize = CGSize(width: 140, height: 260)
-    r.record("size", v.contentSize, as: .geometry)
-    r.record("frame", v.frame, as: .geometry)
+    r.record("size", [v.contentSize.width, v.contentSize.height].map(Double.init), as: .geometry)
+    r.record("frame", [v.frame.origin.x, v.frame.origin.y, v.frame.size.width, v.frame.size.height].map(Double.init), as: .geometry)
 }

@@ -9,5 +9,5 @@ import ProbeKit
 func probe_UIKit_UIScrollView_offset_property_empty(_ r: Recorder) {
     let v = UIScrollView(frame: CGRect(x: 30, y: 40, width: 100, height: 80))
     v.contentOffset = CGPoint(x: 40, y: 50)
-    r.record("offset", v.contentOffset, as: .geometry)
+    r.record("offset", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
 }

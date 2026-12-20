@@ -17,7 +17,8 @@ func probe_UIKit_UIScrollView_direct_destination_geometry(_ r: Recorder) {
     let child = UIView(frame: CGRect(x: 50, y: 70, width: 25, height: 30))
     v.addSubview(child)
     v.setContentOffset(CGPoint(x: 12, y: 85), animated: false)
-    r.record("offset", v.contentOffset, as: .geometry)
-    r.record("bounds", v.bounds.origin, as: .geometry)
-    r.record("converted", child.convert(child.bounds, to: window), as: .geometry)
+    r.record("offset", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
+    r.record("bounds", [v.bounds.origin.x, v.bounds.origin.y].map(Double.init), as: .geometry)
+    let converted = child.convert(child.bounds, to: window)
+    r.record("converted", [converted.origin.x, converted.origin.y, converted.size.width, converted.size.height].map(Double.init), as: .geometry)
 }

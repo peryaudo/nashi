@@ -14,6 +14,7 @@ func probe_UIKit_UIScrollView_child_rectangle_translation(_ r: Recorder) {
     let child = UIView(frame: CGRect(x: 50, y: 70, width: 25, height: 30))
     v.addSubview(child)
     v.contentOffset = CGPoint(x: 42, y: 17)
-    r.record("childFrame", child.frame, as: .geometry)
-    r.record("converted", child.convert(child.bounds, to: parent), as: .geometry)
+    r.record("childFrame", [child.frame.origin.x, child.frame.origin.y, child.frame.size.width, child.frame.size.height].map(Double.init), as: .geometry)
+    let converted = child.convert(child.bounds, to: parent)
+    r.record("converted", [converted.origin.x, converted.origin.y, converted.size.width, converted.size.height].map(Double.init), as: .geometry)
 }

@@ -261,7 +261,24 @@ remain separate.
 
 ## Not probed
 
-- Indicator geometry for intermediate viewport sizes, single-axis scrolling, offsets beyond the content, and nonzero insets. The snapshots establish the presence of indicator subtrees and their geometry in the recorded cases, but do not determine their general layout rule.
-- Fractional offsets surrounding a half-pixel boundary, including negative offsets and direct bounds origin changes, to determine alignment and tie behavior.
 - Size and frame changes with existing negative or beyond-end offsets, where the content grows rather than shrinks.
 - Changes to adjusted insets with an existing nonzero offset on window entry or subsequent window visibility changes.
+
+## Follow-up observations requested
+
+- S23: `snapshot_indicator_*` varies the viewport and content dimensions, overflow axes,
+  content insets, and offsets at and outside both ends. These snapshots record the complete
+  structure using the same API as the original snapshots. The general layout rule awaits
+  these oracle answers.
+- S7: `offset_half_pixel_property`, `offset_half_pixel_method` and `offset_half_pixel_bounds`
+  record input, resulting offset and bounds origin as bits, for positive and negative
+  positions just below, at and just above half-pixel boundaries at the screen's scale.
+  They distinguish rounding direction, ties and whether the three setters share the rule.
+- S22: The oracle golden for `edge_insets_description` records both `UIEdgeInsets(top: 10.0,
+  left: 20.0, bottom: 30.0, right: 40.0)` and the reflective spelling with `__C.` prefixed.
+  Reflection is part of this probe's explicitly observed public behavior. The exception for
+  differing Objective-C class names does not apply to this value type. The original probe
+  retains both strings and requires the oracle spelling on the target.
+- Geometry records use scalar component arrays in the same order as the original ProbeKit
+  conversions, retaining `.geometry` comparison and every recorded key. This applies to
+  the public and holdout probes that formerly handed the recorder a geometry value directly.

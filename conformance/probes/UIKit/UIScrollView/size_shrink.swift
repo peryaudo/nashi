@@ -11,7 +11,7 @@ func probe_UIKit_UIScrollView_size_shrink(_ r: Recorder) {
     v.contentSize = CGSize(width: 300, height: 400)
     v.contentOffset = CGPoint(x: 180, y: 250)
     v.contentSize = CGSize(width: 120, height: 100)
-    r.record("afterShrink", v.contentOffset, as: .geometry)
+    r.record("afterShrink", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
     v.frame.size = CGSize(width: 200, height: 200)
-    r.record("afterGrow", v.contentOffset, as: .geometry)
+    r.record("afterGrow", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
 }

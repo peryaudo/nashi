@@ -18,7 +18,8 @@ func probe_UIKit_UIScrollView_animated_final(_ r: Recorder) {
     v.addSubview(child)
     v.setContentOffset(CGPoint(x: 0, y: 120), animated: true)
     ProbeRunLoop.run(until: { v.contentOffset == CGPoint(x: 0, y: 120) }, timeout: 0.75)
-    r.record("offset", v.contentOffset, as: .geometry)
-    r.record("bounds", v.bounds.origin, as: .geometry)
-    r.record("converted", child.convert(child.bounds, to: window), as: .geometry)
+    r.record("offset", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
+    r.record("bounds", [v.bounds.origin.x, v.bounds.origin.y].map(Double.init), as: .geometry)
+    let converted = child.convert(child.bounds, to: window)
+    r.record("converted", [converted.origin.x, converted.origin.y, converted.size.width, converted.size.height].map(Double.init), as: .geometry)
 }

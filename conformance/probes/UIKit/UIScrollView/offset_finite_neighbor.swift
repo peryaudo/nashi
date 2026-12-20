@@ -9,6 +9,6 @@ func probe_UIKit_UIScrollView_offset_finite_neighbor(_ r: Recorder) {
     let v = UIScrollView(frame: CGRect(x: 30, y: 40, width: 100, height: 80))
     v.contentSize = CGSize(width: 300, height: 400)
     v.contentOffset = CGPoint(x: 0, y: 10)
-    r.record("offset", v.contentOffset, as: .geometry)
-    r.record("bounds", v.bounds, as: .geometry)
+    r.record("offset", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
+    r.record("bounds", [v.bounds.origin.x, v.bounds.origin.y, v.bounds.size.width, v.bounds.size.height].map(Double.init), as: .geometry)
 }

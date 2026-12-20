@@ -14,12 +14,12 @@ func probe_UIKit_UIScrollView_adjusted_entry_offset(_ r: Recorder) {
     window.isHidden = false
     defer { window.isHidden = true }
     window.layoutIfNeeded()
-    r.record("entry", v.contentOffset, as: .geometry)
+    r.record("entry", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
     v.contentInsetAdjustmentBehavior = .never
     v.layoutIfNeeded()
-    r.record("never", v.contentOffset, as: .geometry)
+    r.record("never", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
     v.contentInsetAdjustmentBehavior = .automatic
     v.layoutIfNeeded()
-    r.record("automatic", v.contentOffset, as: .geometry)
+    r.record("automatic", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
     r.record("safe", [v.safeAreaInsets.top, v.safeAreaInsets.left, v.safeAreaInsets.bottom, v.safeAreaInsets.right].map(Double.init), as: .geometry)
 }

@@ -11,5 +11,5 @@ func probe_UIKit_UIScrollView_bounds_resize(_ r: Recorder) {
     v.contentSize = CGSize(width: 300, height: 400)
     v.contentOffset = CGPoint(x: 20, y: 35)
     v.bounds.size = CGSize(width: 120, height: 90)
-    r.record("offset", v.contentOffset, as: .geometry)
+    r.record("offset", [v.contentOffset.x, v.contentOffset.y].map(Double.init), as: .geometry)
 }
