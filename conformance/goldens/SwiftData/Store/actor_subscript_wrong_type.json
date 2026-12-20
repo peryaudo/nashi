@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/actor_subscript_wrong_type",
+  "records": [
+    {
+      "key": "remembered",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identifierMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHeld",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ede27441a64e72b7b949dd285ca246af963b4e4668c1e153b5fc1f592b736df0"
+}

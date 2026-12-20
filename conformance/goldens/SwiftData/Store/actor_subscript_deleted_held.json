@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/actor_subscript_deleted_held",
+  "records": [
+    {
+      "key": "remembered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifierMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHeld",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "937e21ab4244542e34360fbfc2ae65075dbf89bad7db043fcb73683afd20d23f"
+}

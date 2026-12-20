@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/actor_subscript_changed_held",
+  "records": [
+    {
+      "key": "remembered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifierMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHeld",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "updated"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3a136d6529a1ae850f0cd728b129ace5e2c867feafd28ebc472e738a74f2aae"
+}
