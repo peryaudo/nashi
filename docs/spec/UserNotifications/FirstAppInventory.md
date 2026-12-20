@@ -154,9 +154,23 @@ named by no entry. Thirty-one probes are new:
   and `compile_UNNotificationPresentationOptions_rawValue`, each recording `compiles: true`.
 
 The Linux baseline run reported 0/51 PASS (51 FAIL), because the host lacks the UserNotifications
-module. All failing public probes are listed in [known gaps](../../known-gaps/UserNotifications/FirstAppInventory.md).
+module. After the declarations were added and the inventory moved to the Nashi target,
+`make conform FILTER=UserNotifications/FirstAppInventory` reported 51/51 PASS. See
+[known gaps](../../known-gaps/UserNotifications/FirstAppInventory.md).
+
+The target declares the async center calls and settings with sendable reference types so that
+the Swift 6 call sites in `compile_UNUserNotificationCenter_notificationSettings` and
+`compile_UNUserNotificationCenter_requestAuthorization_options` type-check. Those oracle witnesses
+establish the calls' compile acceptance. The actual class conformances still need separate witnesses.
+The target's optional delegate requirement for presentation uses a trapping internal Objective-C
+bridge for the Swift-defined option set. The notification delivery area must implement the
+callback's representation and conversion before it delivers notifications.
 
 ## Not probed
+
+- Whether `UNUserNotificationCenter` and `UNNotificationSettings` separately satisfy a generic
+  `T: Sendable` constraint in Swift 6. The async call witnesses above do not distinguish a sendable
+  class from an isolation annotation on the method.
 
 - Whether a class whose delegate methods take handlers without `@Sendable`, as the first app writes them,
   meets the optional requirements, and with what diagnostics: a class with the app's two signatures, built

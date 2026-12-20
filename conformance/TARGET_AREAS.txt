@@ -131,6 +131,7 @@ CoreText/LineMeasure
 Dispatch/FirstAppInventory
 
 CoreGraphics/CGImage
+UserNotifications/FirstAppInventory
 
 SwiftData/FirstAppInventory
 UIKit/FirstAppInventory
