@@ -3,16 +3,18 @@
 
 The public compile witnesses have oracle goldens. The Nashi target builds with the
 first-app SwiftUI declarations. The area's `make conform FILTER=SwiftUI/FirstAppInventory`
-run of the original 393 probes compiled in the Linux host stage and reported
-`no such module 'SwiftUI'` for every probe, 0/393 PASS (393 FAIL). The two additional
+run of the 417 probes including the follow-up inventory witnesses compiled in the Linux
+host stage and reported `no such module 'SwiftUI'` for every probe, 0/417 PASS (417 FAIL).
+The two additional
 body metatype witnesses report the same import failure individually, bringing the
-area to 395 probes awaiting target routing. The first 180 are the ownership witnesses.
+area to 419 probes awaiting target routing. The first 180 are the ownership witnesses.
 All probe IDs remain listed below, with original goldens and sources retained and
 no skips. The report records Linux compile status independently of oracle ownership evidence.
 
-A direct type-check of all 393 public sources with the built target's compiler and ProbeKit
-flags returned exit 1, with errors in the following 26 probe files. This is a compiler
-diagnostic, independent of the conformance judge.
+A direct type-check of the same 417 public sources with the built target's compiler and ProbeKit
+flags returned exit 1, with errors in 20 probe files identified in the sections below.
+Four additional Binding generic constraint witnesses await their runtime verdict.
+This is a compiler diagnostic, independent of the conformance judge.
 
 ### Missing target types and macro plugin
 
@@ -28,41 +30,30 @@ diagnostic, independent of the conformance judge.
   plugin now supports both forms in target integration tests; the public witnesses
   still await target routing.
 
-### Inventory coverage
+### Remaining inventory coverage and compiler issue
 
-The public-symbol check rejects required witnesses that are absent from the inventory.
-The affected conformances and dependent signatures await the corresponding inventory
-entries.
-
-- `compile_conformances_Binding` needs the collection and identifiable witnesses
-  (including the index, element, iterator, subscript and ID types and members).
-  A build with explicit collection witnesses also hit a target Swift compiler
-  memory lifetime verifier abort in the `Collection.formIndex(after:)` witness.
-- `compile_conformances_Edge`, `compile_conformances_Edge_Set`, and
-  `compile_conformances_SafeAreaRegions` need the raw-value witnesses and the
-  `Edge` enumeration cases or `allCases` witness.
-- `compile_conformances_ToolbarItem` needs the identifiable ID witness.
-- `compile_conformances_LocalizedStringKey`,
-  `compile_conformances_LocalizedStringKey_StringInterpolation`,
-  `compile_LocalizedStringKey_StringInterpolation_appendInterpolation_string`,
-  `compile_LocalizedStringKey_StringInterpolation_appendInterpolation_value`,
-  `compile_LocalizedStringKey_StringInterpolation_appendLiteral`, and
-  `compile_LocalizedStringKey_init__stringInterpolation` need the
-  `StringInterpolation.init(literalCapacity:interpolationCount:)` entry and the
-  `_FormatSpecifiable` constraint declaration for the generic interpolation overload.
-- `compile_ViewBuilder_buildEither_first` and `compile_ViewBuilder_buildEither_second`
-  need the declaration shape of `_ConditionalContent`.
+- `compile_conformances_Binding`, `compile_Binding_collection_witnesses`,
+  `compile_constraints_Binding_Sequence`, `compile_constraints_Binding_Collection`,
+  `compile_constraints_Binding_BidirectionalCollection`, and
+  `compile_constraints_Binding_RandomAccessCollection` await the collection
+  conformances. The added inventory establishes the associated-type relationships
+  and index declarations. However, an optimized target build still aborts in the
+  default `Collection.formIndex(after:)` witness with a SIL memory lifetime verifier
+  error. The explicit formIndex witness is not in the inventory.
+- `compile_ViewBuilder_buildEither_first`, `compile_ViewBuilder_buildEither_second`,
+  `compile_ViewBuilder_conditional_type`, and `compile_ViewBuilder_conditional_constraint`
+  need the declaration of `_ConditionalContent`. Its use in the signature and its
+  View constraints are established, but the type itself has no inventory entry.
 - `compile_ViewModifier_body_never`, `compile_conformances_ModifiedContent`,
   `compile_ownership_member_modifier`, `compile_requirements_EnvironmentalModifier`,
-  `compile_requirements_ViewModifier`, and `compile_type_ModifiedContent` need
-  the underlying type of `ViewModifier.Content` and the two body declarations.
+  `compile_requirements_ViewModifier`, `compile_type_ModifiedContent`, and
+  `compile_ViewModifier_content_type` need the underlying generic
+  `_ViewModifier_Content` type declaration. The oracle now records the alias's
+  underlying type name, but there is no type inventory entry.
 
-The generic witnesses `compile_constraints_Binding_Sequence`,
-`compile_constraints_Binding_Collection`,
-`compile_constraints_Binding_BidirectionalCollection`,
-`compile_constraints_Binding_RandomAccessCollection`, and
-`compile_constraints_ToolbarItem_Identifiable` also await the missing conditional
-conformances. Their target runtime verdict has not been obtained.
+The additional raw-value, identifiable, interpolation and builder expression witnesses
+now have corresponding declarations and produced no diagnostic in the direct target
+type-check. Their conformance verdict awaits the target-stage judge.
 
 Probe IDs below are relative to this area.
 
@@ -466,7 +457,7 @@ The subsequent oracle commit `2629f8b0e6` supplied goldens for the six repaired 
 
 The 15 further compile witnesses below have oracle goldens and are affected by the host-stage
 import failure, like the preceding probes.
-Together with the 180 ownership and 198 inventory witnesses, they bring the area to 393 probes.
+Together with the 180 ownership and 198 original inventory witnesses, they made 393 probes before the follow-up.
 
 - `compile_constraints_Binding_BidirectionalCollection`
 - `compile_constraints_Binding_Collection`
@@ -490,3 +481,30 @@ The public witnesses `compile_EmptyView_Body` and `compile_Never_Body` require
 the SwiftUI module on the target runner, like the other inventory compile probes.
 Both oracle goldens record `compiles: true`. Each filtered host run reported
 0 PASS and 1 FAIL at `import SwiftUI`.
+
+## Follow-up inventory witnesses
+
+- `compile_Binding_collection_generic`
+- `compile_Binding_collection_witnesses`
+- `compile_Binding_id_witness`
+- `compile_Binding_indices_generic`
+- `compile_Binding_random_access_witness`
+- `compile_ContentSizeCategory_allCases_type`
+- `compile_Edge_Set_raw_witness`
+- `compile_Edge_raw_witness`
+- `compile_ForEach_content_constraint`
+- `compile_Group_content_constraint`
+- `compile_PreviewProvider_inheritance`
+- `compile_PreviewTrait_fixedLayout_constraint`
+- `compile_SafeAreaRegions_raw_witness`
+- `compile_StringInterpolation_init`
+- `compile_StringInterpolation_numeric_constraint`
+- `compile_ToolbarItem_id_witness`
+- `compile_ViewBuilder_buildBlock_unconstrained`
+- `compile_ViewBuilder_buildExpression`
+- `compile_ViewBuilder_buildIf_unconstrained`
+- `compile_ViewBuilder_conditional_constraint`
+- `compile_ViewBuilder_conditional_type`
+- `compile_ViewModifier_content_type`
+- `compile_cases_Edge`
+- `compile_initializer_result_types`

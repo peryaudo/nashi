@@ -299,8 +299,9 @@ The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired p
 
 - All behavior: sizes, the order of actions, environment values, what a default argument does. Each belongs to
   the area that implements the type.
-- The type in U8: assigning `allCases` to a constant typed `[ContentSizeCategory]`, and recording its elements in
-  order, would settle it. `SwiftUI/EnvironmentTypes` needs both.
+- U8: the follow-up `compile_ContentSizeCategory_allCases_type` establishes
+  `[ContentSizeCategory]`. Recording its elements in order remains work for
+  `SwiftUI/EnvironmentTypes`.
 - Underscored names the declarations mention and that have no page: see
   [the gaps file](../../known-gaps/SwiftUI/FirstAppInventory.md).
 - Generic initializer constraints omitted from their declarations: the inventory witnesses call
@@ -316,6 +317,10 @@ The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired p
   `Int`, would establish whether their omitted constraints permit such content.
 - `PreviewTrait<Int>.fixedLayout(width:height:)` would establish whether the
   fixed-layout member is limited to `Preview.ViewTraits`.
+- The generic interpolation overloads with typed Int8, UInt, and other fixed-width
+  integer values, and with a user-defined Equatable type, would establish which
+  additional arguments satisfy the observed protocol constraint. The follow-up
+  numeric witness covers Int, Double and Float.
 - `#colorLiteral`, which the report lists as unresolved: an argument of `Color.init(_:)` there. Compiling
   `Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 1))` with `import SwiftUI` alone, and with UIKit too,
   would show what it needs.
@@ -350,13 +355,10 @@ The target declarations use this inventory and the compile witnesses above. Thei
 members trap through `nashiUnimplemented`. The type-checking witnesses for protocol conformances
 do not exercise the behavior of the protocol members.
 
-Some signatures require public declarations that the inventory does not yet contain. In
-particular, the collection, raw representable, option-set, identifiable and string-interpolation
-conformances require witnesses beyond the currently entered SwiftUI declarations. The
-target cannot supply those witnesses without entries under the public-symbol rule. The
-underscored types listed in the gaps file also need their public declaration shapes before
-the signatures referencing them can be provided. `ViewModifier.Content` needs its
-underlying type. These gaps are recorded with the inventory probes in the known-gaps file.
+The first declaration pass identified missing public witnesses for the collection, raw
+representable, option-set, identifiable and string-interpolation conformances, as well as
+type declarations needed by the underscored result signatures. The follow-up below
+records the observations that addressed these findings and the remaining gaps.
 
 Other signature dependencies are currently absent from target modules: UIKit's `UIImage`,
 CoreGraphics' `CGLineCap` and `CGLineJoin`, and SwiftData's `ModelContainer`. The external
@@ -479,3 +481,31 @@ makes typed Int, Double and Float calls to both the original interpolation overl
 whose documented generic constraint is also `_FormatSpecifiable`. The explicit specifier
 label selects the constrained numeric API without directly naming the ambiguous protocol.
 Its entry is added to the inventory. Both repaired probe sources require a new oracle answer.
+
+### Final oracle follow-up
+
+The goldens of `compile_ForEach_content_constraint` and
+`compile_StringInterpolation_numeric_constraint` now record `compiles: true`.
+The numeric witness confirms the documented interpolation overloads for Int, Double and
+Float, including the explicit specifier argument. The target declares the protocol's
+observed Equatable refinement and these three conformances. The oracle has not established
+which other types conform or any additional protocol requirements.
+
+`compile_ContentSizeCategory_allCases_type` confirms the array type from U8. The typed
+initializer and builder witnesses confirm the constraints used for these declarations.
+The target declares the newly recorded raw-value and identifiable witnesses, string
+interpolation initializer, and ViewBuilder expression member with trapping bodies.
+
+The new Binding associated-type observations settle the listed type relationships.
+A target optimized build with its collection conformance and the entered witnesses
+still aborts the Swift SIL memory lifetime verifier in the default
+`Collection.formIndex(after:)` witness. The probe-author additions do not include
+an explicit formIndex witness. The target declares the available index and traversal
+members and leaves the collection conformances and iterator-dependent declarations
+pending the missing witness inventory or compiler repair.
+
+The concrete ViewModifier.Content alias is now recorded, but the inventory does not
+contain an entry for its underlying generic type, `_ViewModifier_Content`. Likewise the
+typed buildEither witnesses confirm its result and constraints, but no type entry
+declares `_ConditionalContent`. These signatures await their type declarations.
+`PreviewProvider` now refines the entered `_PreviewProvider` protocol.

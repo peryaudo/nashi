@@ -115,8 +115,19 @@ public protocol DynamicProperty {
     mutating func update()
 }
 
-@frozen public enum Edge: BitwiseCopyable, Equatable, Hashable, Sendable {
-    @frozen public struct Set: BitwiseCopyable, Equatable, Sendable {
+@frozen public enum Edge: BitwiseCopyable, Equatable, Hashable, Sendable, CaseIterable, RawRepresentable {
+    case top, leading, bottom, trailing
+
+    public typealias RawValue = Int8
+    public typealias AllCases = [Edge]
+    public static var allCases: [Edge] { nashiUnimplemented("Edge.allCases") }
+    public var rawValue: Int8 { nashiUnimplemented("Edge.rawValue") }
+    public init?(rawValue: Int8) { nashiUnimplemented("Edge.init(rawValue:)") }
+
+    @frozen public struct Set: BitwiseCopyable, Equatable, Sendable, OptionSet {
+        public typealias RawValue = Int8
+        public var rawValue: Int8 { nashiUnimplemented("Edge.Set.rawValue") }
+        public init(rawValue: Int8) { nashiUnimplemented("Edge.Set.init(rawValue:)") }
         public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Edge.Set.==") }
         public static var top: Edge.Set { nashiUnimplemented("Edge.Set.top") }
         public static var leading: Edge.Set { nashiUnimplemented("Edge.Set.leading") }
@@ -253,8 +264,17 @@ public nonisolated struct List<SelectionValue, Content>: View where SelectionVal
 
 public protocol ListStyle {}
 
-@frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringLiteral {
-    public struct StringInterpolation {
+public protocol _FormatSpecifiable: Equatable {}
+
+extension Int: _FormatSpecifiable {}
+extension Double: _FormatSpecifiable {}
+extension Float: _FormatSpecifiable {}
+
+@frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringInterpolation {
+    public struct StringInterpolation: StringInterpolationProtocol {
+        public init(literalCapacity: Int, interpolationCount: Int) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.init(literalCapacity:interpolationCount:)") }
+        public mutating func appendInterpolation<T: _FormatSpecifiable>(_ value: T) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)") }
+        public mutating func appendInterpolation<T: _FormatSpecifiable>(_ value: T, specifier: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:specifier:)") }
         public mutating func appendLiteral(_ literal: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendLiteral(_:)") }
         public mutating func appendInterpolation(_ string: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)") }
     }
@@ -316,7 +336,9 @@ public protocol PreferenceKey {
     associatedtype Value
 }
 
-@MainActor @preconcurrency public protocol PreviewProvider {
+public protocol _PreviewProvider {}
+
+@MainActor @preconcurrency public protocol PreviewProvider: _PreviewProvider {
     associatedtype Previews : View
     @ViewBuilder @MainActor @preconcurrency static var previews: Self.Previews { get }
 }
@@ -347,7 +369,10 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
     public nonisolated func inset(by amount: CGFloat) -> Self { nashiUnimplemented("RoundedRectangle.inset(by:)") }
 }
 
-@frozen public struct SafeAreaRegions: BitwiseCopyable, Equatable, Sendable {
+@frozen public struct SafeAreaRegions: BitwiseCopyable, Equatable, Sendable, OptionSet {
+    public typealias RawValue = UInt
+    public var rawValue: UInt { nashiUnimplemented("SafeAreaRegions.rawValue") }
+    public init(rawValue: UInt) { nashiUnimplemented("SafeAreaRegions.init(rawValue:)") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("SafeAreaRegions.==") }
     public static var all: SafeAreaRegions { nashiUnimplemented("SafeAreaRegions.all") }
 }
@@ -472,6 +497,7 @@ public struct ToolbarItemPlacement {
 }
 
 @resultBuilder public struct ViewBuilder {
+    public static func buildExpression<Content: View>(_ content: Content) -> Content { nashiUnimplemented("ViewBuilder.buildExpression(_:)") }
     public static func buildBlock() -> EmptyView { nashiUnimplemented("ViewBuilder.buildBlock()") }
     public static func buildBlock<Content>(_ content: Content) -> Content where Content : View { nashiUnimplemented("ViewBuilder.buildBlock(_:)") }
     public static func buildBlock<each Content>(_ content: repeat each Content) -> TupleView<(repeat each Content)> where repeat each Content : View { nashiUnimplemented("ViewBuilder.buildBlock(_:)") }
@@ -576,6 +602,35 @@ extension Never: View, Scene, ToolbarContent { public var body: Never { return n
 extension State: Sendable where Value: Sendable {}
 
 extension Binding: Sendable where Value: Sendable {}
+
+extension Binding: Identifiable where Value: Identifiable {
+    public var id: Value.ID { nashiUnimplemented("Binding.id") }
+}
+
+extension ToolbarItem: Identifiable where ID: Hashable {
+    public var id: ID { nashiUnimplemented("ToolbarItem.id") }
+}
+
+extension Binding where Value: MutableCollection {
+    public typealias Index = Value.Index
+    public typealias Element = Binding<Value.Element>
+    public typealias Indices = Value.Indices
+
+    public var startIndex: Value.Index { nashiUnimplemented("Binding.startIndex") }
+    public var endIndex: Value.Index { nashiUnimplemented("Binding.endIndex") }
+    public var indices: Value.Indices { nashiUnimplemented("Binding.indices") }
+    public subscript(position: Value.Index) -> Binding<Value.Element> { nashiUnimplemented("Binding.subscript(_:)") }
+    public func index(after i: Value.Index) -> Value.Index { nashiUnimplemented("Binding.index(after:)") }
+}
+
+extension Binding where Value: MutableCollection & BidirectionalCollection {
+    public func index(before i: Value.Index) -> Value.Index { nashiUnimplemented("Binding.index(before:)") }
+}
+
+extension Binding where Value: MutableCollection & RandomAccessCollection {
+    public func index(_ i: Value.Index, offsetBy distance: Int) -> Value.Index { nashiUnimplemented("Binding.index(_:offsetBy:)") }
+    public func distance(from start: Value.Index, to end: Value.Index) -> Int { nashiUnimplemented("Binding.distance(from:to:)") }
+}
 
 extension Environment: Sendable where Value: Sendable {}
 
