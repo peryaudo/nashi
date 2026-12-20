@@ -9,9 +9,9 @@ references, including the explicit receiver spelling used in a member witness.
 
 ## Oracle answers
 
-The 225 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
+The 235 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
 UserNotifications, Dispatch, Foundation and Combine, plus two target-area Foundation
-witnesses (227 total), each have a current
+witnesses (237 total), each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
 
@@ -98,6 +98,16 @@ reference to Foundation based on the Foundation-only availability and the
 written NSValue receiver; the UIKit witness also establishes visibility in that
 import configuration.
 
+The ten EnvironmentValues property witnesses independently compile a read and a
+write of each of `locale`, `colorScheme`, `layoutDirection`, `sizeCategory`, and
+`accessibilityEnabled`. Their public goldens record `compiles = true`; the probe
+sources use the explicit result and assignment types `Foundation.Locale`,
+`SwiftUI.ColorScheme`, `SwiftUI.LayoutDirection`, `SwiftUI.ContentSizeCategory`,
+and `Bool`, respectively. The report uses these witnesses on both the directly
+written EnvironmentValues receiver and the dependency's constructor-origin
+receiver, distinguishing the same-spelled declarations on unrelated app types.
+The compile probes do not establish runtime values or defaults.
+
 ## Source receiver evidence
 
 The source-only collector retains roots from explicit type annotations, constructor
@@ -138,17 +148,9 @@ and two same-size non-rectangle encodings. Getter calls with 24-byte and
 40-byte encodings ended the process. See `docs/spec/Foundation/NSNumber.md`
 for the direct observations and the storage-size precondition.
 
-The direct `EnvironmentValues` parameter reference to `locale` in the app supplies
-a written receiver type. The dependency also infers the type of its `values` state
-property from `EnvironmentValues()`. Its same-spelled members `locale`, `colorScheme`,
-`layoutDirection`, `sizeCategory`, and `accessibilityEnabled` are still ambiguous
-without independent property witnesses because the app declares those names on
-other types. Compile witnesses with an explicitly typed EnvironmentValues receiver
-would resolve these constructor-origin occurrences.
-
 ## Target observations
 
-The filtered Linux conform judges reported `0/155 PASS` for SwiftUI, `0/24 PASS`
+The filtered Linux conform judges reported `0/165 PASS` for SwiftUI, `0/24 PASS`
 for SwiftData, `0/18 PASS` for UIKit, and `0/18 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
