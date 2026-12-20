@@ -4,5 +4,8 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_body_kind_Group_ToolbarContent(_ r: Recorder) {
-    r.record("isNever", Group<ToolbarItem<Void, Text>>.Body.self == Never.self)
+    func isNever<T: ToolbarContent>(_ type: T.Type) -> Bool {
+        T.Body.self == Never.self
+    }
+    r.record("isNever", isNever(Group<ToolbarItem<Void, Text>>.self))
 }

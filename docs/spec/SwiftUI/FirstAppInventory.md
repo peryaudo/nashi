@@ -640,3 +640,15 @@ The three SwiftData-dependent extension signatures are recorded in
 `api-docs/SwiftData.json` under `SwiftData/Query`, with their original Apple
 reference URLs and SwiftUI compile witnesses. `Transaction` remains inventoried
 in SwiftUI.
+
+## First app build follow-up: NavigationPath emptiness
+
+`CountriesListView.swift` reads `path.isEmpty` in the two-argument `onChange`
+closure for `navigationPath`. The public property is `var isEmpty: Bool { get }`
+([NavigationPath.isEmpty](https://developer.apple.com/documentation/swiftui/navigationpath/isempty)).
+Its owner is `SwiftUI/NavigationStack`, with availability following `NavigationPath`.
+The typed ownership witness binds a `NavigationPath` getter to a function returning
+`Bool`. The mapping uses the qualified receiver spelling because the app also
+reads `isEmpty` on collections and strings. The two value probes distinguish an
+initially empty path from a path containing one appended integer. Their results
+await the oracle.

@@ -4,5 +4,8 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_body_kind_Group_Scene(_ r: Recorder) {
-    r.record("isNever", Group<WindowGroup<Text>>.Body.self == Never.self)
+    func isNever<T: Scene>(_ type: T.Type) -> Bool {
+        T.Body.self == Never.self
+    }
+    r.record("isNever", isNever(Group<WindowGroup<Text>>.self))
 }

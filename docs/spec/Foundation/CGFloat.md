@@ -249,3 +249,20 @@ Implementation on the target:
   (`nashi-probe-author.md` R60); the table gives its counts only.
 - No probe depends on the clock, locale, time zone, network or file system; `String(format:)` is
   called without a locale.
+
+## First app report coverage
+
+For the first app's iOS target, `CGFloat.init(_:)` coverage must consider only
+inventory overloads available on iOS. The `Float80` overload's `iOS: null`
+entry follows [F80] as described in Scope and supplies no iOS compile witness.
+The report generator currently includes its null compile probe in the set of
+required witnesses, producing a partial verdict. Filter platform-unavailable
+inventory entries before aggregating declaration and compile coverage for the
+iOS report, retaining the macOS declaration in the inventory.
+
+The three calls in the pinned first-app sources are `CGFloat(0)` in
+`SystemEventsHandler.swift` and conversions of `allCases.count - 1` and
+`allCases.firstIndex(of: self) ?? 0` in the dependency's `GeneralHelpers.swift`.
+Each argument has type `Int`. `Foundation/CGFloat/compile_init_Int` binds the
+`(Int) -> CGFloat` overload and is listed in `conformance/PASSING.txt`. No new
+oracle probe is needed for this report correction.

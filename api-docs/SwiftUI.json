@@ -5233,6 +5233,24 @@
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationPath_init"
     },
     {
+      "name": "NavigationPath.isEmpty",
+      "kind": "property",
+      "declaration": "var isEmpty: Bool { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationpath/isempty",
+      "area": "SwiftUI/NavigationStack",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationPath_isEmpty"
+    },
+    {
       "name": "NavigationPath.append(_:)",
       "kind": "method",
       "declaration": "mutating func append<V>(_ value: V) where V : Decodable, V : Encodable, V : Hashable",

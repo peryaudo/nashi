@@ -100,6 +100,7 @@
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationLink_init_destination", "reference": "NavigationLink.init(destination:)", "symbol": "NavigationLink.init(destination:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationLink_init_value", "reference": "NavigationLink.init(value:)", "symbol": "NavigationLink.init(value:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationPath_init", "reference": "NavigationPath.init()", "symbol": "NavigationPath.init()"},
+    {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationPath_isEmpty", "reference": "NavigationPath.isEmpty", "symbol": "NavigationPath.isEmpty", "resultType": "Bool"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationStack_init", "reference": "NavigationStack.init()", "symbol": "NavigationStack.init()"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationStack_init_path", "reference": "NavigationStack.init(path:)", "symbol": "NavigationStack.init(path:)"},
     {"probe": "SwiftUI/FirstAppInventory/compile_ownership_member_Path_addRoundedRect", "reference": ".addRoundedRect(in:cornerSize:)", "symbol": "Path.addRoundedRect(in:cornerSize:)"},

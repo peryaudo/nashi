@@ -200,3 +200,12 @@ primitive views whose direct getters were rejected. Their `Never` witnesses
 are supplied by the protocol requirement's constrained default implementation,
 including `Group` for each of its three conditional conformances. These witnesses
 trap until their owning areas implement SwiftUI rendering.
+
+## Group associated type lookup follow-up
+
+The Scene and ToolbarContent cases of U1 query `T.Body` through `T: Scene` and
+`T: ToolbarContent`, respectively, instantiated with the same Group
+specializations as before. This measures the associated type of the selected
+protocol conformance and retains the `isNever` observation. The existing
+protocol associated type entries are `Scene.Body` and `ToolbarContent.Body` in
+`api-docs/SwiftUI.json`. The revised probes require fresh oracle answers.
