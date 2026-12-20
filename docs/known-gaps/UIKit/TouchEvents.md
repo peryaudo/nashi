@@ -80,10 +80,11 @@ The target judge passed all 185 public TouchEvents probes. The focused `UIKitTou
 
 - First-responder acquisition, refusal, resignation, transfer and removal, and direct Unicode editing have public oracle observations in the memo. External Unicode text delivery through `UIKeyInput` awaits the live app-scenario recording and comparison.
 
-The target judge passed all 212 public TouchEvents probes, including the additional focus, removal and direct key-input probes in the memo.
+The target judge passed all 213 public TouchEvents probes, including the additional focus, removal and direct key-input probes in the memo.
 The target routes `nashi type` to a focused `UIKeyInput` responder. The minimal scenario exposes
 received UTF-8 bytes through public view geometry, and the live judge compares its three trees.
 `UITextInputTraits`, `UIControl` and `UITextField` are partially declared. A `UITextField` session
 snapshot returns a diagnostic pending font and accessibility support. Input traits, selection,
-cursor/marked-text editing, keyboard appearance, and focus across window or scene changes remain
-outside these observations.
+cursor/marked-text editing, keyboard appearance, automatic UITextField focus from a tap, and focus
+across window or scene changes remain outside these observations. Explicit UITextField acquisition
+and resignation are established by `focus_text_field`.

@@ -401,15 +401,17 @@ and the behavioral probes confirm the protocol and its methods are available. Th
 other members and direct compile verification are owed by their own areas. No additional traits or
 control tracking behavior is declared here.
 
-The target currently gives `UITextField` a true `canBecomeFirstResponder` regardless of window
-membership. The earlier focus probes used app-defined responders with eligibility overrides and
-therefore did not establish the system field's behavior. The new public `focus_text_field` probe
-uses a [UITextField](https://developer.apple.com/documentation/uikit/uitextfield) with default
-configuration. It records `canBecomeFirstResponder` and `isFirstResponder` before attachment, in
-a shown key window, and after removal. It also records acquisition and resignation return values,
-focus immediately after each operation, and resignation eligibility while focused. These observations
-will establish the field's own focus lifecycle and distinguish eligibility that depends on window
-membership from eligibility that holds outside a window. The oracle answer is pending.
+The public `focus_text_field` probe records a default
+[UITextField](https://developer.apple.com/documentation/uikit/uitextfield) as eligible to become
+first responder before attachment, in a shown key window, and after removal. It is unfocused
+before acquisition and after resignation and removal. Both acquisition and resignation return
+true while attached, and resignation eligibility is true while focused. These results establish
+the field's eligibility and explicit focus lifecycle. They do not establish which touch callback
+acquires focus. The target leaves automatic tap-driven focus undeclared as field-specific behavior
+until the relevant control tracking and input behavior is established. A live oracle app can start
+with an unfocused text field, deliver a real tap, and record the field's focus flag along with the
+touch callback sequence. The minimal scenario uses an app-defined input view with its own explicit
+focus action.
 
 ### Real typing through XCUITest
 
@@ -442,4 +444,4 @@ The target normalizes nil assignments to empty text. Selection and cursor-relati
 unobserved.
 These direct calls do not establish external keyboard delivery; the live scenario addresses that question.
 
-The target comparison passed all 212 public `UIKit/TouchEvents` probes after this implementation.
+The target comparison passed all 213 public `UIKit/TouchEvents` probes after this implementation.

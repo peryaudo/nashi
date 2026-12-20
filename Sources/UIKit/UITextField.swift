@@ -36,9 +36,7 @@ open class UITextField: UIControl, UIKeyInput {
     open func deleteBackward() {
         if !storedText.isEmpty { storedText.removeLast() }
     }
-    // docs/spec/UIKit/TouchEvents.md: editable field focus in the live scenario.
+    // docs/spec/UIKit/TouchEvents.md: focus_text_field records true before attachment,
+    // in a key window, and after removal.
     open override var canBecomeFirstResponder: Bool { true }
-    open override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
-        if !touches.isEmpty { _ = becomeFirstResponder() }
-    }
 }
