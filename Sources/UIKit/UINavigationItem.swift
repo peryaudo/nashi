@@ -9,13 +9,12 @@ internal import NashiRuntime
 @MainActor
 @objc(UINavigationItem)
 open class UINavigationItem: NSObject, @preconcurrency NSCoding {
-    public init(title: String) { nashiUnimplemented("UINavigationItem.init(title:)") }
+    public init(title: String) { self.title = title; super.init() }
+    internal weak var bar: UINavigationBar?
+    internal func changed() { bar?.itemChanged() }
     public required init?(coder: NSCoder) { nashiUnimplemented("UINavigationItem.init(coder:)") }
     public nonisolated func encode(with coder: NSCoder) { nashiUnimplemented("UINavigationItem.encode(with:)") }
-    open var title: String? {
-        get { nashiUnimplemented("UINavigationItem.title") }
-        set { nashiUnimplemented("UINavigationItem.title") }
-    }
+    open var title: String? = nil { didSet { changed() } }
     open var attributedTitle: AttributedString? {
         get { nashiUnimplemented("UINavigationItem.attributedTitle") }
         set { nashiUnimplemented("UINavigationItem.attributedTitle") }
@@ -24,10 +23,7 @@ open class UINavigationItem: NSObject, @preconcurrency NSCoding {
         get { nashiUnimplemented("UINavigationItem.largeTitle") }
         set { nashiUnimplemented("UINavigationItem.largeTitle") }
     }
-    open var largeTitleDisplayMode: UINavigationItem.LargeTitleDisplayMode {
-        get { nashiUnimplemented("UINavigationItem.largeTitleDisplayMode") }
-        set { nashiUnimplemented("UINavigationItem.largeTitleDisplayMode") }
-    }
+    open var largeTitleDisplayMode: UINavigationItem.LargeTitleDisplayMode = .automatic { didSet { changed() } }
     open var subtitle: String? {
         get { nashiUnimplemented("UINavigationItem.subtitle") }
         set { nashiUnimplemented("UINavigationItem.subtitle") }
@@ -44,19 +40,10 @@ open class UINavigationItem: NSObject, @preconcurrency NSCoding {
         get { nashiUnimplemented("UINavigationItem.largeAttributedSubtitle") }
         set { nashiUnimplemented("UINavigationItem.largeAttributedSubtitle") }
     }
-    open var backButtonTitle: String? {
-        get { nashiUnimplemented("UINavigationItem.backButtonTitle") }
-        set { nashiUnimplemented("UINavigationItem.backButtonTitle") }
-    }
-    open var backButtonDisplayMode: UINavigationItem.BackButtonDisplayMode {
-        get { nashiUnimplemented("UINavigationItem.backButtonDisplayMode") }
-        set { nashiUnimplemented("UINavigationItem.backButtonDisplayMode") }
-    }
-    open var hidesBackButton: Bool {
-        get { nashiUnimplemented("UINavigationItem.hidesBackButton") }
-        set { nashiUnimplemented("UINavigationItem.hidesBackButton") }
-    }
-    open func setHidesBackButton(_ hidesBackButton: Bool, animated: Bool) { nashiUnimplemented("UINavigationItem.setHidesBackButton(_:animated:)") }
+    open var backButtonTitle: String? = nil { didSet { changed() } }
+    open var backButtonDisplayMode: UINavigationItem.BackButtonDisplayMode = .default { didSet { changed() } }
+    open var hidesBackButton: Bool = false { didSet { changed() } }
+    open func setHidesBackButton(_ hidesBackButton: Bool, animated: Bool) { self.hidesBackButton = hidesBackButton }
     open var leftItemsSupplementBackButton: Bool {
         get { nashiUnimplemented("UINavigationItem.leftItemsSupplementBackButton") }
         set { nashiUnimplemented("UINavigationItem.leftItemsSupplementBackButton") }
@@ -103,39 +90,31 @@ open class UINavigationItem: NSObject, @preconcurrency NSCoding {
         set { nashiUnimplemented("UINavigationItem.searchBarPlacementAllowsToolbarIntegration") }
     }
 
-    public enum LargeTitleDisplayMode: RawRepresentable, Hashable, Sendable {
+    public enum LargeTitleDisplayMode: Int, Hashable, Sendable {
         case automatic
         case always
         case never
         case inline
-        public init?(rawValue: Int) { nashiUnimplemented("UINavigationItem.LargeTitleDisplayMode.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UINavigationItem.LargeTitleDisplayMode.rawValue") }
     }
 
-    public enum BackButtonDisplayMode: RawRepresentable, Hashable, Sendable {
+    public enum BackButtonDisplayMode: Int, Hashable, Sendable {
         case `default`
         case generic
         case minimal
-        public init?(rawValue: Int) { nashiUnimplemented("UINavigationItem.BackButtonDisplayMode.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UINavigationItem.BackButtonDisplayMode.rawValue") }
     }
 
-    public enum ItemStyle: RawRepresentable, Hashable, Sendable {
+    public enum ItemStyle: Int, Hashable, Sendable {
         case navigator
         case browser
         case editor
-        public init?(rawValue: Int) { nashiUnimplemented("UINavigationItem.ItemStyle.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UINavigationItem.ItemStyle.rawValue") }
     }
 
-    public enum SearchBarPlacement: RawRepresentable, Hashable, Sendable {
+    public enum SearchBarPlacement: Int, Hashable, Sendable {
         case automatic
-        case stacked
-        case integrated
-        case integratedButton
-        case integratedCentered
-        public static var inline: UINavigationItem.SearchBarPlacement { nashiUnimplemented("UINavigationItem.SearchBarPlacement.inline") }
-        public init?(rawValue: Int) { nashiUnimplemented("UINavigationItem.SearchBarPlacement.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UINavigationItem.SearchBarPlacement.rawValue") }
+        case integrated = 1
+        case stacked = 2
+        case integratedCentered = 3
+        case integratedButton = 4
+        public static var inline: UINavigationItem.SearchBarPlacement { .integrated }
     }
 }

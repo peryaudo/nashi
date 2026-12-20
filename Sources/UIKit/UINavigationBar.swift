@@ -9,22 +9,92 @@ internal import NashiRuntime
 @MainActor
 @objc(UINavigationBar)
 open class UINavigationBar: UIView {
-    public override init(frame: CGRect) { nashiUnimplemented("UINavigationBar.init(frame:)") }
-    public required init?(coder: NSCoder) { nashiUnimplemented("UINavigationBar.init(coder:)") }
-    open override func layoutSubviews() { nashiUnimplemented("UINavigationBar.layoutSubviews()") }
-    open func pushItem(_ item: UINavigationItem, animated: Bool) { nashiUnimplemented("UINavigationBar.pushItem(_:animated:)") }
-    @discardableResult
-    open func popItem(animated: Bool) -> UINavigationItem? { nashiUnimplemented("UINavigationBar.popItem(animated:)") }
-    open func setItems(_ items: [UINavigationItem]?, animated: Bool) { nashiUnimplemented("UINavigationBar.setItems(_:animated:)") }
-    open var items: [UINavigationItem]? {
-        get { nashiUnimplemented("UINavigationBar.items") }
-        set { nashiUnimplemented("UINavigationBar.items") }
+    internal weak var owner: UINavigationController?
+    private var stack: [UINavigationItem] = []
+    private let content = NavigationBarContent(frame: .zero)
+    private let backButton = NavigationBackButton(frame: .zero)
+    private var labels: [UILabel] = []
+    public override init(frame: CGRect) {
+        super.init(frame: frame)
+        addSubview(content)
+        content.addSubview(backButton)
+        backButton.bar = self
+        backButton.isHidden = true
     }
-    open var topItem: UINavigationItem? { nashiUnimplemented("UINavigationBar.topItem") }
-    open var backItem: UINavigationItem? { nashiUnimplemented("UINavigationBar.backItem") }
-    open var prefersLargeTitles: Bool {
-        get { nashiUnimplemented("UINavigationBar.prefersLargeTitles") }
-        set { nashiUnimplemented("UINavigationBar.prefersLargeTitles") }
+    public required init?(coder: NSCoder) { nashiUnimplemented("UINavigationBar.init(coder:)") }
+    open override func layoutSubviews() {
+        content.frame = bounds
+        backButton.frame = CGRect(x: 16, y: 0, width: 44, height: 44)
+        backButton.isHidden = !showsBackButton
+        for label in labels { label.removeFromSuperview() }
+        labels.removeAll()
+        guard let title = topItem?.title, !title.isEmpty else { return }
+        if usesLargeTitle { addTitle(title, size: 34, large: true) }
+        addTitle(title, size: 17, large: false)
+    }
+    private var showsBackButton: Bool { backItem != nil && topItem?.hidesBackButton == false }
+    private func addTitle(_ title: String, size: CGFloat, large: Bool) {
+        let font = UIFont.systemFont(ofSize: size, weight: large ? .bold : .semibold)
+        let measured = (title as NSString).size(withAttributes: [.font: font])
+        let left: CGFloat = large || !showsBackButton ? 16 : 72
+        let width = max(0, min(bounds.width - left - 16, ceil(measured.width * 3) / 3))
+        let height: CGFloat = large ? 122 / 3 : 62 / 3
+        let x = large ? left : max(left, min(bounds.width - 16 - width, ((bounds.width - width) * 1.5).rounded() / 3))
+        let y: CGFloat = large ? 173 / 3 : usesLargeTitle ? 80 / 3 : 35 / 3
+        let label = UILabel(navigationFrame: CGRect(x: x, y: y, width: width, height: height))
+        label.backgroundColor = .clear
+        label.text = title
+        label.font = font
+        label.isHidden = !large && usesLargeTitle
+        label.isUserInteractionEnabled = false
+        content.addSubview(label)
+        labels.append(label)
+    }
+    open func pushItem(_ item: UINavigationItem, animated: Bool) {
+        precondition(owner == nil)
+        updateItems(stack + [item])
+    }
+    @discardableResult
+    open func popItem(animated: Bool) -> UINavigationItem? {
+        precondition(owner == nil)
+        let result = stack.last
+        updateItems(Array(stack.dropLast()))
+        return result
+    }
+    open func setItems(_ items: [UINavigationItem]?, animated: Bool) {
+        precondition(owner == nil)
+        updateItems(items ?? [])
+    }
+    open var items: [UINavigationItem]? {
+        get { stack }
+        set { setItems(newValue, animated: false) }
+    }
+    internal func updateItems(_ items: [UINavigationItem]) {
+        for item in stack where item.bar === self { item.bar = nil }
+        stack = items
+        for item in stack { item.bar = self }
+        itemChanged()
+    }
+    internal func itemChanged() {
+        setNeedsLayout()
+        owner?.layoutNavigation()
+        owner?.viewIfLoaded?.refreshSafeArea()
+    }
+    open var topItem: UINavigationItem? { stack.last }
+    open var backItem: UINavigationItem? { stack.dropLast().last }
+    open var prefersLargeTitles = false { didSet { itemChanged() } }
+    internal var usesLargeTitle: Bool {
+        guard prefersLargeTitles else { return false }
+        var large = true
+        for (index, item) in stack.enumerated() {
+            switch item.largeTitleDisplayMode {
+            case .automatic: break
+            case .always: large = true
+            case .never: large = false
+            case .inline: large = index > 0
+            }
+        }
+        return large
     }
     open var isTranslucent: Bool {
         get { nashiUnimplemented("UINavigationBar.isTranslucent") }
@@ -56,12 +126,25 @@ open class UINavigationBar: UIView {
         set { nashiUnimplemented("UINavigationBar.shadowImage") }
     }
 
-    public enum NSToolbarSection: RawRepresentable, Hashable, Sendable {
+    public enum NSToolbarSection: Int, Hashable, Sendable {
         case none
         case sidebar
         case supplementary
         case content
-        public init?(rawValue: Int) { nashiUnimplemented("UINavigationBar.NSToolbarSection.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UINavigationBar.NSToolbarSection.rawValue") }
+    }
+}
+
+@MainActor
+private final class NavigationBarContent: UIView {}
+
+@MainActor
+private final class NavigationBackButton: UIView {
+    weak var bar: UINavigationBar?
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        point.x >= bounds.minX && point.x <= bounds.maxX && point.y >= bounds.minY && point.y <= bounds.maxY
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard touches.contains(where: { bounds.contains($0.location(in: self)) }) else { return }
+        bar?.owner?.popViewController(animated: true)
     }
 }

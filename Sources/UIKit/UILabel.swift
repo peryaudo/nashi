@@ -12,12 +12,11 @@ internal import NashiRuntime
 open class UILabel: UIView {
     public override init(frame: CGRect) { nashiUnimplemented("UILabel.init(frame:)") }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
-    open var text: String? {
-        get { nashiUnimplemented("UILabel.text") }
-        set { nashiUnimplemented("UILabel.text") }
-    }
+    internal init(navigationFrame: CGRect) { super.init(frame: navigationFrame) }
+    open var text: String?
+    private var storedFont = UIFont.systemFont(ofSize: 17)
     open var font: UIFont! {
-        get { nashiUnimplemented("UILabel.font") }
-        set { nashiUnimplemented("UILabel.font") }
+        get { storedFont }
+        set { storedFont = newValue ?? UIFont.systemFont(ofSize: 17) }
     }
 }

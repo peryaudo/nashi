@@ -85,7 +85,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     // Declarations of docs/spec/UIKit/UIViewController.md.
     open var nibName: String? { configuredNibName }
     open var nibBundle: Bundle? { configuredNibBundle ?? .main }
-    open var title: String?
+    private var storedNavigationItem: UINavigationItem?
+    open var title: String? { didSet { storedNavigationItem?.title = title } }
     open var preferredContentSize: CGSize {
         get { nashiUnimplemented("UIViewController.preferredContentSize") }
         set { nashiUnimplemented("UIViewController.preferredContentSize") }
@@ -456,6 +457,14 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         childController.awaitingMove = true
         childController.willMove(toParent: self)
     }
+    internal func reorderNavigationChildren(_ controllers: [UIViewController]) {
+        contained = controllers
+    }
+    internal func detachNavigationChild() {
+        guard let container else { return }
+        container.contained.removeAll { $0 === self }
+        self.container = nil
+    }
     open func removeFromParent() {
         guard let container else { return }
         container.contained.removeAll { $0 === self }
@@ -478,12 +487,18 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         forwardingAppearanceChildren.filter { $0.appearanceStarting }
     }
     internal func forwardWillAppear(_ animated: Bool, whileCurrent: () -> Bool = { true }) {
+        (self as? UINavigationController)?.prepareTopView()
         appearanceStarting = true
         let resumes = suspendedForwardedAppearance != nil
         suspendedForwardedAppearance = nil
         if !resumes {
             isAppearingSent = false
+            let navigationMove = parent is UINavigationController && awaitingMove
+            if navigationMove { pendingAttachmentAppearance = (true, false, true) }
+            let wasMoving = movingIn
+            movingIn = movingIn || navigationMove
             viewWillAppear(animated)
+            movingIn = wasMoving
         }
         for child in forwardingAppearanceChildren {
             guard whileCurrent() else { return }
@@ -595,7 +610,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         viewDidAppear(animated)
         movingIn = false
         appearanceStarting = false
-        if movedIn && !awaitingMove { didMove(toParent: parent) }
+        if movedIn && (!awaitingMove || parent is UINavigationController) { didMove(toParent: parent) }
     }
     internal var participatesInLayout: Bool {
         if appeared { return true }
@@ -771,8 +786,14 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var presentingViewController: UIViewController? { presenter ?? container?.presentingViewController }
     open var presentedViewController: UIViewController? { presented ?? container?.presentedViewController }
     open var parent: UIViewController? { container }
-    open var navigationController: UINavigationController? { nashiUnimplemented("UIViewController.navigationController") }
-    open var navigationItem: UINavigationItem { nashiUnimplemented("UIViewController.navigationItem") }
+    open var navigationController: UINavigationController? { (parent as? UINavigationController) ?? parent?.navigationController }
+    open var navigationItem: UINavigationItem {
+        if let storedNavigationItem { return storedNavigationItem }
+        let item = UINavigationItem(title: title ?? "")
+        item.title = title
+        storedNavigationItem = item
+        return item
+    }
     open func setContentScrollView(_ scrollView: UIScrollView?) { nashiUnimplemented("UIViewController.setContentScrollView(_:)") }
     open var hidesBottomBarWhenPushed: Bool {
         get { nashiUnimplemented("UIViewController.hidesBottomBarWhenPushed") }

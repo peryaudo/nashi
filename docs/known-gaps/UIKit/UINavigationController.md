@@ -10,7 +10,7 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
 
 - Every animated change ends at once on the virtual clock. Intermediate frames, duration and curve are not reproduced.
 - Custom transitions: the members of `UINavigationControllerDelegate`, which is a name without members (`membersTranscribed` false, area
-  `UIKit/UINavigationControllerDelegate`, which no backlog item owns on 2026-12-20). `delegate` traps, so `willShow` and `didShow` do not come either.
+  `UIKit/UINavigationControllerDelegate`, which no backlog item owns on 2026-12-20). `delegate` stores a weak reference. `willShow` and `didShow` are not declared.
   `UINavigationController.Operation` is declared and its raw values are asked; nothing uses it.
 - The swipe back: `interactivePopGestureRecognizer`, `interactiveContentPopGestureRecognizer` trap.
 - `hideShowBarDuration` traps.
@@ -77,3 +77,12 @@ the image of a back button can therefore differ in those fields; the memo's N30 
 
 The conformances that share `compile_protocols_UINavigationController` and `compile_protocols_UINavigationBar` are to protocols the target does
 not declare, so these two fail there, as do the compile probes of the members called "not declared" above.
+
+## Compile probes waiting for missing types
+
+- `compile_UINavigationBar_barStyle`, `compile_UINavigationBar_backgroundImage_for`, `compile_UINavigationBar_backgroundImage_for_barMetrics`, `compile_UINavigationBar_setBackgroundImage_for`, `compile_UINavigationBar_setBackgroundImage_for_barMetrics`, `compile_UINavigationBar_titleVerticalPositionAdjustment_for`, `compile_UINavigationBar_setTitleVerticalPositionAdjustment_for`: bar style, position and metrics types.
+- `compile_UINavigationBar_behavioralStyle`, `compile_UINavigationBar_preferredBehavioralStyle`: UIBehavioralStyle.
+- `compile_UINavigationBar_delegate`, `compile_protocols_UINavigationBar`, `compile_protocols_UINavigationController`: missing protocols.
+- `compile_UINavigationController_toolbar`, `compile_UINavigationController_barHideOnSwipeGestureRecognizer`: UIToolbar and UIPanGestureRecognizer.
+- `compile_UINavigationBar_standardAppearance`, `compile_UINavigationBar_compactAppearance`, `compile_UINavigationBar_scrollEdgeAppearance`, `compile_UINavigationBar_compactScrollEdgeAppearance`, `compile_UINavigationItem_standardAppearance`, `compile_UINavigationItem_compactAppearance`, `compile_UINavigationItem_scrollEdgeAppearance`, `compile_UINavigationItem_compactScrollEdgeAppearance`: UINavigationBarAppearance.
+- `compile_UINavigationItem_leftBarButtonItem`, `compile_UINavigationItem_leftBarButtonItems`, `compile_UINavigationItem_rightBarButtonItem`, `compile_UINavigationItem_rightBarButtonItems`, `compile_UINavigationItem_setLeftBarButton_animated`, `compile_UINavigationItem_setLeftBarButtonItems_animated`, `compile_UINavigationItem_setRightBarButton_animated`, `compile_UINavigationItem_setRightBarButtonItems_animated`, `compile_UINavigationItem_backBarButtonItem`, `compile_UINavigationItem_backAction`, `compile_UINavigationItem_centerItemGroups`, `compile_UINavigationItem_leadingItemGroups`, `compile_UINavigationItem_trailingItemGroups`, `compile_UINavigationItem_pinnedTrailingGroup`, `compile_UINavigationItem_searchBarPlacementBarButtonItem`, `compile_UINavigationItem_additionalOverflowItems`, `compile_UINavigationItem_overflowPresentationSource`, `compile_UINavigationItem_titleMenuProvider`, `compile_UINavigationItem_documentProperties`, `compile_UINavigationItem_renameDelegate`, `compile_UINavigationItem_searchController`: missing item, menu, action, document, search and delegate types.

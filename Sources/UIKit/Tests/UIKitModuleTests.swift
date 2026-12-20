@@ -1812,3 +1812,41 @@ final class UIKitTouchDeliveryTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 }
+
+// Target-only back button delivery, documented in UINavigationController memo D26.
+final class UIKitNavigationTests: XCTestCase {
+    func testBackButtonTapPopsTopController() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import UIKit
+            import Foundation
+            @MainActor func verify() {
+                let root = UIViewController()
+                let top = UIViewController()
+                let navigation = UINavigationController(rootViewController: root)
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = navigation
+                window.makeKeyAndVisible()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                navigation.pushViewController(top, animated: false)
+                window.layoutIfNeeded()
+                precondition(navigation.topViewController === top)
+                let bar = navigation.navigationBar
+                let point = bar.convert(CGPoint(x: 38, y: 22), to: window)
+                UIApplication.shared.injectTap(at: point, in: window)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(navigation.topViewController === root)
+                precondition(navigation.viewControllers.count == 1)
+                precondition(top.parent == nil)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "navigation-back-tap", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+}

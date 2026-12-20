@@ -5,8 +5,7 @@ Spec memo for a navigation stack: `UINavigationController` with its `UINavigatio
 controller, pushed and popped, with the frames of bar and content for inline and large titles, the title and the back button.
 What the area leaves out is in `docs/known-gaps/UIKit/UINavigationController.md`.
 
-"Documented behavior" is an own-words summary of the cited pages. The oracle has not run for this area: no answer is recorded yet,
-and no number below is an observation of it unless a golden of another area is cited.
+"Documented behavior" is an own-words summary of the cited pages. Oracle observations used by the implementation are recorded below.
 
 ## Sources
 
@@ -305,3 +304,19 @@ All receivers were in a visible window with a navigation controller containing o
 - `nav.setViewControllers([a, b, a], animated: false)` terminated with duplicate controller identities. Precondition: every member
   of a replacement stack must be distinct. `replace_duplicate_before` observes the proposed stack before replacement,
   and `replace_distinct_boundary` uses a distinct final controller.
+
+## Oracle observations used
+
+- N1: the six `*_raw_values` goldens record consecutive raw values beginning at zero in declaration order, except search placement: automatic 0, integrated (and inline) 1, stacked 2, integratedCentered 3, integratedButton 4.
+- N2, N3: `item_defaults`, `bar_defaults`, `item_mode_roundtrip`, and `item_hide_flags` show the default automatic large-title mode, default back display mode, nil back title, visible back button flag, and empty non-nil standalone bar items.
+- N4–N6: `title_after_item`, `title_before_item`, `ancestor_navigation` show independent item identity and propagation of controller title assignments, including nil; navigation ancestry is nil for the navigation controller itself.
+- N7–N9: `root_initialization`, `empty_initialization`, `push_before_show` show that a root or pushed controller is contained before its view loads. Only the top loads when shown.
+- N11–N12: `pop_to_root`, `pop_root_boundary`, `pop_missing` show removal order from lower to higher stack index and nil when no controller is removed.
+- N19: `visible_presented_navigation` records the top of a presented navigation controller as visible.
+- N23: `bar_pop_last` and `bar_replace_items` show that a standalone bar can pop its last item and nil assignment becomes an empty array.
+- N24–N26: `geometry_inline`, `geometry_large_always`, `geometry_large_automatic`, `geometry_large_inline`, `geometry_never_to_inline`, `geometry_never_to_automatic` show 54-point inline and 106-point expanded bars. Inline mode is small at the root and large with a previous item. Content fills the root and its safe-area top is the bar's bottom. The offscreen fallback in `geometry_offscreen` is 44 points at y=10, without a content safe-area adjustment. `geometry_child_100` gives y=10 for a visible child with no top safe inset.
+- N30–N35: `labels_back_default`, `labels_back_generic`, `labels_back_minimal`, `labels_large_to_inline`, `labels_empty`, `labels_nil`, `hits_back` show no back-title label, 17-point inline title and 34-point large title with hidden inline title, no labels for nil or empty text, and a 44-by-44 back hit region at x=16. This contradicts the documentation's suggestion that the default mode displays back text. The oracle font widths are not established by the available system font substitute.
+
+### Not probed
+
+Label layout with arbitrary Unicode text outside the installed font repertoire and safe-area placement for other device idioms are not established by these probes.
