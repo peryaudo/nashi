@@ -60,7 +60,8 @@ and `UIHostingController` (22). Completing them needs new compile probes, which 
 
 - `Environment`: the two initializers from an observable type. `EmptyView`: its conformances to `ChartContent`, `Commands`, `CustomizableToolbarContent`,
   `HomeContent`, `SceneAccessoryContent` and `ToolbarContent`, as far as they exist on the pinned release. `GeometryReader.content`.
-  `ViewBuilder.buildLimitedAvailability(_:)`. `ViewModifier.concat(_:)`. `Binding.subscript(_:)`.
+  `ViewModifier.concat(_:)`. `ViewBuilder`: the pages of `buildBlock(_:)`, `buildIf(_:)` and `buildLimitedAvailability(_:)` give
+  further overloads, for content other than views; only the forms for views have entries.
 
 - `ForEach`: the initializers from a `Binding` to a collection, with edit actions, from sections and from subviews, and those for tables, tabs, maps, charts
   and attachments. `DynamicViewContent`.
