@@ -515,21 +515,26 @@ remain separate.
   The structural model propagates the top indicator exclusion through
   content coordinates and establishes indicators during layout of an
   overflowing viewport with indicator clearance. The two end snapshots
-  also show the outer vertical thumb reaching its padded track end when
-  the offset is assigned at the content boundary. In contrast,
-  `snapshot_indicator_safe_area_full_never` requests an offset beyond
-  the boundary and records a thumb ending 3 2/3 points before that
-  track end. The model distinguishes a requested offset beyond the
-  boundary from one already at it during layout.
+  also show the outer vertical thumb reaching its padded track end.
 
-## Requested offset and indicator relayout probes awaiting oracle answers
+## Requested offset and indicator relayout oracle answers
 
 - S23: `snapshot_indicator_never_relayout_exact_end` and
-  `snapshot_indicator_never_relayout_beyond_end` each construct a fresh
-  full-screen scroll view under never adjustment, with content size
-  600 by 900. They assign offsets (20, 26) and (20, 35) respectively,
-  record the requested offset, and record the complete hierarchy and
-  bounds origin after each of two successive layouts. The second layout
-  is requested without assigning another offset. These matched cases
-  distinguish trailing clearance determined by the original request
-  from clearance determined by the clamped bounds origin on relayout.
+  `snapshot_indicator_never_relayout_beyond_end` establish the same
+  offset (20, 26) and vertical indicator root frame
+  (396, 82 2/3, 3, 722 2/3) on both layouts. Both leave 3 2/3 points
+  of clearance before the padded track end. The original requested
+  offset does not determine this clearance. The nested end snapshots
+  have a fitting horizontal extent and their outer vertical thumb
+  reaches its padded track end. The model retains the additional
+  clearance when the perpendicular content axis overflows or the
+  trailing safe-area padding does not cover the indicator thickness.
+
+## Not probed
+
+- The matched full-screen case with content height 900 and widths
+  equal to and greater than the viewport width remains open. Assign
+  the vertical offset at the content end under never adjustment and
+  record both indicator frames after layout, to distinguish the
+  perpendicular-axis overflow rule from a dependence on vertical
+  content extent.

@@ -141,17 +141,16 @@ open class UIScrollView: UIView {
     open override func layoutSubviews() {
         super.layoutSubviews()
         retainSafeAreaInsets()
-        let requested = contentOffset
-        let offset = constrainedOffset(requested)
-        if offset != requested { layer.bounds.origin = offset }
+        let offset = constrainedOffset(contentOffset)
+        if offset != contentOffset { layer.bounds.origin = offset }
         if (indicatorTopPadding > 0 || indicatorBottomPadding > 0)
             && (contentSize.width > bounds.width || contentSize.height > bounds.height) {
             ensureIndicatorViews()
         }
-        layoutIndicators(requestedOffset: requested)
+        layoutIndicators()
     }
 
-    private func layoutIndicators(requestedOffset: CGPoint) {
+    private func layoutIndicators() {
         guard indicatorViews.count == 2 else { return }
         let inset = adjustedContentInset
         let width = bounds.width
@@ -169,7 +168,7 @@ open class UIScrollView: UIView {
         // its safe-area padding does not already provide it.
         func thumb(viewport: CGFloat, extent: CGFloat, leading: CGFloat, trailing: CGFloat,
                    offset: CGFloat, leadingPadding: CGFloat, trailingPadding: CGFloat,
-                   vertical: Bool, beyondEnd: Bool) -> (CGFloat, CGFloat) {
+                   vertical: Bool, crossAxisOverflows: Bool) -> (CGFloat, CGFloat) {
             let total = extent + leading + trailing
             let trackStart = 3 + leadingPadding
             let trackEnd = 3 + trailingPadding
@@ -184,7 +183,7 @@ open class UIScrollView: UIView {
             }
             let length = distance == 0 ? track : max(36, align(track * (viewport / total)))
             let progress = distance > 0 ? min(1, max(0, (offset + leading) / distance)) : 0
-            let endClearance = trailingPadding >= 3 && !beyondEnd ? 0 : 3 + 2 / scale
+            let endClearance = trailingPadding >= 3 && !crossAxisOverflows ? 0 : 3 + 2 / scale
             let position = distance == 0 ? trackStart :
                 min(trackStart + (track - length) * progress, trackStart + track - length - endClearance)
             return (align(offset + position), length)
@@ -194,11 +193,11 @@ open class UIScrollView: UIView {
         let (y, verticalLength) = thumb(viewport: height, extent: contentSize.height,
             leading: inset.top, trailing: inset.bottom, offset: offset.y,
             leadingPadding: indicatorTopPadding, trailingPadding: bottomPadding, vertical: true,
-            beyondEnd: requestedOffset.y > offset.y)
+            crossAxisOverflows: contentSize.width + inset.left + inset.right > width)
         let (x, horizontalLength) = thumb(viewport: width, extent: contentSize.width,
             leading: inset.left, trailing: inset.right, offset: offset.x,
             leadingPadding: bottomPadding, trailingPadding: bottomPadding, vertical: false,
-            beyondEnd: requestedOffset.x > offset.x)
+            crossAxisOverflows: contentSize.height + inset.top + inset.bottom > height)
         indicatorViews[0].frame = CGRect(x: offset.x + width - 6, y: y, width: 3, height: verticalLength)
         indicatorViews[1].frame = CGRect(x: x, y: offset.y + height - 6, width: horizontalLength, height: 3)
         for indicator in indicatorViews { indicator.updateThumb() }
