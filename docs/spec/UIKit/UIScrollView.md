@@ -402,3 +402,24 @@ remain separate.
   excluded region to 62 points. It establishes and retains this
   padding at the same geometry and attachment transitions as the
   view's safe-area insets.
+
+## Safe-area callback transition probes awaiting oracle answers
+
+- S18–S19: `adjusted_callback_parent_moved`, `adjusted_callback_center_changed`
+  and `adjusted_callback_reparented` start with laid-out overflowing scroll
+  views in a shown window, overlapping its top excluded region. Moving their
+  parent, changing their own center, or reparenting them within the window
+  moves them inside the safe area and then back.
+  `adjusted_callback_first_show` lays out a full-screen scroll view while
+  its window is hidden and then shows the window for the first time.
+- `adjusted_callback_always_to_automatic` and `adjusted_callback_bounce_disabled`
+  start with small content in a laid-out full-screen scroll view and remove
+  the condition that previously admitted the vertical safe-area contribution.
+  They distinguish retaining the negative offset from returning to the
+  leading edge.
+- Each probe records the safe-area insets, adjusted insets, offset and
+  subclass callback log before the transition, directly afterward and after
+  layout. Each callback records those same three values in that order,
+  and the log is reset before each transition so its cumulative contents
+  distinguish callbacks during the change from those during layout.
+  The oracle answers for these transitions are pending.
