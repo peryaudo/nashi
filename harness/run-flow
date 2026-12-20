@@ -131,6 +131,8 @@ class Driver:
             raise RoundLimit("\n\n".join([f"Run limit reached for {name} ({limit}).", *self.review_exchange]))
 
     def log(self, text):
+        # One record is one line: dispatch_watch reads each line's time stamp.
+        text = " ".join(text.splitlines())
         stamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
         with (self.run_dir / "log").open("a", encoding="utf-8", errors="backslashreplace") as log:
             log.write(f"{stamp} {text}\n")

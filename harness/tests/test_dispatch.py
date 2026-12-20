@@ -4347,6 +4347,9 @@ else:
             self.assertEqual(result, dict(status="stuck", item=ITEM, branch="item/Foundation_Demo",
                                           step_id=records[0]["step_id"],
                                           reason=second["unmet"] + "\nHook rule: " + message))
+            # The reason has two lines; each line of the log is still a record of its own.
+            for line in (self.run_dir / "log").read_text().splitlines():
+                self.assertRegex(line, r"^\d{4}-\d\d-\d\dT[\d:.]+Z ")
 
     def test_work_hook_refusal_hands_rule_back_and_lands_after_work(self):
         self.assert_hook_refusal_retry({"summary": "Finished the work."}, landed=True)
