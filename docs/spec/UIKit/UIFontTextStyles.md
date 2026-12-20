@@ -262,7 +262,7 @@ feasible set bounded by the public records; they are not values read
 from Apple font data or a uniquely recovered internal representation.
 An independent calculation reproduces all 1,384 public optical and
 custom-weight records from S16/S22. With the setting of T6 pointing to
-the regular and bold test files, the Nashi-target judge reports 447/557 PASS.
+the regular and bold test files, the Nashi-target judge reports 451/561 PASS.
 The six width comparisons, two missing-type compile probes and 102 probes
 that need an italic or bold italic face are listed in the gaps file. All
 M1-M3 probes and the named-font measurements of M4 pass.
@@ -299,7 +299,8 @@ M1-M3 probes and the named-font measurements of M4 pass.
 The public set records S1–S25. The `vertical_metrics_*` and
 `bold_vertical_metrics_*` probes isolate the four required metrics for each of the eight first-app styles,
 including availability and the bold trait for the descriptor variant. The `bold_factory_vertical_*` probes
-record the same metrics for the bold system factory independently at all seven first-app point sizes. The existing compile probes cover
+record the same metrics for the bold system factory independently at all seven first-app point sizes. The target judge passes all seven.
+The existing compile probes cover
 the declarations used here. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. All eight first-app styles and the explicit light and bold weights at 17 points have independent single-line

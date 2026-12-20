@@ -75,9 +75,10 @@ The comparison launcher `tools/app-scenario` gets the same setting from `fix har
 ## Public judge results
 
 With `NASHI_SYSTEM_FONT_REGULAR` and `NASHI_SYSTEM_FONT_BOLD` set to the test
-copies, the Nashi-target judge reports 447/557 PASS and 110 FAIL. The independent
+copies, the Nashi-target judge reports 451/561 PASS and 110 FAIL. The independent
 vertical metrics for light, regular and bold at all seven first-app sizes pass,
-as do the eight preferred styles and their bold variants, and the named-font
+as do the eight preferred styles and their bold variants, the bold system factory at
+all seven first-app sizes, and the named-font
 metrics and measurements. The failures consist of the 102 italic-dependent
 probes above, the two missing-type compile probes and the six width comparisons below.
 The configured-font run of `CoreText/LineMeasure` reports 138/138 PASS, including
