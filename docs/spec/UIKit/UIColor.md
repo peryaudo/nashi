@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # UIKit/UIColor
 
-Spec memo for `UIColor` as far as fixed colors need it (PROMPT.md §7.6 step 2). "Documented behavior"
+Spec memo for `UIColor` covering fixed colors and explicit style resolution (PROMPT.md §7.6 step 2). "Documented behavior"
 holds own-words summaries of the cited pages. What the pages leave open is under "Unspecified".
 Oracle observations from the first run are recorded under "Probe coverage" and
 "Ended the process".
@@ -41,7 +41,7 @@ they were not read again for this area.
 
 ## Scope
 
-The 83 entries of this area in `api-docs/UIKit.json`, declared in two files:
+The entries of this area in `api-docs/UIKit.json`, declared in two files:
 
 - `Sources/UIKit/UIColor.swift`, which this area implements: the class, the four initializers
   [RGB], [W], [HSB], [CG], `cgColor`, the three getters, `withAlphaComponent(_:)`, `isEqual(_:)`,
@@ -51,9 +51,11 @@ The 83 entries of this area in `api-docs/UIKit.json`, declared in two files:
 - `resolvedColor(with:)` in `Sources/UIKit/UIColor.swift` passes the supplied collection to the
   retained provider and returns its result. Fixed colors return themselves. This follows [Dyn].
 - `Sources/UIKit/UIColor+Dynamic.swift` declares the eighteen adaptable colors of [Std] and the twenty
-  colors of [UI] but the two of [Text]. Their values await oracle observations. `UITraitCollection` is
-  declared there as a name without members, because two signatures need it; its entry is in the area
-  `UIKit/UITraitCollection` ([TraitStyleInventory.md](TraitStyleInventory.md)).
+  colors of [UI] but the two of [Text]. Their values await oracle observations. The inventory in
+  `UIKit/UITraitCollection` ([TraitStyleInventory.md](TraitStyleInventory.md)) includes the style
+  initializer and getter of `UITraitCollection` and the three style cases of `UIUserInterfaceStyle`,
+  along with the enum's other documented members and conformances. The inventory of other trait
+  collection members remains incomplete.
 
 How the entries were transcribed:
 
@@ -232,20 +234,37 @@ Compile probes
 
 ## Not probed
 
-- The `compile_UIColor_*` probes for adaptable colors, `init(dynamicProvider:)` and `resolvedColor(with:)`
-  only record `compiled: true`. The values of all adaptable colors are still needed: for each of light,
-  dark and unspecified styles, record `getRed` success and components, plus the resolved Quartz space
-  and component values. Interface level and accessibility contrast may also vary these values.
-- For `init(dynamicProvider:)` and `resolvedColor(with:)`, record provider invocation counts before and
-  after resolving for light and dark traits, the traits delivered to the closure, its returned color
-  components, and the identity of the resolved color. Also record whether resolving a fixed color
-  returns that same object. The target currently follows the explicit resolution contract of [Dyn].
 - Dynamic color equality, descriptions, copying, alpha replacement and getters using current traits
-  remain unobserved. Record these for two providers returning the same color and for a provider
-  returning different colors for light and dark traits. The trait inventory also lacks the style
-  initializer and property required to construct and inspect the collections.
+  remain unobserved. Interface level and accessibility contrast may also vary adaptable colors.
+
 - A pattern `CGColor`, which is the likely case of a space the getters refuse. The target declares no
   patterns. If every color of U8 converts, the false result and the untouched arguments stay unobserved.
+
+## Explicit style resolution awaiting oracle observations
+
+The existing [T] and [Dyn] references describe traits and explicit resolution. The
+inventory adds the public style initializer, style getter and enum used by the
+resolution calls, with oracle compilation still to verify their spelling and types.
+
+- U33. The five public semantic resolution probes cover the full palette listed in
+  the area's inventory, including legacy text and table background colors. Each
+  records getter success, RGBA values and bits, and resolved Quartz space and
+  components and bits for explicitly constructed light, dark and unspecified styles.
+  Tint color is observed under the oracle host's standing app tint, and unspecified
+  style under the host's standing default appearance. The probes change neither.
+- U34. `dynamic_provider_resolution` distinguishes eager invocation, invocation
+  on each resolution and reuse by resolving a provider repeatedly in different
+  styles. It records the invocation count and delivered styles before and after
+  resolution, returned Quartz components and identity against the supplied colors.
+  `fixed_resolution_identity` records identity and components for independently
+  initialized RGB and gray colors and a fixed named color in all three styles.
+- U35. `trait_style_roundtrip` records whether each of the three style cases
+  is preserved by the initializer and getter, without relying on raw values.
+- The holdout in UIKit/UIColor samples explicit resolution across palette categories
+  with a changed style sequence and dynamic provider invocation and identity with
+  different returned colors and resolution order. Full coverage resides under
+  `conformance/holdout/`.
+
 
 ## Probe coverage
 
