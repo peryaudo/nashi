@@ -124,14 +124,13 @@ compile probe. Additional missing inventory names remain in Unresolved until the
 public declarations or qualified witnesses supply ownership evidence. An app-defined
 nested type such as `EnvironmentValues.Diff` is excluded from the framework inventory.
 
-These observations do not record the getter result type or
-its behavior for arbitrary NSValue storage. `Foundation/KVC/g6_rect_bytes` records
-the CGRect type encoding `{CGRect={CGPoint=dd}{CGSize=dd}}` and four boxed
-coordinates through KVC. A direct `cgRectValue` value observation needs a typed
-CGRect result, coordinates from an NSValue created using that encoding, and
-separate observations for other boxed encodings and sizes. The inventory entry
-and these probes now belong to Foundation/NSNumber, as described in
-`docs/spec/Foundation/NSNumber.md`. Their oracle results are pending.
+`Foundation/KVC/g6_rect_bytes` records the CGRect type encoding
+`{CGRect={CGPoint=dd}{CGSize=dd}}` and four boxed coordinates through KVC.
+The Foundation/NSNumber inventory entry and subsequent oracle observations
+establish the typed CGRect result, selector, and coordinates for that encoding
+and two same-size non-rectangle encodings. Getter calls with 24-byte and
+40-byte encodings ended the process. See `docs/spec/Foundation/NSNumber.md`
+for the direct observations and the storage-size precondition.
 
 ## Target observations
 

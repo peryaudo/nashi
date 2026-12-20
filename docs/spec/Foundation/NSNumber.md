@@ -1365,7 +1365,9 @@ Apple's [NSValue.cgRectValue reference](https://developer.apple.com/documentatio
 
 The oracle's public `Foundation/KVC/g6_rect_bytes` records the encoding `{CGRect={CGPoint=dd}{CGSize=dd}}`. The new `nsvalue_cgrectvalue_rect` probe boxes fractional coordinates using that encoding and records each of the getter's four coordinates. `compile_nsvalue_cgRectValue` checks the property type, and `nsvalue_cgrectvalue_selector` records the public getter selector.
 
-Unspecified: whether the getter requires the rectangle encoding, the rectangle storage size, or both. Separate getter probes box a three-double structure, a five-double structure, and two four-double structures (flat and nested, with different names from CGRect) and record the coordinates if the calls return. Each has a storage probe stopping after a correctly sized byte read to establish that boxing itself succeeds. Oracle results, including any process termination, are pending.
+Unspecified: whether the getter requires the rectangle encoding, the rectangle storage size, or both. Separate getter probes boxed a three-double structure, a five-double structure, and two four-double structures (flat and nested, with different names from CGRect). Each has a storage probe stopping after a correctly sized byte read to establish that boxing itself succeeds.
+
+Observed: `compile_nsvalue_cgRectValue` compiled, and `nsvalue_cgrectvalue_selector` records `CGRectValue`. The three getter probes `nsvalue_cgrectvalue_rect`, `nsvalue_cgrectvalue_same_size_flat`, and `nsvalue_cgrectvalue_same_size_nested` each returned x = -7.25, y = -3.5, width = 12.75, height = 4.5. Both non-rectangle encodings have 32 bytes of storage. The size-mismatch calls ended the process, as recorded below. The observed getter accepts the two non-rectangle encodings of the correct size.
 
 ## Ended the process
 
@@ -1384,6 +1386,18 @@ case bound it (`nashi-probe-author.md` R64).
   Bounded by `v6_getValue_size_equal_int64` (the same value and a 16-byte buffer, with size 8)
   and `v6_getValue_size_equal_int32` (a 4-byte value with size 4 into an 8-byte buffer), which
   also show what the buffer beyond `size` holds afterwards.
+
+- `cgRectValue` on an `NSValue` created with `init(bytes:objCType:)` using a three-double structure
+  encoded as `{NashiTriple=ddd}` with values (-7.25, -3.5, 12.75), or a five-double structure
+  encoded as `{NashiFive=ddddd}` with values (-7.25, -3.5, 12.75, 4.5, 8.25). The first-app
+  inventory oracle run terminated with `NSInvalidArgumentException` in both cases, reporting
+  that the requested 32-byte read differed from the encoded sizes of 24 and 40 bytes, respectively.
+  Precondition: the encoded storage size equals `MemoryLayout<CGRect>.size`. The two calls
+  were discarded after the oracle observed these terminations. The probes
+  `nsvalue_cgrectvalue_smaller_storage` and `nsvalue_cgrectvalue_larger_storage` stop one step
+  earlier and establish that the values can be boxed and their exact-size bytes recovered.
+  The two same-size non-rectangle getter probes above exercise the nearest tested input size
+  and return the four coordinates, so the observations do not require the CGRect encoding.
 
 ## Probes
 
