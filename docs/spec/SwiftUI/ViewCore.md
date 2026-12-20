@@ -125,6 +125,21 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - The overrides that [HC] lists and this area needs have entries with their own pages. `viewDidLoad()` and `viewDidLayoutSubviews()` are not on
   the page. An override that adds nothing still has to call `super`.
 
+### API documentation coverage at landing
+
+The landing review identifies 14 incomplete type entries in `tools/api-docs-check --check`:
+`Binding`, `CoordinateSpaceProtocol`, `EmptyView`, `Environment`, `EnvironmentValues`, `ForEach`,
+`GeometryProxy`, `GeometryReader`, `Group`, `ModifiedContent`, `UIHostingController`, `View`,
+`ViewBuilder` and `ViewModifier`. The [known gaps](../../known-gaps/SwiftUI/ViewCore.md#members-of-this-areas-types-without-an-entry)
+list the missing member families from the official documentation review.
+
+The whole-type coverage check requires a compile probe for each newly transcribed current member.
+The item closes its existing probe set, including compile probes. Completion of the outstanding
+transcription therefore requires the planner to authorize reopening that set or assign ownership
+of the incomplete types to areas that can complete their transcription and compile coverage.
+The current review finding remains open for the planner before landing. The existing probes and
+oracle recordings are sufficient for this disposition; there is no new oracle request.
+
 ## How to observe
 
 - Put the hosting controller in a window as root, as the probes of `UIKit/UIViewController` do, and wait with
