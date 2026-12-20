@@ -4,6 +4,9 @@
 The area covers the eleven constants of [the memo](../../spec/UIKit/KeyboardNotifications.md) and declares, without behavior, the
 public types of text entry.
 
+The target build completed with zero errors and warnings, and `make conform FILTER=UIKit/KeyboardNotifications`
+reported 190/190 PASS, including the compile probes of the declarations. No public probe in this area remains failing.
+
 ## Left to `UIKit/TextInput`
 
 - The target posts none of the six notifications: it has no keyboard that would appear, so an observer is called only for what the

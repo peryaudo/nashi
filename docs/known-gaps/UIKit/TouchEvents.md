@@ -97,5 +97,7 @@ These probes await UIKit/TextInput:
 
 UIKit sessions reject text requests until that area implements focus and key input.
 
-After deferring text input, `make conform FILTER=UIKit/TouchEvents` reported 185/213 PASS and 28 FAIL.
-The 28 failures were the probes listed above and the six compile probes named before them. That run preceded the declarations.
+After the text entry declarations, `make conform FILTER=UIKit/TouchEvents` reported 191/213 PASS (18 FAIL, 4 TRAP).
+The six compile probes named before the list now pass. The listed first-responder and focused action probes fail to compile
+because the first-responder API is absent. The four `key_input_*` probes trap in `UIControl.init(frame:)` because text
+entry behavior remains unimplemented.
