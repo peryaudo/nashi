@@ -2,19 +2,12 @@
 import SwiftData
 import ProbeKit
 
-@SwiftData.Model
-private final class InventoryFetchModel {
-    var value: Int = 0
-
-    init() {}
-}
-
 @MainActor
 func probe_SwiftData_FirstAppInventory_compile_ModelContext_fetch(_ r: Recorder) {
-    let reference: (ModelContext, FetchDescriptor<InventoryFetchModel>) throws -> [InventoryFetchModel] = {
-        context, descriptor in
+    func reference<Model: PersistentModel>(
+        _ context: ModelContext, _ descriptor: FetchDescriptor<Model>
+    ) throws -> [Model] {
         try context.fetch(descriptor)
     }
-    _ = reference
     r.record("compiles", true)
 }

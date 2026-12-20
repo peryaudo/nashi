@@ -2,15 +2,10 @@
 import SwiftData
 import ProbeKit
 
-@SwiftData.ModelActor
-private actor FirstAppOwnershipContainerActor {
-    func referenceContainer() -> SwiftData.ModelContainer {
-        self.modelContainer
-    }
-}
-
 @MainActor
 func probe_SwiftData_FirstAppInventory_compile_ownership_member_ModelActor_modelContainer(_ r: Recorder) {
-    _ = FirstAppOwnershipContainerActor.self
+    func reference<A: SwiftData.ModelActor>(_ actor: A) -> SwiftData.ModelContainer {
+        actor.modelContainer
+    }
     r.record("compiles", true)
 }

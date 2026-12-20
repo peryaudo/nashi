@@ -2,18 +2,10 @@
 import SwiftData
 import ProbeKit
 
-@SwiftData.Model
-private final class FirstAppOwnershipInsertEntity {
-    var value: Int = 0
-
-    init() {}
-}
-
 @MainActor
 func probe_SwiftData_FirstAppInventory_compile_ownership_member_ModelContext_insert(_ r: Recorder) {
-    let reference = { (context: SwiftData.ModelContext, entity: FirstAppOwnershipInsertEntity) in
+    func reference<Model: PersistentModel>(_ context: SwiftData.ModelContext, _ entity: Model) -> Void {
         context.insert(entity)
     }
-    _ = reference
     r.record("compiles", true)
 }

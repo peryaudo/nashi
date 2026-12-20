@@ -1,16 +1,13 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftData/FirstAppInventory
 
-All 48 public compile witnesses have successful oracle goldens. The target run reports 26 PASS and 22 FAIL. The declarations exist in
+Before the declaration-witness revisions, all 48 public compile witnesses had successful oracle goldens. The target run reported 26 PASS and 22 FAIL. The declarations exist in
 `Sources/SwiftData/SwiftData.swift` except for the Query declarations deferred to `SwiftData/QueryDeclarations`.
 The following public witnesses wait for the compiler plugin planned in `SwiftData/Macros`.
 The plugin module provides the model or model actor expansion used in each witness.
 
 Probe IDs below are relative to this area.
 
-- `compile_FetchDescriptor_init_arguments`
-- `compile_ModelContext_fetch`
-- `compile_ModelContext_insert`
 - `compile_macro_Attribute_arguments`
 - `compile_macro_Relationship_arguments`
 - `compile_ownership_macro_Attribute`
@@ -18,17 +15,12 @@ Probe IDs below are relative to this area.
 - `compile_ownership_macro_ModelActor`
 - `compile_ownership_macro_Relationship`
 - `compile_ownership_macro_Transient`
-- `compile_ownership_member_FetchDescriptor_init`
-- `compile_ownership_member_ModelActor_modelContainer`
-- `compile_ownership_member_ModelActor_modelContext`
-- `compile_ownership_member_ModelContext_fetch`
-- `compile_ownership_member_ModelContext_insert`
-- `compile_ownership_member_Schema_init`
-- `compile_ownership_type_FetchDescriptor`
 
-The store witnesses in this list require the plugin only for their setup. They can check the
-same store declarations using generic parameters constrained to `PersistentModel` or `ModelActor`.
-The macro witnesses require actual compiler expansion and wait for `SwiftData/Macros`.
+The store witnesses previously requiring the plugin only for setup now use generic parameters
+constrained to `PersistentModel` or `ModelActor`. The separate ModelConfiguration conformance
+witness checks both conformances independently of Query. The revised witnesses await fresh oracle
+goldens and target verification. The macro witnesses require actual compiler expansion and wait
+for `SwiftData/Macros`.
 
 These witnesses also wait for declarations in `SwiftUI/FirstAppDeclarations` and the
 associated declarations and macro expansion in `SwiftData/QueryDeclarations`:

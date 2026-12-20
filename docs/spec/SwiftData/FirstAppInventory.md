@@ -146,8 +146,8 @@ SDK accepts `configuration.name` as a `String`.
 ## Compile probes
 
 Each only type-checks its references and records `compiles`; none opens a store, and a closure that uses
-a container or a context is never called. The 27 probes `compile_ownership_*` exist with goldens, and the
-entries name one of them where it already states the whole type. The other entries name the new compile probes below. Each of the 21 new probes also has an oracle golden recording `compiles: true`.
+a container or a context is never called. The 27 original probes `compile_ownership_*` have oracle goldens, and the
+entries name one of them where it already states the whole type. The other entries name the new compile probes below. Each of the 21 original additional probes also had an oracle golden recording `compiles: true` before the declaration-witness revisions below.
 The probes use explicit type annotations on API references to check signatures.
 
 | Probe | Must reference |
@@ -163,21 +163,22 @@ The probes use explicit type annotations on API references to check signatures.
 | `compile_types_named_in_declarations` | the metatypes of `Schema.Attribute`, `Schema.Attribute.Option`, `Schema.Relationship`, `Schema.Relationship.Option`, `Schema.Relationship.DeleteRule`, `ModelConfiguration.GroupContainer`, `ModelConfiguration.CloudKitDatabase`, and of `any SchemaMigrationPlan` and `any DataStoreConfiguration` |
 | `compile_default_argument_values` | `.nullify` and the two `.automatic`, each given to a name of its type |
 | `compile_DataStoreConfiguration_name` | in a generic function over `C: DataStoreConfiguration`, `name` as `String` |
+| `compile_conformances_ModelConfiguration` | `ModelConfiguration` passed independently to generic parameters constrained to `Hashable` and to `DataStoreConfiguration` |
 | `compile_conformances_FirstApp` | `ModelConfiguration` passed to generic parameters constrained to `Hashable` and to `DataStoreConfiguration`, and `Query<Model, [Model]>` to one constrained to `SwiftUI.DynamicProperty` |
 | `compile_ModelConfiguration_init_arguments` | the initializer with all six labels, typed `String?`, `Schema?`, `Bool`, `Bool`, `GroupContainer`, `CloudKitDatabase` |
 | `compile_ModelContainer_init_migrationPlan` | in a throwing closure, the initializer with a plan typed `(any SchemaMigrationPlan.Type)?` and configurations typed `[ModelConfiguration]` |
 | `compile_ModelContainer_init_dataStoreConfigurations` | in a throwing closure, the initializer with configurations typed `[any DataStoreConfiguration]` |
 | `compile_ModelContainer_configurations` | reading and assigning `configurations` as `Set<ModelConfiguration>` |
 | `compile_ModelContainer_mainContext` | in a `@MainActor` closure, `mainContext` as `ModelContext` |
-| `compile_ModelContext_fetch` | in a closure typed `(ModelContext, FetchDescriptor<Model>) throws -> [Model]`, the call |
-| `compile_ModelContext_insert` | in a closure typed `(ModelContext, Model) -> Void`, the call |
+| `compile_ModelContext_fetch` | in a generic function over `Model: PersistentModel`, the call returning `[Model]` |
+| `compile_ModelContext_insert` | in a generic function over `Model: PersistentModel`, the call returning `Void` |
 | `compile_ModelContext_transaction` | in a throwing closure, one call with the label `block` and a throwing closure, and one with a trailing closure |
 | `compile_FetchDescriptor_init_arguments` | the initializer with `Predicate<Model>?` and `[SortDescriptor<Model>]`; and the calls without arguments and with `predicate` alone |
 
 ## Unspecified: confirm with a probe
 
-- U1. The pinned SDK accepts each reference as typed above. The public golden of every probe in the
-  compile-probe table records `compiles: true`.
+- U1. The pinned SDK accepts each reference as typed above. The compile-probe table expects `compiles: true`; the revised witnesses and independent
+  conformance witness await a fresh oracle run.
 
 ## Not probed
 
@@ -200,7 +201,7 @@ bodies trap through `nashiUnimplemented`. Macro declarations reference the futur
 The `Query` type, macro, initializer and conformance belong to `SwiftData/QueryDeclarations`,
 which depends on the SwiftUI declarations of `Transaction` and `DynamicProperty`.
 
-The filtered target run of this area reports 26 PASS and 22 FAIL. The remaining compile
+The filtered target run before the declaration-witness revisions reported 26 PASS and 22 FAIL. The remaining compile
 witnesses and the prerequisites they need are listed in
 [Known gaps](../../known-gaps/SwiftData/FirstAppInventory.md).
 
@@ -208,6 +209,11 @@ witnesses and the prerequisites they need are listed in
 
 The revised declaration goal defers Query to `SwiftData/QueryDeclarations` and app source
 type-checking to `SwiftData/Macros` and `nashi/BuildFirstApp`. The target compiler diagnosed the
-missing `NashiSwiftDataMacros` plugin in the inventory witnesses that expand macros. Witnesses
-of store signatures can use a generic parameter constrained to `PersistentModel` or `ModelActor`
-to check declarations independently of macro expansion.
+missing `NashiSwiftDataMacros` plugin in the inventory witnesses that expand macros. The revised FetchDescriptor type and initializer, ModelContext fetch and insert, Schema initializer,
+and ModelActor member witnesses use generic parameters constrained to `PersistentModel` or
+`ModelActor`. The ModelActor context reference uses an isolated actor parameter; its container
+reference uses an ordinary actor parameter. These functions are type-checked without being invoked.
+The two ModelConfiguration conformance entries point to the independent compile witness, which
+imports SwiftData and ProbeKit. The original combined witness retains its Query check. Fresh oracle
+goldens and a filtered target run will verify the revised witnesses. The filtered
+target judge after these changes reported public 26/49 PASS (12 FAIL, 11 NO_GOLDEN).

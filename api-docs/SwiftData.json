@@ -534,7 +534,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
       "area": "SwiftData/Store",
-      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_FirstApp"
+      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_ModelConfiguration"
     },
     {
       "name": "ModelConfiguration:Hashable",
@@ -552,7 +552,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
       "area": "SwiftData/Store",
-      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_FirstApp"
+      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_ModelConfiguration"
     },
     {
       "name": "ModelConfiguration.name",
