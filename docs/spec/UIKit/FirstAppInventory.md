@@ -149,14 +149,22 @@ The `compile_ownership_*` goldens of this area record `compiles: true` for refer
 some members, as [the ownership memo](../first-app-ownership.md) describes. They show that the spelling exists.
 They leave the isolation, the superclass, the settability and the default arguments open.
 
-## Unspecified: confirm with a probe
+## Oracle answers from this item
 
-- U1. The pinned SDK accepts each entry as typed above. The golden of its probe settles it: `compiles: true`, or
-  a compiler diagnostic that shows the entry to be wrong.
-- U2. The pinned iOS 26.2 is earlier than some pages' state (deprecations at 27.0). Whether an isolation or
-  `Sendable` annotation already holds there: the constants read in a nonisolated function (`nonisolated`), and
-  the completion given as a value typed `@MainActor @Sendable (Bool) -> Void`. A diagnostic shows that the
-  annotation is missing.
+- U1. The 72 declaration witnesses of this area each have a golden recording `compiles: true` on the pinned
+  iOS 26.2. The compile probe named by each new API entry establishes that its typed reference is accepted.
+- U2. The goldens of `compile_UIApplication_keyboardWillHideNotification`,
+  `compile_UIApplication_keyboardWillShowNotification`, `compile_UIApplication_openSettingsURLString`,
+  `compile_UIResponder_keyboardWillHideNotification`, `compile_UIResponder_keyboardWillShowNotification`
+  and `compile_UIResponder_keyboardFrameEndUserInfoKey` confirm that their nonisolated reads compile.
+  `compile_UIApplication_open_options_completionHandler` confirms that calling `open` with an optional
+  `@MainActor @Sendable (Bool) -> Void` completion and calling it with the URL alone both compile.
+  These witnesses establish acceptance of those calls and reads.
+
+The regenerated first-app report resolves all 50 UIKit rows to inventory entries, including the
+initializer-shaped spelling of `UIImageWriteToSavedPhotosAlbum`, which resolves to the global function.
+The Linux host judge reports all 101 compile witnesses as FAIL because of missing modules, as recorded
+in [the known gaps](../../known-gaps/UIKit/FirstAppInventory.md).
 
 ## Not probed
 

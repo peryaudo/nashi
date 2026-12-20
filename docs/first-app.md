@@ -462,11 +462,11 @@ See `tools/api-usage/README.md` for limitations.
 | .url | members | 1 | no | no | UIOpenURLContext.url (documented receiver result: Set&lt;UIOpenURLContext&gt;.first) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UIOpenURLContext_url) (receiver candidate) |
 | UIApplication | types | 11 | yes | yes | UIApplication |
 | UIApplication.LaunchOptionsKey | types | 1 | yes | yes | UIApplication.LaunchOptionsKey |
-| UIApplication.keyboardWillHideNotification | members | 1 | no | no entry | UIApplication.keyboardWillHideNotification (receiver type inventory or declaration) |
-| UIApplication.keyboardWillShowNotification | members | 1 | no | no entry | UIApplication.keyboardWillShowNotification (receiver type inventory or declaration) |
-| UIApplication.openSettingsURLString | members | 1 | no | no entry | UIApplication.openSettingsURLString (receiver type inventory or declaration) |
+| UIApplication.keyboardWillHideNotification | members | 1 | no | no | UIApplication.keyboardWillHideNotification |
+| UIApplication.keyboardWillShowNotification | members | 1 | no | no | UIApplication.keyboardWillShowNotification |
+| UIApplication.openSettingsURLString | members | 1 | no | no | UIApplication.openSettingsURLString |
 | UIApplication.shared | members | 2 | yes | yes | UIApplication.shared |
-| .open(_:options:completionHandler:) | members | 1 | no | no entry | .open(_:options:completionHandler:) (documented receiver result: UIApplication.shared) |
+| .open(_:options:completionHandler:) | members | 1 | no | no | UIApplication.open(_:options:completionHandler:) (documented receiver result: UIApplication.shared) |
 | .windows | members | 1 | no | no | UIApplication.windows (documented receiver result: UIApplication.shared) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UIApplication_windows) (receiver candidate) |
 | .windowLevel | members | 2 | no | no | UIWindow.windowLevel (oracle receiver result: UIApplication.shared.windows.&lt;element&gt;) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UIWindow_windowLevel_typed) (receiver candidate) |
 | .rawValue | members | 2 | no | no | UIWindow.Level.rawValue (oracle receiver result: UIApplication.shared.windows.&lt;element&gt;.windowLevel) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UIWindow_Level_rawValue) (receiver candidate) |
@@ -474,7 +474,7 @@ See `tools/api-usage/README.md` for limitations.
 | .frame | members | 1 | yes | some | UIView.frame (oracle receiver result: UIApplication.shared.windows.sorted(by:).&lt;element&gt;) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UIWindow_frame) (receiver candidate) (Linux: UIKit/FirstAppInventory/compile_ownership_member_UIWindow_frame is FAIL, UIKit/UIView/compile_UIView_frame PASS) (target evidence: UIKit/UIView/compile_UIView_frame) |
 | UIApplicationDelegate | types | 1 | yes | yes | UIApplicationDelegate |
 | UIBackgroundFetchResult | types | 3 | no | no | UIBackgroundFetchResult (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UIBackgroundFetchResult) |
-| .noData | members | 1 | no | no entry | .noData (written receiver root: UIBackgroundFetchResult) |
+| .noData | members | 1 | no | no | UIBackgroundFetchResult.noData (written receiver root: UIBackgroundFetchResult) |
 | UIColor | types | 5 | yes | yes | UIColor |
 | UIColor.separator | members | 1 | yes | yes | UIColor.separator |
 | UIColor.systemBackground | members | 2 | yes | yes | UIColor.systemBackground |
@@ -484,24 +484,24 @@ See `tools/api-usage/README.md` for limitations.
 | UIGraphicsImageRenderer.init(size:) | members | 1 | no | no | UIGraphicsImageRenderer.init(size:) |
 | UIImage | types | 9 | no | no | UIImage (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UIImage) |
 | UIImage.init(data:) | members | 1 | no | no | UIImage.init(data:) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UIImage_init_data) |
-| UIImageWriteToSavedPhotosAlbum | types | 1 | no | no | UIImageWriteToSavedPhotosAlbum (oracle compiles: UIKit/FirstAppInventory/compile_ownership_function_UIImageWriteToSavedPhotosAlbum) |
-| UIImageWriteToSavedPhotosAlbum.init(_:_:_:_:) | members | 1 | no | no entry | UIImageWriteToSavedPhotosAlbum.init(_:_:_:_:) (root oracle compile: UIKit/FirstAppInventory/compile_ownership_function_UIImageWriteToSavedPhotosAlbum) |
+| UIImageWriteToSavedPhotosAlbum | types | 1 | no | no | UIImageWriteToSavedPhotosAlbum(_:_:_:_:) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_function_UIImageWriteToSavedPhotosAlbum) |
+| UIImageWriteToSavedPhotosAlbum.init(_:_:_:_:) | members | 1 | no | no | UIImageWriteToSavedPhotosAlbum(_:_:_:_:) |
 | UIImpactFeedbackGenerator | types | 1 | no | no | UIImpactFeedbackGenerator (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UIImpactFeedbackGenerator) |
-| .impactOccurred() | members | 1 | no | no entry | .impactOccurred() (constructor origin: UIImpactFeedbackGenerator) |
+| .impactOccurred() | members | 1 | no | no | UIImpactFeedbackGenerator.impactOccurred() (constructor origin: UIImpactFeedbackGenerator) |
 | UIImpactFeedbackGenerator.init(style:) | members | 1 | no | no | UIImpactFeedbackGenerator.init(style:) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UIImpactFeedbackGenerator_init, UIKit/FirstAppInventory/compile_ownership_member_UIImpactFeedbackGenerator_init_medium) |
 | UINotificationFeedbackGenerator | types | 2 | no | no | UINotificationFeedbackGenerator (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UINotificationFeedbackGenerator) |
 | .notificationOccurred(_:) | members | 2 | no | no | UINotificationFeedbackGenerator.notificationOccurred(_:) (constructor origin: UINotificationFeedbackGenerator) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UINotificationFeedbackGenerator_notificationOccurred_error, UIKit/FirstAppInventory/compile_ownership_member_UINotificationFeedbackGenerator_notificationOccurred_success) (receiver candidate) |
 | UINotificationFeedbackGenerator.init() | members | 2 | no | no | UINotificationFeedbackGenerator.init() (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UINotificationFeedbackGenerator_init) |
 | UIOpenURLContext | types | 3 | no | no | UIOpenURLContext (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UIOpenURLContext) |
 | UIResponder | types | 3 | yes | yes | UIResponder |
-| UIResponder.keyboardFrameEndUserInfoKey | members | 1 | no | no entry | UIResponder.keyboardFrameEndUserInfoKey (receiver type inventory or declaration) |
+| UIResponder.keyboardFrameEndUserInfoKey | members | 1 | no | no | UIResponder.keyboardFrameEndUserInfoKey |
 | UIScene | types | 4 | no | no | UIScene (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UIScene) |
 | UIScene.ConnectionOptions | types | 1 | no | no | UIScene.ConnectionOptions (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UIScene_ConnectionOptions) |
 | UISceneConfiguration | types | 3 | no | no | UISceneConfiguration (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UISceneConfiguration) |
-| .delegateClass | members | 1 | no | no entry | .delegateClass (written receiver root: UISceneConfiguration) |
+| .delegateClass | members | 1 | no | no | UISceneConfiguration.delegateClass (written receiver root: UISceneConfiguration) |
 | UISceneConfiguration.init(name:sessionRole:) | members | 1 | no | no | UISceneConfiguration.init(name:sessionRole:) (oracle compiles: UIKit/FirstAppInventory/compile_ownership_member_UISceneConfiguration_init) |
 | UISceneSession | types | 1 | no | no | UISceneSession (oracle compiles: UIKit/FirstAppInventory/compile_ownership_type_UISceneSession) |
-| .role | members | 1 | no | no entry | .role (written receiver root: UISceneSession) |
+| .role | members | 1 | no | no | UISceneSession.role (written receiver root: UISceneSession) |
 | UIScreen | types | 1 | yes | yes | UIScreen |
 | UIScreen.main | members | 1 | yes | yes | UIScreen.main |
 | .bounds | members | 1 | yes | yes | UIScreen.bounds (documented receiver result: UIScreen.main) |
