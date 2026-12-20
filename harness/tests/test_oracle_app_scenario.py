@@ -39,7 +39,8 @@ class ScenarioTests(unittest.TestCase):
             subprocess.run(["swiftc", str(ROOT / "oracle/OracleHost/Sources/AppScenario/SnapshotSelection.swift"),
                             str(ROOT / "harness/tests/ScenarioSnapshotSelectionTests.swift"),
                             "-o", str(executable)], check=True, timeout=60)
-            subprocess.run([str(executable)], check=True, timeout=10)
+            subprocess.run([str(executable), str(ROOT / "apps/clean-architecture-swiftui/scenario.json")],
+                           check=True, timeout=10)
 
     def test_invalid_inputs(self):
         base = {"version": 1, "project": "Example.xcodeproj", "target": "Example",

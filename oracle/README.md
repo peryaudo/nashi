@@ -388,6 +388,12 @@ target name (`target`), and two arrays:
   XCUI coordinate and performs a real tap, followed by typing for `type`.
   The Countries selectors use the sorted list and view sizes in the pinned
   app's CountriesList, CountryCell, CountryDetails and ModalFlagView sources.
+  The launch observation records a large-title area and navigation bar, but
+  supplies no search-field frame. The search action tries class matches at
+  both edges before geometry-only candidates, bottom first in each group.
+  The bottom placement is a candidate suggested by the review's cited Apple
+  WWDC25 session 323 (<https://developer.apple.com/videos/play/wwdc2025/323/>).
+  Its application to the Countries NavigationStack remains unobserved.
   The exact later-step geometry still requires the live judge.
 
 The Mac runner copies the app source to its work directory, adds a UI-testing

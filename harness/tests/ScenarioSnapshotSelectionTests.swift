@@ -17,6 +17,7 @@ struct ScenarioSnapshotSelectionTests {
     }
 
     static func main() throws {
+        try testCountriesSearchPlacement()
         let hidden = node("UIView", [0, 0, 200, 400], hidden: true,
                           children: [node("<private>", [10, 20, 180, 40])])
         let invalid = node("<private>", [10, "NaN", 180, 40])
@@ -63,5 +64,39 @@ struct ScenarioSnapshotSelectionTests {
             _ = try decode(SnapshotNode.self, node("UIWindow", [0, 0, 200]))
             preconditionFailure("malformed frame decoded")
         } catch { }
+    }
+
+    static func testCountriesSearchPlacement() throws {
+        struct Step: Decodable {
+            let id: String
+            let coordinate: [SnapshotSelector]?
+        }
+        struct Manifest: Decodable { let steps: [Step] }
+        let data = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
+        let manifest = try JSONDecoder().decode(Manifest.self, from: data)
+        guard let selectors = manifest.steps.first(where: { $0.id == "search" })?.coordinate else {
+            preconditionFailure("missing Countries search coordinate selectors")
+        }
+        let topFrame = [20, 100, 360, 40]
+        let bottomFrame = [20, 700, 360, 48]
+        let topDecoy = node("<private>", topFrame)
+        let bottomDecoy = node("<private>", bottomFrame)
+        let topField = node("UITextField", topFrame)
+        let bottomField = node("UISearchBar", bottomFrame)
+        let topPoint = CGPoint(x: 0.5, y: 0.15)
+        let bottomPoint = CGPoint(x: 0.5, y: 0.905)
+
+        func coordinate(_ children: [[String: Any]]) throws -> CGPoint? {
+            let window = node("UIWindow", [0, 0, 400, 800], children: children)
+            return try decode(SnapshotNode.self, window).coordinate(matching: selectors)
+        }
+        let bottomClassMatch = try coordinate([topDecoy, bottomField])
+        let topClassMatch = try coordinate([topField, bottomDecoy])
+        let geometryMatch = try coordinate([topDecoy, bottomDecoy])
+        let topGeometryMatch = try coordinate([topDecoy])
+        precondition(bottomClassMatch == bottomPoint)
+        precondition(topClassMatch == topPoint)
+        precondition(geometryMatch == bottomPoint)
+        precondition(topGeometryMatch == topPoint)
     }
 }
