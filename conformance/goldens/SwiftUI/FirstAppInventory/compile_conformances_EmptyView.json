@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_conformances_EmptyView",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c0e1d3ce75aee3afcafd2a1caf29d7dffdfee3e4adc2c7b9b1827e4c7a90ef9"
+}
