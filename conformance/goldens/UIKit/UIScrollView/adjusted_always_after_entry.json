@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_always_after_entry",
+  "records": [
+    {
+      "key": "beforeInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "alwaysInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "alwaysOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "alwaysLayoutInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "alwaysLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efd38b20884e65e8b101549c071c95bab225ea3e80fe4304b4b51ee1fce54b42"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_view_hidden_no_prior_read",
+  "records": [
+    {
+      "key": "after",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cacc1d1cf0a37b4e6c44d8cc7d589df73949ac19bdca3978941409b920a86a7"
+}

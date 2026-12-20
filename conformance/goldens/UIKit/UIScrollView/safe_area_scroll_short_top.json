@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_scroll_short_top",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [52.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "720e2721ce37a46e19b256a72ae293fbd2306418673817dfdd81f999fea47c70"
+}

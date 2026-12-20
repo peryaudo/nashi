@@ -1,0 +1,30 @@
+{
+  "probe": "UIKit/UIScrollView/snapshot_indicator_bounds_origin",
+  "records": [
+    {
+      "key": "structure",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [20.0, 35.0, 100.0, 80.0],
+        "children": [],
+        "class": "UIScrollView",
+        "frame": [30.0, 40.0, 100.0, 80.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [20.0, 35.0, 100.0, 80.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 80.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [20.0, 35.0, 100.0, 80.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a12d220edf1c56e6475877e105458e29d8d86f4158626605a411861a7d525d1d"
+}

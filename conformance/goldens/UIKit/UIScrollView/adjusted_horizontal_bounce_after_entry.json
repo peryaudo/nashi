@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_horizontal_bounce_after_entry",
+  "records": [
+    {
+      "key": "beforeInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "enabledInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "enabledOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "enabledLayoutInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "enabledLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76160897073621a361910d4cadef9c9dce1db7a3d00284c317b3ef29d39e433a"
+}

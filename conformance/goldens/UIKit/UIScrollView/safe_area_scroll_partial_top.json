@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_scroll_partial_top",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [32.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7976b6f4e9a439950d5d285c93fa042e36ac1e4aeb92fa2888706da4f8742d6c"
+}

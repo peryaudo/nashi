@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_view_past_top",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "116bdea4fc57d653681d2c039ef25b48f4870ddb0b45eac7b0500a1970afa5c6"
+}

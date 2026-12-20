@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_view_parent_moved",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "moved",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "movedLayout",
+      "kind": "geometry",
+      "value": [22.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "inside",
+      "kind": "geometry",
+      "value": [22.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returned",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returnedLayout",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "692dca57587262258592778145f39f3f5fe986c74f9889403a811df1b535513e"
+}

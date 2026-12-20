@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_size_after_entry_nonleading",
+  "records": [
+    {
+      "key": "beforeInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeOffset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    },
+    {
+      "key": "tallInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "tallOffset",
+      "kind": "geometry",
+      "value": [0.0, -27.0]
+    },
+    {
+      "key": "tallLayoutInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "tallLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, -27.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85faeff0ef1ac3bc071f4549b010e8868bc74769101cc6597d0c5552b1bf8e1f"
+}
