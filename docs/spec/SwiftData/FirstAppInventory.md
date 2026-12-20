@@ -147,8 +147,8 @@ SDK accepts `configuration.name` as a `String`.
 
 Each only type-checks its references and records `compiles`; none opens a store, and a closure that uses
 a container or a context is never called. The 27 probes `compile_ownership_*` exist with goldens, and the
-entries name one of them where it already states the whole type. The other entries name the probes below,
-which do not exist yet. An explicit type annotation on every value is what makes them check a signature.
+entries name one of them where it already states the whole type. The other entries name the new compile probes below. Their oracle results are pending.
+The probes use explicit type annotations on API references to check signatures.
 
 | Probe | Must reference |
 |---|---|
