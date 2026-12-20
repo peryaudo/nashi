@@ -34,16 +34,23 @@ private func storedChild(_ value: Any, at index: Int) -> (label: String?, value:
     return (name.flatMap { String(validatingCString: $0) }, child)
 }
 
-private func equal(_ lhs: Any, _ rhs: Any) -> Bool {
+private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false) -> Bool {
     guard type(of: lhs) == type(of: rhs) else { return false }
     if let lhs = lhs as? Color, let rhs = rhs as? Color {
         if let left = lhs.color, let right = rhs.color { return left.isEqual(right) }
         return lhs.color == nil && rhs.color == nil
     }
     if let lhs = lhs as? any MountProperty { return lhs.sameInput(as: rhs) }
-    if let lhs = lhs as? any Equatable {
+    var semanticEqual = false
+    if let comparable = lhs as? any Equatable {
         func compare<T: Equatable>(_ lhs: T) -> Bool { (rhs as? T) == lhs }
-        return compare(lhs)
+        semanticEqual = compare(comparable)
+        if !structural || !semanticEqual { return semanticEqual }
+        // Scalar and collection values already provide their value comparison.
+        if lhs is any BinaryInteger || lhs is any BinaryFloatingPoint || lhs is Bool
+            || lhs is any Collection || type(of: lhs) == AnyHashable.self || lhs is Locale {
+            return true
+        }
     }
     switch UnicodeScalar(Int(reflectionStyle(lhs))) {
     case "c": return (lhs as AnyObject) === (rhs as AnyObject)
@@ -51,13 +58,13 @@ private func equal(_ lhs: Any, _ rhs: Any) -> Bool {
         guard let a = reflectionEnumCase(lhs), let b = reflectionEnumCase(rhs),
               String(validatingCString: a) == String(validatingCString: b) else { return false }
     case "s", "t": break
-    default: return false
+    default: return semanticEqual
     }
     let count = reflectionCount(lhs, type: type(of: lhs))
     guard count == reflectionCount(rhs, type: type(of: rhs)) else { return false }
     for index in 0..<count {
         let a = storedChild(lhs, at: index), b = storedChild(rhs, at: index)
-        guard a.label == b.label, equal(a.value, b.value) else { return false }
+        guard a.label == b.label, equal(a.value, b.value, structural: structural) else { return false }
     }
     return true
 }
@@ -68,6 +75,7 @@ internal enum EvaluationContext {
     @TaskLocal static var deferredOwner: ViewNode?
     @TaskLocal static var bindingReads: BindingReadScope?
     @TaskLocal static var environmentLookup: EnvironmentLookup?
+    @TaskLocal static var overlaysContent = false
 
     static func evaluate<T>(on node: ViewNode, _ body: () -> T) -> T {
         $node.withValue(node) {
@@ -148,6 +156,7 @@ internal protocol MountProperty {
     private let lock = NSRecursiveLock()
     private weak var node: ViewNode?
     private var readers: [ObjectIdentifier: WeakNode] = [:]
+    private var hasCompared = false
 
     init(_ value: Value) {
         initial = value
@@ -176,9 +185,14 @@ internal protocol MountProperty {
     }
 
     func write(_ value: Value) {
+        // A state assignment while evaluating the view is not applied to the mounted graph.
+        guard EvaluationContext.node == nil else { return }
         let targets = lock.withLock {
-            guard node != nil, !equal(storedValue, value) else { return [ViewNode]() }
+            guard node != nil else { return [ViewNode]() }
+            let changed = !equal(storedValue, value, structural: !hasCompared)
+            hasCompared = true
             storedValue = value
+            guard changed else { return [ViewNode]() }
             readers = readers.filter { $0.value.value != nil }
             return readers.values.compactMap { $0.value }
         }
@@ -195,6 +209,7 @@ internal protocol MountProperty {
     var environment = EnvironmentValues()
     var wasRead = false
     private var refreshedDefault = false
+    private var hasCompared = false
     init(_ keyPath: KeyPath<EnvironmentValues, Value>) { self.keyPath = keyPath }
     func sameInput(as other: Any) -> Bool {
         (other as? EnvironmentStorage<Value>)?.keyPath == keyPath
@@ -204,23 +219,28 @@ internal protocol MountProperty {
         return environment[keyPath: keyPath]
     }
     @MainActor func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
-        if let old = node.environments[slot] as? EnvironmentStorage<Value>, old.wasRead {
-            wasRead = true
-            refreshedDefault = old.refreshedDefault
-            let previous = old.environment[keyPath: keyPath]
+        if node.environments[slot] != nil && (wasRead || (inputChanged && !hasCompared)) {
+            let previous = self.environment[keyPath: keyPath]
             let lookup = EnvironmentLookup()
             let next = EvaluationContext.$environmentLookup.withValue(lookup) { environment[keyPath: keyPath] }
-            if !equal(previous, next) {
+            if !equal(previous, next, structural: !hasCompared) {
                 node.dirty = true
             }
-            // ViewCore E3: an optional default reader refreshes once when its input is revisited.
-            if inputChanged && !refreshedDefault && Value.self is any OptionalEnvironmentValue.Type
-                && lookup.readDefault {
-                refreshedDefault = true
-                node.dirty = true
+            let valueChanged = !equal(previous, next)
+
+            if inputChanged {
+                hasCompared = true
+                // ViewCore E3: an optional default reader refreshes once when its input is revisited.
+                if wasRead && !refreshedDefault && Value.self is any OptionalEnvironmentValue.Type
+                    && lookup.readDefault {
+                    refreshedDefault = true
+                    node.dirty = true
+                }
             }
+            if valueChanged { self.environment = environment }
+        } else {
+            self.environment = environment
         }
-        self.environment = environment
         node.environments[slot] = self
     }
 }
@@ -274,7 +294,11 @@ extension Environment: MountProperty {
         return storage.sameInput(as: other.storage)
     }
     @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
-        storage = EnvironmentStorage(storage.keyPath)
+        if let existing = node.environments[slot] as? EnvironmentStorage<Value>, existing.keyPath == storage.keyPath {
+            storage = existing
+        } else {
+            storage = EnvironmentStorage(storage.keyPath)
+        }
         storage.mount(on: node, slot: slot, environment: environment, inputChanged: inputChanged)
     }
 }
@@ -288,6 +312,7 @@ extension Environment: MountProperty {
     weak var engine: ViewEngine?
     var previous: (any View)?
     var inputRevision = -1
+    var hasComparedInputs = false
     var bodyRevision = -1
     var body: (any View)?
     var children: [AnyHashable: ViewNode] = [:]
@@ -391,6 +416,12 @@ private typealias Preferences = [ObjectIdentifier: PreferenceValue]
 
 @MainActor private struct ViewLayout {
     var count = 0
+    var measurementCount: Int { measuredLeaves ?? count }
+    var minimumHeight: CGFloat { minimum ?? CGFloat(max(0, measurementCount - 1)) * 8 }
+    var idealHeight: CGFloat { ideal ?? CGFloat(max(1, measurementCount)) * 10 + minimumHeight }
+    var measuredLeaves: Int? = nil
+    var minimum: CGFloat? = nil
+    var ideal: CGFloat? = nil
     var draw: @MainActor (CGRect) -> Preferences = { _ in [:] }
     var finish: @MainActor (Preferences) -> Preferences = { $0 }
 
@@ -421,7 +452,7 @@ extension _ViewModifier_Content: LayoutView {
         let modifier = owner.value!
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
-        return ViewLayout(count: child.count == 0 ? 0 : 1, draw: child.render)
+        return ViewLayout(count: child.count == 0 ? 0 : 1, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.render)
     }
 }
 
@@ -444,9 +475,13 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
         }
         node.previous = self
         node.inputRevision = revision
-        return EvaluationContext.$bodyOwner.withValue(node) {
+        var layout = EvaluationContext.$bodyOwner.withValue(node) {
             engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
         }
+        // A wrapper returning only the content group exposes its members to the outer layout.
+        // Within a wrapper containing siblings, the placeholder occupies a single slot.
+        if layout.count == 1 { layout.count = layout.measurementCount }
+        return layout
     }
 }
 
@@ -524,7 +559,9 @@ extension GeometryReader: LayoutView {
                 }
             }
             return EvaluationContext.$bodyOwner.withValue(owner) {
-                engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision).render(in: rect)
+                EvaluationContext.$overlaysContent.withValue(true) {
+                    engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision).render(in: rect)
+                }
             }
         })
     }
@@ -560,7 +597,7 @@ extension GeometryReader: LayoutView {
     }
     func sizeThatFits(_ view: any View, proposal: CGSize) -> CGSize {
         defer { finish(root, measuring: true) }
-        let layout = build(view, node: root, environment: EnvironmentValues(), revision: rootRevision)
+        let layout = build(view, node: root, environment: rootEnvironment(), revision: rootRevision)
         let insets = host?.safeAreaInsets ?? .zero
         let horizontal = insets.left + insets.right
         let vertical = insets.top + insets.bottom
@@ -568,26 +605,33 @@ extension GeometryReader: LayoutView {
             if !dimension.isFinite || dimension == .greatestFiniteMagnitude { return dimension }
             return max(0, dimension - inset)
         }
-        let spacing = CGFloat(max(0, layout.count - 1)) * 8
+        let count = max(1, layout.measurementCount)
+        let spacing = layout.minimumHeight
         func fitted(_ dimension: CGFloat, ideal: CGFloat, minimum: CGFloat = 0) -> CGFloat {
             if dimension.isNaN || dimension == .infinity || dimension == .greatestFiniteMagnitude { return ideal }
             return max(minimum, dimension)
         }
-        let height = fitted(contentProposal(proposal.height, inset: vertical), ideal: CGFloat(max(1, layout.count)) * 10 + spacing, minimum: spacing)
+        let height = fitted(contentProposal(proposal.height, inset: vertical), ideal: layout.idealHeight, minimum: spacing)
         // Distribute the remaining space among the remaining children in order.
         var remaining = height - spacing
         var total: CGFloat = 0
-        for index in 0..<max(1, layout.count) {
-            let childHeight = remaining / CGFloat(max(1, layout.count) - index)
+        for index in 0..<count {
+            let childHeight = remaining / CGFloat(count - index)
             remaining -= childHeight
             total += childHeight
-            if index + 1 < layout.count { total += 8 }
+            if index + 1 < count { total += spacing / CGFloat(count - 1) }
         }
         let pixel = 1 / UIScreen.main.scale
         func aligned(_ dimension: CGFloat) -> CGFloat {
             dimension <= .greatestFiniteMagnitude * pixel ? (dimension / pixel).rounded(.up) * pixel : dimension
         }
         return CGSize(width: aligned(fitted(contentProposal(proposal.width, inset: horizontal), ideal: 10) + horizontal), height: aligned(total + vertical))
+    }
+
+    private func rootEnvironment() -> EnvironmentValues {
+        var environment = EnvironmentValues()
+        if host?.window != nil { environment.locale = .current }
+        return environment
     }
 
     func render(_ view: any View, in rect: CGRect) {
@@ -600,12 +644,17 @@ extension GeometryReader: LayoutView {
         defer { rendering = false }
         var currentView = view
         var currentFrame = rect
+        // The oracle's bounded feedback probe completes all 51 evaluations in one layout.
+        // A larger target work quantum prevents unbounded synchronous feedback.
+        let passBudget = 256
+        var passes = 0
         repeat {
+            passes += 1
             renderRequested = false
             requestedFrame = nil
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
-            _ = build(currentView, node: root, environment: EnvironmentValues(), revision: rootRevision).render(in: currentFrame)
+            _ = build(currentView, node: root, environment: rootEnvironment(), revision: rootRevision).render(in: currentFrame)
             finish(root)
             let actions = preferenceActions
             preferenceActions.removeAll()
@@ -614,7 +663,8 @@ extension GeometryReader: LayoutView {
                 currentView = host?.root ?? currentView
                 currentFrame = requestedFrame ?? currentFrame
             }
-        } while renderRequested
+        } while renderRequested && passes < passBudget
+        if renderRequested { invalidate() }
     }
 
     private func finish(_ node: ViewNode, measuring: Bool = false) {
@@ -646,8 +696,21 @@ extension GeometryReader: LayoutView {
                 build(child.view, node: node.child(child.key), environment: environment, revision: node.bodyRevision)
             }
             // ViewCore S1 and S3: the implicit vertical layout separates visible children by 8 points.
-            let count = children.reduce(0) { $0 + $1.count }
-            return ViewLayout(count: count, draw: { rect in
+            let visible = children.filter { $0.count > 0 }
+            let count = visible.reduce(0) { $0 + $1.count }
+            let overlays = EvaluationContext.overlaysContent
+            let gaps = CGFloat(max(0, visible.count - 1)) * 8
+            let measuredLeaves = visible.reduce(0) { $0 + $1.measurementCount }
+            let minimum = overlays ? visible.map(\.minimumHeight).max() ?? 0
+                : visible.reduce(gaps) { $0 + $1.minimumHeight }
+            let ideal = overlays ? visible.map(\.idealHeight).max() ?? 10
+                : (visible.isEmpty ? 10 : visible.reduce(gaps) { $0 + $1.idealHeight })
+            return ViewLayout(count: count, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect in
+                if overlays {
+                    var preferences: Preferences = [:]
+                    for child in children { merge(&preferences, child.render(in: rect)) }
+                    return preferences
+                }
                 var offset = rect.minY
                 var preferences: Preferences = [:]
                 let height = count > 0 ? max(0, rect.height - CGFloat(count - 1) * 8) / CGFloat(count) : 0
@@ -683,53 +746,50 @@ extension GeometryReader: LayoutView {
         return buildBody(view, node: node, environment: environment, revision: revision)
     }
 
-    // Swift's reflection key paths preserve the concrete value type when updating a copied view.
-    // The ignoreUnknown option is bit 1 in the official Swift ReflectionMirror.swift.
-    // Construct it locally because the SPI exposes its shared option as a mutable static variable.
-    fileprivate func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues, inputChanged: Bool, path: [Int] = []) -> V {
-        var mounted = input
+    // Field offsets come from the official Swift ReflectionMirror.swift SPI.
+    // Work on an independent value copy; the typed assignment also replaces immutable stored fields.
+    private func transformProperties<V>(_ input: V, _ transform: (any DynamicProperty, Int) -> any DynamicProperty) -> V {
+        var result = input
         var slot = 0
-        _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, keyPath in
+        _forEachField(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, _ in
             defer { slot += 1 }
-            if let property = mounted[keyPath: keyPath] as? any DynamicProperty {
-                @MainActor func mount<P: DynamicProperty>(_ value: P) {
-                    guard let writable = keyPath as? WritableKeyPath<V, P> else { return }
-                    let fieldPath = path + [slot]
-                    if var property = value as? any MountProperty {
-                        property.mount(on: node, slot: fieldPath, environment: environment, inputChanged: inputChanged)
-                        mounted[keyPath: writable] = property as! P
-                    } else {
-                        mounted[keyPath: writable] = prepare(value, node: node, environment: environment, inputChanged: inputChanged, path: fieldPath)
+            if let type = type as? any DynamicProperty.Type {
+                @MainActor func field<P: DynamicProperty>(_ type: P.Type) {
+                    withUnsafeMutablePointer(to: &result) { pointer in
+                        let field = UnsafeMutableRawPointer(pointer).advanced(by: offset).assumingMemoryBound(to: P.self)
+                        let value = transform(field.pointee, slot)
+                        field.pointee = value as! P
                     }
                 }
-                mount(property)
+                field(type)
             }
             return true
         }
-        return mounted
+        return result
+    }
+
+    fileprivate func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues, inputChanged: Bool, path: [Int] = []) -> V {
+        transformProperties(input) { value, slot in
+            let fieldPath = path + [slot]
+            if var property = value as? any MountProperty {
+                property.mount(on: node, slot: fieldPath, environment: environment, inputChanged: inputChanged)
+                return property as! any DynamicProperty
+            }
+            return prepare(value, node: node, environment: environment, inputChanged: inputChanged, path: fieldPath)
+        }
     }
 
     fileprivate func updated<V>(_ input: V, initial: Bool = false) -> V {
-        var view = input
-        _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, path in
-            if let property = view[keyPath: path] as? any DynamicProperty {
-                @MainActor func update<P: DynamicProperty>(_ value: P) {
-                    guard let writable = path as? WritableKeyPath<V, P> else { return }
-                    var property = value is any MountProperty ? value : updated(value, initial: initial)
-                    // An environment-containing property gets an installation update on a copy.
-                    // ViewCore V9: both initial updates begin with the same input value.
-                    if initial && containsEnvironmentFields(property) {
-                        var installation = property
-                        installation.update()
-                    }
-                    property.update()
-                    view[keyPath: writable] = property
-                }
-                update(property)
+        transformProperties(input) { value, _ in
+            var property: any DynamicProperty = value is any MountProperty ? value : updated(value, initial: initial)
+            // An environment-containing property gets an installation update on a copy.
+            if initial && containsEnvironmentFields(property) {
+                var installation = property
+                installation.update()
             }
-            return true
+            property.update()
+            return property
         }
-        return view
     }
 
     private func containsEnvironmentFields<V>(_ value: V) -> Bool {
@@ -748,7 +808,12 @@ extension GeometryReader: LayoutView {
 
     private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let mounted = prepare(input, node: node, environment: environment, inputChanged: node.inputRevision >= 0 && node.inputRevision != revision)
-        if node.dirty || node.previous == nil || (node.inputRevision != revision && !equal(node.previous!, input)) {
+        var changed = false
+        if let previous = node.previous, node.inputRevision != revision {
+            changed = !equal(previous, input, structural: !(input is any Equatable) || !node.hasComparedInputs)
+            node.hasComparedInputs = true
+        }
+        if node.dirty || node.previous == nil || changed {
             node.bodyRevision = nextRevision()
             node.dirty = false
             let initial = node.previous == nil

@@ -183,6 +183,14 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - S5: `foreach_dynamic_range` records the original element identities and frames when the range-only initializer receives a growing and then a shrinking range, while its content closure evaluates again for the original elements.
 - `state_background_queue_write` records successful completion of a background State assignment and updated values and frames on layout.
 
+- V4, V8, E2: `state_custom_equality_ignored_field`, `environment_custom_equality_ignored_field` and `equatable_child_ignored_input` record a body evaluation on the first change of a field ignored by custom equality, while a later ignored-field change does not evaluate the body. State stores the later ignored-field value even when it does not invalidate. The environment reader sees its previous value at the first ignored-field change and the new value when the included field changes. A non-Equatable child containing an Equatable payload evaluates its body on both ignored-field changes in `child_input_custom_equality_ignored_field`.
+- V9: `dynamic_property_immutable_fields` records mounting and independent writes through both an immutable nested DynamicProperty and an immutable State field, with the same inherited environment in direct and nested Environment fields and the usual update callbacks.
+- E3, P6: `geometry_deferred_environment_width` records evaluation following an inherited environment change before the geometry closure reads the value, and another geometry evaluation at wider bounds that reads the current value. Further changes of the environment update the reader.
+- P6: `geometry_content_two`, `geometry_content_three` and `geometry_content_group` record all the content views in the full reader rectangle, overlaid with no internal spacing.
+- H2: `hosting_size_wrapped_group` records zero-proposal heights of 8 and 16 for a wrapped pair and beside another flexible child, and unbounded heights of 28 and 46. In `wrapped_group_member_frames`, the wrapped pair and a sibling each receive the same flexible height per leaf, with two 8-point gaps. In `group_wrapping_modifier`, a wrapper containing the content placeholder and another view allocates two equal slots; the pair inside the placeholder then divides its own slot.
+- V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. The latter probe does not establish an oracle pass limit. The target limits one synchronous render invocation to 256 passes as a work budget and schedules further requested layout.
+- E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme when the window's interface style is overridden. UIKit's trait setup types are still undeclared on the target.
+
 ### Evaluation of `body`
 
 - V1. When `body` is first evaluated: in `init(rootView:)`, on loading the view, on entering the window, or at layout. Record the count after each.
@@ -307,6 +315,9 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 
 ## Not probed
 
+- A preference feedback sequence whose bounded caller writes more than the current target work budget (for instance 300 writes), recording layout completion, evaluations and deliveries after each turn. The 50-write golden does not establish the simulator's limit.
+- Custom Equatable payloads whose first assignment is equal in every field, then a changed ignored field, as well as payloads with reference-valued fields. Record writes, body values and counts across repeated changes to distinguish when semantic comparison begins.
+
 - A non-Equatable CustomReflectable value whose custom mirror omits a field when used as an environment value or a view input. The State case has a public probe.
 
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
@@ -378,3 +389,5 @@ The target prepares dynamic properties on a copy of the input view using writabl
 The target uses the raw Swift reflection operations from the official Swift standard library ([ReflectionMirror.swift](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/ReflectionMirror.swift), [OutputStream.swift](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/OutputStream.swift)) to compare enum case identities and stored fields independently of CustomReflectable. Dynamic properties are prepared recursively on copied view values with a storage slot identified by the complete field path. AnyView uses metatype identity to distinguish the erased content. Optional environment and preference storage distinguish missing entries from explicit nil. Mounted binding reads share a snapshot during each body evaluation, while writes delegate to the supplied setter and do not independently invalidate bodies.
 
 The controller and hosting view use one tree engine for measuring and rendering. The measurement traversal does not discard already mounted GeometryReader content, and a rendered pass completes its child tree and records preference values before dispatching queued callbacks. State or layout requests from those callbacks trigger a subsequent complete render after the queued deliveries. Red remains a semantic flexible leaf; resolving its pixels or public equality/hash operations involving semantic red awaits the Color area.
+
+The target retains Environment storage by mounted slot, so a cached deferred closure sees current environment values. Swift reflection field offsets are used on a copy of the view to prepare immutable as well as mutable dynamic property fields. GeometryReader content is overlaid, and a layout slot retains its inner minimum and ideal vertical size for fitting proposals.

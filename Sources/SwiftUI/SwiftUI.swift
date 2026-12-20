@@ -264,7 +264,7 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var accessibilityEnabled = false
     public var colorScheme: ColorScheme = .light
     public var layoutDirection: LayoutDirection = .leftToRight
-    public var locale: Locale = .current
+    public var locale: Locale = Locale(identifier: "")
     public var sizeCategory: ContentSizeCategory = .large
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
         get {
