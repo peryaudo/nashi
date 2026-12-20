@@ -39,7 +39,7 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M7 First app first: text (ADR-0261)
 
-- [ ] area UIKit/UIFontTextStyles after=CoreText/LineMeasure,UIKit/FirstAppDeclarations -- `UIFont` is implemented on the target for `preferredFont(forTextStyle:)`, `systemFont(ofSize:weight:)`, `pointSize`, `lineHeight`, `ascender`, `descender` and bold variants, for the text styles the first app uses at the default content size, with probes under `SystemFont/` judged by its tolerance and probes with the test fonts judged exactly; the font the system styles resolve to on the target is the one `docs/spec/UIKit/system-font-trial.md` settles on.
+- [!] area UIKit/UIFontTextStyles after=CoreText/LineMeasure,UIKit/FirstAppDeclarations -- `UIFont` is implemented on the target for `preferredFont(forTextStyle:)`, `systemFont(ofSize:weight:)`, `pointSize`, `lineHeight`, `ascender`, `descender` and bold variants, for the text styles the first app uses at the default content size, with probes under `SystemFont/` judged by its tolerance and probes with the test fonts judged exactly; the font the system styles resolve to on the target is the one `docs/spec/UIKit/system-font-trial.md` settles on. -- stuck: answered probe finding raised again: UIFont.xHeight for system fonts varies with optical size as well as weight. Record x-height across intermediate sizes, all named weights, custom weights and equivalent resized fonts to establish the rule behind system_metrics_fractional and system_metrics_large. The new optical-size samples establish design-unit steps and resize equivalence, but leave the exact
 
 ## M10 First app first: UIKit (ADR-0261)
 
