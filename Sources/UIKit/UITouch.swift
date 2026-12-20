@@ -28,7 +28,7 @@ open class UITouch: NSObject {
     open var phase: Phase { currentPhase }
     open var gestureRecognizers: [UIGestureRecognizer]? { recognizers }
 
-    public struct Phase: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    @frozen public struct Phase: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
         public init?(rawValue: Int) { self.rawValue = rawValue }
         public static let began = Self(rawValue: 0)!
@@ -41,7 +41,7 @@ open class UITouch: NSObject {
         public static let regionExited = Self(rawValue: 7)!
     }
 
-    public struct TouchType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    @frozen public struct TouchType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
         public init?(rawValue: Int) { self.rawValue = rawValue }
         public static let direct = Self(rawValue: 0)!

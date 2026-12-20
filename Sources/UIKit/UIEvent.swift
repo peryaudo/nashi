@@ -19,7 +19,7 @@ open class UIEvent: NSObject {
         allTouches?.filter { $0.gestureRecognizers?.contains { $0 === gesture } == true }
     }
 
-    public struct EventType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    @frozen public struct EventType: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
         public init?(rawValue: Int) { self.rawValue = rawValue }
         public static let touches = Self(rawValue: 0)!
@@ -31,7 +31,7 @@ open class UIEvent: NSObject {
         public static let transform = Self(rawValue: 14)!
     }
 
-    public struct EventSubtype: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    @frozen public struct EventSubtype: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
         public init?(rawValue: Int) { self.rawValue = rawValue }
         public static let none = Self(rawValue: 0)!
@@ -48,7 +48,7 @@ open class UIEvent: NSObject {
         public static let remoteControlEndSeekingForward = Self(rawValue: 109)!
     }
 
-    public struct ButtonMask: OptionSet, Sendable, BitwiseCopyable {
+    @frozen public struct ButtonMask: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: Int
         public init(rawValue: Int) { self.rawValue = rawValue }
         public static func button(_ buttonNumber: Int) -> UIEvent.ButtonMask {

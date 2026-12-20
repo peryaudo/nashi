@@ -88,7 +88,7 @@ open class UIGestureRecognizer: NSObject {
         }
     }
 
-    public struct State: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    @frozen public struct State: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
         public init?(rawValue: Int) { self.rawValue = rawValue }
         public static let possible = Self(rawValue: 0)!
