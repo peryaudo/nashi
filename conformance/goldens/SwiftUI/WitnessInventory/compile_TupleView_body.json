@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_TupleView_body",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dae95df7eaa6684565fd6761d95447432c6256a130738772057b6018e7408c64"
+}

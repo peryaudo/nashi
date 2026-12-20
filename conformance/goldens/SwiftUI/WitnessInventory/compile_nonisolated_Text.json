@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_nonisolated_Text",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7b62fdedb1789998c22fefe69192d8ef59fdf505160a254b2161a50378efccf"
+}

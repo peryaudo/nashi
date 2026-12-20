@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_Color_body",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac3e737e603ce26e6fc8c4b5049b7ccc52ca43fd37fd6f58f43118b73fe6c481"
+}

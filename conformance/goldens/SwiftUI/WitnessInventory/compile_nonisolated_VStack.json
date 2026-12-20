@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_nonisolated_VStack",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "546cfebba1f061bfbd7bde0e1c6e014e1632b80b5ee4b9025fd949eb08df1839"
+}

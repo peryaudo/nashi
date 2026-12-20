@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_nonisolated_WindowGroup",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b9dbc689344b44349c6a80659b20cc6ab21fdde88439c1643e6c7664416b0d9"
+}

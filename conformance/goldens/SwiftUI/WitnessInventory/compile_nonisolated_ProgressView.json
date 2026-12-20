@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_nonisolated_ProgressView",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20b8b43894e34bd4d14cde973c51d2aefc0ddee97b6405bee45b5be0eb2a19a5"
+}

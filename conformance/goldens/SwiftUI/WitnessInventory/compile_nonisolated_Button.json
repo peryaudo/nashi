@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_nonisolated_Button",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f9c4c8fcad01859ab3f55998b9b0a1b15ada89720a7dfea80fdeb3570245b7"
+}

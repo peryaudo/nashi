@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_ToolbarItem_body",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dfd113a293aad1fe1d3b34921e9409f3141a9a27da5889cf17b3ff32c6d6e34"
+}

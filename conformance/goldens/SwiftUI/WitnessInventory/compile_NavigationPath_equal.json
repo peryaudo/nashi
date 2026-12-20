@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_NavigationPath_equal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bff6a3f22e15e32863870a6f1fb62eb191d1e05f4b90c23ad2da7b31c498e1d2"
+}

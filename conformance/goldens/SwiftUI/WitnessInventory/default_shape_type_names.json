@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/WitnessInventory/default_shape_type_names",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": "_ShapeView<Rectangle, ForegroundStyle>"
+    },
+    {
+      "key": "roundedRectangle",
+      "kind": "value",
+      "value": "_ShapeView<RoundedRectangle, ForegroundStyle>"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "_ShapeView<Path, ForegroundStyle>"
+    },
+    {
+      "key": "declaredShape",
+      "kind": "value",
+      "value": "_ShapeView<WitnessInventoryDefaultShape, ForegroundStyle>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1403c1c6d43b086420a37ad19d74c7a409070fbe709b19a204a49fa5640b652"
+}

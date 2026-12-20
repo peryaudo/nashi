@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_NavigationLink_body",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a200548b6b96ea6624d6cf94d3a62d549c1bbe416a65fd1c2cf047d7d04d9e2"
+}
