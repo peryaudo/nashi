@@ -66,8 +66,8 @@ Target choices for the unresolved delivery questions: one hit test at began, can
 
 The package-only tap injection accepts a caller-supplied timestamp (zero by default). The host clock and real interaction transport still need integration. The target test uses a single window and instantaneous taps; interruption or removal during delivery, multiple taps, and the delegate failure-requirement callbacks are outside its assertions.
 
-## Public recordings pending probe repair
+## Public mask boundary pending oracle coverage
 
-`make conform FILTER=UIKit/TouchEvents` judged the target at 168/172 PASS. The four remaining probes stop in `ProbeKit/Recorder.swift` while recording a `CGPoint`: `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults`, and `touch_initial`. The target ProbeKit build excludes JSONGeometry.swift. Each point can instead be recorded as its two `Double` components in an array, retaining the same keys and observed coordinates. The probe author needs to make that change and obtain fresh goldens.
+`make conform FILTER=UIKit/TouchEvents` judged the target at 175/177 PASS. The repaired coordinate-array probes all pass. The two remaining failures are `button_mask_boundary_63` and `button_mask_boundary_64`: both expect zero while the current full-width shift produces nonzero values. The goldens for buttons 1 through 3 and the new extremes do not establish which of buttons 4 through 62 produce masks. The upper limit and intervening behavior require oracle observations before changing the rule.
 
 The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` passed on the target. Its assertions are documentation-based and do not compare with an oracle.
