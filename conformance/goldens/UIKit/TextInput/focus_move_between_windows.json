@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_move_between_windows",
+  "records": [
+    {
+      "key": "firstResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dbf0f18d85f104e47c368cddce793791b046efdda095347f1c1cea1434b950d"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TextInput/key_input_cluster_deletion",
+  "records": [
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "scalars0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "scalars1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "text2",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "scalars2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "text3",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "scalars3",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "text4",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "scalars4",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa5bc835805efc3bc827aef369f0dec460eedf1b6e48483f2611fe78a8cb126e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/key_input_insertion_position",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "cab"
+    },
+    {
+      "key": "hasText",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "624eb9988043643604a463703d0a0a95cf4eb2768b16717dc12c3b86625b6a26"
+}

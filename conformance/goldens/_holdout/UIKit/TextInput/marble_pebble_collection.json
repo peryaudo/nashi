@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextInput/marble_pebble_collection",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "scalars0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "scalars1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "scalars2",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47421af26b4f5f6fc58dce14f54ac94f32d988da3356e68d2974f65300f8f16a"
+}

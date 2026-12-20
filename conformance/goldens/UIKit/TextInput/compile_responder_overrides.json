@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextInput/compile_responder_overrides",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab1c787673c60ccf0d045b4c90c8bd3a215a639778860ee5f9739897019a0251"
+}

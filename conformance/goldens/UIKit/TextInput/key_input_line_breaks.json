@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextInput/key_input_line_breaks",
+  "records": [
+    {
+      "key": "inserted0",
+      "kind": "value",
+      "value": "a b"
+    },
+    {
+      "key": "insertedScalars0",
+      "kind": "value",
+      "value": [97, 32, 98]
+    },
+    {
+      "key": "assigned0",
+      "kind": "value",
+      "value": "a b"
+    },
+    {
+      "key": "assignedScalars0",
+      "kind": "value",
+      "value": [97, 32, 98]
+    },
+    {
+      "key": "inserted1",
+      "kind": "value",
+      "value": " "
+    },
+    {
+      "key": "insertedScalars1",
+      "kind": "value",
+      "value": [32]
+    },
+    {
+      "key": "assigned1",
+      "kind": "value",
+      "value": " "
+    },
+    {
+      "key": "assignedScalars1",
+      "kind": "value",
+      "value": [32]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "499609f1453fee7ee6a4862e10bea6908208a6461355d466989212a621f62eba"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_removal_callback_order",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["resign", "canResign", "resign", "canResign", "willDetach", "didDetach"]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66aec372fca388986bcbb8ea737531fbf2cb50831ea7d8f33fafe798ec31dd73"
+}

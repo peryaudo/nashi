@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/focus_hidden_view",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7fbf0caca130319cd5f598a5ab16477abc0d5cb0ad05db781ff4f3678b76f3a"
+}

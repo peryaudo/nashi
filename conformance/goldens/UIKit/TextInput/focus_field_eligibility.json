@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextInput/focus_field_eligibility",
+  "records": [
+    {
+      "key": "disabledEligible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "disabledResult",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "disabledFocused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hiddenEligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delegateRefusesEligible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "delegateRefusesResult",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "delegateRefusesFocused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "244cfc95c879c1f46e66ff35bac4e5a61b5c2b58c7396c43b257cc3bcb8779c2"
+}

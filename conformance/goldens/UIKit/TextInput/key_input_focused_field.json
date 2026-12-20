@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/key_input_focused_field",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterInsert",
+      "kind": "value",
+      "value": "abc"
+    },
+    {
+      "key": "hasTextAfterInsert",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterDelete",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "stillFocused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75901efa1c057988f3a34879fcbe4ceae5a5cd1b9572a36bb995b97d7b62bf7f"
+}

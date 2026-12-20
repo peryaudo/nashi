@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/focus_across_windows",
+  "records": [
+    {
+      "key": "firstResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterKeyChange",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "secondResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecond",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "afterRestoreKey",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2090b062fbd43e8cd103b6a0a8f3a329e425ecbfdb9c5fcf115cf4a6fa397303"
+}

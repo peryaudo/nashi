@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/focus_after_refusing_removal",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "detachedFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "candidateResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "resignation",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2d53b185e1b58f220b4e606bbd262c2ebbaa105db953acae8d2e9af16d2e694"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TextInput/focus_window_visibility",
+  "records": [
+    {
+      "key": "hiddenWindow",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "hiddenResult",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hiddenFocused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shownWindow",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "nonKeyResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonKeyFocused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11e5d79f3402a2a2356b3a488ff9d9eb3ef99d6ae3e27e71d2524a16c253c9da"
+}

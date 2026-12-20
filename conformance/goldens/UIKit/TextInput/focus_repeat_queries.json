@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TextInput/focus_repeat_queries",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligibleResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligibleQueries",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "eligibleFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ineligibleResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ineligibleQueries",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "ineligibleFocused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e76b2901c9aadf86c81ed189dc4b5c388585b8c75fbe227e8dea85f7f2e58ce6"
+}

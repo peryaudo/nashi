@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextInput/compile_field_initializer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "243187c05c8675fed6df355eedabc9d559d8a6671ea906f52578cfd3aca5cbb4"
+}

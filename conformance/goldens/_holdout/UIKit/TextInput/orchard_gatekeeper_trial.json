@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/orchard_gatekeeper_trial",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "queries",
+      "kind": "value",
+      "value": [5, 0, 0]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c12bebce173632b65f1656eeb459e2635237ce7e7bd192679e28a0da1e2c4f64"
+}

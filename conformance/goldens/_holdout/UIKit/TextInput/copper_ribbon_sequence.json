@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/copper_ribbon_sequence",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "42xyz"
+    },
+    {
+      "key": "nonempty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a9669daf8e2b54f66039c2b556d99cb893cf7ed90fc8669f128b3924e0b6ba5"
+}

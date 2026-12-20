@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_non_view_responder",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e137e6f9ab8f859742c99a8168aa4ecd3ce309b16a9b7f0603318add5da63d0"
+}

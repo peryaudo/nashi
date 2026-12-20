@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/TextInput/focus_transfer_queries",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialQueries",
+      "kind": "value",
+      "value": [5, 0, 0]
+    },
+    {
+      "key": "candidateRefusesResult",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "candidateRefusesQueries",
+      "kind": "value",
+      "value": [1, 0, 0]
+    },
+    {
+      "key": "candidateRefusesFocused",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "incumbentRefusesResult",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "incumbentRefusesQueries",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "incumbentRefusesFocused",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "bothPermitResult",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bothPermitQueries",
+      "kind": "value",
+      "value": [5, 1, 1]
+    },
+    {
+      "key": "bothPermitFocused",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d444028d6a9e40031baf7b5109706546b99e34e8e43df9d647aef3168a0c2147"
+}
