@@ -16,7 +16,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
-- [ ] fix nashi/UniqueJsonNames -- The script `nashi` defines its two functions named `unique_json_object` under two different names, each used by its own callers (the resource compiler's reports `duplicate JSON key`, the network fixtures' reports `duplicate fixture key`), with no message changed and no test changed, so that `test_resource_compiler_rejects_invalid_inputs` and `NashiBuildTests.testSwiftPMBuildCommand` pass on main again together with the tests of the network fixtures.
 
 
 ## M6 First app first: trials and oracle (ADR-0261)
