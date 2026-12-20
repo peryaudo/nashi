@@ -50,16 +50,63 @@ Swift frontend took 1.882 and 2.625 CPU seconds, with 1.503 and 2.196 user secon
 in sema and 0.110 and 0.113 in parse/import resolution. Both of those shares
 compiled in type-check mode.
 
-The CoreGraphics experiment is a reconstructed failing source stage with the
-Nashi compiler, without the generated registration table or self-probes. The
-attempt to generate a full public-only registration table for the retained
-sample was stopped because the registry tool requires an empty second probe
-tree and the implementer hook refused its creation. The present target build
-in `tools/build` uses whole-module optimization, and the fallback's `stage_job`
-requires a failed job with primary files. Consequently these results characterize
-the fallback's frontend invocation pattern on a real failing batch at the
-requested scale, but do not establish timings for an entire production runner
-stage or its registration table.
+## Complete public-source measurement on the ordinary Linux frontend
+
+The Combine sample is also kept in the item worktree, at
+`.build/typecheck-cost/host/stage/`. It contains the first 1,200 of every sixth
+path in the sorted list of Swift files under `conformance/probes/Combine/`.
+On a second run we measured every one of the 32 original shares with
+`-stats-output-dir` and `-debug-time-expression-type-checking`. A real `-c`
+invocation with all 1,200 inputs and the 38 primaries of share 2 (one output per
+primary) returned status 1, with the source diagnostic `value of type 'RunLoop'
+has no member 'minimumTolerance'`. The frontends used the ordinary Swift 6.4.3
+compiler with the same common flags as above and `-I .build/debug` for the
+built modules. They were run serially with `harness/limited`.
+
+| All 32 shares | Result |
+| --- | ---: |
+| Primary sources together | 1,200 |
+| Failed shares | 23 |
+| Files receiving error diagnostics | 23 |
+| CPU seconds total | 57.059 |
+| CPU seconds per primary, mean | 0.0475 |
+| CPU seconds per share, min / median / max | 1.307 / 1.611 / 3.212 |
+| Sema user seconds total | 46.157 |
+| Parse and resolve imports user seconds total | 3.902 |
+| AST source-buffer count per share, min / max | 1,243 / 1,264 |
+
+Expression timing entries cover all 1,200 primary files. Their sums by file
+have a median of 15.95 ms, a maximum of 164.98 ms, and a total of 26,936 ms.
+The top five files together account for 2.82% of that sum. On this stage
+neither a few exceptional files nor the repeated imports explain the majority
+of the measured CPU time. Sema across disjoint primaries takes most of it.
+
+A further run compared two failing shares with the merged share, using all
+three frontend statistics flags. Each of the original shares contained 38
+primaries. All three invocations returned status 1.
+
+| Primary sources | CPU s | Sema user s | Parse and resolve imports user s | Import resolution events | Semantic analysis events |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 38, share 2 | 1.914 | 1.506 | 0.115 | 1,200 | 38 |
+| 38, share 4 | 1.853 | 1.462 | 0.123 | 1,200 | 38 |
+| 76, merged | 3.625 | 2.999 | 0.128 | 1,200 | 76 |
+
+The diagnostic multiset for the two separate shares equals that for the merged
+share in this particular run (six error diagnostics). The merged share saved
+0.142 CPU seconds, or 3.8%, again principally by reducing import resolution.
+The comparison fixture below establishes that this equality is not general.
+
+Both experiments are reconstructed failing public-source stages, without the
+generated registration table or self-probes. The attempt to generate a full
+public-only registration table for the CoreGraphics sample was stopped because
+the registry tool requires an empty second probe tree and the implementer hook
+refused its creation. The present target build in `tools/build` uses whole-module
+optimization, and the fallback's `stage_job` requires a failed job with primary
+files. The ordinary Linux frontend measurement covers an entire set of source
+shares of a kept failing stage at the requested scale; it does not include the
+production runner's generated files. Neither measurement reproduces the
+reported 2–5 CPU seconds per primary file, so the costs of the complete
+production stage and of its generated files remain unmeasured.
 
 ## Why the measured saving cannot be used
 
