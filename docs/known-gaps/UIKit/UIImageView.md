@@ -8,8 +8,9 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 ## Target run
 
 The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
-warnings, and `make conform FILTER=UIKit/UIImageView` exited 2. Final target judgement: `66/126 PASS (44 FAIL, 16 TRAP)`.
-At the time of this run the probes and their goldens were unchanged. The following nonpassing probes are grouped
+warnings. With the refreshed probes and goldens, `make conform FILTER=UIKit/UIImageView`
+exited 2 and reported `67/128 PASS (45 FAIL, 16 TRAP)`.
+The following nonpassing probes are grouped
 by the actual target result, with oracle answers cited from the area memo.
 
 ### Deferred animation
@@ -94,10 +95,10 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
 
 ### Layer recorder setup
 
-The following probes failed at `import CoreFoundation` in that run. The recorder now
-uses a checked `CGImage` cast on Linux and keeps the simulator's CoreFoundation type
-check, preserving the recorded kind, dimensions, identity and all other layer fields.
-A fresh oracle answer and target run are pending.
+The following probes still fail at `import CoreFoundation`. The revised recorder uses
+`#if os(Linux)` for its checked `CGImage` cast, but the Nashi target selects the other
+branch. The compiler reports `no such module 'CoreFoundation'` at the guarded import.
+The recorder needs to select its CoreGraphics-only path on the Nashi target.
 
 - `defaults`: Q2 records the empty view and layer defaults, including priorities which
   also await UIKit's layout priority declarations.
@@ -117,8 +118,18 @@ A fresh oracle answer and target run are pending.
 - `highlight_switch`, `window_highlight_layer`: Q20 records immediate A,H,A contents and
   corresponding samples.
 
+### Fractional filtering probe setup
+
+- `fractional_filtering`: oracle Q13 records the same smoothed edge for both interpolation
+  flags, with gray bytes 31 and 192 at the two intermediate points. The target records
+  nine clear pixels for both flags. The probe constructs an 8×8 image view and never sets
+  its frame to the 19×19 destination; the sampled y coordinate 9 is outside the view's
+  initial bounds. Set the frame explicitly to exercise the intended scaled rendering on
+  both platforms.
+
 All thirteen mode sample probes, the five scaled mode sample probes, overflow, ordinary
-highlight and sizing probes passed. Non-finite animation-duration value probes also passed.
+highlight and sizing probes passed, as did the new `highlight_replacement` probe.
+Non-finite animation-duration value probes also passed.
 
 ## Entries without specified behavior
 

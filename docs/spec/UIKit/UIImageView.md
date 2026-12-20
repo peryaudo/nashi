@@ -476,7 +476,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-66/126 PASS, with 44 FAIL and 16 TRAP, as detailed in the known-gaps memo.
+67/128 PASS, with 45 FAIL and 16 TRAP, as detailed in the known-gaps memo.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment in both scale orders.
@@ -493,15 +493,24 @@ invalidation without calling the view's drawing override. The view's layer rende
 contents with the existing bitmap compositor. Resizable image metadata follows UIImage
 U33 and the center and placement observations in Q17.
 
-### Additional observations awaiting the oracle
+### Additional oracle observations
 
-- Q22: `highlight_replacement` uses three distinct opaque bitmaps. It records layer
-  contents identity immediately and after display, plus center pixels, when replacing
-  or clearing the highlighted image while highlighted, repeating the true flag after
-  each change, and finally setting the flag false.
-- Q13: `fractional_filtering` scales an 8×8 black and white bitmap to 19×19 points.
-  The source color boundary maps to x=7.125 at one pixel per point. Samples on both
-  sides of the boundary compare images with `shouldInterpolate` false and true.
+- Q22, `highlight_replacement`: after selecting the first highlighted image, replacing or
+  clearing `highlightedImage` leaves that same CGImage in the layer, immediately and after
+  display. Repeating `isHighlighted = true` also leaves it there. All five center samples
+  remain green; setting the flag false selects the ordinary red image. The existing
+  implementation's highlight transition rule agrees with these observations.
+- Q13, `fractional_filtering`: the 8×8 black and white bitmap is scaled to 19×19 points.
+  At the nine sampled positions, for both values of `shouldInterpolate`, the gray component
+  bytes are 0, 0, 0, 31, 192, 255, 255, 255, 255, with alpha 255. The boundary is at
+  x=7.125. This agrees with the default context filtering staircase of LayerContents U22
+  (`magnification_linear`), whose full black/white edge trace observes successive component
+  levels 0, 15, 31, 63, 127, 128, 192, 224, 240, 255. The target uses a phase-quantized
+  two-axis interpolation model, with symmetric weights derived from that trace. The
+  precise phase boundaries between the recorded samples are an inference. The target
+  judge reports clear pixels for this probe because the image view is constructed at
+  8×8 and the sampled y coordinate 9 is outside the view; an explicit 19×19 frame
+  in the probe is needed to judge the scaled renderer.
 
 ### Not probed
 

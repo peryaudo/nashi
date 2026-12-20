@@ -345,8 +345,8 @@ public final class CGContext: Hashable {
                sampleSpace.name == CGColorSpace.genericGrayGamma2_2)) else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
-        // U7–U8: the default interpolation filter is unknown. Only sample
-        // directly when source pixels map one-to-one onto device pixels.
+        // ImageDrawing U7–U8: the public context drawing path supports unit mappings.
+        // The layer path additionally uses the observed default magnification filter.
         let sx = rect.width / CGFloat(image.width)
         let sy = rect.height / CGFloat(image.height)
         let a = ctm.a * sx, b = ctm.b * sx
@@ -403,6 +403,34 @@ public final class CGContext: Hashable {
             return rgb.map { premultiplied ? $0 : $0*a } + [a]
         }
 
+        // LayerContents U22 observes the whole phase staircase in a magnified
+        // black/white edge. UIImageView Q13 confirms it at fractional scale,
+        // independently of the image's shouldInterpolate flag.
+        func phaseWeight(_ fraction: CGFloat) -> CGFloat {
+            let lowerHalf = min(fraction, 1 - fraction)
+            let weights: [CGFloat] = [0, 15, 31, 63, 127]
+            let index = Int((lowerHalf * 8).rounded())
+            let weight = weights[index] / 255
+            return fraction > 0.5 ? 1 - weight : weight
+        }
+
+        func filteredSample(_ x: CGFloat, _ y: CGFloat) -> [CGFloat] {
+            let sx = x - 0.5, sy = y - 0.5
+            let ix = Int(floor(sx)), iy = Int(floor(sy))
+            let wx = phaseWeight(sx - CGFloat(ix)), wy = phaseWeight(sy - CGFloat(iy))
+            let left = max(0, min(image.width - 1, ix))
+            let right = max(0, min(image.width - 1, ix + 1))
+            let top = max(0, min(image.height - 1, iy))
+            let bottom = max(0, min(image.height - 1, iy + 1))
+            let tl = sample(left, top), tr = sample(right, top)
+            let bl = sample(left, bottom), br = sample(right, bottom)
+            return (0..<4).map { channel in
+                let upper = tl[channel] * (1 - wx) + tr[channel] * wx
+                let lower = bl[channel] * (1 - wx) + br[channel] * wx
+                return upper * (1 - wy) + lower * wy
+            }
+        }
+
         let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
         let format = drawingLittleEndian
             ? (destinationFirst ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8)
@@ -427,7 +455,9 @@ public final class CGContext: Hashable {
                 u = Self.clamp(u); v = Self.clamp(v)
                 let x = u*CGFloat(image.width)
                 let y = v*CGFloat(image.height)
-                let rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
+                let rgba = allowScaling && !unitMapping
+                    ? filteredSample(x, y)
+                    : sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
                 var packed: UInt32 = 0
                 for c in 0..<4 {
                     packed |= UInt32((Self.clamp(rgba[c]*state.alpha)*255).rounded()) << (8*c)
