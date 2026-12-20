@@ -484,3 +484,33 @@ remain separate.
   automatic safe-area portion of the outer adjusted inset is consumed.
   The implementation calculates this portion separately and uses the
   same calculation for the outer adjusted inset and its descendants.
+
+## Fitting nested content, frame changes and indicators awaiting oracle answers
+
+- D15 and S18–S19: The eight `safe_area_nested_growth_*` probes cross an
+  unset content size and a nonzero fitting content size with automatic
+  and never adjustment, each with zero or explicit outer content insets
+  of top 10 and bottom 20. Plain children at the viewport's top, bottom,
+  and 30 points above its bottom distinguish the viewport region from
+  one reduced by the explicit insets. A nested scroll view at the origin
+  has overflowing content. Each probe records the children's safe-area
+  insets, inner adjusted insets, offset, and callback log, at entry and
+  after layout, then immediately and after layout when outer content
+  grows 600 points taller than the viewport. Outer adjusted insets and
+  offset are recorded with each state. These observations test whether
+  the available viewport determines the descendant exclusion region
+  while content fits or is unset.
+- `safe_area_nested_child_frame_automatic` and
+  `safe_area_nested_child_frame_never` move the plain and nested scroll
+  children from the top to the interior and the content end, then back
+  to the top. They record immediately and after layout, distinguishing
+  child geometry refresh from a layout-time refresh.
+- S23: `snapshot_nested_indicator_automatic_start`,
+  `snapshot_nested_indicator_automatic_end`,
+  `snapshot_nested_indicator_never_start` and
+  `snapshot_nested_indicator_never_end` place a nested scroll view at
+  the start or end of tall outer content in a shown window, scroll
+  the outer view to that boundary, and change the inner offset. Their
+  snapshots record both hierarchies and indicator frames, with inner
+  safe and adjusted insets and the outer offset. The comparison tests
+  how consumed safe-area contributions affect nested indicator padding.
