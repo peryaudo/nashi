@@ -1593,6 +1593,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 ## ADR-0273 — SwiftData store files
 
+- Purpose: preserve saved SwiftData models across launches in the app's data container, detecting incompatible or damaged store files.
 - 2026-12-20. The on-disk store uses Foundation Codable JSON with a Nashi format tag, version 1, sorted schema signatures, store UUID, monotonic saved order and model rows. Rows contain permanent identifiers, attribute encodings and relationship tokens, together with still-referenced deleted rows so that a dangling required relationship keeps its invalidated target identity. Direct Float and Double attributes encode their bit patterns as unsigned integers to preserve signed zero and non-finite values. A canonical JSON envelope holds the payload and its FNV-1a checksum to detect accidental damage. The schema signature is independent of the order of entity declarations.
 - Foundation's atomic file replacement commits a store snapshot. A failed write restores the context savepoint. The container reads the current snapshot before a fetch or save so sequential writers do not replace each other's prior saves. Multiple files are replaced individually; interruption between the replacements is outside the single-file atomicity guarantee.
 - The format is specific to Nashi. No compatibility with Apple's store files is claimed. Foundation's existing Codable and filesystem APIs supply the generic machinery; no new dependency is taken under PROMPT.md §2.2 items 6 and 7.
