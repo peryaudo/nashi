@@ -217,7 +217,7 @@ Residual differences are recorded in the gaps file.
 
 ## Probe coverage
 
-The public set records S1–S21. The system-font width comparisons in S7–S9
+The public set records S1–S23. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. Each of the seven first-app styles has independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
@@ -230,8 +230,10 @@ measurement and resizing, and single-line system-font text with other
 strings. Additional samples cover intermediate optical sizes, custom weights
 and resizing across the optical-size transition. Further samples exercise
 resize and descriptor-size boundaries and nonfinite system weights. Further
-samples cover descriptor trait conversion at other system-font sizes. Its full
-sources are under
+samples cover descriptor trait conversion at other system-font sizes. Additional
+samples exercise finer optical and weight steps, named-font italic and combined
+trait requests at other sizes, and successive system descriptor conversions. Its
+full sources are under
 `conformance/holdout/`.
 
 
@@ -349,5 +351,38 @@ comparison tolerance has been changed.
   family for the observed italic conversions.
 
   Requests with trait bits outside bold and italic are unimplemented.
-  Named-font italic conversion remains unobserved and traps rather
-  than assuming that no matching font exists.
+  Named-font italic and combined-trait conversion, and successive system
+  descriptor conversions, are open in S23.
+
+
+## Residual optical rounding and successive trait conversions
+
+- S22. The existing x-height samples constrain the optical-size and weight
+  model but leave one-design-unit rounding differences. The public
+  `optical_units_*` probes sample every named weight in 1/32-point steps
+  within a quarter point of 18, 19.25, 20.5 and 26 points. The
+  `optical_custom_units_*` and `optical_custom_fine_*` probes vary the raw
+  weight on either side of 0.125 and 0.35 in increments of 0.001 and
+  0.0001, at the recorded optical sizes. They record both the x-height
+  and x-height divided by the returned point size times 2048. These
+  observations distinguish a design-unit step from a smooth value, and
+  test how the weight and optical-size rounding interact. A rule that
+  accounts for both grids is still to be established by oracle evidence.
+- S23. For registered BIZ UDGothic regular and bold, the italic-only
+  and combined bold-and-italic requests can return nil, return the
+  original face, choose the other registered face or return another font.
+  Each named probe records descriptor availability and raw symbolic
+  traits, the resulting face name and raw traits, and all seven metrics
+  at descriptor size zero. Both test files are registered and verified
+  using the established LineMeasure procedure.
+
+  The `style_chain_*` probes apply bold then italic, italic then bold,
+  and both traits then the empty set to every preferred text style.
+  Every step records availability, descriptor and resulting font traits,
+  and seven metrics. The first-app styles additionally apply the same
+  requests directly to each intermediate descriptor through
+  `style_descriptor_chain_*`. The ordinary, bold and heavy weighted
+  system factories exercise both paths. This distinguishes whether a
+  conversion's weight/trait history survives in the descriptor or in a
+  font reconstructed from it, or whether the last request alone
+  determines the result. No system-face name or text width is recorded.
