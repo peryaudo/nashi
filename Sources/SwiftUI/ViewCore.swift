@@ -2861,7 +2861,7 @@ extension Picker: LayoutView {
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect in
             guard !HiddenLayout.active else { return [:] }
             let control = UISegmentedControl(frame: .zero)
-            control.segmentTitles = options.map(\.title)
+            control._nashiSegmentTitles = options.map(\.title)
             control.selectedSegmentIndex = selected
             control.layer.cornerRadius = 16
             // The native control is one point taller than the SwiftUI layout slot.

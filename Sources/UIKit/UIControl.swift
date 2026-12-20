@@ -37,9 +37,9 @@ open class UISlider: UIControl {
 @objc(UISegmentedControl)
 open class UISegmentedControl: UIControl {
     open var selectedSegmentIndex = -1
-    @_spi(NashiImplementation) public var segmentTitles: [String] = []
-    open var numberOfSegments: Int { segmentTitles.count }
+    @_spi(NashiImplementation) public var _nashiSegmentTitles: [String] = []
+    open var numberOfSegments: Int { _nashiSegmentTitles.count }
     open func titleForSegment(at segment: Int) -> String? {
-        segmentTitles.indices.contains(segment) ? segmentTitles[segment] : nil
+        _nashiSegmentTitles.indices.contains(segment) ? _nashiSegmentTitles[segment] : nil
     }
 }

@@ -1724,7 +1724,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let (compiled, program) = try build.compile(source, name: "swiftui-form-control-touch", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
-        let fonts = repository.appendingPathComponent("conformance/fonts")
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
         let ended = try execute(["/usr/bin/env",
                                  "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                  "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
@@ -1769,7 +1769,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let (compiled, program) = try build.compile(source, name: "swiftui-deferred-picker-style", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
-        let fonts = repository.appendingPathComponent("conformance/fonts")
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
         let ended = try execute(["/usr/bin/env",
                                  "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                  "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
