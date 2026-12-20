@@ -156,3 +156,7 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
+
+## Probe coverage
+
+The mounted public cases record the titled list without modifiers and with each modifier, the search modifier on the stack, untitled and fixed-color roots, explicit automatic placement, a custom prompt, and a list outside a navigation container. Empty builder, explicit empty view and counted empty content distinguish the toolbar cases. The complete chain and its reordered form cover the first screen. Separate UIKit walks observe search and refresh controls by their public types. Each mount records binding writes, refresh calls, counts, geometry preferences, public navigation bar frames and the structural snapshot at rest. The holdout samples the titled list with search, refresh and an empty toolbar item individually, the complete chain, and search on a fixed-color root, with other row or content heights and titles. The oracle results are pending.

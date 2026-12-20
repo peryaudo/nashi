@@ -27,3 +27,8 @@ https://developer.apple.com/documentation/swiftui; the pages of `SearchFieldPlac
 ## Open after review
 
 None yet.
+
+## UIKit control inspection
+
+- `searchable_uikit_default` and `searchable_uikit_prompt` await the UIKit declarations of `UISearchBar` and `UISearchTextField`, including text and placeholder access. The other search probes record the structural snapshot and geometry independently of those types.
+- `refreshable_uikit_list` and `refreshable_uikit_fixed` await `UIRefreshControl` and `UIScrollView.refreshControl` (see [UIScrollView](../UIKit/UIScrollView.md)). The other refresh probes record geometry, handler calls and the structural snapshot independently of those declarations.
