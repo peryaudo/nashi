@@ -183,13 +183,19 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - V5. Whether changing a state that `body` does not read evaluates it, also where only `$state` is passed to a child.
   Compare state read in a deferred `GeometryReader` closure and a projected binding read in a `ForEach` closure,
   counting the owner and each closure separately after changes.
+  Compare changes to state and environment values after the latest body evaluation stops reading them,
+  then resumes reading them. Also compare a mounted State write from a background queue followed by run-loop turns.
 - V6. Whether several changes in one turn give one evaluation, also for two states.
 - V7. Whether the evaluation happens inside the assignment, at `layoutIfNeeded()`, or in a later turn (D14).
 - V8. A child with a stored value that changed and one with equal values, under a re-evaluated parent: which are evaluated. Also a child that
   holds a closure, and one that holds a reference.
+  Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
+  after an unrelated parent state change and after a change to the underlying state.
 - V9. Whether `update()` of a custom `DynamicProperty` runs once for each evaluation, and its order with `body`.
   With nested `@State` and `@Environment`, record the values seen in `update()` and `body` after a nested state write
   and an inherited environment change, and whether the state persists.
+  With a custom DynamicProperty nested in another custom DynamicProperty, record each inner and outer update's stored
+  values and mutations, then the values seen by the body.
 
 ### Structure and identity
 
@@ -198,14 +204,17 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - S2. The global frame of a single flexible root, with the safe area of the device's window and in a controller given a size without a window.
 - S3. Whether `EmptyView`, a false `if` and an empty `ForEach` take any space or spacing among siblings.
 - S4. State after switching a branch away and back (D9), for `if`/`else`, for `switch` with three cases, and for an optional.
+  Include optional content modified by a stateful ViewModifier with a preference observer inside the optional and another outside it.
 - S5. `ForEach` after insertion, removal, reordering and a changed `id`: the state, the frame and the evaluations of each element.
+  Despite the constant-range precondition in D10, observe what happens when a Range<Int> grows and shrinks.
 - S6. `ForEach` with two elements of one `id`: the number of views, and which state each shows.
 - S7. `AnyView` with the same wrapped type and with another type: is the state kept.
 - S8. `id(_:)` with an equal and with a changed value: state and evaluations.
 - S9. Whether assigning `rootView` a value of the same type keeps the state, and what it evaluates.
 - S10. A modifier on a `Group` of two: the number of evaluations of the modifier's `body` (two if it applies to each member, D5).
   Compare subsequent evaluations when only its content changes, only its stored input changes, or neither changes
-  under an updated parent, and whether state inside the modifier persists across those steps.
+  under an updated parent, and whether state inside the modifier persists across those steps. Compare removal and
+  reinsertion of an optional containing the modifier (S4), including the modifier's delivered preference values.
 - S11. The number, frames and background of the UIKit views under the hosting view for `EmptyView`, `Color.red` and two colors.
 
 ### State and bindings
@@ -228,6 +237,7 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - E3. `@Environment` read on a view that is not mounted: the default or something else.
   For an optional-valued custom key with a non-nil default, compare a sibling reading the default and one
   receiving explicit nil, then a new value and nil again.
+  Also measure an isolated optional default reader after unrelated parent evaluations with no scoped override anywhere.
 - E4. Which of two nested modifiers for one key the view sees (D18 says the inner), and what `transformEnvironment` inside and outside of them gets.
 - E5. The defaults of a new `EnvironmentValues()` for `colorScheme`, `layoutDirection`, `locale`, `sizeCategory` and `accessibilityEnabled`, and the same
   values in a mounted view.
@@ -239,6 +249,10 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - P1. Whether `onPreferenceChange` is called at the first appearance, also when the value equals the default, and whether before or after `layoutIfNeeded()` returns.
   In particular, observe an optional preference whose initial value and default are nil, followed by a value
   and a return to nil.
+  For a non-nil optional default, compare an absent preference, explicit nil, an explicit value and absence again.
+  Observe delivery when an optional subtree containing its own preference observer is removed and inserted again (S4).
+  For nested observers, record each observer's sequence of values when the inner action writes state that changes
+  the preference, with and without calling layoutIfNeeded() during the action. The logs are separate for each subscriber.
 - P2. The order and number of `reduce` calls for three siblings, and whether a sibling without a value takes part.
 - P3. Two `preference` modifiers for one key on one view: which value reaches the parent.
 - P4. Whether `EmptyView().preference(...)` gives a value.
@@ -254,23 +268,22 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   Record finite, zero, fully unbounded and height-unbounded proposals for roots with several children (`TupleView`,
   `Group`, `ForEach`, and a custom view) and a `GeometryReader` to distinguish implicit vertical spacing and flexible
   size behavior. Record negative infinity in both dimensions and in the height alone for color, empty and geometry roots.
+  In a mounted controller, measure finite and unbounded proposals after changing the number of children through state
+  and after replacing rootView with a value that adds children. Record body counts before and after each measurement.
 - H3. The background color and opacity of the hosting view.
 - H4. Evaluations when the window is hidden or the view removed, and a state is changed meanwhile.
 - H5. A state change while the hosting controller is a child of another controller.
 
 ## Not probed
 
-- An isolated optional default reader under a parent reevaluated for an unrelated input, without a scoped override sibling. The target applies the observed first-revisit behavior to unoverridden optional readers.
-
 - A non-Equatable CustomReflectable value whose custom mirror omits a field when used as an environment value or a view input. The State case has a public probe.
-- An optional preference key with a non-nil default: record first delivery when no preference is supplied, then an explicit nil override.
-- Composed DynamicProperty with another custom DynamicProperty nested inside it: record each actual update mutation and the first body read to distinguish the initial installation and evaluation updates.
 
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
-- Changes of state from another thread; [State] says this is safe. A write from a background queue, followed by turns of the run loop, would show when the
-  view follows.
-- A `Range<Int>` that changes (D10): W10022 calls this an error. A range growing from 2 to 4 would show the number of views.
+- Color value semantics and resolution are assigned to SwiftUI/Color, which owns Color.red, Color's Equatable conformance,
+  and Color.init(_: UIColor) in api-docs. That area must compare Color.red with both Color(UIColor.red) and
+  Color(UIColor.systemRed), and document and probe a public color resolution API for light and dark appearance.
+  ViewCore uses Color as a leaf for hierarchy and geometry observations.
 
 ## Probe coverage
 

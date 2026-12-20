@@ -14,7 +14,8 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
   `overlayPreferenceValue` and `backgroundPreferenceValue`.
 
 - `UIHostingController.init(coder:rootView:)` is declared and awaits UIKit's coder initialization, which currently traps.
-- `Color.description` is declared and awaits the color area.
+- Color value semantics and resolution await SwiftUI/Color, including `Color.description`, equality of `Color.red`
+  with `Color(UIColor.red)` and `Color(UIColor.systemRed)`, and resolved components in light and dark appearance.
 
 ## Members of this area's types without an entry
 
