@@ -9,9 +9,9 @@ What the area leaves out. The memo is `docs/spec/UIKit/UIFontTextStyles.md`. `ap
 Outside the goal of the area; each reaches `nashiUnimplemented`.
 
 - `systemFont(ofSize:weight:width:)`, `monospacedSystemFont(ofSize:weight:)` and
-  `monospacedDigitSystemFont(ofSize:weight:)`: the selected replacement family is proportional and the width variants are out of scope.
+  `monospacedDigitSystemFont(ofSize:weight:)`: the setting has no monospaced face and the width variants are out of scope.
 - `italicSystemFont(ofSize:)` as a standalone factory remains out of scope;
-  italic system descriptor conversions use the installed italic faces.
+  an italic system descriptor conversion uses the italic faces of the setting (T6 of the memo).
 - `UIFontDescriptor.withSymbolicTraits(_:)` with unsupported trait bits traps pending observation. Named italic conversions now return nil if the requested face is unavailable, as observed for the BIZ faces.
 - `familyNames` and `fontNames(forFamilyName:)`: the list of fonts installed on a device.
 - `fontName` and `familyName` of a system font, whose face on the target is another one.
@@ -41,14 +41,36 @@ The target has no declaration of a type in the signature, so the compile probes 
 
 ## Known difference of the system font
 
-Widths of system-font text come from Liberation Sans and differ from the oracle. The strings beyond the `SystemFont/` allowance are
+Widths of system-font text come from the files the setting names. With the test copies of Liberation Sans they differ from the oracle. The strings beyond the `SystemFont/` allowance are
 listed with both widths in [SystemFont](SystemFont.md), including the measurements of `subheadline` and the weights light and bold (S25 of the memo).
 
 The compile probes `compile_UIFont_TextStyle_metrics` and
 `compile_UIFont_Weight_symbolWeight` wait for `UIFontMetrics` and
 `UIImage.SymbolWeight`, respectively.
 
+## Faces that `conformance/fonts` lacks
+
+Nashi has no font of its own; the host's user gives one file for each face (T6 of the memo). `conformance/fonts` has the
+regular and the bold face of Liberation Sans. It has **no italic and no bold italic face**, so
+`NASHI_SYSTEM_FONT_ITALIC` and `NASHI_SYSTEM_FONT_BOLD_ITALIC` stay unset in tests and probes, and a system font with the
+italic trait ends the process with a message that names the variable. The probes that ask for one
+fail for this reason alone, and stay with their goldens:
+
+| Probes | The oracle records | The target gives |
+|---|---|---|
+| `style_traits_*_italic`, `weight_traits_*_italic`, `system_factory_traits_italic`, `bold_system_factory_traits_italic` | a descriptor and an italic font, with the weights of S21 | a trap naming the variable |
+| `*_chain_*`, all of which have an italic step | the fonts of S23 | a trap naming the variable |
+
+`named_descriptor_*_italic` are not among them: they ask the registered BIZ family, which gives nil. A user who sets the two variables gets the
+conversions of S21 and S23.
+
+Without `NASHI_SYSTEM_FONT_REGULAR` or `NASHI_SYSTEM_FONT_BOLD` an app ends at its first system font of that face. Nashi looks for no
+font of the host in their place (amendment of ADR-0261 in `DECISIONS.md`).
+
 ## Public judge results
+
+The results of this section are of a run before the setting existed, with all four faces of Liberation Sans taken from the host. The next
+run replaces them; the italic probes above then fail.
 
 The Nashi-target judge reports 549/557 PASS and 8 FAIL. The independent
 vertical metrics for light, regular and bold at all seven first-app sizes pass. All optical-size,
@@ -60,8 +82,7 @@ The two missing-type compile probes remain known gaps:
 `compile_UIFont_TextStyle_metrics` waits for `UIFontMetrics` and
 `compile_UIFont_Weight_symbolWeight` waits for `UIImage.SymbolWeight`.
 
-The six exact width comparisons cannot be reproduced by the two upright
-physical faces of Liberation Sans. The planner has put them outside the goal
+The six exact width comparisons cannot be reproduced by two upright faces. The planner has put them outside the goal
 (amendment of ADR-0261 on result n515 in `DECISIONS.md`); they stay with their
 goldens and fail.
 
@@ -88,7 +109,7 @@ the system-font allowance.
 These kinds are no part of what must match ("What must match" in the memo). Their probes
 stay unchanged with their goldens and get no further ones. By the judge run above
 the target gives what the oracle records for all of them except the width
-comparisons. A probe of these kinds that fails in a later run is entered here with
+comparisons; without italic faces the probes of the section on faces trap. A probe of these kinds that fails in a later run is entered here with
 both values. `fix UIKit/SystemFontMetricsModel` takes up the metrics model.
 
 | Kind | Probes | What the oracle records |

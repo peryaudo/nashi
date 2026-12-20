@@ -144,23 +144,48 @@ record of all seven metrics of a system font that is not the fallback of an unkn
 
 The target has no Apple font. These are choices of Nashi, not statements about Apple.
 
-- T1. The family is Liberation Sans, with its regular and bold faces, as the [trial](system-font-trial.md) settles. The advances of
-  the glyphs, the kerning and the shaping are those of the face, unchanged.
+- T1. Nashi names, finds and requires no font. The host's user gives the font files by a setting, one path for each face (T6).
+  The advances of the glyphs, the kerning and the shaping are those of the file given, unchanged. Tests, probes and the tools that
+  run apps for comparison give the regular and bold faces of Liberation Sans in `conformance/fonts/`, as the
+  [trial](system-font-trial.md) settles; every statement below on widths, and every judge result, is of these files.
 - T2. The vertical metrics that `UIFont` reports for a system font are the observed ones, by the linear rule above, not those of
-  Liberation Sans. The trial names this as what removes the height differences from layout. If S5 or S6 disproves the rule at a size
+  the file given. The trial names this as what removes the height differences from layout. If S5 or S6 disproves the rule at a size
   or weight, what the goldens show there replaces it.
 - T3. `leading` and `capHeight` of a system font follow S5. X-height is computed from the current size and weight by the optical model of S16.
 - T4. The regular face serves the weights below semibold, the bold face semibold and above. `headline` uses the bold face: O4 shows it
   wider than body, and in the trial that face meets the size allowance for five strings of six and the regular one for two. The
-  other first-app styles use the regular face. Both extra-large title styles have bold weight, as the S21 observations confirm.
+  other first-app styles use the regular face. Both extra-large title styles have bold weight, as the S21 observations confirm. An italic variant takes the italic face, or the
+  bold italic face by the same division of the weights.
 - T5. By the trial's counts this choice puts 30 of the 42 recorded strings within the allowance: title1 5 of 6, headline 5, callout 6,
   caption1 2, caption2 2, footnote 4, body 6. The trial has no shaping, so the numbers of the target may differ. No correction of the
   widths may be fitted to single strings or goldens (PROMPT.md §2.3.1). A probe that the choice cannot meet goes to the gaps
   file with its numbers. With the additional S25 measurements, the target judge records 47/60 PASS and 13 FAIL with shaping; see the SystemFont gaps file.
-- T6. The implementation loads the system-installed Liberation Sans regular and bold faces from the distribution font directories.
-  The Italic and Bold Italic faces of the same family serve the observed descriptor conversions. It shares the process font registry and HarfBuzz shaper with CoreText through the private backend of ADR-0267. Missing faces trap.
+- T6. The setting is four environment variables, each the absolute path of one font file:
+
+  | Variable | Face | Given by tests and probes |
+  |---|---|---|
+  | `NASHI_SYSTEM_FONT_REGULAR` | regular | `conformance/fonts/LiberationSans-Regular.ttf` |
+  | `NASHI_SYSTEM_FONT_BOLD` | bold | `conformance/fonts/LiberationSans-Bold.ttf` |
+  | `NASHI_SYSTEM_FONT_ITALIC` | italic | not given: `conformance/fonts` has no such face |
+  | `NASHI_SYSTEM_FONT_BOLD_ITALIC` | bold italic | not given, for the same reason |
+
+  A variable is read when its face is first needed, so an app without italic text runs with the first two. When a system font is
+  asked for and the variable of its face is absent, empty, not an absolute path, or names no file that can be read as a font,
+  the process ends with a message that names the variable and says which of these it is. No other face and no font
+  directory of the host is tried. The trap comes where the font is asked for, not at its first metric or measurement.
+  The files given are not registered: a lookup by name does not find them.
+  UIKit and CoreText share the process font registry and the HarfBuzz shaper through the private backend of ADR-0267.
 - T7. `fontName` and `familyName` of a system font are not matched: the target has another font. They trap until an area
   needs them.
+- T8. `CTFontCreateWithName` always gives a font (D1 of [LineMeasure](../CoreText/LineMeasure.md)). For a name that matches none it
+  gives the regular face of the setting, with the trap of T6 when that is absent, in place of a fixed path to a font of the host.
+  This font is the system font and not the face of that name, so `CTFontCopyPostScriptName` gives `NashiSystemFont-Regular` and
+  `CTFontCopyFamilyName` gives `NashiSystemFont`, whatever file is set. The golden `font_name_matching` of that area records
+  that the fallback is none of the test faces; the oracle's own name is not recorded, and these names are Nashi's.
+- T9. The sources of the backend under `Sources/ObjCRuntime` use no `NSLock`, `FileManager` or other Foundation-only API where the value types are built
+  without Foundation, or lie outside that build.
+- T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`), for unit tests the test
+  itself. `nashi run` hands its own environment on to the app and adds no font. `tools/app-scenario` is to give it for its runs.
 
 ## How the probes are to record
 
@@ -238,7 +263,9 @@ An independent calculation reproduces all 1,384 public optical and
 custom-weight records from S16/S22. The Nashi-target judge reports
 549/557 PASS with no optical, resize or descriptor metric failures;
 the six remaining width comparisons and two missing-type compile
-probes are listed in the gaps file.
+probes are listed in the gaps file. That run took the faces, italic ones
+included, from the host's font directories; with the setting of T6 the
+probes that need an italic face trap (see the gaps file).
 
 ## Additional first-app oracle observations
 
@@ -333,7 +360,7 @@ and the title1 descriptor identifies bold alone. At an explicit
 descriptor identifies neither semibold nor bold, and the title1
 descriptor identifies bold alone.
 
-T1 and T4 select two physical Liberation Sans faces and preserve their
+T1 and T4 select the two upright faces of the setting and preserve their
 native advances. Consequently all named weights mapped to each face
 have the same width at the same size. The exact equality arrays cannot
 all match the oracle with this mapping. S7–S9 remain in the public set
@@ -401,9 +428,9 @@ and no width is corrected for a string or a golden.
   clearing bold or requesting italic on a bold weighted font selects
   regular. The ordinary and bold factory records follow the same pattern.
   Here the inferred weights are those whose x-height matches the recorded
-  font at the same size in S16. The implementation resolves the Italic and
-  Bold Italic faces of the selected system-installed Liberation Sans
-  family for the observed italic conversions.
+  font at the same size in S16. On the target an italic conversion of a
+  system font needs the italic or bold italic face of the setting (T6)
+  and traps without it.
 
   Requests with trait bits outside bold and italic are unimplemented.
   S23 establishes named-face and successive system descriptor conversions.

@@ -63,7 +63,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | Blend2D | 0.11.4 | Zlib | test-only | https://blend2d.com/download/blend2d-0.11.4.zip | Raster trial JIT and no-JIT builds, ADR-0252 |
 | AsmJit | 1.13.0 (bundled in Blend2D 0.11.4) | Zlib | test-only | Blend2D release archive, blend2d/3rdparty/asmjit/LICENSE.md | Blend2D JIT trial, ADR-0252 |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
-| Liberation Sans | 2.1.5 | OFL-1.1 | system-installed runtime font and test-only copies | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Regular and Bold system font faces required by UIKit, plus Italic and Bold Italic for descriptor variants (ADR-0267); test copies in `conformance/fonts/` with license `LiberationSans-OFL.txt` (ADR-0264) |
+| Liberation Sans | 2.1.5 | OFL-1.1 | test-only | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Regular and Bold test fonts in `conformance/fonts/`, license `LiberationSans-OFL.txt`, ADR-0264 |
 
 ## Linked libraries
 
