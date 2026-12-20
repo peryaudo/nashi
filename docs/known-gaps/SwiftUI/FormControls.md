@@ -46,10 +46,10 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## Open against the oracle
 
-The public probes have oracle goldens. The touch test is `testHostedFormControlBindingsByTouch` in UIKitModuleTests. Its results are target-only.
+The public probes have oracle goldens. The touch test is `testHostedFormControlBindingsByTouch` in UIKitModuleTests. The test passed in `make test`. Its results are target-only.
 
 The area judge reported 32 of 59 passing. The remaining probes have these differences:
 
-- `composition_tree`, `composition_live_tree`: the oracle records three switch descendants and a null switch tint, whereas the target has no UIKit switch descendants and inherits the default tint. The target draws its controls with layers and has no equivalent internal UIKit hierarchy. The full snapshots differ, including their color and corner-radius fields; public control values and the composed layout are independently exercised.
+- `composition_tree`, `composition_live_tree`: the oracle comparator records three UIView descendants for each switch and slider and a null switch tint, whereas the target has no UIKit control descendants and inherits the default tint. The oracle segmented control has a null background and a height of 32 points, whereas the target records gray and 31 points. The target draws its controls with layers and has no equivalent internal UIKit hierarchy. Public control values and the composed layout are independently exercised.
 - `picker_ideal_size`: the oracle records an unbounded width of 186 points; the target measures 182 points with the target's font. The sizing rule for segment titles and inset is not established for other titles by this recording.
 - `divider_custom_axis`, `divider_horizontal_spacing`, `divider_tree`, `divider_vertical_spacing`, `picker_duplicate_tags`, `picker_horizontal_spacing`, `picker_implicit_ids`, `picker_missing_tag`, `picker_option_changes`, `picker_optional_tag`, `picker_optional_tag_disabled`, `picker_selection_changes`, `picker_vertical_spacing`, `picker_wrong_tag_type`, `slider_horizontal_spacing`, `slider_outside_range`, `slider_range_change`, `slider_range_values`, `slider_vertical_spacing`, `toggle_horizontal_spacing`, `toggle_multiple_children`, `toggle_reinsertion`, `toggle_state_changes`, `toggle_vertical_spacing`: the oracle compiled and produced the recordings, but the target cannot compile the setup's `Color.blue`. This member is outside the declared Color surface. The probe can use `Color(UIColor.blue)` for its fixed-color neighbor.
