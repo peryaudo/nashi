@@ -19571,6 +19571,17 @@
       "url": "https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()",
       "area": "UIKit/UIScrollView",
       "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_layoutSubviews"
+    },
+    {
+      "name": "UIWindow.Level.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: UIWindow.Level, rhs: UIWindow.Level) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
     }
   ]
 }

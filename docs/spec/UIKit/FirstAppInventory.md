@@ -95,6 +95,11 @@ Superclasses, which the pages give beside the declaration and the entries do not
   The initializer is failable for the three enumerations and not for the three structures. `rawValue` has no
   page under the types; its entries cite [raw].
 - `UIWindow.Level` is `Comparable` and has a second initializer without a label [Level].
+  Its `<` operator is the required witness of `Comparable`, as described in
+  [the CGFloat memo](../Foundation/CGFloat.md) and
+  https://developer.apple.com/documentation/swift/comparable. The golden for
+  `compile_conformances_UIWindow_Level` establishes the conformance, including satisfaction of
+  its required witness; comparison values are outside the declaration item.
 - The conformances to `Copyable` and `Escapable` that [Level] lists hold for every ordinary type and have no
   entry. The conformances the classes inherit from `NSObject` have none either, since their types are not
   transcribed whole; the app needs `Hashable` of `UIOpenURLContext`, for `Set<UIOpenURLContext>` [urlCtx].
