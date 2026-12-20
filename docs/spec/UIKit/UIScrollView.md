@@ -261,7 +261,8 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 ## Probe coverage
 
-S25–S27, `==(_:_:)` and the three functions of D22 and D23 have no probes yet. Public probes exercise S1–S24, including the entire listed enum case domains, standalone nonfinite inputs,
+S25–S27 have no probes yet. The compile probes named by the entries of `==(_:_:)` and of the three functions of D22 and D23
+are still to be written; `edge_insets_equality` records the behavior of `==`. Public probes exercise S1–S24, including the entire listed enum case domains, standalone nonfinite inputs,
 layout and inset callbacks, window and detached adjustment, and structural snapshots. Compile probes
 cover the entries with a `compileProbe` in this area. The holdout samples size and offset storage,
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
