@@ -672,6 +672,20 @@ private struct PreferenceValue {
 }
 private typealias Preferences = [ObjectIdentifier: PreferenceValue]
 
+private struct TextSpacing {
+    let leading: CGFloat
+    let above: CGFloat
+    let below: CGFloat
+
+    init(font: UIFont, scale: CGFloat) {
+        leading = font.leading
+        let lineHeight = (font.lineHeight * scale).rounded(.up) / scale
+        // Text memo L9: the mixed-neighbor baseline distance scales with the point size.
+        below = font.pointSize * (3731 + 2.0 / 3) / 2048 - lineHeight
+        above = below - (font.ascender - font.capHeight)
+    }
+}
+
 @MainActor private struct ViewLayout {
     var count = 0
     var isModifierOutput = false
@@ -679,7 +693,7 @@ private typealias Preferences = [ObjectIdentifier: PreferenceValue]
     var members: [ViewLayout]? = nil
     var spacer = false
     var zeroSpacingEdges: Edge.Set = []
-    var textLeading: CGFloat? = nil
+    var textSpacing: TextSpacing? = nil
     func size(_ offer: CGSize) -> CGSize {
         if let sizing { return sizing(offer) }
         if count == 0 { return .zero }
@@ -1116,7 +1130,7 @@ extension GeometryReader: LayoutView {
             return ViewLayout(count: 1, sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
-            }, textLeading: resolved.font.leading)
+            }, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale))
         }
         if view is Rectangle {
             return ViewLayout(count: 1, draw: { rect in
@@ -1343,11 +1357,11 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             }
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, draw: child.render)
         case .hidden:
-            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textLeading: child.textLeading, draw: { rect in
+            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect) }
             })
         case let .safe(regions, edges):
-            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textLeading: child.textLeading, draw: { rect in
+            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
                 guard regions.contains(.container), let host = engine.host, let window = host.window else { return child.render(in: rect) }
                 let bounds = host.convert(host.bounds, to: window)
                 let safe = host.safeAreaInsets
@@ -1384,7 +1398,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                 engine.build(background, node: node.child(1), environment: environment, revision: revision)
             }
         }
-        return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textLeading: child.textLeading, draw: { rect in
+        return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
             var preferences = layer.render(in: placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment))
             merge(&preferences, child.render(in: rect))
             return preferences
@@ -1440,13 +1454,20 @@ private enum stackAxis {
     }
     func gap(after index: Int) -> CGFloat {
         if let spacing { return spacing }
-        if axis == false, children[index].textLeading != nil, let leading = children[index + 1].textLeading {
-            let scale = UIScreen.main.scale
-            return max(0, (leading * scale).rounded(.up) / scale)
-        }
         let before = children[index].zeroSpacingEdges.contains(lastEdge)
         let after = children[index + 1].zeroSpacingEdges.contains(firstEdge)
-        return before || after ? 0 : 8
+        if before || after { return 0 }
+        if axis == false {
+            switch (children[index].textSpacing, children[index + 1].textSpacing) {
+            case (_?, let next?):
+                let scale = UIScreen.main.scale
+                return max(0, (next.leading * scale).rounded(.up) / scale)
+            case (let previous?, nil): return max(0, previous.below)
+            case (nil, let next?): return max(0, next.above)
+            case (nil, nil): break
+            }
+        }
+        return 8
     }
     func sizes(_ offer: CGSize) -> ([CGSize], CGSize) {
         guard let axis else {

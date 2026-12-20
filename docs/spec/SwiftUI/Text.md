@@ -212,7 +212,7 @@ Use a test font at sizes whose line height is no whole number of pixels, such as
 
 The public goldens cover the key and text equalities, primitive format-key candidates, locale and table selection, missing and empty content, percent and positional interpolation, explicit specifiers, the registered face, whitespace and line breaks, wrapping at widths, alignment, container placement, fitting, font styles and modifiers, and settled updates to content, locale, font, weight and alignment. The additional system-font area covers style and modifier measurements. The holdout set samples wrapping, whitespace, explicit lines, alignment, locale lookup, empty content, container frames, line rounding, content updates, horizontal competition, font defaults and font precedence with other inputs.
 
-Remaining observations include the compile acceptance of Bool and Character interpolation and localized Markdown styling, which the gaps file leaves outside this item. The observations below summarize the goldens used in the implementation.
+Remaining observations include runtime format keys and values for Bool and Character interpolation and localized Markdown styling. The gaps file names these limits. The observations below summarize the goldens used in the implementation.
 
 ## Oracle observations used in implementation
 
@@ -234,19 +234,12 @@ Remaining observations include the compile acceptance of Bool and Character inte
 - L3/L4: `wrap_threshold` records wrapping below the ideal 70-point width and single line at 70. `wrap_words` records widths 110, 80 and 40 for progressively narrower proposals, consistent with the inclusion of the breaking space on a wrapped line. `wrapped_alignment` contradicts D22 in one case: the leading and center results have width 50 and trailing width 60. These widths are consistent with aligning the visible line widths while including trailing breaking space in the resulting bounds. Further observations would settle the general rule.
 - L13: the mounted text probes record the private hosting view with no UIKit children.
 
-- L9: `SystemFont/vertical_style_spacing` records gaps consistent with the following font's leading rounded up to the pixel, clamped at zero in all eleven styles. The title/body pairs of `SystemFont/mixed_neighbor_spacing` follow the same pattern. `SystemFont/horizontal_style_spacing` records eight points for all styles. The general rule for gaps between text and a non-text view remains open. The body/color pair records 10.642415 after text and 6.433919 before text; the target still uses the eight-point general stack spacing.
-
-### Remaining unprobed inputs
-
-- Equality of a copied interpolated key with its original. The implementation retains identity across copies, with independently created interpolations distinct.
-- Tabs at other font sizes and after other starting columns. The single `whitespace` observation is consistent with 28-point tab stops.
-- Default vertical spacing adjacent to non-text views of varying sizes and styles (`mixed_neighbor_spacing` observes body and one color size).
-- Empty text at other face sizes, including system styles. `empty_content` records 14 points with the custom size-20 face; the implementation uses the observed empty-content height pending observations at other sizes.
+- L9: `SystemFont/vertical_style_spacing` records gaps consistent with the following font's leading rounded up to the pixel, clamped at zero in all eleven styles. The title/body pairs of `SystemFont/mixed_neighbor_spacing` follow the same pattern. `SystemFont/horizontal_style_spacing` records eight points for all styles. The original body/color pair records 10.642415 after text and 6.433919 before text. The first review oracle answers below cover the additional styles and the target spacing rule.
 
 - U1/U2/U3: the `update_*` goldens record settled counts and frames after each change. `update_environment_font` records child counts 1, 2, 2 while owner counts progress 1, 2, 3, with widths increasing at each step.
 - Short final words: `lookup_positional` and `wrapped_alignment` have a narrower final word than the preceding word, while `wrap_words` has equal-width words. The target moves a preceding word onto a strictly narrower single-word last line when both fit; further mixed word sizes would settle the general rule and the alignment-dependent width.
 
-- The target measures a custom face with the same HarfBuzz font backend as UIKit and CoreText. When a cluster is absent it tries the configured system face. This matters for the French numeric grouping character; the target reports 222.333333 points for the French sample and the oracle 246.333333. The oracle fallback face is not established by `number_locale`.
+- The target measures a custom face with the same HarfBuzz font backend as UIKit and CoreText. When a cluster is absent it tries the configured system face. This matters for the French numeric grouping character; the target reports 222.333333 points for the French sample and the oracle 246.333333. The original `number_locale` oracle record does not establish its fallback face. The refreshed record uses the verbatim controls described below.
 
 The target unit tests `test_swiftui_text_line_alignment` and `test_build_compiles_asset_and_string_catalogs` passed together. The former checks the computed rectangles of the two lines for leading, center and trailing alignment in both layout directions. The latter builds the catalog and compares mounted-controller fitting sizes with verbatim controls in two locales.
 
@@ -262,4 +255,14 @@ The target unit tests `test_swiftui_text_line_alignment` and `test_build_compile
 - K10: `key_equality` includes the equality of an interpolated key and a copy of that value, alongside the comparisons of independently constructed keys.
 - A1: `compile_bool_interpolation` and `compile_character_interpolation` ask the oracle compiler separately whether each value can be interpolated directly. Rejection is a compiler diagnostic and cannot become a runtime golden. An accepted call receives a compile golden.
 
-The points above await a fresh oracle run. Earlier recorded observations describe the original sources.
+## First review oracle answers
+
+- F7: `custom_bold` now records successful registration and 110-by-20 frames for the regular, emphasized, explicit bold and named bold face. Their measurements agree; the rendered face identity remains unobserved.
+- A4/M2: the refreshed `environment_defaults` records nil font and leading alignment for both the fresh values and the mounted reader. `SystemFont/environment_alignment` records title font at both readers, center alignment at the outer reader and trailing at the inner reader, with one evaluation of each body.
+- K5: the refreshed `number_locale` records equality only with the narrow no-break-space control, with the other three controls unequal. English and German retain their 240-point widths. This confirms the French grouping separator independently of fallback width.
+- F2/F3: the refreshed `SystemFont/bold_styles` records false for both `Font` equality comparisons and both `Text` equality comparisons at each style. The earlier width comparisons describe the oracle's rendering; the new equality observations describe distinct public values. The target's configured font has identical advances for its two heavier weights.
+- L9: the refreshed `SystemFont/mixed_neighbor_spacing` records after/before gaps of 10.642415/6.433919 for body, 17.352214/10.420573 for title and 7.531901/4.561198 for caption. Title produces the same gaps with both color sizes. These three style pairs fit an after gap of pointSize × (3731⅔ / 2048) minus the pixel-rounded line height, and a before gap smaller by ascender minus capHeight. The target uses that proportional relationship for mixed vertical neighbors, and the refreshed `SystemFont/mixed_neighbor_spacing` passes. Other font metric relationships and multiline mixed neighbors remain unobserved.
+- F6: `SystemFont/unknown_face_comparison` records sizes 41×14, 68×23 and 108.666667×37 at 12, 20 and 32 points. Its width comparisons change with point size, and the height comparisons differ at 32. The new measurements do not identify a unique system face and the target uses the configured system fallback.
+- L6/L7: `repeated_tabs` records widths consistent with the 28-point tab interval for two successive tabs at both 16 and 24 points and all starting columns. `empty_line_sizes` and `SystemFont/empty_style_heights` record zero width and 14-point height for each tested empty string, independently of font size or style. The existing rules match these observations.
+- K10: `key_equality` records copied interpolated keys equal and independently created interpolated keys unequal. The target preserves the interpolation identity across copies.
+- A1: both `compile_bool_interpolation` and `compile_character_interpolation` record successful compilation. The closures are uncalled, so neither the key specifier nor the rendered value is observed. Rendering Bool and Character interpolations remains open.

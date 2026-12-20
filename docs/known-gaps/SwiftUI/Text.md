@@ -48,14 +48,11 @@ These get at most the probes that the first review round holds, and those may fa
 `appendInterpolation(_:)` for a value and `appendInterpolation(_:specifier:)` omit the constraint `_FormatSpecifiable` ([SignatureTypesInventory](SignatureTypesInventory.md)).
 Its requirements and conforming types have no documentation.
 
-## Public probe observations pending resolution
+## Public probe results and remaining gaps
 
-The last target Text run reported 41/45 passing.
+The refreshed target Text run reported 48/49 passing. The previously failing `custom_bold`, `environment_defaults` and `number_locale` now pass with the refreshed oracle records.
 
-- `custom_bold`: the oracle records only `testFontAvailable: false`. The target registers the two faces and records mounted frames, counts and a snapshot. A successful oracle setup is needed to compare the bold-face behavior.
-- `environment_defaults`: the oracle records the mounted font as nil and alignment as leading. The target traps at the setup's `View.onAppear(perform:)`. Observation through an implemented entry point or the appearance lifecycle item is needed.
-- `height_constraint` (default truncation, outside the goal): the oracle records a 50-by-40-point inner frame at a 45-point proposed height. The target measures the two fitting lines as 30 by 40, without truncation markers. The golden remains unchanged.
-
-- `number_locale`: the exact-width English and German samples agree with the oracle. French grouping crosses into the system fallback face because the registered custom face lacks the grouping glyph. The oracle records a width of 246.333333, and the target now completes measurement with a width of 222.333333. The comparison needs a face covering the grouping glyph or a fallback-font measurement with an appropriate tolerance.
+- `height_constraint` (default truncation, outside the goal): the oracle records a 50-by-40-point inner frame at a 45-point proposed height. The target measures the two fitting lines as 30 by 40. The golden remains unchanged.
+- Rendering Bool and Character interpolations remains open. Both compile probes are accepted by the oracle and target. Their uncalled closures establish compilation only, leaving the runtime format specifiers and localized values unobserved.
 
 See [SystemFont](SystemFont.md) for the additional system-font probe results.
