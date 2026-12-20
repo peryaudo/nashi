@@ -313,10 +313,14 @@ Every other member has an entry and, where its types exist, a declaration that t
 - `UIEdgeInsets` belongs to `UIKit/UIScrollView` (`docs/spec/UIKit/UIScrollView.md`, "Edge insets"), with its entries, its compile
   probes and its declaration: a C structure that `UIKit` gives its public name. This area declares no type of that name and no
   member of it, and only uses it, in `additionalSafeAreaInsets` and `UIView.safeAreaInsets`.
+  Nine compile probes of the type stay in this area with their goldens and are compiled against the owner's declaration:
+  `compile_type_UIEdgeInsets`, `compile_conformances_UIEdgeInsets`, and `compile_UIEdgeInsets_` followed by `init`,
+  `init_top_left_bottom_right`, `zero`, `top`, `left`, `bottom` and `right`. No entry names them as its `compileProbe`; the
+  owner's entries name the owner's probes. One that fails on the target is named in the gaps file.
 - A public override that the target adds in a subclass is a symbol of its own, and has an entry under the subclass's name with the URL of
   the inherited member's page. `UIWindow.frame` is one: the page U/uiview/frame describes it, and no page under `UIWindow` does. Its
   compile probe is `compile_ownership_member_UIWindow_frame` of `UIKit/FirstAppInventory`, which has a golden.
-  This area also checks both accessors in `compile_UIWindow_frame`.
+  This area's own probe of both accessors is `compile_UIWindow_frame`; only its golden says whether the oracle accepts it.
 - `parent` is weak on its page: a child does not keep its container.
 - The pages show `hierarchyInconsistencyException` as `class let`, which Swift source can only write as a class property.
 - `completion` of both `present` and `dismiss` defaults to nil.

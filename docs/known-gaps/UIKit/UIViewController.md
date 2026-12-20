@@ -147,6 +147,12 @@ The compile probes waiting for these types are named below (the
 
 - The raw values of `UIModalPresentationStyle` are on no page read. The public oracle answers are in the memo (P1).
 
+## Probes of a type another area owns
+
+The nine compile probes of `UIEdgeInsets` (memo, "Declarations") have not been run against the C structure of
+`UIKit/UIScrollView` yet, so none is known to fail or to pass there. The next run of the area's probes settles it; each one that fails
+is then named here with its diagnostic.
+
 ## Target diagnostics
 
 These runs were made before the branch took over the `UIEdgeInsets` of `UIKit/UIScrollView` and before `setContentScrollView(_:)` was

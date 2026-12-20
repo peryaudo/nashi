@@ -38,7 +38,7 @@ and no probe. The class entry therefore has `membersTranscribed: false`.
   `SendableMetatype`, `Copyable`, `Escapable`.
 
 `UIEdgeInsets` (https://developer.apple.com/documentation/uikit/uiedgeinsets), the type of `capInsets` and
-`alignmentRectInsets`, is owned by `UIKit/UIViewController`, which transcribes and declares it.
+`alignmentRectInsets`, is owned by `UIKit/UIScrollView`, which transcribes and declares it.
 
 ## Linux baseline (2026-12-19)
 
