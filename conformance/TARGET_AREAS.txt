@@ -130,3 +130,5 @@ CoreText/LineMeasure
 Dispatch/FirstAppInventory
 
 CoreGraphics/CGImage
+
+SwiftData/FirstAppInventory

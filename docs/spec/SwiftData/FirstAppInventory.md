@@ -191,3 +191,16 @@ The probes use explicit type annotations on API references to check signatures.
 - The value of `ModelConfiguration.name` when the initializer is given nil. The app reads the name to
   tell its stub container from the real one: recording `name` for nil, an empty string and "stub".
 - All behavior listed above, for `SwiftData/Store`, `SwiftData/Query` and `SwiftData/Macros`.
+
+## Declaration implementation
+
+The store declarations and the `Query` type use the signatures in the inventory. Their executable
+bodies trap through `nashiUnimplemented`. Macro declarations reference the future
+`NashiSwiftDataMacros` plugin, whose expansions belong to `SwiftData/Macros` and `SwiftData/Query`.
+`Query.init(filter:sort:transaction:)` and `Query:DynamicProperty` depend on SwiftUI's
+`Transaction` and `DynamicProperty`, which the target does not yet declare. Those two entries
+wait for the SwiftUI declarations.
+
+The filtered target run of this area reports 26 PASS and 22 FAIL. The remaining compile
+witnesses and the prerequisites they need are listed in
+[Known gaps](../../known-gaps/SwiftData/FirstAppInventory.md).
