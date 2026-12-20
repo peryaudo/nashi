@@ -16,18 +16,35 @@ func nashiStartScenarioCapture() {
 @MainActor
 private func captureRequests(_ directory: URL, next: Int) {
     let request = directory.appendingPathComponent("request-\(next)")
-    let windows = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+    let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+    let windows = scenes.flatMap(\.windows)
     var index = next
-    if FileManager.default.fileExists(atPath: request.path),
-       let window = windows.first(where: \.isKeyWindow) {
+    if FileManager.default.fileExists(atPath: request.path) {
         do {
-            let names = try String(contentsOf: Bundle.main.bundleURL.appendingPathComponent("public-classes.txt"),
-                                   encoding: .utf8).split(separator: "\n").map(String.init)
-            let recorder = Recorder(probeID: "App/Scenario/Step", publicClassNames: Set(names))
-            recorder.snapshotCurrent("tree", window)
-            try Data(recorder.resultJSON().utf8).write(
-                to: directory.appendingPathComponent("tree-\(next).json"), options: .atomic)
-            index += 1
+            let failedWait = directory.appendingPathComponent("failed-wait.txt")
+            let diagnostic = FileManager.default.fileExists(atPath: failedWait.path)
+            if diagnostic {
+                let states = scenes.map { scene -> String in
+                    switch scene.activationState {
+                    case .foregroundActive: return "foregroundActive"
+                    case .foregroundInactive: return "foregroundInactive"
+                    case .background: return "background"
+                    case .unattached: return "unattached"
+                    @unknown default: return "unknown"
+                    }
+                }.sorted()
+                let status = "Scene states: \(states); windows: \(windows.count); key window: \(windows.contains(where: \.isKeyWindow))"
+                try Data(status.utf8).write(to: directory.appendingPathComponent("scene-state.txt"), options: .atomic)
+            }
+            if let window = windows.first(where: \.isKeyWindow) ?? (diagnostic ? windows.first : nil) {
+                let names = try String(contentsOf: Bundle.main.bundleURL.appendingPathComponent("public-classes.txt"),
+                                       encoding: .utf8).split(separator: "\n").map(String.init)
+                let recorder = Recorder(probeID: "App/Scenario/Step", publicClassNames: Set(names))
+                recorder.snapshotCurrent("tree", window)
+                try Data(recorder.resultJSON().utf8).write(
+                    to: directory.appendingPathComponent("tree-\(next).json"), options: .atomic)
+                index += 1
+            }
         } catch {
             fatalError("Scenario capture failed: \(error)")
         }

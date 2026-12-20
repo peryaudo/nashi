@@ -50,6 +50,24 @@ final class ScenarioTests: XCTestCase {
                 try Data("\(step.id): \(app.state) (\(app.state.rawValue))\n".utf8).write(
                     to: directory.appendingPathComponent("app-state.txt"), options: .atomic)
             }
+            func requestSnapshot(timeout: TimeInterval) throws -> Bool {
+                try Data().write(to: directory.appendingPathComponent("request-\(index)"), options: .atomic)
+                let tree = directory.appendingPathComponent("tree-\(index).json")
+                let deadline = Date().addingTimeInterval(timeout)
+                while !FileManager.default.fileExists(atPath: tree.path), Date() < deadline,
+                      app.state != .notRunning {
+                    Thread.sleep(forTimeInterval: 0.05)
+                }
+                return FileManager.default.fileExists(atPath: tree.path)
+            }
+            func failedWait() throws {
+                try Data(String(index).utf8).write(
+                    to: directory.appendingPathComponent("failed-wait.txt"), options: .atomic)
+                try captureState()
+                _ = try requestSnapshot(timeout: 5)
+                try captureState()
+                XCTFail("\(step.id): \(app.debugDescription)")
+            }
             try captureState()
             switch step.action {
             case "launch":
@@ -82,8 +100,7 @@ final class ScenarioTests: XCTestCase {
             case "tap", "type":
                 let target = element(try XCTUnwrap(step.element), in: app)
                 guard target.waitForExistence(timeout: 20) else {
-                    try captureState()
-                    XCTFail("\(step.id): \(app.debugDescription)")
+                    try failedWait()
                     return
                 }
                 target.tap()
@@ -96,20 +113,14 @@ final class ScenarioTests: XCTestCase {
             }
             try captureState()
             guard element(step.wait, in: app).waitForExistence(timeout: 20) else {
-                try captureState()
-                XCTFail("\(step.id): \(app.debugDescription)")
+                try failedWait()
                 return
             }
             // Let UI animations settle before requesting the in-process UIKit snapshot.
             Thread.sleep(forTimeInterval: 1)
-            try Data().write(to: directory.appendingPathComponent("request-\(index)"), options: .atomic)
-            let tree = directory.appendingPathComponent("tree-\(index).json")
-            let deadline = Date().addingTimeInterval(20)
-            while !FileManager.default.fileExists(atPath: tree.path), Date() < deadline {
-                Thread.sleep(forTimeInterval: 0.05)
-            }
+            let captured = try requestSnapshot(timeout: 20)
             try captureState()
-            guard FileManager.default.fileExists(atPath: tree.path), app.state == .runningForeground else {
+            guard captured, app.state == .runningForeground else {
                 XCTFail("\(step.id): missing snapshot or app is no longer foreground")
                 return
             }

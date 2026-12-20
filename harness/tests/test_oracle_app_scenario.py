@@ -106,6 +106,32 @@ class ScenarioTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 app_scenario.unmatched_requests(exchange)
 
+    def test_failed_wait_snapshot_precedes_xcode_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exchange = Path(tmp)
+            (exchange / "failed-wait.txt").write_text("1")
+            (exchange / "scene-state.txt").write_text("Scene states: foregroundActive")
+            (exchange / "tree-0.json").write_text("{}")
+            self.assertIn("(no window snapshot recorded)", app_scenario.failed_wait_snapshot(exchange))
+            child = {"class": "UILabel", "frame": [1, 2, 3, 4], "alpha": 0.5,
+                     "isHidden": True, "text": {"string": "Canada\nOttawa"}, "children": []}
+            root = {"class": "<private>", "frame": [0, 0, 10, 20], "alpha": 1,
+                    "isHidden": False, "children": [child]}
+            tree = {"schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
+                    "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": root}]}
+            path = exchange / "tree-1.json"
+            path.write_text(json.dumps(tree))
+            diagnostic = app_scenario.failure_diagnostics(exchange, set(), "Example", "[...]\nXcode output")
+            self.assertTrue(diagnostic.endswith(
+                'In-process snapshot, step 1:\nScene states: foregroundActive\n'
+                '<private> frame=[0, 0, 10, 20] hidden=false alpha=1\n'
+                '  UILabel frame=[1, 2, 3, 4] hidden=true alpha=0.5 text="Canada\\nOttawa"\n'
+                '[...]\nXcode output'))
+            path.unlink()
+            path.symlink_to(exchange / "tree-0.json")
+            with self.assertRaises(ValueError):
+                app_scenario.failed_wait_snapshot(exchange)
+
     def test_failed_live_result_excerpt_preserves_both_ends(self):
         short = "App state: launch: runningForeground"
         self.assertEqual(failure_excerpt(short), short)

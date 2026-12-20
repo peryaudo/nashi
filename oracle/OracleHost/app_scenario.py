@@ -220,6 +220,55 @@ def crash_diagnostics(paths, target):
     return reports
 
 
+def failed_wait_snapshot(exchange):
+    marker = exchange / "failed-wait.txt"
+    if not marker.exists() and not marker.is_symlink():
+        return ""
+    index = diagnostic_file(marker)
+    if not re.fullmatch(r"[0-9]|[12][0-9]", index):
+        raise ValueError("invalid failed wait step index")
+    lines = ["In-process snapshot, step " + index + ":",
+             diagnostic_file(exchange / "scene-state.txt")]
+    path = exchange / ("tree-" + index + ".json")
+    if not path.exists() and not path.is_symlink():
+        return "\n".join(lines + ["(no window snapshot recorded)"]) + "\n"
+    tree = run.strict_json(run.read_regular(str(path), "failed wait snapshot"), "failed wait snapshot")
+    node = snapshot_value(tree)
+    def visit(view, depth):
+        if (not isinstance(view, dict) or not isinstance(view.get("class"), str)
+                or not isinstance(view.get("children"), list)
+                or type(view.get("isHidden")) is not bool
+                or type(view.get("alpha")) not in (int, float)
+                or not isinstance(view.get("frame"), list) or len(view["frame"]) != 4
+                or any(type(value) not in (int, float) for value in view["frame"])):
+            raise ValueError("invalid failed wait snapshot node")
+        line = ("  " * depth + view["class"] + " frame=" + json.dumps(view["frame"])
+                + " hidden=" + json.dumps(view["isHidden"]) + " alpha=" + json.dumps(view["alpha"]))
+        if "text" in view:
+            text = view["text"]
+            if not isinstance(text, dict) or "string" not in text or (text["string"] is not None
+                    and not isinstance(text["string"], str)):
+                raise ValueError("invalid failed wait snapshot text")
+            line += " text=" + json.dumps(text["string"])
+        lines.append(line)
+        for child in view["children"]:
+            visit(child, depth + 1)
+    visit(node, 0)
+    return "\n".join(lines) + "\n"
+
+
+def snapshot_value(tree):
+    if (not isinstance(tree, dict) or tree.get("schema") != run.RESULT_SCHEMA
+            or tree.get("probe") != "App/Scenario/Step" or tree.get("screenshots") != []
+            or not isinstance(tree.get("records"), list) or len(tree["records"]) != 1
+            or not isinstance(tree["records"][0], dict)
+            or tree["records"][0].get("kind") != "snapshot"
+            or tree["records"][0].get("key") != "tree"
+            or "value" not in tree["records"][0]):
+        raise ValueError("invalid step snapshot")
+    return tree["records"][0]["value"]
+
+
 def failure_diagnostics(exchange, crashes, target, message):
     def diagnostic(read):
         try:
@@ -231,7 +280,8 @@ def failure_diagnostics(exchange, crashes, target, message):
     stderr = diagnostic(lambda: diagnostic_file(exchange / "app-stderr.txt"))
     return ("App state: " + state + "\nUnmatched requests: " + json.dumps(unmatched)
             + "\nApp standard error:\n" + stderr + "\nCrash reports: "
-            + json.dumps(crash_diagnostics(crashes, target)) + "\n" + message)
+            + json.dumps(crash_diagnostics(crashes, target)) + "\n"
+            + diagnostic(lambda: failed_wait_snapshot(exchange)) + message)
 
 
 def execute(root, work, app_name, pin):
@@ -272,11 +322,11 @@ def execute(root, work, app_name, pin):
         snapshots = []
         for index, step in enumerate(doc["steps"]):
             tree = run.strict_json(run.read_regular(str(exchange / ("tree-%d.json" % index)), "step snapshot"), "step snapshot")
-            if (tree.get("schema") != run.RESULT_SCHEMA or tree.get("probe") != "App/Scenario/Step"
-                    or tree.get("screenshots") != [] or len(tree.get("records", [])) != 1
-                    or tree["records"][0].get("kind") != "snapshot" or tree["records"][0].get("key") != "tree"):
-                raise ValueError("invalid step snapshot for " + step["id"])
-            snapshots.append({"id": step["id"], "tree": tree["records"][0]["value"]})
+            try:
+                value = snapshot_value(tree)
+            except ValueError as error:
+                raise ValueError("invalid step snapshot for " + step["id"]) from error
+            snapshots.append({"id": step["id"], "tree": value})
         return snapshots, run.sha256(data), unmatched_requests(exchange)
     except (run.Stop, ValueError) as error:
         served = [fixture["url"] for index, fixture in enumerate(doc["fixtures"])

@@ -393,7 +393,14 @@ checks the digests, step sequence and snapshot nodes. Failures have
 `ok: false`, an exit status from the app-tree table and a diagnostic. For a failed
 scenario step the diagnostic starts with the XCUITest app state, unmatched
 requests, app standard error and newly created app or test crash reports,
-followed by Xcode's diagnostic.
+followed by the failed wait's in-process snapshot, if any, and Xcode's diagnostic.
+A failed action-element or post-action wait requests the same ProbeKit
+capture as a successful step, without requiring an accessibility element.
+The diagnostic records scene activation states and whether a key window
+exists, then lists the snapshot's views in tree order with class, frame,
+hidden flag, alpha and recorded text. If no key window exists, the failure
+capture uses an available scene window. If no window can be captured,
+the diagnostic states that explicitly.
 No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live`; the ordinary
 test mode checks the fixture and scenario format without a Mac.
