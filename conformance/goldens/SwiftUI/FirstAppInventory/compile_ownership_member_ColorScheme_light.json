@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_ColorScheme_light",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ef6b75688f9b9a96e87ec7a057a08afba42dd03c0ccb2e0fd3a4701e0ba3025"
+}
