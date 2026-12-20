@@ -1,0 +1,203 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/FirstAppInventory
+
+Spec memo for the SwiftUI symbols that the first app (CountriesSwiftUI) and its dependency
+EnvironmentOverrides use, as `docs/first-app.md` lists them. It is a baseline item (PROMPT.md §7.6): it
+records declarations with a compile probe for each. It writes nothing under `Sources/` and states no
+behavior beyond what a declaration shows.
+
+## Sources
+
+Fetched 2026-12-19 from developer.apple.com (the JSON form of each reference page), more than one
+second apart. Every entry of `api-docs/SwiftUI.json` carries the URL of its page. Pages used for more
+than one entry:
+
+| Tag | Page |
+|---|---|
+| [index] | https://developer.apple.com/documentation/swiftui (navigation index, to find the page of an overload) |
+| [View] | https://developer.apple.com/documentation/swiftui/view |
+| [VB] | https://developer.apple.com/documentation/swiftui/viewbuilder |
+| [CB] | https://developer.apple.com/documentation/swiftui/contentbuilder |
+| [EC] | https://developer.apple.com/documentation/swiftui/emptycontent |
+| [MC] | https://developer.apple.com/documentation/swiftui/modifiedcontent |
+| [Never] | https://developer.apple.com/documentation/swift/never |
+| [Optional] | https://developer.apple.com/documentation/swift/optional |
+| [CI] | https://developer.apple.com/documentation/swift/caseiterable |
+| [PL] | https://developer.apple.com/documentation/developertoolssupport/previewlayout |
+| [PT] | https://developer.apple.com/documentation/developertoolssupport/previewtrait |
+
+The pinned oracle is Xcode 26.3 with iOS 26.2 (`oracle/ORACLE_ENV.json`). The pages describe a later SDK:
+some give deprecation versions 27.0 and 27.3. Where page and pinned compiler disagree, the compiler is
+right and the entry is corrected from its diagnostic.
+
+## Scope
+
+An entry exists for:
+
+1. every type, member, macro and function under "SwiftUI" in `docs/first-app.md`;
+2. the other members, types and macros that the probes of this area already name (`Binding.constant(_:)`,
+   `Color.red`, `Animation.linear`, `Edge.Set.horizontal`, `UIHostingController`);
+3. what a listed declaration cannot be written without: the types its signature names, the members its
+   default arguments name (`ToolbarItemPlacement.automatic`, `EdgeInsets.init()`), the requirements a
+   program's own type must meet (`View.body`, `PreferenceKey.reduce(value:nextValue:)`), the accessors of
+   the property wrappers, and the static methods of the result builders;
+4. the remaining cases of a listed enumeration, so that it can be declared whole;
+5. the conformances the type's page lists, to the protocols of the Swift standard library and to SwiftUI
+   protocols that have an entry here.
+
+Items 3 to 5 are not rows of the report. They are here because `SwiftUI/FirstAppDeclarations` may declare
+only what `api-docs` has (PROMPT.md §7.5), and its flow has no spec author.
+
+Left out, and not stated to be absent:
+
+- conformances to `Copyable` and `Escapable`, as in the other modules;
+- conformances to protocols without an entry: of Charts, MapKit, RealityKit, CoreTransferable,
+  JournalingSuggestions and HomeExtensions, and SwiftUI's `Commands`, `CustomizableToolbarContent`,
+  `DynamicViewContent`, `RoundedRectangularShape`, `SceneAccessoryContent`, `VisualEffect` and those for
+  tables, tabs, hover effects and accessibility rotors;
+- the conformances of `ModifiedContent` other than `View`, which no listed use needs;
+- what `UIHostingController` inherits; its page gives `UIViewController` as its superclass, and
+  `api-docs/UIKit.json` owns that class;
+- protocol requirements that the page shows with a default or that no listed use meets:
+  `Shape.sizeThatFits(_:)`, `role` and `layoutDirectionBehavior`, `ShapeStyle.resolve(in:)`,
+  `Animatable.animatableData`, the members of `ProgressViewStyle`, `PreviewProvider.platform`;
+- overloads of a listed name that take types the app does not pass.
+
+`membersTranscribed` is true only where every member of the type in [index] has an entry and no conformance
+was left out. It is false for all others, `View` among them. The area that implements a type transcribes
+the rest before it is listed as a target (ADR-0142). For `View`, whose modifiers run to several hundred and
+are spread over many areas, this needs a decision of the planner.
+
+## Which area owns what
+
+Every entry is under the area that owns its type, and every member under its type's area, so each
+modifier of `View` is in `SwiftUI/ViewCore` whichever area implements it. No entry is under this area.
+Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventory`.
+
+| Area | Types |
+|---|---|
+| `SwiftUI/ViewCore` | `View`, `ViewModifier`, `ViewBuilder` (`ContentBuilder`), `EmptyView` (`EmptyContent`), `AnyView`, `TupleView`, `ModifiedContent`, `Group`, `ForEach`, `State`, `Binding`, `Environment`, `DynamicProperty`, `EnvironmentValues`, `EnvironmentKey`, `Entry`, `PreferenceKey`, `GeometryReader`, `GeometryProxy`, `UIHostingController` |
+| `SwiftUI/Updates` | `EnvironmentalModifier`, `EquatableView` |
+| `SwiftUI/Layout` | the stacks, `Spacer`, `Divider`, `Rectangle`, the alignments, `Edge`, `EdgeInsets`, `ContentMode`, `SafeAreaRegions` |
+| `SwiftUI/Text` | `Text`, `LocalizedStringKey`, `TextAlignment`, `Font` |
+| `SwiftUI/Controls` | `Button`, `Image`, `ProgressView` and its style |
+| `SwiftUI/List` | `List`, `Section`, `ListStyle`, `GroupedListStyle` |
+| `SwiftUI/NavigationStack` | `NavigationStack`, `NavigationPath`, `NavigationLink`, the navigation view style, the toolbar types |
+| `SwiftUI/Searchable` | `SearchFieldPlacement` |
+| `SwiftUI/AppScene` | `App`, `Scene`, `SceneBuilder`, `WindowGroup`, `UIApplicationDelegateAdaptor` |
+| `SwiftUI/EnvironmentTypes` | `ColorScheme`, `LayoutDirection`, `ContentSizeCategory` |
+| `SwiftUI/Color` | `Color`, `ShapeStyle` |
+| `SwiftUI/Shapes` | `Shape`, `InsettableShape`, `RoundedRectangle`, `RoundedCornerStyle`, `Path`, `StrokeStyle`, `FillStyle`, `Animatable` |
+| `SwiftUI/Animation` | `Animation`, `withAnimation(_:_:)` |
+| `SwiftUI/SelectionControls` | `Picker` and its style, `Slider`, `Toggle` |
+| `SwiftUI/Previews` | `PreviewProvider`, the two `Preview` macros, `PreviewLayout`, `PreviewTrait`, `Preview.ViewTraits` |
+
+The last six have no line in `BACKLOG.md` (`EnvironmentTypes`, `Color`, `Shapes`,
+`Animation`, `SelectionControls`, `Previews`); the planner gives them one or merges them.
+
+## How a reference of the report maps to a declaration
+
+The report names the labels a call writes. A trailing closure and a parameter with a default do not show.
+
+| Reference | Entry |
+|---|---|
+| `.animation(_:)` | the overload without a value, deprecated in iOS 15.0; a second one, for an `Equatable` receiver, has no entry |
+| `.background(_:)`, `.background()` | `background(_:alignment:)` for a view, `background(_:ignoresSafeAreaEdges:)` for a shape style; `background(alignment:content:)` for the closure |
+| `.frame(maxWidth:alignment:)`, `.frame(maxWidth:maxHeight:alignment:)` | the overload with seven parameters |
+| `.onChange(of:initial:_:)`, `.onChange(of:_:)` | `onChange(of:initial:_:)` whose action takes the old and the new value (iOS 17.0); `onChange(of:perform:)` for an action with one parameter (deprecated in iOS 17.0) |
+| `.overlay(_:)` | `overlay(_:alignment:)` |
+| `.padding()`, `.padding(_:)` | `padding(_:_:)`, whose parameters both have defaults; `padding(_:)` for a length |
+| `.navigationTitle(_:)`, `.navigationBarTitle(_:)`, `Picker.init(_:selection:)` | two overloads each: a literal gives `LocalizedStringKey`, a `String` value the generic `StringProtocol` one |
+| `.searchable(text:)` | the overload whose prompt is an optional `Text` with default nil |
+| `.toolbar()` | the overload whose content is `ToolbarContent` |
+| `.bold()`, `.font(_:)`, `.fontWeight(_:)` on a `Text` | the members of `Text`, which return `Text` |
+| `.fill(_:)` | `Shape.fill(_:style:)` of iOS 13.0; the page has a second one (iOS 17.0) that returns `_ShapeView`, without an entry |
+| `.stroke(_:style:)` | the overload of iOS 13.0; the one with `antialiased` has no entry |
+| `Text.init(_:)` | `init(_:tableName:bundle:comment:)` for a literal, `init(_:)` for a string value |
+| `NavigationLink.init(value:)`, `NavigationPath.append(_:)` | two overloads each: for a `Hashable` value, and for one that is `Codable` too |
+| `WindowGroup.init()` | `init(makeContent:)`; `init(content:)` is deprecated in iOS 18.0 |
+| `Color.init(_:)` | the overload for `UIColor` |
+| `.modelContainer(_:)` | on [View]; its parameter is SwiftData's, so a caller imports both modules |
+| `#Preview(traits:)`, `.fixedLayout(width:height:)`, `.fixed(width:height:)` | `Preview(_:traits:_:body:)`, `PreviewTrait.fixedLayout(width:height:)`, `PreviewLayout.fixed(width:height:)` |
+
+A macro's entry is named by its identifier alone (`Entry`, `Preview`), as `tools/lint-integrity` names it.
+The preview types have their pages in DeveloperToolsSupport [PL] [PT]. They are entered here because the
+app reaches them through SwiftUI.
+
+## What the declarations say that a caller depends on
+
+- `View`, `ViewModifier`, `App`, `Scene`, `ToolbarContent`, `ProgressViewStyle` and `PreviewProvider` are
+  isolated to the main actor; the modifiers of `View` are `nonisolated`, except `modelContainer(_:)`.
+- `ContentBuilder` is an alias of `ViewBuilder` [CB], and `EmptyContent` of `EmptyView` [EC]. The pages write
+  the new names in attributes and results. An entry keeps its page's spelling; Nashi may write either side
+  of an alias.
+- `ViewBuilder` has methods for no content, one content, a pack, the two branches of a condition, an
+  optional and limited availability, and [index] lists none for an expression [VB].
+- `EnvironmentalModifier` refines `ViewModifier` with `Body == Never`; a constrained `body(content:)` covers
+  that case, so a program's type writes only `resolve(in:)`. This needs `Never : View` [Never].
+- `ContentSizeCategory` has twelve cases and `allCases` comes from `CaseIterable` [CI].
+- The setters of `State.wrappedValue` and `Binding.wrappedValue` are nonmutating.
+- What iOS 27.x deprecates (`ContentSizeCategory`, `colorScheme(_:)`, `navigationBarTitle(_:)`,
+  `StackNavigationViewStyle`, `Section.init(header:content:)`, `PreviewProvider` and more) is current on the
+  pinned runtime. The entry says `deprecated` with the version in `deprecatedAt`.
+
+## Compile probes
+
+Each type-checks a reference, runs none of it and records `compiles`. 180 were on main with goldens
+(`compile_ownership_*`); 166 of these are named by an entry, and the other 14 show a further call shape of
+an entry that names another. They are not changed. The new ones, by family:
+
+- `compile_type_<Type>`: the type by name; a protocol as a generic constraint, a generic type with
+  arguments that meet its constraints.
+- `compile_conformances_<Type>`: the type passed to one generic function per protocol listed in its
+  conformance entries. An entry with `where` takes arguments that meet it. `Never` and `Optional` each have
+  one for the protocols listed under them.
+- `compile_requirements_<Protocol>`: one conforming type that writes every requirement with an entry,
+  with the types as the entry gives them, and names each associated type through a generic function.
+- `compile_cases_<Type>`: every case with an entry, in a `switch` over the value without a default for an
+  enumeration whose cases all have one.
+- `compile_<Type>_<member>`: the member with its result annotated and every argument typed. An initializer or
+  method with default arguments is called once without and once with all of them. Where two entries share a
+  name, the argument's type must select the entry's overload: a `String` variable, not a literal, for the
+  `StringProtocol` one; a type that is `Hashable` but not `Codable` for the `Hashable` one.
+- The methods of the three result builders are called directly as static methods.
+
+## Unspecified: confirm with a probe
+
+- U1. Whether the pinned SDK has the names `ContentBuilder` and `EmptyContent`. Each has a probe of its own
+  (`compile_ContentBuilder_typealias`, `compile_type_EmptyContent`), and no other probe writes them, so a
+  diagnostic settles that name alone.
+- U2. The result of `ViewBuilder.buildBlock()` there: annotate `EmptyView`, which also holds if U1 says
+  that the alias exists.
+- U3. The result of `ViewBuilder.buildBlock(_:)` for two views: annotate `TupleView<(Text, Text)>`. A
+  diagnostic names the other type if it is not that.
+- U4. The type `buildEither` returns is underscored and has no page. The probe gives both branches to one
+  generic parameter and asks for `View`, without writing the type.
+- U5. Whether `PreviewTrait`, `Preview.ViewTraits` and the struct `Preview` can be named with `import SwiftUI`
+  alone, as `PreviewLayout` can (golden `compile_ownership_member_PreviewLayout_fixed`).
+- U6. For which arguments `ModifiedContent` is a `View`. Its page states `Content : DynamicViewContent` [MC],
+  while `modifier(_:)` returns it for any view. The probe passes `ModifiedContent<Text, M>` with a modifier
+  `M`, `Text` being no `DynamicViewContent`: if it compiles, the entry's constraint (`Content : View`) holds.
+- U7. `Optional : View` has no constraint on [Optional]. The probe passes `Optional<Text>`, and whether
+  `Optional<Int>` is refused stays open.
+- U8. The type of `ContentSizeCategory.allCases`: [CI] gives the associated type only. The existing golden shows
+  that the member exists, not its type.
+- U9. The result builder methods with a parameter pack in `SceneBuilder`, and whether a `ToolbarContentBuilder`
+  method returns the type its page gives, on the pinned SDK.
+- U10. Whether the pinned `Binding.init(get:set:)` has the isolation its page shows. The probe passes closures
+  typed `@Sendable () -> Int` and `@Sendable (Int) -> Void`, which every spelling accepts.
+- U11. Whether the conformances the pages give without a version (an entry then has that of its type) are all
+  in the pinned SDK; the type's conformance probe names the missing one in its diagnostic.
+
+## Not probed
+
+- All behavior: sizes, the order of actions, environment values, what a default argument does. Each belongs to
+  the area that implements the type.
+- The type in U8: assigning `allCases` to a constant typed `[ContentSizeCategory]`, and recording its elements in
+  order, would settle it. `SwiftUI/EnvironmentTypes` needs both.
+- Whether `Optional<Int>` is no `View` (U7): a probe that is meant not to compile.
+- Underscored names the declarations mention and that have no page: see
+  [the gaps file](../../known-gaps/SwiftUI/FirstAppInventory.md).
+- `#colorLiteral`, which the report lists as unresolved: an argument of `Color.init(_:)` there. Compiling
+  `Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 1))` with `import SwiftUI` alone, and with UIKit too,
+  would show what it needs.
