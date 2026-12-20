@@ -7,7 +7,7 @@ harness/commit-main, rebase once more and fast-forward main; `make check` is not
 A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
-status merged | dirty | conflict | error | judge-changed | check-failed | waiting-for-oracle | root-dirty. See
+status merged | dirty | conflict | error | judge-changed | check-failed | judge-unable | waiting-for-oracle | root-dirty. See
 harness/land-result.md, version 1, for conflict and dirty reports. A failed
 check the "output" file. A merge can carry a "warning" if cleanup failed and a "push"
 diagnostic if pushing failed. Exit status 0 only for merged.
@@ -355,6 +355,8 @@ def main():
     except (OSError, ValueError):
         pass
     if status != 0:
+        if isinstance(answer["phases"], dict) and "judge_unable" in answer["phases"]:
+            return end("judge-unable", output=output)
         if isinstance(answer["phases"], dict) and answer["phases"].get("oracle_waiting") is True:
             return end("waiting-for-oracle", output=output)
         return end("check-failed", output=output)

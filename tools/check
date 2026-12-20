@@ -30,7 +30,7 @@ import time
 WT = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(WT, "harness"))
-from check_details import APP_SCENARIO_LIVE, failed_output
+from check_details import APP_SCENARIO_LIVE, failed_output, public_output
 from holdout_names import HoldoutNames
 import flaky_tests
 
@@ -282,9 +282,15 @@ def main():
         if not failed:
             phases["oracle_waiting"] = True
     held = HoldoutNames(WT) if failed else None
+    unable = []
     for command, status, said in results:
         if status != 0:
             body = failed_output(command, said, held)
+            if command.split()[0] == "tools/conform" and status == 3:
+                diagnostics = [line for line in said.splitlines() if line.startswith("conform: ")
+                               and not re.fullmatch(r"conform: \S+: \d+ public and \d+ holdout probes run; .*", line)]
+                diagnostic = public_output(command, "\n".join(diagnostics), held).strip()
+                unable.append(f"{command} (status 3):\n{diagnostic or body or 'no diagnostic printed'}")
             print("$ %s\n%s\nmake check: FAILED (status %d): %s" % (command, body, status, command), flush=True)
     for command, status, said in results:
         if status == 0 and command == "tools/api-docs-check --check" and said:
@@ -293,6 +299,8 @@ def main():
             print(said.rstrip("\n"))
         elif status == 0 and command.startswith(("tools/conform --changed", "tools/conform --smoke")):
             print(said.rstrip("\n")[-3000:])
+    if unable:
+        phases["judge_unable"] = "\n".join(unable)
     os.makedirs(os.path.join(WT, ".build"), exist_ok=True)
     with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:
         json.dump(phases, f)

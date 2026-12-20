@@ -638,7 +638,7 @@ class Driver:
             source = said.get("output")
             if isinstance(source, str):
                 target = path.with_suffix(".judge.out")
-                if said.get("status") in ("failed", "check-failed", "error") and self.name != "nightly":
+                if said.get("status") in ("failed", "check-failed", "judge-unable", "error") and self.name != "nightly":
                     self.copy_failure(source, target)
                 elif os.path.isfile(source):
                     shutil.copyfile(source, target)

@@ -75,6 +75,18 @@ the item as `waiting-for-oracle`, with no landing failure units or implementer r
 fails, only that ordinary failure contributes a failure unit and the live oracle check is retried on
 the next landing attempt.
 
+`judge-unable` gives the `output` file and a nonempty string
+`phases.judge_unable` when a `tools/conform` command exits 3. The check
+records each such command, status and its redacted diagnostic in
+`.build/check-phases.json` before `make` translates the exit status.
+The string retains the diagnostic even when the normal failed-output
+report truncates it. The flow retries the landing once without calling
+workers or checking failure origin. If another landing check is also
+failing, the entire check is retried. A second unavailable judge ends
+`blocked` with the latest command and diagnostic, so the dispatcher parks
+and retries the item later. The flow also accepts `check-failed` with this
+field from an older landing command.
+
 For `check-failed`, the flow reads [failure units](check-signature.md)
 from `output` and checks their [origin](failure-origin.md). Only `item`
 units go to workers. A landing without any follows the retry and

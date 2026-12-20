@@ -942,6 +942,7 @@ class Item(ItemStart):
         # Retry a varying-only failure without another review.
         previous_varying = None
         previous_base = None
+        retried_unable = False
         while True:
             reviewed_patch = None
             if self.failed_landings:
@@ -998,6 +999,15 @@ class Item(ItemStart):
                     self.defect("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
                 code = ran["exit"]
             status = land.get("status", "undefined")
+            phases = land.get("phases")
+            if status == "judge-unable" or (status == "check-failed" and isinstance(phases, dict) and "judge_unable" in phases):
+                reason = phases.get("judge_unable") if isinstance(phases, dict) else None
+                if code != 1 or not text(reason):
+                    self.defect("invalid judge-unable result from harness/land")
+                if retried_unable:
+                    self.finish("blocked", "landing judge unable after retry: " + reason)
+                retried_unable = True
+                continue
             oracle_waiting = isinstance(land.get("phases"), dict) and land["phases"].get("oracle_waiting") is True
             if status == "waiting-for-oracle" or (status == "check-failed" and oracle_waiting):
                 if code != 1 or not oracle_waiting:

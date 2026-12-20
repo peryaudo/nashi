@@ -4195,6 +4195,9 @@ else:
                     lines.extend(["$ " + check, *diagnostics, "make check: FAILED (status 1): " + check])
                 lines.append("make check: FAILED: " + "; ".join(check for check, _ in records))
             (wt / failure["output"]).write_text("\\n".join(lines) + "\\n")
+        if failure.get("status") == "judge-unable":
+            failure["output"] = "failed-check.out"
+            (wt / failure["output"]).write_text(failure["phases"]["judge_unable"] + "\\n")
         if "moveMain" in failure:
             paths = failure["moveMain"]
             for name in paths:
@@ -5155,6 +5158,24 @@ fi
         message = "harness/land: " + reason
         self.assertEqual((result["status"], result["reason"]), ("blocked", message))
         self.assertEqual(result["forPlanner"]["reason"], message)
+
+    def test_judge_unable_retries_without_a_worker_and_lands(self):
+        reason = "tools/conform --changed Foundation (status 3):\nconform: the host cannot be launched (OSError: Cannot allocate memory)"
+        result = self.run_item([dict(status="judge-unable", phases=dict(judge_unable=reason))])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route(self.clean + self.land)
+
+    def test_second_judge_unable_blocks_with_its_diagnostic(self):
+        first = "tools/conform --changed Foundation (status 3):\nconform: temporary failure"
+        second = "tools/conform --changed Foundation (status 3):\nconform: the regression cases could not be run: the host cannot be launched (OSError: Cannot allocate memory)"
+        result = self.run_item([dict(status="judge-unable", phases=dict(judge_unable=reason)) for reason in (first, second)])
+        self.assertEqual((result["status"], result["reason"]), ("blocked", "landing judge unable after retry: " + second))
+        self.assert_route(self.clean + self.land)
+        now = time.time()
+        self.tick(now)
+        self.assertEqual(self.dispatcher.Loop().memory["hold"], {ITEM: now + 3600})
+        self.assertIn(self.line, self.backlog().splitlines())
+        self.assertNotIn(ITEM, self.dispatcher.Loop().memory["fails"])
 
     def test_other_land_rebase_error_sticks_with_its_message(self):
         reason = "fatal: invalid upstream 'main'"
@@ -6201,6 +6222,21 @@ exit 129
             clock.sleep.side_effect = sleep
             code = land.main()
         return code, json.loads(out.getvalue())
+
+    def test_check_unable_report_survives_make_exit_translation(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        reason = "tools/conform --changed Foundation (status 3):\nconform: the host cannot be launched"
+        report = json.dumps({"judge_unable": reason})
+        write(wt / "Makefile", "check:\n\tmkdir -p .build\n\tprintf '%s' " + shlex.quote(report) + " > .build/check-phases.json\n\tfalse\n")
+        git(wt, "add", "--", "Makefile")
+        git(wt, "commit", "-qm", "fixture check", "--", "Makefile")
+        # This fixture changes a judge, which only harness fix items may do.
+        # Install the fixture on main as well so the item has no judge change.
+        write(Path(self.root, "Makefile"), (wt / "Makefile").read_text())
+        git(self.root, "add", "--", "Makefile")
+        git(self.root, "commit", "-qm", "fixture check on main", "--", "Makefile")
+        code, result = self.land()
+        self.assertEqual((code, result["status"], result["phases"]["judge_unable"]), (1, "judge-unable", reason))
 
     def test_dirty_lists_both_sides_of_a_staged_move_and_individual_untracked_files(self):
         wt = Path(self.root, ".worktrees/Foundation_Demo")

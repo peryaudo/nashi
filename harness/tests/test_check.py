@@ -152,6 +152,32 @@ class CheckOwners(unittest.TestCase):
                 self.assertEqual("make check: FAILED (status 1): " + app_tree_judge in check_stdout.getvalue(), app_tree_exit == 1)
                 self.assertNotIn("make check: FAILED (status 6)", check_stdout.getvalue())
 
+    def test_conform_unable_records_the_judge_and_diagnostic(self):
+        main = CHECK["main"]
+        command = "tools/conform --changed Foundation"
+        diagnostic = "conform: the regression cases could not be run: the host cannot be launched (OSError: Cannot allocate memory)"
+        for conform_exit, lint_exit in ((3, 0), (3, 1), (1, 0), (0, 3)):
+            with self.subTest(conform_exit=conform_exit, lint_exit=lint_exit), tempfile.TemporaryDirectory() as root:
+                def git(*args, **options):
+                    return {"merge-base": "base", "diff": "Sources/Foundation/demo.swift\0",
+                            "ls-files": "", "symbolic-ref": "main"}[args[0]]
+
+                def phase(name, commands, phases):
+                    return [(check, conform_exit if check == command else lint_exit if check == "tools/lint-integrity" else 0,
+                             diagnostic + "\n" + "padding\n" * 3000 + "conform: Foundation: 10 public and 10 holdout probes run; no listed probe regressed"
+                             if check == command else "lint diagnostic") for check in commands]
+
+                output = io.StringIO()
+                with patch.dict(main.__globals__, WT=root, git=git, phase=phase, flaky_entries=lambda: {},
+                                HoldoutNames=lambda root: None), \
+                        patch("os.listdir", side_effect=lambda path: ["Foundation"] if path.endswith("/probes") else []), \
+                        patch.dict(os.environ, FULL=""), redirect_stdout(output):
+                    self.assertEqual(main(), 1)
+                phases = json.loads((Path(root) / ".build/check-phases.json").read_text())
+                self.assertEqual(phases.get("judge_unable"), f"{command} (status 3):\n{diagnostic}" if conform_exit == 3 else None)
+                if conform_exit == 3:
+                    self.assertIn(diagnostic, phases["judge_unable"].splitlines())
+
     def test_coregraphics_change_checks_foundation_clients(self):
         modules = CHECK["affected_modules"]
         available = {"Combine", "CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"}

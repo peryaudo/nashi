@@ -30,6 +30,9 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
   corresponding unit in `forPlanner.failures.varying` last varied. The
   hold ends early when every unit is listed or its repair landed after
   that unit's recorded base. Other planner fields are preserved.
+  A landing judge that exits unable on both the first attempt and its
+  retry also ends `blocked`, with the judge command, status and printed
+  diagnostic in `reason` (see [landing results](land-result.md)).
   A rebase error during Start or from either landing command also ends `blocked` for
   `git-lock`, `rebase-in-progress` or `merge-driver`, as defined in
   [landing results](land-result.md). The planner receives the command's
