@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/AppLaunch/copper_harbor_lantern",
+  "records": [
+    {
+      "key": "appeared",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replacementIsRoot",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "parented",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf6d4290f59814ae3cb7fe4a42608b402202d4331cda65d0f51747c90448a315"
+}
