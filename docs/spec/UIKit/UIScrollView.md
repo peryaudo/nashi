@@ -378,21 +378,27 @@ remain separate.
   722 2/3 and 182 1/3. The track padding is unchanged across the two
   modes, while the vertical proportional thumb length reflects the
   changed adjusted content extent.
-- The model uses the safe top for the vertical leading padding, and
-  the measured lower track padding (positive safe bottom plus 28) for
-  the vertical trailing padding and both horizontal ends. The horizontal
-  track reserves extra corner clearance only when its padding is less
-  than the indicator thickness. Track padding uses safe-area insets,
-  while the existing proportional thumb calculation uses adjusted
-  content insets. Both bottom-overlapping snapshots are consistent
-  with the additional 28-point lower clearance.
+- The model uses the safe top for the vertical leading padding and
+  the lower indicator exclusion for the vertical trailing padding and
+  both horizontal ends. The two bottom-overlapping snapshots record
+  effective lower padding 28 points greater than the positive bottom
+  safe inset. The horizontal track reserves extra corner clearance
+  only when its padding is less than the indicator thickness. Track
+  padding uses screen geometry, while the existing proportional thumb
+  calculation uses adjusted content insets.
 
-## Lower indicator clearance probe awaiting oracle answer
+## Lower indicator clearance oracle answer
 
-- S23: `snapshot_indicator_safe_area_bottom_clearance` uses the same viewport
-  dimensions, content size, adjustment behavior and assigned offset as the
-  bottom-only snapshot, but ends 40 points above the bottom of the screen.
-  It records the safe and adjusted insets, offset and full indicator hierarchy.
-  A zero bottom safe inset paired with additional track padding would distinguish
-  a larger indicator exclusion region from clearance activated only by a positive
-  bottom safe inset. The oracle answer for this input is pending.
+- S23: `snapshot_indicator_safe_area_bottom_clearance` records zero safe
+  and adjusted insets, with offset (20, 35), for a viewport ending 40 points
+  above the screen bottom. The vertical indicator length is 132 2/3 and
+  its frame origin is (376, 51); the horizontal length is 188 1/3 and its
+  frame origin is (55 1/3, 389). With the existing proportional thumb
+  calculation, these values give effective lower track padding of 22
+  points. Together with the previous full-screen and bottom-only
+  snapshots, this establishes a 62-point lower indicator exclusion
+  on the pinned screen, independent of whether the bottom safe inset
+  is positive. The model limits the viewport's overlap with that
+  excluded region to 62 points. It establishes and retains this
+  padding at the same geometry and attachment transitions as the
+  view's safe-area insets.

@@ -73,6 +73,14 @@ open class UIScrollView: UIView {
         }
     }
     private var indicatorViews: [ScrollIndicatorView] = []
+    private var indicatorBottomPadding: CGFloat = 0
+
+    internal override func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) {
+        super.establishScreenInsets(for: rect, in: screenFrame)
+        // S23: the lower indicator exclusion extends 62 points into
+        // the pinned screen, independently of the content safe area.
+        indicatorBottomPadding = min(62, max(0, rect.maxY - screenFrame.maxY + 62))
+    }
 
     private func constrainedOffset(_ requested: CGPoint) -> CGPoint {
         let inset = adjustedContentInset
@@ -152,9 +160,7 @@ open class UIScrollView: UIView {
 
         let scale = UIScreen.main.scale
         let safe = safeAreaInsets
-        // S23: the lower excluded region adds track clearance beyond
-        // its contribution to the adjusted content insets.
-        let bottomPadding = safe.bottom > 0 ? safe.bottom + 28 : 0
+        let bottomPadding = indicatorBottomPadding
         func align(_ value: CGFloat) -> CGFloat {
             (value * scale).rounded() / scale
         }

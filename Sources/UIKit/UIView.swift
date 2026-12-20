@@ -197,6 +197,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         // The pinned screen's inset, limited by the host's excluded regions.
         let screenFrame = host.screen.bounds
         let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+        establishScreenInsets(for: rect, in: screenFrame)
+    }
+    internal func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) {
         establishedSafeAreaInsets = UIEdgeInsets(
             top: min(62, max(0, screenFrame.minY + 62 - rect.minY)),
             left: 0, bottom: min(34, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
