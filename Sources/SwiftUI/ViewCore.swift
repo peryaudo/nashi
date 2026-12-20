@@ -34,8 +34,31 @@ private func storedChild(_ value: Any, at index: Int) -> (label: String?, value:
     return (name.flatMap { String(validatingCString: $0) }, child)
 }
 
-private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false) -> Bool {
+// Compare stored function representations before reflection can reabstract them.
+private func functionFields<T>(_ lhs: T, _ rhs: Any) -> [Int: Bool] {
+    guard let rhs = rhs as? T else { return [:] }
+    var result: [Int: Bool] = [:]
+    var index = 0
+    _forEachField(of: T.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, kind in
+        defer { index += 1 }
+        if kind == .function {
+            func size<F>(_: F.Type) -> Int { MemoryLayout<F>.size }
+            let range = offset..<(offset + size(type))
+            result[index] = withUnsafeBytes(of: lhs) { left in
+                withUnsafeBytes(of: rhs) { right in
+                    left[range].elementsEqual(right[range])
+                }
+            }
+        }
+        return true
+    }
+    return result
+}
+
+private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputComparison: Bool = false) -> Bool {
     guard type(of: lhs) == type(of: rhs) else { return false }
+    if let lhs = lhs as? AnyKeyPath, let rhs = rhs as? AnyKeyPath { return lhs == rhs }
+    if firstInputComparison && lhs is any EnvironmentAssignment { return false }
     if let lhs = lhs as? Color, let rhs = rhs as? Color {
         if let left = lhs.color, let right = rhs.color { return left.isEqual(right) }
         return lhs.color == nil && rhs.color == nil
@@ -52,7 +75,8 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false) -> Bool {
             return true
         }
     }
-    switch UnicodeScalar(Int(reflectionStyle(lhs))) {
+    let style = UnicodeScalar(Int(reflectionStyle(lhs)))
+    switch style {
     case "c": return (lhs as AnyObject) === (rhs as AnyObject)
     case "e":
         guard let a = reflectionEnumCase(lhs), let b = reflectionEnumCase(rhs),
@@ -62,25 +86,44 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false) -> Bool {
     }
     let count = reflectionCount(lhs, type: type(of: lhs))
     guard count == reflectionCount(rhs, type: type(of: rhs)) else { return false }
+    let functions = style == "s" || style == "t" ? functionFields(lhs, rhs) : [:]
     for index in 0..<count {
+        if let same = functions[index] {
+            guard same else { return false }
+            continue
+        }
         let a = storedChild(lhs, at: index), b = storedChild(rhs, at: index)
-        guard a.label == b.label, equal(a.value, b.value, structural: structural) else { return false }
+        guard a.label == b.label, equal(a.value, b.value, structural: structural, firstInputComparison: firstInputComparison) else { return false }
     }
     return true
 }
 
 internal enum EvaluationContext {
-    @TaskLocal static var node: ViewNode?
+    private static let scopeKey = "Nashi.SwiftUI.EvaluationContext"
+    private final class Scope {
+        let node: ViewNode
+        let deferredOwner: ViewNode?
+        let bindingReads = BindingReadScope()
+        init(node: ViewNode, deferredOwner: ViewNode?) {
+            self.node = node
+            self.deferredOwner = deferredOwner
+        }
+    }
+    private static var scope: Scope? { Thread.current.threadDictionary[scopeKey] as? Scope }
+    static var node: ViewNode? { scope?.node }
+    static var bindingReads: BindingReadScope? { scope?.bindingReads }
     @TaskLocal static var bodyOwner: ViewNode?
     @TaskLocal static var deferredOwner: ViewNode?
-    @TaskLocal static var bindingReads: BindingReadScope?
+    static var readingDeferredOwner: ViewNode? { scope?.deferredOwner }
     @TaskLocal static var environmentLookup: EnvironmentLookup?
     @TaskLocal static var overlaysContent = false
 
     static func evaluate<T>(on node: ViewNode, _ body: () -> T) -> T {
-        $node.withValue(node) {
-            $bindingReads.withValue(BindingReadScope(), operation: body)
-        }
+        let dictionary = Thread.current.threadDictionary
+        let previous = dictionary[scopeKey]
+        dictionary[scopeKey] = Scope(node: node, deferredOwner: deferredOwner)
+        defer { dictionary[scopeKey] = previous }
+        return body()
     }
 }
 
@@ -177,7 +220,7 @@ internal protocol MountProperty {
             if let reader = EvaluationContext.node {
                 readers[ObjectIdentifier(reader)] = WeakNode(reader)
             }
-            if let owner = EvaluationContext.deferredOwner {
+            if let owner = EvaluationContext.readingDeferredOwner {
                 readers[ObjectIdentifier(owner)] = WeakNode(owner)
             }
             return storedValue
@@ -219,17 +262,18 @@ internal protocol MountProperty {
         return environment[keyPath: keyPath]
     }
     @MainActor func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
-        if node.environments[slot] != nil && (wasRead || (inputChanged && !hasCompared)) {
+        if node.environments[slot] != nil {
             let previous = self.environment[keyPath: keyPath]
             let lookup = EnvironmentLookup()
             let next = EvaluationContext.$environmentLookup.withValue(lookup) { environment[keyPath: keyPath] }
-            if !equal(previous, next, structural: !hasCompared) {
+            let changed = !equal(previous, next, structural: !hasCompared)
+            if changed {
                 node.dirty = true
             }
             let valueChanged = !equal(previous, next)
+            if changed || inputChanged { hasCompared = true }
 
             if inputChanged {
-                hasCompared = true
                 // ViewCore E3: an optional default reader refreshes once when its input is revisited.
                 if wasRead && !refreshedDefault && Value.self is any OptionalEnvironmentValue.Type
                     && lookup.readDefault {
@@ -322,6 +366,7 @@ extension Environment: MountProperty {
     var geometry: CGRect?
     var modifierContent: (any View)?
     var modifierContentRevision = -1
+    lazy var modifierOwner = WeakNode(self)
     init(engine: ViewEngine?) { self.engine = engine }
     nonisolated func invalidate() {
         if Thread.isMainThread {
@@ -470,7 +515,7 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
             node.dirty = false
             node.bodyRevision = engine.nextRevision()
             node.body = EvaluationContext.evaluate(on: node) {
-                engine.updated(mounted, initial: previous == nil).body(content: _ViewModifier_Content<Modifier>(owner: WeakNode(node)))
+                engine.updated(mounted, initial: previous == nil).body(content: _ViewModifier_Content<Modifier>(owner: node.modifierOwner))
             }
         }
         node.previous = self
@@ -482,6 +527,20 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
         // Within a wrapper containing siblings, the placeholder occupies a single slot.
         if layout.count == 1 { layout.count = layout.measurementCount }
         return layout
+    }
+}
+
+private protocol EnvironmentAssignment {}
+
+internal nonisolated struct EnvironmentValueView<Content: View, Value>: View, LayoutView, EnvironmentAssignment {
+    let content: Content
+    let keyPath: WritableKeyPath<EnvironmentValues, Value>
+    let value: Value
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var next = environment
+        next[keyPath: keyPath] = value
+        return engine.build(content, node: node.child(0), environment: next, revision: revision)
     }
 }
 
@@ -810,7 +869,8 @@ extension GeometryReader: LayoutView {
         let mounted = prepare(input, node: node, environment: environment, inputChanged: node.inputRevision >= 0 && node.inputRevision != revision)
         var changed = false
         if let previous = node.previous, node.inputRevision != revision {
-            changed = !equal(previous, input, structural: !(input is any Equatable) || !node.hasComparedInputs)
+            changed = !equal(previous, input, structural: !(input is any Equatable) || !node.hasComparedInputs,
+                             firstInputComparison: !node.hasComparedInputs)
             node.hasComparedInputs = true
         }
         if node.dirty || node.previous == nil || changed {

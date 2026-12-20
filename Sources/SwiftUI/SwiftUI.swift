@@ -691,7 +691,7 @@ public extension View {
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { nashiUnimplemented("View.colorScheme(_:)") }
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:eoFill:)") }
     nonisolated func disabled(_ disabled: Bool) -> some View { nashiUnimplemented("View.disabled(_:)") }
-    nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentView(content: self, transform: { $0[keyPath: keyPath] = value }) }
+    nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { nashiUnimplemented("View.equatable()") }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { nashiUnimplemented("View.flipsForRightToLeftLayoutDirection(_:)") }
     nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { nashiUnimplemented("View.frame(width:height:alignment:)") }
