@@ -719,3 +719,13 @@ The in-memory implementation indexes records and held instances by stable
 identifier token, retaining their ordered collections for iteration. A
 materialization traversal refreshes each clean registered model at most
 once per fetch, save, rollback or lookup, including cyclic and shared graphs.
+
+`relationship_unpaired_optional_inference` tests the remaining ambiguous
+inverse inference case. All three relationships are undecorated and optional:
+Owner declares secondary followed by primary, both to Target, and Target
+has one owner reference. The case records schema inverse names before and
+after container construction and the values of all three references when each
+is assigned and cleared independently, both detached and attached. It also
+assigns both forward references, clears the back reference, and observes a
+save and fresh-context fetch with both forward assignments. The oracle answer
+is pending.
