@@ -86,16 +86,23 @@ open class UIScrollView: UIView {
     open func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
         self.contentOffset = contentOffset
     }
-    open var adjustedContentInset: UIEdgeInsets {
+    internal var safeAreaContentInset: UIEdgeInsets {
         let safe = safeAreaInsets
         let vertical = contentInsetAdjustmentBehavior == .always ||
             (contentInsetAdjustmentBehavior != .never && (contentSize.height > bounds.height || alwaysBounceVertical))
         let horizontal = contentInsetAdjustmentBehavior == .always ||
             (contentInsetAdjustmentBehavior != .never && (contentSize.width > bounds.width || alwaysBounceHorizontal))
-        return UIEdgeInsets(top: contentInset.top + (vertical ? safe.top : 0),
-                            left: contentInset.left + (horizontal ? safe.left : 0),
-                            bottom: contentInset.bottom + (vertical ? safe.bottom : 0),
-                            right: contentInset.right + (horizontal ? safe.right : 0))
+        return UIEdgeInsets(top: vertical ? safe.top : 0,
+                            left: horizontal ? safe.left : 0,
+                            bottom: vertical ? safe.bottom : 0,
+                            right: horizontal ? safe.right : 0)
+    }
+    open var adjustedContentInset: UIEdgeInsets {
+        let safe = safeAreaContentInset
+        return UIEdgeInsets(top: contentInset.top + safe.top,
+                            left: contentInset.left + safe.left,
+                            bottom: contentInset.bottom + safe.bottom,
+                            right: contentInset.right + safe.right)
     }
     private var previousAdjustedInset: UIEdgeInsets = .zero
     private func updateAdjustedInset(clampOffset: Bool = false, translateOffset: Bool = false) {

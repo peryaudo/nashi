@@ -466,16 +466,21 @@ remain separate.
   no new geometry in the old hierarchy before removal or transfer;
   attachment establishes the new hierarchy's viewport insets.
 
-## Nested content boundary and explicit inset probes awaiting oracle answers
+## Nested content boundary and explicit inset oracle answers
 
 - D15: `safe_area_nested_plain_bottom_never` places a 180-point child at
-  y = 1294 in a full-screen outer scroll view of content height 1474,
-  with adjustment disabled. It records the child's safe-area insets and
-  the outer offset before scrolling to the end, immediately afterward,
-  and after layout. This tests the lower content-coordinate exclusion boundary.
-- S18: `safe_area_nested_explicit_insets` places a nested scroll view at
-  the content origin and records its safe and adjusted insets after layout
-  before and after assigning outer content insets of top 10 and bottom 20
-  under never adjustment, then after switching to automatic. It also records
-  the outer adjusted insets. The observations distinguish explicit inset
-  consumption from consumption of the automatic safe-area contribution.
+  y = 1294 in a full-screen outer scroll view of content height 1474.
+  With adjustment disabled, the child's safe-area insets are (0, 0, 34, 0)
+  at outer offset zero, immediately after scrolling to (0, 600), and
+  after layout. The lower excluded region is measured from the end of
+  the content extent and remains independent of the outer bounds origin.
+- S18: `safe_area_nested_explicit_insets` records inner safe and adjusted
+  insets of (62, 0, 0, 0) under never adjustment, both before and after
+  assigning outer content insets of top 10 and bottom 20. The outer
+  adjusted insets change from zero to (10, 0, 20, 0). Switching the outer
+  adjustment to automatic produces outer adjusted insets (72, 0, 54, 0)
+  and zero inner safe and adjusted insets. Explicit content insets do
+  not consume the safe-area contribution for descendants. Only the
+  automatic safe-area portion of the outer adjusted inset is consumed.
+  The implementation calculates this portion separately and uses the
+  same calculation for the outer adjusted inset and its descendants.

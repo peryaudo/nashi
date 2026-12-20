@@ -212,12 +212,13 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                     func remaining(_ excluded: CGFloat, _ inset: CGFloat) -> CGFloat {
                         max(0, excluded - max(0, inset))
                     }
+                    let consumed = scroll.safeAreaContentInset
                     let excluded = UIEdgeInsets(
-                        top: remaining(safe.top, adjusted.top), left: remaining(safe.left, adjusted.left),
-                        bottom: remaining(safe.bottom, adjusted.bottom), right: remaining(safe.right, adjusted.right))
+                        top: remaining(safe.top, consumed.top), left: remaining(safe.left, consumed.left),
+                        bottom: remaining(safe.bottom, consumed.bottom), right: remaining(safe.right, consumed.right))
                     let region = CGRect(x: 0, y: 0, width: width, height: height)
                     changed = establishInsets(for: convert(bounds, to: scroll), in: region, excluded: excluded,
-                        indicatorBottomExclusion: remaining(scroll.indicatorBottomPadding, adjusted.bottom))
+                        indicatorBottomExclusion: remaining(scroll.indicatorBottomPadding, consumed.bottom))
                 }
             } else {
                 // The pinned screen's inset, limited by the host's excluded regions.
