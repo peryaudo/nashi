@@ -314,7 +314,10 @@ public struct EnvironmentValues: CustomStringConvertible {
     }
 }
 
-@frozen public nonisolated struct EquatableView<Content> where Content : Equatable, Content : View {}
+@frozen public nonisolated struct EquatableView<Content> where Content : Equatable, Content : View {
+    public nonisolated init(content: Content) { nashiUnimplemented("EquatableView.init(content:)") }
+    public var content: Content { get { nashiUnimplemented("EquatableView.content") } set { nashiUnimplemented("EquatableView.content") } }
+}
 
 @frozen public struct FillStyle: BitwiseCopyable, Equatable, Sendable {
     public init(eoFill: Bool = false, antialiased: Bool = true) { nashiUnimplemented("FillStyle.init(eoFill:antialiased:)") }
@@ -780,6 +783,7 @@ public extension View {
     nonisolated func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { nashiUnimplemented("View.offset(x:y:)") }
     nonisolated func onAppear(perform action: (() -> Void)? = nil) -> some View { nashiUnimplemented("View.onAppear(perform:)") }
     nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping (V, V) -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:initial:_:)") }
+    nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping () -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:initial:_:)") }
     nonisolated func onChange<V>(of value: V, perform action: @escaping (V) -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:perform:)") }
     nonisolated func onDisappear(perform action: (() -> Void)? = nil) -> some View { nashiUnimplemented("View.onDisappear(perform:)") }
     nonisolated func onPreferenceChange<K>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View where K : PreferenceKey, K.Value : Equatable { PreferenceObserver<Self, K>(content: self, action: action) }

@@ -3324,7 +3324,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/equatableview",
       "area": "SwiftUI/Updates",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_EquatableView",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "EquatableView:View",
@@ -13458,6 +13458,60 @@
       "url": "https://developer.apple.com/documentation/swiftui/group",
       "area": "SwiftUI/Group",
       "compileProbe": "SwiftUI/AppScene/group_scene"
+    },
+    {
+      "name": "EquatableView.init(content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(content: Content)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/equatableview/init(content:)",
+      "area": "SwiftUI/Updates",
+      "compileProbe": "SwiftUI/Updates/compile_EquatableView_init"
+    },
+    {
+      "name": "EquatableView.content",
+      "kind": "property",
+      "declaration": "var content: Content",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/equatableview/content",
+      "area": "SwiftUI/Updates",
+      "compileProbe": "SwiftUI/Updates/compile_EquatableView_content"
+    },
+    {
+      "name": "View.onChange(of:initial:_:)",
+      "kind": "method",
+      "declaration": "nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping () -> Void) -> some View where V : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/onchange(of:initial:_:)-8wgw9",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Updates/compile_View_onChange_initial_no_arguments"
     }
   ]
 }
