@@ -1018,3 +1018,21 @@ implementation restores the pending state on failure to preserve the held
 references and leave the committed store unchanged. The error when both kinds of remaining reference
 occur in one save, and the treatment of an incoming unique parent with a new
 required child whose inverse could be moved during replacement, are not probed.
+
+The following U8 probes address those two open cases:
+
+- `unique_incoming_required_child` saves an original parent with no children,
+  then inserts a duplicate parent and a new child whose required parent is
+  the incoming model. It records the save outcome, surviving row identifiers,
+  and stored membership. The held-reference and stored-reference variants
+  compare the child's parent with the original and incoming identifiers and
+  the respective context's objects.
+- `unique_collision_mixed_references` saves two parents, each with a required
+  child and an observer with an unpaired optional reference to the parent.
+  It verifies the observer's schema inverse name, then changes the second
+  parent's unique code to match the first. Either losing row therefore has
+  both kinds of reference. It records the save error domain and code (if any),
+  committed rows, identifiers, and membership. Separate variants observe
+  the stored required and unpaired references by identifier.
+
+These cases await oracle results.
