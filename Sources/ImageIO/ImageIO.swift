@@ -6,7 +6,7 @@ public import FoundationEssentials
 
 public typealias CFTypeID = UInt
 
-public typealias CFArray = [Any]
+public typealias CFArray = [AnyHashable]
 
 extension CGImageSourceStatus: RawRepresentable {
     public init?(rawValue: Int32) {

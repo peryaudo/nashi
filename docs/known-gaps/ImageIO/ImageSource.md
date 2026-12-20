@@ -62,13 +62,18 @@ and a nonnil decoded image. The target recognizes the type and traps at
 the count operation. `class_reflection` records `__C.CGImageSourceRef`
 and `__C.CFArrayRef`, which differ from the target's reflected names.
 ImageIO represents the supported type identifiers with a Swift `CFArray`
-alias of `[Any]`, allowing the module to build alongside the Foundation
+alias of `[AnyHashable]`, allowing the module to build alongside the Foundation
 value types independently of Foundation's Objective-C collection classes.
 The build reported zero errors and warnings. The individual target runs of
 `supported_identifiers`, `compile_CGImageSourceCopyTypeIdentifiers`,
 `decode_png` and `decode_jpeg` each reported 1/1 PASS. The stand-in
 Foundation Data fixture now supplies the collection operations APNG needs,
 and `ValueTypesTests.testEveryRunBuildsWhatTheSourcesSay` passed.
+After restoring the array's Equatable and Hashable conformances, the build
+again reported zero errors and warnings. `compile_CFArray_equal`,
+`compile_CFArray_hash`, `compile_CFArray_hashValue`,
+`compile_conformances_CFArray` and `supported_identifiers` each reported
+1/1 PASS.
 
 The non-finite thumbnail cases `thumbnail_limit_nan`,
 `thumbnail_limit_infinity` and `thumbnail_limit_negative_infinity` each
