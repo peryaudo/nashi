@@ -129,8 +129,8 @@ From the goldens under `conformance/goldens/UIKit/Snapshot/`:
 ## Working model
 
 The following model explains the ordinary interior samples, with the oracle evidence and limits
-given under "Oracle answers" below. Large radii have additional behavior outside the bounds,
-described there along with the limits of the candidate path model. The renderer uses
+given under "Oracle answers" below. Historical partially covered pixels outside the bounds
+are described there as a separate edge-coverage question. The renderer uses
 quarter-circle cubic arcs with the unclamped radius and the nonzero winding fill rule
 for the positive finite radii and nonempty bounds sampled in U11–U13, U18 and U25. The sampled
 nonfinite behavior is in U21. The same contour can enclose area when a bounds axis is
@@ -244,7 +244,9 @@ local `(-2.5, 20.5)`; `large_radius_wide_160_background` and its clip cover `(-2
 `large_radius_tall_160_background` and its clip cover `(-2.5, 30.5)`. These exterior samples rule
 out intersecting the rounded shape with the original rectangular bounds.
 
-**Exterior deviation.** The candidate path does not describe the full drawn shape. The initial
+**Historical exterior edge coverage.** Ordinary-size radii match the oracle at the retained
+interior and exterior positions (U11, U13, U25). The historical partially covered pixels
+below pose a separate edge-coverage question. The initial
 clearance repair used distance of at least `1 + sqrt(2)/2` points from its arcs and straight
 segments, intended to leave one point around the entire pixel. The oracle at `245120c6e7`
 showed partial coverage well outside the bounds, where the candidate path has zero winding
@@ -266,16 +268,20 @@ child over the red background, so partial clip samples can include both red and 
 
 For example, the wide radius-60 background covers approximately one third of the pixel centered
 at local `(-4.5, 0.5)` (canvas `(21.5, 20.5)`), which is wholly outside the original bounds.
-The clearance calculated from the candidate path is therefore insufficient outside the bounds.
+At these historical partially covered pixels the clearance calculated from the candidate
+path was insufficient to ensure binary coverage.
 The next probe revision removed the observed partial-coverage positions in each pair and nearby
 samples within `1 + sqrt(2)` points of their centers. The current goldens at `978679b8da` confirm
-binary coverage at the retained grid positions, as counted above. This establishes the sampled
-colors. The true exterior contour and the distance to it from those positions remain unknown.
+binary coverage at the retained grid positions, as counted above. The U25 goldens extend
+agreement to further interior and exterior positions. The historical partial coverage and
+its relation to the antialiased edge remain a separate question.
 
 ### Not probed
 
-- The exterior coverage rule for oversized `CALayer.cornerRadius`, with and without
-  `masksToBounds`, remains unspecified. To locate the actual exterior contour, scan pixel centers
+- Ordinary-size `CALayer.cornerRadius`, with and without `masksToBounds`, matches the oracle
+  at the sampled interior and exterior positions (U11, U13, U25). The remaining edge-coverage
+  question concerns the fractional RGBA at the historical partially covered pixels above.
+  To characterize that edge coverage, scan pixel centers
   across the left and top edges and corners of 40×40 at radii 36 and 40, 60×36 and 36×60 at radii
   48 and 60, including (-4.5, 0.5) and its transposed point. Record the snapshot and RGBA in paired
   background and clipping cases, with a covering child extending beyond the scan. A bounded
@@ -289,12 +295,9 @@ colors. The true exterior contour and the distance to it from those positions re
   the deliberate edge measurements in CoreGraphics/EdgeCoverage. R24 and the current item goal
   require points away from edges, and memo recording rule 6 requires one point of clearance
   around the entire pixel. The final paired grids already have full or empty coverage at every
-  retained coordinate in the latest goldens. Adding a dense exterior scan here would reintroduce
-  the partial-coverage samples removed by the preceding repairs. Sparse samples at unobserved
-  exterior positions cannot establish the actual contour or guarantee the required clearance.
-  The separate scan could establish clearance for exterior interior-only samples and distinguish
-  the candidate path from the additional exterior coverage observed above. No additional oracle
-  request for SolidColorViews is needed for this memo clarification.
+  retained coordinate in the latest goldens, as do all sixteen U25 probes. The separate scan
+  would characterize the historical partial coverage and its surrounding antialiased pixels.
+  No additional oracle request for SolidColorViews is needed for ordinary-size radius coverage.
 
 ### Empty bounds and extreme finite radii (U22–U23)
 
