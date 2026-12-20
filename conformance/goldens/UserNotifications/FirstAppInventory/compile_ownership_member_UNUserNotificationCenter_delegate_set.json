@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_ownership_member_UNUserNotificationCenter_delegate_set",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41ba54a8c6aa76ad98b66e9332b14efde192ff007d361c70cecaea9b554fd5e0"
+}
