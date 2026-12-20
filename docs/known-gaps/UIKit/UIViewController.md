@@ -14,12 +14,9 @@ An entry named here has no specified behavior: it is inventory.
 - `transition(from:to:duration:options:animations:completion:)` between children.
 - `providesPresentationContextTransitionStyle`, `restoresFocusAfterTransition`.
 - Interactive dismissal of a sheet.
-- `present_then_dismiss_animated`: its refreshed golden still stops inside the animated dismissal, a state the target does not have,
-  since it ends the animation at once. The completion-driven probe reached its 0.88-second bound on the oracle.
-  The revised probe uses a completion-driven root setup and a 0.94-second
-  dismissal bound. Companion probes exercise each animated leg with the
-  other leg unanimated. A completed pair with both animations enabled
-  remains unverified within the probe time limit.
+- `present_then_dismiss_animated`: its refreshed golden still stops inside the animated dismissal, even after completion-driven
+  root setup and a 0.94-second dismissal bound. Both companion probes with a single animated leg pass on the target, but the
+  oracle has not recorded the end of the pair with both legs animated.
 
 ## Adaptivity
 
@@ -132,11 +129,9 @@ The compile probes waiting for these types are named below (the
   `style_raw_domain`, `edge_codable`, `edge_values` and `compile_immutable_values`
   pass. The full area run builds in two attempts and reports 88 compile failures,
   all in the groups of missing types listed above. The 19 recorder crashes are resolved,
-  and all twelve probes of nonfinite additional insets pass. After the layout fixes,
-  the judge reports 205/298 passing. The 93 failures consist of the 88 missing-type
-  compile probes, `present_then_dismiss_animated`, `sheet_structure`, and the three
-  window inset probes below.
-- `window_below_top`, `window_horizontal_overlap`, and `window_vertical_overlap` expose an unsettled vertical rule for the root's
-  top inset. The new oracle records a transition between heights 400 and 600 at y 100, and an unexpected window top inset at height 790.
-  The revised geometry probe and the integer-height sweeps await oracle answers.
-  See the memo under Not probed.
+  and all twelve probes of nonfinite additional insets pass. After the review repairs,
+  the judge reports 222/313 passing. The 91 failures consist of the 88 missing-type
+  compile probes, `present_then_dismiss_animated`, `sheet_structure`, and `window_vertical_overlap`.
+- `window_below_top`, `window_horizontal_overlap`, and all eight integer-height sweep probes pass after implementing the measured
+  root top threshold of 480 points. `window_vertical_overlap` still differs in the root bottom at height 600 and y 260 or 274,
+  and the window's top at height 790 and y 100. Those rules require further oracle observations described under Not probed in the memo.

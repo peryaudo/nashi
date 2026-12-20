@@ -510,6 +510,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             insets.bottom += projected(safe.bottom, distance: bottom) - projected(base.bottom, distance: bottom)
             insets.right += projected(safe.right, distance: right) - projected(base.right, distance: right)
         }
+        // I2: the pinned portrait device's controller-root top inset changes at 480 points.
+        if let controller = owningController, window?.rootViewController === controller, bounds.height >= 480 {
+            insets.top = 62
+        }
         if let extra = owningController?.additionalSafeAreaInsets {
             insets.top += extra.top
             insets.left += extra.left
@@ -791,7 +795,7 @@ open class UIWindow: UIView {
     private var appearancePending = false
     fileprivate var hasEstablishedSafeArea = false
     private var presentationGeneration = 0
-    private var disappearingRoot: UIViewController?
+    private var disappearingRoots: [UIViewController] = []
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
     @objc(initWithWindowScene:)
@@ -836,16 +840,18 @@ open class UIWindow: UIView {
         set {
             guard controller !== newValue else { return }
             let previous = presentedController
-            previous?.viewWillDisappear(false)
+            if let previous {
+                disappearingRoots.append(previous)
+                previous.forwardWillDisappear(false)
+            }
             presentedController = nil
             appearancePending = false
             controller = newValue
             previous?.viewIfLoaded?.removeFromSuperview()
             if !isHidden, newValue != nil {
-                disappearingRoot = previous
                 presentRoot()
             } else {
-                previous?.viewDidDisappear(false)
+                finishRootDisappearances()
             }
         }
     }
@@ -1018,6 +1024,11 @@ open class UIWindow: UIView {
         // Q16: hiding the window does not interrupt its first appearance.
         presentedController === controller && presentationGeneration == generation
     }
+    private func finishRootDisappearances() {
+        let previous = disappearingRoots
+        disappearingRoots.removeAll()
+        for controller in previous { controller.forwardDidDisappear(false) }
+    }
 
     private func finishAppearance(_ controller: UIViewController, _ generation: Int) {
         guard appearancePending, isPresenting(controller, generation) else { return }
@@ -1032,9 +1043,7 @@ open class UIWindow: UIView {
         for child in controller.appearanceChildren { child.forwardLayoutAppearance(false) }
         guard isPresenting(controller, generation) else { return }
         appearancePending = false
-        let previous = disappearingRoot
-        disappearingRoot = nil
-        previous?.viewDidDisappear(false)
+        finishRootDisappearances()
         controller.forwardDidAppear(false)
     }
     open override func layoutSubviews() {

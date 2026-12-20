@@ -35,18 +35,22 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 
 - A1, A9. With a child, and with a grandchild: `viewWillAppear` from the outermost to the innermost; then for each level from the
   outermost its `viewIsAppearing` and its layout callbacks; then `viewDidAppear` from the outermost to the innermost
-  (`child_during_load`, `three_levels`).
+  (`child_during_load`, `three_levels`). Attaching an already-contained subtree to a visible container gives the same order,
+  with moving flags true only for the newly attached controller (`attach_subtree_visible`).
 - A2. Child added to a visible container: `viewWillAppear` comes inside `addSubview(_:)`; then, after `didMove(toParent:)`, the
   container's layout callbacks, the child's `viewIsAppearing`, its layout callbacks and its `viewDidAppear`. `isMovingToParent` is
   true in these three appearance callbacks (`child_after_appearance`).
 - A3. Without `didMove(toParent:)` the sequence still runs to `viewDidAppear` (`child_without_did_move`).
 - A4. `viewWillDisappear` comes inside `removeFromSuperview()` with `isMovingFromParent` true and the view still in the window. No
-  `viewDidDisappear` is in the log by the return of `removeFromParent()` (`child_removal`).
+  `viewDidDisappear` is in the log by the return of `removeFromParent()`. After a run-loop turn the former container lays out,
+  the removed controller receives `viewDidDisappear` with `isMovingFromParent` true and a second `didMove(toParent: nil)`.
+  Descendants receive both disappearance callbacks with moving flags false (`child_removal`, `remove_subtree_visible`).
 - A5. The view of a controller with no parent gets all the callbacks, with both moving flags false (`uncontained_view`).
 - A6. A child whose view is not in the hierarchy hears nothing and its view is not loaded (`child_without_view`).
 - A7. Hiding and showing the window sends no callback (`hide_show_window`).
 - A8. Replacing a visible root: old `viewWillDisappear` > new from loading to its layout callbacks > old `viewDidDisappear` > new
-  `viewDidAppear`. Setting nil then gives `viewWillDisappear`, `viewDidDisappear` (`root_replacement`).
+  `viewDidAppear`. Setting nil then gives `viewWillDisappear`, `viewDidDisappear` (`root_replacement`). For a three-level old
+  root, both disappearance phases run outermost first (`replace_root_subtree`).
 - A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`).
   `forwarding_disabled_initial` records no automatic callbacks during the container's appearance, and records
   `willAppear`, `isAppearing`, `didAppear` in the subsequent manual transition.
@@ -89,7 +93,9 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   the window and the dismissal puts it back with its old frame; `overFullScreen` leaves it in (`hierarchy_fullScreen`,
   `hierarchy_overFullScreen`).
 - P13. When the child K of A presents, B's `presentingViewController` is A, and `presentedViewController` of both A and K is B. Both A and K
-  disappear, A first (`present_from_child`).
+  disappear, A first (`present_from_child`). Dismissal requested by K or by M, a child of B, clears the same presentation references
+  and sends the same disappearance and appearance sequence as dismissal by their containers (`dismiss_from_presenter_child`,
+  `dismiss_from_presented_child`).
 - P14. `dismiss` on A with the stack A, B, C: C and B `viewWillDisappear` > A `viewWillAppear`, `viewIsAppearing` > C `viewDidDisappear` > A
   `viewDidAppear` > B `viewDidDisappear` > completion, and all references are cleared (`dismiss_stack_a`). On B only C goes
   (`dismiss_stack_b`).
@@ -100,10 +106,9 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   (`present_detached`).
 - P19. `dismiss` directly after `present`: the whole presentation with its completion, then the whole dismissal with its completion
   (`present_then_dismiss_immediate`). The animated golden, `present_then_dismiss_animated`, ends in the middle of the dismissal even
-  after waiting for completion with a 0.88-second bound (`completed` is false).
-  The revised probe waits up to 0.94 seconds after a completion-driven root
-  appearance setup bounded by 0.03 seconds. Companion probes use one animated
-  leg each, with the same immediate dismissal call.
+  after waiting for completion with a 0.94-second bound (`completed` is false).
+  Both companion probes, `present_animated_then_dismiss_immediate` and `present_immediate_then_dismiss_animated`, record completed
+  dismissal, cleared references, and the full appearance and disappearance order, with the corresponding animated arguments.
 - P20. Dismissal with children M of B and K of A: B, M `viewWillDisappear` > A, K `viewWillAppear` > K, then A, `viewIsAppearing` > A, K
   `viewDidAppear` > B, M `viewDidDisappear` (`presentation_children`).
 - P22. Presented again, B keeps its view and gets no second loading, safe-area or layout callback (`representation`).
@@ -117,7 +122,11 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   (`window_above_bottom`). Window (30, 140, 150, 200): all 0 for both, and no safe-area callback (`window_middle`).
   Moving the first window to x 40, then narrowing it to 150, preserves root top 62 and zero window insets (`window_horizontal_overlap`).
   `window_vertical_overlap` varies y from 0 to 274 at height 600, and the root top stays 62 while the window top falls from 62 to 42 to 0.
+  At y 260 and 274 the window bottom is 20 and 34 respectively, while the root bottom remains zero.
   At y 100 the root top is zero at heights 200 and 400, and 62 at heights 600 through 790. At height 790 the window itself also reports top 62.
+  The eight `window_height_sweep_y{100,140}_{400_450,451_500,501_550,551_600}` probes record every integer height from 400 to 600:
+  root top is zero through 479 and 62 from 480 onward at both origins. Window top stays zero. The measured root and window bounds match
+  the requested sizes, including the height 790 window in `window_vertical_overlap`.
 - I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window they are zero, also with
   additional insets (`unattached_safe_area`).
 - I4. Additional insets are added edge by edge, at once in the setter, and the sum can be negative (`additional_before_show`,
@@ -449,34 +458,23 @@ The presenting controller A is the root of a visible key window of the screen's 
 
 ## Not probed
 
-- The root controller's top inset can differ from its window's inset
-  (`window_below_top` records 62 and 0 respectively).
-  Varying x and width at fixed y and height does not change this result (`window_horizontal_overlap`).
-  The vertical rule remains unsettled: `window_vertical_overlap` narrows the transition in root top to heights 400–600 at y 100.
-  The eight new `window_height_sweep_y<origin>_<first>_<last>` probes
-  record every integer height from 400 through 600 at y 100 and y 140,
-  with x and width fixed. Each sample records root and window insets,
-  frames and bounds. The revised `window_vertical_overlap` also records
-  geometry for its original requests, including height 790. Oracle answers pending.
+- The window's own top inset becomes 62 at height 790, y 100, despite the window starting below the top strip and its geometry matching
+  the request (`window_vertical_overlap`). It was zero at height 774, whose bottom equals the screen bottom. Vary height between 774
+  and 790 and vary the origin at fixed heights in that range to distinguish a height threshold from a screen-edge overlap rule.
+  The root bottom remains zero at height 600 and y 260 or 274 despite window bottom insets of 20 or 34. At height 760 or 774 and y 100,
+  the root bottom equals the window bottom. Compare windows with equal bottom edges but different heights, and sweep heights between
+  600 and 760, to establish when the root includes its window's bottom overlap.
+  The root's top threshold is established at integer heights 479 and 480 at two origins. Fractional heights around that boundary and
+  small windows overlapping the top strip remain unmeasured.
 
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
-- The two-animation immediate pair runs past the existing 0.88-second
-  completion bound on the oracle. The revised `present_then_dismiss_animated`
-  reduces the initial wait by driving the loop until root appearance and
-  increases the dismissal completion bound to 0.94 seconds.
-  `present_immediate_then_dismiss_animated` and
-  `present_animated_then_dismiss_immediate` ask the same question with one
-  animated leg each so that a completed immediate pair can also be observed
-  within the one-second limit. All record the return markers, callback
-  arguments, completion and cleared references. Oracle answers pending.
-- A4: `child_removal` now continues through a run-loop turn after removing
-  the child. A9: `attach_subtree_visible`, `remove_subtree_visible` and
-  `replace_root_subtree` record the three-level callback sequence in
-  an already visible hierarchy. Their oracle answers are pending.
-- P13: `dismiss_from_presenter_child` and `dismiss_from_presented_child`
-  observe dismissal through each contained child, including completion,
-  appearance callbacks and presentation references. Oracle answers pending.
+- The two-animation immediate pair runs past the 0.94-second completion bound on the oracle even with completion-driven root setup.
+  The one-animated-leg companion probes record the complete dismissal. The last callbacks and completion with both legs animated
+  remain unmeasured.
+- Replacing the root repeatedly before a run-loop turn, including A to B to C and A to B to nil, and manual appearance forwarding
+  through a subtree after a container disables automatic forwarding. The target preserves each pending disappearance and forwards
+  manual transitions according to D10 and D11; the callback logs for these inputs have not been recorded.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
