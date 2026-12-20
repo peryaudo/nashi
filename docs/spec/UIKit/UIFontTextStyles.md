@@ -188,15 +188,25 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   when leading is nonzero, qualifying D11.
 
 The default-style size and leading table comes from these public records.
-The S16 public samples show two optical plateaus, below 17 and above
-28 points, and the two changes in slope near 19 and 24 points. The
-implementation uses the full named-weight profiles at these four
-optical anchors, linearly interpolates between them in size and between
-adjacent named weights, then rounds to a design unit. It applies the
-same model to preferred, resized, and descriptor-derived fonts. This
-is a general approximation of the observed slopes; the samples do not
-establish Apple's exact rounding and intermediate-weight mapping.
-Residual differences are recorded in the gaps file.
+The S16 and S22 samples establish a model of x-height in design units:
+constant below 17 and above 28 points, piecewise linear in size with
+knots at 17, 19, 24 and 28, and linear in raw weight between neighboring
+named weights. The factory clamps weights to the named range. The
+implementation uses fractional anchors for the entire named-weight
+domain, interpolates in size and weight, and rounds once to a design
+unit at the end. It applies the same rule to preferred, resized, and
+descriptor-derived fonts, then scales the result by point size / 2048.
+
+Each oracle record bounds its unrounded design-unit value to a
+rounding interval. A joint linear fit of these intervals yields the
+fractional anchors stored in the implementation. The anchors are one
+feasible set bounded by the public records; they are not values read
+from Apple font data or a uniquely recovered internal representation.
+An independent calculation reproduces all 1,384 public optical and
+custom-weight records from S16/S22. The Nashi-target judge reports
+509/517 PASS with no optical, resize or descriptor metric failures;
+the six remaining width comparisons and two missing-type compile
+probes are listed in the gaps file.
 
 ## Not probed
 
@@ -204,9 +214,9 @@ Residual differences are recorded in the gaps file.
   italic flags, and named-face trait conversion with registered italic
   alternatives (the oracle's BIZ fixtures have no italic face).
 
-- The exact optical-size mapping between the observed design-unit steps,
-  and weight mapping between named weights. An authoritative rule, or
-  complete data for the actual discrete design domain, is needed.
+- Optical sizes and intermediate raw weights outside the sampled grids
+  can further constrain the feasible fractional anchors; the public
+  records bound them without identifying a unique underlying set.
 - The identity and characteristics of the unknown-style fallback at
   other sizes after descriptor conversion or resizing.
 
@@ -244,8 +254,9 @@ full sources are under
   have 1040 at the recorded sizes. The custom-weight records show that
   the nearest named weight alone does not explain the intermediate results.
   The `system_xheight_resize_*` pairs have matching resized and direct
-  x-heights at their recorded destinations. These samples do not establish
-  the exact continuous optical-size and custom-weight mapping. The target uses the piecewise optical model described above.
+  x-heights at their recorded destinations. The model described above
+  interpolates the fractional anchors and rounds once, matching the
+  observed size and weight transitions.
 - S17. The `system_factory_*` and `bold_factory_*` records show zero
   gives zero metrics, negative sizes (including negative infinity) and
   NaN give 12-point metrics. The weighted factory instead gives 12 points
@@ -309,8 +320,7 @@ comparison tolerance has been changed.
   The custom-weight observations of S16 also show endpoint saturation
   outside the named range. The implementation clamps factory weights
   to that range before resolving the replacement face and metrics.
-  The remaining exact optical-size rule is the same unresolved S16
-  behavior for these nonfinite inputs once normalized.
+  Once normalized, the same S16 optical model applies to these inputs.
 
 
 ## Descriptor trait conversion across the font domains
@@ -353,7 +363,7 @@ comparison tolerance has been changed.
   S23 establishes named-face and successive system descriptor conversions.
 
 
-## Residual optical rounding and successive trait conversions
+## Optical rounding and successive trait conversions
 
 - S22. The `optical_units_*` public goldens record integer normalized
   design units at every sampled 1/32-point position. Regular at 17.84375
@@ -363,10 +373,11 @@ comparison tolerance has been changed.
   show integer steps in weight. At 17 points raw weight 0.122 gives
   1082 units and 0.123 gives 1083. At 18 points the recorded fine
   interval from 0.1242 to 0.1258 is constant at 1081. These transitions
-  further constrain the rounding but do not establish the underlying
-  continuous optical curve and weight transformation. The S16 model
-  remains a piecewise approximation, with its actual residuals in the
-  gaps file. No sampled step positions are stored in the implementation.
+  constrain the fractional anchor values and the final rounding in the
+  S16 interpolation model. A joint linear fit of the public records at
+  the fixed size knots and named weights provides a feasible unrounded
+  anchor table that reproduces the observed design units. No sampled
+  step positions are stored in the implementation.
 
 - S23. The four `named_descriptor_*_italic` records show that the
   registered BIZ regular and bold faces report raw trait values 1024

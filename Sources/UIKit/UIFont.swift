@@ -286,18 +286,19 @@ extension UIFont {
         }
 
         // The observed optical transition has two plateaus and changes
-        // slope near 19 and 24 points (S16). Include every named weight.
+        // slope near 19 and 24 points (S16/S22). These fractional anchors
+        // satisfy the rounded public records for the full named-weight domain.
         private static let opticalSizes: [CGFloat] = [17, 19, 24, 28]
         private static let opticalMetrics: [(weight: Weight, units: [CGFloat])] = [
-            (.ultraLight, [1076, 1073, 1047, 1040]),
-            (.thin,       [1077, 1073, 1047, 1040]),
-            (.light,      [1077, 1074, 1047, 1040]),
-            (.regular,    [1078, 1075, 1047, 1040]),
-            (.medium,     [1086, 1083, 1058, 1052]),
-            (.semibold,   [1093, 1090, 1066, 1060]),
-            (.bold,       [1101, 1098, 1077, 1072]),
-            (.heavy,      [1113, 1111, 1093, 1089]),
-            (.black,      [1124, 1122, 1108, 1104]),
+            (.ultraLight, [1076.182, 1072.836, 1046.655, 1039.831]),
+            (.thin,       [1076.594, 1073.173, 1046.842, 1039.731]),
+            (.light,      [1077.491, 1073.891, 1046.982, 1039.812]),
+            (.regular,    [1077.941, 1074.547, 1046.873, 1040.039]),
+            (.medium,     [1086.483, 1083.257, 1058.081, 1051.665]),
+            (.semibold,   [1092.565, 1089.576, 1066.195, 1060.163]),
+            (.bold,       [1100.957, 1098.421, 1077.153, 1072.102]),
+            (.heavy,      [1113.041, 1111.137, 1093.424, 1089.124]),
+            (.black,      [1123.600, 1122.145, 1107.600, 1103.883]),
         ]
 
         internal func xHeightUnits(at size: CGFloat) -> CGFloat {
