@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftData/Store/unique_sequential_required_parent_membership",
+  "records": [
+    {
+      "key": "remoteMembers",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "beforeSave.members",
+      "kind": "value",
+      "value": [
+        [1],
+        [1]
+      ]
+    },
+    {
+      "key": "beforeSave.changed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.members",
+      "kind": "value",
+      "value": [
+        [],
+        [1, 2]
+      ]
+    },
+    {
+      "key": "afterSave.changed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "storedParents",
+      "kind": "value",
+      "value": ["destination", "origin"]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        []
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": ["destination", "destination"]
+    },
+    {
+      "key": "storedOriginalIdentifier",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d35b215f2873d771f7f09b6009e7e94fa225fa95e627b74ccd0743c4d8c32639"
+}

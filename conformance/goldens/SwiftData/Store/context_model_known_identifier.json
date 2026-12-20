@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/context_model_known_identifier",
+  "records": [
+    {
+      "key": "registeredBefore",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifierMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "registeredAfter",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameFetched",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65eb508230218612e250a1137207c55cd5772130eee5eba8c5c665d9c1755d55"
+}

@@ -1,0 +1,153 @@
+{
+  "probe": "SwiftData/Store/context_sequential_required_child_parent_fetch",
+  "records": [
+    {
+      "key": "secondName",
+      "kind": "value",
+      "value": "updated"
+    },
+    {
+      "key": "secondChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeInsert.name",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "beforeInsert.parentChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeInsert.contextChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeInsert.parentListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeInsert.members",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "beforeSave.name",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "beforeSave.parentChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeSave.contextChanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeSave.parentListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeSave.members",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldInverseBeforeSave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allNames",
+      "kind": "value",
+      "value": ["updated"]
+    },
+    {
+      "key": "allIdentity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "afterAllFetch.name",
+      "kind": "value",
+      "value": "updated"
+    },
+    {
+      "key": "afterAllFetch.parentChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterAllFetch.contextChanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterAllFetch.parentListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterAllFetch.members",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "matchingNames",
+      "kind": "value",
+      "value": ["updated"]
+    },
+    {
+      "key": "matchingIdentity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "afterPredicateFetch.name",
+      "kind": "value",
+      "value": "updated"
+    },
+    {
+      "key": "afterPredicateFetch.parentChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterPredicateFetch.contextChanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterPredicateFetch.parentListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterPredicateFetch.members",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "childChanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contextChanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d512356d8c2c6fde1f9e436a0b129798d2670bac08ce3ac7de78227bba86bda6"
+}

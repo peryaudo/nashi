@@ -1,0 +1,130 @@
+{
+  "probe": "SwiftData/Store/context_sequential_required_child_insert_delete",
+  "records": [
+    {
+      "key": "secondName",
+      "kind": "value",
+      "value": "updated"
+    },
+    {
+      "key": "secondChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeInsert.name",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "beforeInsert.parentChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeInsert.parentListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeInsert.members",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "beforeSave.name",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "beforeSave.parentChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeSave.parentListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeSave.members",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "heldInverseBeforeSave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.name",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "afterSave.parentChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSave.parentListed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSave.members",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldInverseAfterSave",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedNames",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedParentIdentifiers",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [10]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "storedChildParentNames",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedChildParentIdentifiers",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedInverse",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a2219673ba02c16296abd526209a6992877bf69a330e71ea7244360a16120ce"
+}
