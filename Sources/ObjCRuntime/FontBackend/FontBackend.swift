@@ -132,17 +132,29 @@ public enum FontRegistrationFailure: Int {
 
 // Each configured face is loaded lazily, at the first request for that face.
 public enum SystemFontFaces {
-    public static let regular = load("NASHI_SYSTEM_FONT_REGULAR")
-    public static let bold = load("NASHI_SYSTEM_FONT_BOLD")
-    public static let italic = load("NASHI_SYSTEM_FONT_ITALIC")
-    public static let boldItalic = load("NASHI_SYSTEM_FONT_BOLD_ITALIC")
+    public static let regular = load("NASHI_SYSTEM_FONT_REGULAR", style: "Regular")
+    public static let bold = load("NASHI_SYSTEM_FONT_BOLD", style: "Bold")
+    public static let italic = load("NASHI_SYSTEM_FONT_ITALIC", style: "Italic")
+    public static let boldItalic = load("NASHI_SYSTEM_FONT_BOLD_ITALIC", style: "BoldItalic")
 
-    private static func load(_ variable: String) -> FontFace {
-        guard let value = getenv(variable) else { fatalError("\(variable) is absent") }
-        let path = String(cString: value)
-        guard !path.isEmpty else { fatalError("\(variable) is empty") }
-        guard path.hasPrefix("/") else { fatalError("\(variable) is not an absolute path") }
-        guard let face = FontFace(path: path) else { fatalError("\(variable) names no readable font file") }
+    private static func load(_ variable: String, style: String) -> FontFace {
+        if let value = getenv(variable) {
+            let path = String(cString: value)
+            guard !path.isEmpty else { fatalError("\(variable) is empty") }
+            guard path.hasPrefix("/") else { fatalError("\(variable) is not an absolute path") }
+            guard let face = FontFace(path: path) else { fatalError("\(variable) names no readable font file") }
+            return face
+        }
+        // ADR-0271: nashi build stages these files beside the executable.
+        guard let executable = realpath("/proc/self/exe", nil) else {
+            fatalError("\(variable) is absent and the executable path is unavailable")
+        }
+        defer { free(executable) }
+        let directory = String(cString: executable).split(separator: "/", omittingEmptySubsequences: false).dropLast().joined(separator: "/")
+        let path = directory + "/.nashi-system-fonts/LiberationSans-\(style).ttf"
+        guard let face = FontFace(path: path) else {
+            fatalError("\(variable) is absent and no readable default font exists at \(path)")
+        }
         return face
     }
 }

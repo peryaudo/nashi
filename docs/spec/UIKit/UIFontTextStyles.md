@@ -144,7 +144,7 @@ record of all seven metrics of a system font that is not the fallback of an unkn
 
 The target has no Apple font. These are choices of Nashi, not statements about Apple.
 
-- T1. Nashi names, finds and requires no font. The host's user gives the font files by a setting, one path for each face (T6).
+- T1. Nashi bundles Liberation Sans 2.1.5 by default. The host's user can override each face with its own font file path (T6).
   The advances of the glyphs, the kerning and the shaping are those of the file given, unchanged. Unit tests and probe runs
   give the regular and bold faces of Liberation Sans in `conformance/fonts/`, as the
   [trial](system-font-trial.md) settles; every statement below on widths, and every judge result, is of these files.
@@ -170,22 +170,23 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   | `NASHI_SYSTEM_FONT_BOLD_ITALIC` | bold italic | not given, for the same reason |
 
   A variable is read when its face is first needed, so an app without italic text runs with the first two. When a system font is
-  asked for and the variable of its face is absent, empty, not an absolute path, or names no file that can be read as a font,
-  the process ends with a message that names the variable and says which of these it is. No other face and no font
-  directory of the host is tried. The trap comes where the font is asked for, not at its first metric or measurement.
+  asked for and the variable of its face is absent, the runtime loads the corresponding Liberation Sans file beside the
+  executable in `.nashi-system-fonts` (ADR-0271). If that file cannot be loaded, or a set variable is empty, not an
+  absolute path, or names no file that can be read as a font, the process ends with a message naming the variable.
+  No other face or host font directory is tried. The trap comes where the font is asked for, not at its first metric or measurement.
   The files given are not registered: a lookup by name does not find them.
   UIKit and CoreText share the process font registry and the HarfBuzz shaper through the private backend of ADR-0267.
 - T7. `fontName` and `familyName` of a system font are not matched: the target has another font. They trap until an area
   needs them.
 - T8. `CTFontCreateWithName` always gives a font (D1 of [LineMeasure](../CoreText/LineMeasure.md)). For a name that matches none it
-  gives the regular face of the setting, with the trap of T6 when that is absent, in place of a fixed path to a font of the host.
+  gives the regular face resolved by T6.
   This font is the system font and not the face of that name, so `CTFontCopyPostScriptName` gives `NashiSystemFont-Regular` and
   `CTFontCopyFamilyName` gives `NashiSystemFont`, whatever file is set. The golden `font_name_matching` of that area records
   that the fallback is none of the test faces; the oracle's own name is not recorded, and these names are Nashi's.
 - T9. The sources of the backend under `Sources/ObjCRuntime` use no `NSLock`, `FileManager` or other Foundation-only API where the value types are built
   without Foundation, or lie outside that build.
 - T10. Who gives the setting: for probes the environment of the probe host (`conformance/ProbeKit/Linux`), for unit tests the test
-  itself. `nashi run` hands its own environment on to the app and adds no font. The tools that run an app for comparison
+  itself. `nashi build` bundles the four defaults and their license; `nashi run` hands its own environment on to the app. The tools that run an app for comparison
   (`tools/app-scenario` and its like) are outside this area; `fix harness/app-scenario-fonts` in `BACKLOG.md` makes them give it.
 
 ## How the probes are to record

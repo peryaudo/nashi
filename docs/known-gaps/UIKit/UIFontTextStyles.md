@@ -50,7 +50,7 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 
 ## Faces that `conformance/fonts` lacks
 
-Nashi has no font of its own; the host's user gives one file for each face (T6 of the memo). `conformance/fonts` has the
+`nashi build` bundles the four default faces (T6 of the memo, ADR-0271). The separately compiled probe host does not carry that bundle. `conformance/fonts` has the
 regular and the bold face of Liberation Sans. It has **no italic and no bold italic face**, so
 `NASHI_SYSTEM_FONT_ITALIC` and `NASHI_SYSTEM_FONT_BOLD_ITALIC` stay unset in tests and probes, and a system font with the
 italic trait ends the process with a message that names the variable. The probes that ask for one
@@ -68,9 +68,7 @@ Each sequence is `bold_then_italic`, `combined_then_empty`, or `italic_then_bold
 `named_descriptor_*_italic` are not among them: they ask the registered BIZ family, which gives nil. A user who sets the two variables gets the
 conversions of S21 and S23.
 
-Without `NASHI_SYSTEM_FONT_REGULAR` or `NASHI_SYSTEM_FONT_BOLD` an app ends at its first system font of that face. Nashi looks for no
-font of the host in their place (amendment of ADR-0261 in `DECISIONS.md`). The probe host and unit tests set the regular and bold paths.
-The comparison launcher `tools/app-scenario` gets the same setting from `fix harness/app-scenario-fonts` in `BACKLOG.md`; until then its caller supplies these paths in the environment.
+Apps built by `nashi build` use bundled fonts for absent settings. The probe host, existing unit tests and `tools/app-scenario` continue to set the regular and bold paths to the test copies.
 
 ## Public judge results
 

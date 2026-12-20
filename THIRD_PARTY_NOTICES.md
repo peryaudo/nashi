@@ -65,6 +65,8 @@ inside it, where they show as a diff against the release placed there unmodified
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
 | Liberation Sans | 2.1.5 | OFL-1.1 | test-only | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Regular and Bold test fonts in `conformance/fonts/`, license `LiberationSans-OFL.txt`, ADR-0264 |
 
+| liberation-fonts | 2.1.5 | OFL-1.1 | vendored | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Liberation Sans Regular, Bold, Italic and Bold Italic system faces, `ThirdParty/liberation-fonts/LICENSE.txt`, ADR-0271 |
+
 ## Linked libraries
 
 Every library a target of `Package.swift` links, by `.linkedLibrary` or by an `-l` flag, with the

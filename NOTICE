@@ -289,6 +289,11 @@ THIRD_PARTY_NOTICES.md:
   authorization of the copyright holder.
   ----------------------------------------------------------------------
 
+Liberation Sans 2.1.5 (ThirdParty/liberation-fonts/):
+  Regular, Bold, Italic and Bold Italic; digitized data copyright (c)
+  2010 Google Corporation, copyright (c) 2012 Red Hat, Inc.;
+  SIL Open Font License 1.1 (ThirdParty/liberation-fonts/LICENSE.txt).
+
 Test fonts (conformance/fonts/, not part of the product):
   BIZ UDGothic, Copyright 2022 The BIZ UDGothic Project Authors,
   SIL Open Font License 1.1 (conformance/fonts/OFL.txt).

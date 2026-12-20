@@ -167,6 +167,54 @@ class BuildTests(unittest.TestCase):
                     self.assertNotEqual(rejected.returncode, 0)
                     self.assertIn(f"nashi: unimplemented API reached: {member} (declared at ", rejected.stderr)
 
+    def test_default_system_fonts_and_overrides(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-default-fonts-") as scratch:
+            package = self.make_package(scratch)
+            source = package / "Sources/MinimalApp/main.swift"
+            shutil.copyfile(HERE / "DefaultSystemFonts.swift", source)
+            environment = {key: value for key, value in os.environ.items()
+                           if not key.startswith("NASHI_SYSTEM_FONT_")}
+            built = subprocess.run([REPOSITORY / "nashi", "build", package, "--json"],
+                                   env=environment, capture_output=True, text=True, timeout=120)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            paths = json.loads(built.stdout)
+            fonts = REPOSITORY / "ThirdParty/liberation-fonts"
+            bundled = Path(paths["bundle"]) / ".nashi-system-fonts"
+            self.assertEqual({p.name for p in bundled.iterdir()}, {p.name for p in fonts.iterdir()})
+            for file in fonts.iterdir():
+                self.assertEqual((bundled / file.name).read_bytes(), file.read_bytes())
+            invalid = Path(scratch) / "invalid.ttf"
+            invalid.write_text("not a font")
+            override = REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"
+            for style, variable in (("Regular", "REGULAR"), ("Bold", "BOLD"),
+                                    ("Italic", "ITALIC"), ("BoldItalic", "BOLD_ITALIC")):
+                variable = "NASHI_SYSTEM_FONT_" + variable
+                for setting, expected in ((None, fonts / f"LiberationSans-{style}.ttf"),
+                                          (str(override), override)):
+                    with self.subTest(style=style, setting=setting):
+                        settings = dict(environment)
+                        if setting is not None:
+                            settings[variable] = setting
+                        result = subprocess.run([paths["executable"], style, expected], cwd=scratch,
+                                                env=settings, capture_output=True, text=True, timeout=10)
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(result.stdout, "font verified\n")
+                launched = subprocess.run([REPOSITORY / "nashi", "run", package, "--wait", "--arg", style,
+                                           "--arg", fonts / f"LiberationSans-{style}.ttf"], cwd=scratch,
+                                          env=environment, capture_output=True, text=True, timeout=10)
+                self.assertEqual(launched.returncode, 0, launched.stderr)
+                log = Path(scratch) / ".nashi/sessions" / launched.stdout.strip() / "output.log"
+                self.assertEqual(log.read_text(), "font verified\n")
+                for value, diagnostic in (("", "is empty"), ("relative.ttf", "is not an absolute path"),
+                                          (str(invalid), "names no readable font file"),
+                                          (str(invalid.with_name("missing.ttf")), "names no readable font file")):
+                    with self.subTest(style=style, value=value):
+                        settings = dict(environment, **{variable: value})
+                        result = subprocess.run([paths["executable"], style, override], cwd=scratch,
+                                                env=settings, capture_output=True, text=True, timeout=10)
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn(f"{variable} {diagnostic}", result.stderr)
+
     def test_session_requests(self):
         with tempfile.TemporaryDirectory(prefix="nashi-requests-") as scratch:
             scratch = Path(scratch) / ("nested-" + "x" * 100)

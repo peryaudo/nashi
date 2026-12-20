@@ -627,6 +627,12 @@ def build_app(args, *, quiet=False):
         staged = Path(scratch) / bundle.name
         staged.mkdir()
         compile_resources(resources, staged, info)
+        font_source = Path(__file__).resolve().parent / "ThirdParty/liberation-fonts"
+        font_bundle = staged / ".nashi-system-fonts"
+        font_bundle.mkdir()
+        for filename in ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf",
+                         "LiberationSans-Italic.ttf", "LiberationSans-BoldItalic.ttf", "LICENSE.txt"):
+            shutil.copyfile(regular_file(font_source / filename), font_bundle / filename)
         command = [flags["swiftc"], "-target", flags["triple"], "-module-name", target["c99name"],
                    "-swift-version", language_mode,
                    "-O" if args.configuration == "release" else "-Onone",
