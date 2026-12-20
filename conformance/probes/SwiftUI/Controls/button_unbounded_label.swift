@@ -90,5 +90,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Controls_button_unbounded_label(_ r: Recorder) {
     observe(r, Button(action: {}) { Color.red.measured("label") }.measured("button"),
-            fit: CGSize(width: .infinity, height: .infinity))
+            fit: CGSize(width: CGFloat.infinity, height: CGFloat.infinity))
 }

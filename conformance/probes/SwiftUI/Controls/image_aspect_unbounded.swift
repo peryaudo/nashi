@@ -109,5 +109,5 @@ private func bitmap(_ width: Int = 70, _ height: Int = 40, scale: CGFloat = 1,
 func probe_SwiftUI_Controls_image_aspect_unbounded(_ r: Recorder) {
     observe(r, Image(uiImage: bitmap()).resizable().measured("image")
         .aspectRatio(contentMode: .fit).measured("aspect"),
-        fit: CGSize(width: 100, height: .infinity))
+        fit: CGSize(width: 100, height: CGFloat.infinity))
 }

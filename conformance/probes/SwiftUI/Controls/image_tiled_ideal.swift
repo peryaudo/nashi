@@ -108,5 +108,5 @@ private func bitmap(_ width: Int = 70, _ height: Int = 40, scale: CGFloat = 1,
 @MainActor
 func probe_SwiftUI_Controls_image_tiled_ideal(_ r: Recorder) {
     observe(r, Image(uiImage: bitmap()).resizable(capInsets: EdgeInsets(top: 5, leading: 7, bottom: 5, trailing: 7), resizingMode: .tile).measured("image"),
-            fit: CGSize(width: .infinity, height: .infinity))
+            fit: CGSize(width: CGFloat.infinity, height: CGFloat.infinity))
 }

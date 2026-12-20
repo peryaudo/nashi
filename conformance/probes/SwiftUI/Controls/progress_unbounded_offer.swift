@@ -90,5 +90,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Controls_progress_unbounded_offer(_ r: Recorder) {
     observe(r, ProgressView().progressViewStyle(CircularProgressViewStyle()).measured("indicator"),
-            fit: CGSize(width: .infinity, height: .infinity))
+            fit: CGSize(width: CGFloat.infinity, height: CGFloat.infinity))
 }

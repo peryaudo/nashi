@@ -108,5 +108,5 @@ private func bitmap(_ width: Int = 70, _ height: Int = 40, scale: CGFloat = 1,
 @MainActor
 func probe_SwiftUI_Controls_image_resizable_unbounded_height(_ r: Recorder) {
     observe(r, Image(uiImage: bitmap()).resizable().measured("image"),
-            fit: CGSize(width: 90, height: .infinity))
+            fit: CGSize(width: 90, height: CGFloat.infinity))
 }
