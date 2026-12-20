@@ -33,8 +33,8 @@ public func UIEdgeInsetsEqualToEdgeInsets(_ insets1: UIEdgeInsets, _ insets2: UI
 extension CGRect {
     public func inset(by insets: UIEdgeInsets) -> CGRect {
         CGRect(x: origin.x + insets.left, y: origin.y + insets.top,
-               width: size.width - insets.left - insets.right,
-               height: size.height - insets.top - insets.bottom)
+               width: size.width - (insets.left + insets.right),
+               height: size.height - (insets.top + insets.bottom))
     }
 }
 
@@ -45,10 +45,11 @@ extension NSCoder {
     }
 
     public class func uiEdgeInsets(for string: String) -> UIEdgeInsets {
-        let text = string.drop(while: { $0.isWhitespace })
-        guard text.first == "{", let end = text.firstIndex(of: "}") else { return .zero }
-        let fields = text[text.index(after: text.startIndex)..<end].split(separator: ",", omittingEmptySubsequences: false)
-        guard fields.count >= 4 else { return .zero }
+        guard let start = string.firstIndex(of: "{") else { return .zero }
+        let text = string[string.index(after: start)...]
+        guard let end = text.firstIndex(of: "}") else { return .zero }
+        let fields = text[..<end].split(separator: ",", omittingEmptySubsequences: false)
+        guard fields.count >= 4, fields.prefix(4).allSatisfy({ !$0.isEmpty }) else { return .zero }
         let values = fields.prefix(4).map { CGFloat((String($0) as NSString).doubleValue) }
         return UIEdgeInsets(top: values[0], left: values[1], bottom: values[2], right: values[3])
     }

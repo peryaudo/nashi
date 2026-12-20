@@ -307,15 +307,10 @@ remain separate.
 
 - S25: `edge_rect_positive`, `edge_rect_negative` and `edge_rect_negative_dimensions` move the stored origin by left and top and subtract the opposite fields from the stored sizes. `edge_rect_exact_width`, `edge_rect_excess_width` and `edge_rect_excess_both` retain zero and negative sizes. `edge_rect_null_positive` computes negative sizes even for the null rectangle, and `edge_rect_infinite_positive` retains the infinite rectangle's components. `edge_rect_nan` and `edge_rect_infinity` propagate the nonfinite field through the corresponding origin and size.
 - S26: `edge_string_whole_signed`, `edge_string_precision` and `edge_string_nonfinite` record braces, comma-space separators and numbers consistent with 17 significant digits in general decimal format, including signed zero, lowercase exponent and lowercase nonfinite spellings.
-- S27: `edge_parse_spacing` accepts spaces around braces and numbers. `edge_parse_number_forms` accepts signed decimal fractions and exponents, and replaces nonfinite spellings with zero. `edge_parse_bad_field` replaces an unrecognized field with zero while preserving the other fields. `edge_parse_bad_arity` requires at least four fields and ignores a fifth. `edge_parse_bad_delimiters` requires the opening and closing braces and comma separators, rejects the nested rectangle form shown, and ignores trailing text after the closing brace. These acceptances go beyond D23's documented well-formed input. The three `edge_string_roundtrip_*` probes preserve finite bits, including negative zero, and replace nonfinite spellings with zero.
+- S27: `edge_parse_spacing` accepts spaces around braces and numbers. `edge_parse_number_forms` accepts signed decimal fractions and exponents, and replaces nonfinite spellings with zero. `edge_parse_bad_field` replaces an unrecognized field with zero while preserving the other fields. `edge_parse_bad_arity` requires at least four fields and ignores a fifth. `edge_parse_bad_delimiters` requires opening and closing braces and comma separators, rejects the nested rectangle form shown, and ignores trailing text after the closing brace. These acceptances go beyond D23's documented well-formed input. The three `edge_string_roundtrip_*` probes preserve finite bits, including negative zero, and replace nonfinite spellings with zero.
 
-### Probes awaiting oracle
-
-- S27: `edge_parse_empty_field`, `edge_parse_partial_number`, `edge_parse_leading_text` and `edge_parse_overflow`
-  record all four field bits separately for `{1,,3,4}`, `{1x,2,3,4}`, `prefix {1,2,3,4}` and `{1e999,2,3,4}`.
-  The answers distinguish whole-string rejection, zero replacement of individual fields, numeric prefix acceptance and overflow.
-- S25: `edge_rect_rounding_order` records the stored result width in bits using width 1, left inset 1e16 and right inset
-  -1e16. Sequential subtraction yields zero and subtraction of the sum yields one.
+- S25: `edge_rect_rounding_order` records width 1 for width 1, left inset 1e16 and right inset -1e16. The opposite fields are summed before subtraction from the stored size.
+- S27: `edge_parse_empty_field` records zero for all four fields on `{1,,3,4}`. `edge_parse_partial_number` records (1, 2, 3, 4) for `{1x,2,3,4}`, accepting a numeric prefix. `edge_parse_leading_text` records (1, 2, 3, 4) for `prefix {1,2,3,4}`, accepting text before the opening brace. `edge_parse_overflow` records positive infinity for the first field of `{1e999,2,3,4}` and retains the other three fields. These match the existing NSString numeric conversion once the first four fields have been found.
 
 ## Follow-up oracle answers
 
