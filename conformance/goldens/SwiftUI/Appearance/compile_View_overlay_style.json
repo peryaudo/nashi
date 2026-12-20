@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Appearance/compile_View_overlay_style",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60e19b8f85c39310fb962eebc81d1f827a34974e4021d9defef0e2bbeaa97b91"
+}
