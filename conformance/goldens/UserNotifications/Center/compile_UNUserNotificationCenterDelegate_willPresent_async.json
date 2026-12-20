@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNUserNotificationCenterDelegate_willPresent_async",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc8f85d2afd245145a8b12743c884503dd7a9dbf3ce4ac8b4f216587b3f90dc6"
+}
