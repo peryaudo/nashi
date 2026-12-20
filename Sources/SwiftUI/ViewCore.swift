@@ -2410,6 +2410,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
 @MainActor private final class ListDecoration: UIView {}
 
 @MainActor private final class ListScrollContainer: UIScrollView {
+    var refreshAction: (@Sendable () async -> Void)?
     var insets = UIEdgeInsets.zero
     weak var engine: ViewEngine?
     var hasLaidOut = false
@@ -2487,6 +2488,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
 
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        if environment[RefreshHandlerKey.self] != nil { engine.navigationScreen?.refreshesList = true }
         let updatePosition = engine.updatePosition
         let prior = engine.isBuildingList
         let discovering = engine.isDiscoveringListRows
@@ -2509,6 +2511,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let scroll = node.listScroll ?? ListScrollContainer(frame: .zero)
             node.listScroll = scroll
             scroll.engine = engine
+            scroll.refreshAction = environment[RefreshHandlerKey.self]
             scroll.updating = true
             defer { scroll.updating = false }
             let destination = engine.navigationRegion == nil ? host : engine.drawingView ?? host
@@ -3141,10 +3144,51 @@ extension Button: NavigationToolbarButton {}
     var title: String?
     var defersRootBar = false
     var legacy = false
+    var search: SearchConfiguration?
+    var refreshesList = false
     var isVisible = true
     var hasLink = false
     var registrations: [ObjectIdentifier: NavigationRegistration] = [:]
     var toolbar: [NavigationToolbarLayout] = []
+}
+
+private struct SearchConfiguration {
+    let text: Binding<String>
+    let prompt: String
+}
+
+private enum SearchConfigurationKey: EnvironmentKey {
+    static var defaultValue: SearchConfiguration? { nil }
+}
+
+private enum RefreshHandlerKey: EnvironmentKey {
+    static var defaultValue: (@Sendable () async -> Void)? { nil }
+}
+
+internal nonisolated struct RefreshableView<Content: View>: View, LayoutView {
+    let content: Content
+    let action: @Sendable () async -> Void
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var environment = environment
+        environment[RefreshHandlerKey.self] = action
+        return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+    }
+}
+
+internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
+    let content: Content
+    let text: Binding<String>
+    let prompt: Text?
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let configuration = SearchConfiguration(text: text, prompt: prompt?.resolvedContent(in: environment) ?? "Search")
+        var environment = environment
+        environment[SearchConfigurationKey.self] = configuration
+        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        if engine.navigationScreen?.search == nil { engine.navigationScreen?.search = configuration }
+        return child
+    }
 }
 
 private struct NavigationRegion {
@@ -3167,6 +3211,39 @@ private struct NavigationScreenIdentity: Hashable {
 @MainActor private final class NavigationHostingContentView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {}
 
+@MainActor private final class NavigationSearchView: UIView {
+    static let height: CGFloat = 48
+    static let edgeMargin: CGFloat = 28
+    static let topMargin: CGFloat = 10
+    static let additionalInset: CGFloat = 52
+
+    private let field = UIView(frame: .zero)
+    private let icon = nashiMakeNavigationLabel(.zero)
+    private let label = nashiMakeNavigationLabel(.zero)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        backgroundColor = .white
+        layer.cornerRadius = Self.height / 2
+        addSubview(field)
+        field.addSubview(icon)
+        field.addSubview(label)
+        icon.text = "⌕"
+        icon.font = .systemFont(ofSize: 24)
+        label.font = .systemFont(ofSize: 17)
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchView.init(coder:)") }
+
+    func configure(_ search: SearchConfiguration) {
+        let value = search.text.wrappedValue
+        label.text = value.isEmpty ? search.prompt : value
+        field.frame = bounds.insetBy(dx: 5, dy: 5)
+        icon.frame = CGRect(x: 13, y: 0, width: 21, height: field.bounds.height)
+        label.frame = CGRect(x: 42, y: 0, width: max(0, field.bounds.width - 42), height: field.bounds.height)
+    }
+}
+
 // Internal Swift ABI entry points defined in UIKit's navigation implementation.
 @_silgen_name("_NashiMakeNavigationLabel")
 @MainActor
@@ -3184,11 +3261,18 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var presentsScrollingTitle = false
     var retainsEmptyTitle = false
     private var emptyTitle: UILabel?
+    private let refreshIndicator = UIView(frame: .zero)
+    var presentsRefreshControl = false
 
     override func layoutSubviews() {
         emptyTitle?.removeFromSuperview()
         emptyTitle = nil
         super.layoutSubviews()
+        refreshIndicator.removeFromSuperview()
+        if presentsRefreshControl {
+            refreshIndicator.frame = CGRect(x: 0, y: 54, width: bounds.width, height: 60)
+            insertSubview(refreshIndicator, at: 0)
+        }
         func updateLabels(_ view: UIView) {
             for subview in view.subviews {
                 if let label = subview as? UILabel {
@@ -3237,6 +3321,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var toolbarViews: [ObjectIdentifier: NavigationToolbarHostingView] = [:]
     var previousToolbars: [AnyHashable: [NavigationToolbarInput]] = [:]
     var lastRenderedPath = NavigationPath()
+    let searchView = NavigationSearchView(frame: .zero)
     var presentedPathCount = 0
 
     func activate(_ target: NavigationTarget) {
@@ -3311,6 +3396,10 @@ extension ToolbarItem: NavigationToolbarItem {
     fileprivate var itemView: any View { content }
 }
 
+private func isEmptyToolbarContent<V: View>(_ view: V) -> Bool {
+    V.self == EmptyView.self || V.Body.self == EmptyView.self
+}
+
 internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarContent>: View, LayoutView {
     let content: Content
     let toolbar: Items
@@ -3325,7 +3414,8 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         node.updateValue = item?.itemView
         let removalStart = engine.removalPosition
         let child = engine.build(content, node: contentNode, environment: environment, revision: revision)
-        guard let item, engine.navigationScreen?.defersRootBar != true else { return child }
+        guard let item, engine.navigationScreen?.defersRootBar != true,
+              !isEmptyToolbarContent(item.itemView) else { return child }
         let contentRemovals = engine.navigationScreen?.isVisible == false ? engine.takeRemovals(from: removalStart) : []
         let itemNode = node.child(1)
         let itemLayout = engine.build(item.itemView, node: itemNode, environment: environment, revision: revision)
@@ -3428,6 +3518,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let screen = NavigationScreen()
             screen.legacy = legacy
             screen.defersRootBar = automaticStyle && screens.isEmpty && mount.initialRevision == revision
+            screen.search = environment[SearchConfigurationKey.self]
             screens.append(screen)
             screenKeys.append(key)
             screen.isVisible = screens.count == 1 + mount.path.count + mount.pushed.count || (!mount.didInstall && screens.count == 1)
@@ -3457,6 +3548,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 let preceding = screens[index]
                 preceding.isVisible = true
                 preceding.title = nil
+                preceding.search = environment[SearchConfigurationKey.self]
+                preceding.refreshesList = false
                 preceding.toolbar.removeAll()
                 preceding.registrations.removeAll()
                 preceding.hasLink = false
@@ -3495,7 +3588,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         let hasBack = screens.count > 1
         let hasTitle = !(screen.title ?? "").isEmpty
         let largeTitle = screen.defersRootBar || (hasTitle && !(screens[0].title ?? "").isEmpty)
-        let barHeight: CGFloat = largeTitle ? 106 : (hasTitle || hasBack || !screen.toolbar.isEmpty ? 54 : 0)
+        let barHeight: CGFloat = largeTitle ? 106 : (hasTitle || hasBack || !screen.toolbar.isEmpty || screen.search != nil ? 54 : 0)
         let refreshRoot = !mount.didInstall && path != nil && (!screens[0].registrations.isEmpty || screens[0].hasLink || !mount.path.isEmpty)
         let layout = visible
         return ViewLayout(count: 1, sizing: { offer in
@@ -3508,14 +3601,15 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let frame = CGRect(x: rect.minX, y: rect.minY - top, width: rect.width, height: rect.height + top + bottom)
             let clearance = barHeight > 0 ? min(rect.height, max(0, 10 - top)) : 0
             let barFrame = CGRect(x: rect.minX, y: rect.minY + clearance, width: rect.width, height: min(rect.height - clearance, barHeight))
-            let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, rect.maxY - barFrame.maxY))
+            let searchInset = screen.search == nil ? 0 : NavigationSearchView.additionalInset
+            let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, rect.maxY - barFrame.maxY - searchInset))
             let oldDrawingView = engine.drawingView
             let oldRegion = engine.navigationRegion
             let oldMount = engine.navigationMount
             let oldScreen = engine.navigationScreen
             engine.navigationMount = mount
             defer { engine.navigationMount = oldMount; engine.navigationScreen = oldScreen }
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom, right: 0), hasLargeTitle: largeTitle)
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let navigation = mount.controller
@@ -3549,6 +3643,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 let bar = navigation.navigationBar
                 if bar.prefersLargeTitles != largeTitle { bar.prefersLargeTitles = largeTitle }
                 mount.bar.presentsScrollingTitle = largeTitle && layout.isScrollingList
+                mount.bar.presentsRefreshControl = screen.refreshesList
                 let coveredDestination = screens.count > 2 && screens.dropLast().last?.title?.isEmpty == false
                 mount.bar.retainsEmptyTitle = hasBack && (mount.bar.retainsEmptyTitle || (!hasTitle && coveredDestination && layout.count > 0))
                 bar.setNeedsLayout()
@@ -3557,6 +3652,15 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     bar.frame = navigation.view.convert(barFrame, from: host.window)
                 } else { bar.removeFromSuperview() }
                 engine.drawingView = navigation.topViewController?.view
+                if let search = screen.search {
+                    let searchFrame = CGRect(x: frame.minX + NavigationSearchView.edgeMargin,
+                        y: region.maxY + NavigationSearchView.topMargin,
+                        width: max(0, frame.width - 2 * NavigationSearchView.edgeMargin), height: NavigationSearchView.height)
+                    let searchView = mount.searchView
+                    if searchView.superview !== navigation.view { navigation.view.addSubview(searchView) }
+                    searchView.frame = navigation.view.convert(searchFrame, from: host.window)
+                    searchView.configure(search)
+                } else { mount.searchView.removeFromSuperview() }
             }
             for index in screenKeys.dropLast().indices where mount.preferences[screenKeys[index]] == nil {
                 engine.navigationScreen = screens[index]

@@ -85,10 +85,10 @@ All are declared already and have entries; this item adds none.
 
 | Entry | Area | Target |
 |---|---|---|
-| `View.searchable(text:placement:prompt:)` | `SwiftUI/View` | traps |
-| `View.refreshable(action:)` | `SwiftUI/View` | traps |
+| `View.searchable(text:placement:prompt:)` | `SwiftUI/View` | automatic placement at rest |
+| `View.refreshable(action:)` | `SwiftUI/View` | handler retained at rest |
 | `View.toolbar(content:)` | `SwiftUI/View` | implemented for [NavigationStack](NavigationStack.md) |
-| `SearchFieldPlacement`, `.automatic`, its conformances | `SwiftUI/Searchable` | type declared, `automatic` traps |
+| `SearchFieldPlacement`, `.automatic`, its conformances | `SwiftUI/Searchable` | automatic placement implemented |
 | `ToolbarItem.init(placement:content:)`, `ToolbarContentBuilder` | `SwiftUI/ToolbarItem`, `SwiftUI/ToolbarContentBuilder` | as [NavigationStack](NavigationStack.md) |
 
 `ToolbarItem { }` needs the empty `ViewBuilder.buildBlock()`, which is declared and has its entry under `SwiftUI/ViewBuilder`. The other overloads of `searchable` (prompt as a key or a string, tokens, scopes,
@@ -108,7 +108,21 @@ under its own non-target area and this area adds no entries to `api-docs`.
 - Count the bodies of: the owner of the text state, the list's rows, the toolbar item's content (an empty builder has none to count, so a probe also uses a counted
   `EmptyView` wrapper), and the root's content.
 
-## Unspecified: confirm with a probe
+## Oracle answers
+
+The public goldens resolve the questions below for the pinned screen:
+
+- S1–S2, S5–S7, S10: `searchable_titled`, `searchable_stack`, and `searchable_automatic` record the same bottom capsule (28, 798, 346, 48), bar (0, 62, 402, 106), content (0, 168, 402, 620), and content insets (168, 0, 86, 0). Compared with `unmodified_list`, the bottom inset grows by 52; rows stay at the same frames. Each body runs once, with zero binding writes. The pinned release places the field at the bottom, consistent with [W25.323] and different from the older toolbar placement description.
+- S3: `searchable_untitled` records a 54-point bar at y 62, content (0, 116, 402, 672) and first row (32, 166, 338, 30).
+- S4: `searchable_fixed` records the bottom field and fixed content (141, 463, 120, 30), centered in the region above the field.
+- S8: `searchable_uikit_default` and `searchable_uikit_prompt` record zero `UISearchBar`s and one `UISearchTextField` at (33, 803, 336, 38), with empty text and placeholders "Search" and "Find", respectively.
+- S9: `searchable_outside` records no field or navigation bar. Its list content is (0, 62, 402, 778) with bottom inset 34.
+- R1–R2, R5: `refreshable_titled` records zero refresh calls, unchanged bar and row geometry and one evaluation of every body, like `unmodified_list`. The refresh region is present in the tree.
+- R3–R4: `refreshable_uikit_list` records one control at (0, 116, 402, 60) and one attachment to a scroll view. `refreshable_uikit_fixed` records neither, with zero handler calls. `refreshable_fixed` records the content at (141, 489, 120, 30).
+- T1–T3: `toolbar_empty_builder`, `toolbar_empty_view`, and `toolbar_counted_empty` record no item capsule, the same geometry as `unmodified_list`, and no evaluation of the counted item body.
+- F1–F2: `first_screen_chain` and `first_screen_reordered` record the same content, bar and row frames as `searchable_titled`, zero refresh calls or binding writes, and one evaluation of each content body. Both trees contain a bottom search field and an inactive refresh region.
+
+### Original questions
 
 Each states the candidates a probe tells apart. Screen 402 by 874 unless the probe says otherwise.
 
@@ -159,4 +173,4 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
 
 ## Probe coverage
 
-The mounted public cases record the titled list without modifiers and with each modifier, the search modifier on the stack, untitled and fixed-color roots, explicit automatic placement, a custom prompt, and a list outside a navigation container. Empty builder, explicit empty view and counted empty content distinguish the toolbar cases. The complete chain and its reordered form cover the first screen. Separate UIKit walks observe search and refresh controls by their public types. Each mount records binding writes, refresh calls, counts, geometry preferences, public navigation bar frames and the structural snapshot at rest. The holdout samples the titled list with search, refresh and an empty toolbar item individually, the complete chain, and search on a fixed-color root, with other row or content heights and titles. The oracle results are pending.
+The mounted public cases record the titled list without modifiers and with each modifier, the search modifier on the stack, untitled and fixed-color roots, explicit automatic placement, a custom prompt, and a list outside a navigation container. Empty builder, explicit empty view and counted empty content distinguish the toolbar cases. The complete chain and its reordered form cover the first screen. Separate UIKit walks observe search and refresh controls by their public types. Each mount records binding writes, refresh calls, counts, geometry preferences, public navigation bar frames and the structural snapshot at rest. The oracle results are summarized above.

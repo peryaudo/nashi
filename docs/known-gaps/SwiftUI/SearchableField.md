@@ -30,5 +30,18 @@ None yet.
 
 ## UIKit control inspection
 
-- `searchable_uikit_default` and `searchable_uikit_prompt` await the UIKit declarations of `UISearchBar` and `UISearchTextField`, including text and placeholder access. The other search probes record the structural snapshot and geometry independently of those types.
-- `refreshable_uikit_list` and `refreshable_uikit_fixed` await `UIRefreshControl` and `UIScrollView.refreshControl` (see [UIScrollView](../UIKit/UIScrollView.md)). The other refresh probes record geometry, handler calls and the structural snapshot independently of those declarations.
+- `searchable_uikit_default` and `searchable_uikit_prompt` await the UIKit declarations of `UISearchBar` and `UISearchTextField`, including text and placeholder access. The oracle records zero search bars and one search text field at (33, 803, 336, 38) with empty text and the respective placeholders "Search" and "Find". The target fails to compile these walks.
+- `refreshable_uikit_list` and `refreshable_uikit_fixed` await `UIRefreshControl` and `UIScrollView.refreshControl` (see [UIScrollView](../UIKit/UIScrollView.md)). The oracle records one control and one attached scroll view for the list, with the control at (0, 116, 402, 60), and zero controls and attachments for the fixed view. The target fails to compile these walks.
+
+## Public probe differences
+
+The area judge recorded 3/22 passing. The three compile-only probes pass. The following mounted cases use `Color.blue` for the second row, a member of the partially declared `Color` type that the target does not expose. The target gives a compiler diagnostic and no records. The oracle gives the following content frames and a single evaluation of each content body, zero binding writes and zero handler calls.
+
+| Probes | Oracle content frame |
+|---|---|
+| `unmodified_list`, `refreshable_titled`, `toolbar_empty_builder`, `toolbar_empty_view`, `toolbar_counted_empty`, `refreshable_uikit_list` | (0, 168, 402, 672) |
+| `searchable_titled`, `searchable_automatic`, `searchable_prompt`, `searchable_stack`, `first_screen_chain`, `first_screen_reordered`, `searchable_uikit_default`, `searchable_uikit_prompt` | (0, 168, 402, 620) |
+| `searchable_untitled` | (0, 116, 402, 672) |
+| `searchable_outside` | (0, 62, 402, 778) |
+
+The fixed-color cases compile. `searchable_fixed` and `refreshable_fixed` record the expected geometry and counts, but the oracle's large and inline navigation title widths are 74.333333 and 37 points, while the target gives 77.666667 and 39 points. The target's navigation title text measurement differs from the oracle. The search capsule is represented by a rounded view containing the search text and symbol; the full glass hierarchy is still open.

@@ -821,7 +821,7 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
 }
 
 public struct SearchFieldPlacement: Sendable {
-    public static var automatic: SearchFieldPlacement { nashiUnimplemented("SearchFieldPlacement.automatic") }
+    public static var automatic: SearchFieldPlacement { SearchFieldPlacement() }
 }
 
 public struct Section<Parent, Content, Footer> {
@@ -1137,8 +1137,8 @@ public extension View {
     nonisolated func preference<K>(key: K.Type = K.self, value: K.Value) -> some View where K : PreferenceKey { PreferenceView<Self, K>(content: self, value: value) }
     nonisolated func previewLayout(_ value: PreviewLayout) -> some View { nashiUnimplemented("View.previewLayout(_:)") }
     nonisolated func progressViewStyle<S>(_ style: S) -> some View where S : ProgressViewStyle { ProgressStyleLayoutView(content: self, style: style) }
-    nonisolated func refreshable(action: @escaping @Sendable () async -> Void) -> some View { nashiUnimplemented("View.refreshable(action:)") }
-    nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
+    nonisolated func refreshable(action: @escaping @Sendable () async -> Void) -> some View { RefreshableView(content: self, action: action) }
+    nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { SearchableView(content: self, text: text, prompt: prompt) }
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)") }
     nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, keyPath: keyPath, transform: transform, closureOwner: EvaluationContext.closureOwner) }
     nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable { TagLayoutView(content: self, tag: tag, includeOptional: includeOptional) }
