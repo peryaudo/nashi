@@ -444,3 +444,7 @@ The oracle answered these questions as follows.
 - Both negative descriptor setters retain -1. `fetch_negative_limit` returns
   all three saved values in order, and `fetch_negative_offset` throws NSError.
   Its domain and code are not recorded.
+
+`fetch_negative_offset_error` isolates the same negative-offset fetch from
+container setup and saving, and records the thrown NSError's domain and code.
+Its oracle answer is needed to identify the error precisely.
