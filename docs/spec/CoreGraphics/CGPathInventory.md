@@ -54,9 +54,8 @@ annotated `CFTypeID` and imports `CoreFoundation` for that name. It does not rec
 
 ## Unspecified: confirm with a probe
 
-- U1. Whether the pinned SDK declares `typeID` on `CGPath` as [id] shows it: the probe compiles, or the
-  compiler rejects it. If it is rejected because there is no such declaration, the entry is removed and
-  listed in `docs/known-gaps/CoreGraphics/CGPath.md` with the run that showed it (PROMPT.md §7.5 step 2).
+- U1. The pinned SDK accepts the assignment of `CGPath.typeID` to `CFTypeID` as [id] shows it:
+  the oracle golden for `CoreGraphics/CGPathInventory/compile_CGPath_typeID` records `compiles: true`.
 
 ## Not probed
 
