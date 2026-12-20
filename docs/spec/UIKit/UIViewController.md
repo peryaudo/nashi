@@ -97,6 +97,7 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   `manual_forwarding_subtree` records layout pairs for B and C on A's initial appearance even with appearance forwarding disabled.
   When B manually begins appearance, B and C get `viewWillAppear`; end gives B's `viewIsAppearing`, `viewDidAppear`, then C's matching pair.
   Explicit layout gives B and C their layout pairs; manual disappearance forwards both disappearance phases and A lays out after removal.
+  The three new visible-container insertion and view-removal sequences below await oracle observation.
 - A11. Outside a window, begin(true) loads the view and sends `viewWillAppear`; end sends `viewIsAppearing` and `viewDidAppear`.
   begin(false) sends `viewWillDisappear`, end sends `viewDidDisappear` (`manual_transition`).
   `manual_transition_outer_disabled` confirms that the outer controller alone receives the appearance callbacks when forwarding is false.
@@ -528,6 +529,16 @@ The window has an explicit frame and is shown with the container as its root; th
 - A9. A grandchild: the order across three levels, for appearance and for disappearance.
 - A10. A container that overrides `shouldAutomaticallyForwardAppearanceMethods` with false: the child's log when the container appears and
   when the child's view is added and removed, without and with the explicit begin and end calls.
+  Start with visible A with forwarding disabled, add B as a child, insert B's view and call `didMove(toParent:)`, then settle.
+  Remove only B's view and settle without any explicit appearance transition (`forwarding_disabled_visible_no_transition`).
+  In a second probe after insertion and settlement, B calls `beginAppearanceTransition(true, animated: false)` and
+  `endAppearanceTransition()`, settles, and then removes its view without explicit disappearance calls
+  (`forwarding_disabled_visible_manual_appearance`). In a third probe repeat that sequence and, after removal and settlement,
+  call `beginAppearanceTransition(false, animated: false)` and `endAppearanceTransition()` on B
+  (`forwarding_disabled_visible_manual_disappearance`). Record both controllers' containment, appearance, layout and safe-area
+  callbacks with moving flags and markers before and after each view operation and manual transition, plus attachment and
+  parent membership at the boundaries. This distinguishes automatic insertion and removal with forwarding off from removal of
+  a child whose appearance was completed manually, and whether explicit disappearance after removal still delivers callbacks.
 - A11. `beginAppearanceTransition(true, animated: true)` on a controller in no window: which callbacks come in the call, which in
   `endAppearanceTransition()`; whether `viewIsAppearing(_:)` comes; whether the view is loaded. Then the same for `false`.
 - A12. `begin(true)` followed by `begin(false)` and one `end`, and `end` without `begin`: the log. Also `begin(true)` twice.
