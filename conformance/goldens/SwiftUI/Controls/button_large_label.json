@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Controls/button_large_label",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "button": [155.0, 446.5, 92.0, 56.0, 92.0, 56.0],
+        "label": [155.0, 446.5, 92.0, 56.0, 92.0, 56.0],
+        "neighbor": [194.5, 502.5, 13.0, 9.0, 13.0, 9.0],
+        "plain": [155.0, 390.5, 92.0, 56.0, 92.0, 56.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43ce43fd1d1c4bb3f78f609fae8bb9e78251e393eb178df259cf7368131bb43f"
+}

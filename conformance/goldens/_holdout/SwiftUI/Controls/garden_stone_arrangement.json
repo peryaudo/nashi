@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftUI/Controls/garden_stone_arrangement",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "after": [193.5, 482.5, 15.0, 12.0, 15.0, 12.0],
+        "before": [193.5, 407.5, 15.0, 12.0, 15.0, 12.0],
+        "first": [183.0, 427.5, 36.0, 18.0, 36.0, 18.0],
+        "second": [192.5, 453.5, 17.0, 21.0, 17.0, 21.0],
+        "stack": [183.0, 407.5, 36.0, 87.0, 36.0, 87.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93e693aef832ba9e719b1dc5036f75891d474d55f9868ded481ab9278442db51"
+}

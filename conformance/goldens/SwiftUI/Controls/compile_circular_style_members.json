@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Controls/compile_circular_style_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8111279d7b4c6ebe105dd0d2255d3501a7f74c0b133547f8eb38368b0b266ea"
+}

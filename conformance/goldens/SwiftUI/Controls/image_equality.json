@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Controls/image_equality",
+  "records": [
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePixels",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "otherPixels",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "insets",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea323c1b32baf924b5e98bf4eefee873a202eb56ade235187e666934756cee43"
+}

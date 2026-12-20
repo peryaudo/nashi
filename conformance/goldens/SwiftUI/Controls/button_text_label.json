@@ -1,0 +1,65 @@
+{
+  "probe": "SwiftUI/Controls/button_text_label",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "label": 1,
+        "plain": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "button": [171.0, 441.0, 60.0, 20.0, 60.0, 20.0],
+        "label": [171.0, 441.0, 60.0, 20.0, 60.0, 20.0],
+        "neighbor": [171.0, 461.0, 60.0, 20.0, 60.0, 20.0],
+        "plain": [171.0, 421.0, 60.0, 20.0, 60.0, 20.0]
+      }
+    },
+    {
+      "key": "initialEnvironment",
+      "kind": "value",
+      "value": {
+        "labelAlignment": "center",
+        "labelFontIsCustom": "true",
+        "plainAlignment": "trailing",
+        "plainFontIsCustom": "true"
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ff79deefdb887ac31344779d113117f8e0912c67fbae396b9743235687c11e1"
+}
