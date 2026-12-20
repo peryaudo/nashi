@@ -13257,6 +13257,66 @@
       "compileProbe": "UIKit/TouchEvents/compile_UIResponder_next"
     },
     {
+      "name": "UIView.next",
+      "kind": "property",
+      "declaration": "var next: UIResponder? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/next",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/TouchEvents/compile_UIView_next"
+    },
+    {
+      "name": "UIWindow.next",
+      "kind": "property",
+      "declaration": "var next: UIResponder? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/next",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/TouchEvents/compile_UIWindow_next"
+    },
+    {
+      "name": "UIViewController.next",
+      "kind": "property",
+      "declaration": "var next: UIResponder? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/next",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/TouchEvents/compile_UIViewController_next"
+    },
+    {
+      "name": "UIApplication.next",
+      "kind": "property",
+      "declaration": "var next: UIResponder? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/next",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/TouchEvents/compile_UIApplication_next"
+    },
+    {
       "name": "UIResponder.touchesBegan(_:with:)",
       "kind": "method",
       "declaration": "func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?)",
