@@ -543,34 +543,35 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
-    func testImageViewZeroCapCenterAtScaleThreeAndNaturalHeight() throws {
+    func testImageViewNarrowCapCentersAtNaturalHeight() throws {
         let build = try ModuleBuild.made()
         let source = """
             import Foundation
             import UIKit
             @MainActor func verify() {
-                let scale: CGFloat = 3
-                func check(pixelHeight: Int, verticalCap: Int) {
+                func check(pixelHeight: Int, verticalCap: Int, horizontalCap: Int = 16,
+                           scale: CGFloat = 3) {
                     let bytes = Data(Array(repeating: [UInt8(17), 41, 83, 255], count: 32 * pixelHeight).flatMap { $0 })
                     let image = CGImage(width: 32, height: pixelHeight, bitsPerComponent: 8, bitsPerPixel: 32,
                                         bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
                                         bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
                                         provider: CGDataProvider(data: bytes)!, decode: nil,
                                         shouldInterpolate: true, intent: .defaultIntent)!
-                    let caps = UIEdgeInsets(top: CGFloat(verticalCap) / scale, left: 16 / scale,
-                                            bottom: CGFloat(verticalCap) / scale, right: 16 / scale)
+                    let caps = UIEdgeInsets(top: CGFloat(verticalCap) / scale, left: CGFloat(horizontalCap) / scale,
+                                            bottom: CGFloat(verticalCap) / scale, right: CGFloat(horizontalCap) / scale)
                     let view = UIImageView(image: UIImage(cgImage: image, scale: scale, orientation: .up)
                         .resizableImage(withCapInsets: caps))
                     view.frame = CGRect(x: 0, y: 0, width: 100, height: CGFloat(pixelHeight) / scale)
-                    let ctx = CGContext(data: nil, width: 300, height: pixelHeight, bitsPerComponent: 8,
-                                        bytesPerRow: 1200, space: CGColorSpaceCreateDeviceRGB(),
+                    let width = Int(100 * scale)
+                    let ctx = CGContext(data: nil, width: width, height: pixelHeight, bitsPerComponent: 8,
+                                        bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
                                         bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
                     ctx.translateBy(x: 0, y: CGFloat(pixelHeight))
                     ctx.scaleBy(x: scale, y: -scale)
                     view.layer.render(in: ctx)
                     let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
                     for y in 0..<pixelHeight {
-                        for x in 0..<300 {
+                        for x in 0..<width {
                             let offset = y * ctx.bytesPerRow + x * 4
                             precondition((0..<4).map { pixels[offset + $0] } == [17, 41, 83, 255])
                         }
@@ -581,10 +582,16 @@ final class UIKitImportTests: XCTestCase {
                 check(pixelHeight: 60, verticalCap: 30)
                 check(pixelHeight: 96, verticalCap: 48)
                 check(pixelHeight: 12, verticalCap: 5)
+                // Nonempty one- and two-pixel centers at a natural device height.
+                check(pixelHeight: 33, verticalCap: 16, horizontalCap: 8, scale: 1)
+                check(pixelHeight: 12, verticalCap: 5, horizontalCap: 8, scale: 1)
+                check(pixelHeight: 3, verticalCap: 1, horizontalCap: 8, scale: 1)
+                check(pixelHeight: 33, verticalCap: 16, horizontalCap: 8)
+                check(pixelHeight: 12, verticalCap: 5, horizontalCap: 8)
             }
             MainActor.assumeIsolated { verify() }
             """
-        let compiled = try build.compile(source, name: "scale-three-zero-cap-center", with: build.flags)
+        let compiled = try build.compile(source, name: "natural-height-cap-centers", with: build.flags)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         let ran = try execute([compiled.program.path])
         XCTAssertTrue(ran.silentSuccess, ran.everything)

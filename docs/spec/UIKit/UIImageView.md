@@ -581,7 +581,11 @@ cap pixels plus the source center's pixels, rather than subtracting point-valued
 caps from the destination extent. A small ULP allowance accounts for transform
 and point-to-pixel arithmetic at natural size. Regression tests cover zero centers
 at scale 3 with a natural-size axis and opaque nonempty centers in centered,
-fractionally enlarged, and fractionally reduced destinations. Overlapping, negative,
+fractionally enlarged, and fractionally reduced destinations. For nonempty centers,
+the full device extent is compared with the device-scaled caps plus the source
+center before subtracting the caps. This avoids classifying a naturally sized
+one- or two-pixel band as a reduction due to arithmetic roundoff. Regression tests
+cover these narrow centers at natural height and scales 1 and 3. Overlapping, negative,
 or fractional source-pixel caps, zero centers at the outer source edge, and reduction
 of a band in a zero-center image are unsupported.
 

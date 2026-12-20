@@ -516,7 +516,7 @@ open class CALayer: NSObject, NSSecureCoding {
                 }
             }
             func map(_ coordinate: CGFloat, source: [CGFloat], destination: [CGFloat],
-                     deviceExtent: CGFloat) -> (LayerImageAxisSample, Int) {
+                     nominalExtent: CGFloat, deviceExtent: CGFloat) -> (LayerImageAxisSample, Int) {
                 var index = 0
                 for part in 0..<3 where destination[part + 1] > destination[part] {
                     index = part
@@ -532,14 +532,28 @@ open class CALayer: NSObject, NSSecureCoding {
                 }
                 // Integer source intervals retain the filtering of their former crops.
                 guard sourceLength > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+                let deviceRatio = deviceExtent / nominalExtent
+                var deviceScale = deviceRatio
+                if index == 1 {
+                    let capPixels = source[1] + source[3] - source[2]
+                    let required = capPixels * deviceRatio + sourceLength
+                    // Compare the full extents before subtracting the caps, so
+                    // cancellation cannot turn a natural-size band into a reduction.
+                    deviceScale = atLeast(deviceExtent, required) && atLeast(required, deviceExtent)
+                        ? 1 : (deviceExtent - capPixels * deviceRatio) / sourceLength
+                } else if atLeast(deviceRatio, 1) && atLeast(1, deviceRatio) {
+                    deviceScale = 1
+                }
                 let sample = LayerImageAxisSample(coordinate: fraction * sourceLength,
                                                   offset: Int(source[index]), count: Int(sourceLength),
-                                                  deviceScale: length * deviceExtent / sourceLength)
+                                                  deviceScale: deviceScale)
                 return (sample, index)
             }
             ctx.drawLayerImage(image, in: unit) { u, v in
-                let (horizontal, column) = map(u, source: sourceX, destination: destX, deviceExtent: deviceWidth)
-                let (vertical, row) = map(v, source: sourceY, destination: destY, deviceExtent: deviceHeight)
+                let (horizontal, column) = map(u, source: sourceX, destination: destX,
+                                               nominalExtent: size.width * scale, deviceExtent: deviceWidth)
+                let (vertical, row) = map(v, source: sourceY, destination: destY,
+                                         nominalExtent: size.height * scale, deviceExtent: deviceHeight)
                 let origin = CGPoint(x: destX[column], y: 1 - destY[row + 1]).applying(transform)
                 let aligned = origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
                 return (horizontal, vertical, aligned)
