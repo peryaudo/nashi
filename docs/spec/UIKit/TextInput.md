@@ -155,6 +155,11 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 
 ## Unspecified
 
+- Follow-up to U11: the delegate call counts do not establish how many times a field's overridable eligibility
+  getter is queried. `focus_field_override_queries` counts calls to a `UITextField` subclass override that returns
+  `super.canBecomeFirstResponder`, separately from its delegate's calls, for a direct eligibility query and
+  successful, repeated and refused acquisition. The probe also records the acquisition results and focus flags.
+  Its oracle answer is pending.
 - U10: editing events, notifications and change delegate calls during insertion and deletion. Count each for a focused and detached field. Editing interaction remains in the gaps file.
 - U12: automatic focus on a real tap and its callback phase requires injected oracle touch delivery.
 
