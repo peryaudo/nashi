@@ -38,14 +38,45 @@ The other member pages of `UIFont` were read for their declarations only. Each i
   `init(name:size:)` for a registered font, `withSize(_:)`, `pointSize`, `ascender`, `descender`, `leading`, `lineHeight`,
   `capHeight`, `xHeight`, `fontName` and `familyName` of a font made by name, equality, `TextStyle`, `Weight`, and the measurement
   of one line with `NSString.size(withAttributes:)` under `NSAttributedString.Key.font`.
-- The text styles the first app uses are title, headline, callout, caption, caption2, footnote and body, which in UIKit are
-  `title1`, `headline`, `callout`, `caption1`, `caption2`, `footnote`, `body` ([trial](system-font-trial.md)).
+- The text styles the first app uses, by `docs/first-app.md`, are title, headline, subheadline, callout, footnote, caption and
+  caption2, in UIKit `title1`, `headline`, `subheadline`, `callout`, `footnote`, `caption1`, `caption2`; body, the style of text
+  without a font, belongs to them. The [trial](system-font-trial.md) measured these without `subheadline`.
+- The named weights it uses are light (`Font.Weight.light`), bold (`Text.bold()`) and, without a weight, regular.
 - `NSString.size(withAttributes:)` is here because the `SystemFont/` tolerance of PROMPT.md §7.3 applies to a text measurement,
   and no other API of this area measures text.
 - Ownership (ADR-0186): this area holds `UIFont`, `UIFont.TextStyle`, `UIFont.Weight` and `UIFont.Width` whole.
   `UIFontDescriptor` and its `SymbolicTraits` stand under `UIKit/UIFontDescriptor` with `membersTranscribed` false, and only the
   members named here are entered.
+- What must match on the target, by the goal as ADR-0261's amendment on result n515 bounds it, is M1-M4 below. Everything
+  else in this memo describes what the oracle records. The probes of it stay with their goldens, may fail on the target, are named
+  in the gaps file, and get no further probes: `xHeight` and `capHeight`, fractional and very large sizes, custom weight
+  values, italic and combined traits, successive descriptor conversions, and whether text has equal width in two weights.
 - What traps or is not declared is in [the gaps file](../../known-gaps/UIKit/UIFontTextStyles.md).
+
+## What must match
+
+The sizes and the rule are those of "Oracle answers"; the unit is the point. The goldens named are in
+`conformance/goldens/UIKit/UIFontTextStyles/`.
+
+| Style | Size | Golden |
+|---|---:|---|
+| `title1` | 28 | `preferred_title1` |
+| `headline` | 17 | `preferred_headline` |
+| `body` | 17 | `preferred_body` |
+| `callout` | 16 | `preferred_callout` |
+| `subheadline` | 15 | `preferred_subheadline` |
+| `footnote` | 13 | `preferred_footnote` |
+| `caption1` | 12 | `preferred_caption1` |
+| `caption2` | 11 | `preferred_caption2` |
+
+- M1. `pointSize`, `ascender`, `descender` and `lineHeight` of `preferredFont(forTextStyle:)` for these eight styles, at 1e-6.
+  With s the size, the last three are s times 1950/2048, -494/2048 and 2444/2048.
+- M2. The same four metrics of `systemFont(ofSize:weight:)` for light, regular and bold. At 17 `system_weight_metrics` records
+  them, equal for all nine named weights. At the other sizes of the table see S24.
+- M3. The same four metrics of the bold variant of each of the eight styles, and that the variant exists and reports `.traitBold`:
+  `style_traits_<style>_bold`. The vertical metrics are those of the style itself.
+- M4. Text in the system font within the `SystemFont/` tolerance, apart from the strings the gaps file names, and the metrics and
+  measurements of fonts made by name from the test fonts, exactly (S10-S13).
 
 ## Declarations
 
@@ -98,15 +129,16 @@ Measurement
 From `conformance/goldens/UIKit/SystemFontMetrics/` (`title`, `headline`, `callout`, `caption`, `caption2`, `footnote`, `body`),
 made with explicit traits of the category `.large` on the pinned device.
 
-- O1. Point sizes: title1 28, headline 17, callout 16, caption1 12, caption2 11, footnote 13, body 17.
+- O1. Point sizes: title1 28, headline 17, callout 16, caption1 12, caption2 11, footnote 13, body 17. The seven have no
+  `subheadline`; `preferred_subheadline` of this area gives 15.
 - O2. `ascender`, `descender` and `lineHeight` of each are in the table of the [trial](system-font-trial.md). The descender is negative.
 - O3. For all six strings of each style the height from `size(withAttributes:)` is the font's `lineHeight`, not rounded.
 - O4. Headline and body have equal size and vertical metrics, and every string is wider in headline.
 
 Read from these by this memo: at all six sizes the values equal, within the six decimals recorded, the size times 1950/2048
 (ascender), -494/2048 (descender) and 2444/2048 (line height). So the vertical metrics are linear in the size there and are not
-rounded to points or pixels, and the line height is the sum without any leading. That the rule holds for other sizes and other
-weights is a hypothesis; S5 and S6 test it.
+rounded to points or pixels, and the line height is the sum without any leading. The area's goldens confirm the rule in every
+record of all seven metrics of a system font that is not the fallback of an unknown style (S5, S6, S18).
 
 ## The system font on the target
 
@@ -120,7 +152,7 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - T3. `leading` and `capHeight` of a system font follow S5. X-height is computed from the current size and weight by the optical model of S16.
 - T4. The regular face serves the weights below semibold, the bold face semibold and above. `headline` uses the bold face: O4 shows it
   wider than body, and in the trial that face meets the size allowance for five strings of six and the regular one for two. The
-  other six first-app styles use the regular face. Both extra-large title styles have bold weight, as the S21 observations confirm.
+  other first-app styles use the regular face. Both extra-large title styles have bold weight, as the S21 observations confirm.
 - T5. By the trial's counts this choice puts 30 of the 42 recorded strings within the allowance: title1 5 of 6, headline 5, callout 6,
   caption1 2, caption2 2, footnote 4, body 6. The trial has no shaping, so the numbers of the target may differ. No correction of the
   widths may be fitted to single strings or goldens (PROMPT.md §2.3.1). A probe that the choice cannot meet goes to the gaps
@@ -208,6 +240,19 @@ custom-weight records from S16/S22. The Nashi-target judge reports
 the six remaining width comparisons and two missing-type compile
 probes are listed in the gaps file.
 
+## Unspecified: confirm with a probe
+
+Both lie inside the goal. The oracle has not been asked.
+
+- S24. Do `pointSize`, `ascender`, `descender` and `lineHeight` of `systemFont(ofSize:weight:)` follow the linear rule of M1 in
+  light and in bold at 28, 16, 15, 13, 12 and 11? The ascent, descent and line height of these two weights are recorded from the
+  weighted factory at 17 only; at other sizes `xHeight` alone is. Recording the four metrics for each pair of weight and size
+  tells a rule without weight from one that changes with it.
+- S25. What width and height does one line have in `subheadline`, and in `systemFont(ofSize:weight:)` with light and with bold?
+  `UIKit/SystemFont` holds the six strings of the trial for the other seven styles only. The same strings in `subheadline`, and
+  in light and bold at 17, recorded as `text`, tell which strings the replacement faces bring within the tolerance (T5) and whether
+  the height is the `lineHeight` of M1 there too. The target has no lighter face than regular (T4).
+
 ## Not probed
 
 - Requests with symbolic-trait bits other than the observed bold and
@@ -226,9 +271,9 @@ probes are listed in the gaps file.
 
 ## Probe coverage
 
-The public set records S1–S23. The system-font width comparisons in S7–S9
+The public set records S1–S23; S24 and S25 are open. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
-font. Each of the seven first-app styles has independent single-line
+font. Each of the seven styles of the trial has independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
 The named-font probes register and check the BIZ faces as described in
 LineMeasure, and restore successful explicit registrations on Darwin.
@@ -293,13 +338,9 @@ to be judged independently of the widths. The test-font measurements
 remain exact and the SystemFont text measurements retain their existing
 tolerance.
 
-Resolving the residual width-equality failures requires a planner
-decision about the replacement-family constraint or acceptance of the
-documented difference under the system-font goal. The current
-replacement choice permits no string-specific adjustments or
-golden-derived width correction. No existing width-equality check or
-comparison tolerance has been changed.
-
+The planner settled this in the amendment of ADR-0261 on result n515 (`DECISIONS.md`): the equalities and differences of width
+between weights are outside what must match. The six probes stay with their goldens as named gaps, the replacement family stays,
+and no width is corrected for a string or a golden.
 
 ## Further oracle observations
 
