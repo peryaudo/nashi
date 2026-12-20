@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/CombineAliases/compile_ownership_type_ObservableObject",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "273d2ef9f60bc917ce5926697cb1121cee01799aec5d081db2fde0b9d1f4b250"
+}
