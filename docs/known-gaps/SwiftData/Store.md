@@ -80,10 +80,19 @@ memo gives the answers in more detail under its headings on cross-context change
 | `concurrent_move_optional`, `concurrent_move_required` | the later save succeeds; the child is stored under its parent of the later save only |
 | `concurrent_move_then_clear` | the later save succeeds; the child is stored without a parent, and no parent lists it |
 
-What the target gives: the implementation was changed to reproduce every row but the last two, as the
-memo describes; the target's results for the rows are not recorded here. The goldens of the last two
-rows are later than the last change of the implementation. `make conform FILTER=SwiftData/Store`
-settles each row, and a probe that differs is to be named here with the target's answer.
+`make conform FILTER=SwiftData/Store` judged the target: 157/161 public probes
+passed, three failed and one was quarantined. All the judged one-writer probes
+and all competing-edit probes in the table except the following three passed.
+The judge reported these differences in the fresh reader's `storedMembership`:
+
+| Probe | Target answer at the reported mismatch | Oracle answer |
+|---|---|---|
+| `context_concurrent_move_optional` | the parent with code 2 lists one child | zero children |
+| `context_concurrent_move_required` | the parent with code 2 lists one child | zero children |
+| `context_concurrent_move_then_clear` | the parent with code 2 lists one child | zero children |
+
+All three differences occur at `storedMembership[1]`. The judge reported the
+first difference in each probe; subsequent values have not been verified.
 
 Not observed: competing edits of one-to-one, many-to-many or unpaired relationships, a deletion
 against other changes than those above, competing values of a unique attribute, and more than two
