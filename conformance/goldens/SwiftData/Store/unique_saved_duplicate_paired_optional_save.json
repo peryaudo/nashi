@@ -1,0 +1,50 @@
+{
+  "probe": "SwiftData/Store/unique_saved_duplicate_paired_optional_save",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": "owners"
+    },
+    {
+      "key": "replacementAttached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownerAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["replacement"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [
+        [true, false]
+      ]
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [10]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "807f980d77f891f6fb2a6a20aad6c016c5502dae1b7f03cdb5190e3a2d3b01d2"
+}

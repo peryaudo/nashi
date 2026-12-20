@@ -1,0 +1,70 @@
+{
+  "probe": "SwiftData/Store/unique_saved_duplicate_unpaired_required_held_reference",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementAttached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1570
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ownerAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["replacement"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [
+        [true, false]
+      ]
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "heldReference",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "heldIdentifiers",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b525c3026dd8aabfb749c0811361b4e2dd1940d4309e521d12d69f866bfcbd0"
+}

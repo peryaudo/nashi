@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/unique_saved_duplicate_paired_required_membership",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": "owners"
+    },
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 134111
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59aeb3a785f599c3fcf718bc8aa7fc69e161c9b4d15d7c26cf954c6703fa234c"
+}

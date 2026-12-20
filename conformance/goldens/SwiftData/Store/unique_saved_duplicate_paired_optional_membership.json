@@ -1,0 +1,62 @@
+{
+  "probe": "SwiftData/Store/unique_saved_duplicate_paired_optional_membership",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": "owners"
+    },
+    {
+      "key": "replacementAttached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownerAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["replacement"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [
+        [true, false]
+      ]
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "storedMembershipCounts",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [false]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aad35d152fd2fbe695d930aa0a83d7e8f29893134884223ce48dfde9ff20f9bd"
+}

@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftData/Store/unique_saved_duplicate_unpaired_optional_stored_reference",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementAttached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownerAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["replacement"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [
+        [true, false]
+      ]
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "storedReferences",
+      "kind": "value",
+      "value": [
+        [false, false]
+      ]
+    },
+    {
+      "key": "storedReferenceFetched",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "storedPresent",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91c23644d953118abbf4fe2f0b80bcfdbfeceea2229df5aeca5cd9662a4b1672"
+}

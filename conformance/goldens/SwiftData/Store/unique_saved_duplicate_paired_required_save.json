@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/unique_saved_duplicate_paired_required_save",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": "owners"
+    },
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 134111
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4ca4c8b00281c1c33831133ab323be09a64a7943ff291e9bc1c63ceda80878d"
+}
