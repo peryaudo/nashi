@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TouchEvents/application_send_nil_target_sender",
+  "records": [
+    {
+      "key": "plainSenderNextIsParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handlingSenderNextIsParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSenderHandled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSenderParentCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plainSenderOtherCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "handlingSenderHandled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handlingSenderCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "handlingSenderParentCalls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a66e9ff86afea30611fa599169fbb40ced05a06fcca00b7833b19725542ca95"
+}
