@@ -122,6 +122,8 @@ The public goldens resolve the questions below for the pinned screen:
 - T1–T3: `toolbar_empty_builder`, `toolbar_empty_view`, and `toolbar_counted_empty` record no item capsule, the same geometry as `unmodified_list`, and no evaluation of the counted item body.
 - F1–F2: `first_screen_chain` and `first_screen_reordered` record the same content, bar and row frames as `searchable_titled`, zero refresh calls or binding writes, and one evaluation of each content body. Both trees contain a bottom search field and an inactive refresh region.
 
+The public snapshot of `unmodified_list` includes the expanded 34-point title in the list's scrolling content, at (16, 119.666667, 74.333333, 40.666667), and the inline title in the navigation bar. The same placement is recorded in `searchable_titled` and `refreshable_titled`. The first of those also records a bottom material region beginning at y 733.2 and a search icon at (46, 812, 20.666667, 19.333333). The latter records the hidden refresh contents with a 100-point square at (151, 96, 100, 100) and a zero-height status label. The target uses its substitute navigation font, and the glass material structure and font-dependent measurements remain differences listed in the gaps file.
+
 ### Original questions
 
 Each states the candidates a probe tells apart. Screen 402 by 874 unless the probe says otherwise.
@@ -170,6 +172,7 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
+- The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only.
 
 ## Probe coverage
 

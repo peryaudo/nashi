@@ -1870,7 +1870,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
             }
         }
         func layered(_ base: ViewLayout) -> ViewLayout {
-            ViewLayout(count: base.count, options: base.options, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
+            ViewLayout(count: base.count, options: base.options, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
                 let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
                 if inFront {
                     var preferences = base.render(in: rect)
@@ -2786,6 +2786,17 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             for row in orderedRows { render(row, header: false) }
             for line in lines where line.intersects(visible) { _ = decoration(line, on: scroll, color: separatorColor) }
             for header in headers { render(header, header: true) }
+            if let region = engine.navigationRegion, region.hasLargeTitle, let title = region.title {
+                // The expanded title scrolls with the list, while the inline title remains in the bar.
+                let font = UIFont.systemFont(ofSize: 34, weight: .bold)
+                let width = min(max(0, viewport.width - 32), ceilPixel((title as NSString).size(withAttributes: [.font: font]).width))
+                let label = nashiMakeNavigationLabel(CGRect(x: 16, y: -52 + 11 / 3, width: width, height: 122 / 3))
+                label.text = title
+                label.font = font
+                label.backgroundColor = .clear
+                label.isUserInteractionEnabled = false
+                scroll.addSubview(label)
+            }
             let previous = scroll.preferenceOrder.filter { identifiedPreferences[$0] != nil }
             scroll.preferenceOrder = previous + currentOrder.filter { !previous.contains($0) }
             var ordered: Preferences = [:]
@@ -3195,6 +3206,7 @@ private struct NavigationRegion {
     let frame: CGRect
     let insets: UIEdgeInsets
     let hasLargeTitle: Bool
+    let title: String?
 }
 
 private struct NavigationScreenGeometry {
@@ -3210,6 +3222,23 @@ private struct NavigationScreenIdentity: Hashable {
 
 @MainActor private final class NavigationHostingContentView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {}
+@MainActor private final class NavigationSearchFieldContent: UIView {}
+@MainActor private final class NavigationSearchRegion: UIView {
+    let capsule = NavigationSearchView(frame: .zero)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addSubview(capsule)
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchRegion.init(coder:)") }
+
+    func configure(_ search: SearchConfiguration) {
+        capsule.frame = CGRect(x: NavigationSearchView.edgeMargin, y: NavigationSearchView.topMargin,
+                               width: max(0, bounds.width - 2 * NavigationSearchView.edgeMargin), height: NavigationSearchView.height)
+        capsule.configure(search)
+    }
+}
 
 @MainActor private final class NavigationSearchView: UIView {
     static let height: CGFloat = 48
@@ -3217,8 +3246,8 @@ private struct NavigationScreenIdentity: Hashable {
     static let topMargin: CGFloat = 10
     static let additionalInset: CGFloat = 52
 
-    private let field = UIView(frame: .zero)
-    private let icon = nashiMakeNavigationLabel(.zero)
+    private let field = NavigationSearchFieldContent(frame: .zero)
+    private let icon = UIImageView(frame: .zero)
     private let label = nashiMakeNavigationLabel(.zero)
 
     override init(frame: CGRect) {
@@ -3228,8 +3257,7 @@ private struct NavigationScreenIdentity: Hashable {
         addSubview(field)
         field.addSubview(icon)
         field.addSubview(label)
-        icon.text = "⌕"
-        icon.font = .systemFont(ofSize: 24)
+        icon.image = Self.magnifierImage()
         label.font = .systemFont(ofSize: 17)
     }
 
@@ -3239,8 +3267,31 @@ private struct NavigationScreenIdentity: Hashable {
         let value = search.text.wrappedValue
         label.text = value.isEmpty ? search.prompt : value
         field.frame = bounds.insetBy(dx: 5, dy: 5)
-        icon.frame = CGRect(x: 13, y: 0, width: 21, height: field.bounds.height)
-        label.frame = CGRect(x: 42, y: 0, width: max(0, field.bounds.width - 42), height: field.bounds.height)
+        let iconSize = CGSize(width: 62 / 3, height: 58 / 3)
+        icon.frame = CGRect(x: 13, y: 9, width: iconSize.width, height: iconSize.height)
+        let scale = UIScreen.main.scale
+        let measured = ((label.text ?? "") as NSString).size(withAttributes: [.font: label.font!])
+        let width = min(max(0, field.bounds.width - 42), ceil(measured.width * scale) / scale)
+        label.frame = CGRect(x: 42, y: 9, width: width, height: 61 / 3)
+    }
+
+    private static func magnifierImage() -> UIImage? {
+        // A ring and handle drawn locally, using the search icon's observed extent.
+        guard let context = CGContext(data: nil, width: 62, height: 58, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.scaleBy(x: 3, y: 3)
+        context.setFillColor(gray: 0.45, alpha: 1)
+        context.addEllipse(in: CGRect(x: 0, y: 4, width: 15, height: 15))
+        context.addEllipse(in: CGRect(x: 2, y: 6, width: 11, height: 11))
+        context.fillPath(using: .evenOdd)
+        context.move(to: CGPoint(x: 12, y: 6))
+        context.addLine(to: CGPoint(x: 14, y: 8))
+        context.addLine(to: CGPoint(x: 20, y: 2))
+        context.addLine(to: CGPoint(x: 18, y: 0))
+        context.closePath()
+        context.fillPath()
+        guard let image = context.makeImage() else { return nil }
+        return UIImage(cgImage: image, scale: 3, orientation: .up)
     }
 }
 
@@ -3257,21 +3308,47 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     override func loadView() { view = NavigationHostingContentView(frame: .zero) }
 }
 
+@MainActor private final class RefreshIndicatorContent: UIView {}
+
+@MainActor private final class RefreshIndicatorPresentation {
+    let view = UIView(frame: .zero)
+    private let inactiveContent = RefreshIndicatorContent(frame: .zero)
+    private let activity = UIView(frame: .zero)
+    private let status = nashiMakeNavigationLabel(.zero)
+
+    init() {
+        view.addSubview(inactiveContent)
+        inactiveContent.isHidden = true
+        inactiveContent.addSubview(activity)
+        inactiveContent.addSubview(status)
+        status.alpha = 0
+        status.backgroundColor = .clear
+        status.text = ""
+    }
+
+    func layout(width: CGFloat) {
+        view.frame = CGRect(x: 0, y: 54, width: width, height: 60)
+        inactiveContent.frame = view.bounds
+        activity.frame = CGRect(x: (width - 100) / 2, y: -20, width: 100, height: 100)
+        status.frame = CGRect(x: 10, y: 146 / 3, width: max(0, width - 20), height: 0)
+    }
+}
+
 @MainActor private final class NavigationHostingBar: UINavigationBar {
     var presentsScrollingTitle = false
     var retainsEmptyTitle = false
     private var emptyTitle: UILabel?
-    private let refreshIndicator = UIView(frame: .zero)
+    private let refreshIndicator = RefreshIndicatorPresentation()
     var presentsRefreshControl = false
 
     override func layoutSubviews() {
         emptyTitle?.removeFromSuperview()
         emptyTitle = nil
         super.layoutSubviews()
-        refreshIndicator.removeFromSuperview()
+        refreshIndicator.view.removeFromSuperview()
         if presentsRefreshControl {
-            refreshIndicator.frame = CGRect(x: 0, y: 54, width: bounds.width, height: 60)
-            insertSubview(refreshIndicator, at: 0)
+            refreshIndicator.layout(width: bounds.width)
+            insertSubview(refreshIndicator.view, at: 0)
         }
         func updateLabels(_ view: UIView) {
             for subview in view.subviews {
@@ -3321,7 +3398,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var toolbarViews: [ObjectIdentifier: NavigationToolbarHostingView] = [:]
     var previousToolbars: [AnyHashable: [NavigationToolbarInput]] = [:]
     var lastRenderedPath = NavigationPath()
-    let searchView = NavigationSearchView(frame: .zero)
+    let searchView = NavigationSearchRegion(frame: .zero)
     var presentedPathCount = 0
 
     func activate(_ target: NavigationTarget) {
@@ -3609,7 +3686,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let oldScreen = engine.navigationScreen
             engine.navigationMount = mount
             defer { engine.navigationMount = oldMount; engine.navigationScreen = oldScreen }
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle)
+            let scrollingTitle = largeTitle && layout.isScrollingList ? screen.title : nil
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle, title: scrollingTitle)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let navigation = mount.controller
@@ -3653,9 +3731,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 } else { bar.removeFromSuperview() }
                 engine.drawingView = navigation.topViewController?.view
                 if let search = screen.search {
-                    let searchFrame = CGRect(x: frame.minX + NavigationSearchView.edgeMargin,
-                        y: region.maxY + NavigationSearchView.topMargin,
-                        width: max(0, frame.width - 2 * NavigationSearchView.edgeMargin), height: NavigationSearchView.height)
+                    let searchFrame = CGRect(x: frame.minX, y: region.maxY, width: frame.width,
+                                             height: max(0, frame.maxY - region.maxY))
                     let searchView = mount.searchView
                     if searchView.superview !== navigation.view { navigation.view.addSubview(searchView) }
                     searchView.frame = navigation.view.convert(searchFrame, from: host.window)
