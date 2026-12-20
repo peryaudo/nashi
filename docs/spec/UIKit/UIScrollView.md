@@ -298,12 +298,18 @@ For S26–S27, the probes record exact strings and parsed fields as bits, includ
 The holdout samples size and offset storage,
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
 programmatic movement, hierarchy snapshots, rectangle insetting, numeric formatting, text parsing and opacity after background changes with alternate inputs.
-Public goldens have been collected for S1–S27.
+Public goldens have been collected for S1–S28.
 Animated end-state probes bound run-loop driving to less than one second as required by R19.
 
-S28 is covered by `opaque_default`, `opaque_assignment`, `opaque_background_default` and
-`opaque_background_false`, which record both the view and layer opacity. The S28 answers and the compile
-probe answers for the four overrides await the oracle.
+S28: `opaque_default` records true for both the view and layer.
+`opaque_assignment` records false for both after assigning false, then true for both after assigning true.
+`opaque_background_default` records (true, false) for both a solid and a translucent background,
+and (true, true) after clearing the background. `opaque_background_false` records (false, false)
+at all three background assignments. The four override compile probes also have oracle goldens.
+
+Not probed: assigning isOpaque with a non-nil background already present, and directly changing
+the layer's opacity before reading the view's opacity. The model keeps the view's explicit hint
+and applies it to the layer on an explicit assignment.
 
 ## Ended the process
 

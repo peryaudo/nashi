@@ -22,13 +22,20 @@ open class UIScrollView: UIView {
     public override init(frame: CGRect) {
         super.init(frame: frame)
         clipsToBounds = true
+        layer.isOpaque = true
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIScrollView.init(coder:)") }
 
     private var opaque = true
     open override var isOpaque: Bool {
         get { opaque }
-        set { opaque = newValue }
+        set {
+            opaque = newValue
+            layer.isOpaque = newValue
+        }
+    }
+    internal override func backgroundColorDidChange() {
+        layer.isOpaque = opaque && backgroundColor == nil
     }
     open var contentSize: CGSize = .zero {
         didSet {

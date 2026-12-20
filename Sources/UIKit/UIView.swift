@@ -152,8 +152,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open var backgroundColor: UIColor? {
         get { layer.backgroundColor.map(UIColor.init(cgColor:)) }
-        set { layer.backgroundColor = newValue?.cgColor }
+        set {
+            layer.backgroundColor = newValue?.cgColor
+            backgroundColorDidChange()
+        }
     }
+    internal func backgroundColorDidChange() {}
     open var tintColor: UIColor! {
         get {
             if let ownTint { return ownTint }

@@ -317,10 +317,8 @@ open class CALayer: NSObject, NSSecureCoding {
         get { nashiUnimplemented("CALayer.minificationFilterBias") }
         set { nashiUnimplemented("CALayer.minificationFilterBias") }
     }
-    open var isOpaque: Bool {
-        get { nashiUnimplemented("CALayer.isOpaque") }
-        set { nashiUnimplemented("CALayer.isOpaque") }
-    }
+    // LayerContents D16 and isOpaque_storage.
+    open var isOpaque: Bool = false
     open func contentsAreFlipped() -> Bool { nashiUnimplemented("CALayer.contentsAreFlipped()") }
     open var isGeometryFlipped: Bool {
         get { nashiUnimplemented("CALayer.isGeometryFlipped") }
