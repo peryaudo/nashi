@@ -57,7 +57,8 @@ its entry.
   declares them. To it belong the members that carry out the conformances: `init(from:)`, `encode(to:)` and `==(_:_:)`.
   `==(_:_:)` has no page under `UIEdgeInsets`; its entry cites the requirement [equal], and [overlay] shows it public.
 - `UIScrollViewDelegate` is declared as a name without members, because `delegate` needs the type. Its entry stands under
-  `UIKit/UIScrollViewDelegate`.
+  `UIKit/UIScrollViewDelegate`. The public `compile_type_UIScrollViewDelegate` probe confirms that the protocol type
+  can be referenced on the oracle and the target. The delegate behavior remains outside this item.
 - `UIView.safeAreaInsets` is owned by `UIKit/UIView`, which has its entry. It is declared now because
   `adjustedContentInset` depends on it. How the safe area of the pinned device reaches a view in a window is for
   `UIKit/UIViewController`.
