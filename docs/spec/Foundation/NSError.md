@@ -2041,10 +2041,14 @@ records `compiles = true` for assigning the qualified Foundation global to an `I
 `Foundation/FirstAppInventory/compile_ownership_constant_NSUserCancelledError`
 records the same observation in the host inventory area. Neither golden records
 the value. The filtered target judge reported `0/1 PASS` with a build error for
-the new NSError probe. The global is still missing from `api-docs/Foundation.json`.
+the new NSError probe. The inventory entry in `api-docs/Foundation.json` uses the
+oracle-confirmed readable `Int` reference and links to the related Cocoa error code
+documentation [CEC]. The standalone global documentation page could not be confirmed,
+and platform introduction versions are left unspecified.
 
 Unspecified: the value of `Foundation.NSUserCancelledError`, and whether it equals
 `CocoaError.Code.userCancelled.rawValue`, need a public value probe. Apple's vendored
 Swift Foundation OSS `ThirdParty/swift-foundation/Sources/FoundationEssentials/Error/ErrorCodes.swift`
 states the latter raw value as 3072; that file does not declare the global constant.
-Record both integer values and their equality before implementing the global.
+The public probe `Foundation/NSError/nsusercancellederror_value` records both integer
+values and their equality. Its oracle answer is pending.

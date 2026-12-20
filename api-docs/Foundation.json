@@ -135318,6 +135318,16 @@
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/dividing(by:)",
       "area": "Foundation/NumberFormatter",
       "compileProbe": "Foundation/NumberFormatter/compile_NSDecimalNumber_dividing"
+    },
+    {
+      "name": "NSUserCancelledError",
+      "kind": "property",
+      "declaration": "let NSUserCancelledError: Int",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/cocoaerror/code",
+      "area": "Foundation/NSError",
+      "compileProbe": "Foundation/NSError/compile_ownership_constant_NSUserCancelledError"
     }
   ]
 }
