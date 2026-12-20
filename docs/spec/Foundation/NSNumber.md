@@ -1397,8 +1397,8 @@ case bound it (`nashi-probe-author.md` R64).
 - `cgRectValue` on an `NSValue` created with `init(bytes:objCType:)` using a three-double structure
   encoded as `{NashiTriple=ddd}` with values (-7.25, -3.5, 12.75), or a five-double structure
   encoded as `{NashiFive=ddddd}` with values (-7.25, -3.5, 12.75, 4.5, 8.25). The first-app
-  inventory oracle run terminated with `NSInvalidArgumentException` in both cases, reporting
-  that the requested 32-byte read differed from the encoded sizes of 24 and 40 bytes, respectively.
+  inventory oracle run ended the process in both cases. The encoded storage sizes are 24 and
+  40 bytes, respectively, and `MemoryLayout<CGRect>.size` is 32 bytes.
   Precondition: the encoded storage size equals `MemoryLayout<CGRect>.size`. The two calls
   were discarded after the oracle observed these terminations. The probes
   `nsvalue_cgrectvalue_smaller_storage` and `nsvalue_cgrectvalue_larger_storage` stop one step
