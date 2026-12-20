@@ -58,7 +58,8 @@ private func functionFields<T>(_ lhs: T, _ rhs: Any) -> [Int: Bool] {
 private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputComparison: Bool = false) -> Bool {
     guard type(of: lhs) == type(of: rhs) else { return false }
     if let lhs = lhs as? AnyKeyPath, let rhs = rhs as? AnyKeyPath { return lhs == rhs }
-    if firstInputComparison && lhs is any EnvironmentAssignment { return false }
+    if firstInputComparison, let assignment = lhs as? any EnvironmentAssignment,
+       assignment.requiresInitialRefresh { return false }
     if let lhs = lhs as? Color, let rhs = rhs as? Color {
         if let left = lhs.color, let right = rhs.color { return left.isEqual(right) }
         return lhs.color == nil && rhs.color == nil
@@ -187,6 +188,20 @@ private protocol OptionalEnvironmentValue {}
 extension Optional: OptionalEnvironmentValue {}
 private protocol EnvironmentMountProperty {}
 extension Environment: EnvironmentMountProperty {}
+
+private func containsEnvironmentFields<V>(_ value: V) -> Bool {
+    var contains = false
+    _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, path in
+        let field = value[keyPath: path]
+        if field is any EnvironmentMountProperty {
+            contains = true
+        } else if let dynamic = field as? any DynamicProperty, !(dynamic is any MountProperty) {
+            contains = containsEnvironmentFields(dynamic)
+        }
+        return !contains
+    }
+    return contains
+}
 
 internal protocol MountProperty {
     func sameInput(as other: Any) -> Bool
@@ -530,12 +545,15 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
     }
 }
 
-private protocol EnvironmentAssignment {}
+private protocol EnvironmentAssignment {
+    var requiresInitialRefresh: Bool { get }
+}
 
 internal nonisolated struct EnvironmentValueView<Content: View, Value>: View, LayoutView, EnvironmentAssignment {
     let content: Content
     let keyPath: WritableKeyPath<EnvironmentValues, Value>
     let value: Value
+    fileprivate var requiresInitialRefresh: Bool { containsEnvironmentFields(content) }
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var next = environment
@@ -849,20 +867,6 @@ extension GeometryReader: LayoutView {
             property.update()
             return property
         }
-    }
-
-    private func containsEnvironmentFields<V>(_ value: V) -> Bool {
-        var contains = false
-        _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, path in
-            let field = value[keyPath: path]
-            if field is any EnvironmentMountProperty {
-                contains = true
-            } else if let dynamic = field as? any DynamicProperty, !(dynamic is any MountProperty) {
-                contains = containsEnvironmentFields(dynamic)
-            }
-            return !contains
-        }
-        return contains
     }
 
     private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
