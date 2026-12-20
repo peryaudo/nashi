@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/yarrow_hill",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac4da053e2a1b5caaa0b9417cedc7b312b2cd0a3c7a2a3cefedfa55520072bb7"
+}

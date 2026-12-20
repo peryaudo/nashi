@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/iris_canyon",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da44b081953f009d2f7d3c95ea2b20ba6073d3ffb7baa22079cf140b89b6aa4a"
+}

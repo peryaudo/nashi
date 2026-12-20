@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/granite_ridge",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce3240d45d7e439e6075206407dc57088c791537ebbdf89a0c16a91c7121e5bb"
+}

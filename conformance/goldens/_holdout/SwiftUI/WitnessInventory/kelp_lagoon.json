@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/kelp_lagoon",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38f791afef41e01c82dcac79893bd7cfe0f724f4254eb8a63ceb56dd2d42a6e9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/teal_brook",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "311f86e8cf47fa57dc4ce2160b271d1d81e88d80d6ba12cefb11c6334f6770e1"
+}

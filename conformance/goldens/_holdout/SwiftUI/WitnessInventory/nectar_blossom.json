@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/nectar_blossom",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6528e109c4e6324882f67598192cd7b1af7f30090b9c549e98c1db247408705e"
+}

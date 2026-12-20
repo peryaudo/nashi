@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/reed_marsh",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72c33235802bdee2e92748581f5494cae951d0d8683500eaade3554ccf5c0bdf"
+}

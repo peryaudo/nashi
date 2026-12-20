@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/elm_valley",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5678988396b434e9c4be121953df81bfbbe4150af4ab17dab264dbc7ae2d76d"
+}

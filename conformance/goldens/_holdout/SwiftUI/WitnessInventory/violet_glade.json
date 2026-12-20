@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/violet_glade",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60871bfa37cfc3d3a7653e2cb8a8f318dba5cc8bcaf4b9b8ef2821e32c98d062"
+}

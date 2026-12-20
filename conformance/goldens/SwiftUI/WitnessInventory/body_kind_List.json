@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/body_kind_List",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "894ab5df14893bdb598d27cf2659d9449a5aaa199f3a060034c6727b78575196"
+}

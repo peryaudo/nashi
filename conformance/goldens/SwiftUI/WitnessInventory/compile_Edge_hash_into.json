@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_Edge_hash_into",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f9f6e0a44dce6ed7b07bb7f8bfac65ba812ff739b1f2fadbfc2c01c953814c"
+}

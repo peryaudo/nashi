@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/opal_pebble",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b329a6824adf1e23b7b641580aa3ca2619facff6b30fa5f4f0d38d26f05c078"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/willow_pond",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e04e8b3160921d94f40b74d26d2060a9c0663a086eca9db42daf0400136c309"
+}

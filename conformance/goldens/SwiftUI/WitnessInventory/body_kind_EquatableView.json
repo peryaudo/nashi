@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/body_kind_EquatableView",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7d91fdcdf46661cd3dcc8c1222d38a3cdcbd1dc0d89440686989e395be82e56"
+}

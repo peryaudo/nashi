@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_Path_description",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91bfa604d652820b175b10db4fb7d8d1e39ed4a9f5217f0f2bcc99ac7cb76cd1"
+}

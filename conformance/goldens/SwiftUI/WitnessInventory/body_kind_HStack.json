@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/body_kind_HStack",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e05565929f8fa952231f08f4945ff02911e4de089d8e6f62768615c11bf7895"
+}

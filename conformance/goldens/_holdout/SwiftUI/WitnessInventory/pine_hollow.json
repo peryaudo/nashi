@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/pine_hollow",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e15afaee59079776b3b33339533b1a5bdc76f646e1cf28f74dd285a40e5f0cd"
+}

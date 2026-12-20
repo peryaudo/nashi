@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/jade_river",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71598f0ddba1b69c1a0a1af78dd5b1cd3779345247c5eede142eacbad1cbed14"
+}

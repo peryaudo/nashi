@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/fern_ravine",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51a64648c24d0bd154cb440d4d7d4a64aa85ff71da57b948f9b291eddfece4e3"
+}

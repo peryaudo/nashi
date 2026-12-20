@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/hazel_meadow",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed5d7d25da6d218d093e0b78f896205781a4238fe7749b75edc5908a37170738"
+}

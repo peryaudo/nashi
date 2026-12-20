@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_RoundedRectangle_body",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cf44b64ee4809bc6e0528b0907eaed8d38769b425adcc53d50a4bbdb680dfe3"
+}

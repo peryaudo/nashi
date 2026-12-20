@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/birch_grove",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53b9eb2faae73e519421fec7cc78adb485a3f2a426745ffec362795b41de6745"
+}

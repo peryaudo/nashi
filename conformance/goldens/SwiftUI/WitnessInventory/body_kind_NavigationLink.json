@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/body_kind_NavigationLink",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20a6846c78ec14b9225cb63716e5b9b6fd6595133fb11d0d469dd0faf6f0f944"
+}

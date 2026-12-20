@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/maple_orchard",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "880f16c3be8ea85f5afec8f9f770515c217d950517b406c0ffa556cf9562cece"
+}

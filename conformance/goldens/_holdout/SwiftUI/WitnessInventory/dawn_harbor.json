@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/dawn_harbor",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fad8c10ab1c0e981cc253cc64269ade81d4e5f900404034440e815932434037"
+}

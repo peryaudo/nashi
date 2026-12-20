@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_RoundedRectangle_inset_by",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bd657291bf15dd143cb2a51396cbe14f4a7c6e966a89dbc48691cc7a7c9c21e"
+}

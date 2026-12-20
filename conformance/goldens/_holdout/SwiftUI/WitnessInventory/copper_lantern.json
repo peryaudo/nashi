@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/copper_lantern",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "550093e51032e182166bb3ec63f6daae9fc5cd855d3a89ec81f33f6d68fdddc9"
+}

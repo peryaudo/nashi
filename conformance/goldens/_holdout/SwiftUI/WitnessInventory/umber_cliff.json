@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/umber_cliff",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6e1dc665964ddbed900ee32e75dd85a3b4a35fe3116bf7a23d958ca40909b0c"
+}

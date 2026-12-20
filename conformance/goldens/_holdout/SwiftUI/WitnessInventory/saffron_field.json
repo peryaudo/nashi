@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/saffron_field",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86c619a7e227434be1df9a5f07cdfde39fce800f584ddca64656d5ce0c837d90"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/body_kind_RoundedRectangle",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d804b6a48793b7a0a133e3e4e94dcda07f6d524ba5d87152121ef5f28f8e48a7"
+}

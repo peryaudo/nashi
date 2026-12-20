@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_EnvironmentValues_description",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daf9257a048314c15f783dc1d7e9409f3fc32150dbc8cd5e160cd527f3c74bdc"
+}

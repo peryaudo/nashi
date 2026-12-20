@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/inset_kind_RoundedRectangle",
+  "records": [
+    {
+      "key": "sameType",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c652200795841c808791ab318fce43ccbfddbeb22135697af53895987b561e4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/linen_basket",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93a9ffeb3c4fbf5ced953d71b6275724e0f4c7e4e7ed826212b6e679113ee69f"
+}

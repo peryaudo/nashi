@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/amber_cedar",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d3faf98b46c23207af2ec370de03f6526a4ac696d1230629cabd2c7dee5145c"
+}

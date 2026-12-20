@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/quartz_cavern",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffc41f17a9117ff783672cc5da073ca7a5aa85c8dc5ebc1df624d1f20b39ec8e"
+}
