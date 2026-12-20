@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_init_CIImage_scale_orientation_legacy",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25fc040c0fc55dc5296012a25cb570a06abf18ce6ed641dabea63eef1417a889"
+}

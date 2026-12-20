@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_init_CGImage_legacy",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5360bb1790c06a54c95aea38232dd220d144e3ec4b08c8755ed43b60de9acf9e"
+}

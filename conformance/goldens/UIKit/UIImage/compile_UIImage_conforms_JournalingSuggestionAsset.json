@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_conforms_JournalingSuggestionAsset",
+  "records": [
+    {
+      "key": "moduleAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "673a9b1113747663fbd95404b47e70544a48a530606091bf2767abe5835c5131"
+}

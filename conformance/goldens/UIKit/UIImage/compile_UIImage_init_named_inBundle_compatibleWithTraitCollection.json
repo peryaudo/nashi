@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_init_named_inBundle_compatibleWithTraitCollection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "792818086fc7bf431e1f0d7446d969c834396516d32352a9c4b1f6d058b31b8b"
+}
