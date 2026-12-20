@@ -38,7 +38,10 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 
 The following public probes have goldens that record unavailable Liberation Sans
 files. The target can register these files, so a simulator bundle containing the
-fonts and a fresh oracle run are needed to compare the values.
+fonts as unregistered resources and a fresh oracle run are needed to compare the values.
+The oracle bundle function currently transports only the pinned BIZ faces. A harness
+item must add both Liberation Sans files as ordinary resources, without adding them
+to `UIAppFonts`, so explicit process registration can be observed.
 
 - `font_metrics_proportional`, `font_name_proportional`, `registration_results`
 - `line_pair_kerning`, `line_space_kerning`, `line_ligatures`
@@ -52,7 +55,9 @@ The first target run reported 78/125 PASS, 47 FAIL. The following 46
 behavior probes fail to compile because their cleanup calls
 `CTFontManagerUnregisterFontsForURL` under `#if os(iOS)`, which also
 selects the Nashi target. Unregistration is outside the declared API in
-this item. The probe setup needs a target-compatible cleanup strategy.
+this item. The probe setup now guards simulator-only cleanup with `canImport(Darwin)`;
+the Linux target retains its process registrations, as described in the spec memo.
+A fresh oracle and target judge run must verify the repair.
 
 - `break_below_glyph_width`, `break_exact_widths`, `break_forced`,
   `break_fractional`, `break_long_words`, `break_multiple_spaces`,
@@ -73,5 +78,8 @@ this item. The probe setup needs a target-compatible cleanup strategy.
   `suggested_frame_fit_proportional`
 
 The remaining probe, `scope_values`, is reported as a build failure with
-no compiler diagnostic placed in a probe. The declaration compile probes
-and other public probes were judged in the same run.
+no compiler diagnostic placed in a probe. An isolated rerun with explicit typed
+intermediates still aborted in SIL generation: `Non-trivial type with BitwiseCopyable
+conformance!?: CTFontManagerScope`. The original source and oracle golden are
+retained. The target implementation or toolchain must repair lowering of this type.
+The declaration compile probes and other public probes were judged in the same run.

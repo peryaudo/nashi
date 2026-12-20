@@ -24,7 +24,7 @@ func probe_CoreText_LineMeasure_break_long_words(_ r: Recorder) {
         }
     }
     defer {
-        #if os(iOS)
+        #if canImport(Darwin)
         for url in registered {
             _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
         }

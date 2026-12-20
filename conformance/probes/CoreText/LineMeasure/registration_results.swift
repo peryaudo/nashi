@@ -24,7 +24,7 @@ func probe_CoreText_LineMeasure_registration_results(_ r: Recorder) {
         }
     }
     defer {
-        #if os(iOS)
+        #if canImport(Darwin)
         for url in registered {
             _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
         }
@@ -41,7 +41,7 @@ func probe_CoreText_LineMeasure_registration_results(_ r: Recorder) {
         let success = CTFontManagerRegisterFontsForURL(url as CFURL, .process, &error)
         r.record(key, [success, error != nil])
         if let error { _ = error.takeRetainedValue() }
-        #if os(iOS)
+        #if canImport(Darwin)
         if success { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
         #endif
     }

@@ -268,7 +268,7 @@ cannot locate a font, the probe records its unavailability instead of measuring 
 measurements and first registration therefore depend on the oracle having access to the files (U1, U4,
 U10–U12, U25, U28, U33). The oracle must settle this before those measurements can be used.
 
-On the simulator, a successful explicit process registration is undone at the end of a probe using
+On the simulator (`canImport(Darwin)`), a successful explicit process registration is undone at the end of a probe using
 `CTFontManagerUnregisterFontsForURL` (https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)).
 A registration that was already present is left in place. On the target, per-probe registration establishes
 the test-font state described above, pending the separate unregistration API in the gaps file. The registration
@@ -324,6 +324,25 @@ kerning, paragraph wrapping and leading questions remain open.
 ## Remaining observation needs
 
 The proportional-file lookup needs an oracle bundle path so the probes record
-actual Liberation Sans values rather than availability. The unsigned scope
-raw-value initializer round-trips the sampled unknown values. Nonidentity
-matrices, nonfinite/negative dimensions and font sizes remain unobserved.
+actual Liberation Sans values rather than availability. The oracle host's `bundle`
+function copies only the two pinned BIZ faces to the simulator app and registers them
+via `UIAppFonts`. Its Swift source staging does not transport arbitrary files as app
+resources. A harness item must copy `conformance/fonts/LiberationSans-Regular.ttf`
+and `conformance/fonts/LiberationSans-Bold.ttf` into the signed app as ordinary,
+unregistered resources, leaving `UIAppFonts` limited to BIZ. The existing bundle
+lookup will then find them, and the registration probe can observe first registration.
+Both files already exist with their OFL notice. This repair needs a harness change
+because the area probes cannot alter app bundling. Embedding repeated copies of the
+font files in Swift sources would bypass the test-font resource mechanism and increase
+compile cost. Until the bundle change, the proportional goldens remain availability
+observations and do not settle the proportional measurement questions.
+
+The unsigned scope raw-value initializer round-trips the sampled unknown values.
+The isolated target build log for `scope_values` identifies a compiler assertion during
+SIL generation: `Non-trivial type with BitwiseCopyable conformance!?: CTFontManagerScope`.
+Explicit typed intermediate values did not avoid the assertion during a fresh isolated
+judge invocation. The probe's original expressions are retained because the failure
+is in lowering the type and there is already an oracle golden for those expressions.
+The target's implementation or toolchain must resolve the lowering failure before
+this probe can be compared.
+Nonidentity matrices, nonfinite/negative dimensions and font sizes remain unobserved.

@@ -24,7 +24,7 @@ func probe_CoreText_LineMeasure_break_multiple_spaces(_ r: Recorder) {
         }
     }
     defer {
-        #if os(iOS)
+        #if canImport(Darwin)
         for url in registered {
             _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
         }
