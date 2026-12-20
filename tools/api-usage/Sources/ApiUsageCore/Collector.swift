@@ -21,6 +21,7 @@ struct FileFacts {
     var declaredMembers: Set<String> = []
     var inheritedTypes: [String: Set<String>] = [:]
     var typeAttributes: [String: Set<String>] = [:]
+    var propertyTypes: [String: Set<String>] = [:]
     var objcAttributes = 0
     var objcMembersAttributes = 0
     var selectors = 0
@@ -331,8 +332,12 @@ private final class Collector: SyntaxVisitor {
                 @unknown default: break
                 }
             }
+            if let conditional = scope.as(IfExprSyntax.self), node.position >= conditional.body.position,
+               node.endPosition <= conditional.body.endPosition, conditionRoot(name, in: conditional.conditions).matched { return true }
             if let statements = scope.as(CodeBlockItemListSyntax.self) {
                 for statement in statements {
+                    if statement.endPosition <= node.position, let guardStmt = statement.item.as(GuardStmtSyntax.self),
+                       conditionRoot(name, in: guardStmt.conditions).matched { return true }
                     if case .decl(let declaration) = statement.item {
                         if let function = declaration.as(FunctionDeclSyntax.self), identifier(function.name) == name {
                             return true
@@ -363,16 +368,42 @@ private final class Collector: SyntaxVisitor {
         return nil
     }
 
+    private func expressionOrigin(_ expression: ExprSyntax) -> String? {
+        if let cast = expression.as(AsExprSyntax.self) { return annotationRoot(cast.type) }
+        if let sequence = expression.as(SequenceExprSyntax.self),
+           let type = sequence.elements.last?.as(TypeExprSyntax.self),
+           sequence.elements.dropLast().last?.is(UnresolvedAsExprSyntax.self) == true {
+            return annotationRoot(type.type)
+        }
+        if let call = expression.as(FunctionCallExprSyntax.self), let type = typePath(call.calledExpression) {
+            return type + ".."
+        }
+        let callee = expression.as(FunctionCallExprSyntax.self)?.calledExpression ?? expression
+        if callee.is(MemberAccessExprSyntax.self) || expression.is(FunctionCallExprSyntax.self) {
+            return staticExpressionRoot(callee).map { $0 + "." }
+        }
+        return nil
+    }
+
+    private func conditionRoot(_ name: String, in conditions: ConditionElementListSyntax, before position: AbsolutePosition? = nil) -> (matched: Bool, root: String?) {
+        for condition in conditions where position.map({ condition.endPosition <= $0 }) ?? true {
+            if let binding = condition.condition.as(OptionalBindingConditionSyntax.self),
+               binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name {
+                let type = binding.typeAnnotation.flatMap { annotationRoot($0.type) }
+                let origin = binding.initializer.flatMap { initializer in
+                    if let call = initializer.value.as(FunctionCallExprSyntax.self), let type = typePath(call.calledExpression) { return type }
+                    return expressionOrigin(initializer.value)
+                }
+                return (true, type ?? origin)
+            }
+        }
+        return (false, nil)
+    }
+
     private func bindingRoot(_ name: String, in variable: VariableDeclSyntax) -> (matched: Bool, root: String?) {
         for binding in variable.bindings where binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name {
             if let type = binding.typeAnnotation?.type { return (true, annotationRoot(type)) }
-            if let value = binding.initializer?.value {
-                let expression = value.as(FunctionCallExprSyntax.self)?.calledExpression ?? value
-                if expression.is(MemberAccessExprSyntax.self) || value.is(FunctionCallExprSyntax.self) {
-                    return (true, staticExpressionRoot(expression))
-                }
-            }
-            return (true, nil)
+            return (true, binding.initializer.flatMap { expressionOrigin($0.value) })
         }
         return (false, nil)
     }
@@ -392,7 +423,26 @@ private final class Collector: SyntaxVisitor {
                         let result = bindingRoot(name, in: variable)
                         if result.matched { return result.root }
                     }
+                    if let guardStmt = statement.item.as(GuardStmtSyntax.self) {
+                        let result = conditionRoot(name, in: guardStmt.conditions)
+                        if result.matched { return result.root }
+                    }
                 }
+            }
+            if let guardStmt = scope.as(GuardStmtSyntax.self),
+               node.position >= guardStmt.conditions.position && node.endPosition <= guardStmt.conditions.endPosition {
+                let result = conditionRoot(name, in: guardStmt.conditions, before: node.position)
+                if result.matched { return result.root }
+            }
+            if let conditional = scope.as(IfExprSyntax.self),
+               node.position >= conditional.conditions.position && node.endPosition <= conditional.conditions.endPosition {
+                let result = conditionRoot(name, in: conditional.conditions, before: node.position)
+                if result.matched { return result.root }
+            }
+            if let conditional = scope.as(IfExprSyntax.self),
+               node.position >= conditional.body.position && node.endPosition <= conditional.body.endPosition {
+                let result = conditionRoot(name, in: conditional.conditions)
+                if result.matched { return result.root }
             }
             if let members = scope.as(MemberBlockSyntax.self) {
                 for member in members.members {
@@ -429,16 +479,29 @@ private final class Collector: SyntaxVisitor {
             if identifier(reference.baseName) != nil, !isBoundValue(name, at: reference) { return name }
             return nil
         }
-        if let call = expression.as(FunctionCallExprSyntax.self) { return staticExpressionRoot(call.calledExpression) }
+        if let tuple = expression.as(TupleExprSyntax.self), tuple.elements.count == 1,
+           let element = tuple.elements.first, element.label == nil {
+            return receiverRoot(element.expression, allowMember: allowMember)
+        }
+        if expression.is(AsExprSyntax.self) || expression.is(SequenceExprSyntax.self) || expression.is(FunctionCallExprSyntax.self) {
+            return expressionOrigin(expression)
+        }
         if allowMember, let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
-            return receiverRoot(base, allowMember: false)
+            let property = member.declName.baseName.text
+            if base.as(DeclReferenceExprSyntax.self)?.baseName.text == "self" {
+                return valueRoot(property, at: member) ?? property
+            }
+            if let owner = receiverRoot(base, allowMember: false), isCapitalized(owner) {
+                return owner.hasSuffix("..") ? String(owner.dropLast()) : owner.hasSuffix(".") ? owner : owner + "." + property + "."
+            }
+            if let owner = receiverRoot(base, allowMember: false) { return owner + "." }
         }
         if let optional = expression.as(OptionalChainingExprSyntax.self) { return receiverRoot(optional.expression, allowMember: allowMember) }
         return nil
     }
 
     private func deepReceiverRoot(_ expression: ExprSyntax) -> String? {
-        if let root = receiverRoot(expression), isCapitalized(root) { return root }
+        if let root = receiverRoot(expression), isCapitalized(root) { return root.split(separator: ".").joined(separator: ".") }
         if let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
             return deepReceiverRoot(base)
         }
@@ -477,6 +540,14 @@ private final class Collector: SyntaxVisitor {
            let type = binding.typeAnnotation?.type { return annotationRoot(type) }
         var ancestor = node.parent
         while let scope = ancestor {
+            if let sequence = scope.as(SequenceExprSyntax.self) {
+                let elements = Array(sequence.elements)
+                if elements.count == 3, elements[1].is(AssignmentExprSyntax.self),
+                   let left = elements[0].as(MemberAccessExprSyntax.self), let base = left.base,
+                   let receiver = receiverRoot(base) {
+                    return receiver.hasSuffix(".") ? receiver : receiver + "."
+                }
+            }
             if let argument = scope.as(LabeledExprSyntax.self) {
                 return callbackArgumentRoot(argument)
             }
@@ -598,6 +669,10 @@ private final class Collector: SyntaxVisitor {
             for binding in node.bindings {
                 if let name = binding.pattern.as(IdentifierPatternSyntax.self).flatMap({ identifier($0.identifier) }) {
                     recordDeclaredMember(name)
+                    if extendedReferences, let type = bindingRoot(name, in: node).root {
+                        let owner = enclosingTypes.flatMap { $0 }.joined(separator: ".")
+                        if !owner.isEmpty { facts.propertyTypes[owner + "." + name, default: []].insert(type) }
+                    }
                 }
             }
         }
@@ -686,7 +761,17 @@ private final class Collector: SyntaxVisitor {
             }
         } else if extendedReferences, let name = identifier(node.baseName) {
             if let call = call(of: node) {
-                record(member: name + labels(call))
+                var ancestor = node.parent
+                var extensionType: String?
+                while let scope = ancestor {
+                    if let ext = scope.as(ExtensionDeclSyntax.self) {
+                        extensionType = typePath(ext.extendedType)
+                        break
+                    }
+                    if scope.is(ClassDeclSyntax.self) || scope.is(StructDeclSyntax.self) || scope.is(ActorDeclSyntax.self) || scope.is(EnumDeclSyntax.self) { break }
+                    ancestor = scope.parent
+                }
+                record(member: (extensionType.map { $0 + ".." } ?? "") + name + labels(call))
             } else if let access = node.parent?.as(MemberAccessExprSyntax.self), access.base?.id == node.id {
                 record(member: name)
             }

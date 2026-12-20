@@ -55,7 +55,7 @@ final class ApiUsageCollectorTests: XCTestCase {
         let source = """
             import Kit
             struct Custom: FrameworkView {
-                var body: some FrameworkView { Custom().decorate() }
+                var body: some FrameworkView { let custom: Custom = Custom(); custom.decorate() }
             }
             extension Status {
                 func check() { switch self { case .ready: break; default: break } }
@@ -78,17 +78,59 @@ final class ApiUsageCollectorTests: XCTestCase {
         Scan.resolve([facts], into: &result)
         XCTAssertEqual(result.members["FrameworkView..decorate()"], 1)
         XCTAssertEqual(result.members["Status..ready"], 1)
-        XCTAssertEqual(result.members["Queue..schedule()"], 1)
+        XCTAssertEqual(result.members["Queue.main...schedule()"], 1)
         XCTAssertEqual(result.members[".schedule()"], 1)
-        XCTAssertEqual(result.members["Widget..render()"], 1)
-        XCTAssertEqual(result.members["Configuration..configure()"], 1)
-        XCTAssertEqual(result.members["Factory..activate()"], 1)
+        XCTAssertEqual(result.members["Widget....render()"], 1)
+        XCTAssertEqual(result.members["Configuration...configure()"], 1)
+        XCTAssertEqual(result.members["Factory...activate()"], 1)
         XCTAssertEqual(result.members["generatedValue"], 1)
         XCTAssertNil(result.members["queue"])
         XCTAssertEqual(result.members["Options..banner"], 1)
         XCTAssertEqual(result.members["Options..sound"], 1)
-        XCTAssertEqual(result.members["Queue...map()"], 1)
+        XCTAssertEqual(result.members["Queue.main...map()"], 1)
         XCTAssertNil(result.members["Queue..map()"])
+    }
+
+    func testSourceReceiversUseCastsBindingsAndCrossBlockProperties() throws {
+        let declarations = """
+            protocol Repository { var session: Connection { get } }
+            struct Worker { func visit() {} }
+            struct Screen: FrameworkView {
+                let worker: Worker
+                @State var flag: Bool
+            }
+            """
+        let uses = """
+            extension Repository {
+                func run(response: Any) {
+                    session.send()
+                    session.result.convert()
+                    (response as? Response)?.status
+                    (response as! Response).status
+                    (response as Response).status
+                    guard let components = Components(), components.host != nil else { return }
+                    components.host
+                    if let other = Components(), other.host != nil { other.host }
+                }
+            }
+            extension Screen {
+                func run() { self.worker.visit(); self.flag.toggle(); self._flag = State(wrappedValue: true) }
+            }
+            extension FrameworkCenter { func run() { publisher(for: 1) } }
+            """
+        let files = try [declarations, uses].map { try XCTUnwrap(FileFacts.collect(source: $0, extendedReferences: true)) }
+        var result = AppTally(name: "app", commit: Tree.commit(0))
+        Scan.resolve(files, into: &result)
+        XCTAssertEqual(result.members["Connection..send()"], 1)
+        XCTAssertEqual(result.members["Response..status"], 3)
+        XCTAssertEqual(result.members["Components..host"], 4)
+        XCTAssertEqual(result.members["Connection...convert()"], 1)
+        XCTAssertEqual(result.members[".visit()"], 1)
+        XCTAssertEqual(result.members["Bool..toggle()"], 1)
+        XCTAssertEqual(result.members["._flag"], 1)
+        XCTAssertEqual(result.members["FrameworkCenter..publisher(for:)"], 1)
+        XCTAssertNil(result.members["FrameworkView..visit()"])
+        XCTAssertNil(result.members["FrameworkView.._flag"])
     }
 
     func testImportsAreCountedByTheirModule() throws {

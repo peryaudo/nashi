@@ -189,12 +189,17 @@ and fails if there are no Swift files or if sources cannot be tallied. It retain
 per-file imports and adds qualified member and free function declaration spellings to
 `declaredMembers` for the first-app report. In this source-only mode, a member key
 `Root..member(labels:)` retains a written receiver root separately from an ordinary
-static path `Root.member(labels:)`. The root comes from a constructor, lexical type
-annotation, explicit receiver chain, or an implicit member's written type context.
+static path `Root.member(labels:)`. The root comes from a lexical type annotation, cast, conditional binding,
+app property declaration, extension type, or an implicit member's written type context.
 An app type with a single written external base or conformance can contribute that
-base as a receiver root. `Root...member(labels:)` retains a longer property chain
-root, which contributes module evidence only with a matching oracle witness. This
-is source evidence for module attribution; intermediate
+base as a receiver root. `Root...member(labels:)` retains an intermediate result origin, which contributes
+module evidence only with a matching inventory entry, oracle witness, or exact
+documented same-type property result. `Root....member(labels:)` retains a
+constructor origin. For an already inventoried type, member evidence is required
+before assigning it to the module, since an initializer may be failable. A type
+with an explicit module qualifier or an oracle ownership witness can still supply
+a constructor candidate.
+This is source evidence for module attribution; intermediate
 calls may return a different type. The report retains the root in the candidate column. Unbound bare value receivers
 are also recorded, and appear in the framework report when an inventory match or
 compile witness supplies ownership evidence. A key `@Attribute.property` or

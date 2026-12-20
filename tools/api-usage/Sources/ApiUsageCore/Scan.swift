@@ -240,17 +240,24 @@ public enum Scan {
         var nested: [String: Set<String>] = [:]
         var inherited: [String: Set<String>] = [:]
         var attributes: [String: Set<String>] = [:]
+        var propertyTypes: [String: Set<String>] = [:]
         var declaredMemberStems: Set<String> = []
         for file in scope ?? files {
             topLevel.formUnion(file.topLevelTypes)
             nested.merge(file.nestedTypes) { $0.union($1) }
             inherited.merge(file.inheritedTypes) { $0.union($1) }
             attributes.merge(file.typeAttributes) { $0.union($1) }
+            propertyTypes.merge(file.propertyTypes) { $0.union($1) }
             declaredMemberStems.formUnion(file.declaredMembers.map { String($0.prefix { $0 != "(" }) })
         }
         func declares(_ owner: String, member: String) -> Bool {
             let stem = owner + "." + member
             return declaredMemberStems.contains(stem) || declaredMemberStems.contains { $0.hasSuffix("." + stem) }
+        }
+        func propertyType(_ owner: String, member: String) -> String? {
+            let key = owner + "." + member
+            let types = propertyTypes[key] ?? Set(propertyTypes.filter { $0.key.hasSuffix("." + key) }.values.flatMap { $0 })
+            return types.count == 1 ? types.first : nil
         }
         func isOwn(_ reference: ScopedName) -> Bool {
             let root = String(reference.name.prefix { $0 != "." })
@@ -267,7 +274,30 @@ public enum Scan {
             for (reference, count) in file.typeReferences where !isOwn(reference) {
                 tally.types[reference.name, default: 0] += count
             }
-            for (reference, count) in file.memberReferences {
+            for (original, count) in file.memberReferences {
+                var reference = original
+                if let separator = reference.name.range(of: "..") {
+                    let owner = String(reference.name[..<separator.lowerBound])
+                    var tail = reference.name[separator.upperBound...]
+                    let rootType: String?
+                    let bare = owner.first?.isLowercase == true && !owner.contains(".")
+                    if bare {
+                        let types = Set(reference.enclosing.compactMap { propertyType($0, member: owner) })
+                        rootType = types.count == 1 ? types.first : nil
+                    } else if tail.hasPrefix("."), let dot = owner.lastIndex(of: ".") {
+                        rootType = propertyType(String(owner[..<dot]), member: String(owner[owner.index(after: dot)...]))
+                    } else {
+                        rootType = nil
+                    }
+                    if let rootType {
+                        if bare && tail.hasPrefix(".") {
+                            reference.name = rootType.split(separator: ".").joined(separator: ".") + "..." + tail.drop(while: { $0 == "." })
+                        } else {
+                            tail = tail.drop(while: { $0 == "." })
+                            reference.name = rootType + ".." + tail
+                        }
+                    }
+                }
                 let bareRoot = reference.name.components(separatedBy: "..").first ?? reference.name
                 if bareRoot.first?.isLowercase == true, !bareRoot.contains("."), !bareRoot.contains("(") {
                     let suffix = String(reference.name.dropFirst(bareRoot.count))
@@ -276,7 +306,7 @@ public enum Scan {
                     if !ownProperty, attached.count == 1, let attribute = attached.first {
                         tally.members["@" + attribute + "." + bareRoot + suffix, default: 0] += count
                     } else if suffix.hasPrefix("..") {
-                        tally.members[String(suffix.dropFirst()), default: 0] += count
+                        tally.members["." + suffix.drop(while: { $0 == "." }), default: 0] += count
                     } else if !ownProperty {
                         tally.members[reference.name, default: 0] += count
                     }
@@ -284,10 +314,14 @@ public enum Scan {
                     let owner = String(reference.name[..<separator.lowerBound])
                     let bases = inherited[owner, default: []].subtracting(topLevel)
                     let tail = reference.name[separator.upperBound...]
-                    let member = String(tail.prefix { $0 != "(" })
-                    let prefix = !tail.hasPrefix(".") && bases.count == 1 && !declares(owner, member: member)
-                        ? bases.first! + "." : ""
-                    tally.members[prefix + "." + (tail.hasPrefix(".") ? tail.dropFirst() : tail), default: 0] += count
+                    let memberTail = tail.drop(while: { $0 == "." })
+                    let member = String(memberTail.prefix { $0 != "(" })
+                    let constructor = tail.hasPrefix("..")
+                    let appMember = declares(owner, member: member) || bases.contains { declares($0, member: member) }
+                        || (member.hasPrefix("_") && declares(owner, member: String(member.dropFirst())))
+                    let prefix = (!tail.hasPrefix(".") || constructor) && bases.count == 1 && !appMember
+                        ? bases.first! + (constructor ? "..." : ".") : ""
+                    tally.members[prefix + "." + memberTail, default: 0] += count
                 } else if reference.name.hasPrefix(".") || !isOwn(reference) {
                     tally.members[reference.name, default: 0] += count
                 }

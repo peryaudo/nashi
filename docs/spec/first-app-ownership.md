@@ -90,10 +90,17 @@ can help distinguish a same-spelled app member when a matching module witness ex
 ## Source receiver evidence
 
 The source-only collector retains roots from explicit type annotations, constructor
-expressions, member chains, and typed implicit-member contexts. The report uses a
+expressions, casts, conditional bindings, declared app properties across member
+blocks, extensions, and typed implicit-member contexts. The report uses a
 unique known module for that root as a source-derived ownership candidate, preserving
-the written receiver root in the report. A root does not establish the exact
-intermediate result type, declaring extension, or overload. Public compile witnesses
+the written receiver root in the report. An unresolved intermediate origin requires a matching public member witness or
+inventory evidence before entering module counts. A documented same-type property
+result can establish a receiver root. An inventoried constructor without member
+evidence remains unresolved, since its result may be optional. A constructor of
+an uninventoried type with a qualified module or an oracle type witness supplies
+a provisional source candidate. App member name
+ambiguity is retained where the existing evidence does not identify a framework
+member. A root does not establish the exact declaring extension or overload. Public compile witnesses
 and declarations remain separate evidence for compile and target declaration status.
 
 ## Not probed
@@ -105,6 +112,16 @@ an arbitrary member of that type. The report retains those rows with no entry fo
 compile probe. Additional missing inventory names remain in Unresolved until their
 public declarations or qualified witnesses supply ownership evidence. An app-defined
 nested type such as `EnvironmentValues.Diff` is excluded from the framework inventory.
+
+The source uses `DispatchQueue.main.asyncAfter` with a `DispatchTime` deadline
+and either a trailing closure or an explicit `execute` argument. It also uses
+`Color.clear.preference(key:value:)` and `UNUserNotificationCenter.current().delegate`.
+The existing witnesses of the intermediate `main`, `clear`, and `current` references
+do not establish their result types or these subsequent members. Independent compile
+witnesses for the written calls and the delegate property would settle the ownership
+candidates without inferring the type of an intermediate expression. The source cast
+to `NSValue` establishes the receiver of `cgRectValue`; its declaring module and target
+compile availability still need a qualified witness, including which import is required.
 
 ## Target observations
 

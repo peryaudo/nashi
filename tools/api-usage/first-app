@@ -299,9 +299,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
         receiver, separator, member = written.partition("..")
-        deep = member.startswith(".")
-        if deep:
-            member = member[1:]
+        constructor = member.startswith("..")
+        deep = member.startswith(".") and not constructor
+        if constructor or deep:
+            member = member.lstrip(".")
         generated_owner = None
         if written.startswith("@"):
             property_name = receiver[1:]
@@ -316,6 +317,27 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 receiver, separator = "", ""
             else:
                 continue
+        documented_result = None
+        if deep and not generated_owner:
+            # Recognize an exact documented same-type property signature. This
+            # is a comparison of inventory metadata, not Swift source parsing.
+            for module, (_, entries, _, _) in indices.items():
+                path = receiver.removeprefix(module + ".")
+                owner, dot, property_name = path.rpartition(".")
+                if not dot:
+                    continue
+                signatures = {f"{prefix}var {spelling}: {owner} {{ get }}"
+                              for prefix in ("", "class ", "static ")
+                              for spelling in (property_name, f"`{property_name}`")}
+                if any(entry["kind"] == "property" and entry["declaration"] in signatures
+                       for entry in entries.get(path, ())):
+                    if documented_result is not None:
+                        documented_result = None
+                        break
+                    documented_result = module, owner, path
+            if documented_result:
+                module, owner, path = documented_result
+                receiver, deep = module + "." + owner, False
         name = "." + member if member else receiver
         stem, labels = usage["call_parts"](name)
         own_stems = [stem] if "." in stem else [stem, "." + stem]
@@ -349,7 +371,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 direct_witness = oracle_probes.get((module, receiver_member), ())
                 if direct_witness:
                     exact = direct_witness
-                elif labels is None and not deep:
+                elif labels is None and not deep and not generated_owner:
                     exact = tuple(entry for entry in exact if entry["symbol"] == receiver_member)
                 direct_matches = entries.get(receiver_member, []) or usage["match_member_call"](receiver_member, functions, methods)
                 if direct_matches or receiver_member in declarations[module]:
@@ -358,7 +380,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 # The mapping is an explicit witness for the written call, including re-exported names.
                 witnesses[module] = exact
             matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
-            if name.startswith(".") and not matches and qualified not in declarations[module] and module in scope:
+            if name.startswith(".") and not matches and qualified not in declarations[module] and (module in scope or module in owners):
                 member_stem, member_labels = usage["call_parts"](name[1:])
                 suffix_matches = suffixes[module].get(member_stem, ())
                 matches = [entry for documented, entry in suffix_matches if member_labels == documented]
@@ -371,7 +393,16 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         # since another module may re-export an equally named declaration.
         if generated_owner:
             owners = {generated_owner: "attached attribute property witness"}
-        if deep and not any(module in witnesses for module in ({explicit_module} if explicit_module else owners)):
+        receiver_modules = {explicit_module} if explicit_module else set(owners)
+        supported_modules = set(witnesses) | {module for module, qualified, matches in candidates
+                                                     if matches or qualified in declarations[module]}
+        # A constructor of an as-yet uninventoried type is a public type
+        # candidate. Inventoried types and unknown intermediate result types
+        # require member evidence before affecting module counts.
+        constructor_candidates = {module for module in receiver_modules
+                                  if (module == explicit_module or (module, receiver.removeprefix(module + ".").partition(".")[0]) in oracle_probes)
+                                  and receiver.removeprefix(module + ".").partition(".")[0] not in indices[module][0]}
+        if (deep or constructor) and not (receiver_modules & supported_modules or constructor and constructor_candidates):
             separator = ""
             explicit_module = None
             owners = {}
@@ -388,7 +419,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             owners = {explicit_module: "explicit module qualifier"}
             if separator and not candidates:
                 candidates = [(explicit_module, name, [])]
-        if receiver_evidence and app_match:
+        if receiver_evidence and app_match and any(module in supported_modules for module in owners):
             # A same-spelled app member on another type is no ambiguity for a
             # written receiver unless the app extends that receiver itself.
             receiver_names = {receiver + stem, receiver.removeprefix((explicit_module or "") + ".") + stem}
@@ -474,8 +505,11 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                       "some" if found or target_passed else
                       "unknown" if passed and not has_target_witness else "no")
             detail = ", ".join(sorted(names))
-            if separator:
-                detail += f" ({'long receiver chain root' if deep else 'written receiver root'}: {receiver})"
+            if documented_result:
+                detail += f" (documented receiver result: {documented_result[2]})"
+            elif separator:
+                description = "constructor origin" if constructor else "long receiver chain root" if deep else "written receiver root"
+                detail += f" ({description}: {receiver})"
             if exact:
                 detail += " (oracle compiles: " + ", ".join(entry["probe"] for entry in exact) + ")"
                 if name.startswith("."):
@@ -510,7 +544,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                   "explicit module qualifiers, receiver type ownership, or `docs/first-app-ownership.json`.",
                   "`docs/first-app-compile-probes.json` links spellings to current oracle compile goldens.",
                   "Oracle receiver candidates demonstrate public calls on the recorded receiver and argument shape.",
-                  "Written receiver roots supply source-derived ownership candidates and may precede a type-changing member.",
+                  "Written receiver roots supply source-derived ownership candidates. Unknown intermediate result types require member evidence.",
                   "The Linux compile verdict remains independent of the oracle observation.",
                   "Documented aliases with equal type identity are counted with their underlying type for unqualified references.",
                   "Planned ownership is provisional project scope awaiting official documentation review.",
