@@ -1,0 +1,353 @@
+{
+  "probe": "SwiftUI/Updates/unchanged_concrete_result",
+  "records": [
+    {
+      "key": "constructedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "constructedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "loadedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "loadedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLayoutCounts",
+      "kind": "value",
+      "value": {
+        "reader": 1,
+        "resolved": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "firstLayoutLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1"]
+    },
+    {
+      "key": "firstLayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:0": [0.0, 62.0, 402.0, 385.0],
+        "resolved:0:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "firstLayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "reader": 1,
+        "resolved": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1", "controller appeared"]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:0": [0.0, 62.0, 402.0, 385.0],
+        "resolved:0:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "initialDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0WrittenCounts",
+      "kind": "value",
+      "value": {
+        "reader": 1,
+        "resolved": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "step0WrittenLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1", "controller appeared"]
+    },
+    {
+      "key": "step0WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:0": [0.0, 62.0, 402.0, 385.0],
+        "resolved:0:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step0WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0LayoutCounts",
+      "kind": "value",
+      "value": {
+        "reader": 1,
+        "resolved": 1,
+        "root": 2
+      }
+    },
+    {
+      "key": "step0LayoutLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1", "controller appeared", "root:4", "resolve:0:4"]
+    },
+    {
+      "key": "step0LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:0": [0.0, 62.0, 402.0, 385.0],
+        "resolved:0:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step0LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0SettledCounts",
+      "kind": "value",
+      "value": {
+        "reader": 1,
+        "resolved": 1,
+        "root": 2
+      }
+    },
+    {
+      "key": "step0SettledLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1", "controller appeared", "root:4", "resolve:0:4"]
+    },
+    {
+      "key": "step0SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:0": [0.0, 62.0, 402.0, 385.0],
+        "resolved:0:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step0SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1WrittenCounts",
+      "kind": "value",
+      "value": {
+        "reader": 1,
+        "resolved": 1,
+        "root": 2
+      }
+    },
+    {
+      "key": "step1WrittenLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1", "controller appeared", "root:4", "resolve:0:4"]
+    },
+    {
+      "key": "step1WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:0": [0.0, 62.0, 402.0, 385.0],
+        "resolved:0:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step1WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1LayoutCounts",
+      "kind": "value",
+      "value": {
+        "reader": 2,
+        "resolved": 2,
+        "root": 3
+      }
+    },
+    {
+      "key": "step1LayoutLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1", "controller appeared", "root:4", "resolve:0:4", "root:4", "resolve:7:4", "resolved:1", "reader:1", "preference:reader:1,resolved:1:0"]
+    },
+    {
+      "key": "step1LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:1": [0.0, 62.0, 402.0, 385.0],
+        "resolved:1:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step1LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1SettledCounts",
+      "kind": "value",
+      "value": {
+        "reader": 2,
+        "resolved": 2,
+        "root": 3
+      }
+    },
+    {
+      "key": "step1SettledLog",
+      "kind": "value",
+      "value": ["root:1", "resolve:0:1", "resolved:0", "reader:0", "preference:reader:0,resolved:0:0", "resolve:0:1", "controller appeared", "root:4", "resolve:0:4", "root:4", "resolve:7:4", "resolved:1", "reader:1", "preference:reader:1,resolved:1:0"]
+    },
+    {
+      "key": "step1SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "reader:1": [0.0, 62.0, 402.0, 385.0],
+        "resolved:1:0": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step1SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00a4d9df703359553f6faed098d217baeb23671bb21082b6b1307b1e50e70cc5"
+}
