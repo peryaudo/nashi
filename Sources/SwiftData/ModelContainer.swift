@@ -117,6 +117,7 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
 
 public class ModelContainer: Equatable, @unchecked Sendable {
     internal let storeID = UUID().uuidString
+    internal var nextIdentifier: UInt64 = 0
     internal let lock = NSRecursiveLock()
     internal var records: [MemoryRecord] = []
 

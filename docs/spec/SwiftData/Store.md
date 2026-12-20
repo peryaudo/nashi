@@ -279,9 +279,6 @@ only type-check them, within closures that are never called.
 
 ## Not probed
 
-- Excluding pending changes for a pending deletion: record whether the fetched
-  instance is identical to the deleted original, its context, and whether the
-  original remains deleted and listed afterward.
 - Negative fetchLimit and fetchOffset with pending changes, and with fetchCount:
   observe each separately on a bounded data set, including the error domain and
   code if the request throws.
@@ -447,36 +444,73 @@ The oracle answered these questions as follows.
   NSSQLiteErrorDomain and code 20 for a fetch of three saved rows with limit 2
   and offset -1.
 
-## Store interactions awaiting additional oracle observations
+## Review follow-up observations
 
-The following public cases distinguish the remaining interaction choices
-raised during implementation review.
+- U9: `relationship_initializer_many` records no inverse links before
+  insertion when the to-many property is assigned through an initializer.
+  Insertion establishes both links and attaches the graph. In contrast,
+  `relationship_initializer_one` records the inverse immediately when the
+  child's initializer assigns its to-one parent. The model expansion finishes
+  the initial to-one links after successful initialization and completes
+  deferred to-many links on insertion.
+- U8: `unique_replace_related` records the existing parent surviving with
+  both the old and incoming members, not replacement of the array. Both
+  children point to the survivor, including from a second context. The
+  incoming parent retains its own held member array.
+  `unique_two_attribute_collision` records that the second existing row
+  survives, retaining its two unique values with the incoming label.
+  The implementation stages final changed snapshots before checking
+  collisions, preventing an old unique value of a simultaneously modified row
+  from causing a collision. Which row wins for different ordering of the
+  unique declarations and insertions remains unprobed.
+- U13: `context_disjoint_changes` records that the last save writes its
+  stale snapshot, overwriting the first context's change to a different
+  property. Both held objects retain their respective values. This
+  contradicts the proposed field-wise merge. `context_update_deleted`
+  records successful saving without resurrecting the deleted record. The
+  stale instance remains attached, with isDeleted and context.hasChanges false.
+- U5: `schema_missing_model_setup` records that the excluded type is absent
+  from the schema, and its instance is detached. `schema_missing_model_insert`
+  and `schema_missing_model_save` record that inserting a model absent from
+  the container schema does nothing, and save succeeds without pending work. `schema_included_model_save` confirms
+  that the same type is saved when included.
+- U14: `identifier_order` records lexical comparison of factory-created
+  identifiers for numeric primary keys 2 and 10, and lexical ordering of
+  the entity and store names in the observed comparisons. Recreating the
+  same factory identifier compares equal. `identifier_saved_order` records
+  that two separately saved rows compare in save order and the same saved
+  record fetched from a second context compares equal. The implementation
+  assigns a monotonically increasing per-container order at save. Comparison
+  of temporary identifiers and identifier coding remain unimplemented.
+- U3: `entity_attribute_defaults` records literal integer and string
+  defaults, nil for an optional without an initializer and an
+  initializer-assigned attribute, empty originalName when unspecified,
+  and the explicitly supplied renamed attribute's originalName. The
+  model expansion passes the declared default expression into metadata.
+- U7b: `fetch_excluding_pending_deletion` records that the deleted model
+  is returned with its existing identity and deleted flag when pending
+  changes are excluded. It remains listed for deletion, and saving removes
+  it from the store.
 
-- U9: `relationship_initializer_many` and `relationship_initializer_one`
-  assign a relationship inside the model initializer. They observe both ends
-  and context membership before insertion, after insertion and after save.
-- U8: `unique_replace_related` inserts a replacement parent with its own child
-  after saving the original parent with a different child. It observes both
-  inverses and memberships on the held objects and in a fresh context.
-  `unique_two_attribute_collision` inserts one row whose two unique values
-  match different stored records, then observes the outcome and stored state.
-- U13: `context_disjoint_changes` saves changes to different properties of
-  the same record from two contexts, while `context_update_deleted` attempts
-  a save after another context commits a deletion. Both observe the resulting
-  stored state and the held objects or context state.
-- U5: `schema_missing_model_setup`, `schema_missing_model_insert`, and
-  `schema_missing_model_save` isolate the setup, insertion and subsequent save
-  of a model excluded from the schema. `schema_included_model_save` includes
-  that same model type in the schema as a neighboring valid case. The isolated
-  insertion and save may end the process.
-- U7b: `fetch_excluding_pending_deletion` records whether the deleted object
-  appears in a fetch excluding pending changes, its identity and attachment,
-  and whether the deletion is still pending and takes effect on save.
-- Persistent identifier ordering: `identifier_order` compares identifiers
-  constructed from fixed store names, entity names and integer primary keys,
-  including equal keys and the distinction between lexical and numeric ordering.
-  `identifier_saved_order` compares identifiers of two models saved separately
-  and verifies order and equality after fetching from another context.
-- U3: `entity_attribute_defaults` reads the original names and defaults of
-  plain, optional, initialized and explicitly renamed attributes in a schema
-  built from model types, recording the values for the integer and string cases.
+The following review variants remain unprobed:
+
+- U9: an initializer which assigns a to-one relationship before another
+  required stored field, and mutation of an initially supplied array before
+  insertion. Record inverse values before and after insertion.
+- U8: two unique attributes which collide with separate rows, with
+  declaration order and insertion order independently reversed. Record
+  the surviving record's identifier and all values. Also observe two
+  simultaneous edits whose final unique values are noncolliding but one
+  temporarily collides with the other's prior value.
+- U5: a model in the container schema which is absent from all of its
+  configuration schemas. Observe insertion and save separately. Saving
+  without a matching configuration traps until observed.
+- U14: compare temporary and saved identifiers, including comparisons
+  after enough separately saved rows to distinguish numeric from lexical
+  ordering, and factory identifiers using different primary-key types.
+  Record coding structure without variable identifier contents and
+  decode to compare identity. Coding and comparisons of temporary
+  identifiers trap.
+- U3: metadata defaults from a function, optional and collection default
+  expressions, and originalName of explicitly renamed and implicit
+  relationships. The latter implicit relationship name traps until observed.

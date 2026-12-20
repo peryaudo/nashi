@@ -12,7 +12,7 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
         guard let model = declaration.as(ClassDeclSyntax.self) else {
             throw MacroExpansionErrorMessage("@Model requires a class")
         }
-        let fields = model.memberBlock.members.flatMap { member -> [(String, String)] in
+        let fields = model.memberBlock.members.flatMap { member -> [(String, String, String)] in
             guard let variable = member.decl.as(VariableDeclSyntax.self),
                   variable.bindingSpecifier.tokenKind == .keyword(.var),
                   !variable.modifiers.contains(where: { ["static", "class"].contains($0.name.text) }),
@@ -32,13 +32,23 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
                     guard kind == "Attribute" || kind == "Relationship" else { return nil }
                     return "SwiftData.Schema.\(kind!)(" + (syntax.arguments?.trimmedDescription ?? "") + ")"
                 }.first ?? "nil"
-                return (name, metadata)
+                let defaultValue: String
+                if let initializer = binding.initializer {
+                    if let type = binding.typeAnnotation?.type.trimmedDescription {
+                        defaultValue = "(\(initializer.value.trimmedDescription)) as \(type)"
+                    } else {
+                        defaultValue = initializer.value.trimmedDescription
+                    }
+                } else {
+                    defaultValue = "nil"
+                }
+                return (name, metadata, defaultValue)
             }
         }
         let name = model.name.text
         let seed = fields.map { "data.setTransformableValue(forKey: \\\(name).\($0.0), to: _\($0.0))" }.joined(separator: "; ")
         let restore = fields.map { "_\($0.0) = backingData.getTransformableValue(forKey: \\\(name).\($0.0))" }.joined(separator: "; ")
-        let metadata = fields.map { "SwiftData.Schema.PropertyMetadata(name: \"\($0.0)\", keypath: \\\(name).\($0.0), metadata: \($0.1))" }.joined(separator: ", ")
+        let metadata = fields.map { "SwiftData.Schema.PropertyMetadata(name: \"\($0.0)\", keypath: \\\(name).\($0.0), defaultValue: \($0.2), metadata: \($0.1))" }.joined(separator: ", ")
         return [
             DeclSyntax(stringLiteral: "private var _$backingData: (any SwiftData.BackingData<\(name)>)? = nil"),
             DeclSyntax(stringLiteral: "public var persistentBackingData: any SwiftData.BackingData<\(name)> { get { if let data = _$backingData { return data }; let data = \(name).createBackingData(); \(seed.isEmpty ? "" : seed + "; ")_$backingData = data; return data } set { _$backingData = newValue } }"),
@@ -65,6 +75,9 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
         of node: AttributeSyntax, attachedTo declaration: some DeclGroupSyntax,
         providingAttributesFor member: some DeclSyntaxProtocol, in context: some MacroExpansionContext
     ) throws -> [AttributeSyntax] {
+        if let initializer = member.as(InitializerDeclSyntax.self), initializer.body != nil {
+            return ["@NashiSwiftDataSupport.NashiFinishModelInitialization"]
+        }
         guard let variable = member.as(VariableDeclSyntax.self),
               variable.bindingSpecifier.tokenKind == .keyword(.var),
               !variable.modifiers.contains(where: { $0.name.tokenKind == .keyword(.static) || $0.name.tokenKind == .keyword(.class) }),
@@ -228,4 +241,38 @@ public struct QueryMacro: AccessorMacro, PeerMacro {
         let storage = TokenSyntax.identifier("_" + name.text)
         return ["private var \(storage): SwiftData.Query<\(array.element), \(array)> = .init()"]
     }
+}
+
+// Body expansion runs the initialization finishing step after the user initializer.
+public struct FinishModelInitializationMacro: BodyMacro {
+    public static func expansion(
+        of node: AttributeSyntax, providingBodyFor declaration: some DeclSyntaxProtocol & WithOptionalCodeBlockSyntax,
+        in context: some MacroExpansionContext
+    ) throws -> [CodeBlockItemSyntax] {
+        guard let initializer = declaration.as(InitializerDeclSyntax.self), let body = initializer.body else {
+            throw MacroExpansionErrorMessage("Model initialization requires an initializer body")
+        }
+        if initializer.optionalMark == nil && initializer.signature.effectSpecifiers?.throwsClause == nil {
+            return ["defer { _ = self.persistentModelID }"] + Array(body.statements)
+        }
+        return Array(SuccessfulReturnRewriter().rewrite(body).as(CodeBlockSyntax.self)!.statements)
+            + ["_ = self.persistentModelID"]
+    }
+}
+
+private final class SuccessfulReturnRewriter: SyntaxRewriter {
+    override func visit(_ node: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
+        var result: [CodeBlockItemSyntax] = []
+        for item in node {
+            if let statement = item.item.as(ReturnStmtSyntax.self), statement.expression == nil {
+                result.append("_ = self.persistentModelID")
+            }
+            result.append(visit(item))
+        }
+        return CodeBlockItemListSyntax(result)
+    }
+
+    override func visit(_ node: ClosureExprSyntax) -> ExprSyntax { ExprSyntax(node) }
+    override func visit(_ node: FunctionDeclSyntax) -> DeclSyntax { DeclSyntax(node) }
+    override func visit(_ node: InitializerDeclSyntax) -> DeclSyntax { DeclSyntax(node) }
 }

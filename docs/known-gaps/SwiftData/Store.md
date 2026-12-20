@@ -18,6 +18,14 @@ The area covers a store held in memory ([memo](../../spec/SwiftData/Store.md)). 
   `enumerate(_:batchSize:allowEscapingMutations:block:)`, `delete(model:where:includeSubclasses:)`,
   prefetching and partial fetches. `FetchResultsCollection` is declared without its collection conformances,
   since its page names no member and no index type.
+- **Identifier representation:** `PersistentIdentifier.init(from:)` and
+  `encode(to:)`, and ordering of temporary identifiers.
+- **Schema metadata:** `Schema.Relationship.originalName` when no original
+  name was supplied, and `Schema.Attribute.defaultValue` for an attribute
+  manually created without default metadata.
+- **Invalid configuration:** saving a model with no matching configuration
+  traps until observed. Insertion of a model absent from the container
+  schema leaves it detached.
 - **Undo:** `undoManager`, `processPendingChanges()`.
 - **Notifications:** `willSave` and `didSave`.
 - **Attribute options** other than `unique`, transformable values, entities built by hand

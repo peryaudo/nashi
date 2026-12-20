@@ -10,10 +10,12 @@ public class ModelContext: Equatable {
     internal func insertModel(_ model: any PersistentModel) {
         let state = model.memory
         guard state.context !== self else { return }
+        guard container.schema.entitiesByName[state.identifier.entityName] != nil else { return }
         precondition(state.context == nil)
         state.context = self
         state.dirty = true
         registered.append(model)
+        state.finishInitialCollections(owner: model)
         for value in state.values.values {
             for related in referencedModels(value) { insertModel(related) }
         }
@@ -104,63 +106,145 @@ public class ModelContext: Equatable {
         }
     }
 
-    private func commit() throws {
-        try container.lock.withLock {
-            for model in insertedModelsArray + changedModelsArray + deletedModelsArray {
-                let name = model.persistentModelID.entityName
-                let configurations = container.configurations.filter { $0.schema?.entitiesByName[name] != nil || $0.schema == nil }
-                guard !configurations.isEmpty, configurations.allSatisfy(\.allowsSave) else {
-                    throw SwiftDataError.modelValidationFailure
+    private func validateConfiguration(for model: any PersistentModel) {
+        let name = model.persistentModelID.entityName
+        guard container.schema.entitiesByName[name] != nil,
+              container.configurations.contains(where: {
+                  $0.allowsSave && ($0.schema == nil || $0.schema?.entitiesByName[name] != nil)
+              }) else {
+            nashiUnimplemented("ModelContext.save()")
+        }
+    }
+
+    private func clearRelationships(of model: any PersistentModel) {
+        let state = model.memory
+        for (key, value) in state.values {
+            if let type = Swift.type(of: key).valueType as? any ModelReference.Type,
+               type.target != nil, !referencedModels(value).isEmpty {
+                state.write(key, type.make([]), owner: model)
+            }
+        }
+    }
+
+    private func stage(_ model: any PersistentModel) {
+        let state = model.memory
+        if let index = container.records.firstIndex(where: { $0.identifier == state.identifier }) {
+            container.records[index] = MemoryRecord(model)
+        } else if state.identifier.storeIdentifier == nil {
+            container.records.append(MemoryRecord(model))
+        } else {
+            // A stale registration must not recreate a record deleted by another context.
+            state.dirty = false
+            state.changedKeys.removeAll()
+        }
+    }
+
+    private func conflicts(with source: MemoryRecord, among eligible: Set<PersistentIdentifier>) -> [MemoryRecord] {
+        let unique = source.type.schemaMetadata.filter { ($0.metadata as? Schema.Attribute)?.isUnique == true }
+        return container.records.filter { record in
+            record.type == source.type && record.identifier != source.identifier &&
+                eligible.contains(record.identifier) && unique.contains { field in
+                    guard let a = source.values[field.keypath] as? AnyHashable,
+                          let b = record.values[field.keypath] as? AnyHashable else { return false }
+                    return a == b
                 }
+        }
+    }
+
+    private func removeMergedModel(_ model: any PersistentModel, heldValues: [AnyKeyPath: Any]) {
+        clearRelationships(of: model)
+        container.records.removeAll { $0.identifier == model.persistentModelID }
+        registered.removeAll { $0 === model }
+        // The incoming instance remains attached, as observed for unique replacement.
+        model.memory.values = heldValues
+        model.memory.dirty = false
+        model.memory.changedKeys.removeAll()
+    }
+
+    private func mergeConflicts(for model: any PersistentModel, among eligible: Set<PersistentIdentifier>) {
+        let state = model.memory
+        guard let source = container.records.first(where: { $0.identifier == state.identifier }) else { return }
+        let collisions = conflicts(with: source, among: eligible)
+        guard let destination = collisions.last else { return }
+        let target = materialize(destination)
+        let heldValues = state.values
+        let incoming = resolvedValues(source)
+        let uniqueKeys = Set(source.type.schemaMetadata.filter {
+            ($0.metadata as? Schema.Attribute)?.isUnique == true
+        }.map(\.keypath))
+        let keys = state.identifier.storeIdentifier == nil ? Set(incoming.keys) : state.changedKeys
+        target.memory.values = resolvedValues(destination)
+        for key in keys {
+            // A collision with multiple existing rows keeps the surviving row's unique keys.
+            if collisions.count > 1 && uniqueKeys.contains(key) { continue }
+            guard let value = incoming[key] else { continue }
+            if let type = Swift.type(of: key).valueType as? any ModelReference.Type, type.multiple {
+                let previous = target.memory.values[key].map(referencedModels) ?? []
+                target.memory.write(key, type.make(previous + referencedModels(value)), owner: target)
+            } else {
+                target.memory.write(key, value, owner: target)
+            }
+        }
+        removeMergedModel(model, heldValues: heldValues)
+        stage(target)
+        for duplicate in collisions where duplicate.identifier != destination.identifier {
+            let loser = materialize(duplicate)
+            removeMergedModel(loser, heldValues: loser.memory.values)
+        }
+        // Further collisions can arise from a partial update to a surviving row.
+        if let merged = container.records.first(where: { $0.identifier == target.persistentModelID }) {
+            for duplicate in conflicts(with: merged, among: eligible) {
+                let loser = materialize(duplicate)
+                removeMergedModel(loser, heldValues: loser.memory.values)
+            }
+        }
+        stage(target)
+    }
+
+    private func commit() throws {
+        container.lock.withLock {
+            for model in insertedModelsArray + changedModelsArray + deletedModelsArray {
+                validateConfiguration(for: model)
             }
             for model in deletedModelsArray {
-                for (key, value) in model.memory.values {
-                    if let type = Swift.type(of: key).valueType as? any ModelReference.Type, type.target != nil,
-                       !referencedModels(value).isEmpty {
-                        model.memory.write(key, type.make([]), owner: model)
-                    }
+                if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
+                    model.memory.values = resolvedValues(record)
+                    clearRelationships(of: model)
+                    container.records.removeAll { $0.identifier == model.persistentModelID }
                 }
-                container.records.removeAll { $0.identifier == model.persistentModelID }
                 detach(model)
             }
+
+            let changes = changedModelsArray
+            let inserts = insertedModelsArray
+            // Stage all final changed values before checking uniqueness, so an old
+            // unique value of another model changed in this save cannot collide.
+            for model in changes + inserts {
+                stage(model)
+            }
+            var eligible = Set(container.records.filter { $0.identifier.storeIdentifier != nil }.map(\.identifier))
+            for model in changes {
+                mergeConflicts(for: model, among: eligible)
+            }
+            for model in inserts {
+                mergeConflicts(for: model, among: eligible)
+                eligible.insert(model.persistentModelID)
+            }
+
+            // Inverse maintenance may have changed other registered models.
             for model in changedModelsArray + insertedModelsArray {
+                stage(model)
+            }
+            for model in registered where model.memory.dirty {
                 let state = model.memory
-                let unique = type(of: model).schemaMetadata.filter { ($0.metadata as? Schema.Attribute)?.isUnique == true }
-                let collision = container.records.firstIndex { record in
-                    record.type == type(of: model) && record.identifier != state.identifier && unique.contains { field in
-                        guard let a = state.values[field.keypath] as? AnyHashable,
-                              let b = record.values[field.keypath] as? AnyHashable else { return false }
-                        return a == b
-                    }
+                if state.identifier.storeIdentifier == nil,
+                   let index = container.records.firstIndex(where: { $0.identifier == state.identifier }) {
+                    let record = container.records[index]
+                    container.nextIdentifier += 1
+                    state.identifier = PersistentIdentifier(token: state.identifier.token, storeIdentifier: container.storeID,
+                                                            entityName: state.identifier.entityName, savedOrder: container.nextIdentifier)
+                    container.records[index] = MemoryRecord(model, values: record.values)
                 }
-                if let collision {
-                    let record = container.records[collision]
-                    let target = materialize(record)
-                    if state.identifier.storeIdentifier == nil {
-                        target.memory.values = state.values
-                    } else {
-                        for key in state.changedKeys {
-                            target.memory.values[key] = state.values[key]
-                        }
-                    }
-                    target.memory.dirty = false
-                    target.memory.changedKeys.removeAll()
-                    container.records[collision] = MemoryRecord(target)
-                    if state.identifier.storeIdentifier != nil {
-                        container.records.removeAll { $0.identifier == state.identifier }
-                    }
-                    registered.removeAll { $0 === model }
-                    state.dirty = false
-                    state.changedKeys.removeAll()
-                    continue
-                }
-                if state.identifier.storeIdentifier == nil {
-                    state.identifier = PersistentIdentifier(token: state.identifier.token, storeIdentifier: container.storeID, entityName: state.identifier.entityName)
-                }
-                let record = MemoryRecord(model)
-                if let index = container.records.firstIndex(where: { $0.identifier == state.identifier }) {
-                    container.records[index] = record
-                } else { container.records.append(record) }
                 state.dirty = false
                 state.changedKeys.removeAll()
             }
@@ -370,10 +454,10 @@ internal struct MemoryRecord {
     let type: any PersistentModel.Type
     let values: [AnyKeyPath: Any]
 
-    init(_ model: any PersistentModel) {
+    init(_ model: any PersistentModel, values: [AnyKeyPath: Any]? = nil) {
         identifier = model.persistentModelID
         type = Swift.type(of: model)
-        values = model.memory.values.mapValues { value in
+        self.values = (values ?? model.memory.values).mapValues { value in
             if let number = value as? Double, number == 0 { return Double.zero }
             if let number = value as? Float, number == 0 { return Float.zero }
             return value

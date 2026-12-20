@@ -26,6 +26,7 @@ extension PersistentModel {
         guard let state = persistentBackingData as? MemoryState else {
             nashiUnimplemented("PersistentModel.persistentBackingData")
         }
+        state.finishInitialization(owner: self)
         return state
     }
 
@@ -151,27 +152,63 @@ public struct PersistentIdentifier: Hashable, Comparable, Codable, Identifiable,
     internal let token: UUID
     public let storeIdentifier: String?
     public let entityName: String
+    internal let savedOrder: UInt64?
+    private let primaryKey: String?
 
-    internal init(token: UUID = UUID(), storeIdentifier: String? = nil, entityName: String) {
+    internal init(token: UUID = UUID(), storeIdentifier: String? = nil, entityName: String,
+                  savedOrder: UInt64? = nil, primaryKey: String? = nil) {
         self.token = token
         self.storeIdentifier = storeIdentifier
         self.entityName = entityName
+        self.savedOrder = savedOrder
+        self.primaryKey = primaryKey
     }
 
-    public var id: ID { ID(token: token) }
+    public var id: ID { ID(identifier: self) }
+
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        guard lhs.storeIdentifier == rhs.storeIdentifier, lhs.entityName == rhs.entityName else { return false }
+        if lhs.primaryKey != nil || rhs.primaryKey != nil {
+            return lhs.primaryKey == rhs.primaryKey
+        }
+        return lhs.token == rhs.token
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(storeIdentifier)
+        hasher.combine(entityName)
+        if let primaryKey { hasher.combine(primaryKey) }
+        else { hasher.combine(token) }
+    }
 
     public static func < (lhs: Self, rhs: Self) -> Bool {
-        lhs.token.uuidString < rhs.token.uuidString
+        if lhs == rhs { return false }
+        guard let leftStore = lhs.storeIdentifier, let rightStore = rhs.storeIdentifier else {
+            nashiUnimplemented("PersistentIdentifier.<(_:_:)")
+        }
+        if leftStore != rightStore { return leftStore < rightStore }
+        if lhs.entityName != rhs.entityName { return lhs.entityName < rhs.entityName }
+        if let left = lhs.primaryKey, let right = rhs.primaryKey { return left < right }
+        if let left = lhs.savedOrder, let right = rhs.savedOrder { return left < right }
+        nashiUnimplemented("PersistentIdentifier.<(_:_:)")
+    }
+
+    public init(from decoder: any Decoder) throws {
+        nashiUnimplemented("PersistentIdentifier.init(from:)")
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        nashiUnimplemented("PersistentIdentifier.encode(to:)")
     }
 
     public static func identifier<T>(
         for storeIdentifier: String, entityName: String, primaryKey: T
     ) throws -> PersistentIdentifier where T: Comparable, T: CustomStringConvertible, T: Decodable, T: Encodable, T: Hashable {
-        nashiUnimplemented("PersistentIdentifier.identifier(for:entityName:primaryKey:)")
+        PersistentIdentifier(storeIdentifier: storeIdentifier, entityName: entityName, primaryKey: primaryKey.description)
     }
 
     public struct ID: Hashable, Sendable {
-        internal let token: UUID
+        internal let identifier: PersistentIdentifier
     }
 }
 
@@ -224,9 +261,33 @@ internal class MemoryState {
     var dirty = false
     var changedKeys = Set<AnyKeyPath>()
     var deleted = false
+    private var initializedRelationships = false
+    private var pendingInitialCollections = Set<AnyKeyPath>()
 
     init(type: any PersistentModel.Type) {
         identifier = PersistentIdentifier(entityName: String(describing: type))
+    }
+
+    func finishInitialization(owner: any PersistentModel) {
+        guard !initializedRelationships else { return }
+        initializedRelationships = true
+        // Materialized rows already have saved inverse links.
+        guard identifier.storeIdentifier == nil else { return }
+        let initialReferences = values.filter { destination(Swift.type(of: $0.key).valueType) != nil }
+        for (key, value) in initialReferences {
+            if (Swift.type(of: key).valueType as? any ModelReference.Type)?.multiple == true {
+                pendingInitialCollections.insert(key)
+            } else {
+                values.removeValue(forKey: key)
+                write(key, value, owner: owner)
+            }
+        }
+    }
+
+    func finishInitialCollections(owner: any PersistentModel) {
+        for key in pendingInitialCollections {
+            if let value = values[key] { write(key, value, owner: owner) }
+        }
     }
 
     func read<V>(_ key: AnyKeyPath) -> V {
@@ -236,12 +297,13 @@ internal class MemoryState {
 
     func write(_ key: AnyKeyPath, _ value: Any, owner: any PersistentModel) {
         let previous = values.updateValue(value, forKey: key)
+        let hadPendingInverse = pendingInitialCollections.remove(key) != nil
         if context != nil {
             dirty = true
             changedKeys.insert(key)
         }
         guard destination(type(of: key).valueType) != nil else { return }
-        let old = previous.map(referencedModels) ?? []
+        let old = hadPendingInverse ? [] : previous.map(referencedModels) ?? []
         let new = referencedModels(value)
         var seen = Set<ObjectIdentifier>()
         let distinct = new.filter { seen.insert(ObjectIdentifier($0)).inserted }

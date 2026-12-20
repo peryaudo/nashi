@@ -28,6 +28,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
                     let property = item.metadata as? Attribute ?? Attribute()
                     property.name = item.name
                     property.valueType = valueType
+                    property.defaultValue = item.defaultValue
                     entity.attributes.insert(property)
                 }
             }
@@ -174,7 +175,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
 
         public init(_ options: Schema.Attribute.Option..., originalName: String? = nil, hashModifier: String? = nil) {
             self.options = options
-            self.originalName = originalName ?? ""
+            self.suppliedOriginalName = originalName
             self.hashModifier = hashModifier
         }
 
@@ -187,14 +188,25 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
             hashModifier: String? = nil
         ) {
             self.name = name
-            self.originalName = originalName ?? name
+            self.suppliedOriginalName = originalName
             self.options = options
             self.valueType = valueType
             self.defaultValue = defaultValue
             self.hashModifier = hashModifier
         }
 
-        public var defaultValue: Any? = nil
+        private var storedDefault: Any?
+        private var hasStoredDefault = false
+        public var defaultValue: Any? {
+            get {
+                guard hasStoredDefault else { nashiUnimplemented("Schema.Attribute.defaultValue") }
+                return storedDefault
+            }
+            set {
+                storedDefault = newValue
+                hasStoredDefault = true
+            }
+        }
 
         public var options: [Schema.Attribute.Option] = []
 
@@ -210,7 +222,13 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
 
         public var name: String = ""
 
-        public var originalName: String = ""
+        private var suppliedOriginalName: String?
+        public var originalName: String {
+            get {
+                suppliedOriginalName ?? ""
+            }
+            set { suppliedOriginalName = newValue }
+        }
 
         public var valueType: any Any.Type = Any.self
 
@@ -306,7 +324,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
             self.deleteRule = deleteRule
             self.minimumModelCount = minimumModelCount
             self.maximumModelCount = maximumModelCount
-            self.originalName = originalName ?? ""
+            self.suppliedOriginalName = originalName
             self.inverseKeyPath = inverse
             self.hashModifier = hashModifier
         }
@@ -339,7 +357,14 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
 
         public var name: String = ""
 
-        public var originalName: String = ""
+        private var suppliedOriginalName: String?
+        public var originalName: String {
+            get {
+                guard let suppliedOriginalName else { nashiUnimplemented("Schema.Relationship.originalName") }
+                return suppliedOriginalName
+            }
+            set { suppliedOriginalName = newValue }
+        }
 
         public var valueType: any Any.Type = Any.self
 
@@ -484,6 +509,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         internal let name: String
         internal let keypath: AnyKeyPath
         internal let metadata: (any SchemaProperty)?
+        internal let defaultValue: Any?
         public init(
             name: String,
             keypath: AnyKeyPath,
@@ -492,6 +518,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         ) {
             self.name = name
             self.keypath = keypath
+            self.defaultValue = defaultValue
             self.metadata = metadata
         }
     }
