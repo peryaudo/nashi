@@ -98,7 +98,7 @@ Their inventory entries cite the Swift protocol requirements at
 https://developer.apple.com/documentation/swift/hashable/hash(into:) and
 https://developer.apple.com/documentation/swift/equatable/==(_:_:).
 The public golden `compile_conformances_ModelConfiguration` establishes the conformance to
-`Hashable`, which inherits `Equatable`. These two witness bodies trap until `SwiftData/Store` implements them.
+`Hashable`, which inherits `Equatable`. `SwiftData/Store` implements these two witnesses.
 
 ## What the declarations say
 
@@ -206,8 +206,9 @@ The probes use explicit type annotations on API references to check signatures.
 
 ## Declaration implementation
 
-The store declarations use the signatures in the inventory. Their executable
-bodies trap through `nashiUnimplemented`. Macro declarations reference the future
+The store declarations use the signatures in the inventory. This area left their executable
+bodies trapping through `nashiUnimplemented`; `SwiftData/Store` implements those its
+[gaps file](../../known-gaps/SwiftData/Store.md) does not name. Macro declarations reference the future
 `NashiSwiftDataMacros` plugin, whose expansions belong to `SwiftData/Macros`.
 The `Query` type, macro, initializer and conformance belong to `SwiftData/QueryDeclarations`,
 which depends on the SwiftUI declarations of `Transaction` and `DynamicProperty`.
@@ -254,8 +255,8 @@ to `SwiftData/Store`, as do the identity, equality and hash witnesses, the
 backing data and the model actor's context and executor. The documented
 [`PersistentModel.id`](https://developer.apple.com/documentation/swiftdata/persistentmodel/id)
 returns a [`PersistentIdentifier`](https://developer.apple.com/documentation/swiftdata/persistentidentifier),
-whose Hashable requirement allows it to serve as an `Identifiable.ID`. Until the
-store supplies identity, these bodies trap through `nashiUnimplemented`. The
+whose Hashable requirement allows it to serve as an `Identifiable.ID`. The store
+supplies identity; [its memo](Store.md#identity-of-a-model) records the observed values. The
 actor expansion provides the container initializer and the `ModelActor`
 conformance. `ModelContainer` is
 marked `@unchecked Sendable` to support the documented nonisolated container
@@ -296,7 +297,9 @@ The target test `testFirstAppMacrosExpandAndCompileOnTarget` passed with three
 models declared in an extension of a caseless enum, relationships between the
 nested types with optional to-many inverses, a dictionary with optional values,
 an optional URL, and a final model actor. It also checks that a model's inferred
-`ID` is `PersistentIdentifier` and that reading `id` traps. The stored property
+`ID` is `PersistentIdentifier`. When this area was done it also checked that reading `id` trapped;
+`SwiftData/Store` implements `id`, and [its memo](Store.md#identity-of-a-model) gives what the test
+can check of it instead. The stored property
 with both observers notified once and neither property observer ran, while the
 computed getter forms remained usable. The previous target test expected the
 observer effects to run. The simulator contradicted that expectation, as
@@ -312,7 +315,7 @@ recorded below. The revised target integration test passed.
   identifier type and the unconstrained member type of its model with a
   stored String identifier. The contextual `PersistentIdentifier` reference
   still records `true`. The closures are only type checked. The persistent
-  identity getter stays a trapping declaration until the store implements it.
+  identity getter is implemented by `SwiftData/Store`.
 - `model_observation_property_observers` records `callbacks: 1`,
   `willSetCount: 0`, `didSetCount: 0`, `proposedValue: -1`,
   `previousValue: -1` and `value: 9` after assigning a stored Int property

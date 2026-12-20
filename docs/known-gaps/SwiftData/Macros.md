@@ -13,6 +13,5 @@ remain unedited and wait for the declarations in `SwiftData/QueryDeclarations`:
 `SwiftData/Store` owns persistent backing data, schema metadata, attribute and
 relationship enforcement, persistent model identity (`PersistentModel.id`
 and `PersistentIdentifier`), equality and hashing, and the model actor's
-executor and context. The identity and hashing bodies trap until the store
-implements them. The macros currently compile models and actors
-against the declaration inventory.
+executor and context, and implements them for a store held in memory
+([gaps](Store.md)).

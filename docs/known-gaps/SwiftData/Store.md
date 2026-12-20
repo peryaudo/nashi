@@ -28,6 +28,13 @@ The area covers a store held in memory ([memo](../../spec/SwiftData/Store.md)). 
 - **Attribute options** other than `unique`, transformable values, entities built by hand
   (`Schema.Entity` initializers, `Schema.init(_:version:)` from entities), and model inheritance
   (`superentity`, `subentities`, `inheritedProperties`).
+- **Debug text:** `debugDescription` of `ModelConfiguration`, `Schema`, `Schema.Attribute`,
+  `Schema.Relationship`, `Schema.Entity` and both `Option` types. No page gives the text.
+- **Members of the schema types outside the goal:** `Schema.Relationship.Option` (`unique`, equality,
+  hashing) and `Schema.Entity.indices`.
+- **Ordering two identifiers of one store and entity** when one was made by the documented factory and the
+  other by a save (memo, "Additional oracle questions from implementation review").
+- **Backing data of another type** than the one `createBackingData()` returns.
 
 The bodies trap. A value that reaches such a feature by another way (a relationship with a count, a container
 given a plan) must trap too.

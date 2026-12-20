@@ -421,9 +421,32 @@ with positive limits (including the nearest offset of one).
   object identity on refetch.
 - U14: `model_identity` records distinct object equality across contexts,
   identical hashes for the same saved record, and a stable set membership
-  through the first save.
+  through the first save. It also records `id == persistentModelID` as true,
+  both before insertion and after the first save; see
+  [Identity of a model](#identity-of-a-model).
 - U15: `value_roundtrip` records value equality on fetch from a second
   context, with negative zero becoming positive zero.
+
+### Identity of a model
+
+[`id`](https://developer.apple.com/documentation/swiftdata/persistentmodel/id) and
+[`persistentModelID`](https://developer.apple.com/documentation/swiftdata/persistentmodel/persistentmodelid)
+are both documented as read-only properties of type `PersistentIdentifier`; their pages (read
+2026-12-20) say nothing of how the two relate. For a model without an `id` of its own that was never
+inserted, the goldens settle it:
+
+| Fact | Source |
+|---|---|
+| `id` equals `persistentModelID` | `model_identity`, key `before`, third value; key `after` gives the same once saved |
+| a second read gives an equal identifier | `insert_lifecycle`, key `initial.id`, first value: `persistentModelID` read again equals the one read first. `inserted.id` gives the same after insertion |
+| two models have different identifiers | `identifier_temporary_order`, key `distinct`, for `persistentModelID` of two models |
+
+The last two were observed on `persistentModelID`; for `id` they follow from the equality in the first
+row. The identifier is stable only up to the first save, which replaces it (`insert_lifecycle`,
+`saved.id`), so an identifier read before that save is not to be compared with one read after it.
+
+`testFirstAppMacrosExpandAndCompileOnTarget` can therefore check these three facts on models that are
+in no context, in its run with the argument `identity`.
 
 ## Additional oracle questions from implementation review
 
