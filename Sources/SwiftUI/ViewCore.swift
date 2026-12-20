@@ -56,22 +56,34 @@ private func hasFunctionPayload(_ value: Any) -> Bool {
     }
 }
 
+private func sameFieldBytes<T, F>(_ lhs: T, _ rhs: T, offset: Int, type: F.Type) -> Bool {
+    let range = offset..<(offset + MemoryLayout<F>.size)
+    return withUnsafeBytes(of: lhs) { left in
+        withUnsafeBytes(of: rhs) { right in
+            left[range].elementsEqual(right[range])
+        }
+    }
+}
+
 private func compareRepresentation<T>(_ lhs: T, _ rhs: T) -> (same: Bool, hasPadding: Bool) {
-    var foundField = false
+    var index = 0
     var same = true
     var hasPadding = false
     var end = 0
-    _forEachField(of: T.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, _ in
-        foundField = true
+    _forEachField(of: T.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, kind in
+        defer { index += 1 }
         func compare<F>(_: F.Type) {
             if offset > end { hasPadding = true }
             end = offset + MemoryLayout<F>.size
-            let left = withUnsafePointer(to: lhs) {
-                UnsafeRawPointer($0).advanced(by: offset).assumingMemoryBound(to: F.self).pointee
+            // Reflection loads non-strong reference storage correctly. Only compare
+            // raw field bytes when a function may be reabstracted by reflection.
+            let left = storedChild(lhs, at: index).value
+            let right = storedChild(rhs, at: index).value
+            if kind == .function || ((kind == .enum || kind == .optional) && hasFunctionPayload(left)) {
+                same = same && sameFieldBytes(lhs, rhs, offset: offset, type: F.self)
+                return
             }
-            let right = withUnsafePointer(to: rhs) {
-                UnsafeRawPointer($0).advanced(by: offset).assumingMemoryBound(to: F.self).pointee
-            }
+            guard let left = left as? F, let right = right as? F else { same = false; return }
             let comparison = compareRepresentation(left, right)
             same = same && comparison.same
             hasPadding = hasPadding || comparison.hasPadding
@@ -79,7 +91,7 @@ private func compareRepresentation<T>(_ lhs: T, _ rhs: T) -> (same: Bool, hasPad
         compare(type)
         return same
     }
-    if foundField { return (same, hasPadding || end < MemoryLayout<T>.size) }
+    if index > 0 { return (same, hasPadding || end < MemoryLayout<T>.size) }
     let identical = withUnsafeBytes(of: lhs) { left in
         withUnsafeBytes(of: rhs) { right in left.elementsEqual(right) }
     }
@@ -110,30 +122,16 @@ private func functionFields<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool)
     _forEachField(of: T.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, kind in
         defer { index += 1 }
         if kind == .function {
-            func size<F>(_: F.Type) -> Int { MemoryLayout<F>.size }
-            let range = offset..<(offset + size(type))
-            result[index] = withUnsafeBytes(of: lhs) { left in
-                withUnsafeBytes(of: rhs) { right in
-                    left[range].elementsEqual(right[range])
-                }
-            }
+            result[index] = sameFieldBytes(lhs, rhs, offset: offset, type: type)
         } else if kind == .enum || kind == .optional {
-            func comparePayload<F>(_: F.Type) {
-                let left = withUnsafePointer(to: lhs) {
-                    UnsafeRawPointer($0).advanced(by: offset).assumingMemoryBound(to: F.self).pointee
-                }
-                let right = withUnsafePointer(to: rhs) {
-                    UnsafeRawPointer($0).advanced(by: offset).assumingMemoryBound(to: F.self).pointee
-                }
-                if !(left is any Equatable) && hasFunctionPayload(left) {
-                    if sameRepresentation(left, right) {
-                        result[index] = true
-                    } else if firstInputComparison {
-                        result[index] = false
-                    }
+            let left = storedChild(lhs, at: index).value
+            if !(left is any Equatable) && hasFunctionPayload(left) {
+                if sameFieldBytes(lhs, rhs, offset: offset, type: type) {
+                    result[index] = true
+                } else if firstInputComparison {
+                    result[index] = false
                 }
             }
-            comparePayload(type)
         }
         return true
     }

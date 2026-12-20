@@ -461,6 +461,9 @@ The set of probes of this area is closed. These points are kept for `SwiftUI/Vie
 
 - A non-Equatable CustomReflectable value whose custom mirror omits a field when used as an environment value or a view input. The State case has a public probe.
 
+- Child view and modifier inputs and Equatable State values with weak class-reference fields: record body values and counts after updates with the same
+  live referent, a different live referent, and a referent that has become nil.
+
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
 - Equatable values with an inner alignment gap and no String: integers only, or a class reference, as child input, State and environment value. Compare
@@ -547,3 +550,8 @@ The transform node evaluates the installation and initial transform on copies of
 
 State writes use the same first-comparison alignment-gap rule: `state_reordered_padded_payloads` records one refresh on the first equal assignment of a value with an
 inner gap, reused or rebuilt, and none for trailing padding. Subsequent equal assignments in this probe do not refresh the body.
+
+The representation comparator loads stored values through Swift's runtime reflection child operation, which accounts for weak and unowned storage
+([ReflectionMirror.cpp](https://github.com/swiftlang/swift/blob/main/stdlib/public/runtime/ReflectionMirror.cpp),
+[WeakReference.h](https://github.com/swiftlang/swift/blob/main/stdlib/public/runtime/WeakReference.h)). Function representations are compared as bytes before
+reflection can reabstract the function. The oracle probes do not establish the evaluation counts for weak-reference fields.

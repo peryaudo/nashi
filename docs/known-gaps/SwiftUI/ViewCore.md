@@ -48,6 +48,8 @@ The set of probes is closed, so these stay open for `SwiftUI/ViewCoreRemainder`.
   (`child_reordered_padded_payloads`, `state_reordered_padded_payloads`), comes from the inner alignment gap alone, and whether an environment value shows it.
 - When comparison by declared equality begins for a directly stored State or Environment value that holds a class reference.
 - Whether a custom mirror that hides a field affects the comparison of an environment value or a child input.
+- Evaluation counts when a child view, modifier or Equatable State payload contains a weak class reference, with the same live referent,
+  a different live referent, and a referent that has become nil. The implementation uses weak-aware runtime reflection to load these fields safely.
 
 ## Members of this area's types without an entry
 
