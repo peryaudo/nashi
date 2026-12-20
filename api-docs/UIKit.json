@@ -16735,7 +16735,12 @@
       "name": "UIResponder.canBecomeFirstResponder",
       "kind": "property",
       "declaration": "var canBecomeFirstResponder: Bool { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiresponder/canbecomefirstresponder",
       "area": "UIKit/UIResponder",
@@ -16745,7 +16750,12 @@
       "name": "UIResponder.canResignFirstResponder",
       "kind": "property",
       "declaration": "var canResignFirstResponder: Bool { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiresponder/canresignfirstresponder",
       "area": "UIKit/UIResponder",
@@ -16755,7 +16765,12 @@
       "name": "UIResponder.isFirstResponder",
       "kind": "property",
       "declaration": "var isFirstResponder: Bool { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiresponder/isfirstresponder",
       "area": "UIKit/UIResponder",
@@ -16765,7 +16780,12 @@
       "name": "UIResponder.becomeFirstResponder()",
       "kind": "method",
       "declaration": "func becomeFirstResponder() -> Bool",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiresponder/becomefirstresponder()",
       "area": "UIKit/UIResponder",
@@ -16775,7 +16795,12 @@
       "name": "UIResponder.resignFirstResponder()",
       "kind": "method",
       "declaration": "func resignFirstResponder() -> Bool",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiresponder/resignfirstresponder()",
       "area": "UIKit/UIResponder",

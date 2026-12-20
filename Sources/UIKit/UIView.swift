@@ -28,6 +28,13 @@ open class UIResponder: NSObject {
     open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesMoved(touches, with: event) } }
     open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesEnded(touches, with: event) } }
     open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesCancelled(touches, with: event) } }
+
+    // First responder: docs/spec/UIKit/TextInput.md.
+    open var canBecomeFirstResponder: Bool { nashiUnimplemented("UIResponder.canBecomeFirstResponder") }
+    open var canResignFirstResponder: Bool { nashiUnimplemented("UIResponder.canResignFirstResponder") }
+    open var isFirstResponder: Bool { nashiUnimplemented("UIResponder.isFirstResponder") }
+    open func becomeFirstResponder() -> Bool { nashiUnimplemented("UIResponder.becomeFirstResponder()") }
+    open func resignFirstResponder() -> Bool { nashiUnimplemented("UIResponder.resignFirstResponder()") }
 }
 
 @MainActor
