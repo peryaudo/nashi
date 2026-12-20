@@ -431,6 +431,72 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testBitmapSamplingPixels() throws {
+        try checkBitmapSampling(countWork: false)
+    }
+
+    func testBitmapSamplingWeightComputations() throws {
+        try checkBitmapSampling(countWork: true)
+    }
+
+    private func checkBitmapSampling(countWork: Bool) throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import Foundation
+            import CoreGraphics
+            let bytes = Data((0..<16).flatMap { i -> [UInt8] in
+                [UInt8(i * 11), UInt8(i * 7), UInt8(i * 13), 255]
+            })
+            let image = CGImage(width: 4, height: 4, bitsPerComponent: 8, bitsPerPixel: 32,
+                                bytesPerRow: 16, space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                provider: CGDataProvider(data: bytes)!, decode: nil,
+                                shouldInterpolate: true, intent: .defaultIntent)!
+            for size in [2, 5, 4] {
+                let ctx = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8,
+                                    bytesPerRow: size * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                ctx.drawLayerImage(image, in: CGRect(x: 0, y: 0, width: size, height: size))
+                let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                if \(countWork) {
+                    if size != 4 {
+                        precondition(ctx.imageWeightComputations > 0 && ctx.imageWeightComputations <= 2 * size)
+                        // Layer source mappings use the same axis cache.
+                        ctx.drawLayerImage(image, in: CGRect(x: 0, y: 0, width: size, height: size)) { u, v in
+                            let scale = CGFloat(size) / 4
+                            return (LayerImageAxisSample(coordinate: u * 4, offset: 0, count: 4, deviceScale: scale),
+                                    LayerImageAxisSample(coordinate: v * 4, offset: 0, count: 4, deviceScale: scale), true)
+                        }
+                        precondition(ctx.imageWeightComputations > 0 && ctx.imageWeightComputations <= 2 * size)
+                    }
+                } else {
+                    // Captured from the drawing implementation before axis filters were cached.
+                    let expected: [UInt8]
+                    switch size {
+                    case 2:
+                        expected = [20, 13, 23, 255, 45, 29, 53, 255,
+                                    120, 76, 142, 255, 145, 92, 172, 255]
+                    case 5:
+                        expected = [0, 0, 0, 255, 10, 6, 11, 255, 16, 10, 19, 255, 23, 15, 28, 255, 33, 21, 39, 255,
+                                    39, 25, 46, 255, 48, 31, 57, 255, 55, 35, 65, 255, 62, 39, 73, 255, 72, 46, 85, 255,
+                                    66, 42, 78, 255, 76, 48, 89, 255, 82, 52, 97, 255, 89, 57, 105, 255, 99, 63, 117, 255,
+                                    93, 59, 110, 255, 103, 66, 122, 255, 110, 70, 130, 255, 117, 74, 138, 255, 126, 80, 149, 255,
+                                    132, 84, 156, 255, 142, 90, 167, 255, 148, 94, 175, 255, 155, 99, 184, 255, 165, 105, 195, 255]
+                    default:
+                        expected = Array(bytes)
+                    }
+                    precondition(Array(UnsafeBufferPointer(start: pixels, count: size * size * 4)) == expected)
+                }
+            }
+            """
+        let compiled = try build.compile(source, name: "bitmap-sampling", with: flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testBitmapLayerUsesUprightContentsAndImageInitializerInstallsContents() throws {
         let build = try ModuleBuild.made()
         let source = """

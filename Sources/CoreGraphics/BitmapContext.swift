@@ -41,9 +41,31 @@ package struct LayerImageAxisSample {
     }
 }
 
+// Each returned axis depends only on its corresponding coordinate. Alignment
+// may depend on both coordinates.
 package typealias LayerImageSourceMap = (CGFloat, CGFloat) -> (LayerImageAxisSample, LayerImageAxisSample, Bool)
 
 public final class CGContext: Hashable {
+    private struct ImageAxisFilter {
+        var offset = 0
+        var left = 0
+        var right = 0
+        var phase: (CGFloat, CGFloat) = (1, 0)
+        var nearest: (CGFloat, CGFloat) = (1, 0)
+        var useNearestWhenAligned = false
+        var coefficients: [(Int, CGFloat)] = []
+
+        var count: Int { coefficients.isEmpty ? 2 : coefficients.count }
+
+        func tap(_ index: Int, aligned: Bool) -> (Int, CGFloat) {
+            if !coefficients.isEmpty { return coefficients[index] }
+            let weights = aligned && useNearestWhenAligned ? nearest : phase
+            return index == 0 ? (left, weights.0) : (right, weights.1)
+        }
+    }
+
+    package private(set) var imageWeightComputations = 0
+
     private struct State {
         var shouldAntialias = true
         var transform = CGAffineTransform.identity
@@ -343,6 +365,7 @@ public final class CGContext: Hashable {
 
     private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, allowScaling: Bool,
                            sourceMap: LayerImageSourceMap? = nil) {
+        imageWeightComputations = 0
         guard validTransform, !rect.isNull, !rect.isInfinite,
               rect.origin.x.isFinite, rect.origin.y.isFinite,
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
@@ -412,7 +435,7 @@ public final class CGContext: Hashable {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
 
-        func sample(_ x: Int, _ y: Int) -> [CGFloat] {
+        func sample(_ x: Int, _ y: Int) -> SIMD4<Double> {
             let base = y*image.bytesPerRow + x*components*sampleBytes
             func component(_ index: Int) -> CGFloat {
                 let index = little32 ? components-1-index : index
@@ -425,47 +448,44 @@ public final class CGContext: Hashable {
             }
             let a = hasAlpha ? component(first ? 0 : components-1) : 1
             let start = first ? 1 : 0
-            let rgb: [CGFloat]
+            let rgb: SIMD3<Double>
             if let table = indexedTable {
                 let index = Int((component(0)*255).rounded())*3
-                guard index+2 < table.count else { return [0,0,0,0] }
-                rgb = (0..<3).map { CGFloat(table[index+$0])/255 }
+                guard index+2 < table.count else { return .zero }
+                rgb = SIMD3(Double(CGFloat(table[index])/255),
+                            Double(CGFloat(table[index+1])/255), Double(CGFloat(table[index+2])/255))
             } else if space.model == .monochrome {
-                rgb = Array(repeating: component(start), count: 3)
+                rgb = SIMD3(repeating: Double(component(start)))
             } else {
-                rgb = (0..<3).map { component(start+$0) }
+                rgb = SIMD3(Double(component(start)), Double(component(start+1)), Double(component(start+2)))
             }
-            return rgb.map { premultiplied ? $0 : $0*a } + [a]
+            let color = premultiplied ? rgb : rgb * Double(a)
+            return SIMD4(color.x, color.y, color.z, Double(a))
         }
 
         // LayerContents U22 observes the whole phase staircase in a magnified
         // black/white edge. UIImageView Q13 confirms it at fractional scale,
         // independently of the image's shouldInterpolate flag.
+        let phaseWeights: [CGFloat] = [0, 15, 31, 63, 127]
         func phaseWeight(_ fraction: CGFloat) -> CGFloat {
             let lowerHalf = min(fraction, 1 - fraction)
-            let weights: [CGFloat] = [0, 15, 31, 63, 127]
             let index = Int((lowerHalf * 8).rounded())
-            let weight = weights[index] / 255
+            let weight = phaseWeights[index] / 255
             return fraction > 0.5 ? 1 - weight : weight
         }
 
-        func filteredSample(_ x: CGFloat, _ y: CGFloat) -> [CGFloat] {
-            let sx = x - 0.5, sy = y - 0.5
-            let ix = Int(floor(sx)), iy = Int(floor(sy))
-            let fx = sx - CGFloat(ix), fy = sy - CGFloat(iy)
-            let wx = nearestX ? fx.rounded() : phaseWeight(fx)
-            let wy = nearestY ? fy.rounded() : phaseWeight(fy)
-            let left = max(0, min(image.width - 1, ix))
-            let right = max(0, min(image.width - 1, ix + 1))
-            let top = max(0, min(image.height - 1, iy))
-            let bottom = max(0, min(image.height - 1, iy + 1))
-            let tl = sample(left, top), tr = sample(right, top)
-            let bl = sample(left, bottom), br = sample(right, bottom)
-            return (0..<4).map { channel in
-                let upper = tl[channel] * (1 - wx) + tr[channel] * wx
-                let lower = bl[channel] * (1 - wx) + br[channel] * wx
-                return upper * (1 - wy) + lower * wy
+        func filteredSample(_ horizontal: ImageAxisFilter, _ vertical: ImageAxisFilter) -> SIMD4<Double> {
+            let wx = nearestX ? horizontal.nearest : horizontal.phase
+            let wy = nearestY ? vertical.nearest : vertical.phase
+            let tl = sample(horizontal.left, vertical.left), tr = sample(horizontal.right, vertical.left)
+            let bl = sample(horizontal.left, vertical.right), br = sample(horizontal.right, vertical.right)
+            var result = SIMD4<Double>.zero
+            for channel in 0..<4 {
+                let upper = tl[channel] * Double(wx.0) + tr[channel] * Double(wx.1)
+                let lower = bl[channel] * Double(wx.0) + br[channel] * Double(wx.1)
+                result[channel] = upper * Double(wy.0) + lower * Double(wy.1)
             }
+            return result
         }
 
         // UIImageView Q13: the reduction impulse traces closely follow a
@@ -476,15 +496,24 @@ public final class CGContext: Hashable {
             return CGFloat(sin(Double(angle))) / angle
         }
 
-        func axisWeights(_ coordinate: CGFloat, count: Int, deviceScale: CGFloat,
-                         reducing: Bool, nearest: Bool = false) -> [(index: Int, weight: CGFloat)] {
+        func axisWeights(_ axis: LayerImageAxisSample, reducing: Bool, mapped: Bool,
+                         into filter: inout ImageAxisFilter) {
+            imageWeightComputations += 1
+            let coordinate = axis.coordinate, count = axis.count, deviceScale = axis.deviceScale
+            filter.offset = axis.offset
+            filter.coefficients.removeAll(keepingCapacity: true)
             if !reducing {
                 let center = coordinate - 0.5
                 let index = Int(floor(center))
                 let fraction = center - CGFloat(index)
-                let weight = nearest ? fraction.rounded() : phaseWeight(fraction)
-                return [(max(0, min(count - 1, index)), 1 - weight),
-                        (max(0, min(count - 1, index + 1)), weight)]
+                filter.left = max(0, min(count - 1, index))
+                filter.right = max(0, min(count - 1, index + 1))
+                let phase = phaseWeight(fraction)
+                let nearest = fraction.rounded()
+                filter.phase = (1 - phase, phase)
+                filter.nearest = (1 - nearest, nearest)
+                filter.useNearestWhenAligned = mapped && wholeReduction(deviceScale, aligned: true)
+                return
             }
             let extent = CGFloat(count) * deviceScale
             guard extent.isFinite, extent >= 2, count <= Int.max / 4 else {
@@ -498,55 +527,69 @@ public final class CGContext: Hashable {
             }
             let first = Int(ceil(center - radius))
             let last = Int(floor(center + radius))
-            var weights: [(Int, CGFloat)] = []
             var total: CGFloat = 0
             for source in first...last {
                 let t = (CGFloat(source) - center) / scale
                 let weight = (sinc(t) * sinc(t / 2) * 256).rounded(.down) / 256
-                weights.append((max(0, min(count - 1, source)), weight))
+                filter.coefficients.append((max(0, min(count - 1, source)), weight))
                 total += weight
             }
             guard total.isFinite, total > 0 else { nashiUnimplemented("CALayer.render(in:)") }
             // Q13's signed impulse rows support fixed-point normalization with
             // the rounding remainder assigned to the largest coefficient.
             let normalization = (total * 16).rounded(.up) / 16
-            var coefficients = weights.map { ($0.0, ($0.1 * 255 / normalization).rounded()) }
-            let remainder = 255 - coefficients.reduce(CGFloat.zero) { $0 + $1.1 }
             var peak = 0
-            for index in coefficients.indices where coefficients[index].1 >= coefficients[peak].1 {
-                peak = index
+            var sum: CGFloat = 0
+            for index in filter.coefficients.indices {
+                filter.coefficients[index].1 = (filter.coefficients[index].1 * 255 / normalization).rounded()
+                sum += filter.coefficients[index].1
+                if filter.coefficients[index].1 >= filter.coefficients[peak].1 { peak = index }
             }
-            coefficients[peak].1 += remainder
-            return coefficients.map { ($0.0, $0.1 / 255) }
+            filter.coefficients[peak].1 += 255 - sum
+            for index in filter.coefficients.indices { filter.coefficients[index].1 /= 255 }
         }
 
-        func weightedSample(_ horizontal: [(Int, CGFloat)], _ vertical: [(Int, CGFloat)],
-                            offsetX: Int, offsetY: Int) -> [CGFloat] {
-            var result = [CGFloat](repeating: 0, count: 4)
-            for (iy, wy) in vertical {
-                for (ix, wx) in horizontal {
-                    let rgba = sample(offsetX + ix, offsetY + iy)
-                    let weight = wx * wy
+        func weightedSample(_ horizontal: ImageAxisFilter, _ vertical: ImageAxisFilter,
+                            aligned: Bool) -> SIMD4<Double> {
+            var result = SIMD4<Double>.zero
+            for row in 0..<vertical.count {
+                let (iy, wy) = vertical.tap(row, aligned: aligned)
+                for column in 0..<horizontal.count {
+                    let (ix, wx) = horizontal.tap(column, aligned: aligned)
+                    let rgba = sample(horizontal.offset + ix, vertical.offset + iy)
+                    let weight = Double(wx * wy)
                     for channel in 0..<4 { result[channel] += rgba[channel] * weight }
                 }
             }
-            let alpha = Self.clamp(result[3])
-            return result.prefix(3).map { min(alpha, Self.clamp($0)) } + [alpha]
+            let alpha = Self.clamp(CGFloat(result[3]))
+            for channel in 0..<3 { result[channel] = Double(min(alpha, Self.clamp(CGFloat(result[channel])))) }
+            result[3] = Double(alpha)
+            return result
         }
 
-        func reducedSample(_ x: CGFloat, _ y: CGFloat) -> [CGFloat] {
-            let horizontal = axisWeights(x, count: image.width, deviceScale: horizontalScale, reducing: reduceX)
-            let vertical = axisWeights(y, count: image.height, deviceScale: verticalScale, reducing: reduceY)
-            return weightedSample(horizontal, vertical, offsetX: 0, offsetY: 0)
-        }
+        // An axis-aligned inverse (including swapped axes) makes each source
+        // coordinate depend on just one device axis. Lazily fill the caches so
+        // clipped-out coordinates do not evaluate the filter at all.
+        let directAxes = inverse.b == 0 && inverse.c == 0
+        let swappedAxes = inverse.a == 0 && inverse.d == 0
+        let cacheAxes = directAxes || swappedAxes
+        let filtered = sourceMap != nil || reduceX || reduceY || (allowScaling && !unitMapping)
+        var horizontalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? width : height) : 0)
+        var verticalFilters = [ImageAxisFilter?](repeating: nil, count: filtered && cacheAxes ? (directAxes ? height : width) : 0)
+        var horizontalScratch = ImageAxisFilter()
+        var verticalScratch = ImageAxisFilter()
 
-        func mappedSample(_ x: LayerImageAxisSample, _ y: LayerImageAxisSample, aligned: Bool) -> [CGFloat] {
-            func weights(_ axis: LayerImageAxisSample) -> [(Int, CGFloat)] {
-                axisWeights(axis.coordinate, count: axis.count, deviceScale: axis.deviceScale,
-                            reducing: image.shouldInterpolate && axis.deviceScale < 1,
-                            nearest: wholeReduction(axis.deviceScale, aligned: aligned))
+        func prepare(_ axis: LayerImageAxisSample, reducing: Bool, index: Int,
+                     cache: inout [ImageAxisFilter?], scratch: inout ImageAxisFilter) -> ImageAxisFilter {
+            if cacheAxes {
+                if let filter = cache[index] { return filter }
+                var filter = ImageAxisFilter()
+                axisWeights(axis, reducing: reducing, mapped: sourceMap != nil, into: &filter)
+                cache[index] = filter
+                return filter
             }
-            return weightedSample(weights(x), weights(y), offsetX: x.offset, offsetY: y.offset)
+            axisWeights(axis, reducing: reducing, mapped: sourceMap != nil, into: &scratch)
+            return scratch
         }
 
         let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
@@ -573,20 +616,35 @@ public final class CGContext: Hashable {
                 u = Self.clamp(u); v = Self.clamp(v)
                 let x = u*CGFloat(image.width)
                 let y = v*CGFloat(image.height)
-                let rgba: [CGFloat]
-                if let sourceMap {
-                    let (horizontal, vertical, aligned) = sourceMap(u, v)
-                    rgba = mappedSample(horizontal, vertical, aligned: aligned)
-                } else if reduceX || reduceY {
-                    rgba = reducedSample(x, y)
-                } else if allowScaling && !unitMapping {
-                    rgba = filteredSample(x, y)
+                let rgba: SIMD4<Double>
+                if filtered {
+                    let horizontal: LayerImageAxisSample
+                    let vertical: LayerImageAxisSample
+                    let mappedAligned: Bool
+                    if let sourceMap {
+                        (horizontal, vertical, mappedAligned) = sourceMap(u, v)
+                    } else {
+                        horizontal = LayerImageAxisSample(coordinate: x, offset: 0, count: image.width, deviceScale: horizontalScale)
+                        vertical = LayerImageAxisSample(coordinate: y, offset: 0, count: image.height, deviceScale: verticalScale)
+                        mappedAligned = false
+                    }
+                    let horizontalFilter = prepare(horizontal,
+                        reducing: image.shouldInterpolate && horizontal.deviceScale < 1,
+                        index: directAxes ? column : row, cache: &horizontalFilters, scratch: &horizontalScratch)
+                    let verticalFilter = prepare(vertical,
+                        reducing: image.shouldInterpolate && vertical.deviceScale < 1,
+                        index: directAxes ? row : column, cache: &verticalFilters, scratch: &verticalScratch)
+                    if sourceMap != nil || reduceX || reduceY {
+                        rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)
+                    } else {
+                        rgba = filteredSample(horizontalFilter, verticalFilter)
+                    }
                 } else {
                     rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
                 }
                 var packed: UInt32 = 0
                 for c in 0..<4 {
-                    packed |= UInt32((Self.clamp(rgba[c]*state.alpha)*255).rounded()) << (8*c)
+                    packed |= UInt32((Self.clamp(CGFloat(rgba[c])*state.alpha)*255).rounded()) << (8*c)
                 }
                 pixels[column] = packed
             }
