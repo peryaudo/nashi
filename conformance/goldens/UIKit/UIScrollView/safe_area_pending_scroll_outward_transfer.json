@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_pending_scroll_outward_transfer",
+  "records": [
+    {
+      "key": "beforeSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "beforeCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "movedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "movedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "movedOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "movedCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "transferredSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "transferredAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "transferredOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "transferredCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "afterLayoutAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "afterLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "afterLayoutCallbacks",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081da9ca7b79bddf430b3c49425c4409135a533434642f9b1eb6cde78c7930de"
+}

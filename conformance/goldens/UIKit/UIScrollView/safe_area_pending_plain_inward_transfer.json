@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_pending_plain_inward_transfer",
+  "records": [
+    {
+      "key": "beforeSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "movedSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "transferredSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "afterLayoutSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13148bdaab64868036aab32f93fed7a8b4cd99fc0f099e688d295ba0345e336d"
+}

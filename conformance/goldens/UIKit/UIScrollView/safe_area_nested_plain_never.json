@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_nested_plain_never",
+  "records": [
+    {
+      "key": "entrySafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zeroSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zeroLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "furtherSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "furtherOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 100.0]
+    },
+    {
+      "key": "furtherLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "furtherLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 100.0]
+    },
+    {
+      "key": "endSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "endOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 600.0]
+    },
+    {
+      "key": "endLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "endLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d0737b56c2550c77d739b4b35bc94acc15883d0f2eb62a632e7531f496caca5"
+}

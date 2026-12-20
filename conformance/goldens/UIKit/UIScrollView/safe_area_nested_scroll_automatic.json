@@ -1,0 +1,208 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_nested_scroll_automatic",
+  "records": [
+    {
+      "key": "entrySafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "entryCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "entryOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "entryLayoutSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "entryLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "zeroSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zeroCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "zeroOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zeroLayoutSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroLayoutAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "zeroLayoutCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "zeroLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "furtherSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "furtherAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "furtherOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "furtherCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "furtherOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 100.0]
+    },
+    {
+      "key": "furtherLayoutSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "furtherLayoutAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "furtherLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "furtherLayoutCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "furtherLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 100.0]
+    },
+    {
+      "key": "endSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "endAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "endOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "endCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "endOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 634.0]
+    },
+    {
+      "key": "endLayoutSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "endLayoutAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "endLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "endLayoutCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "endLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 634.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f26820752d0bd89d6d698e76933d660a2f04b60d9dd72420051944cd45bee6da"
+}
