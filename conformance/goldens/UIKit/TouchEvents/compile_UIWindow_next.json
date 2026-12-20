@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIWindow_next",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5a300043795c5f6da7a6f3c17568303fa044fb7c5b02da87c359576237e7290"
+}

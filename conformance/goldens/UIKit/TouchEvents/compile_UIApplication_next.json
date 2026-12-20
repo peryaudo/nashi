@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIApplication_next",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6f5716d50c5988f4c1dd89c70cd1884c1ea1b3b3f2f4e0a8c089b37893d4623"
+}
