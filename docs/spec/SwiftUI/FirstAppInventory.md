@@ -88,7 +88,8 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/<Type>`, one unlisted area per type ([FormControls](FormControls.md), "Which area the entries are under") | `Picker`, `PickerStyle`, `Slider`, `Toggle` |
 | `SwiftUI/List` | `GroupedListStyle` |
 | `SwiftUI/ListType`, `SwiftUI/Section`, `SwiftUI/ListStyle`, unlisted ([List](List.md), "Which area the entries are under") | `List`; `Section`; `ListStyle` |
-| `SwiftUI/NavigationStack` | `NavigationStack`, `NavigationPath`, `NavigationLink`, the navigation view style, the toolbar types |
+| `SwiftUI/NavigationStack` | `NavigationStack` |
+| `SwiftUI/<Type>`, one unlisted area per type ([NavigationStack](NavigationStack.md), "Which area the entries are under") | `NavigationPath`, `NavigationLink`, `NavigationViewStyle`, `StackNavigationViewStyle`, `ToolbarContent` with the conformance of `Never` to it, `ToolbarContentBuilder`, `ToolbarItem`, `ToolbarItemPlacement` |
 | `SwiftUI/Searchable` | `SearchFieldPlacement` |
 | `SwiftUI/AppScene` | `App`, the conformance of `Never` to `Scene` |
 | `SwiftUI/<Type>`, one unlisted area per type ([AppScene](AppScene.md), "Which area the entries are under") | `Scene`, `SceneBuilder`, `WindowGroup`, `UIApplicationDelegateAdaptor` |
@@ -653,7 +654,7 @@ in SwiftUI.
 `CountriesListView.swift` reads `path.isEmpty` in the two-argument `onChange`
 closure for `navigationPath`. The public property is `var isEmpty: Bool { get }`
 ([NavigationPath.isEmpty](https://developer.apple.com/documentation/swiftui/navigationpath/isempty)).
-Its owner is `SwiftUI/NavigationStack`, with availability following `NavigationPath`.
+Its entry is under `SwiftUI/NavigationPath`, with availability following `NavigationPath`.
 The typed ownership witness binds a `NavigationPath` getter to a function returning
 `Bool`. The mapping uses the qualified receiver spelling because the app also
 reads `isEmpty` on collections and strings. The two value probes distinguish an

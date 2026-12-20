@@ -1,0 +1,265 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/NavigationStack
+
+Spec memo for a `NavigationStack` driven by a path, with `NavigationLink` by value and by destination, `navigationDestination(for:destination:)`, `navigationTitle`,
+`navigationBarTitle`, and `toolbar` with a `ToolbarItem` in the default placement. The stack of controllers and the bar under it are in
+[UINavigationController](../UIKit/UINavigationController.md), evaluation and identity in [ViewCore](ViewCore.md) and [Updates](Updates.md), size and place in [Layout](Layout.md),
+a list as content in [List](List.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/NavigationStack.md).
+
+The oracle has not run for this area. Every statement below is documented, or cites a recording of an earlier item.
+
+## Scope
+
+What must match is the frames of bar and content, the structural snapshot, the path as the app reads it, and the `body` counts after each step, for views whose updates come to rest
+and for ordinary sizes. Feedback that does not come to rest, and non-finite or degenerate input, are outside the bound; the gaps file holds them. The set of probes closes after the
+second review round.
+
+## Sources
+
+Fetched 2026-12-20, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [Stack] [S.root] | S/navigationstack, S/navigationstack/init(root:) |
+| [S.path] [S.data] | S/navigationstack/init(path:root:)-63x0h, S/navigationstack/init(path:root:) |
+| [Guide] | S/understanding-the-navigation-stack |
+| [Path] | S/navigationpath |
+| [P.init] | S/navigationpath/init(_:)-dfls, S/navigationpath/init(_:)-7orbl, S/navigationpath/init(_:) |
+| [P.count] [P.append] [P.remove] | S/navigationpath/count, S/navigationpath/append(_:), S/navigationpath/append(_:)-64o0f, S/navigationpath/removelast(_:) |
+| [P.codable] | S/navigationpath/codable, S/navigationpath/codablerepresentation |
+| [Link] [L.old] | S/navigationlink, S/navigationlink-deprecated |
+| [L.value] | S/navigationlink/init(value:label:), S/navigationlink/init(value:label:)-4jswo |
+| [L.title] | S/navigationlink/init(_:value:) with -kj9v, -810b2, -91u0d, -9ziux, -6lti0 |
+| [L.dest] | S/navigationlink/init(destination:label:), S/navigationlink/init(_:destination:), S/navigationlink/init(_:destination:)-6z03e |
+| [L.detail] | S/navigationlink/isdetaillink(_:) |
+| [Dest] | S/view/navigationdestination(for:destination:) |
+| [title] [titles] | S/view/navigationtitle(_:)-43srq, S/view/navigationtitle(_:)-avgj, S/configure-your-apps-navigation-titles |
+| [barTitle] | S/view/navigationbartitle(_:)-7fhkr |
+| [mode] | S/view/navigationbartitledisplaymode(_:), S/navigationbaritem/titledisplaymode, S/navigationbaritem/titledisplaymode/automatic |
+| [backHidden] [dismiss] | S/view/navigationbarbackbuttonhidden(_:), S/environmentvalues/dismiss |
+| [toolbar] [toolbarViews] | S/view/toolbar(content:), S/view/toolbar(content:)-7vdkx |
+| [TI] [TI.init] [TC] | S/toolbaritem, S/toolbaritem/init(placement:content:), S/toolbarcontent |
+| [TB] | S/toolbarcontentbuilder, with /buildexpression(_:)-76w0r, /buildblock(_:_:), /buildif(_:) |
+| [TP] [TP.auto] | S/toolbaritemplacement, S/toolbaritemplacement/automatic |
+| [topics] [migrate] | S/navigation, S/toolbars, S/migrating-to-new-navigation-types |
+| [W10054] | https://developer.apple.com/videos/play/wwdc2022/10054/ (transcript, "The SwiftUI cookbook for navigation") |
+| [trees] | [docs/first-app-trees.md](../../first-app-trees.md), the oracle's recording of the first app's launch |
+
+The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2): they write `ContentBuilder` for `ViewBuilder` and `ToolbarContentBuilder`. `navigationBarTitle`,
+`navigationViewStyle` and `NavigationLink.init(destination:label:)` with a view as argument are deprecated from 27.3, so they are current here.
+
+## Documented behavior
+
+### Stack and path
+
+- D1. A stack shows a root view, or the view pushed last over it. The root cannot be removed [Stack].
+- D2. Each element of the path stands for one pushed view, in order from the bottom to the top; an empty path shows the root [Stack] [W10054].
+- D3. The path is shared state. Elements that the app adds push views, and elements it removes pop them. Emptying the path returns to the root [Stack] [W10054]. Assigning a path of several elements
+  shows the view of the last one, and going back from there shows the one of the element before it [Stack].
+- D4. The stack writes to the binding in turn: it adds the value when a link by value pushes, and removes the last one when the user goes back [Stack] [W10054].
+- D5. Without a path argument the stack keeps that state itself [S.root] [Stack].
+- D6. The path is a `NavigationPath`, for elements of different types [Path] [S.path], or a collection whose elements have one type [S.data] [Guide].
+- D7. `NavigationPath` erases the types of its elements. It can be made empty or from a sequence [P.init], counted [P.count], appended to [P.append], and shortened from the end by a number of
+  elements, one by default, which must lie between zero and the count [P.remove]. Two paths can be compared [Path]; when they are equal is not said.
+
+### Destinations
+
+- D8. `navigationDestination(for:destination:)` gives the view for the elements of one type. The stack finds the modifier by the type of the element [Stack] [Dest].
+- D9. The modifier may stand anywhere inside the stack, also inside a view that was pushed [W10054], but not inside a lazy container such as a list, where it may not be seen [Dest] [W10054]. Several modifiers for different
+  types may be there at once [Stack] [Dest].
+- D10. What a path element with no matching modifier shows is not said. Neither is which of two modifiers for one type wins.
+
+### Links
+
+- D11. A link by value stores a copy of its value. When activated, it looks for a modifier for the type of the value in the enclosing stack and pushes that view; without one it does nothing [L.value].
+- D12. A link whose value is `nil` is disabled [L.value].
+- D13. A link by destination pushes the view it was given. The app's path does not change by it [Guide] [L.dest].
+- D14. Views pushed by destination lie above all those pushed by value. Pushing a value while such views are shown removes them first [Guide].
+- D15. A link outside of any stack typically looks disabled [Guide].
+- D16. The label is any view [Link], or a `Text` made from a key or a string [L.title] [L.dest]; a key and a string differ as they do for `Text` ([Text](Text.md), D1 and D2).
+- D17. The app decides the look of a link by its label [Link]. No page tells the look of a link outside a list: its font, color, or the space around the label.
+
+### Titles
+
+- D18. On iOS the bar shows the title of the view that is on top of the stack [title] [titles].
+- D19. `navigationTitle` and `navigationBarTitle` each take a key, which is looked up, or a string [title] [barTitle]. For a key that cannot be resolved, the page of `navigationBarTitle` says that the key itself is
+  shown [barTitle].
+- D20. `navigationBarTitle` is said to work only in a visible view inside a `NavigationView` [barTitle]. That page is older than `NavigationStack`; the first app uses it there. The oracle decides (B4).
+- D21. The display mode of a title is `automatic` unless set. That takes over the mode of the item before it [mode]. What it gives for the root is not said; [trees] shows a large one.
+
+### Back
+
+- D22. Every pushed view gets a back button in the bar, unless the app hides it [Stack] [backHidden]. With the root on top there is none to use [Stack].
+- D23. Going back removes the top view, and the last element of the path if the view came from the path [Stack] [W10054].
+
+### Toolbar
+
+- D24. `toolbar(content:)` puts items into the navigation bar [toolbar]. A `ToolbarItem` holds one view and a placement, which is `automatic` if none is given [TI.init].
+- D25. On iOS an item with the automatic placement is at the trailing side of the bar [TP.auto].
+- D26. Items that do not fit go to an overflow menu [TP]. This is outside the area.
+
+### Taps
+
+No public call on the oracle's host delivers a tap ([TouchEvents](../UIKit/TouchEvents.md)). The target follows D4, D11 to D14, D22 and D23 here; see "Taps, shown on the target only".
+
+## Recorded by earlier items
+
+[trees] holds the launch of the first app on a screen of 402 by 874 points: a stack with a list, a title, a search field at the bottom and one toolbar item. The recording gives frames and public class names only; which
+node is which is an inference from the frames.
+
+| Node | Frame |
+|---|---|
+| the content | 0, 0, 402, 874: it lies under the bar |
+| the bar | 0, 62, 402, 106 |
+| its upper part, with the inline title and the items | 0, 62, 402, 54 |
+| its lower part, with the large title | 0, 116, 402, 52 |
+| the container of the inline title | 162, 88.666667, 78, 20.666667 |
+| the capsule of the trailing item | 270.666667, 62, 115.333333, 44: it ends 16 points from the edge |
+| the item's content in it | 274.666667, 66, 107.333333, 36: 4 points inside the capsule on every side |
+
+So the root has a large title there with nothing set, the bar has the height that `geometry_large_always` gives for UIKit (106 points; 54 inline, [UINavigationController](../UIKit/UINavigationController.md), N24 to N26), and
+the list's first row starts at 168, where the bar ends. Not shown there: a root without a title, content that does not scroll, a pushed view, and the bar's public class.
+
+## Declarations
+
+- Declared before: both initializers of `NavigationStack` for a `NavigationPath`, `NavigationLink.init(destination:label:)` with a view and `init(value:label:)` twice, `NavigationPath` with `init()`, `isEmpty`,
+  `append(_:)` twice and `==`, `ToolbarItem.init(placement:content:)`, the part of `ToolbarContentBuilder` that one item needs, and the modifiers named at the top.
+- Added with entries, all trapping: `NavigationStack.init(path:root:)` for a collection, which makes the type whole; `NavigationLink.init(destination:label:)` with a closure, `init(_:destination:)` and `init(_:value:)` for
+  a key and a string; `NavigationPath.init(_:)` for a sequence, `count` and `removeLast(_:)`. No compile probe names them yet.
+- A link by value has two overloads for each form, one for a value that is `Codable` too [L.value]. They differ only in what `NavigationPath.codable` can give later [L.value], which is left out; so both do the same here.
+- The string forms of `navigationTitle`, `navigationBarTitle`, `NavigationLink.init(_:destination:)` and `init(_:value:)` are marked as disfavored on the target, as `Text.init(_:)` is, so that a literal makes a key. That a
+  literal does so in Apple's SDK is C2.
+- `NavigationLink.Body` and `NavigationStack.Body` are no `Never` on the oracle (`body_kind_NavigationLink` and the entries in [WitnessInventory](WitnessInventory.md)); `ToolbarItem.Body` is `Never`.
+
+### Which area the entries are under
+
+`SwiftUI/NavigationStack` keeps the entries of `NavigationStack`, which is whole. The other types go to areas that are not targets:
+
+| Area | Entries |
+|---|---|
+| `SwiftUI/NavigationLink`, `SwiftUI/NavigationPath` | the type of that name |
+| `SwiftUI/ToolbarItem`, `SwiftUI/ToolbarItemPlacement`, `SwiftUI/ToolbarContentBuilder` | the type of that name |
+| `SwiftUI/ToolbarContent` | the protocol, and the conformance of `Never` to it |
+| `SwiftUI/NavigationViewStyle`, `SwiftUI/StackNavigationViewStyle` | the type of that name. The second is whole, but belongs to the work on `NavigationView`, not to this area |
+
+The modifiers are under `SwiftUI/View`, as before.
+
+## How to observe
+
+- Mount in a hosting controller that is the root of a visible window of the screen's size, as the probes of ViewCore and List do. Put a `GeometryReader` in the background of the root's content and of each destination's content, and collect the
+  global frames by a preference keyed by name. Keep the last reading of each name inside the view as well as the value that arrives outside the stack: whether a preference leaves the stack at all is G1. If it does
+  not, use the inner readings and say so here.
+- Change the path from outside by an object that the probe holds, or by a closure that `body` stores. Use a binding of the probe's own, `Binding(get:set:)`, where the question is what the stack writes: record each write with the count
+  of elements.
+- A path change may animate. Wait with `ProbeRunLoop` until no change has come for a while, then record. Record no value of the time between.
+- Use content of fixed size, such as a color in a frame, and a flexible one (`Color` without a frame), which shows the region the stack offers.
+- Reach the UIKit objects by public API only: walk the children of the hosting controller and test `as? UINavigationController`; walk the views and test `as? UINavigationBar`. Record how many there are, the bar's frame, the number
+  of controllers, and for the top one `navigationItem.title`. None being found is an answer too. Do not read members of the bar item that trap on the target (the button items, `titleView`, `isNavigationBarHidden`), and name no private class.
+- The labels of titles are read by the walk of N30 in [UINavigationController](../UIKit/UINavigationController.md): text, point size, visibility, height. Widths depend on the system font and go under the tolerance of `SystemFont`.
+  Give titles short texts.
+- A toolbar item's content takes its own frame by a `GeometryReader` and writes it into the probe's object. Use a color of a fixed size, so that no font enters.
+- Count the bodies of: the view that owns the path, the root's content, each destination's content, the closure of each destination modifier, the toolbar item's content, a link's label.
+- Do not look for recognizers, and call no action of a button of the bar.
+
+## Unspecified: confirm with a probe
+
+### Compilation
+
+- C1. The added initializers compile as the pages write them, with `Array` and with `NavigationPath` as path, and with a link's value that is `Hashable` only and one that is `Codable` too. The type of a link by value has `Never` as `Destination`.
+- C2. Which overload a literal takes in `navigationTitle("a")`, `navigationBarTitle("a")` and `NavigationLink("a", value: 1)`: the key or the string. Distinguished as for `Text`.
+- C3. A collection that is not `RangeReplaceableCollection` as path, and an element that is not `Hashable`: rejected.
+
+### `NavigationPath` as a value
+
+- P1. `count` and `isEmpty` after `init()`, after `init(_:)` from an empty and from a three-element array, after each `append`, and after `removeLast()`, `removeLast(2)`, `removeLast(0)`.
+- P2. `==` for: two empty paths; the same values in the same order; another order; the same number as `Int` and as `Int64` (equal as `AnyHashable`, perhaps not as elements); a path made by `append` and one made by `init(_:)`; a
+  value appended as `Hashable` only through a generic function and the same value appended as `Codable`.
+- P3. Copies are independent: append to a copy and read the first.
+- P4. Each in a probe of its own, since the process may end: `removeLast()` of an empty path, `removeLast(2)` of one element, `removeLast(-1)`.
+
+### Geometry
+
+- G1. Whether a preference set in the root's content, in a destination and in a toolbar item reaches a reader outside the stack; after a push, whether the covered root still contributes; the order of the values.
+- G2. The region of a flexible content with no title: from the safe area's top (62), or from below an inline bar (116); and whether a bar is there at all.
+- G3. The same with a title on the root. Candidates for the top: 116 (inline), 168 (large). Content that does not scroll and a `List` may differ.
+- G4. `safeAreaInsets` by the `GeometryProxy` in the root's content, and the frame with `ignoresSafeArea()`: which part of the bar counts as inset. Likewise the bottom (34).
+- G5. The place of a content of a fixed size in the region: centered, as in a hosting controller without a stack. A `VStack` of two views likewise.
+- G6. The region of a pushed view: with a title, without one, over a root with and without a title. `automatic` takes over the mode of the item before (D21); so a pushed view is large under a large root, or inline when the system decides otherwise.
+- G7. The frame of the bar by `as? UINavigationBar` in each case of G2, G3 and G6, and again after popping.
+- G8. The stack's own size: in a `VStack` beside a fixed view, in a frame of 300 by 400, and by `sizeThatFits(in:)` of the hosting controller. All of the space, or that of the root.
+- G9. A stack in a frame that does not touch the top of the screen (200 points below it): the bar's origin relative to the stack, and whether the 62 points of the status bar still count.
+- G10. The structural snapshot of: an untitled root; a titled root; after a push; after the pop back; with one toolbar item. What is there of public classes and frames, and whether the snapshot after a pop equals the first one.
+
+### Pushing and popping by the path
+
+- N1. The path is empty at first, then one element is appended: the frames of both contents, the snapshot, the controllers of the stack (if one is found) and the counts. The pop by `removeLast()`, and a second push of the same element.
+- N2. Three elements appended at once, one after another in one run-loop turn, and in three turns: which destinations are evaluated, all three or only the top one, and how often.
+- N3. A path that is not empty at mounting, with one and with three elements: shown at once, or after the first frame; which destinations have appeared at rest.
+- N4. Popping from three elements to one, and to none by a new path. A pop of the top and a push in one turn (the last element replaced), and a change of the middle element under an unchanged top.
+- N5. The whole path replaced by one of the same count and other values; by an equal one (no evaluation, or one).
+- N6. The same with an `Array` as path. Equal frames and counts, or not. A path with the same element twice: two views with state of their own.
+- N7. The state of the root (a `@State` counter) after a push and a pop: kept. The state of a destination after it was popped and pushed again: new, or kept. The state of a destination when the element below it changes, and when its own element is replaced by another of
+  the same type.
+- N8. The writes to the binding while the app changes the path: none, or one that confirms it. And the writes at mounting.
+- N9. A `NavigationStack` without a path: the frames and the snapshot equal those of one with an empty path.
+- N10. `onAppear` and `onDisappear` of root and destination on a push, a pop, and a push of two at once: order, and whether the covered root disappears. Order against the first evaluation of the new body.
+- N11. Counts for an update that has nothing to do with the path: a state of the owner that the root reads, one that only the destination reads, with a destination on top. Whether the covered root is evaluated at once, or when it is shown again.
+- N12. The destination's closure captures a state of the owner: after a change, the shown destination has the new value, or the old one.
+
+### Destinations
+
+- T1. Two types in one path (`Int` and `String`), each with its modifier: each element gets its own view.
+- T2. An element of a type without a modifier: the snapshot and frames; whether the path keeps the element; and what an element above it, which has a modifier, shows. The system may show a view of its own, which the snapshot tells.
+- T3. Two modifiers for one type, the inner and the outer one, and two on sibling views: which of them wins. Mark the destinations by different sizes.
+- T4. A modifier inside a pushed view for a type that occurs above it in the path; and for a type that occurs below it.
+- T5. The modifier on the `NavigationStack` from outside, and one inside an `if` that is false at first and then true: whether an element that waits for it gets its view.
+- T6. A path element of a subtype, or an optional: a value appended as `Int?` with a modifier for `Int`, and for `Int?`. Nothing is documented about conversion, so the exact type is expected.
+- T7. A custom environment value set on the stack, on the root inside the stack, and on the destination: which of them the destination sees. The modifiers on the root inside the stack are the case to tell.
+
+### Links
+
+- K1. The frame and the snapshot of a link with a label of a fixed size, by value and by destination, outside a list: the label's frame alone, or with space around it. Equal to a `Button` with the same label, or not.
+- K2. A link in a row of a `List`: the label's frame, the width offered to it, the row's height, and what the disclosure indicator takes. Against a row without a link in the same list.
+- K3. `\.isEnabled` in the label of: a link by value in a stack, one with a `nil` value, one without a matching modifier, a link outside a stack, a link under `disabled(true)`.
+- K4. Counts: the destination closure of `NavigationLink(destination:label:)` when the link is mounted but not used, and the `body` of a destination passed as a view. The label's count when the path changes.
+- K5. The font and color that a label with a `Text` gets, by `\.font` in its environment and by its height with the test font: changed by the link, or not.
+
+### Titles
+
+- B1. With `navigationTitle("a")` on the root: the top item's `title`, the labels with text, size and visibility, the bar's frame. After a push to a destination with a title "b" and after popping.
+- B2. The title taken from a state, changed while shown: the new text, and the counts. The title removed by a condition, and set again: the height of the bar follows, or stays.
+- B3. Two `navigationTitle` in one screen: an inner and an outer one, and two on siblings in a `VStack`. First, last, inner or outer wins.
+- B4. `navigationBarTitle("a")` inside a `NavigationStack` against `navigationTitle("a")`: the same record, or nothing at all (D20). Both on one view.
+- B5. `navigationTitle` on the `NavigationStack` from outside, and without any stack: no effect, and equal frames to a view without it.
+- B6. The empty string as title against no title: the bar's height.
+- B7. The text of the back button in the bar's labels, when the root has a title and when it has none. In UIKit no text is shown for an implicit title (N30 there).
+- B8. A key with an interpolation, `navigationTitle("n \(3)")`: the text.
+
+### Toolbar
+
+- U1. One item with a color of 40 by 30 in an untitled and in a titled root: its global frame. From [trees] the trailing edge of a capsule 44 points high lies at 386, with 4 points around the content; whether that holds for a small view, and whether the content is
+  centered in it, is open. Contents of 10 by 10 and 100 by 20 show the least size of the capsule.
+- U2. Two modifiers with one item each, on one view and on the root and its child: both are shown or one, in which order, in one capsule or two.
+- U3. The size proposed to a flexible view in an item, and the result for a content higher than the bar (80 points).
+- U4. An item on the root after a push of a view without items: gone, or kept. An item on the destination likewise; after popping.
+- U5. An item whose content reads a state of the owner: after a change, its new size, and the counts of owner, item and root content.
+- U6. Whether the item changes the region of the content: not expected, since the bar keeps its height.
+- U7. `toolbar` outside of a stack: nothing is shown, and the content's frame stays.
+- U8. The environment in an item: a custom value set outside the stack and one on the view that has the modifier.
+
+## Taps, shown on the target only
+
+Unit tests written after the documentation; never reported as matching the oracle. Each reads the path, the frames and the top title after a tap injected through the host.
+
+- A tap on a link by value appends the value to the bound path by one write and shows the destination (D4, D11).
+- A tap on a link by destination shows the view and leaves the path as it is (D13).
+- A tap on a link with a `nil` value, and on one without a matching modifier, changes nothing (D11, D12).
+- A tap on the back button removes the last element by one write and shows the view below (D23). Over a view pushed by destination it removes that view and leaves the path (D13, D23).
+- A value appended by the app while views pushed by destination are shown removes these first (D14).
+
+## Not probed
+
+- All points above, until goldens exist.
+- D14 and what a pop by the path does to views pushed by destination: such views come only by a tap, so no probe can make them.
+- The overflow of items (D26), the look of the bar and of the capsule, and frames during a transition.

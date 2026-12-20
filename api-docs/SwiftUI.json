@@ -5134,7 +5134,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationLink",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_NavigationLink",
       "membersTranscribed": false
     },
@@ -5153,7 +5153,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationLink",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_NavigationLink"
     },
     {
@@ -5181,7 +5181,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(destination:label:)-9dxix",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationLink",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationLink_init_destination"
     },
     {
@@ -5200,7 +5200,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(value:label:)",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationLink",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationLink_init_value"
     },
     {
@@ -5219,7 +5219,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(value:label:)-4jswo",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationLink",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_NavigationLink_init_value_hashable"
     },
     {
@@ -5237,7 +5237,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_NavigationPath",
       "membersTranscribed": false
     },
@@ -5256,7 +5256,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_NavigationPath"
     },
     {
@@ -5274,7 +5274,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/init()",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationPath_init"
     },
     {
@@ -5292,7 +5292,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/isempty",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationPath_isEmpty"
     },
     {
@@ -5310,7 +5310,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/append(_:)",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_NavigationPath_append_codable"
     },
     {
@@ -5328,7 +5328,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/append(_:)-64o0f",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_NavigationPath_append_hashable"
     },
     {
@@ -5348,7 +5348,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/navigationstack",
       "area": "SwiftUI/NavigationStack",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_NavigationStack",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "NavigationStack:View",
@@ -5428,7 +5428,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/navigationviewstyle",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationViewStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_NavigationViewStyle",
       "membersTranscribed": false
     },
@@ -7275,7 +7275,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/stacknavigationviewstyle",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/StackNavigationViewStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_StackNavigationViewStyle",
       "membersTranscribed": true
     },
@@ -7301,7 +7301,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/stacknavigationviewstyle",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/StackNavigationViewStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_StackNavigationViewStyle"
     },
     {
@@ -7326,7 +7326,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/stacknavigationviewstyle/init()",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/StackNavigationViewStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_StackNavigationViewStyle_init"
     },
     {
@@ -8017,7 +8017,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbarcontent",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarContent",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_ToolbarContent",
       "membersTranscribed": false
     },
@@ -8036,7 +8036,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbarcontent/body-swift.associatedtype",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarContent",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_ToolbarContent"
     },
     {
@@ -8054,7 +8054,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbarcontent/body-swift.property",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarContent",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_ToolbarContent"
     },
     {
@@ -8072,7 +8072,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarContentBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_ToolbarContentBuilder",
       "membersTranscribed": false
     },
@@ -8091,7 +8091,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildblock(_:)-p2yj",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarContentBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ToolbarContentBuilder_buildBlock"
     },
     {
@@ -8109,7 +8109,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbarcontentbuilder/buildexpression(_:)-76w0r",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarContentBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ToolbarContentBuilder_buildExpression"
     },
     {
@@ -8127,7 +8127,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbaritem",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarItem",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_ToolbarItem",
       "membersTranscribed": false
     },
@@ -8148,7 +8148,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbaritem",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarItem",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_ToolbarItem"
     },
     {
@@ -8166,7 +8166,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbaritem",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarItem",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_ToolbarItem"
     },
     {
@@ -8185,7 +8185,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbaritem/init(placement:content:)",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarItem",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_ToolbarItem_init"
     },
     {
@@ -8203,7 +8203,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarItemPlacement",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_ToolbarItemPlacement",
       "membersTranscribed": false
     },
@@ -8222,7 +8222,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toolbaritemplacement/automatic",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarItemPlacement",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ToolbarItemPlacement_automatic"
     },
     {
@@ -10015,7 +10015,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/never",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarContent",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Never",
       "note": "Availability is that of the protocol; the page gives none for the conformance."
     },
@@ -10841,7 +10841,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationLink",
       "compileProbe": "SwiftUI/WitnessInventory/compile_NavigationLink_body",
       "note": "The member has no page under NavigationLink; the page is that of the View requirement. Availability is that of the entry NavigationLink:View."
     },
@@ -10861,7 +10861,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/NavigationPath",
       "compileProbe": "SwiftUI/WitnessInventory/compile_NavigationPath_equal",
       "note": "The member has no page under NavigationPath; the page is that of the Equatable requirement. Availability is that of the entry NavigationPath:Equatable."
     },
@@ -11446,7 +11446,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/identifiable/id-swift.property",
-      "area": "SwiftUI/NavigationStack",
+      "area": "SwiftUI/ToolbarItem",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ToolbarItem_id_witness",
       "where": "ID : Hashable",
       "requirementOf": "Identifiable",
@@ -14516,6 +14516,222 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/tag(_:includeoptional:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FormControls/compile_form_control_members"
+    },
+    {
+      "name": "NavigationStack.init(path:root:)",
+      "kind": "init",
+      "declaration": "nonisolated init(path: Binding<Data>, @ViewBuilder root: () -> Root) where Data : MutableCollection, Data : RandomAccessCollection, Data : RangeReplaceableCollection, Data.Element : Hashable",
+      "where": "Root : View",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationstack/init(path:root:)",
+      "area": "SwiftUI/NavigationStack",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+    },
+    {
+      "name": "NavigationLink.init(destination:label:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(@ViewBuilder destination: () -> Destination, @ViewBuilder label: () -> Label)",
+      "where": "Label : View, Destination : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(destination:label:)",
+      "area": "SwiftUI/NavigationLink",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+    },
+    {
+      "name": "NavigationLink.init(_:destination:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init(_ titleKey: LocalizedStringKey, @ViewBuilder destination: () -> Destination)",
+      "where": "Label == Text, Destination : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:destination:)",
+      "area": "SwiftUI/NavigationLink",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+    },
+    {
+      "name": "NavigationLink.init(_:destination:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init<S>(_ title: S, @ViewBuilder destination: () -> Destination) where S : StringProtocol",
+      "where": "Label == Text, Destination : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:destination:)-6z03e",
+      "area": "SwiftUI/NavigationLink",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+    },
+    {
+      "name": "NavigationLink.init(_:value:)",
+      "kind": "init",
+      "declaration": "nonisolated init<P>(_ titleKey: LocalizedStringKey, value: P?) where Label == Text, P : Hashable",
+      "where": "Label : View, Destination == Never",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-kj9v",
+      "area": "SwiftUI/NavigationLink"
+    },
+    {
+      "name": "NavigationLink.init(_:value:)",
+      "kind": "init",
+      "declaration": "nonisolated init<P>(_ titleKey: LocalizedStringKey, value: P?) where Label == Text, P : Decodable, P : Encodable, P : Hashable",
+      "where": "Label : View, Destination == Never",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-810b2",
+      "area": "SwiftUI/NavigationLink"
+    },
+    {
+      "name": "NavigationLink.init(_:value:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S, P>(_ title: S, value: P?) where Label == Text, S : StringProtocol, P : Hashable",
+      "where": "Label : View, Destination == Never",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-91u0d",
+      "area": "SwiftUI/NavigationLink"
+    },
+    {
+      "name": "NavigationLink.init(_:value:)",
+      "kind": "init",
+      "declaration": "nonisolated init<S, P>(_ title: S, value: P?) where Label == Text, S : StringProtocol, P : Decodable, P : Encodable, P : Hashable",
+      "where": "Label : View, Destination == Never",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-9ziux",
+      "area": "SwiftUI/NavigationLink"
+    },
+    {
+      "name": "NavigationPath.init(_:)",
+      "kind": "init",
+      "declaration": "init<S>(_ elements: S) where S : Sequence, S.Element : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationpath/init(_:)-dfls",
+      "area": "SwiftUI/NavigationPath"
+    },
+    {
+      "name": "NavigationPath.init(_:)",
+      "kind": "init",
+      "declaration": "init<S>(_ elements: S) where S : Sequence, S.Element : Decodable, S.Element : Encodable, S.Element : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationpath/init(_:)-7orbl",
+      "area": "SwiftUI/NavigationPath"
+    },
+    {
+      "name": "NavigationPath.count",
+      "kind": "property",
+      "declaration": "var count: Int { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationpath/count",
+      "area": "SwiftUI/NavigationPath"
+    },
+    {
+      "name": "NavigationPath.removeLast(_:)",
+      "kind": "method",
+      "declaration": "mutating func removeLast(_ k: Int = 1)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/navigationpath/removelast(_:)",
+      "area": "SwiftUI/NavigationPath"
     }
   ]
 }
