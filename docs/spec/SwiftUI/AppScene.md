@@ -196,6 +196,10 @@ A launch of its own only
 - The chain of views of Q7 for a window that SwiftUI makes itself, with content of one known view: the app-tree request of `oracle/README.md`, which records
   the key window of a single-file app.
 
+## Ended the process
+
+- Q5, `adaptor_distinct_classes`: reading the first adaptor's `wrappedValue` on an unlaunched `App` value with two adaptors of distinct `NSObject` delegate classes ended the oracle process. The diagnostic reported a failed cast from the second delegate class to the first. The documented precondition is one adaptor in an app (D9). The initializer-only case `adaptor_distinct_init` returned normally with the host delegate unchanged. The repaired probe reads only the second adaptor, twice, to observe the nearest other input. The same-class duplicate probe returned normally and recorded one shared object.
+
 ## Probe coverage awaiting oracle
 
 - The compile witness connects the `App` entry point, adaptor, window group and application and scene delegate signatures. It does not invoke the entry point or callbacks.

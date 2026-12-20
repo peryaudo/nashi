@@ -19,6 +19,8 @@ func probe_SwiftUI_AppScene_adaptor_distinct_classes(_ r: Recorder) {
     defer { UIApplication.shared.delegate = original }
     let app = DistinctAdaptorApp()
     r.record("initialized", true)
-    r.record("distinctObjects", (app.first as AnyObject) !== (app.second as AnyObject))
+    let delegate = app.second
+    r.record("secondType", type(of: delegate) == SecondLocalDelegate.self)
+    r.record("sameObject", delegate === app.second)
     r.record("hostUnchanged", UIApplication.shared.delegate === original)
 }
