@@ -1897,16 +1897,34 @@ class Runner:
                         self.protect_failure(output, self.named_holdout(output)))
         return Stop(FAILED, "the build failed without an error tools/build could place; its log is %s" % one_line(str(answer.get("log"))))
 
-    def culprit(self, candidates, own, stray):
+    def crashed_on(self, log, candidates):
+        """The probes of `candidates` whose staged source the stack dump of a compiler that
+        crashed names in what it was doing ("3.\tWhile type-checking ... at <file>:7:53")."""
+        try:
+            text = self.log_text(log)
+        except Stop:
+            text = None
+        doing = "\n".join(line for line in (text or "").splitlines() if re.match(r"\s*\d+\.\s+While ", line))
+        named = {os.path.normpath(path) for path in re.findall(r"/[^\s\":\[\]@()]+\.swift", doing)}
+        return [probe for probe in candidates if os.path.join(self.stage, *probe.staged_parts()) in named]
+
+    def culprit(self, candidates, own, stray, log=None):
         """The probe behind a failed build whose errors the compiler placed in no probe (a
         declaration that meets one outside its file, an error of the linker). The build without
         any probe of the tree must succeed, or the failure is not theirs and ends the run; the
         probe is then the last of the shortest run of `candidates` with which the build fails.
+        When `log`, of the build of them all, names some as what the compiler crashed on, and
+        the build of these alone fails, they are the candidates: two small builds, not a dozen.
         Returns the probe, what the build said of it, and whether that was placed in it."""
         _, answer, blamed, bare, _ = self.attempt(own)
         if answer is not None:
             raise self.outside(own, answer, blamed, bare)
-        builds, fails, blamed = 0, len(candidates), {}
+        blamed, suspects = {}, self.crashed_on(log, candidates)
+        if suspects and len(suspects) < len(candidates):
+            _, answer, placed, found, _ = self.attempt(suspects + own)
+            if answer is not None:
+                candidates, blamed, stray = suspects, placed, found
+        builds, fails = 0, len(candidates)
         while fails - builds > 1:
             middle = (builds + fails) // 2
             _, answer, placed, found, _ = self.attempt(candidates[:middle] + own)
@@ -2040,7 +2058,7 @@ class Runner:
                 if shared is not None:
                     shared.note(self.root, {identifier: by_id[identifier].digest for identifier in blamed}, {})
             elif not trusted:
-                probe, detail, placed = self.culprit(staged, own, stray)
+                probe, detail, placed = self.culprit(staged, own, stray, answer.get("log"))
                 excluded[probe.id] = (detail, found(probe, placed))
             again = {identifier: entry for identifier, entry in trusted.items() if identifier not in excluded}
             excluded.update(again)

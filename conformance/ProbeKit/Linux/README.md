@@ -68,7 +68,8 @@ reaches ("Modules"), and in a session a run that was already made is not made ag
    build is asked for with the runner's own probes alone: if that fails too, the failure is not
    the probes' and ends the run; otherwise the probe that causes it is searched for by halving
    (the last probe, in id order, of the shortest run of probes with which the build fails) and
-   is `build_error`. The diagnostics are those tools/build lists; when it lists no error
+   is `build_error`. When the compiler crashed and its stack dump names staged probes, these are
+   built alone first; if that build fails as well, the search is among them only. The diagnostics are those tools/build lists; when it lists no error
    for a failed build, they are read from the log it names, without the colors the compiler
    gives them where the terminal type allows, which the daemon's list does not see through.
    A failure with no source diagnostic carries the failing command's output, including an

@@ -82,7 +82,7 @@ if mode == "garbage":
 table = os.path.join(sealed, "RegisteredProbes.swift")
 rows = open(table).read().splitlines()
 diagnostics, behaviors, silent, sources = [], {}, mode == "silent-failure", {}
-aborts = False
+aborts, crashed = False, None
 provided = any("PROVIDES_IT" in open(path).read() for path in files if path.endswith(".swift"))
 if mode == "terminate":
     import signal
@@ -103,6 +103,9 @@ for path in sorted(files):
     if "UNPLACED" in text:
         diagnostics.append({"file": "conformance/ProbeKit/Linux/Host/main.swift", "line": 23, "column": 8, "severity": "error",
                             "message": "invalid redeclaration of '%s'" % re.search(r"UNPLACED (\w+)", text).group(1)})
+    crash = re.search(r"CRASHES_ON (\w+)(?: WITH (\w+))?", text)
+    if crash and (crash.group(2) is None or any(os.path.basename(other) == "probe_Mod_Area_%s.swift" % crash.group(2) for other in files)):
+        silent, crashed = True, crashed or os.path.join(os.path.dirname(path), "probe_Mod_Area_%s.swift" % crash.group(1))
     if "LINKS_BADLY" in text or "COMPILER_ABORT" in text:
         silent = True
         aborts |= "COMPILER_ABORT" in text
@@ -196,7 +199,11 @@ if mode in ("colored", "colored-fifo") and failed:
 if silent:
     answer["log"] = os.path.join(root, "link.log")
     with open(answer["log"], "w") as f:
-        f.write(open(os.path.join(root, "compiler-abort.log")).read() if aborts else
+        f.write("Stack dump:\n0.\tProgram arguments: swift-frontend -frontend -c\n"
+                "3.\tWhile evaluating request TypeCheckPrimaryFileRequest(source_file \"%s\")\n"
+                "8.\tWhile type-checking-target starting at %s:7:53\n"
+                "<unknown>:0: error: unable to execute command: Segmentation fault\n" % (crashed, crashed) if crashed else
+                open(os.path.join(root, "compiler-abort.log")).read() if aborts else
                 "error: link command failed with exit code 1\n/usr/bin/ld: undefined reference\n")
 if mode == "bad-diagnostic":
     answer["diagnostics"] = [{"file": 3}]
@@ -1203,6 +1210,34 @@ class Build(RunnerCase):
         other = os.open(self.tree.path(".build", "conform", "runner.lock"), os.O_RDWR)
         self.addCleanup(os.close, other)
         fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def staged_probes(self):
+        return [sorted(path[len("probes/probe_Mod_Area_"):-len(".swift")] for path in call if "Mod_Area" in path) for call in self.tree.gateway_calls()]
+
+    def test_a_probe_the_compiler_crashed_on_is_tried_alone_before_any_search(self):
+        names = ["p%02d" % index for index in range(40)]
+        for name in names:
+            self.tree.probe("Mod/Area/" + name, extra={"p07": "// CRASHES_ON p07", "p31": "// CRASHES_ON p31"}.get(name, ""))
+        self.tree.run()
+        self.assertEqual({name for name in names if self.tree.document("Mod/Area/" + name).get("status") == "build_error"}, {"p07", "p31"})
+        self.assertRegex(self.tree.document("Mod/Area/p31")["detail"], "^the build fails with this probe and builds without it, .*\n(?s:.)*Segmentation fault")
+        without = [name for name in names if name != "p07"]
+        self.assertEqual(self.staged_probes(), [names, [], ["p07"], without, [], ["p31"], [name for name in without if name != "p31"]])
+
+    def test_a_probe_the_compiler_names_and_compiles_alone_is_not_left_out_for_it(self):
+        names = ["p%d" % index for index in range(7)]
+        for name in names:
+            self.tree.probe("Mod/Area/" + name, extra={"p5": "// CRASHES_ON p1"}.get(name, ""))
+        self.tree.run()
+        self.assertEqual({name for name in names if self.tree.document("Mod/Area/" + name).get("status") == "build_error"}, {"p5"})
+        self.assertEqual(self.staged_probes()[:3], [names, [], ["p1"]])
+
+    def test_two_probes_that_crash_the_compiler_only_together_are_searched_for_as_before(self):
+        names = ["p%d" % index for index in range(7)]
+        for name in names:
+            self.tree.probe("Mod/Area/" + name, extra={"p2": "// CRASHES_ON p2 WITH p4"}.get(name, ""))
+        self.tree.run()
+        self.assertEqual({name for name in names if self.tree.document("Mod/Area/" + name).get("status") == "build_error"}, {"p4"})
 
     def test_a_probe_that_breaks_the_build_outside_its_source_is_found_and_left_out(self):
         names = ["p%d" % index for index in range(7)]
