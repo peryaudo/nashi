@@ -49,9 +49,10 @@ declare in full, so that probe fails there too.
 
 ## Edge insets
 
-The page of `UIEdgeInsets` also links three members of other types, none of which is entered here:
-`CGRect.inset(by:)` (https://developer.apple.com/documentation/corefoundation/cgrect/inset(by:)) and the two conversions
-of `NSCoder` to and from a string. `NSDirectionalEdgeInsets` is not part of the area.
+The area has everything the page of `UIEdgeInsets` (https://developer.apple.com/documentation/uikit/uiedgeinsets) lists.
+Not declared, because that page does not list them: the members of `NSCoder` that encode and decode insets under a key
+(https://developer.apple.com/documentation/foundation/nscoder) and `NSValue`'s `uiEdgeInsetsValue`, which the memo of
+`Foundation/NSNumber` names. `NSDirectionalEdgeInsets` is not part of the area.
 
 ## The animated change
 

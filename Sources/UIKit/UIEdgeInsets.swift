@@ -30,3 +30,12 @@ extension UIEdgeInsets: @retroactive Equatable, @retroactive Codable {
 
 @available(swift, deprecated: 4.2, message: "Use == operator instead.")
 public func UIEdgeInsetsEqualToEdgeInsets(_ insets1: UIEdgeInsets, _ insets2: UIEdgeInsets) -> Bool { insets1 == insets2 }
+
+extension CGRect {
+    public func inset(by insets: UIEdgeInsets) -> CGRect { nashiUnimplemented("CGRect.inset(by:)") }
+}
+
+extension NSCoder {
+    public class func string(for insets: UIEdgeInsets) -> String { nashiUnimplemented("NSCoder.string(for:)") }
+    public class func uiEdgeInsets(for string: String) -> UIEdgeInsets { nashiUnimplemented("NSCoder.uiEdgeInsets(for:)") }
+}

@@ -3,7 +3,7 @@
 
 Spec memo for `UIScrollView` as a view whose bounds origin is the content offset: content size, offset and insets, and
 the programmatic change of the offset. Statements under "Documented behavior" are own-words summaries of the cited pages.
-Oracle answers for S1–S24 are recorded below.
+Oracle answers for S1–S24 are recorded below; S25–S27 are open.
 
 ## Sources
 
@@ -32,6 +32,10 @@ Read 2026-12-19, one page at a time, in their JSON form under `https://developer
 | [bounds] | U/uiview/bounds |
 | [insets] | U/uiedgeinsets, with its members |
 | [insetsEqual] | U/uiedgeinsetsequaltoedgeinsets(_:_:) |
+| [equal] | https://developer.apple.com/documentation/swift/equatable/==(_:_:) |
+| [rectInset] | https://developer.apple.com/documentation/corefoundation/cgrect/inset(by:) |
+| [toString] | https://developer.apple.com/documentation/foundation/nscoder/string(for:)-26b4z |
+| [fromString] | https://developer.apple.com/documentation/foundation/nscoder/uiedgeinsets(for:) |
 | [overlay] | https://github.com/apple/swift/blob/swift-5.0-RELEASE/stdlib/public/SDK/UIKit/UIKit.swift (Apple's official OSS) |
 
 The other member pages of `UIScrollView` and of its nested types were read for their declarations only. Each is the `url` of
@@ -46,6 +50,12 @@ its entry.
   their members, its conformances, and `UIEdgeInsets` whole with `UIEdgeInsetsEqualToEdgeInsets(_:_:)`. This area
   implements these types, so it owns their entries (ADR-0186). The members outside the goal trap;
   `docs/known-gaps/UIKit/UIScrollView.md` names them.
+- This area owns the one definition of `UIEdgeInsets` among Nashi's modules. Its inventory is what [insets] lists: the two
+  initializers, the four fields, `zero`, the eight conformances, the comparison function, and three functions on types of
+  other modules, `CGRect.inset(by:)`, `NSCoder.string(for:)` and `NSCoder.uiEdgeInsets(for:)`. The memos of
+  `CoreGraphics/Geometry` and `Foundation/NSCoding` leave these three to UIKit because of the type they take or return, so UIKit
+  declares them. To it belong the members that carry out the conformances: `init(from:)`, `encode(to:)` and `==(_:_:)`.
+  `==(_:_:)` has no page under `UIEdgeInsets`; its entry cites the requirement [equal], and [overlay] shows it public.
 - `UIScrollViewDelegate` is declared as a name without members, because `delegate` needs the type. Its entry stands under
   `UIKit/UIScrollViewDelegate`.
 - `UIView.safeAreaInsets` is owned by `UIKit/UIView`, which has its entry. It is declared now because
@@ -117,6 +127,12 @@ Others that touch the goal
   comparison, deprecated in favor of `==` [overlay], [insetsEqual].
 - D21. The coded form is an unkeyed container of four `CGFloat` values in the order top, left, bottom, right [overlay].
   The overlay is of Swift 5.0; S22 is to confirm it on the pinned runtime.
+- D22. `CGRect.inset(by:)` takes insets and gives a rectangle [rectInset]. Its page has the declaration only. By D19 the
+  result is the rectangle with each edge moved inward by its field; S25 asks for the rest.
+- D23. `NSCoder.string(for:)` gives the insets as text [toString], and `NSCoder.uiEdgeInsets(for:)` reads such text: braces
+  around four numbers in the order top, left, bottom, right, separated by commas in every locale. Text that is not
+  well formed gives `zero`. It is meant for text that the first function made [fromString]. The pages do not give the
+  spacing, the form of a number, or the limit of what is well formed; see S26 and S27.
 
 ## The animated change on the target
 
@@ -201,6 +217,26 @@ Edge insets
   keyed form. Equality when one field differs, for each field, for 0 and -0, and for NaN.
   `String(reflecting:)` and `String(describing:)` of one value.
 
+- S25. `CGRect.inset(by:)`, read as origin and size, on (10, 20, 100, 80), asked for:
+  - four different positive fields, and four negative ones: the left and top field move the origin, and the sizes lose the
+    sums of the opposite fields;
+  - fields that add up to the width exactly, and to more than it, on one axis and on both: a size of zero, a negative size
+    kept, or `CGRect.null`;
+  - a rectangle with negative width and height: standardized first, so that the result is inside the same area, or the
+    fields applied to the stored origin and size. Use unequal fields, so that the two differ;
+  - `CGRect.null`, `CGRect.infinite` and `CGRect.zero` with zero and with nonzero fields: returned as they are, or computed on;
+  - one field NaN and one infinite, each in a probe of its own.
+- S26. `NSCoder.string(for:)`: the exact text for (10, 20, 30, 40), to show the separator and whether whole numbers have a
+  decimal point; for 0, -0 and -1.5; for 1.0/3.0, 0.1, 1234567.125, 1e-7 and 1e20, to show the number of digits and
+  when an exponent appears; for NaN and both infinities.
+- S27. `NSCoder.uiEdgeInsets(for:)`, recording the four fields:
+  - the texts of S26 read back: the same bits, or rounded ones;
+  - `{1,2,3,4}`, with a space after each comma, and with space around the braces and before the commas;
+  - exponents, a leading `+`, `.5`, `nan` and `inf`;
+  - not well formed: the empty text, no braces, three numbers, five numbers, a missing closing brace, text after it, a word
+    in the place of the third number, `;` as separator, and the nested form of a rectangle. Each gives `zero`, or the
+    fields read before the fault. Use nonzero numbers, so that the two differ.
+
 Structural snapshots
 
 - S23. Each by `r.snapshot`: a scroll view with two subviews at offset (0, 0); the same at (20, 35); with
@@ -225,7 +261,7 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 ## Probe coverage
 
-Public probes exercise S1–S24, including the entire listed enum case domains, standalone nonfinite inputs,
+S25–S27, `==(_:_:)` and the three functions of D22 and D23 have no probes yet. Public probes exercise S1–S24, including the entire listed enum case domains, standalone nonfinite inputs,
 layout and inset callbacks, window and detached adjustment, and structural snapshots. Compile probes
 cover the entries with a `compileProbe` in this area. The holdout samples size and offset storage,
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
@@ -258,6 +294,11 @@ remain separate.
 - S21–S22: `size_precision` and `size_storage` preserve size values. `edge_insets_coding` confirms the unkeyed representation. `edge_insets_equality` records field equality and `edge_insets_description` the imported struct spelling.
 - S23: The snapshots show unmodified child frames. The offset snapshots include two transparent indicator subtrees, absent in the zero, inset and small-content snapshots without offset changes. The additional results are below.
 - S24: `size_nan`, `size_infinity`, `inset_nan` and `inset_infinity` retain the assigned nonfinite values. Nonfinite offsets terminate the process as described above.
+
+## Not probed
+
+- S25–S27, with the inputs given there. No golden covers `CGRect.inset(by:)`, `NSCoder.string(for:)` or
+  `NSCoder.uiEdgeInsets(for:)`.
 
 ## Follow-up oracle answers
 

@@ -19462,6 +19462,65 @@
       "area": "UIKit/UIScrollViewDelegate",
       "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollViewDelegate",
       "membersTranscribed": false
+    },
+    {
+      "name": "UIEdgeInsets.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: UIEdgeInsets, rhs: UIEdgeInsets) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_equal"
+    },
+    {
+      "name": "CGRect.inset(by:)",
+      "kind": "method",
+      "declaration": "func inset(by insets: UIEdgeInsets) -> CGRect",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/inset(by:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_CGRect_inset_by"
+    },
+    {
+      "name": "NSCoder.string(for:)",
+      "kind": "method",
+      "declaration": "class func string(for insets: UIEdgeInsets) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/string(for:)-26b4z",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_NSCoder_string_for_UIEdgeInsets"
+    },
+    {
+      "name": "NSCoder.uiEdgeInsets(for:)",
+      "kind": "method",
+      "declaration": "class func uiEdgeInsets(for string: String) -> UIEdgeInsets",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoder/uiedgeinsets(for:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_NSCoder_uiEdgeInsets_for"
     }
   ]
 }
