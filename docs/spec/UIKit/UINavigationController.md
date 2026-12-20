@@ -70,6 +70,30 @@ a vertical axis (from iOS 27) they say nothing about the pinned iOS 26.2.
   cast to `UILabel` and read both. Both initializers trap on the target, so that an app's own label fails loudly instead of
   staying blank; the bar makes its label through an internal initializer.
 
+## What must match exactly, and what the system font decides
+
+Exact on the target:
+
+- the stack, the children, the bar's items and the callbacks after each completed push, pop and replacement (N7 to N22);
+- the frames of bar and content, and the content's insets, for inline and large titles (N24 to N29);
+- the texts of title and back button as public values (`title`, `backButtonTitle`, `items`, and the text of a label that is shown), and
+  which item is asked for the back title (D23, N30);
+- what follows from no text width: the height and vertical place of a label, its centering, the origin and height of the back button,
+  and the square button when no explicit back title is supplied.
+
+Decided by the advance widths of the system font, which the replacement face does not share:
+
+- the frame and the measured width of the title and back labels;
+- the width of the back button's hit frame when it holds a text;
+- the bar width or the inline title at which a back title is taken or dropped.
+
+The companions named `navigation_font_*` in `UIKit/SystemFont` judge these within that area's tolerance (PROMPT.md §7.3). A
+difference there is named in the gaps file and is no defect of this area. The layout rule itself (margins, gaps, padding) is the
+oracle's and is to be followed with the widths the target's own face gives.
+
+Outside the target's scope: a stack or view hierarchy read while the oracle's animated transition is unfinished, and label text inside a
+structural snapshot, which the target's recorder does not write.
+
 ## Declarations
 
 - All three classes and the delegate protocol are isolated to the main actor [NC] [NB] [NI].
@@ -273,6 +297,15 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 - A tap on the back button, a swipe back, and the menu of a long press (D26). Only a person's touch settles them.
 - Two or more windows, rotation, and any device but the pinned one.
+- Where the leading margin changes between 402 and 403 points for fractional widths: a bar of 402.5 points would settle it.
+- Titles with characters outside the repertoire of the test faces.
+- A push, pop or replacement made from inside a callback of another one: the callback order when `willMove(toParent:)` or
+  `didMove(toParent:)` assigns a new stack, and two consecutive pops asked from the appearance callback of the incoming or of the outgoing
+  controller. The invariants stated below hold on the target and are the target's choice until a probe records these calls.
+
+### Reentrant changes on the target
+
+Stack assignment can call client code from willMove and didMove. A replacement superseded by a nested replacement stops reconciling its old array; containment is reconciled against the actual children. The target unit test `testReentrantNavigationStackReplacementKeepsContainmentConsistent` checks insertion and removal reentrancy and consecutive pops requested from the incoming or outgoing appearance callback. Finishing an outgoing controller’s removal must preserve a second removal scheduled by either callback, so each detached controller receives its own moving-from-parent disappearance flags and completion. The nested-pop journals are target unit-test invariants; no oracle probe records them yet.
 
 ## Probe coverage
 
@@ -283,9 +316,7 @@ label text and visibility, hit relations and snapshots. The calls in N37 have se
 Animation probes record the state at return and after a bounded run-loop interval. The label observations use the bar's own labels;
 the standalone label initializers remain outside the implemented behavior as stated in the gaps file.
 
-The holdout samples title assignment, standalone item and bar mutations, containment, pushes, pops and stack replacements,
-large-title geometry and preference changes, window geometry, scroll insets, label and back-button observations, and structural
-snapshots, with alternate inputs for the same public behaviors. The oracle has yet to verify these probes.
+Every public probe of the area has a golden.
 
 ## Ended the process
 
@@ -308,8 +339,7 @@ All receivers were in a visible window with a navigation controller containing o
 
 Oracle request `001797763376785-7c1352c5` also terminated the process when a navigation controller with a titled root
 was shown with `navigationBar.prefersLargeTitles = true` and the root's `largeTitleDisplayMode` set to
-`UINavigationItem.LargeTitleDisplayMode(rawValue: -1)` or raw value 4. The fatal diagnostic identifies the
-unknown large title display mode. Precondition: use a documented large title display mode when laying out a bar
+`UINavigationItem.LargeTitleDisplayMode(rawValue: -1)` or raw value 4. Precondition: use a documented large title display mode when laying out a bar
 with large titles enabled. Merely constructing and storing the unknown value succeeds, as `large_title_unknown_raw`
 records. `large_unknown_before_negative` and `large_unknown_before_above` observe the controller's stored mode and
 stack before enabling large titles or showing the window. `large_known_layout_lower` and `large_known_layout_upper`
@@ -355,11 +385,9 @@ show the nearest valid raw values (0 and 3) with the same title and record the l
 
 The new `labels_leading_whitespace`, `labels_embedded_newline` and `labels_whitespace_only` goldens show that surrounding whitespace is trimmed, embedded line breaks remain in the label text with a single-line frame narrower than the full measured string, and a whitespace-only title is quoted with curly quotation marks. `large_known_layout_upper` shows a 34-point title within the inline bar for a root in inline mode. `back_unknown_layout_negative` and `back_unknown_layout_above` show only the top title label even with an explicit back-button title and an unknown display mode.
 
-The goldens `hits_one_character_back`, `hits_short_back`, `hits_medium_back` and `hits_long_back` give minimum explicit-title button width 81 1/3, then a total width of label width plus 51 1/3 points. The short label is centered in the additional minimum-width space, and explicit titles which are too wide are omitted (`hits_wide_back`, `hits_very_long_back`). The exact fit boundary remains unmeasured because those probes do not measure the requested title when the label is omitted. The earlier combined hit union included the entire bar; the latest probes isolate the leading control and independently measure requested titles even when omitted.
+The goldens `hits_one_character_back`, `hits_short_back`, `hits_medium_back` and `hits_long_back` give minimum explicit-title button width 81 1/3, then a total width of label width plus 51 1/3 points. The short label is centered in the additional minimum-width space, and explicit titles which are too wide are omitted (`hits_wide_back`, `hits_very_long_back`). Those probes do not give the fit boundary, which the `navigation_font_fit_*` goldens below bracket.
 
 The title containers are observed in `labels_root`, `labels_large_to_inline`, `labels_custom_back_title`, `labels_long_title_pushed` and `large_known_layout_upper`: a centered inline label has a centered container, the expanded large title has a full-width lower container of height 52, and the explicit back-title container begins at y=6 with height 32 1/3. The absolute font-dependent measurements still differ between the configured substitute face and the oracle despite the new measurement records.
-
-Label layout with arbitrary Unicode outside the installed font repertoire and safe-area placement for other device idioms remain unprobed.
 
 
 ### Split navigation layout and system font measurements
@@ -367,8 +395,7 @@ Label layout with arbitrary Unicode outside the installed font repertoire and sa
 The absolute widths and font metrics of title labels and explicit leading buttons depend on the system face. Their companion probes
 in `UIKit/SystemFont` use `TextMeasurement` records, to which the SystemFont tolerance in PROMPT.md §7.3 applies. The navigation probes
 record label text, visibility, point size, vertical position and container height, and the geometric relations of centering, clipping,
-measured width and margins. Absolute label sizes, margins, container sizes and font metrics are in the companion measurements. Both
-sets also have holdout coverage with alternate inputs. The strict navigation records use the ordinary geometry tolerance for coordinates
+measured width and margins. Absolute label sizes, margins, container sizes and font metrics are in the companion measurements. The strict navigation records use the ordinary geometry tolerance for coordinates
 and exact comparison for strings, flags and point size.
 
 The explicit back-title measurements now include the requested 17-point system-font width even if the label is absent, and the width
@@ -389,7 +416,7 @@ SystemFont tolerance for their text and frame fields, because the comparator app
 only. The full, untitled inline pop snapshot records the whole mounted navigation hierarchy with no title labels. The prior full
 snapshot observations remain in the oracle history. The existing untitled inline and hidden-back-button snapshots also remain.
 
-The latest `UIKit/SystemFont/navigation_font_hits_fit_short_near_high` and `navigation_font_hits_fit_nil_near_high` goldens show a 288 2/3-point button for a requested title measured at 231.317871 points using the plain system font, including a 237 1/3-point label. With an inline title measured at 33.319336 points the explicit button is present; `navigation_font_hits_wide_back` rejects the same requested title with a 61.143555-point inline title. All three long-inline-title cases omit the explicit back title. The target uses a fit rule reserving the observed 16-point outer margins and 12-point content spacing on both sides of the inline title, so the leading button plus inline title must fit into the remaining width. This is a layout rule consistent with these observations; the precise rejection boundary between the accepted and rejected sums is the subject of the follow-up probes below. The label uses the bar's 17-point back-title font and back-label padding observed in N35. The newer descriptor observations below refine the font selection. Button sizing and centering use whole display pixels at the pinned scale.
+The latest `UIKit/SystemFont/navigation_font_hits_fit_short_near_high` and `navigation_font_hits_fit_nil_near_high` goldens show a 288 2/3-point button for a requested title measured at 231.317871 points using the plain system font, including a 237 1/3-point label. With an inline title measured at 33.319336 points the explicit button is present; `navigation_font_hits_wide_back` rejects the same requested title with a 61.143555-point inline title. All three long-inline-title cases omit the explicit back title. The target uses a fit rule reserving the observed 16-point outer margins and 12-point content spacing on both sides of the inline title, so the leading button plus inline title must fit into the remaining width. This is a layout rule consistent with these observations; the fit goldens cited below bracket the rejection boundary. The label uses the bar's 17-point back-title font and back-label padding observed in N35. The newer descriptor observations below refine the font selection. Button sizing and centering use whole display pixels at the pinned scale.
 
 ### Boundary and font-selection follow-up oracle observations
 
@@ -403,7 +430,6 @@ The latest `UIKit/SystemFont/navigation_font_hits_fit_short_near_high` and `navi
   both requested title widths using the regular and semibold system fonts, the actual inline label's measured and frame sizes, the
   presence and geometry of the back label and leading button, and the labels' descriptor traits. They can distinguish a fixed title
   limit from dependence on the inline title and the available bar width. Absolute font measures remain in the SystemFont area.
-  The holdout samples both width variables with alternate inputs.
 - The four SystemFont companions identified by the latest judge now also record the actual label font's `fontDescriptor.symbolicTraits`
   and descriptor point size. They compare the traits and font equality to regular, medium, semibold and bold system font candidates
   of the same point size, using the public descriptor operations documented in `docs/spec/UIKit/UIFontTextStyles.md` (D4, D14–D15).
@@ -411,16 +437,14 @@ The latest `UIKit/SystemFont/navigation_font_hits_fit_short_near_high` and `navi
   identify selection of a different font separately from a difference in substitute-face measurements. The new fit probes record
   the same observations. The new goldens show that both back-label descriptor traits and actual font equality are distinct observations.
 
-### Not probed
-
-Stack assignment can call client code from willMove and didMove. A replacement superseded by a nested replacement stops reconciling its old array; containment is reconciled against the actual children. The target unit test `testReentrantNavigationStackReplacementKeepsContainmentConsistent` checks insertion and removal reentrancy and consecutive pops requested from the incoming or outgoing appearance callback. Finishing an outgoing controller’s removal must preserve a second removal scheduled by either callback, so each detached controller receives its own moving-from-parent disappearance flags and completion. The nested-pop journals are target unit-test invariants; no oracle probe records them yet. Title labels supply values and layout only; glyph rasterization and the back-indicator drawing remain absent as recorded in the gaps file.
+### The fit rule and the label fonts
 
 The latest `UIKit/SystemFont/navigation_font_fit_map_fine_379` and `navigation_font_fit_map_fine_380` goldens bracket the transition between rejection and acceptance at 379 and 380 points for the 288 2/3-point leading button and 34.470595-point inline title. `navigation_font_fit_width_414` rejects and `navigation_font_fit_width_418` accepts the same leading button with a 64.16101-point inline title. The leading origin is 16 at 402 and below, and 20 from 403 onward (`navigation_font_fit_width_402`, `navigation_font_fit_chapter_fine_403`), so the fit budget is consistent with two outer margins and two 12-point title gaps. The target uses the wider margin when the bar exceeds the pinned screen width; the transition for fractional widths or other screens is not established. The inline-width series at 402 accepts 53.192547 points and rejects 59.105364 points (`navigation_font_fit_inline_3`, `navigation_font_fit_inline_4`), consistent with the same budget. These binary decisions depend on the actual font widths, so a one-point oracle boundary need not be a one-point boundary for another font face.
 
 `navigation_font_hits_medium_back`, `navigation_font_labels_custom_back_title`, and `navigation_font_fit_map_fine_380` give the explicit back-label font no bold symbolic trait, matching the descriptor traits of regular and medium and differing from semibold and bold. The actual 17-point font compares unequal to all four ordinary factory candidates, while its measured width is between plain and semibold in the fit examples. The target selects a medium-weight substitute face for the distinct navigation configuration. The inline label uses the bold symbolic trait and measured semibold size; the 34-point label also has the bold trait (`navigation_font_value_root_untitled_large`). Both have inequality to the four ordinary factory candidates in their respective probes. The configuration is preserved by font copies and descriptor construction. Exact back-title weight, tracking and the effect of the configuration on arbitrary glyph advances are not established by descriptor-trait equality alone.
 
 
-### Font-relative back-title acceptance follow-up (awaiting oracle verification)
+### Font-relative back-title acceptance
 
 The earlier width sweeps established the boundary for the simulator's face, with the actual label fonts and button widths recorded
 in the goldens cited above. A substitute face can have a different boundary even when the same fit rule is applied. The strict
@@ -436,8 +460,7 @@ margin of the test button, and two 12-point gaps. The SystemFont record of the r
 the exact boolean compares the actual visible back-label count with the sign of available width minus required width. Additional
 relations check the button width (calibrated width if the title fits, square if omitted), and check any shown label against the
 calibrated label's font traits, measurement, and frame size. The calibration records exist regardless of the later decision.
-The original raw decisions and measured boundaries remain in the previous oracle results. The held-out fit probes in
-`UIKit/SystemFont` use the same two-window observations with their alternate inputs.
+The original raw decisions and measured boundaries remain in the previous oracle results. 
 
 Both windows are hidden and detached at the end of their respective observations; every probe drives the run loop for a total of
 0.24 seconds. No font name or private class is needed to calculate the fit. A failure to calibrate or find the leading control is

@@ -66,7 +66,37 @@ members declared. `init(frame:)` and `init(coder:)` trap, so an app cannot make 
 
 ## Structural snapshots
 
-The latest titled and large-title structural probes record the bar/content hierarchy with separate label value observations. The public `snapshot_pushed_back` waits for `UIImageView`, which the target does not declare. The memo's N30 to N35 compare titles and button as values.
+- `snapshot_pushed_back`: the oracle records the subtree of the back button, with two image views: one of 19 2/3 by 28 points under a hidden
+  ancestor, and the visible one of 16 1/3 by 23 points inside the 44-by-44 button. The target has no `UIImageView` (`UIKit/UIImageViewOnTarget`)
+  and does not draw the indicator, so the probe fails there.
+- ProbeKit on the target does not record the text of a label in a snapshot. The titled and untitled-large probes therefore snapshot the
+  content's subtree only, and the `value_*` and `labels_*` probes compare the labels as values. No other current golden of this area holds a
+  label node.
+
+## What the advance widths of the system font decide
+
+The replacement face has other advance widths than the system font, so these are judged in `UIKit/SystemFont` by the probes named
+`navigation_font_*` and may fail there. Widths are in points, as the goldens record them.
+
+- Frames and measured widths of title and back labels: `navigation_font_labels_*`, `navigation_font_value_*`,
+  `navigation_font_large_known_layout_*`, `navigation_font_back_unknown_layout_*`.
+- Hit frame of a back button with a text: `navigation_font_hits_*`.
+- The width at which a back title is taken or dropped: `navigation_font_fit_*`, `navigation_font_hits_fit_*`, `navigation_font_hits_wide_back`. With
+  the 288 2/3-point button and the 34.47-point inline title the oracle drops the back title at a bar of 379 points and takes it at 380. The target
+  applies the same rule to its own widths, so its boundary may lie elsewhere.
+
+| Outside the tolerance | Oracle: text measured / label / side margin | Target |
+|---|---|---|
+| `navigation_font_labels_whitespace_only` | 29.063183 / 29.333333 / 186.333333 | fails by the glyph advances; values to be copied from the judge |
+| `navigation_font_value_root_untitled_large` | 7.105469 / 7.333333 / 16 leading, 378.666667 trailing | fails by the glyph advances; values to be copied from the judge |
+
+## Unfinished transitions
+
+On the oracle an animated replacement, or an unanimated push made while an animated one runs, returns before the stack has reached its end:
+the goldens of commit `db7445c7e9` give C, D, A, B at the return of the replacement by D, A, B, and A, B after the second of the mixed pushes.
+The target ends each change at once and does not reproduce that state. `replace_animated` and `mixed_pushes_one_turn` record the settled state;
+`push_animated` and `pop_animated` also read the stack at the return, where the oracle already gives the new one. No current probe reads an
+unfinished stack.
 
 ## Entries without a compile probe
 
@@ -90,4 +120,5 @@ not declare, so these two fail there, as do the compile probes of the members ca
 
 The latest navigation public judge reported 276/320 PASS and 44 FAIL. Every remaining failure waits for a missing type: the 43 compile probes named above and `snapshot_pushed_back` (UIImageView). The earlier `hits_wide_back` and `labels_embedded_newline` failures now pass with their revised public observations, and all of the completed transition and scroll-subview probes pass.
 
-The separate `UIKit/SystemFont` judge reported 122/137 PASS and 15 FAIL. The calibrated font-relative fit probes, including the previously failing near-boundary fit cases, pass. Two navigation font measurement companions remain outside SystemFont's tolerance: `navigation_font_labels_whitespace_only` and `navigation_font_value_root_untitled_large`. The configured substitute face has different glyph advances despite matching the observed symbolic traits and font-factory inequalities. These differences are in the separate system-font measurement area and do not affect the passing navigation value and geometry probes. The other thirteen failures are unrelated system-font measurements.
+The separate `UIKit/SystemFont` judge reported 122/137 PASS and 15 FAIL: the two navigation probes in the table above, and thirteen that
+`docs/known-gaps/UIKit/SystemFont.md` lists and that have nothing to do with the bar.
