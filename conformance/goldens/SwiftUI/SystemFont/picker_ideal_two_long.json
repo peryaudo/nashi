@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SystemFont/picker_ideal_two_long",
+  "records": [
+    {
+      "key": "ideal",
+      "kind": "text",
+      "value": {
+        "height": 127.0,
+        "lines": [
+          {
+            "height": 127.0,
+            "range": [0, 12],
+            "width": 124.0
+          }
+        ],
+        "width": 124.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48fe81a08e502eaf7c3026cf306d34937bcf68a8fd6df266dc5da208622a71ab"
+}
