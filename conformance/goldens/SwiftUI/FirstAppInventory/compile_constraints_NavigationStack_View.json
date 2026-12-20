@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_constraints_NavigationStack_View",
+  "records": [
+    {
+      "key": "unconstrainedData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integerData",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathData",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a873c1c60e685a85d8eacc4023cd3142d0a749efb0e51037fb4f24de88b87eb"
+}

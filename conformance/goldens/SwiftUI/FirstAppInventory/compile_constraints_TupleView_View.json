@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_constraints_TupleView_View",
+  "records": [
+    {
+      "key": "unconstrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tuple",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ea0110477711dbe81fbadf6d862cf61bd9913353cce012685c03cbb62590436"
+}

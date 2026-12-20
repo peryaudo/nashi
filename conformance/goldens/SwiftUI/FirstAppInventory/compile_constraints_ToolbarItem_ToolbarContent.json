@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_constraints_ToolbarItem_ToolbarContent",
+  "records": [
+    {
+      "key": "unconstrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "void",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dcf040ae174fe7b92d69bc8b6b7e7f98297d2e80ee96e17839b89e3918a9715"
+}

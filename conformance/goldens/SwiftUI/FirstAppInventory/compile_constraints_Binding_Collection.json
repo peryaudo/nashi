@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_constraints_Binding_Collection",
+  "records": [
+    {
+      "key": "unconstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sequence",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "collection",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bidirectional",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "randomAccess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableBidirectional",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableRandomAccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sequenceOnly",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1ab93eb0ffa53b087dd7c4f5d2831043977b87a62215e86f3a360159dfb98e9"
+}

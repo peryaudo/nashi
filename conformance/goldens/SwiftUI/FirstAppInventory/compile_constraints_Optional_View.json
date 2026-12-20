@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_constraints_Optional_View",
+  "records": [
+    {
+      "key": "unconstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a019a22914ebfcbe4e7ee93d1df7bc1d4a0423025711c0e4761b2c623fb01ed7"
+}

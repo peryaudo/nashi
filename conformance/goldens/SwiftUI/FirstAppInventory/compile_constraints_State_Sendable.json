@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_constraints_State_Sendable",
+  "records": [
+    {
+      "key": "unconstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sendable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sendableMetatype",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonSendableReference",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "473168764a4e8d47529cc69f7dff47b3338e44a3c5ad579a49b2bd6c43a4cf4f"
+}
