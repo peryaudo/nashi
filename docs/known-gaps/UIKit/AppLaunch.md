@@ -94,9 +94,7 @@ nine failures named above. The callback failures await `UIKit/AppLaunchReentrant
 The quarantine repair discards the unstable observation and narrows its replacement to first appearance
 completion and root attachment after a bounded wait for both appearance callbacks. The public
 `root_move_did_replace` probe retains the detailed callback order and hierarchy observation. The
-replacement still requires three agreeing oracle runs under §7.2.
-
-Quarantine clearance is not established by the public conformance result. Until the flow records
-three agreeing oracle runs for the replacement, §7.2 does not permit clearance. If the replacement
-still varies, the oracle observations must establish which remaining observation varies before
-the probe can be narrowed further.
+replacement received its oracle golden in commit `c588ec5500`. Under §7.2 item 4 this requires
+three exactly agreeing simulator runs. The area's quarantine entry was removed by the discard tool,
+and neither quarantine list contains an AppLaunch entry after the oracle run. The remaining public
+callback gaps listed above are independent of this quarantine repair.
