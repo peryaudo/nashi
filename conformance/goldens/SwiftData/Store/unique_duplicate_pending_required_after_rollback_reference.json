@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_required_after_rollback_reference",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1570
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "ownerDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fetchedIdentifiers",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "fetchedAttached",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedPending",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "contextChanged",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "registeredFetched",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3908c51ebb296274a967927a414b57afbea5919f27b119593cdf13b665324e2a"
+}
