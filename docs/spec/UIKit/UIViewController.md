@@ -51,11 +51,20 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - A8. Replacing a visible root: old `viewWillDisappear` > new from loading to its layout callbacks > old `viewDidDisappear` > new
   `viewDidAppear`. Setting nil then gives `viewWillDisappear`, `viewDidDisappear` (`root_replacement`). For a three-level old
   root, both disappearance phases run outermost first (`replace_root_subtree`).
+  In A-to-B-to-C without a turn, B receives `viewIsAppearing` just before its `viewWillDisappear`, and A and B receive
+  `viewDidDisappear` after C's layout and before C's `viewDidAppear` (`root_rapid_replacement`). In A-to-B-to-nil,
+  B likewise receives `viewIsAppearing` before `viewWillDisappear`, and both disappearance completions follow the clear-return marker
+  (`root_rapid_removal`).
 - A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`).
   `forwarding_disabled_initial` records no automatic callbacks during the container's appearance, and records
   `willAppear`, `isAppearing`, `didAppear` in the subsequent manual transition.
+  `manual_forwarding_subtree` records layout pairs for B and C on A's initial appearance even with appearance forwarding disabled.
+  When B manually begins appearance, B and C get `viewWillAppear`; end gives B's `viewIsAppearing`, `viewDidAppear`, then C's matching pair.
+  Explicit layout gives B and C their layout pairs; manual disappearance forwards both disappearance phases and A lays out after removal.
 - A11. Outside a window, begin(true) loads the view and sends `viewWillAppear`; end sends `viewIsAppearing` and `viewDidAppear`.
   begin(false) sends `viewWillDisappear`, end sends `viewDidDisappear` (`manual_transition`).
+  `manual_transition_outer_disabled` confirms that the outer controller alone receives the appearance callbacks when forwarding is false.
+  A subsequent explicit layout outside a window gives the outer controller a top inset of 54 and one layout pair each for A, B and C.
 - A12. begin(true) twice with two ends gives one appearance (`nested_transition_repeat`). begin(true), begin(false), end gives
   `viewWillAppear`, `viewIsAppearing`, `viewWillDisappear`, `viewDidDisappear` (`nested_transition_reverse`). An end alone sends nothing
   and loads nothing (`end_without_begin`).
@@ -127,8 +136,15 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   The eight `window_height_sweep_y{100,140}_{400_450,451_500,501_550,551_600}` probes record every integer height from 400 to 600:
   root top is zero through 479 and 62 from 480 onward at both origins. Window top stays zero. The measured root and window bounds match
   the requested sizes, including the height 790 window in `window_vertical_overlap`.
-- I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window they are zero, also with
-  additional insets (`unattached_safe_area`).
+  In the eight bottom-edge sweeps `window_bottom_sweep_b{860,874}_{600_640,641_680,681_720,721_760}`, every root bottom matches its
+  window bottom (20 or 34 respectively). `window_top_origin_sweep` also preserves the root's original zero bottom during origin changes,
+  even as the window's bottom changes. Together the measurements show the root retains system insets when only the window origin changes,
+  and recalculates them when resized.
+  The three `window_top_sweep_y{70,100,140}_774_790` probes and `window_top_origin_sweep` distinguish the window's top inset rule:
+  it remains zero below the top strip with its bottom at or above the display bottom and becomes 62 when the window extends beyond it.
+  At y 100 the transition is precisely between heights 774 and 775; at y 70 the entire sweep remains zero, and at y 140 it is 62 throughout.
+- I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window before appearance they are zero,
+  also with additional insets (`unattached_safe_area`). The detached manual-layout case A11 gives the observed exception.
 - I4. Additional insets are added edge by edge, at once in the setter, and the sum can be negative (`additional_before_show`,
   `additional_after_show`, `additional_negative`).
   The sum may also exceed the root's dimensions: `additional_exceeds_dimensions` records (946, 422, 938, 442) immediately and after layout.
@@ -458,22 +474,9 @@ The presenting controller A is the root of a visible key window of the screen's 
 
 ## Not probed
 
-- The window's own top inset becomes 62 at height 790, y 100, despite the window starting below the top strip and its geometry matching
-  the request (`window_vertical_overlap`). It was zero at height 774, whose bottom equals the screen bottom. Vary height between 774
-  and 790 and vary the origin at fixed heights in that range to distinguish a height threshold from a screen-edge overlap rule.
-  The new `window_top_sweep_y{70,100,140}_774_790` probes record each
-  integer height at three fixed origins. `window_top_origin_sweep` varies
-  y at height 782 across the top strip and the screen-bottom crossing.
-  Each sample records both insets, frames and bounds. Oracle answers pending.
-  The root bottom remains zero at height 600 and y 260 or 274 despite window bottom insets of 20 or 34. At height 760 or 774 and y 100,
-  the root bottom equals the window bottom. Compare windows with equal bottom edges but different heights, and sweep heights between
-  600 and 760, to establish when the root includes its window's bottom overlap.
-  The new `window_bottom_sweep_b{860,874}_<first>_<last>` probes sweep
-  every integer height in that interval at fixed bottom edges 860 and 874,
-  with x and width unchanged. Each records both insets, frames and bounds.
-  Oracle answers pending.
-  The root's top threshold is established at integer heights 479 and 480 at two origins. Fractional heights around that boundary and
+- The root's top threshold is established at integer heights 479 and 480 at two origins. Fractional heights around that boundary and
   small windows overlapping the top strip remain unmeasured.
+  Small windows extending beyond the display bottom and fractional offsets at the crossing remain unmeasured.
 
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
@@ -486,15 +489,8 @@ The presenting controller A is the root of a visible key window of the screen's 
   time for setup, teardown and recording under R19. The completed
   single-animation pairs are the available observations for the two
   corresponding callback sequences.
-- Replacing the root repeatedly before a run-loop turn, including A to B to C and A to B to nil, and manual appearance forwarding
-  through a subtree after a container disables automatic forwarding. The target preserves each pending disappearance and forwards
-  manual transitions according to D10 and D11. The new
-  `root_rapid_replacement` and `root_rapid_removal` probes record the
-  interleaved callbacks, assignment markers and final attachment state.
-  `manual_forwarding_subtree` records manual forwarding to a child and
-  grandchild inside a visible container with forwarding disabled, and
-  `manual_transition_outer_disabled` records manual transitions on the
-  outer container itself. Both record subsequent layout. Oracle answers pending.
+- The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
+  during manual appearance are unmeasured.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate

@@ -132,10 +132,8 @@ The compile probes waiting for these types are named below (the
   `style_raw_domain`, `edge_codable`, `edge_values` and `compile_immutable_values`
   pass. The full area run builds in two attempts and reports 88 compile failures,
   all in the groups of missing types listed above. The 19 recorder crashes are resolved,
-  and all twelve probes of nonfinite additional insets pass. After the review repairs,
-  the judge reports 222/313 passing. The 91 failures consist of the 88 missing-type
-  compile probes, `present_then_dismiss_animated`, `sheet_structure`, and `window_vertical_overlap`.
-- `window_below_top`, `window_horizontal_overlap`, and all eight integer-height sweep probes pass after implementing the measured
-  root top threshold of 480 points. `window_vertical_overlap` still differs in the root bottom at height 600 and y 260 or 274,
-  and the window's top at height 790 and y 100. The new fixed-bottom and
-  window-top sweeps await oracle answers. See Not probed in the memo.
+  and all twelve probes of nonfinite additional insets pass. The latest judge reports
+  239/329 passing. The 90 failures consist of the 88 missing-type compile probes,
+  `present_then_dismiss_animated` (incomplete oracle recording), and `sheet_structure` (private adaptive presentation views).
+- All public safe-area and root geometry probes pass, including `window_vertical_overlap`, the eight fixed-bottom sweeps and the four
+  window-top sweeps. Both rapid-root probes and both manual-subtree probes also pass.

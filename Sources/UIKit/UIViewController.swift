@@ -290,9 +290,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     }
     open func transition(from fromViewController: UIViewController, to toViewController: UIViewController, duration: TimeInterval, options: UIView.AnimationOptions = [], animations: (() -> Void)?, completion: ((Bool) -> Void)? = nil) { nashiUnimplemented("UIViewController.transition(from:to:duration:options:animations:completion:)") }
     open var shouldAutomaticallyForwardAppearanceMethods: Bool { true }
-    internal var appearanceChildren: [UIViewController] {
-        guard shouldAutomaticallyForwardAppearanceMethods, let view = viewIfLoaded else { return [] }
+    private var containedViewControllers: [UIViewController] {
+        guard let view = viewIfLoaded else { return [] }
         return children.filter { $0.viewIfLoaded?.isDescendant(of: view) == true }
+    }
+    internal var appearanceChildren: [UIViewController] {
+        shouldAutomaticallyForwardAppearanceMethods ? containedViewControllers : []
     }
     internal func forwardWillAppear(_ animated: Bool) {
         viewWillAppear(animated)
@@ -319,12 +322,26 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     }
     internal func forwardLayoutAppearance(_ animated: Bool) {
         viewIsAppearing(animated)
+        forwardLayout(animated, appearing: true)
+    }
+    private func forwardLayout(_ animated: Bool, appearing: Bool) {
         viewWillLayoutSubviews()
         viewIfLoaded?.layoutIfNeeded()
         viewDidLayoutSubviews()
-        for child in appearanceChildren { child.forwardLayoutAppearance(animated) }
+        forwardLayoutDescendants(animated, appearing: appearing)
+    }
+    internal func forwardLayoutDescendants(_ animated: Bool, appearing: Bool) {
+        let forwards = appearing && shouldAutomaticallyForwardAppearanceMethods
+        for child in containedViewControllers {
+            if forwards { child.forwardLayoutAppearance(animated) }
+            else { child.forwardLayout(animated, appearing: false) }
+        }
     }
     internal func forwardDidAppear(_ animated: Bool) {
+        completeAppearance(animated)
+        for child in appearanceChildren { child.forwardDidAppear(animated) }
+    }
+    private func completeAppearance(_ animated: Bool) {
         let movedIn = pendingAttachmentAppearance?.moving == true
         pendingAttachmentAppearance = nil
         appeared = true
@@ -332,10 +349,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         viewDidAppear(animated)
         movingIn = false
         if movedIn && !awaitingMove { didMove(toParent: parent) }
-        for child in appearanceChildren { child.forwardDidAppear(animated) }
     }
     internal var participatesInLayout: Bool {
-        appeared || pendingAttachmentAppearance?.laidOut == true
+        if appeared || pendingAttachmentAppearance?.laidOut == true { return true }
+        guard let parent, let parentView = parent.viewIfLoaded,
+              viewIfLoaded?.isDescendant(of: parentView) == true else { return false }
+        return parent.participatesInLayout
     }
     internal func beginAttachmentLayout() -> Bool {
         guard let pending = pendingAttachmentAppearance, !pending.laidOut else { return false }
@@ -375,7 +394,14 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
     }
     internal func childViewWillDetach() {
-        guard appeared, !dismissing, let host = viewIfLoaded?.superview?.enclosingController else { return }
+        guard let host = viewIfLoaded?.superview?.enclosingController else { return }
+        if appearance?.appearing == false {
+            RunLoop.main.perform { [weak host] in
+                MainActor.assumeIsolated { host?.viewIfLoaded?.layoutIfNeeded() }
+            }
+            return
+        }
+        guard appeared, !dismissing else { return }
         pendingDetachmentAppearance = parent != nil
         movingOut = parent != nil
         forwardWillDisappear(false)
@@ -408,11 +434,15 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         guard appearanceDepth == 0 else { return }
         appearance = nil
         if transition.appearing {
-            forwardIsAppearing(transition.animated)
-            forwardDidAppear(transition.animated)
+            finishManualAppearance(transition.animated)
         } else {
             forwardDidDisappear(transition.animated)
         }
+    }
+    private func finishManualAppearance(_ animated: Bool) {
+        viewIsAppearing(animated)
+        completeAppearance(animated)
+        for child in appearanceChildren { child.finishManualAppearance(animated) }
     }
     open class var hierarchyInconsistencyException: NSExceptionName { NSExceptionName(rawValue: "UIViewControllerHierarchyInconsistency") }
     open func willMove(toParent parent: UIViewController?) {}
