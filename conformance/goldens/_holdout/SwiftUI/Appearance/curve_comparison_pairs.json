@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Appearance/curve_comparison_pairs",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, true, false]
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11033bfb126432e0337b487bbc1ffd7b64a2151598c1098c8423e22e678b3467"
+}

@@ -1,0 +1,97 @@
+{
+  "probe": "SwiftUI/Appearance/blur_opaque",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "front": [168.5, 439.0, 40.0, 24.0, 40.0, 24.0],
+        "neighbor": [215.5, 444.5, 18.0, 13.0, 18.0, 13.0],
+        "outside": [168.5, 439.0, 40.0, 24.0, 40.0, 24.0],
+        "row": [168.5, 439.0, 65.0, 24.0, 65.0, 24.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "plainCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "plainEvents",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "plainFrames",
+      "kind": "geometry",
+      "value": {
+        "front": [168.5, 439.0, 40.0, 24.0, 40.0, 24.0],
+        "neighbor": [215.5, 444.5, 18.0, 13.0, 18.0, 13.0],
+        "row": [168.5, 439.0, 65.0, 24.0, 65.0, 24.0]
+      }
+    },
+    {
+      "key": "plainTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be8fa636b7376824634a63f416f1a4a925829d2bc05a8ed2bc57cdb2514b0733"
+}

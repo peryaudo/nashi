@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Appearance/animation_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false, true, false]
+    },
+    {
+      "key": "equalHash",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42fa69060d2c599c026878e31a951a1965c12bd79aa158bf65af5d0b90f9ef97"
+}

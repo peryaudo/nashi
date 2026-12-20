@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Appearance/compile_EnvironmentValues_isEnabled",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "335056a69f745a03f78da8fbfb9c1fab4b23f363207f515eb93fe90cb5e6039e"
+}

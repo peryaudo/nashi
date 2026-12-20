@@ -1,0 +1,155 @@
+{
+  "probe": "SwiftUI/Appearance/invisible_growing_tile",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "front": 2,
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": {
+        "frontAppear": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "front": [178.5, 425.5, 45.0, 31.0, 45.0, 31.0],
+        "neighbor": [192.0, 463.5, 18.0, 13.0, 18.0, 13.0],
+        "outside": [178.5, 425.5, 45.0, 31.0, 45.0, 31.0],
+        "stack": [178.5, 425.5, 45.0, 51.0, 45.0, 51.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialChangedCounts",
+      "kind": "value",
+      "value": {
+        "front": 3,
+        "owner": 2,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialChangedEvents",
+      "kind": "value",
+      "value": {
+        "frontAppear": 1
+      }
+    },
+    {
+      "key": "initialChangedFrames",
+      "kind": "geometry",
+      "value": {
+        "front": [178.5, 425.0, 45.0, 32.0, 45.0, 32.0],
+        "neighbor": [192.0, 464.0, 18.0, 13.0, 18.0, 13.0],
+        "outside": [178.5, 425.0, 45.0, 32.0, 45.0, 32.0],
+        "stack": [178.5, 425.0, 45.0, 52.0, 45.0, 52.0]
+      }
+    },
+    {
+      "key": "initialChangedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialAgainCounts",
+      "kind": "value",
+      "value": {
+        "front": 4,
+        "owner": 3,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialAgainEvents",
+      "kind": "value",
+      "value": {
+        "frontAppear": 1
+      }
+    },
+    {
+      "key": "initialAgainFrames",
+      "kind": "geometry",
+      "value": {
+        "front": [178.5, 424.5, 45.0, 33.0, 45.0, 33.0],
+        "neighbor": [192.0, 464.5, 18.0, 13.0, 18.0, 13.0],
+        "outside": [178.5, 424.5, 45.0, 33.0, 45.0, 33.0],
+        "stack": [178.5, 424.5, 45.0, 53.0, 45.0, 53.0]
+      }
+    },
+    {
+      "key": "initialAgainTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a985b4d2376b3ad6a84bf6d73839e1347e328f535e48c1d0cb42e3bb7b5f90d0"
+}

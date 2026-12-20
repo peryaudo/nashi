@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Appearance/with_animation_return",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [11, 22, 33]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4c3ee80e4865453af3c15b6438d3aaf0239b52f60f59347313ec281c22587bb"
+}

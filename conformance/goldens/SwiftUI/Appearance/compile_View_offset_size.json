@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Appearance/compile_View_offset_size",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "129354a2e90c1649b9a13454c502aef8716f32bcf9e57c2fa264f5a96395dcd3"
+}
