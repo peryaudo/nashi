@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/remove_required_child_stored_reference",
+  "records": [
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "storedCodes",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "storedParents",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cb11571312feaa5fa8a84421b6af33b26b72540325306de3e6e0f0c7356b907"
+}

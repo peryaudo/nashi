@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/delete_unpaired_required_pending_reference",
+  "records": [
+    {
+      "key": "inverseName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldTargetCode",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00364b912ec2ebcb79d3521cd9b671d51fcc72e6cb8d187edadafef041d6418d"
+}

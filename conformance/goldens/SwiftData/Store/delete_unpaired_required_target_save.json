@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftData/Store/delete_unpaired_required_target_save",
+  "records": [
+    {
+      "key": "inverseName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "initial.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "initial.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deleted.changes",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "deleted.deleted",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "deleted.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "afterSave.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSave.attached",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "storedOwnerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "storedTargetCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c92162811ba3bb34de5c085b79694536b4f9886314b0cb574d6dea2f152d78c8"
+}

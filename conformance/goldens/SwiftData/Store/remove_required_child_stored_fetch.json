@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/remove_required_child_stored_fetch",
+  "records": [
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "storedCodes",
+      "kind": "value",
+      "value": [10, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38215e5469455eb55e40b76831c0b0b551ed212d721b7fcd9be5594f9f389b9e"
+}

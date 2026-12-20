@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/delete_unpaired_required_stored_fetch",
+  "records": [
+    {
+      "key": "inverseName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c38bc21ca0af78458b4fff2b2aa2cafcf97a7c63f500f226c4cab3774e71699"
+}

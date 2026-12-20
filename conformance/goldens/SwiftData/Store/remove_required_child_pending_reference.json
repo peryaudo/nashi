@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/remove_required_child_pending_reference",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "changes",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "keptReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedParentCode",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e0c062a4e0cb8fb7502e377c937faa0c4ffd9f12d949b98d45f7c45d702fd99"
+}
