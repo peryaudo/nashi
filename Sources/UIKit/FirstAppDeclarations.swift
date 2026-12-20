@@ -16,7 +16,7 @@ internal import NashiRuntime
 @MainActor
 @objc(UIFeedbackGenerator)
 open class UIFeedbackGenerator: NSObject {
-    public override init() { nashiUnimplemented("UIFeedbackGenerator.init()") }
+    @MainActor @preconcurrency public override init() { nashiUnimplemented("UIFeedbackGenerator.init()") }
 }
 
 @MainActor
@@ -29,8 +29,8 @@ open class UIImpactFeedbackGenerator: UIFeedbackGenerator {
         public var rawValue: Int { nashiUnimplemented("UIImpactFeedbackGenerator.FeedbackStyle.rawValue") }
     }
 
-    public init(style: FeedbackStyle) { nashiUnimplemented("UIImpactFeedbackGenerator.init(style:)") }
-    open func impactOccurred() { nashiUnimplemented("UIImpactFeedbackGenerator.impactOccurred()") }
+    @MainActor @preconcurrency public init(style: FeedbackStyle) { nashiUnimplemented("UIImpactFeedbackGenerator.init(style:)") }
+    @MainActor @preconcurrency open func impactOccurred() { nashiUnimplemented("UIImpactFeedbackGenerator.impactOccurred()") }
 }
 
 @MainActor
@@ -43,8 +43,8 @@ open class UINotificationFeedbackGenerator: UIFeedbackGenerator {
         public var rawValue: Int { nashiUnimplemented("UINotificationFeedbackGenerator.FeedbackType.rawValue") }
     }
 
-    public override init() { nashiUnimplemented("UINotificationFeedbackGenerator.init()") }
-    open func notificationOccurred(_ notificationType: FeedbackType) { nashiUnimplemented("UINotificationFeedbackGenerator.notificationOccurred(_:)") }
+    @MainActor @preconcurrency public override init() { nashiUnimplemented("UINotificationFeedbackGenerator.init()") }
+    @MainActor @preconcurrency open func notificationOccurred(_ notificationType: FeedbackType) { nashiUnimplemented("UINotificationFeedbackGenerator.notificationOccurred(_:)") }
 }
 
 @MainActor

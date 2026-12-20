@@ -549,8 +549,33 @@ def compile_resources(resources, bundle, info):
         info.setdefault("CFBundleDevelopmentRegion", next(iter(languages)))
 
 
+def target_flags():
+    flags_path = Path(__file__).resolve().parent / ".build/nashi-target/flags.json"
+    flags = json.loads(regular_file(flags_path).read_bytes())
+    if (not isinstance(flags, dict) or type(flags.get("version")) is not int or flags["version"] != 1
+            or any(not isinstance(flags.get(key), str) for key in ("swiftc", "triple"))
+            or any(not isinstance(flags.get(key), list) or
+                   any(not isinstance(value, str) for value in flags[key])
+                   for key in ("swiftc_flags", "link_flags"))):
+        raise ValueError(f"{flags_path} is not a supported target flags file")
+    return flags
+
+
 def build_app(args, *, quiet=False):
     package = args.path.resolve(strict=True)
+    projects = sorted(package.glob("*.xcodeproj"))
+    if projects:
+        if len(projects) != 1:
+            raise ValueError("expected one Xcode project in the app directory")
+        try:
+            return build_xcode_app(args, projects[0], quiet=quiet)
+        except subprocess.CalledProcessError as error:
+            print(f"nashi: build command failed with status {error.returncode}: {error.cmd[0]}", file=sys.stderr)
+            if error.stderr:
+                print(error.stderr, file=sys.stderr)
+            return 3
+        except (KeyError, TypeError, AttributeError, RecursionError, IndexError) as error:
+            raise ValueError(f"malformed Xcode project or package: {error}") from error
     regular_file(package / "Package.swift")
     # SwiftPM evaluates the manifest and chooses the target's source files.
     manifest_cache = package / ".build" / "nashi" / "manifest"
@@ -611,14 +636,7 @@ def build_app(args, *, quiet=False):
     if not isinstance(info, dict) or info.get("CFBundleExecutable", name) != name:
         raise ValueError(f"{plist} must describe the executable {name}")
 
-    flags_path = Path(__file__).resolve().parent / ".build/nashi-target/flags.json"
-    flags = json.loads(regular_file(flags_path).read_bytes())
-    if (not isinstance(flags, dict) or type(flags.get("version")) is not int or flags["version"] != 1
-            or any(not isinstance(flags.get(key), str) for key in ("swiftc", "triple"))
-            or any(not isinstance(flags.get(key), list) or
-                   any(not isinstance(value, str) for value in flags[key])
-                   for key in ("swiftc_flags", "link_flags"))):
-        raise ValueError(f"{flags_path} is not a supported target flags file")
+    flags = target_flags()
     directory = package / ".build" / "nashi" / args.configuration
     directory.mkdir(parents=True, exist_ok=True)
     bundle = directory / (name + ".app")
@@ -669,6 +687,126 @@ def build_app(args, *, quiet=False):
     else:
         for key, value in paths.items():
             print(f"{key}: {value}")
+    return 0
+
+
+def pinned_package(source_root, dependency):
+    repository = Path(__file__).resolve().parent
+    pins = resource_json(repository / "apps/PINS.json")
+    matches = [app for app in pins["apps"]
+               if repository / "apps" / app["name"] / "src" == source_root]
+    if len(matches) != 1:
+        raise ValueError("remote package dependencies require a pinned app checkout")
+    app = matches[0]
+    url = dependency["repository"].removesuffix(".git")
+    packages = [pin for pin in app["packages"] if pin["url"].removesuffix(".git") == url]
+    if len(packages) != 1:
+        raise ValueError(f"expected one pinned package for {url}")
+    pin = packages[0]
+    checkout = directory_entry(source_root.parent / "packages" / pin["name"])
+    revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=checkout,
+                              capture_output=True, text=True, check=True).stdout.strip()
+    changes = subprocess.run(["git", "status", "--porcelain", "--untracked-files=normal"], cwd=checkout,
+                             capture_output=True, text=True, check=True).stdout
+    if revision != pin["commit"] or changes:
+        raise ValueError(f"{checkout} must be unmodified at its pinned revision")
+    return checkout
+
+
+def compile_package(source_root, dependency, scratch, flags, configuration):
+    checkout = pinned_package(source_root, dependency)
+    cache = scratch / "manifest"
+    swiftpm = ["swift", "package", "--cache-path", str(cache / "cache"),
+               "--config-path", str(cache / "config"), "--security-path", str(cache / "security")]
+    manifest = json.loads(subprocess.check_output([*swiftpm, "dump-package"], cwd=checkout))
+    description = json.loads(subprocess.check_output([*swiftpm, "describe", "--type", "json"], cwd=checkout))
+    products = [product for product in description["products"] if product["name"] == dependency["product"]]
+    if (len(products) != 1 or "library" not in products[0]["type"] or
+            len(products[0]["targets"]) != 1 or manifest["dependencies"]):
+        raise ValueError(f"unsupported package product {dependency['product']}")
+    name = products[0]["targets"][0]
+    targets = [target for target in description["targets"] if target["name"] == name]
+    declarations = [target for target in manifest["targets"] if target["name"] == name]
+    if len(targets) != 1 or len(declarations) != 1:
+        raise ValueError(f"expected one package target declaration for {name}")
+    target = targets[0]
+    declaration = declarations[0]
+    if (target["module_type"] != "SwiftTarget" or declaration["dependencies"] or
+            declaration["settings"] or declaration["resources"] or declaration.get("pluginUsages")):
+        raise ValueError(f"unsupported package target {name}")
+    sources = [regular_file(checkout / target["path"] / source) for source in target["sources"]]
+    if not sources or len(set(sources)) != len(sources) or any(source.suffix != ".swift" for source in sources):
+        raise ValueError(f"expected distinct Swift source files for {name}")
+    module = target["c99name"]
+    obj = scratch / (module + ".o")
+    command = [flags["swiftc"], "-target", flags["triple"], *flags["swiftc_flags"],
+               "-module-name", module, "-swift-version", swift_language_mode(manifest),
+               "-DSWIFT_PACKAGE", "-O" if configuration == "release" else "-Onone"]
+    if configuration == "debug":
+        command.append("-DDEBUG")
+    subprocess.run([*command, "-parse-as-library", "-whole-module-optimization", "-emit-object",
+                    "-emit-module", "-emit-module-path", str(scratch / (module + ".swiftmodule")),
+                    *map(str, sources), "-o", str(obj)], cwd=checkout, check=True)
+    return obj
+
+
+def build_xcode_app(args, project, *, quiet=False):
+    plan = XcodeProject(project).plan(args.configuration)
+    package = Path(plan["source_root"])
+    targets = [target for target in plan["targets"] if target["product_type"] == "com.apple.product-type.application"]
+    if len(targets) != 1:
+        raise ValueError("expected one application target")
+    target = targets[0]
+    if target["target_dependencies"] or target["file_build_settings"]:
+        raise ValueError("unsupported application target dependencies or per-file settings")
+    settings = target["build_settings"]
+    name = target["name"] if settings.get("PRODUCT_NAME") == "$(TARGET_NAME)" else settings["PRODUCT_NAME"]
+    if Path(name).name != name or name in ("", ".", ".."):
+        raise ValueError("invalid application product name")
+    sources = [regular_file(package / source) for source in target["sources"]]
+    if not sources or any(source.suffix != ".swift" for source in sources):
+        raise ValueError("expected Swift application sources")
+    resources = [package / resource for resource in target["resources"]]
+    if settings.get("GENERATE_INFOPLIST_FILE") != "YES" or settings.get("INFOPLIST_FILE"):
+        raise ValueError("expected generated application Info.plist")
+    info = {"CFBundleExecutable": name, "CFBundleIdentifier": settings["PRODUCT_BUNDLE_IDENTIFIER"],
+            "CFBundleName": name, "CFBundlePackageType": "APPL",
+            "CFBundleShortVersionString": settings["MARKETING_VERSION"],
+            "CFBundleVersion": settings["CURRENT_PROJECT_VERSION"]}
+    flags = target_flags()
+    directory = package / ".build" / "nashi" / args.configuration
+    directory.mkdir(parents=True, exist_ok=True)
+    bundle = directory / (name + ".app")
+    with tempfile.TemporaryDirectory(prefix=name + "-", dir=directory) as temporary:
+        scratch = Path(temporary)
+        staged = scratch / bundle.name
+        staged.mkdir()
+        compile_resources(resources, staged, info)
+        objects = [compile_package(package, dep, scratch, flags, args.configuration)
+                   for dep in target["package_dependencies"]]
+        mode = {"5.0": "5", "6.0": "6"}.get(settings["SWIFT_VERSION"], settings["SWIFT_VERSION"])
+        command = [flags["swiftc"], "-target", flags["triple"], *flags["swiftc_flags"],
+                   "-I", str(scratch), "-module-name", name, "-swift-version", mode,
+                   settings["SWIFT_OPTIMIZATION_LEVEL"]]
+        for condition in settings.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "").split():
+            if condition != "$(inherited)":
+                command += ["-D", condition]
+        if not any(source.name == "main.swift" for source in sources):
+            command.append("-parse-as-library")
+        subprocess.run([*command, *map(str, sources), *map(str, objects), *flags["link_flags"],
+                        "-o", str(staged / name)], cwd=package, check=True)
+        regular_file(staged / name)
+        if not os.access(staged / name, os.X_OK):
+            raise ValueError("the compiler did not produce an executable")
+        write_resource_plist(staged / "Info.plist", info)
+        publish_bundle(staged, bundle)
+    if not quiet:
+        paths = {"executable": str(bundle / name), "bundle": str(bundle)}
+        if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+            print(json.dumps(paths))
+        else:
+            for key, value in paths.items():
+                print(f"{key}: {value}")
     return 0
 
 

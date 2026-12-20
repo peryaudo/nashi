@@ -103,7 +103,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             child.didMoveToSuperview()
         }
     }
-    open var frame: CGRect {
+    @MainActor @preconcurrency open var frame: CGRect {
         get { layer.frame }
         set {
             precondition(newValue.size.width.isFinite && newValue.size.height.isFinite)
@@ -696,7 +696,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func encodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.encodeRestorableState(with:)") }
     open func decodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.decodeRestorableState(with:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }
-    open func drawHierarchy(in rect: CGRect, afterScreenUpdates afterUpdates: Bool) -> Bool { nashiUnimplemented("UIView.drawHierarchy(in:afterScreenUpdates:)") }
+    @MainActor @preconcurrency open func drawHierarchy(in rect: CGRect, afterScreenUpdates afterUpdates: Bool) -> Bool { nashiUnimplemented("UIView.drawHierarchy(in:afterScreenUpdates:)") }
     open func endEditing(_ force: Bool) -> Bool { nashiUnimplemented("UIView.endEditing(_:)") }
     open var accessibilityIgnoresInvertColors: Bool {
         get { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
@@ -884,7 +884,7 @@ open class UIWindow: UIView {
         public static func < (lhs: Level, rhs: Level) -> Bool { nashiUnimplemented("UIWindow.Level.<") }
     }
 
-    open var windowLevel: Level {
+    @MainActor @preconcurrency open var windowLevel: Level {
         get { nashiUnimplemented("UIWindow.windowLevel") }
         set { nashiUnimplemented("UIWindow.windowLevel") }
     }
@@ -933,7 +933,7 @@ open class UIWindow: UIView {
         }
     }
 
-    open override var frame: CGRect {
+    @MainActor @preconcurrency open override var frame: CGRect {
         get { super.frame }
         set {
             let previousSize = bounds.size

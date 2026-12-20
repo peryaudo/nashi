@@ -172,8 +172,9 @@ The `body_kind_<Type>` goldens answer U1 with `isNever: false` for `Button`,
 view or scene results for the inventoried non-Never witnesses, except the
 three concrete shape getters. Those getters use `EmptyView` directly because
 the target compiler crashed compiling their direct getter probes with opaque
-results. It does not
-declare the conformances whose concrete witnesses were rejected and removed.
+results. The original declaration pass omitted the conformances whose concrete witnesses were
+rejected and removed. The first-app build adds those conformances with the protocol
+requirement’s constrained default witness.
 
 The U2 `compile_nonisolated_*` goldens record compilation success, which alone
 does not distinguish main-actor warnings from truly nonisolated access.
@@ -192,3 +193,10 @@ and `_ShapeView<WitnessInventoryDefaultShape, ForegroundStyle>`. The target
 cannot expose this undocumented result type. The shape witnesses use
 `EmptyView` and the default getter has an opaque view result. Every getter
 traps. The target judge reports `EmptyView` for all four reflected names.
+
+
+The `body_kind_*` public goldens also establish the protocol conformances for
+primitive views whose direct getters were rejected. Their `Never` witnesses
+are supplied by the protocol requirement's constrained default implementation,
+including `Group` for each of its three conditional conformances. These witnesses
+trap until their owning areas implement SwiftUI rendering.

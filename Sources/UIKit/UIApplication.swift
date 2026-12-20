@@ -63,7 +63,7 @@ open class UIApplication: UIResponder {
     }
 
     nonisolated public class var openSettingsURLString: String { nashiUnimplemented("UIApplication.openSettingsURLString") }
-    open var windows: [UIWindow] { nashiUnimplemented("UIApplication.windows") }
+    @MainActor @preconcurrency open var windows: [UIWindow] { nashiUnimplemented("UIApplication.windows") }
     open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:], completionHandler completion: (@MainActor @Sendable (Bool) -> Void)? = nil) {
         nashiUnimplemented("UIApplication.open(_:options:completionHandler:)")
     }
@@ -80,7 +80,7 @@ open class UIApplication: UIResponder {
     private var state: State = .inactive
     private var sessionRequests: DispatchSourceRead?
 
-    open class var shared: UIApplication { instance }
+    @MainActor @preconcurrency open class var shared: UIApplication { instance }
     open private(set) var connectedScenes: Set<UIScene> = []
     internal var windowScene: UIWindowScene? { connectedScenes.first as? UIWindowScene }
     nonisolated public class var willResignActiveNotification: NSNotification.Name { NSNotification.Name("UIApplicationWillResignActiveNotification") }

@@ -62,6 +62,22 @@ class XcodeProjectTests(unittest.TestCase):
             return json.loads(result.stderr)["error"]["message"]
         return json.loads(result.stdout)
 
+    def test_directory_build_selects_application_target(self):
+        self.file.write_text(PROJECT.replace('packageProductDependencies = (product,);', '')
+                             .replace('buildPhases = (sources, resources);', 'buildPhases = (sources);')
+                             .replace('settings = { COMPILER_FLAGS = "-D FEATURE"; };', '')
+                             .replace('OTHER = target; CUSTOM = (one, "two words");',
+                                      'PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; '
+                                      'PRODUCT_BUNDLE_IDENTIFIER = org.example.demo; MARKETING_VERSION = 1.0; '
+                                      'CURRENT_PROJECT_VERSION = 1; SWIFT_OPTIMIZATION_LEVEL = "-Onone";'))
+        (self.root / "Source Files/main.swift").write_text('print("application target")\n')
+        result = subprocess.run([REPOSITORY / "nashi", "build", self.root, "--json"],
+                                capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        executable = Path(json.loads(result.stdout)["executable"])
+        self.assertEqual(executable, self.root / ".build/nashi/debug/Demo.app/Demo")
+        self.assertEqual(subprocess.check_output([executable], text=True), "application target\n")
+
     def test_explicit_phases_and_configurations(self):
         debug = self.build(self.project, "--plan")
         release = self.build(self.project, "--configuration", "release")

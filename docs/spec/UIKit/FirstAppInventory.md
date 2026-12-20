@@ -186,3 +186,13 @@ declaration-only item.
 - All of B1 to B6.
 - Members left untranscribed, such as `UIScene.ConnectionOptions.urlContexts`, `UISceneConfiguration.name` and
   `UISceneSession.configuration`: their pages were not read.
+
+
+The first-app oracle run recorded in `apps/clean-architecture-swiftui/recorded-trees.json`
+launches the pinned app with its package dependency. The dependency's Swift 5
+nonisolated screenshot and haptic helpers call `UIScreen.main`, `UIScreen.bounds`,
+`UIApplication.shared`, `UIApplication.windows`, `UIWindow.windowLevel`,
+`UIView.frame`, `UIView.drawHierarchy(in:afterScreenUpdates:)` and the haptic
+feedback generators. The declarations retain main-actor isolation with
+`@preconcurrency` for Swift 5 clients. A dedicated compile probe in Swift 5 and
+Swift 6 would distinguish the diagnostics at each call site.

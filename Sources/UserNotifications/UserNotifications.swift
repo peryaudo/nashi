@@ -2,6 +2,7 @@
 
 // Declarations from docs/spec/UserNotifications/FirstAppInventory.md and docs/spec/UserNotifications/Center.md.
 @_exported import Foundation
+import NashiUserNotificationsTypes
 internal import Dispatch
 internal import NashiRuntime
 
@@ -272,16 +273,7 @@ private final class FreshNotificationSettings: UNNotificationSettings {
     public static let never = Self(rawValue: 2)!
 }
 
-@frozen public struct UNAuthorizationStatus: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    public let rawValue: Int
-    public init?(rawValue: Int) { self.rawValue = rawValue }
-
-    public static let notDetermined = Self(rawValue: 0)!
-    public static let denied = Self(rawValue: 1)!
-    public static let authorized = Self(rawValue: 2)!
-    public static let provisional = Self(rawValue: 3)!
-    public static let ephemeral = Self(rawValue: 4)!
-}
+public typealias UNAuthorizationStatus = NashiUserNotificationsTypes.UNAuthorizationStatus
 
 @frozen public struct UNAuthorizationOptions: OptionSet, Sendable, BitwiseCopyable {
     private let storage: UInt

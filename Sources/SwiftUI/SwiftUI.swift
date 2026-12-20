@@ -260,6 +260,7 @@ public enum LayoutDirection: CaseIterable, Equatable, Hashable, Sendable {
 
 public nonisolated struct List<SelectionValue, Content>: View where SelectionValue : Hashable, Content : View {
     public nonisolated init(@ViewBuilder content: () -> Content) where SelectionValue == Never { nashiUnimplemented("List.init(content:)") }
+    public nonisolated init<Data, ID, RowContent>(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where SelectionValue == Never, Content == ForEach<Data, ID, RowContent>, Data: RandomAccessCollection, ID: Hashable, RowContent: View { nashiUnimplemented("List.init(_:id:rowContent:)") }
     public nonisolated var body: some View { return nashiUnimplemented("List.body", returning: EmptyView.self) }
 }
 
@@ -318,6 +319,8 @@ public protocol NavigationViewStyle {}
 }
 
 public nonisolated struct Picker<Label, SelectionValue, Content>: View where Label : View, SelectionValue : Hashable, Content : View {
+    public nonisolated init(_ titleKey: LocalizedStringKey, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where Label == Text { nashiUnimplemented("Picker.init(_:selection:content:)") }
+    public nonisolated init<S>(_ title: S, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where Label == Text, S: StringProtocol { nashiUnimplemented("Picker.init(_:selection:content:)") }
     public var body: some View { return nashiUnimplemented("Picker.body", returning: EmptyView.self) }
 }
 
@@ -418,6 +421,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 }
 
 @frozen public struct StrokeStyle: Animatable, Equatable, Sendable {
+    public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) { nashiUnimplemented("StrokeStyle.init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("StrokeStyle.==") }
 }
 
@@ -575,6 +579,41 @@ public extension Shape {
     nonisolated func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle { nashiUnimplemented("Shape.fill(_:style:)") }
     nonisolated func stroke<S>(_ content: S, style: StrokeStyle) -> some View where S : ShapeStyle { nashiUnimplemented("Shape.stroke(_:style:)") }
 }
+
+// WitnessInventory body_kind_* public observations establish these Never bodies.
+public extension View where Body == Never {
+    var body: Never { nashiUnimplemented("View.body") }
+}
+
+extension AnyView: View {}
+extension Color: View {}
+extension Divider: View {}
+extension EquatableView: View {}
+extension ForEach: View where Content: View {}
+extension GeometryReader: View {}
+extension Group: View where Content: View {}
+extension HStack: View {}
+extension Image: View {}
+extension Optional: View where Wrapped: View {}
+extension Section: View where Parent: View, Content: View, Footer: View {}
+extension Spacer: View {}
+extension Text: View {}
+extension TupleView: View {}
+extension VStack: View {}
+extension ZStack: View {}
+
+public extension ToolbarContent where Body == Never {
+    var body: Never { nashiUnimplemented("ToolbarContent.body") }
+}
+
+extension ToolbarItem: ToolbarContent {}
+extension Group: ToolbarContent where Content: ToolbarContent {}
+
+public extension Scene where Body == Never {
+    var body: Never { nashiUnimplemented("Scene.body") }
+}
+
+extension Group: Scene where Content: Scene {}
 
 extension ModifiedContent: View where Content: View, Modifier: ViewModifier { public var body: Never { return nashiUnimplemented("ModifiedContent.body") } }
 

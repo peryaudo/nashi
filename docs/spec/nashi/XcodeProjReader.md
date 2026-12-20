@@ -48,3 +48,15 @@ form (`baseConfigurationReferenceAnchor` and `baseConfigurationReferenceRelative
 Either field of the synchronized-folder form also triggers a diagnostic when the
 other field is missing. Build setting evaluation, other build phases, resource processing,
 package resolution and compilation are subsequent work.
+
+
+`nashi build <directory>` selects the single Xcode project in the directory when
+present. It compiles the application target with the target compiler, using its
+Swift language mode, optimization setting and compilation conditions. It processes
+the application target's resources and generates its bundle metadata. Remote
+package products are selected from the pinned app's package checkouts according
+to `apps/PINS.json` (schema described in `tools/clone-apps`). A single Swift library
+target without further dependencies, settings, plugins or resources is supported.
+The package's manifest determines its sources and language mode. Compilation and
+linking occur in a staging directory, and publication uses the same bundle
+layout as SwiftPM app builds. Direct `.xcodeproj` arguments retain plan output.

@@ -373,8 +373,9 @@ representable, option-set, identifiable and string-interpolation conformances, a
 type declarations needed by the underscored result signatures. The follow-up below
 records the observations that addressed these findings and the remaining gaps.
 
-Other signature dependencies are currently absent from target modules: UIKit's `UIImage`,
-CoreGraphics' `CGLineCap` and `CGLineJoin`, and SwiftData's `ModelContainer`. The external
+The original declaration pass lacked UIKit's `UIImage`, CoreGraphics' `CGLineCap` and
+`CGLineJoin`, and SwiftData's `ModelContainer`. The first-app build adds the two CoreGraphics
+stroke types using the signed raw values and open ranges recorded in CoreGraphics/Stroke U41. The external
 `Entry` macro declaration also needs host plugin support for its expansion. The two
 `Preview` forms have the headless plugin support described above.
 

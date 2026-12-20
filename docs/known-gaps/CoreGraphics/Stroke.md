@@ -60,3 +60,10 @@
   `u43_rect_explicit_null`, `u43_rect_explicit_ordinary`, `u43_rect_explicit_point`, `u43_rect_explicit_zero_width`.
 
 - 2026-12-18 (spec): these members of `CGContext` are not covered by the area, so nothing of their behavior is specified; since 2026-12-19 their `api-docs` entries are in `CoreGraphics/CGContext` (`docs/spec/CoreGraphics/Stroke.md`, "Scope"): `setStrokeColor(_:)` with a pointer to components (https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(_:)-4pd8p), `setStrokeColor(cyan:magenta:yellow:black:alpha:)` (https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(cyan:magenta:yellow:black:alpha:)), `replacePathWithStrokedPath()` (https://developer.apple.com/documentation/coregraphics/cgcontext/replacepathwithstrokedpath()) and `setFlatness(_:)` (https://developer.apple.com/documentation/coregraphics/cgcontext/setflatness(_:)).
+
+- First-app build: `CGLineCap` and `CGLineJoin` now exist in the Nashi target,
+  using the open signed raw domains recorded by U41. The focused public runs
+  of `u41_values_cglinecap` and `u41_values_cglinejoin` each reported 0/1 PASS
+  at `import CoreGraphics` on the host runner. They await target routing for
+  this area. A separate target-compiled executable checked the named raw values
+  and the U41 unnamed inputs for both types successfully.

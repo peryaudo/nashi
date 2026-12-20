@@ -103,7 +103,10 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
-  of the unknown raw values as well as the named ones. Represent these open integer domains with raw-value structs.
+  of the unknown raw values as well as the named ones. The declaration uses open integer domains.
+  `UNAuthorizationStatus` is imported from an open C enum so Swift clients can switch over its named cases with
+  `@unknown default` as in the pinned first app (oracle run `apps/clean-architecture-swiftui/recorded-trees.json`).
+  The other three use raw-value structs.
 - Q9. `authorization_options_raw_cases` gives successive single bits starting at bit zero: badge, sound, alert, carPlay,
   criticalAlert, providesAppNotificationSettings, provisional, announcement, timeSensitive.
   `authorization_options_raw_init` records 0 for empty, 6 for alert and sound, and preservation of all bits of UInt.max.
