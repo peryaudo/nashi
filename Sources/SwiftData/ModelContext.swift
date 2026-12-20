@@ -39,7 +39,7 @@ public class ModelContext: Equatable {
     private func materialize(_ record: MemoryRecord) -> any PersistentModel {
         let model: any PersistentModel
         if let existing = registered.first(where: { $0.persistentModelID == record.identifier }) {
-            if existing.memory.dirty || existing.memory.deleted { return existing }
+            if existing.memory.dirty || existing.memory.deleted || !existing.memory.changedKeys.isEmpty { return existing }
             model = existing
         } else {
             model = record.instantiate()
@@ -149,7 +149,7 @@ public class ModelContext: Equatable {
             let selected = limit <= 0 ? window : window.prefix(limit)
             // Restore the returned dirty roots without changing related pending objects.
             if !descriptor.includePendingChanges {
-                for (model, _) in selected where model.memory.dirty || model.memory.deleted {
+                for (model, _) in selected where model.memory.dirty || model.memory.deleted || !model.memory.changedKeys.isEmpty {
                     if let record = saved[model.persistentModelID.token] {
                         model.memory.values = resolvedValues(record)
                     }
@@ -175,7 +175,78 @@ public class ModelContext: Equatable {
             if let type = Swift.type(of: key).valueType as? any ModelReference.Type,
                type.target != nil, !referencedModels(value).isEmpty {
                 state.write(key, type.make([]), owner: model)
+            } else if Swift.type(of: key).valueType is any PersistentModel.Type {
+                // A required property cannot be cleared, but its inverse can.
+                state.removeInverse(forKey: key, owner: model)
             }
+        }
+    }
+
+    private func validateDeletions(_ deleted: [any PersistentModel]) throws {
+        let removedTokens = Set(deleted.filter {
+            !$0.memory.inserted || $0.persistentModelID.storeIdentifier == nil
+        }.map { $0.persistentModelID.token })
+        guard !removedTokens.isEmpty else { return }
+
+        for record in container.records where !removedTokens.contains(record.identifier.token) {
+            let held = registered.first { $0.persistentModelID == record.identifier }
+            let changedKeys = held?.memory.changedKeys ?? []
+            var required = record.requiredReferences(excluding: changedKeys)
+            if let held, !changedKeys.isEmpty {
+                required.formUnion(MemoryRecord(held).requiredReferences(including: changedKeys))
+            }
+            guard required.isDisjoint(with: removedTokens) else {
+                throw SwiftDataError.modelValidationFailure
+            }
+        }
+        for model in insertedModelsArray where !removedTokens.contains(model.persistentModelID.token) {
+            guard MemoryRecord(model).requiredReferences().isDisjoint(with: removedTokens) else {
+                throw SwiftDataError.modelValidationFailure
+            }
+        }
+    }
+
+    private func applyDeletions(_ deletions: [any PersistentModel]) {
+        // Resolve all committed relationships before removing any record, including
+        // required references between two models deleted in the same save.
+        var committed: [ObjectIdentifier: [AnyKeyPath: Any]] = [:]
+        var removed = Set<PersistentIdentifier>()
+        for model in deletions where !model.memory.inserted {
+            if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
+                committed[ObjectIdentifier(model)] = resolvedValues(record)
+                removed.insert(record.identifier)
+            }
+        }
+
+        var unsaved: [ObjectIdentifier: [AnyKeyPath: Any]] = [:]
+        for model in deletions {
+            if model.memory.inserted {
+                if model.persistentModelID.storeIdentifier == nil {
+                    unsaved[ObjectIdentifier(model)] = model.memory.values
+                    clearRelationships(of: model)
+                }
+                // A reinserted permanent deletion retains the stored record.
+            } else if let values = committed[ObjectIdentifier(model)] {
+                // Unlink pending relationships as well as committed relationships.
+                clearRelationships(of: model)
+                model.memory.values = values
+                clearRelationships(of: model)
+            }
+        }
+        container.records.removeAll { removed.contains($0.identifier) }
+        for model in deletions {
+            if let held = unsaved[ObjectIdentifier(model)] {
+                // An unsaved deleted instance retains its held relationships.
+                model.memory.values = held
+            }
+            detach(model)
+        }
+    }
+
+    private var modelsToUpdate: [any PersistentModel] {
+        registered.filter {
+            !$0.memory.inserted && !$0.memory.deleted &&
+                ($0.memory.dirty || !$0.memory.changedKeys.isEmpty)
         }
     }
 
@@ -272,23 +343,15 @@ public class ModelContext: Equatable {
     }
 
     private func commit() throws {
-        container.lock.withLock {
-            for model in insertedModelsArray + changedModelsArray + deletedModelsArray {
+        try container.lock.withLock {
+            for model in insertedModelsArray + modelsToUpdate + deletedModelsArray {
                 validateConfiguration(for: model)
             }
-            for model in deletedModelsArray {
-                if !model.memory.inserted,
-                   let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
-                    model.memory.values = resolvedValues(record)
-                    clearRelationships(of: model)
-                    container.records.removeAll { $0.identifier == model.persistentModelID }
-                }
-                // Reinserting a pending deletion keeps the stored record but
-                // the deletion still detaches the held instance when saved.
-                detach(model)
-            }
+            let deletions = deletedModelsArray
+            try validateDeletions(deletions)
+            applyDeletions(deletions)
 
-            let changes = changedModelsArray
+            let changes = modelsToUpdate
             let inserts = insertedModelsArray
             // Stage all final changed values before checking uniqueness, so an old
             // unique value of another model changed in this save cannot collide.
@@ -305,10 +368,10 @@ public class ModelContext: Equatable {
             }
 
             // Inverse maintenance may have changed other registered models.
-            for model in changedModelsArray + insertedModelsArray {
+            for model in modelsToUpdate + insertedModelsArray {
                 stage(model)
             }
-            for model in registered where model.memory.dirty {
+            for model in registered where model.memory.dirty || !model.memory.changedKeys.isEmpty || model.memory.inserted {
                 let state = model.memory
                 if state.identifier.storeIdentifier == nil,
                    let index = container.records.firstIndex(where: { $0.identifier == state.identifier }) {
@@ -398,8 +461,7 @@ public class ModelContext: Equatable {
 
     public func delete<T>(_ model: T) where T: PersistentModel {
         if model.memory.context !== self { return }
-        if model.memory.inserted && model.persistentModelID.storeIdentifier == nil { detach(model) }
-        else { model.memory.deleted = true }
+        model.memory.deleted = true
     }
 
     public func delete<T>(
@@ -445,7 +507,9 @@ public class ModelContext: Equatable {
     }
 
     public var changedModelsArray: [any PersistentModel] {
-        registered.filter { !$0.memory.inserted && $0.memory.dirty && !$0.memory.deleted }
+        registered.filter {
+            $0.memory.dirty && (!$0.memory.inserted && !$0.memory.deleted || !$0.memory.changedKeys.isEmpty)
+        }
     }
 
     public var deletedModelsArray: [any PersistentModel] {
@@ -562,6 +626,13 @@ internal struct MemoryRecord {
 
     func replacingIdentifier(_ identifier: PersistentIdentifier) -> MemoryRecord {
         MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: relationshipTokens)
+    }
+
+    func requiredReferences(including keys: Set<AnyKeyPath>? = nil, excluding excluded: Set<AnyKeyPath> = []) -> Set<UUID> {
+        Set(relationshipTokens.filter { key, _ in
+            Swift.type(of: key).valueType is any PersistentModel.Type &&
+                !excluded.contains(key) && (keys?.contains(key) ?? true)
+        }.values.flatMap { $0 })
     }
 
     func resolvedValues(_ resolve: (UUID) -> (any PersistentModel)?) -> [AnyKeyPath: Any] {

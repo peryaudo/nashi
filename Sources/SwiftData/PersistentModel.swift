@@ -403,8 +403,17 @@ internal class MemoryState {
         for (key, identifiers) in pending {
             guard let value = values[key] else { continue }
             for target in referencedModels(value) where identifiers.contains(ObjectIdentifier(target)) {
-                updateInverse(target, owner: owner, key: key, adding: true)
+                let required = Swift.type(of: key).valueType is any PersistentModel.Type
+                updateInverse(target, owner: owner, key: key, adding: true, markDirty: !required)
             }
+        }
+    }
+
+    func removeInverse(forKey key: AnyKeyPath, owner: any PersistentModel) {
+        guard let value = values[key] else { return }
+        let pending = pendingInitialReferences.removeValue(forKey: key) ?? []
+        for target in referencedModels(value) where !pending.contains(ObjectIdentifier(target)) {
+            updateInverse(target, owner: owner, key: key, adding: false)
         }
     }
 
@@ -413,7 +422,7 @@ internal class MemoryState {
         return value
     }
 
-    func write(_ key: AnyKeyPath, _ incoming: Any, owner: any PersistentModel) {
+    func write(_ key: AnyKeyPath, _ incoming: Any, owner: any PersistentModel, markDirty: Bool = true) {
         let value: Any
         if let type = Swift.type(of: key).valueType as? any ModelReference.Type,
            type.target != nil, type.multiple, (incoming as? any OptionalValue)?.isNil == true {
@@ -424,7 +433,7 @@ internal class MemoryState {
         let previous = values.updateValue(value, forKey: key)
         let pending = pendingInitialReferences[key] ?? []
         if context != nil {
-            dirty = true
+            if markDirty { dirty = true }
             changedKeys.insert(key)
         }
         guard destination(type(of: key).valueType) != nil else { return }
@@ -438,15 +447,21 @@ internal class MemoryState {
         let remaining = pending.intersection(distinct.map(ObjectIdentifier.init))
         pendingInitialReferences[key] = remaining.isEmpty ? nil : remaining
         for target in old where !distinct.contains(where: { $0 === target }) && !pending.contains(ObjectIdentifier(target)) {
-            updateInverse(target, owner: owner, key: key, adding: false)
+            updateInverse(target, owner: owner, key: key, adding: false, markDirty: markDirty)
         }
         for target in distinct where !old.contains(where: { $0 === target }) {
-            updateInverse(target, owner: owner, key: key, adding: true)
+            updateInverse(target, owner: owner, key: key, adding: true, markDirty: markDirty)
             context?.insertModel(target)
+        }
+        // An inverse write can attach this model during the assignment itself.
+        if context != nil {
+            if markDirty { dirty = true }
+            changedKeys.insert(key)
         }
     }
 
-    private func updateInverse(_ target: any PersistentModel, owner: any PersistentModel, key: AnyKeyPath, adding: Bool) {
+    private func updateInverse(_ target: any PersistentModel, owner: any PersistentModel, key: AnyKeyPath,
+                               adding: Bool, markDirty: Bool = true) {
         let property = type(of: owner).schemaMetadata.first { $0.keypath == key }
         let explicit = (property?.metadata as? Schema.Relationship)?.inverseKeyPath
         let candidates = type(of: target).schemaMetadata.filter {
@@ -464,9 +479,9 @@ internal class MemoryState {
             next.append(owner)
         } else if next.count == existing.count { return }
         if let reference = type(of: inverse.keypath).valueType as? any ModelReference.Type {
-            state.write(inverse.keypath, reference.make(next), owner: target)
+            state.write(inverse.keypath, reference.make(next), owner: target, markDirty: markDirty)
         } else if let first = next.first {
-            state.write(inverse.keypath, first, owner: target)
+            state.write(inverse.keypath, first, owner: target, markDirty: markDirty)
         }
     }
 }

@@ -138,7 +138,9 @@ listed nowhere yet (`DECISIONS.md`, 2026-12-14, the decision on which area owns 
   `deletedModelsArray` hold what the next save writes, changes and removes.
 - `save()` writes the pending inserts, changes and deletes [Xs]. `transaction(block:)` runs its closure
   and then does the same [Xt].
-- `delete(_:)` takes effect at the next save; an unsaved model is simply dropped [Xd].
+- `delete(_:)` takes effect at the next save. The oracle also retains an
+  unsaved deleted model in the context until save (U10 below), when it is
+  dropped [Xd].
 - `rollback()` drops pending inserts and deletes and returns changed models to the last committed state [Xb].
 - `registeredModel(for:)` gives nil for an identifier the context does not know [Xr]. `model(for:)` gives,
   for such an identifier, an unsaved model that carries it [Xm].
@@ -628,24 +630,37 @@ incoming replacement's unique key remain unprobed.
   attachment, insertion or pending flags. The next save leaves no stored row,
   as in `reinsert_saved_deletion`.
 
-## Deletion review probes awaiting oracle
+## Deletion review observations
 
-- U9/U10: `delete_saved_required_child` deletes one of two saved children
-  whose parent reference is required. It records the parent's held array
-  membership immediately after deletion and after save, and the resulting
-  membership and stored children in a second context.
-- U10: `delete_unsaved_model` deletes a model inserted into the context
-  before its first save. `delete_unsaved_optional_child` and
-  `delete_unsaved_required_child` repeat this with a new child connected to
-  a saved parent with an existing saved child. They observe attachment,
-  isDeleted and hasChanges, the three pending arrays and the related
-  membership and reference (where present), immediately after insertion,
-  deletion and save, followed by reads of the stored rows.
-- U9/U10: `delete_required_parent_save` deletes a saved parent referenced by
-  a saved child with a required to-one property. It records whether the save
-  succeeds or throws (type, domain and code), the pending flags and stored
-  counts of both types without materializing the child. Separately,
-  `delete_required_parent_child_fetch` fetches children after the same save,
-  and `delete_required_parent_child_reference` additionally reads their
-  required relationship. The separate calls allow a process-ending fetch
-  or reference read to be bounded independently.
+- U9/U10: `delete_saved_required_child` records a required-parent child
+  remaining in the held parent's array while deletion is pending. Save
+  removes it only from the inverse array, clears the deletion and attachment
+  flags, and leaves the other child in the stored membership. The
+  implementation can remove an inverse even when the outgoing relationship
+  is required and its value cannot be cleared.
+- U10: `delete_unsaved_model` records that deleting a newly inserted model
+  keeps it attached and listed as both inserted and deleted until save.
+  Save detaches it without creating a record. `delete_unsaved_optional_child`
+  and `delete_unsaved_required_child` observe the same lifecycle with a saved
+  parent and existing child. The parent's held array loses the unsaved
+  child only after save, and the detached child retains its own parent
+  reference. The optional-parent case records both the new child and parent
+  in changedModelsArray before and after marking deletion. The required-parent
+  case records neither in changedModelsArray, even though the parent temporarily
+  includes the new child. Deferred required inverse links therefore update
+  membership without publishing a changed flag, and still participate in saving.
+- U9/U10: `delete_required_parent_save` records that saving the deletion of
+  a parent still referenced by a surviving child through a required property
+  throws SwiftDataError, NSError domain SwiftData.SwiftDataError and code 1.
+  The pending deletion remains, and both stored counts remain one. The other
+  two required-parent deletion probes also catch that save error. The
+  implementation checks saved and pending required references before altering
+  the store. It uses the documented model validation failure constant; the
+  oracle probes do not establish which SwiftDataError constant equals the error.
+
+The implementation resolves committed relationship references before
+removing any records in a save, and unlinks both pending and committed
+relationships of a deleted row. Unique replacement of a record with a
+required to-one relationship, deleting both ends of a required relationship
+in the same save, deleting a child after a pending change to its parent,
+and the detached values of a saved child after deletion remain unprobed.
