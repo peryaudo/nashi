@@ -64,8 +64,8 @@ func probe_SwiftData_Store_unique_duplicate_saved_owner_after_rollback(_ r: Reco
         r.record("fetchedAttached", owners.map { $0.modelContext === context })
         r.record("fetchedPending", owners.map { fetched in context.insertedModelsArray.contains { $0 === fetched } })
         r.record("contextChanged", context.hasChanges)
-        r.record("fetchedReference", owners.map { [$0.target === original, $0.target === incoming] })
-        r.record("fetchedTargetID", owners.map { [$0.target.persistentModelID == originalID, $0.target.persistentModelID == incomingID] })
+        let reader = ModelContext(container)
+        r.record("freshCodes", try reader.fetch(descriptor).map { $0.code })
     } catch {
         r.record("setupErrorType", String(describing: type(of: error)))
         r.record("setupErrorDomain", (error as NSError).domain)

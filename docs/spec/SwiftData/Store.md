@@ -1185,9 +1185,22 @@ missing relationship fault and terminated with an unexpected-type error.
 The successful identity case bounds the operation immediately before the
 reference read. Reading the required target requires a valid backing
 reference; the terminating diagnostic does not establish a target value.
-The repaired probe stops before the relationship read and asks whether the
-fetched owner is registered by its identifier. The new
-`unique_duplicate_saved_owner_after_rollback` case bounds the input by saving
-an owner with a surviving target before changing its reference to the
-merged duplicate, attempting save and rolling back, then reading the restored
-reference. The new and repaired cases await oracle results.
+The repaired probe stops before the relationship read. Its golden confirms
+that the fetched owner is registered under its new identifier.
+
+The original `unique_duplicate_saved_owner_after_rollback` case saved an
+owner with a surviving target, changed its required reference to the merged
+duplicate, attempted save and rolled back, fetched that owner, and read
+`Owner.target` and its identifier. The oracle reported a missing relationship
+fault, a failed validation recovery with NSCocoaErrorDomain code 1570 for the
+required target, and terminated with an unexpected-type error. The diagnostic
+raises the same backing-reference precondition as the preceding crash; it
+does not establish the result of the fetch or the restored reference. The
+repaired case stops before reading the relationship, recording fetch identity,
+attachment and fresh-context visibility. The neighboring
+`unique_duplicate_saved_owner_valid_rollback` case creates a second valid
+saved target, changes the saved owner's reference to it, and rolls back
+without attempting an invalid save, then reads the restored relationship.
+The previously recorded `unique_duplicate_saved_owner_fetch_reference`
+bounds the pending relationship before attempting the failing save. The
+repaired and new cases await oracle results.
