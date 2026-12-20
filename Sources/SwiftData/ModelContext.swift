@@ -46,6 +46,7 @@ public class ModelContext: Equatable {
         model.memory.dirty = false
         model.memory.inserted = false
         model.memory.changedKeys.removeAll()
+        model.memory.originalMemberships.removeAll()
         model.memory.deferredInverseRepairs.removeAll()
         model.memory.deleted = false
     }
@@ -65,8 +66,8 @@ public class ModelContext: Equatable {
         return model
     }
 
-    private func resolvedValues(_ record: MemoryRecord) -> [AnyKeyPath: Any] {
-        record.resolvedValues { key, token in
+    private func resolvedValues(_ record: MemoryRecord, excluding excluded: Set<AnyKeyPath> = []) -> [AnyKeyPath: Any] {
+        record.resolvedValues(excluding: excluded) { key, token in
             if let related = container.record(token: token) { return materialize(related) }
             return invalidatedReference(from: record, key: key, token: token)
         }
@@ -233,7 +234,75 @@ public class ModelContext: Equatable {
         }
     }
 
-    private func validateRequiredRelationships(_ deleted: [any PersistentModel], repairs: [InverseRepair]) throws {
+    private struct MembershipChanges {
+        var relationships: [UUID: [AnyKeyPath: [UUID]]] = [:]
+
+        mutating func replace(_ token: UUID, _ key: AnyKeyPath, _ members: [UUID],
+                              in projected: inout [UUID: MemoryRecord]) {
+            guard let record = projected[token] else { return }
+            relationships[token, default: [:]][key] = members
+            projected[token] = record.replacingRelationship(key, with: members)
+        }
+    }
+
+    private func reconcileConcurrentMemberships(
+        in projected: inout [UUID: MemoryRecord]
+    ) throws -> MembershipChanges {
+        var changes = MembershipChanges()
+        for model in modelsToUpdate {
+            let token = model.persistentModelID.token
+            guard let saved = container.record(for: model.persistentModelID),
+                  let current = projected[token] else { continue }
+            for (key, original) in model.memory.originalMemberships {
+                let committed = saved.relationshipTokens[key] ?? []
+                guard Set(committed) != Set(original),
+                      let targetType = destination(Swift.type(of: key).valueType),
+                      let pending = current.relationshipTokens[key] else { continue }
+                let members = pending.filter { projected[$0] != nil || container.deletedRecords[$0] == nil }
+                if members != pending {
+                    changes.replace(token, key, members, in: &projected)
+                }
+                guard let inverse = inverseProperty(for: key, owner: saved.type, target: targetType) else { continue }
+                let present = Set(members)
+                for removed in committed where !present.contains(removed) {
+                    guard let child = projected[removed],
+                          let links = child.relationshipTokens[inverse.keypath],
+                          links.contains(token) else { continue }
+                    // A concurrent saved child omitted by the held snapshot is
+                    // nullified in the store. Required links fail Cocoa validation.
+                    guard Swift.type(of: inverse.keypath).valueType is any ModelReference.Type else {
+                        if !original.contains(removed) {
+                            throw NSError(domain: "NSCocoaErrorDomain", code: 1570)
+                        }
+                        // A locally removed required inverse is caught by the
+                        // ordinary required-relationship validation below.
+                        continue
+                    }
+                    changes.replace(removed, inverse.keypath, links.filter { $0 != token }, in: &projected)
+                }
+                let previouslyCommitted = Set(committed)
+                for added in members where !previouslyCommitted.contains(added) {
+                    guard let child = projected[added] else { continue }
+                    let links = child.relationshipTokens[inverse.keypath] ?? []
+                    if links.contains(token) { continue }
+                    if (Swift.type(of: inverse.keypath).valueType as? any ModelReference.Type)?.multiple == true {
+                        changes.replace(added, inverse.keypath, links + [token], in: &projected)
+                    } else {
+                        // Reinstating a stale member moves its saved inverse, too.
+                        for previous in links {
+                            if let parent = projected[previous], let siblings = parent.relationshipTokens[key] {
+                                changes.replace(previous, key, siblings.filter { $0 != added }, in: &projected)
+                            }
+                        }
+                        changes.replace(added, inverse.keypath, [token], in: &projected)
+                    }
+                }
+            }
+        }
+        return changes
+    }
+
+    private func validateRequiredRelationships(_ deleted: [any PersistentModel], repairs: [InverseRepair]) throws -> MembershipChanges {
         let removed = Set(deleted.filter {
             !$0.memory.inserted || $0.persistentModelID.storeIdentifier == nil
         }.map { $0.persistentModelID.token })
@@ -257,6 +326,7 @@ public class ModelContext: Equatable {
                 projected[token] = record.replacingRelationship(repair.key, with: [repair.partner.persistentModelID.token])
             }
         }
+        let changes = try reconcileConcurrentMemberships(in: &projected)
         for record in projected.values {
             for (key, tokens) in record.relationshipTokens where Swift.type(of: key).valueType is any PersistentModel.Type {
                 guard let targetType = destination(Swift.type(of: key).valueType),
@@ -270,6 +340,7 @@ public class ModelContext: Equatable {
                 }
             }
         }
+        return changes
     }
 
     private func applyDeletions(_ deletions: [any PersistentModel]) {
@@ -322,7 +393,7 @@ public class ModelContext: Equatable {
         if let previous = container.record(for: state.identifier) {
             // Attributes save the held snapshot, whereas untouched relationships
             // retain their current committed values.
-            for (key, value) in resolvedValues(previous) where
+            for (key, value) in resolvedValues(previous, excluding: state.changedKeys) where
                 destination(Swift.type(of: key).valueType) != nil && !state.changedKeys.contains(key) {
                 state.values[key] = value
             }
@@ -335,6 +406,7 @@ public class ModelContext: Equatable {
             state.inserted = false
             state.dirty = false
             state.changedKeys.removeAll()
+            state.originalMemberships.removeAll()
             state.deferredInverseRepairs.removeAll()
         }
     }
@@ -367,6 +439,7 @@ public class ModelContext: Equatable {
         model.memory.inserted = false
         model.memory.dirty = false
         model.memory.changedKeys.removeAll()
+        model.memory.originalMemberships.removeAll()
         model.memory.deferredInverseRepairs.removeAll()
     }
 
@@ -419,7 +492,7 @@ public class ModelContext: Equatable {
             }
             let deletions = deletedModelsArray
             let repairs = pendingInverseRepairs()
-            try validateRequiredRelationships(deletions, repairs: repairs)
+            let membershipChanges = try validateRequiredRelationships(deletions, repairs: repairs)
             for repair in repairs {
                 if let reference = Swift.type(of: repair.key).valueType as? any ModelReference.Type {
                     repair.owner.memory.write(repair.key, reference.make([repair.partner]), owner: repair.owner)
@@ -447,6 +520,23 @@ public class ModelContext: Equatable {
             for model in modelsToUpdate + insertedModelsArray {
                 stage(model)
             }
+            for (token, relationships) in membershipChanges.relationships {
+                guard var record = container.record(token: token) else { continue }
+                for (key, members) in relationships {
+                    record = record.replacingRelationship(key, with: members)
+                    // A deleted member cannot survive in the saving context's
+                    // held array; other concurrent changes stay in the store.
+                    if let held = heldModel(for: record.identifier),
+                       let value = held.memory.values[key],
+                       let reference = Swift.type(of: key).valueType as? any ModelReference.Type,
+                       reference.multiple {
+                        let old = referencedModels(value)
+                        let retained = old.filter { container.deletedRecords[$0.persistentModelID.token] == nil }
+                        if retained.count != old.count { held.memory.values[key] = reference.make(retained) }
+                    }
+                }
+                container.storeRecord(record)
+            }
             for model in registered where model.memory.dirty || !model.memory.changedKeys.isEmpty || model.memory.inserted {
                 let state = model.memory
                 if state.identifier.storeIdentifier == nil,
@@ -459,6 +549,7 @@ public class ModelContext: Equatable {
                 state.inserted = false
                 state.dirty = false
                 state.changedKeys.removeAll()
+                state.originalMemberships.removeAll()
                 state.deferredInverseRepairs.removeAll()
             }
         }
@@ -564,6 +655,7 @@ public class ModelContext: Equatable {
                     model.memory.dirty = false
                     model.memory.inserted = false
                     model.memory.changedKeys.removeAll()
+                    model.memory.originalMemberships.removeAll()
                     model.memory.deferredInverseRepairs.removeAll()
                     model.memory.deleted = false
                 } else { detach(model) }
@@ -723,9 +815,10 @@ internal struct MemoryRecord {
         return MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: tokens)
     }
 
-    func resolvedValues(_ resolve: (AnyKeyPath, UUID) -> (any PersistentModel)?) -> [AnyKeyPath: Any] {
+    func resolvedValues(excluding excluded: Set<AnyKeyPath> = [],
+                        _ resolve: (AnyKeyPath, UUID) -> (any PersistentModel)?) -> [AnyKeyPath: Any] {
         var result = values
-        for (key, tokens) in relationshipTokens {
+        for (key, tokens) in relationshipTokens where !excluded.contains(key) {
             let related = tokens.compactMap { resolve(key, $0) }
             if let reference = Swift.type(of: key).valueType as? any ModelReference.Type {
                 result[key] = reference.make(related)

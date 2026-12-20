@@ -828,28 +828,43 @@ probe because three runs disagreed, so its results do not establish behavior.
 
 ## Cross-context membership changes
 
-The following U13 cases await oracle observations.
+The following U13 probes observe concurrent membership saves. These results
+establish snapshot replacement with inverse reconciliation for the tested
+cases.
 
-- `context_concurrent_append_optional` and `context_concurrent_append_required`
-  hold the same saved parent in two contexts. Each adds a different child
-  before either save. For the required-reference case the initializer receives
-  the corresponding parent, and the array is explicitly appended when the
-  initializer has not already created the membership. Both cases save the
-  first context and then the second, record the second save's success or error
-  type, domain and code, both held arrays, and the new children's held parents.
-  A third context records the stored membership and each child's parent.
-- `context_stale_append_after_move` first materializes each of two saved
-  parents and their membership in both contexts. The first context moves a
-  child to the other parent and saves; the second appends a new child to the
-  original parent without refetching and saves. It records both held arrays,
-  pending flags, the second save outcome and the stored memberships and
-  parent references in a third context.
-- `context_stale_append_after_removal` and
-  `context_stale_append_after_deletion` materialize the same saved parent with
-  two children in both contexts. The first removes a membership or deletes
-  one child and saves; the second, still holding the original membership,
-  appends a new child and saves. The probes observe each held and stored
-  membership by comparisons with identifiers of the removed, retained and
-  appended children, avoiding attribute reads on an invalidated deleted
-  instance. A third context fetches actual child records and records each
-  child's parent. The second save outcome is recorded in both variants.
+- `context_concurrent_append_optional`: both contexts append different
+  children to the same saved parent before either saves. Both saves succeed
+  and each context keeps its held membership. A fresh context reads the
+  second context's membership; the first appended child's record remains,
+  with a nil parent.
+- `context_concurrent_append_required`: with the child's parent required,
+  the second save instead throws NSError in NSCocoaErrorDomain with code
+  1570. Its pending changes remain, and the store retains the first save's
+  membership and child records.
+- `context_stale_append_after_move`: the first context moves a saved child
+  to another parent and saves. The second context appends to the original
+  parent's stale array and saves. Both held arrays retain their respective
+  memberships. In a fresh context the moved child is back with its original
+  parent, and no longer belongs to the other parent.
+- `context_stale_append_after_removal`: when the first context removes
+  a membership but keeps the child record, the second context's stale
+  membership reinstates the child and its inverse, as well as appending
+  the new child.
+- `context_stale_append_after_deletion`: when the first context deletes
+  the child record, the second save succeeds and removes the missing child
+  from its held array. The stored array contains only the retained and
+  appended children, and the deleted row does not reappear.
+
+The saving context records the original membership when it first modifies
+an attached to-many relationship. The validation projection compares it
+with the latest stored membership, reconciles inverse records for the
+changed snapshot, and rejects an omitted concurrent required reference
+before modifying the store. The same reconciliation is committed after
+staging, preserving the held arrays except for removed deleted records.
+
+Not probed: a local removal from a required-inverse array while another
+context commits a membership edit. The current validation distinguishes a
+locally removed required child from a concurrent saved child absent from
+the held snapshot. A save with a local removal and a concurrent addition
+or removal would settle which validation error is reported and which
+pending and committed values are retained.
