@@ -200,6 +200,8 @@ In the probe host, with its own scene. The host declares no manifest, so these s
   hidden: the first, the second, or neither. Say only which of the probe's own windows it is.
   With three visible windows, make each key in creation order, make the first key again, and hide it:
   does selection favor the most recently key remaining window, the second window, or neither?
+  Repeat with the reverse key order (third, second, first) so the last member in creation order
+  and the most recently key remaining window differ.
 - Q13. The order of `scene.windows` for two windows shown in turn, filtered to the probe's own: the order of making, the
   order of showing, or its reverse. For hidden and shown windows, does the scene retain membership after
   the caller releases its last strong reference and drains its autorelease pool?
@@ -296,6 +298,12 @@ The target uses the configuration callback's presence or a manifest to opt into 
 - The corrected `window_membership` records the same screen-sized frame and hidden/shown membership as the
   original oracle observation, using four Double geometry components.
 
+## Further oracle answer pending
+
+- Q12: `key_window_reverse_fallback` records membership order and key identity after making three windows key
+  in reverse creation order and hiding the first. The second and third windows distinguish recent key history
+  from selecting the last visible member in creation order.
+
 ## Not probed
 
 Q15–Q18 remain pending on standalone oracle app launch logging. The existing harness backlog item supplies the
@@ -303,8 +311,6 @@ launch capture prerequisite; the scene-enabled variant and interruption capture 
 host cannot trigger a fresh scene connection or activation transition through the documented APIs in this memo.
 - Q15 to Q18. The app described above settles Q15 and Q17; variants of it, one for each case named, settle Q16; a system
   alert raised by the app and dismissed, or the app left by Home and opened again, settles Q18.
-- Q12 with conflicting membership and prior key orders: create three windows, make them key in reverse creation order,
-  then hide the current key and record which remaining window becomes key.
 - D16 for more than one scene: an app with two scenes in different states.
 - A configuration with a storyboard, and the window that comes from it: an app with a storyboard in its manifest.
 - A subclass of `UIWindowScene` as `sceneClass` that overrides the initializer: the app above with such a class.
