@@ -2,6 +2,11 @@
   "probe": "UIKit/UIViewController/present_then_dismiss_animated",
   "records": [
     {
+      "key": "rootAppeared",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "completed",
       "kind": "value",
       "value": false
@@ -48,6 +53,42 @@
           "presented": "-",
           "presenter": "-",
           "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "presentReturned",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "dismissReturned",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
           "who": "B",
           "window": false
         },
@@ -326,5 +367,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2c899e1d63beab9823929ff1323f1d7c70e360c6fac706140467befd5cfb0ba2"
+  "source_sha256": "0e6f94da3bf06ade646587388f673682d4c8328d8256544460c8778e14c61397"
 }

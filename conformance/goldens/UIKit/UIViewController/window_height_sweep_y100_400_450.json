@@ -1,0 +1,473 @@
+{
+  "probe": "UIKit/UIViewController/window_height_sweep_y100_400_450",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "value",
+      "value": [
+        {
+          "requestedHeight": 400,
+          "rootBounds": [0.0, 0.0, 300.0, 400.0],
+          "rootFrame": [0.0, 0.0, 300.0, 400.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 400.0],
+          "windowFrame": [40.0, 100.0, 300.0, 400.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 401,
+          "rootBounds": [0.0, 0.0, 300.0, 401.0],
+          "rootFrame": [0.0, 0.0, 300.0, 401.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 401.0],
+          "windowFrame": [40.0, 100.0, 300.0, 401.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 402,
+          "rootBounds": [0.0, 0.0, 300.0, 402.0],
+          "rootFrame": [0.0, 0.0, 300.0, 402.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 402.0],
+          "windowFrame": [40.0, 100.0, 300.0, 402.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 403,
+          "rootBounds": [0.0, 0.0, 300.0, 403.0],
+          "rootFrame": [0.0, 0.0, 300.0, 403.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 403.0],
+          "windowFrame": [40.0, 100.0, 300.0, 403.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 404,
+          "rootBounds": [0.0, 0.0, 300.0, 404.0],
+          "rootFrame": [0.0, 0.0, 300.0, 404.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 404.0],
+          "windowFrame": [40.0, 100.0, 300.0, 404.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 405,
+          "rootBounds": [0.0, 0.0, 300.0, 405.0],
+          "rootFrame": [0.0, 0.0, 300.0, 405.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 405.0],
+          "windowFrame": [40.0, 100.0, 300.0, 405.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 406,
+          "rootBounds": [0.0, 0.0, 300.0, 406.0],
+          "rootFrame": [0.0, 0.0, 300.0, 406.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 406.0],
+          "windowFrame": [40.0, 100.0, 300.0, 406.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 407,
+          "rootBounds": [0.0, 0.0, 300.0, 407.0],
+          "rootFrame": [0.0, 0.0, 300.0, 407.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 407.0],
+          "windowFrame": [40.0, 100.0, 300.0, 407.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 408,
+          "rootBounds": [0.0, 0.0, 300.0, 408.0],
+          "rootFrame": [0.0, 0.0, 300.0, 408.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 408.0],
+          "windowFrame": [40.0, 100.0, 300.0, 408.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 409,
+          "rootBounds": [0.0, 0.0, 300.0, 409.0],
+          "rootFrame": [0.0, 0.0, 300.0, 409.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 409.0],
+          "windowFrame": [40.0, 100.0, 300.0, 409.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 410,
+          "rootBounds": [0.0, 0.0, 300.0, 410.0],
+          "rootFrame": [0.0, 0.0, 300.0, 410.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 410.0],
+          "windowFrame": [40.0, 100.0, 300.0, 410.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 411,
+          "rootBounds": [0.0, 0.0, 300.0, 411.0],
+          "rootFrame": [0.0, 0.0, 300.0, 411.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 411.0],
+          "windowFrame": [40.0, 100.0, 300.0, 411.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 412,
+          "rootBounds": [0.0, 0.0, 300.0, 412.0],
+          "rootFrame": [0.0, 0.0, 300.0, 412.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 412.0],
+          "windowFrame": [40.0, 100.0, 300.0, 412.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 413,
+          "rootBounds": [0.0, 0.0, 300.0, 413.0],
+          "rootFrame": [0.0, 0.0, 300.0, 413.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 413.0],
+          "windowFrame": [40.0, 100.0, 300.0, 413.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 414,
+          "rootBounds": [0.0, 0.0, 300.0, 414.0],
+          "rootFrame": [0.0, 0.0, 300.0, 414.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 414.0],
+          "windowFrame": [40.0, 100.0, 300.0, 414.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 415,
+          "rootBounds": [0.0, 0.0, 300.0, 415.0],
+          "rootFrame": [0.0, 0.0, 300.0, 415.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 415.0],
+          "windowFrame": [40.0, 100.0, 300.0, 415.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 416,
+          "rootBounds": [0.0, 0.0, 300.0, 416.0],
+          "rootFrame": [0.0, 0.0, 300.0, 416.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 416.0],
+          "windowFrame": [40.0, 100.0, 300.0, 416.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 417,
+          "rootBounds": [0.0, 0.0, 300.0, 417.0],
+          "rootFrame": [0.0, 0.0, 300.0, 417.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 417.0],
+          "windowFrame": [40.0, 100.0, 300.0, 417.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 418,
+          "rootBounds": [0.0, 0.0, 300.0, 418.0],
+          "rootFrame": [0.0, 0.0, 300.0, 418.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 418.0],
+          "windowFrame": [40.0, 100.0, 300.0, 418.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 419,
+          "rootBounds": [0.0, 0.0, 300.0, 419.0],
+          "rootFrame": [0.0, 0.0, 300.0, 419.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 419.0],
+          "windowFrame": [40.0, 100.0, 300.0, 419.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 420,
+          "rootBounds": [0.0, 0.0, 300.0, 420.0],
+          "rootFrame": [0.0, 0.0, 300.0, 420.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 420.0],
+          "windowFrame": [40.0, 100.0, 300.0, 420.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 421,
+          "rootBounds": [0.0, 0.0, 300.0, 421.0],
+          "rootFrame": [0.0, 0.0, 300.0, 421.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 421.0],
+          "windowFrame": [40.0, 100.0, 300.0, 421.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 422,
+          "rootBounds": [0.0, 0.0, 300.0, 422.0],
+          "rootFrame": [0.0, 0.0, 300.0, 422.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 422.0],
+          "windowFrame": [40.0, 100.0, 300.0, 422.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 423,
+          "rootBounds": [0.0, 0.0, 300.0, 423.0],
+          "rootFrame": [0.0, 0.0, 300.0, 423.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 423.0],
+          "windowFrame": [40.0, 100.0, 300.0, 423.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 424,
+          "rootBounds": [0.0, 0.0, 300.0, 424.0],
+          "rootFrame": [0.0, 0.0, 300.0, 424.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 424.0],
+          "windowFrame": [40.0, 100.0, 300.0, 424.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 425,
+          "rootBounds": [0.0, 0.0, 300.0, 425.0],
+          "rootFrame": [0.0, 0.0, 300.0, 425.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 425.0],
+          "windowFrame": [40.0, 100.0, 300.0, 425.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 426,
+          "rootBounds": [0.0, 0.0, 300.0, 426.0],
+          "rootFrame": [0.0, 0.0, 300.0, 426.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 426.0],
+          "windowFrame": [40.0, 100.0, 300.0, 426.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 427,
+          "rootBounds": [0.0, 0.0, 300.0, 427.0],
+          "rootFrame": [0.0, 0.0, 300.0, 427.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 427.0],
+          "windowFrame": [40.0, 100.0, 300.0, 427.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 428,
+          "rootBounds": [0.0, 0.0, 300.0, 428.0],
+          "rootFrame": [0.0, 0.0, 300.0, 428.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 428.0],
+          "windowFrame": [40.0, 100.0, 300.0, 428.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 429,
+          "rootBounds": [0.0, 0.0, 300.0, 429.0],
+          "rootFrame": [0.0, 0.0, 300.0, 429.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 429.0],
+          "windowFrame": [40.0, 100.0, 300.0, 429.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 430,
+          "rootBounds": [0.0, 0.0, 300.0, 430.0],
+          "rootFrame": [0.0, 0.0, 300.0, 430.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 430.0],
+          "windowFrame": [40.0, 100.0, 300.0, 430.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 431,
+          "rootBounds": [0.0, 0.0, 300.0, 431.0],
+          "rootFrame": [0.0, 0.0, 300.0, 431.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 431.0],
+          "windowFrame": [40.0, 100.0, 300.0, 431.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 432,
+          "rootBounds": [0.0, 0.0, 300.0, 432.0],
+          "rootFrame": [0.0, 0.0, 300.0, 432.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 432.0],
+          "windowFrame": [40.0, 100.0, 300.0, 432.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 433,
+          "rootBounds": [0.0, 0.0, 300.0, 433.0],
+          "rootFrame": [0.0, 0.0, 300.0, 433.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 433.0],
+          "windowFrame": [40.0, 100.0, 300.0, 433.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 434,
+          "rootBounds": [0.0, 0.0, 300.0, 434.0],
+          "rootFrame": [0.0, 0.0, 300.0, 434.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 434.0],
+          "windowFrame": [40.0, 100.0, 300.0, 434.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 435,
+          "rootBounds": [0.0, 0.0, 300.0, 435.0],
+          "rootFrame": [0.0, 0.0, 300.0, 435.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 435.0],
+          "windowFrame": [40.0, 100.0, 300.0, 435.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 436,
+          "rootBounds": [0.0, 0.0, 300.0, 436.0],
+          "rootFrame": [0.0, 0.0, 300.0, 436.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 436.0],
+          "windowFrame": [40.0, 100.0, 300.0, 436.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 437,
+          "rootBounds": [0.0, 0.0, 300.0, 437.0],
+          "rootFrame": [0.0, 0.0, 300.0, 437.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 437.0],
+          "windowFrame": [40.0, 100.0, 300.0, 437.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 438,
+          "rootBounds": [0.0, 0.0, 300.0, 438.0],
+          "rootFrame": [0.0, 0.0, 300.0, 438.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 438.0],
+          "windowFrame": [40.0, 100.0, 300.0, 438.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 439,
+          "rootBounds": [0.0, 0.0, 300.0, 439.0],
+          "rootFrame": [0.0, 0.0, 300.0, 439.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 439.0],
+          "windowFrame": [40.0, 100.0, 300.0, 439.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 440,
+          "rootBounds": [0.0, 0.0, 300.0, 440.0],
+          "rootFrame": [0.0, 0.0, 300.0, 440.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 440.0],
+          "windowFrame": [40.0, 100.0, 300.0, 440.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 441,
+          "rootBounds": [0.0, 0.0, 300.0, 441.0],
+          "rootFrame": [0.0, 0.0, 300.0, 441.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 441.0],
+          "windowFrame": [40.0, 100.0, 300.0, 441.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 442,
+          "rootBounds": [0.0, 0.0, 300.0, 442.0],
+          "rootFrame": [0.0, 0.0, 300.0, 442.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 442.0],
+          "windowFrame": [40.0, 100.0, 300.0, 442.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 443,
+          "rootBounds": [0.0, 0.0, 300.0, 443.0],
+          "rootFrame": [0.0, 0.0, 300.0, 443.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 443.0],
+          "windowFrame": [40.0, 100.0, 300.0, 443.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 444,
+          "rootBounds": [0.0, 0.0, 300.0, 444.0],
+          "rootFrame": [0.0, 0.0, 300.0, 444.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 444.0],
+          "windowFrame": [40.0, 100.0, 300.0, 444.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 445,
+          "rootBounds": [0.0, 0.0, 300.0, 445.0],
+          "rootFrame": [0.0, 0.0, 300.0, 445.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 445.0],
+          "windowFrame": [40.0, 100.0, 300.0, 445.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 446,
+          "rootBounds": [0.0, 0.0, 300.0, 446.0],
+          "rootFrame": [0.0, 0.0, 300.0, 446.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 446.0],
+          "windowFrame": [40.0, 100.0, 300.0, 446.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 447,
+          "rootBounds": [0.0, 0.0, 300.0, 447.0],
+          "rootFrame": [0.0, 0.0, 300.0, 447.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 447.0],
+          "windowFrame": [40.0, 100.0, 300.0, 447.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 448,
+          "rootBounds": [0.0, 0.0, 300.0, 448.0],
+          "rootFrame": [0.0, 0.0, 300.0, 448.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 448.0],
+          "windowFrame": [40.0, 100.0, 300.0, 448.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 449,
+          "rootBounds": [0.0, 0.0, 300.0, 449.0],
+          "rootFrame": [0.0, 0.0, 300.0, 449.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 449.0],
+          "windowFrame": [40.0, 100.0, 300.0, 449.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        },
+        {
+          "requestedHeight": 450,
+          "rootBounds": [0.0, 0.0, 300.0, 450.0],
+          "rootFrame": [0.0, 0.0, 300.0, 450.0],
+          "rootInsets": [0.0, 0.0, 0.0, 0.0],
+          "windowBounds": [0.0, 0.0, 300.0, 450.0],
+          "windowFrame": [40.0, 100.0, 300.0, 450.0],
+          "windowInsets": [0.0, 0.0, 0.0, 0.0]
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78ae6520c084f3ceaa8e926e4b85e84bf66beaa6e4928ae6748cea361efb1f13"
+}
