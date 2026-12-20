@@ -198,6 +198,11 @@ for other system sizes. This does not establish the optical-sizing rule.
   complete data for the actual discrete design domain, is needed.
 - The identity and characteristics of the unknown-style fallback at
   other sizes after descriptor conversion or resizing.
+- Nonpositive and nonfinite sizes in `withSize(_:)` and in descriptor
+  initialization (apart from the measured descriptor size zero), and
+  nonfinite raw weights passed to the weighted system factory. Separate
+  calls recording metrics or process termination would establish their
+  boundary behavior.
 
 - A value under `.font` that is not a `UIFont`, for example a `String`.
 - Text without `.font`: it needs Helvetica, which is no test font. `("ab" as NSString).size(withAttributes: nil)` would settle it.
