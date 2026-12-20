@@ -6134,44 +6134,6 @@
       "requirementOf": "RelationshipCollection"
     },
     {
-      "name": "Optional:RelationshipCollection",
-      "kind": "conformance",
-      "declaration": "extension Optional : RelationshipCollection",
-      "availability": {
-        "iOS": "17.0",
-        "iPadOS": "17.0",
-        "macCatalyst": "17.0",
-        "macOS": "14.0",
-        "tvOS": "17.0",
-        "visionOS": "1.0",
-        "watchOS": "10.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/optional",
-      "area": "SwiftData/Store",
-      "compileProbe": "SwiftData/Store/compile_relationship_collection",
-      "note": "The page lists the conformance and not its condition; the declared one, Wrapped : RelationshipCollection, is U11 of docs/spec/SwiftData/Store.md."
-    },
-    {
-      "name": "Optional.PersistentElement",
-      "kind": "typealias",
-      "declaration": "typealias PersistentElement = Wrapped.PersistentElement",
-      "availability": {
-        "iOS": "17.0",
-        "iPadOS": "17.0",
-        "macCatalyst": "17.0",
-        "macOS": "14.0",
-        "tvOS": "17.0",
-        "visionOS": "1.0",
-        "watchOS": "10.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftdata/relationshipcollection/persistentelement",
-      "area": "SwiftData/Store",
-      "compileProbe": "SwiftData/Store/compile_relationship_collection",
-      "requirementOf": "RelationshipCollection"
-    },
-    {
       "name": "PersistentIdentifier:Comparable",
       "kind": "conformance",
       "declaration": "extension PersistentIdentifier : Comparable",
@@ -7175,6 +7137,46 @@
       "url": "https://developer.apple.com/documentation/swiftdata/swiftdataerror/~=(_:_:)",
       "area": "SwiftData/Store",
       "compileProbe": "SwiftData/Store/compile_errors"
+    },
+    {
+      "name": "Optional:RelationshipCollection",
+      "kind": "conformance",
+      "declaration": "extension Optional : RelationshipCollection where Wrapped : Sequence, Wrapped.Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/optional",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/Store/compile_relationship_collection",
+      "note": "The condition is from the oracle compiler diagnostic for compile_relationship_optional_model (iOS 26.2), recorded in docs/spec/SwiftData/Store.md, U11.",
+      "where": "Wrapped : Sequence, Wrapped.Element : PersistentModel"
+    },
+    {
+      "name": "Optional.PersistentElement",
+      "kind": "typealias",
+      "declaration": "typealias PersistentElement = Wrapped.Element",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/relationshipcollection/persistentelement",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/Store/compile_relationship_collection",
+      "requirementOf": "RelationshipCollection",
+      "note": "The oracle compiler diagnostic establishes the Wrapped.Element : PersistentModel condition; the positive compile probes establish the associated element type."
     }
   ]
 }

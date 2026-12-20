@@ -32,7 +32,6 @@ given a plan) must trap too.
 - **Delete rules beyond the default:** `cascade`, `deny` and `noAction`, and the other conformances of
   `Schema.Relationship.DeleteRule`. An enum case has no body that could trap, so the cases wait for
   `SwiftData/DeleteRules`, with the enum's raw type, which no page gives.
-- `ModelConfiguration`'s conformance to `Identifiable`: the type of `id` is not documented (memo, U4).
 - `ModelContext.NotificationKey`: its raw type and the text of its keys are not documented. The domain has to
   be recorded whole, one text for each case, when notifications are implemented.
 - `Schema.Index`, `Schema.Unique`, `Schema.CompositeAttribute` and the macros `#Index` and `#Unique`.
@@ -44,7 +43,7 @@ None of the types named here as missing has an `api-docs` entry yet, unless its 
 
 ## Undocumented
 
-- The condition under which `Array` and `Optional` conform to `RelationshipCollection` (memo, U11).
+- The condition under which `Array` conforms to `RelationshipCollection` (memo, U11). The oracle compiler identified the condition for Optional.
 - `ModelConfiguration.name` has no page of its own: see
   [FirstAppInventory](FirstAppInventory.md#undocumented-member).
 

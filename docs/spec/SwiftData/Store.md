@@ -248,7 +248,10 @@ the documented constants it equals.
 - **U11. `RelationshipCollection`.** A compile probe passes `[Model]` and `[Model]?` to a generic function
   over `RelationshipCollection` and assigns `PersistentElement.self` to `Model.Type`; a second records
   whether `Model?` and `Set<Model>` are accepted, each in a probe of its own since a refusal does not build.
-  Declared on the target: an array of models, and an optional of a conforming collection.
+  The oracle compiler confirms that Optional conforms where Wrapped is a Sequence whose
+  Element conforms to PersistentModel. A plain optional model and Set<Model> are
+  rejected by the compiler. The repaired cases use dynamic metatype conformance
+  checks, with positive controls, and compile-check an optional Set<Model>.
 - **U12. Model actor.** From an actor made with the generated `init(modelContainer:)`: `modelContainer ===`
   the one given; `modelContext` the same object on two reads, different from `mainContext` and equal to the
   executor's; `autosaveEnabled`; `Thread.isMainThread` in an isolated method, for an actor made on the main
@@ -421,4 +424,22 @@ with positive limits (including the nearest offset of one).
   to -1. The negative offset case uses a positive limit of two, isolating the
   negative offset from the count-request restriction observed earlier.
 
-These new cases await oracle answers.
+The oracle answered these questions as follows.
+
+- `configuration_identifier` records `Foundation.URL` for the identifier type.
+  The identifier is stable across reads and configurations with equal arguments,
+  different names, and different allowsSave, even though configuration equality
+  distinguishes the latter two. It does not equal the name. The compile probe
+  confirms Identifiable conformance and the associated ID type.
+- The compiler rejects a plain optional model unless its wrapped type is a
+  Sequence of persistent models, and rejects Set<Model> as a
+  RelationshipCollection. The repaired metatype checks await goldens.
+- `fetch_excluding_pending_identity` returns the original objects and identifiers
+  in the same context. It restores saved values on the returned objects while
+  retaining their changed flags and membership in changedModelsArray. The
+  nonmatching original retains its pending change. The context remains changed.
+- `read_only_container_error` reports `SwiftDataError.loadIssueModelContainer`.
+- `entity_stored_property_order` records declaration order: zebra, apple, middle,
+  banana.
+- Both negative descriptor setters retain -1. `fetch_negative_limit` returns
+  all three saved values in order; `fetch_negative_offset` throws NSError.

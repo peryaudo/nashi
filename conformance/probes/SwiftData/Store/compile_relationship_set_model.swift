@@ -8,13 +8,12 @@ private final class Row {
     init() {}
 }
 
-private func check<C: RelationshipCollection>(_ collection: C) where C.PersistentElement == Row {
-    let _: Row.Type = C.PersistentElement.self
+private func conforms(_ type: Any.Type) -> Bool {
+    type is any RelationshipCollection.Type
 }
 
 @MainActor
 func probe_SwiftData_Store_compile_relationship_set_model(_ r: Recorder) {
-    let reference: (Set<Row>) -> Void = { check($0) }
-    _ = reference
-    r.record("compiles", true)
+    r.record("set", conforms(Set<Row>.self))
+    r.record("array", conforms([Row].self))
 }
