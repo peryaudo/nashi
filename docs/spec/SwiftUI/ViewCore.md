@@ -265,6 +265,9 @@ no late evaluation was recorded in these probes.
   In each task read the mounted state and its projected binding, write through state and read both, then write through the binding
   and read both again. Record completion, body and deferred evaluation counts, displayed values and frames after the task and later turns
   (`task_from_body`, `task_from_geometry`, `task_from_foreach`, `task_from_dynamic_property`).
+  Start a task in a child beneath GeometryReader, change its state and explicitly lay out the window while the task runs.
+  Include siblings outside GeometryReader and record counts, values and frames before the write, after the write, after layout,
+  and after the task finishes (`task_child_geometry_layout`).
 - V8. A child with a stored value that changed and one with equal values, under a re-evaluated parent: which are evaluated. Also a child that
   holds a closure, and one that holds a reference.
   Compare a stored callback passed unchanged, a captureless closure literal, and a closure capturing the changed parent value
@@ -272,6 +275,8 @@ no late evaluation was recorded in these probes.
   Test optional callbacks passed unchanged or nil, transitioning between nil and non-nil and changing a capture
   (`child_optional_closure_inputs`). Compare a stored getter/setter binding passed unchanged with a binding reconstructed during each parent evaluation
   (`child_stored_binding_inputs`).
+  Compare reused callbacks inside direct enum cases, cases with additional associated fields and indirect cases, across unrelated parent updates,
+  changes of an associated field and callback, and a case transition (`child_enum_callback_payloads`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
   after an unrelated parent state change and after a change to the underlying state.
   Compare an Equatable stored input with custom equality that ignores one field, and an Equatable child view
