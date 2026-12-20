@@ -35,3 +35,14 @@ of the first review round. None exists yet.
 ## Open points
 
 The points under "Not probed" in the memo.
+
+## Remaining public conformance differences
+
+- `modifier_receive_state`: the oracle's first layout log evaluates the leaf before
+  the modifier and its environment read. The target evaluates the modifier and its
+  environment read before the leaf. The mounted content and modifier state are
+  nevertheless updated by publisher delivery.
+- `task_started_by_appearance`: the oracle records the main-actor task's state write,
+  root and leaf reevaluation, and new frame preference before controller appearance.
+  The target records controller appearance before these four events. The task
+  still writes state and renders the new frames without an explicit layout call.

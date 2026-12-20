@@ -6,8 +6,7 @@ Spec memo for state changes that come from outside a view's `body`: `onAppear`, 
 Evaluation, identity, state, environment and preferences in general are in [ViewCore](ViewCore.md); its goldens are cited here
 where they bear on a question. What is left out is in [the gaps file](../../known-gaps/SwiftUI/Updates.md).
 
-No probe of this area has run on the oracle yet. Nothing below under "Documented behavior" has been observed, and every
-U item is open.
+The public oracle observations are now available. The observations used by the implementation are summarized below.
 
 ## Scope
 
@@ -106,7 +105,7 @@ Read 2026-12-20, at most one page per second. `S` stands for `https://developer.
 
 ## Questions for the oracle
 
-Each is unspecified: confirm with a probe.
+Questions and their original inputs are retained below. Observed answers used by the implementation follow.
 
 ### `onAppear` and `onDisappear`
 
@@ -191,6 +190,8 @@ Each is unspecified: confirm with a probe.
 - `onReceive` with a publisher that sends from a background queue. The inputs that would settle it: a subject sent to from a `DispatchQueue`; record whether the
   action's thread is the main one, whether the process goes on, and the value shown after further turns.
 - A publisher that completes: whether a later change of the publisher in `body` subscribes again.
+- An already-mounted appearance modifier whose content switches between zero and nonzero visible children without removing the modifier itself. Record appearance and disappearance counts and the frame keys at each switch.
+- A publisher sent to from another update action during layout. Record the delivery order and whether state set by that delivery is rendered before layout returns.
 - `onAppear` and `onDisappear` when the hosting controller is covered, its window is hidden, or it is taken out of the window.
 
 ## Probe coverage before the oracle run
@@ -214,5 +215,35 @@ probes cover the other declared signatures. The content replacement probe observ
 The holdout set in this area exercises appearance and conditional replacement, capturing a second
 value in change closures, bounded change feedback and coalescing, publisher delivery batches,
 external task writes, equality-filtered updates, environmental resolution and stateful modifiers.
-These are alternate inputs to the respective public observations above. No oracle answer is
-available yet.
+These are alternate inputs to the respective public observations above. Public oracle answers are available.
+
+## Observed answers
+
+- U1, U3: `appear_mount_order` and `appear_writes_state` show preferences before appearance,
+  controller appearance after layout, and a state write producing another evaluation before layout returns.
+- U2: `appear_two_actions` records inner then outer actions. `appear_nested_order` records parent,
+  second sibling, first sibling.
+- U4: `appear_group_and_empty` records one group action and no empty action.
+- U6: `disappear_replacement` records the replacement preference, new appearance, then old disappearance.
+- U7: `change_initial_order` records identical old and new values for initial calls.
+- U8, U13: `change_order` and `change_parent_child_order` record preference delivery before the change
+  actions, with inner or child action before outer or parent.
+- U9: `change_captures` records new captures for the two-value and zero-argument forms and previous
+  captures for the deprecated form. `change_custom_equality` records the ignored field from the last equal update as the old value on the next unequal change.
+- U14, U15: `receive_current_value` records subscription after leaf evaluation, initial delivery after
+  appearance, and later delivery inside the send.
+- U16: `receive_stored_publisher` records a retained subscription and refreshed action capture, and
+  cancellation after removal preferences. `receive_rebuilt_publisher` records cancellation and
+  resubscription on an update. The target keeps an identity-bearing box for a type-erased publisher so copies of a stored publisher retain subscription identity.
+- U20–U24: `equatable_wrapped_inputs` records evaluation on the first ignored input change without a comparison, then comparisons with the previous input on the left. An unequal update records two comparisons; an equal update records one and leaves the child unchanged. `equatable_value_fields` and `equatable_string_fields` record changed frames on the initial ignored-field update. `equatable_comparison_baseline` records an equal comparison against the previously evaluated
+  input, followed by a child state write evaluating that previously evaluated input.
+- U26, U29: `environmental_resolution_inputs` records resolution when the modifier input or environment
+  changes, a second resolution after initial preference delivery, and preservation of resolved modifier state across a changed resolution. `environmental_equal_result` records a changed resolution input with no resolved body evaluation when the result stays equal.
+
+- U17: `task_started_by_appearance` records task-driven evaluation and frames without another explicit layout.
+  The oracle's task finishes before controller appearance, a timing difference on the target recorded in the gaps file.
+- U31–U34: `modifier_receive_state` records leaf evaluation before modifier evaluation on initial layout,
+  and the modified marker updates without reevaluating the leaf after publisher delivery. The target has the
+  initial ordering difference recorded in the gaps file. `modifier_state_separate_instances` records separate
+  state and five equally sized frame slots for the nested modifiers; `modifier_state_environment` and
+  `modifier_state_binding` record updates through the modifier's environment and binding.

@@ -5,6 +5,7 @@ import Foundation
 import UIKit
 import CoreGraphics
 import QuartzCore
+import Combine
 internal import NashiRuntime
 
 // The Swift standard library's raw reflection operations bypass CustomReflectable.
@@ -170,7 +171,17 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompar
     if let lhs = lhs as? any MountProperty { return lhs.sameInput(as: rhs) }
     var semanticEqual = false
     if let comparable = lhs as? any Equatable {
-        func compare<T: Equatable>(_ lhs: T) -> Bool { (rhs as? T) == lhs }
+        if firstComparison == .input, lhs is any View {
+            func compare<T: Equatable>(_ lhs: T) -> Bool {
+                guard let rhs = rhs as? T else { return false }
+                return sameRepresentation(lhs, rhs)
+            }
+            return compare(comparable)
+        }
+        func compare<T: Equatable>(_ lhs: T) -> Bool {
+            guard let rhs = rhs as? T else { return false }
+            return lhs == rhs
+        }
         semanticEqual = compare(comparable)
         if !structural || !semanticEqual { return semanticEqual }
         // Reference-backed Equatable values compare their representation once, then their equality.
@@ -527,6 +538,9 @@ extension Environment: MountProperty {
     var body: (any View)?
     var children: [AnyHashable: ViewNode] = [:]
     var visited: Set<AnyHashable> = []
+    var updateValue: Any?
+    var resolvedModifier: Any?
+    var removal: (() -> Void)?
     var preference: Any?
     fileprivate var childViews: [Child]?
     var geometry: CGRect?
@@ -570,7 +584,15 @@ extension Environment: MountProperty {
         return child
     }
     func resetVisits() { visited.removeAll() }
-    func finishVisits() { children = children.filter { visited.contains($0.key) } }
+    func finishVisits() {
+        for (key, child) in children where !visited.contains(key) { child.retire() }
+        children = children.filter { visited.contains($0.key) }
+    }
+    func retire() {
+        for child in children.values { child.retire() }
+        if let removal { engine?.enqueueRemoval(removal) }
+        removal = nil
+    }
 }
 
 private struct ErasedChildIdentity: Hashable {
@@ -650,6 +672,7 @@ private typealias Preferences = [ObjectIdentifier: PreferenceValue]
 
 @MainActor private struct ViewLayout {
     var count = 0
+    var isModifierOutput = false
     var sizing: ((CGSize) -> CGSize)? = nil
     var members: [ViewLayout]? = nil
     var spacer = false
@@ -695,12 +718,40 @@ extension _ViewModifier_Content: LayoutView {
         let modifier = owner.value!
         let child = engine.build(modifier.modifierContent!, node: node.child(0), environment: environment,
                                  revision: modifier.modifierContentRevision)
-        return ViewLayout(count: child.count == 0 ? 0 : 1, sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.render)
+        return ViewLayout(count: child.isModifierOutput ? child.count : (child.count == 0 ? 0 : 1), sizing: child.sizing, measuredLeaves: child.measurementCount, minimum: child.minimumHeight, ideal: child.idealHeight, draw: child.render)
     }
 }
 
 extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifier {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        if let environmental = modifier as? any EnvironmentalModifier {
+            func resolve<M: EnvironmentalModifier>(_ value: M) -> ViewLayout {
+                let previous = node.updateValue as? M
+                if previous == nil || !equal(previous!, value, structural: true) ||
+                    node.environmentInput.map({ !$0.sameAssignments(as: environment, structural: false) }) != false {
+                    node.updateValue = value
+                    node.environmentInput = environment
+                    node.resolvedModifier = value.resolve(in: environment)
+                    node.bodyRevision = engine.nextRevision()
+                    if previous == nil && engine.isRendering {
+                        engine.enqueueUpdate {
+                            let refreshed = value.resolve(in: environment)
+                            if !equal(node.resolvedModifier!, refreshed, structural: true) {
+                                node.resolvedModifier = refreshed
+                                node.bodyRevision = engine.nextRevision()
+                                engine.invalidate()
+                            }
+                        }
+                    }
+                }
+                if node.inputRevision != revision {
+                    node.inputRevision = revision
+                    node.bodyRevision = engine.nextRevision()
+                }
+                return engine.build(ModifiedContent<Content, M.ResolvedModifier>(content: content, modifier: node.resolvedModifier as! M.ResolvedModifier), node: node.child(0), environment: environment, revision: node.bodyRevision)
+            }
+            return resolve(environmental)
+        }
         // A modifier whose body is the content placeholder has no separate body to evaluate.
         if Modifier.Body.self == Modifier.Content.self {
             return engine.build(content, node: node.child(0), environment: environment, revision: revision)
@@ -724,6 +775,7 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
         // A wrapper returning only the content group exposes its members to the outer layout.
         // Within a wrapper containing siblings, the placeholder occupies a single slot.
         if layout.count == 1 { layout.count = layout.measurementCount }
+        layout.isModifierOutput = true
         return layout
     }
 }
@@ -863,6 +915,18 @@ extension GeometryReader: LayoutView {
     private var renderRequested = false
     private var requestedFrame: CGRect?
     private var preferenceActions: [() -> Void] = []
+    private var updateActions: [() -> Void] = []
+    private var removalActions: [() -> Void] = []
+    fileprivate var isRendering: Bool { rendering }
+    fileprivate var updatePosition: Int { updateActions.count }
+    fileprivate func takeUpdates(from position: Int) -> [() -> Void] {
+        let actions = Array(updateActions[position...])
+        updateActions.removeSubrange(position...)
+        return actions
+    }
+    fileprivate func appendUpdates(_ actions: [() -> Void]) { updateActions.append(contentsOf: actions) }
+    func enqueueUpdate(_ action: @escaping () -> Void) { updateActions.append(action) }
+    func enqueueRemoval(_ action: @escaping () -> Void) { removalActions.append(action) }
 
     func enqueuePreference(_ action: @escaping () -> Void) { preferenceActions.append(action) }
 
@@ -957,6 +1021,12 @@ extension GeometryReader: LayoutView {
             let actions = preferenceActions
             preferenceActions.removeAll()
             for action in actions { action() }
+            let updates = updateActions
+            updateActions.removeAll()
+            for action in updates { action() }
+            let removals = removalActions
+            removalActions.removeAll()
+            for action in removals { action() }
             if renderRequested {
                 currentView = host?.root ?? currentView
                 currentFrame = requestedFrame ?? currentFrame
@@ -990,9 +1060,14 @@ extension GeometryReader: LayoutView {
                     }
                 }
             }
+            var siblingActions: [[() -> Void]] = []
             let children = node.childViews!.map { child in
-                build(child.view, node: node.child(child.key), environment: environment, revision: node.bodyRevision)
+                let position = updatePosition
+                let layout = build(child.view, node: node.child(child.key), environment: environment, revision: node.bodyRevision)
+                siblingActions.append(takeUpdates(from: position))
+                return layout
             }
+            for actions in siblingActions.reversed() { appendUpdates(actions) }
             // ViewCore S1 and S3: the implicit vertical layout separates visible children by 8 points.
             let visible = children.filter { $0.count > 0 }
             let count = visible.reduce(0) { $0 + $1.count }
@@ -1110,13 +1185,16 @@ extension GeometryReader: LayoutView {
     }
 
     private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let mounted = prepare(input, node: node, environment: environment, inputChanged: node.inputRevision >= 0 && node.inputRevision != revision)
         let changed = node.previous.map { node.changedInput($0, input, revision: revision) } ?? true
+        // Equal view inputs keep the last evaluated value. A local state or environment
+        // invalidation reevaluates that value rather than an input suppressed by equality.
+        let evaluatedInput = !changed && input is any Equatable ? (node.previous as? V ?? input) : input
+        let mounted = prepare(evaluatedInput, node: node, environment: environment, inputChanged: node.inputRevision >= 0 && node.inputRevision != revision)
         if node.dirty || node.previous == nil || changed {
             node.bodyRevision = nextRevision()
             node.dirty = false
             let initial = node.previous == nil
-            node.previous = input
+            node.previous = evaluatedInput
             node.body = EvaluationContext.evaluate(on: node) { updated(mounted, initial: initial).body }
             node.finishEvaluation()
         }
@@ -1431,5 +1509,133 @@ extension ZStack: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = stackAxis.$value.withValue(nil) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
         return stackLayout(child.members ?? [child], axis: nil, spacing: nil, alignment: alignment, environment: environment)
+    }
+}
+
+// Update actions run after the preferences of the newly rendered tree.
+internal nonisolated struct AppearanceView<Content: View>: View, LayoutView {
+    let content: Content
+    let appear: (() -> Void)?
+    let disappear: (() -> Void)?
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let position = engine.updatePosition
+        let result = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        if engine.isRendering {
+            let visible = result.count > 0
+            if visible && node.updateValue == nil {
+                node.updateValue = true
+                if let appear {
+                    let nested = result.count > 1 ? engine.takeUpdates(from: position) : []
+                    engine.enqueueUpdate(appear)
+                    engine.appendUpdates(nested)
+                }
+            } else if !visible && node.updateValue != nil {
+                node.updateValue = nil
+                if let removal = node.removal { engine.enqueueRemoval(removal) }
+            }
+            node.removal = visible ? disappear : nil
+        }
+        return result
+    }
+}
+
+internal nonisolated struct ChangeView<Content: View, Value: Equatable>: View, LayoutView {
+    let content: Content
+    let value: Value
+    let initial: Bool
+    let usesPreviousAction: Bool
+    let action: (Value, Value) -> Void
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let result = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        if engine.isRendering {
+            let previous = node.updateValue as? Self
+            node.updateValue = self
+            if let previous {
+                if previous.value != value {
+                    let callback = usesPreviousAction ? previous.action : action
+                    engine.enqueueUpdate { callback(previous.value, value) }
+                }
+            } else if initial {
+                engine.enqueueUpdate { action(value, value) }
+            }
+        }
+        return result
+    }
+}
+
+private final class ReceiveStorage<P: Publisher> where P.Failure == Never {
+    var publisher: P
+    var action: (P.Output) -> Void
+    var subscription: AnyCancellable?
+    var installing = false
+    init(publisher: P, action: @escaping (P.Output) -> Void) {
+        self.publisher = publisher
+        self.action = action
+    }
+}
+
+internal nonisolated struct ReceiveView<Content: View, P: Publisher>: View, LayoutView where P.Failure == Never {
+    let content: Content
+    let publisher: P
+    let action: (P.Output) -> Void
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let result = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        guard engine.isRendering else { return result }
+        let storage: ReceiveStorage<P>
+        if let previous = node.updateValue as? ReceiveStorage<P> {
+            storage = previous
+            storage.action = action
+            if node.inputRevision != revision && !equal(storage.publisher, publisher, structural: true) {
+                storage.subscription?.cancel()
+                storage.subscription = nil
+                storage.publisher = publisher
+            }
+        } else {
+            storage = ReceiveStorage(publisher: publisher, action: action)
+            node.updateValue = storage
+            node.removal = { storage.subscription?.cancel() }
+        }
+        node.inputRevision = revision
+        if storage.subscription == nil {
+            storage.installing = true
+            storage.subscription = publisher.sink { [weak storage, weak engine] value in
+                guard let storage else { return }
+                if Thread.isMainThread {
+                    MainActor.assumeIsolated {
+                        if let engine, storage.installing {
+                            engine.enqueueUpdate { storage.action(value) }
+                        } else { storage.action(value) }
+                    }
+                } else { storage.action(value) }
+            }
+            storage.installing = false
+        }
+        return result
+    }
+}
+
+extension EquatableView: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        if let previous = node.updateValue as? Content {
+            if node.inputRevision != revision {
+                let first = !node.hasComparedInputs
+                node.hasComparedInputs = true
+                if first || _isPOD(Content.self) || previous != content {
+                    node.updateValue = content
+                    node.bodyRevision = engine.nextRevision()
+                }
+            }
+        } else {
+            node.updateValue = content
+            node.bodyRevision = engine.nextRevision()
+        }
+        node.inputRevision = revision
+        return engine.build(node.updateValue as! Content, node: node.child(0), environment: environment, revision: node.bodyRevision)
     }
 }

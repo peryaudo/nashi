@@ -315,8 +315,8 @@ public struct EnvironmentValues: CustomStringConvertible {
 }
 
 @frozen public nonisolated struct EquatableView<Content> where Content : Equatable, Content : View {
-    public nonisolated init(content: Content) { nashiUnimplemented("EquatableView.init(content:)") }
-    public var content: Content { get { nashiUnimplemented("EquatableView.content") } set { nashiUnimplemented("EquatableView.content") } }
+    public nonisolated init(content: Content) { self.content = content }
+    public var content: Content
 }
 
 @frozen public struct FillStyle: BitwiseCopyable, Equatable, Sendable {
@@ -764,7 +764,7 @@ public extension View {
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:eoFill:)") }
     nonisolated func disabled(_ disabled: Bool) -> some View { nashiUnimplemented("View.disabled(_:)") }
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
-    nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { nashiUnimplemented("View.equatable()") }
+    nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { EquatableView(content: self) }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { nashiUnimplemented("View.flipsForRightToLeftLayoutDirection(_:)") }
     nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(fixed: width), AxisConstraint(fixed: height), alignment)) }
     nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(minimum: minWidth, ideal: idealWidth, maximum: maxWidth), AxisConstraint(minimum: minHeight, ideal: idealHeight, maximum: maxHeight), alignment)) }
@@ -781,13 +781,13 @@ public extension View {
     nonisolated func navigationTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationTitle(_:)") }
     nonisolated func navigationViewStyle<S>(_ style: S) -> some View where S : NavigationViewStyle { nashiUnimplemented("View.navigationViewStyle(_:)") }
     nonisolated func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { nashiUnimplemented("View.offset(x:y:)") }
-    nonisolated func onAppear(perform action: (() -> Void)? = nil) -> some View { nashiUnimplemented("View.onAppear(perform:)") }
-    nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping (V, V) -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:initial:_:)") }
-    nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping () -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:initial:_:)") }
-    nonisolated func onChange<V>(of value: V, perform action: @escaping (V) -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:perform:)") }
-    nonisolated func onDisappear(perform action: (() -> Void)? = nil) -> some View { nashiUnimplemented("View.onDisappear(perform:)") }
+    nonisolated func onAppear(perform action: (() -> Void)? = nil) -> some View { AppearanceView(content: self, appear: action, disappear: nil) }
+    nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping (V, V) -> Void) -> some View where V : Equatable { ChangeView(content: self, value: value, initial: initial, usesPreviousAction: false, action: action) }
+    nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping () -> Void) -> some View where V : Equatable { ChangeView(content: self, value: value, initial: initial, usesPreviousAction: false, action: { _, _ in action() }) }
+    nonisolated func onChange<V>(of value: V, perform action: @escaping (V) -> Void) -> some View where V : Equatable { ChangeView(content: self, value: value, initial: false, usesPreviousAction: true, action: { _, new in action(new) }) }
+    nonisolated func onDisappear(perform action: (() -> Void)? = nil) -> some View { AppearanceView(content: self, appear: nil, disappear: action) }
     nonisolated func onPreferenceChange<K>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View where K : PreferenceKey, K.Value : Equatable { PreferenceObserver<Self, K>(content: self, action: action) }
-    nonisolated func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never { nashiUnimplemented("View.onReceive(_:perform:)") }
+    nonisolated func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never { ReceiveView(content: self, publisher: publisher, action: action) }
     nonisolated func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { nashiUnimplemented("View.onTapGesture(count:perform:)") }
     nonisolated func opacity(_ opacity: Double) -> some View { nashiUnimplemented("View.opacity(_:)") }
     nonisolated func overlay<Overlay>(_ overlay: Overlay, alignment: Alignment = .center) -> some View where Overlay : View { nashiUnimplemented("View.overlay(_:alignment:)") }

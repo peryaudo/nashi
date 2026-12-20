@@ -141,6 +141,7 @@ SwiftUI/WitnessInventory
 ImageIO/ImageSource
 SwiftUI/ViewCore
 SwiftUI/Layout
+SwiftUI/Updates
 
 SwiftData/FirstAppInventory
 UIKit/FirstAppInventory
