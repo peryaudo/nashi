@@ -238,9 +238,8 @@ Compile probes
 ## Not probed
 
 - Dynamic color equality is taken up in "Equality of dynamic colors" below (E1–E10).
-- Dynamic color descriptions, copying, alpha replacement and getters using current traits
-  remain unobserved. The target traps for comparisons involving distinct UIColor instances where
-  either color is dynamic, and for description and debugDescription of dynamic colors. Interface
+- Dynamic color descriptions, copying, alpha replacement and component getters using current traits
+  remain unobserved. The target traps for description and debugDescription of dynamic colors. Interface
   level and accessibility contrast may also vary adaptable colors.
 - The behavior of cyclic provider chains remains unobserved.
 
@@ -399,11 +398,7 @@ so that a rule that resolves the colors to compare them can be told from one tha
 If any comparison ends the process on the oracle, the memo records only that it ended, the pair,
 and the probes on either side of it (R66).
 
-Not probed
-- Every point E1–E10; no golden on this branch records them. The probes go under `UIKit/UIColor`.
-  Until they are recorded, Nashi's rule is a candidate: its unit tests must at least cover the
-  cases E1–E10 above for not trapping, for `==` agreeing with `isEqual(_:)`, and for equal pairs
-  having equal hashes, which [Eq] and [OvO] require whatever the oracle answers.
+The recorded answers to E1–E10 are under "Dynamic equality probe coverage" below.
 
 ## Probe coverage
 
@@ -680,4 +675,12 @@ The full sample resides under `conformance/holdout/`.
 
 ## Dynamic equality probe coverage (E1–E10)
 
-The public probes now exercise self-comparison, a shared provider closure, distinct providers with matching results, providers differing in one style, fixed versus dynamic colors, resolved colors, and comparisons to other object types. They record the provider styles called during the comparisons. The fixed comparison also observes the standing style via the provider's call when reading `cgColor` before the comparisons. The semantic cases record repeated access, the complete ordered equality and hash-equality matrices of the U33 palette, and comparisons with resolved colors in light, dark and unspecified styles. The holdout in UIKit/UIColor samples shared-provider and fixed-versus-dynamic equality with other inputs, under `conformance/holdout/`. Oracle answers are pending.
+- E1 (`dynamic_equality_self`): a dynamic object equals itself, has the same hash and occupies one set entry.
+- E2–E4 (`dynamic_equality_shared_provider`, `dynamic_equality_distinct_providers`, `dynamic_equality_different_providers`): distinct dynamic objects compare unequal even when they share a provider or return identical colors. The observed hashes differ and the set contains two members.
+- E5 (`dynamic_equality_fixed`): both constant and varying dynamic colors compare unequal to the fixed color in both orders. The preliminary `cgColor` access sends the light style (raw value 1) to the provider. The target uses the host's standing light style until a trait environment is implemented.
+- E6–E7 (`semantic_equality_repeated`, `semantic_equality_matrix`): repeated access to each named semantic color returns the same object. The equality and hash-equality matrices have true entries on the diagonal only.
+- E8 (`semantic_equality_resolved`): adaptable colors compare unequal to their resolved fixed colors in light, dark and unspecified styles, and `label` compares unequal to `black`. Fixed legacy text colors retain identity and equality on resolution.
+- E9 (`dynamic_equality_resolved`): a provider color compares unequal to its resolved result, while two equal fixed results compare equal and have equal hashes.
+- E10 (`dynamic_equality_other_types`): nil, a string and the Quartz color all compare unequal.
+
+All recorded comparisons agree with `==` and `!=` and make no provider calls. The target compares a dynamic color by object identity and hashes that identity. Fixed color equality continues to compare color values. The behavior of `cgColor` in a changing trait environment remains unprobed.

@@ -4,10 +4,10 @@
 
 internal import NashiRuntime
 
-public enum UIUserInterfaceStyle: Equatable, Sendable {
-    case unspecified
-    case light
-    case dark
+public enum UIUserInterfaceStyle: Int, Equatable, Sendable {
+    case unspecified = 0
+    case light = 1
+    case dark = 2
 }
 
 @objc(UITraitCollection)

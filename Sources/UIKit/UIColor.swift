@@ -118,7 +118,9 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     open var cgColor: CGColor {
-        if dynamicProvider != nil { nashiUnimplemented("UIColor.cgColor for current traits") }
+        if dynamicProvider != nil {
+            return resolvedColor(with: UITraitCollection(userInterfaceStyle: .light)).cgColor
+        }
         guard let quartz else { preconditionFailure("UIColor has no color space") }
         return quartz
     }
@@ -250,7 +252,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         guard let other = object as? UIColor else { return false }
         if self === other { return true }
         if dynamicProvider != nil || other.dynamicProvider != nil {
-            nashiUnimplemented("UIColor.isEqual(_:) for dynamic colors")
+            return false
         }
         guard let quartz, let theirs = other.quartz else { return false }
         if !native && !other.native { return quartz == theirs }
@@ -259,6 +261,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     open override var hash: Int {
+        if dynamicProvider != nil { return ObjectIdentifier(self).hashValue }
         guard let quartz else { return super.hash }
         var hasher = Hasher()
         if native {

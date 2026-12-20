@@ -431,6 +431,67 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testDynamicColorEquality() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            func compare(_ a: UIColor, _ b: UIColor, equal: Bool) {
+                precondition(a.isEqual(b) == equal && b.isEqual(a) == equal)
+                precondition((a == b) == equal && (b == a) == equal)
+                precondition(Set([a, b]).count == (equal ? 1 : 2))
+                if equal { precondition(a.hash == b.hash) }
+            }
+            var calls = 0
+            let provider: (UITraitCollection) -> UIColor = { _ in
+                calls += 1
+                return UIColor(white: 0.4, alpha: 1)
+            }
+            let a = UIColor(dynamicProvider: provider)
+            let b = UIColor(dynamicProvider: provider)
+            let c = UIColor { _ in calls += 1; return UIColor(white: 0.4, alpha: 1) }
+            let d = UIColor { traits in
+                calls += 1
+                return traits.userInterfaceStyle == .dark ? .black : .white
+            }
+            compare(a, a, equal: true)
+            compare(a, b, equal: false)
+            compare(a, c, equal: false)
+            compare(a, d, equal: false)
+            let fixed = UIColor(white: 0.4, alpha: 1)
+            compare(a, fixed, equal: false)
+            precondition(!a.isEqual(nil) && !a.isEqual("color") && !a.isEqual(fixed.cgColor))
+            precondition(calls == 0)
+            let traits = UITraitCollection(userInterfaceStyle: .light)
+            let first = a.resolvedColor(with: traits)
+            let second = a.resolvedColor(with: traits)
+            compare(a, first, equal: false)
+            compare(first, second, equal: true)
+            precondition(calls == 2)
+            let palette: [UIColor] = [.systemRed, .systemOrange, .systemYellow, .systemGreen,
+                .systemMint, .systemTeal, .systemCyan, .systemBlue, .systemIndigo, .systemPurple,
+                .systemPink, .systemBrown, .systemBackground, .secondarySystemBackground,
+                .tertiarySystemBackground, .systemGroupedBackground, .secondarySystemGroupedBackground,
+                .tertiarySystemGroupedBackground, .groupTableViewBackground, .systemFill,
+                .secondarySystemFill, .tertiarySystemFill, .quaternarySystemFill, .label,
+                .secondaryLabel, .tertiaryLabel, .quaternaryLabel, .placeholderText, .separator,
+                .opaqueSeparator, .link, .tintColor, .systemGray, .systemGray2, .systemGray3,
+                .systemGray4, .systemGray5, .systemGray6, .darkText, .lightText]
+            for (i, color) in palette.enumerated() {
+                for (j, other) in palette.enumerated() { compare(color, other, equal: i == j) }
+                for style in [UIUserInterfaceStyle.light, .dark, .unspecified] {
+                    let fixedLegacyText = color === UIColor.darkText || color === UIColor.lightText
+                    compare(color, color.resolvedColor(with: UITraitCollection(userInterfaceStyle: style)), equal: fixedLegacyText)
+                }
+            }
+            compare(.label, .label, equal: true)
+            compare(.label, .black, equal: false)
+            """
+        let compiled = try build.compile(source, name: "dynamic-color-equality", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testBitmapSamplingPixels() throws {
         try checkBitmapSampling(countWork: false)
     }
