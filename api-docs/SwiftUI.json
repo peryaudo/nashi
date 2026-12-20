@@ -5718,7 +5718,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/picker",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Picker",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Picker",
       "membersTranscribed": false
     },
@@ -5737,7 +5737,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/picker",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Picker",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Picker"
     },
     {
@@ -5756,7 +5756,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/picker/init(_:selection:content:)-6lwfn",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Picker",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Picker_init_titleKey"
     },
     {
@@ -5775,7 +5775,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/picker/init(_:selection:content:)-5njtq",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Picker",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Picker_init_title"
     },
     {
@@ -5793,7 +5793,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/pickerstyle",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/PickerStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_PickerStyle",
       "membersTranscribed": false
     },
@@ -6943,7 +6943,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/segmentedpickerstyle",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/FormControls",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_SegmentedPickerStyle",
       "membersTranscribed": true
     },
@@ -6961,7 +6961,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/segmentedpickerstyle",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/FormControls",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_SegmentedPickerStyle"
     },
     {
@@ -6978,7 +6978,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/segmentedpickerstyle/init()",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/FormControls",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_SegmentedPickerStyle_init"
     },
     {
@@ -7087,7 +7087,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/slider",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Slider",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Slider",
       "membersTranscribed": false
     },
@@ -7105,7 +7105,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/slider",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Slider",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Slider"
     },
     {
@@ -7123,7 +7123,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/slider/init(value:in:step:oneditingchanged:)",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Slider",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Slider_init__value_in_step_onEditingChanged"
     },
     {
@@ -7962,7 +7962,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Toggle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Toggle",
       "membersTranscribed": false
     },
@@ -7981,7 +7981,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Toggle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Toggle"
     },
     {
@@ -7999,7 +7999,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/toggle/init(ison:label:)",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Toggle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Toggle_init__isOn_label"
     },
     {
@@ -10980,7 +10980,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Picker",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Picker_body",
       "note": "The member has no page under Picker; the page is that of the View requirement. Availability is that of the entry Picker:View."
     },
@@ -11179,7 +11179,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Slider",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Slider_body",
       "note": "The member has no page under Slider; the page is that of the View requirement. Availability is that of the entry Slider:View."
     },
@@ -11239,7 +11239,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/SelectionControls",
+      "area": "SwiftUI/Toggle",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Toggle_body",
       "note": "The member has no page under Toggle; the page is that of the View requirement. Availability is that of the entry Toggle:View."
     },
@@ -14462,6 +14462,60 @@
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle/style",
       "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/Shapes/compile_rounded_rectangle_members"
+    },
+    {
+      "name": "PickerStyle.segmented",
+      "kind": "property",
+      "declaration": "@export(implementation) static var segmented: SegmentedPickerStyle { get }",
+      "where": "Self == SegmentedPickerStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/pickerstyle/segmented",
+      "area": "SwiftUI/PickerStyle",
+      "compileProbe": "SwiftUI/FormControls/compile_form_control_members"
+    },
+    {
+      "name": "Slider.init(value:in:onEditingChanged:)",
+      "kind": "init",
+      "declaration": "nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V> = 0...1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint",
+      "where": "Label == EmptyView, ValueLabel == EmptyView",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/slider/init(value:in:oneditingchanged:)",
+      "area": "SwiftUI/Slider",
+      "compileProbe": "SwiftUI/FormControls/compile_form_control_members"
+    },
+    {
+      "name": "View.tag(_:includeOptional:)",
+      "kind": "method",
+      "declaration": "@export(implementation) nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/tag(_:includeoptional:)",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/FormControls/compile_form_control_members"
     }
   ]
 }

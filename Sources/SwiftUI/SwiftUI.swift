@@ -642,6 +642,10 @@ public nonisolated struct Picker<Label, SelectionValue, Content>: View where Lab
 
 public protocol PickerStyle {}
 
+extension PickerStyle where Self == SegmentedPickerStyle {
+    public static var segmented: SegmentedPickerStyle { nashiUnimplemented("PickerStyle.segmented") }
+}
+
 public protocol PreferenceKey {
     static var defaultValue: Self.Value { get }
     static func reduce(value: inout Self.Value, nextValue: () -> Self.Value)
@@ -739,6 +743,7 @@ public nonisolated protocol Shape: Sendable, Animatable, View {
 public protocol ShapeStyle : Sendable {}
 
 public nonisolated struct Slider<Label, ValueLabel>: View where Label : View, ValueLabel : View {
+    public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V> = 0...1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { nashiUnimplemented("Slider.init(value:in:onEditingChanged:)") }
     public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { nashiUnimplemented("Slider.init(value:in:step:onEditingChanged:)") }
     public var body: some View { return nashiUnimplemented("Slider.body", returning: EmptyView.self) }
 }
@@ -1008,6 +1013,7 @@ public extension View {
     nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)") }
     nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, keyPath: keyPath, transform: transform, closureOwner: EvaluationContext.closureOwner) }
+    nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable { nashiUnimplemented("View.tag(_:includeOptional:)") }
     nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { nashiUnimplemented("View.toolbar(content:)") }
 }
 

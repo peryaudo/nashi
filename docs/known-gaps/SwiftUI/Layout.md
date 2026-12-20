@@ -16,7 +16,7 @@ declaration on the target. "Declared" here means that it traps when used.
 
 ## Not named by the goal
 
-- `Divider` (declared). Its entry is in this area because the area owns the type.
+- `Divider`. Its entry is in this area because the area owns the type; its behavior is in [FormControls](../../spec/SwiftUI/FormControls.md).
 - `View.overlay(alignment:content:)`. See [Appearance](Appearance.md) for overlay and offset.
 - `View.fixedSize()` and `fixedSize(horizontal:vertical:)`, `position`, `scaledToFit()`, `scaledToFill()`, `aspectRatio(_:contentMode:)` for a `CGSize`,
   `safeAreaInset`, `safeAreaPadding`, `edgesIgnoringSafeArea(_:)`, `containerRelativeFrame`, `background(_:in:fillStyle:)`.

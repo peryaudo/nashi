@@ -9,7 +9,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TouchEvents.md`.
   `UIPinchGestureRecognizer`, `UIRotationGestureRecognizer`, `UISwipeGestureRecognizer`, `UIHoverGestureRecognizer`. None is declared.
 - Multi-touch: more than one finger, `isMultipleTouchEnabled` and `isExclusiveTouch` on `UIView`, and the effect of
   `numberOfTouchesRequired` above 1. The properties are declared; the views' two are unimplemented.
-- `UIControl` target/action and event tracking, and controls including `UITextField`.
+- `UIControl` target/action and event tracking, and controls including `UITextField`. `UIControl` is declared with three subclasses for [FormControls](../SwiftUI/FormControls.md).
 - App-defined recognizers. The module `UIKit.UIGestureRecognizerSubclass` is not provided, and the methods for subclasses
   are not declared: the four touch and four press methods of the recognizer, `touchesEstimatedPropertiesUpdated(_:)`, `reset()`,
   `ignore(_:for:)` (two), `canPrevent(_:)`, `canBePrevented(by:)`, `shouldReceive(_:)`, `shouldRequireFailure(of:)`,

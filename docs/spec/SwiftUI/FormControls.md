@@ -1,0 +1,232 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/FormControls
+
+Spec memo for `Toggle` with a label, `Slider` over a range, `Picker` in the segmented style over tagged content, `Divider`, and the circular progress style
+set on a container. Evaluation and bindings are in [ViewCore](ViewCore.md), size and place in [Layout](Layout.md), labels in [Text](Text.md), the progress
+indicator in [Controls](Controls.md), and the delivery of a touch in [TouchEvents](../UIKit/TouchEvents.md). What is left out is in
+[the gaps file](../../known-gaps/SwiftUI/FormControls.md).
+
+The oracle has not run for this area. Every number below "Unspecified" is open.
+
+## Scope
+
+What must match is the global frame of each control and its neighbors, the structural snapshot, the value that a control shows for its binding, and the `body`
+counts after each step. Views come to rest and have ordinary sizes. The set of probes closes after the second review round.
+
+The area has two halves. A value that the program writes to the bound state is judged by probes. A change that a tap or a drag makes cannot be
+delivered in the oracle's host app. It is built after the documentation and shown by unit tests on the target; the gaps file names it as not verified.
+
+The first app's package calls `Toggle(isOn:label:)`, `Slider(value:in:step:)`, `Picker(_:selection:content:)` with
+`.pickerStyle(SegmentedPickerStyle())`, `Divider()` and `.progressViewStyle(CircularProgressViewStyle())` ([first-app](../../first-app.md)). The slider's
+initializer with a step therefore has to build and lay out like the one without. Only the rounding to steps is outside of what the probes judge.
+
+## Sources
+
+Fetched 2026-12-20, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`, K for `https://developer.apple.com/documentation/uikit`.
+
+| Tag | Page |
+|---|---|
+| [Toggle] [T.init] | S/toggle, S/toggle/init(ison:label:) |
+| [T.auto] [T.switch] | S/togglestyle/automatic, S/togglestyle/switch |
+| [hidden] | S/view/labelshidden() |
+| [Slider] [S.init] [S.step] | S/slider, S/slider/init(value:in:oneditingchanged:), S/slider/init(value:in:step:oneditingchanged:) |
+| [Picker] [P.init] | S/picker, S/picker/init(_:selection:content:)-6lwfn |
+| [PS] [P.seg] [Seg] [V.ps] | S/pickerstyle, S/pickerstyle/segmented, S/segmentedpickerstyle, S/view/pickerstyle(_:) |
+| [tag] | S/view/tag(_:includeoptional:) |
+| [Divider] | S/divider |
+| [UIC] [USw] [USw.on] | K/uicontrol, K/uiswitch, K/uiswitch/ison |
+| [USl] [USl.val] [USl.min] [USl.max] [USl.cont] | K/uislider, K/uislider/value, K/uislider/minimumvalue, K/uislider/maximumvalue, K/uislider/iscontinuous |
+| [USg] [USg.sel] [USg.n] [USg.title] [USg.app] | K/uisegmentedcontrol, K/uisegmentedcontrol/selectedsegmentindex, K/uisegmentedcontrol/numberofsegments, K/uisegmentedcontrol/titleforsegment(at:), K/uisegmentedcontrol/apportionssegmentwidthsbycontent |
+
+The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2): [T.init] writes `ContentBuilder` for `ViewBuilder`.
+
+## Documented behavior
+
+### Toggle
+
+- D1. A toggle has a `Bool` binding, which says whether it is on, and a label, which may be any view [Toggle] [T.init].
+- D2. On iOS the default style is the switch in most contexts. A toolbar and a menu have their own [T.auto].
+- D3. The switch style puts the label first and the switch after it. On iOS both together take all the width they are offered: the label touches the leading
+  edge and the switch the trailing edge [T.switch].
+- D4. A label of two texts is read as a title and a subtitle [Toggle].
+- D5. A tap on the switch changes the state [T.switch]. Whether a tap on the label does so is not said.
+- D6. Without its label ([hidden]) a toggle is only as wide as its control. The modifier is not declared here.
+
+No page gives the size of the switch, its vertical place beside the label, the least distance between the two, or a height.
+
+### Slider
+
+- D7. A slider has a thumb on a straight track; the ends of the track are the ends of the range [Slider].
+- D8. The place of the thumb is the place of the value in the range, scaled to 0 through 1 [S.init] [S.step].
+- D9. Moving the thumb writes to the binding as it moves [Slider].
+- D10. `onEditingChanged` is called when editing begins and when it ends; on iOS it begins with the drag of the thumb [S.init] [Slider]. That the
+  argument is true at the beginning and false at the end follows from the example in [Slider].
+- D11. Without bounds the range is 0 through 1 [S.init].
+- D12. With a step the positions are the lower bound and its increments by the step [Slider]; the default step is 1 [S.step].
+- D13. The minimum is at the leading end. This is documented for `UISlider` [USl]; for `Slider` it is an expectation.
+
+No page gives a height, a least width, or what is shown for a value outside of the range. `UISlider` limits such a value to the range [USl.val];
+whether `Slider` then also writes the limited value back is not said.
+
+### Picker
+
+- D14. A picker has a binding to the selected value, a label, and views as options [Picker]. A string label becomes a `Text` [Picker].
+- D15. An option stands for the value of its tag. The type of the tag has to be the type of the selection [Picker].
+- D16. `tag(_:includeOptional:)` also sets the tag for the optional of the type, unless `includeOptional` is false. A selection of type `Flavor?` then finds a tag
+  of type `Flavor` [tag].
+- D17. `ForEach` gives each view the element's `id` as its tag, where no `tag` is written. It counts when the type of the `id` is that of the selection, or the
+  selection is its optional [tag] [Picker]. A `tag` written on the view replaces it [Picker].
+- D18. `pickerStyle(_:)` sets the style for all pickers in the view it is called on [V.ps] [PS].
+- D19. The segmented style shows the options in a segmented control [Seg]. `.segmented` gives the same type as `SegmentedPickerStyle()` [P.seg]. It is
+  meant for two to five options [P.seg].
+- D20. Selecting an option writes its tag to the binding [Picker].
+
+No page says whether the segmented style shows the label on iOS, how wide and high the control is, what is selected when no tag equals the selection, or what
+happens to an option that is no text. For the UIKit control, segments have equal widths unless asked to follow their content [USg.app], and a tap on the
+selected segment changes nothing [USg].
+
+### Divider
+
+- D21. A divider separates other content. In a stack it spans the minor axis of the stack: the width in a `VStack`, the height in an `HStack`. Outside of a stack it
+  is horizontal [Divider].
+
+No page gives its thickness or the distance to its neighbors.
+
+### Circular progress style
+
+D7 to D9 of [Controls](Controls.md) hold. That area recorded the size and place of the indicator, also under a style set on a container. Here the form the package
+uses is mounted next to the other controls; nothing about it is open except C1 and C2.
+
+## UIKit controls
+
+`UIControl`, `UISwitch`, `UISlider` and `UISegmentedControl` are declared with the few members that tell what a control shows: `isOn` [USw.on]; `value`,
+`minimumValue` and `maximumValue` [USl.val] [USl.min] [USl.max]; `selectedSegmentIndex`, `numberOfSegments` and `titleForSegment(at:)` [USg.sel] [USg.n]
+[USg.title]. There are two reasons:
+
+- A probe can ask the views below the hosting view, by `as?`, for the public class and read the value. It compares numbers and strings instead of pixels.
+- The snapshot writes the name of a class only if `api-docs` lists it.
+
+No page says that SwiftUI uses these classes. That is E1. If the oracle finds none of them, the value has to be read from the frames of the views below the hosting
+view, which the snapshot holds under private classes too, and the gaps file says so.
+
+`selectedSegmentIndex` is -1 when nothing is selected [USg.sel]. `UISlider` holds a `Float`; a probe that compares its value with a `Double` uses values exact in
+both, such as 0.25. Creating these controls in app code, with target and action, is not part of the area.
+
+## Declarations
+
+- Declared before: the types, `Toggle.init(isOn:label:)`, `Slider.init(value:in:step:onEditingChanged:)`, the two `Picker.init(_:selection:content:)`,
+  `pickerStyle(_:)`, `SegmentedPickerStyle.init()`, `Divider.init()`.
+- Added: `Slider.init(value:in:onEditingChanged:)`, without which a call with no step got a step of 1; `View.tag(_:includeOptional:)`; `PickerStyle.segmented`.
+  They are covered by the compile probe `compile_form_control_members`, which calls each one with and without its default arguments.
+- Added in UIKit: the members of the last section, covered by the compile probe `compile_uikit_controls`.
+- `PickerStyle` has no public requirement on its page, so an app cannot write a style.
+
+### Which area the entries are under
+
+`SwiftUI/FormControls` keeps the entries of `SegmentedPickerStyle`, which is whole. Types that are not transcribed whole go to areas that are not targets:
+`SwiftUI/Picker`, `SwiftUI/PickerStyle`, `SwiftUI/Slider`, `SwiftUI/Toggle`, and `UIKit/UIControl`, `UIKit/UISwitch`, `UIKit/UISlider`, `UIKit/UISegmentedControl`.
+The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as before.
+
+## How to observe
+
+- Mount in a hosting controller in a window, as the probes of [Controls](Controls.md) do. Take frames by a `GeometryReader` in the background of the control, of
+  its label and of its neighbors.
+- A label of fixed size, such as a color in a frame, keeps the font out. For a text label of a toggle use the test font by `Font.custom(_:fixedSize:)`. The titles of
+  segments are drawn by the control: whether a font reaches them is P7, so sizes that depend on them are read apart from the others.
+- Put the snapshot in a probe of its own. A control is an accessibility element, whose value the snapshot records on the oracle and the target's probe host does not.
+  A difference there must not hide the frames and the counts.
+- Change state by a closure that the view hands out when it appears, then let the main run loop turn until nothing changes. A control may move to its new value over
+  time: read the public value after that, and do not record the frames of the thumb in between.
+- Record the calls of a `Binding(get:set:)` setter in each probe of values: whether mounting alone writes.
+- Nothing public delivers a tap. Do not call `sendActions(for:)` or look for recognizers.
+
+## Unspecified: confirm with a probe
+
+### All controls
+
+- E1. Which UIKit classes stand below the hosting view for each control: the public one named above, or only private ones; how many views, and their frames.
+- E2. Whether mounting, or a change of other state, calls the setter of the binding. One expects no call.
+- E3. `body` counts of the owner, of a sibling and of a counted label after mounting, after a write to the bound state, after a write of an equal value, and after a change
+  of unrelated state. The owner is expected once for each changed value that its `body` reads or passes on as `$value`.
+- E4. A control driven by `Binding.constant`, by `Binding(get:set:)` over a reference, and by `@State`: equal frames and values.
+- E5. The global frames before and after each change of value: equal, or not.
+- E6. The state of the control when it leaves by a condition and returns: it shows the current value.
+
+### Toggle
+
+- T1. The frame with a fixed label narrower than the space: the whole offered width, or the sum of the parts. In a `VStack`, in an `HStack` beside a flexible and a fixed
+  view, and in a frame of its own.
+- T2. The size of the switch, and its vertical place beside a label lower than it and one higher: centered, or by a baseline for a text label.
+- T3. The height of the toggle: the larger of label and switch, or with a minimum or padding of its own.
+- T4. The least distance of label and switch, seen with a flexible label (a color without a frame): the label's width against the whole. What each gets in a space too
+  narrow for both.
+- T5. An unbounded proposal, by `sizeThatFits(in:)`: the ideal width.
+- T6. A text label: the font of the environment inside, whether a long text wraps, and the place of a shorter one.
+- T7. A label of two views: one above the other (D4), or side by side, with the distance; with two texts, whether the second gets another font. An empty label.
+- T8. The distance to neighbors with default spacing in a `VStack` and an `HStack`: 8, or another.
+- T9. `isOn` for both values at mounting, and after a change by the state in both directions.
+
+### Slider
+
+- S1. Height, and width at a small, a large and an unbounded proposal. In an `HStack` beside a flexible view: the share. A least width is possible.
+- S2. Whether height and place follow a higher frame: centered in it, or filling it.
+- S3. The distance to neighbors in both stacks with default spacing.
+- S4. The value shown for a lower bound, an upper bound and a value between, with the ranges 0...1, 20...120 and -50...50: in the units of the range with its bounds, or
+  scaled to 0 through 1 (D8 allows both). Read `value`, `minimumValue` and `maximumValue` together.
+- S5. A value outside of the range, below and above: what is shown, and whether the binding is written.
+- S6. The bound type `Float`, `Double` and `CGFloat`: equal results.
+- S7. The range changes while the value stays: the value shown. A value that the new range no longer holds.
+- S8. A step, with the value on a step and between two: the frame against that without a step, what is shown for the value between (as it is, or the nearest step), and
+  whether mounting writes a rounded value. At most one probe, since the step itself is outside of the goal.
+
+### Picker in the segmented style
+
+- P1. Height, and width at a small, a large and an unbounded proposal: the whole width, or that of the content. Titles of equal and of different lengths, and two and five options.
+- P2. Whether the label shows or takes space. Compare a short label, a long one and an empty string; the frames should agree if it does not.
+- P3. The distance to neighbors in both stacks with default spacing.
+- P4. The selected index for a selection equal to the first, a middle and the last tag, and after a change by the state.
+- P5. A selection without an equal tag: index -1, or another; whether the binding is written. Tags of another type than the selection (`Int` against `String`). An
+  optional selection of nil, and one with a value, with tags of the plain type; the same with `includeOptional: false`.
+- P6. Options by `ForEach` without `tag`, with ids of the type of the selection; with a `tag` that differs from the id; options with a `tag` written outside of a `Group` of two.
+  Two options with equal tags: which is selected (the first is a candidate).
+- P7. The titles by `titleForSegment(at:)` for `Text` options, a literal and a string; a text with a font; whether a `GeometryReader` in the background of an option reports a
+  frame at all. The evaluations of an option that is a view with its own `body`.
+- P8. The number of options changes with the state, and the title of one changes: count, titles, index, and the frames after that.
+- P9. The style on the picker itself and on a container of two pickers: equal. `.segmented` against `SegmentedPickerStyle()`.
+
+### Divider
+
+- V1. The thickness in a `VStack` and an `HStack`: one pixel of the display or a whole point; 1/3 and 1 are told apart by the frame at scale 3.
+- V2. The length: the width offered to the `VStack`, or that of the widest sibling, with fixed siblings only, in a wider space. The same for the height in an `HStack`.
+- V3. The distance to neighbors with default spacing in both stacks: 8, 0 or another, beside a color and beside a text.
+- V4. Outside of a stack: alone in the hosting controller, in a frame, in a `ZStack`, and in a background: horizontal in each, or not. In a stack inside the other kind of stack, and inside a `Group` or
+  a custom view in an `HStack`: the nearest stack decides, or not.
+- V5. The ideal size with an unbounded proposal, in both axes.
+- V6. `padding` on it, and a frame with a fixed height: which rectangle is measured.
+- V7. The structural snapshot: whether it makes a UIKit view or none.
+
+### Composition
+
+- C1. A `VStack` with a toggle, a slider, a segmented picker, dividers and a circular progress view, in a frame of ordinary width with padding: all frames, and the values after the state changes each of the three.
+- C2. The progress view with `CircularProgressViewStyle()` set on that whole stack: the frames of the other controls are unchanged.
+
+## Not probed: changes by a touch
+
+The target decides these by the documentation, and where it is silent by the last column. Unit tests assert the documented column only.
+
+| Point | Documented | Choice where silent |
+|---|---|---|
+| A tap on the switch | the state changes (D5) | one write of the opposite value, when the finger is lifted |
+| A tap on the label of a toggle | nothing said | nothing happens |
+| A drag of the thumb | the bound value follows (D9) | linear in the distance along the track between the two extreme places of the thumb's center, limited to the range |
+| The beginning and the end of a drag | `onEditingChanged` once each (D10) | true before the first write, false after the last |
+| A drag with a step | the positions are the increments (D12) | the nearest one; the upper bound is not exceeded |
+| A touch on the track beside the thumb | nothing said | nothing happens |
+| A tap on a segment | its tag is written (D20) | one write, when the finger is lifted |
+| A tap on the selected segment | no change in UIKit | no write |
+| A segment without a tag of the right type | nothing said | no write |
+| The view after the write | updates as after any write ([ViewCore](ViewCore.md)) | |
+
+What would settle them on the oracle is a real touch from outside of the process, by XCUITest: taps on the switch, on the label, on each segment and on the track, and a drag in three parts,
+with the written values and the calls of `onEditingChanged` shown on screen.

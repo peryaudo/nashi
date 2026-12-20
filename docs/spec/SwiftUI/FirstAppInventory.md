@@ -84,6 +84,8 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/TextType`, `SwiftUI/Font`, `SwiftUI/StringInterpolation`, unlisted ([Text](Text.md), "Which area the entries are under") | `Text`; `Font`; `LocalizedStringKey.StringInterpolation`, `_FormatSpecifiable` |
 | `SwiftUI/Controls` | `CircularProgressViewStyle` |
 | `SwiftUI/<Type>`, one unlisted area per type ([Controls](Controls.md), "Which area the entries are under") | `Button`, `Image` with its `ResizingMode`, `ProgressView`, `ProgressViewStyle` |
+| `SwiftUI/FormControls` | `SegmentedPickerStyle` |
+| `SwiftUI/<Type>`, one unlisted area per type ([FormControls](FormControls.md), "Which area the entries are under") | `Picker`, `PickerStyle`, `Slider`, `Toggle` |
 | `SwiftUI/List` | `GroupedListStyle` |
 | `SwiftUI/ListType`, `SwiftUI/Section`, `SwiftUI/ListStyle`, unlisted ([List](List.md), "Which area the entries are under") | `List`; `Section`; `ListStyle` |
 | `SwiftUI/NavigationStack` | `NavigationStack`, `NavigationPath`, `NavigationLink`, the navigation view style, the toolbar types |
@@ -95,11 +97,10 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/Shapes` | `StrokeStyle`, `FillStyle`, `RoundedCornerStyle` |
 | `SwiftUI/<Type>`, one unlisted area per type ([Shapes](Shapes.md), "Which area the entries are under") | `Shape`, `InsettableShape`, `RoundedRectangle`, `Path` with its `Element`, `Animatable` |
 | `SwiftUI/Animation`, unlisted ([Appearance](Appearance.md), "Declarations") | `Animation`, `withAnimation(_:_:)`, `Transaction` |
-| `SwiftUI/SelectionControls` | `Picker` and its style, `Slider`, `Toggle` |
 | `SwiftUI/Previews` | `PreviewProvider`, the two `Preview` macros, `PreviewLayout`, `PreviewTrait`, `Preview.ViewTraits` |
 
-These five have no line in `BACKLOG.md` (`EnvironmentTypes`, `Color`,
-`Animation`, `SelectionControls`, `Previews`); the planner gives them one or merges them.
+These four have no line in `BACKLOG.md` (`EnvironmentTypes`, `Color`,
+`Animation`, `Previews`); the planner gives them one or merges them.
 
 ## How a reference of the report maps to a declaration
 

@@ -16839,6 +16839,159 @@
       "membersTranscribed": false
     },
     {
+      "name": "UISwitch",
+      "kind": "class",
+      "declaration": "@MainActor class UISwitch : UIControl",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiswitch",
+      "area": "UIKit/UISwitch",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISwitch.isOn",
+      "kind": "property",
+      "declaration": "var isOn: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiswitch/ison",
+      "area": "UIKit/UISwitch",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+    },
+    {
+      "name": "UISlider",
+      "kind": "class",
+      "declaration": "@MainActor class UISlider : UIControl",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uislider",
+      "area": "UIKit/UISlider",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISlider.value",
+      "kind": "property",
+      "declaration": "var value: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uislider/value",
+      "area": "UIKit/UISlider",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+    },
+    {
+      "name": "UISlider.minimumValue",
+      "kind": "property",
+      "declaration": "var minimumValue: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uislider/minimumvalue",
+      "area": "UIKit/UISlider",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+    },
+    {
+      "name": "UISlider.maximumValue",
+      "kind": "property",
+      "declaration": "var maximumValue: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uislider/maximumvalue",
+      "area": "UIKit/UISlider",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+    },
+    {
+      "name": "UISegmentedControl",
+      "kind": "class",
+      "declaration": "@MainActor class UISegmentedControl : UIControl",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol",
+      "area": "UIKit/UISegmentedControl",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISegmentedControl.selectedSegmentIndex",
+      "kind": "property",
+      "declaration": "var selectedSegmentIndex: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol/selectedsegmentindex",
+      "area": "UIKit/UISegmentedControl",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+    },
+    {
+      "name": "UISegmentedControl.numberOfSegments",
+      "kind": "property",
+      "declaration": "var numberOfSegments: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol/numberofsegments",
+      "area": "UIKit/UISegmentedControl",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+    },
+    {
+      "name": "UISegmentedControl.titleForSegment(at:)",
+      "kind": "method",
+      "declaration": "func titleForSegment(at segment: Int) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol/titleforsegment(at:)",
+      "area": "UIKit/UISegmentedControl",
+      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+    },
+    {
       "name": "UITextField",
       "kind": "class",
       "declaration": "@MainActor class UITextField : UIControl",
