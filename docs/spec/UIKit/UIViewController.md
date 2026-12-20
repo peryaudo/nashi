@@ -412,6 +412,10 @@ The window has an explicit frame and is shown with the container as its root; th
 - A13. The default value of `shouldAutomaticallyForwardAppearanceMethods` (D10 says true).
 - A14. Child's root view after the container's view is resized by its window: how often the layout callbacks come for each; the
   child's frame when nothing sets it. Use an explicit frame for the child and no autoresizing mask.
+- A15. Replace visible root A with B, then assign C once from A's `viewWillDisappear(_:)` or, in a separate probe, from A's
+  `viewDidDisappear(_:)` (`replace_root_from_will_disappear`, `replace_root_from_did_disappear`). Record all three controllers'
+  callback logs, the selected root on entry to and return from the nested assignment, and root identity and view attachment
+  after the outer assignment returns and after the run loop.
 
 ### Presentation styles
 
@@ -457,6 +461,9 @@ The presenting controller A is the root of a visible key window of the screen's 
 - P21. Whether `isBeingPresented` is true in B's `viewWillAppear(_:)`, `viewIsAppearing(_:)` and `viewDidAppear(_:)`, and what it reads in
   the completion; likewise `isBeingDismissed` while B disappears; and both for a child of B.
 - P22. Dismissing B and presenting it again: is the view loaded once, and is the log the same.
+- P23. Dismiss full-screen B from A, and request presentation of B again exactly once from the returning A's
+  `viewDidAppear(_:)` (`present_from_dismissal_callback`). Record the callback log, both completion callbacks and the presentation
+  references and B's `isBeingPresented` on return from the dismissal call and after the run loop.
 
 ### Sheets
 
@@ -556,11 +563,6 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
-- `dismiss(animated:completion:)` on a full-screen presenter whose `viewDidAppear` presents the just-dismissed controller again:
-  record the callbacks, references, completion and `isBeingPresented` before and after the run loop.
-- `UIWindow.rootViewController` changed from the old root's `viewWillDisappear` during a replacement, and from its
-  `viewDidDisappear` during the new root's appearance: record the nested assignment's root, all appearance callbacks, and the final
-  root and view attachment of each controller.
 - I8 measures an affine rotation and one anchor change. Other affine matrices, and restoring identity after the rotation, are
   unmeasured. The target retains insets for a nonidentity affine transform assigned after attachment and resumes recomputation
   on a return to identity.
