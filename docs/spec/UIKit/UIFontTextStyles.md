@@ -205,7 +205,7 @@ for other system sizes. This does not establish the optical-sizing rule.
 
 ## Probe coverage
 
-The public set records S1–S20. The system-font width comparisons in S7–S9
+The public set records S1–S21. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. Each of the seven first-app styles has independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
@@ -217,7 +217,8 @@ preferred-style metrics and nil-trait equivalence, named-font metrics,
 measurement and resizing, and single-line system-font text with other
 strings. Additional samples cover intermediate optical sizes, custom weights
 and resizing across the optical-size transition. Further samples exercise
-resize and descriptor-size boundaries and nonfinite system weights. Its full
+resize and descriptor-size boundaries and nonfinite system weights. Further
+samples cover descriptor trait conversion at other system-font sizes. Its full
 sources are under
 `conformance/holdout/`.
 
@@ -297,3 +298,28 @@ comparison tolerance has been changed.
   to that range before resolving the replacement face and metrics.
   The remaining exact optical-size rule is the same unresolved S16
   behavior for these nonfinite inputs once normalized.
+
+
+## Descriptor trait conversion across the font domains
+
+- S21. The original symbolic traits, optional descriptor result and returned
+  font's traits and seven metrics at size zero are observed for all thirteen
+  text styles and all nine named system weights. The ordinary system and
+  bold system factories are also covered. Each receiver is observed with
+  an independent request for `.traitBold`, `.traitItalic` and its original
+  traits with `.traitBold` removed. Headline and the bold system factory
+  have additional requests for an empty trait set, distinguishing removal
+  of the bold flag alone from replacement of all flags. The original,
+  descriptor and resulting trait raw values distinguish whether unrelated
+  trait flags are preserved; the explicit bold and italic flags identify
+  those variants directly.
+
+  S9 only establishes the bold descriptor behavior for body, headline and
+  title1. The remaining style and weight conversions are oracle questions.
+  In particular, the original bold flag may follow a weight threshold,
+  differ between factories or differ between styles. A requested trait
+  conversion may be unavailable, preserve the original weight or select
+  another weight. Comparing x-height at the original point size against
+  S16's public metrics can distinguish resulting weights where their
+  x-heights differ. The probes do not measure text widths, so a difference
+  in the selected replacement face cannot conceal these metric observations.
