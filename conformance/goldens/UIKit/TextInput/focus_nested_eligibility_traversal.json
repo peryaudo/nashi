@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TextInput/focus_nested_eligibility_traversal",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialOrder",
+      "kind": "value",
+      "value": ["candidate", "parent", "sibling", "parent", "sibling", "parent", "sibling", "parent", "sibling"]
+    },
+    {
+      "key": "initialFocus",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reacquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reordered",
+      "kind": "value",
+      "value": ["candidate", "sibling", "parent", "sibling", "parent", "sibling", "parent", "sibling", "parent"]
+    },
+    {
+      "key": "finalFocus",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30ce54b0b8c137ad329da2333d7efe3d3efe3753914ac4ed3cf9cad8b6c98f3d"
+}

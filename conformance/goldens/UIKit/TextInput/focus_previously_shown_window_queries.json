@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TextInput/focus_previously_shown_window_queries",
+  "records": [
+    {
+      "key": "shownAttached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inputAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inputReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "inputFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fieldAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fieldReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "delegateCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fieldFocused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9872dbe7ecb40d20839416e887a8fdab723470e3b483442683872fcbd424e093"
+}
