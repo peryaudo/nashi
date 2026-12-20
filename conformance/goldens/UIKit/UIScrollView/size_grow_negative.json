@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/size_grow_negative",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [-20.0, -30.0]
+    },
+    {
+      "key": "afterGrow",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84a547cae945f5838181ab29deef6a2d639117d0d9da911cedbc9afb7730385"
+}

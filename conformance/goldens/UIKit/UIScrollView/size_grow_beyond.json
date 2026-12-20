@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/size_grow_beyond",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [500.0, 700.0]
+    },
+    {
+      "key": "afterGrow",
+      "kind": "geometry",
+      "value": [300.0, 420.0]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "geometry",
+      "value": [300.0, 420.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bb99e3163e3d74b58c935e39fedd54254d9189d0d64393f3d6ec3a2306924b1"
+}

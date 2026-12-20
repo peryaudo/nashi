@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_visibility_nonzero_offset",
+  "records": [
+    {
+      "key": "detachedInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "detachedOffset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    },
+    {
+      "key": "enteredInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "enteredOffset",
+      "kind": "geometry",
+      "value": [20.0, -27.0]
+    },
+    {
+      "key": "entryLayoutInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "entryLayoutOffset",
+      "kind": "geometry",
+      "value": [20.0, -27.0]
+    },
+    {
+      "key": "hiddenInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "hiddenOffset",
+      "kind": "geometry",
+      "value": [20.0, -27.0]
+    },
+    {
+      "key": "hiddenLayoutInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "hiddenLayoutOffset",
+      "kind": "geometry",
+      "value": [20.0, -27.0]
+    },
+    {
+      "key": "shownInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shownOffset",
+      "kind": "geometry",
+      "value": [20.0, -27.0]
+    },
+    {
+      "key": "shownLayoutInset",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "shownLayoutOffset",
+      "kind": "geometry",
+      "value": [20.0, -27.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b84160ba48099454424551cf596c7202691af3a03a4389fca45b78bae71514ca"
+}
