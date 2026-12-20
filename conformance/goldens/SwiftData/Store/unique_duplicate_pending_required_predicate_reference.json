@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_required_predicate_reference",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedReference",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedIdentifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "heldReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ef6b2488da6246cd52acbf28c7009964bc59860429633ab90c314b9926b20a"
+}

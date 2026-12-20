@@ -1,2 +1,3 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
 SwiftData/Store/relationship_required_one_to_one_reassign_optional oracle: 3 runs did not agree
+SwiftData/Store/unique_duplicate_pending_required_sorted_after_failure oracle: 3 runs did not agree

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_optional_nil_predicate",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd20916323c4317a71907ed07b3d8e548077d9864c95cab076b5a7e8a5c565be"
+}
