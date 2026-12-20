@@ -455,15 +455,64 @@ open class CALayer: NSObject, NSSecureCoding {
                   size.width >= caps.origin.x + caps.size.width, size.height >= caps.origin.y + caps.size.height else {
                 nashiUnimplemented("CALayer.render(in:)")
             }
-            let sourceX = [0, caps.origin.x * scale, CGFloat(image.width) - caps.size.width * scale, CGFloat(image.width)]
-            let sourceY = [0, caps.origin.y * scale, CGFloat(image.height) - caps.size.height * scale, CGFloat(image.height)]
-            let destX = [0, caps.origin.x / size.width, 1 - caps.size.width / size.width, 1]
-            let destY = [0, caps.origin.y / size.height, 1 - caps.size.height / size.height, 1]
-            for row in 0..<3 {
-                for column in 0..<3 {
-                    let crop = CGRect(x: sourceX[column], y: sourceY[row], width: sourceX[column+1] - sourceX[column], height: sourceY[row+1] - sourceY[row])
-                    if let part = image.cropping(to: crop) {
+            let leadingX = caps.origin.x * scale, trailingX = caps.size.width * scale
+            let leadingY = caps.origin.y * scale, trailingY = caps.size.height * scale
+            let pixelWidth = CGFloat(image.width), pixelHeight = CGFloat(image.height)
+            // Reject overlapping, negative or fractional caps before cropping can
+            // standardize or widen them (UIImageView Q17, LayerContents U21).
+            guard [leadingX, trailingX, leadingY, trailingY].allSatisfy({
+                $0.isFinite && $0 >= 0 && $0 == $0.rounded()
+            }), leadingX + trailingX <= pixelWidth, leadingY + trailingY <= pixelHeight else {
+                nashiUnimplemented("CALayer.render(in:)")
+            }
+            var sourceX = [0, leadingX, pixelWidth - trailingX, pixelWidth]
+            var sourceY = [0, leadingY, pixelHeight - trailingY, pixelHeight]
+            let zeroX = sourceX[1] == sourceX[2], zeroY = sourceY[1] == sourceY[2]
+            // U21: a zero center selects a whole pixel centered on the boundary.
+            // The adjoining cap intervals each contribute half a pixel.
+            if zeroX {
+                guard leadingX > 0, trailingX > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+                sourceX[1] -= 0.5
+                sourceX[2] += 0.5
+            }
+            if zeroY {
+                guard leadingY > 0, trailingY > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+                sourceY[1] -= 0.5
+                sourceY[2] += 0.5
+            }
+            let left = sourceX[1] / scale, right = (pixelWidth - sourceX[2]) / scale
+            let top = sourceY[1] / scale, bottom = (pixelHeight - sourceY[2]) / scale
+            let destX = [0, left / size.width, 1 - right / size.width, 1]
+            let destY = [0, top / size.height, 1 - bottom / size.height, 1]
+            if zeroX || zeroY {
+                // Draw once so fractional boundaries have no independent slice
+                // coverage or overlap. Sampling uses the original neighboring pixels.
+                let transform = ctx.ctm
+                let deviceX = (transform.a * transform.a + transform.b * transform.b).squareRoot() / size.width
+                let deviceY = (transform.c * transform.c + transform.d * transform.d).squareRoot() / size.height
+                guard deviceX >= scale, deviceY >= scale,
+                      (size.width - left - right) * deviceX >= sourceX[2] - sourceX[1],
+                      (size.height - top - bottom) * deviceY >= sourceY[2] - sourceY[1] else {
+                    nashiUnimplemented("CALayer.render(in:)")
+                }
+                func map(_ coordinate: CGFloat, source: [CGFloat], destination: [CGFloat]) -> CGFloat {
+                    let index = coordinate < destination[1] ? 0 : coordinate < destination[2] ? 1 : 2
+                    let length = destination[index + 1] - destination[index]
+                    if length == 0 { return source[index + 1] }
+                    let fraction = (coordinate - destination[index]) / length
+                    return source[index] + fraction * (source[index + 1] - source[index])
+                }
+                ctx.drawLayerImage(image, in: unit) { u, v in
+                    CGPoint(x: map(u, source: sourceX, destination: destX),
+                            y: map(v, source: sourceY, destination: destY))
+                }
+            } else {
+                for row in 0..<3 {
+                    for column in 0..<3 {
                         let target = CGRect(x: destX[column], y: 1 - destY[row+1], width: destX[column+1] - destX[column], height: destY[row+1] - destY[row])
+                        if target.isEmpty { continue }
+                        let crop = CGRect(x: sourceX[column], y: sourceY[row], width: sourceX[column+1] - sourceX[column], height: sourceY[row+1] - sourceY[row])
+                        guard let part = image.cropping(to: crop) else { nashiUnimplemented("CALayer.render(in:)") }
                         ctx.drawLayerImage(part, in: target)
                     }
                 }

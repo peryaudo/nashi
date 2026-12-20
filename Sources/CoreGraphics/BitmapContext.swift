@@ -318,11 +318,13 @@ public final class CGContext: Hashable {
         drawImage(image, in: rect, byTiling: byTiling, allowScaling: false)
     }
 
-    package func drawLayerImage(_ image: CGImage, in rect: CGRect) {
-        drawImage(image, in: rect, byTiling: false, allowScaling: true)
+    package func drawLayerImage(_ image: CGImage, in rect: CGRect,
+                                sourceMap: ((CGFloat, CGFloat) -> CGPoint)? = nil) {
+        drawImage(image, in: rect, byTiling: false, allowScaling: true, sourceMap: sourceMap)
     }
 
-    private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, allowScaling: Bool) {
+    private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, allowScaling: Bool,
+                           sourceMap: ((CGFloat, CGFloat) -> CGPoint)? = nil) {
         guard validTransform, !rect.isNull, !rect.isInfinite,
               rect.origin.x.isFinite, rect.origin.y.isFinite,
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
@@ -538,7 +540,10 @@ public final class CGContext: Hashable {
                 let x = u*CGFloat(image.width)
                 let y = v*CGFloat(image.height)
                 let rgba: [CGFloat]
-                if reduceX || reduceY {
+                if let sourceMap {
+                    let source = sourceMap(u, v)
+                    rgba = filteredSample(source.x, source.y)
+                } else if reduceX || reduceY {
                     rgba = reducedSample(x, y)
                 } else if allowScaling && !unitMapping {
                     rgba = filteredSample(x, y)

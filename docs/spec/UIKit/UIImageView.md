@@ -477,7 +477,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-94/131 PASS, with 21 FAIL and 16 TRAP, as detailed in the known-gaps memo.
+94/132 PASS, with 22 FAIL and 16 TRAP, as detailed in the known-gaps memo.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment in both scale orders.
@@ -548,17 +548,35 @@ U33 and the center and placement observations in Q17.
   internal coefficient rounding is not established by the oracle. The target judges
   both impulse probes and the periodic reduction probe as passing.
 
-### Additional Q13 observations awaiting the oracle
+### Additional Q13 observations
 
-- `reduction_mixed_alpha` uses `shouldInterpolate` true for all cases. It scales a
-  32×16 opaque pattern to 13×29 and its transpose from 16×32 to 29×13. Red varies
-  on the shrinking axis, green crosses an edge on the growing axis, and blue varies
-  on both. The corresponding interior sample grids distinguish how the two filters
-  combine and whether transposing the source and destination changes the response.
-  Two more 32×16 bitmaps are reduced to 11×6 with a full middle row of RGBA samples:
-  one has a transparent-to-opaque orange edge, and the other has clear, translucent
-  red and opaque blue bands. The latter can distinguish clamping of filtered color
-  components to the filtered alpha near the translucent-to-opaque transition.
+- `reduction_mixed_alpha`: the two transposed 32×16/16×32 opaque inputs, scaled
+  to 13×29/29×13, have identical corresponding RGBA samples on the oracle.
+  The red values across each sampled row are 39, 57, 87, 43, 67, 85, 41, 75, 72,
+  41, 94; the five green rows are 0, 31, 224, 255, 255. Blue follows the combined
+  filtering. The target agrees on the growing-axis edge and transposition, but
+  predicts red 81 and 91 where the oracle records 85 and 94. The signed coefficient
+  quantization at this additional reduction ratio is unresolved; the black impulse
+  sweeps at 32:8 and 32:11 did not expose the negative lobes.
+  The two alpha cases, reduced to 11×6, agree within the sample tolerance. The
+  transparent-to-orange edge has oracle alpha 118 at column 4, and column 5 is
+  opaque with green 84. The colored-band transition records premultiplied red 22,
+  blue 212, and alpha 233 at column 6.
+
+### Target cap boundary handling
+
+Q17 observes cap placement and metadata for nonoverlapping integer source caps.
+LayerContents U21's `nine_parts_pixel_zero_boundary_default` and `_none` establish
+that a zero center on an interior pixel boundary spans one source pixel, half from
+both adjoining cap intervals. The target expands the zero source center by half
+of a pixel on either side, adjusts the corresponding destination caps, and maps
+all destination pixels in one draw to avoid seams at the fractional boundaries.
+For example, 16-pixel caps on a 32-pixel source have leading and trailing extents
+of 15.5 pixels each, with the middle stretched between them. A regression test
+checks the default interpolation trace and opaque coverage across the whole view.
+Overlapping, negative, or fractional source-pixel caps, zero centers at the
+outer source edge, and reduction of a band in a zero-center image are unsupported.
+The renderer traps instead of rounding or silently omitting a source interval.
 
 ### Not probed
 

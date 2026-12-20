@@ -479,6 +479,70 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testImageViewZeroCapCenterStretchesBoundaryPixel() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                var bytes: [UInt8] = []
+                for y in 0..<32 {
+                    for x in 0..<32 {
+                        bytes += [UInt8(x * 73 % 256), UInt8(y * 101 % 256), 64, 255]
+                    }
+                }
+                let image = CGImage(width: 32, height: 32, bitsPerComponent: 8, bitsPerPixel: 32,
+                                    bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    shouldInterpolate: true, intent: .defaultIntent)!
+                let caps = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
+                let view = UIImageView(frame: CGRect(x: 0, y: 0, width: 96, height: 80))
+                view.image = UIImage(cgImage: image).resizableImage(withCapInsets: caps)
+                let ctx = CGContext(data: nil, width: 96, height: 80, bitsPerComponent: 8,
+                                    bytesPerRow: 384, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                ctx.translateBy(x: 0, y: 80)
+                ctx.scaleBy(x: 1, y: -1)
+                view.layer.render(in: ctx)
+                let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                func expect(_ x: Int, _ y: Int, channel: Int, value: Int) {
+                    precondition(abs(Int(pixels[y * ctx.bytesPerRow + x * 4 + channel]) - value) <= 2)
+                }
+                // LayerContents U21's zero-boundary trace stretches the centered source pixel.
+                let horizontal = [(15, 71), (20, 76), (28, 81), (36, 90), (44, 108),
+                                  (52, 125), (60, 134), (68, 139), (80, 144)]
+                for (x, value) in horizontal { expect(x, 40, channel: 0, value: value) }
+                let vertical = [(15, 235), (20, 226), (28, 216), (39, 158),
+                                (40, 157), (48, 118), (56, 89), (64, 80)]
+                for (y, value) in vertical { expect(48, y, channel: 1, value: value) }
+                func expectOpaqueCoverage() {
+                    for y in 0..<80 {
+                        for x in 0..<96 { precondition(pixels[y * ctx.bytesPerRow + x * 4 + 3] == 255) }
+                    }
+                }
+                expectOpaqueCoverage()
+                ctx.clear(view.bounds)
+                view.image = UIImage(cgImage: image).resizableImage(withCapInsets:
+                    UIEdgeInsets(top: 8, left: 16, bottom: 8, right: 16))
+                view.layer.render(in: ctx)
+                for (x, value) in horizontal { expect(x, 40, channel: 0, value: value) }
+                expectOpaqueCoverage()
+                ctx.clear(view.bounds)
+                view.image = UIImage(cgImage: image).resizableImage(withCapInsets:
+                    UIEdgeInsets(top: 16, left: 8, bottom: 16, right: 8))
+                view.layer.render(in: ctx)
+                for (y, value) in vertical { expect(48, y, channel: 1, value: value) }
+                expectOpaqueCoverage()
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "zero-cap-center", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testTransparencyLayerSharesGraphicsStateStack() throws {
         let build = try ModuleBuild.made()
         let source = """

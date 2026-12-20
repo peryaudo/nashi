@@ -9,7 +9,7 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 
 The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
 warnings. With the refreshed probes and goldens, `make conform FILTER=UIKit/UIImageView`
-exited 2 and reported `94/131 PASS (21 FAIL, 16 TRAP)`.
+exited 2 and reported `94/132 PASS (22 FAIL, 16 TRAP)`.
 The following nonpassing probes are grouped
 by the actual target result, with oracle answers cited from the area memo.
 
@@ -98,6 +98,14 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
 - `defaults`: Q2 records the empty view and layer defaults, including priorities. The
   corrected recorder compiles its image type checks but the target lacks the layout priority
   type and `contentHuggingPriority(for:)` and `contentCompressionResistancePriority(for:)`.
+
+### Mixed scaling
+
+- `reduction_mixed_alpha`: Q13 records transposed mixed-scale grids with red bytes
+  85 and 94 at two positions where the target has 81 and 91, respectively. The
+  two alpha reduction rows agree within the sample tolerance. The signed filter
+  coefficient quantization at 32:13 remains unresolved by the earlier black
+  impulse sweeps; an impulse on a gray baseline can expose negative weights.
 
 The corrected `fractional_filtering` probe passed before the review fixes. The earlier clear
 pixels came from an image view whose convenience initializer did not publish the image to
