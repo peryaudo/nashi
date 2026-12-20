@@ -82,7 +82,8 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/Layout` | the stacks, `Spacer`, `Divider`, `ContentMode`, `SafeAreaRegions` |
 | `SwiftUI/Text` | `LocalizedStringKey`, `TextAlignment` |
 | `SwiftUI/TextType`, `SwiftUI/Font`, `SwiftUI/StringInterpolation`, unlisted ([Text](Text.md), "Which area the entries are under") | `Text`; `Font`; `LocalizedStringKey.StringInterpolation`, `_FormatSpecifiable` |
-| `SwiftUI/Controls` | `Button`, `Image`, `ProgressView` and its style |
+| `SwiftUI/Controls` | `CircularProgressViewStyle` |
+| `SwiftUI/<Type>`, one unlisted area per type ([Controls](Controls.md), "Which area the entries are under") | `Button`, `Image` with its `ResizingMode`, `ProgressView`, `ProgressViewStyle` |
 | `SwiftUI/List` | `List`, `Section`, `ListStyle`, `GroupedListStyle` |
 | `SwiftUI/NavigationStack` | `NavigationStack`, `NavigationPath`, `NavigationLink`, the navigation view style, the toolbar types |
 | `SwiftUI/Searchable` | `SearchFieldPlacement` |

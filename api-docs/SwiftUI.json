@@ -1074,7 +1074,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Button",
       "membersTranscribed": false
     },
@@ -1093,7 +1093,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Button"
     },
     {
@@ -1111,7 +1111,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/button/init(action:label:)",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Button_init_action_label"
     },
     {
@@ -1131,7 +1131,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/circularprogressviewstyle",
       "area": "SwiftUI/Controls",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_CircularProgressViewStyle",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "CircularProgressViewStyle:ProgressViewStyle",
@@ -1168,6 +1168,33 @@
       "url": "https://developer.apple.com/documentation/swiftui/circularprogressviewstyle/init()",
       "area": "SwiftUI/Controls",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_CircularProgressViewStyle_init"
+    },
+    {
+      "name": "CircularProgressViewStyle.init(tint:)",
+      "kind": "init",
+      "declaration": "nonisolated init(tint: Color)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/circularprogressviewstyle/init(tint:)",
+      "area": "SwiftUI/Controls",
+      "compileProbe": "SwiftUI/Controls/compile_circular_style_members"
     },
     {
       "name": "Color",
@@ -4249,7 +4276,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Image",
       "membersTranscribed": false
     },
@@ -4268,7 +4295,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image"
     },
     {
@@ -4286,7 +4313,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image"
     },
     {
@@ -4304,7 +4331,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image"
     },
     {
@@ -4322,7 +4349,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image"
     },
     {
@@ -4339,7 +4366,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/init(uiimage:)",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Image_init_uiImage"
     },
     {
@@ -4357,7 +4384,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizable(capinsets:resizingmode:)",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_resizable"
     },
     {
@@ -4375,7 +4402,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizingmode",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Image_ResizingMode",
       "membersTranscribed": true
     },
@@ -4394,7 +4421,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizingmode",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image_ResizingMode"
     },
     {
@@ -4412,7 +4439,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizingmode",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image_ResizingMode"
     },
     {
@@ -4430,7 +4457,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizingmode",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image_ResizingMode"
     },
     {
@@ -4448,7 +4475,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizingmode",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Image_ResizingMode"
     },
     {
@@ -4466,7 +4493,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizingmode/stretch",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Image_ResizingMode"
     },
     {
@@ -4484,7 +4511,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/image/resizingmode/tile",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Image_ResizingMode"
     },
     {
@@ -5922,7 +5949,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/progressview",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/ProgressView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_ProgressView",
       "membersTranscribed": false
     },
@@ -5941,7 +5968,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/progressview",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/ProgressView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_ProgressView"
     },
     {
@@ -5960,7 +5987,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/progressview/init()",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/ProgressView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_ProgressView_init"
     },
     {
@@ -5978,9 +6005,28 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/progressviewstyle",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/ProgressViewStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_ProgressViewStyle",
       "membersTranscribed": false
+    },
+    {
+      "name": "ProgressViewStyle.circular",
+      "kind": "property",
+      "declaration": "@export(implementation) nonisolated static var circular: CircularProgressViewStyle { get }",
+      "where": "Self == CircularProgressViewStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/progressviewstyle/circular",
+      "area": "SwiftUI/ProgressViewStyle",
+      "compileProbe": "SwiftUI/Controls/compile_circular_style_members"
     },
     {
       "name": "Rectangle",
@@ -10265,7 +10311,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Button",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Button_body",
       "note": "The member has no page under Button; the page is that of the View requirement. Availability is that of the entry Button:View."
     },
@@ -10669,7 +10715,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/Image",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Image_equal",
       "note": "The member has no page under Image; the page is that of the Equatable requirement. Availability is that of the entry Image:Equatable."
     },
@@ -10908,7 +10954,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Controls",
+      "area": "SwiftUI/ProgressView",
       "compileProbe": "SwiftUI/WitnessInventory/compile_ProgressView_body",
       "note": "The member has no page under ProgressView; the page is that of the View requirement. Availability is that of the entry ProgressView:View."
     },

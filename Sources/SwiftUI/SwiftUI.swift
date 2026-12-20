@@ -127,6 +127,7 @@ public nonisolated struct Button<Label>: View where Label : View {
 
 public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
     public nonisolated init() { nashiUnimplemented("CircularProgressViewStyle.init()") }
+    public nonisolated init(tint: Color) { nashiUnimplemented("CircularProgressViewStyle.init(tint:)") }
 }
 
 @frozen public nonisolated struct Color: CustomStringConvertible, Equatable, Hashable, ShapeStyle, Sendable {
@@ -603,6 +604,10 @@ public nonisolated struct ProgressView<Label, CurrentValueLabel>: View where Lab
 }
 
 @MainActor @preconcurrency public protocol ProgressViewStyle {}
+
+extension ProgressViewStyle where Self == CircularProgressViewStyle {
+    public nonisolated static var circular: CircularProgressViewStyle { nashiUnimplemented("ProgressViewStyle.circular") }
+}
 
 @frozen public nonisolated struct Rectangle: BitwiseCopyable, InsettableShape, Sendable {
     public init() {  }
