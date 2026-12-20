@@ -48,24 +48,30 @@ open class UIScrollView: UIView {
             let alignedOffset = CGPoint(x: aligned(newValue.x), y: aligned(newValue.y))
             guard alignedOffset != contentOffset else { return }
             bounds.origin = alignedOffset
-            if indicatorViews.isEmpty {
-                indicatorViews = [ScrollIndicatorView(frame: .zero), ScrollIndicatorView(frame: .zero)]
-                for indicator in indicatorViews { addSubview(indicator) }
-            }
+            ensureIndicatorViews()
         }
     }
     private var indicatorViews: [ScrollIndicatorView] = []
+    internal private(set) var indicatorTopPadding: CGFloat = 0
     internal private(set) var indicatorBottomPadding: CGFloat = 0
 
+    private func ensureIndicatorViews() {
+        guard indicatorViews.isEmpty else { return }
+        indicatorViews = [ScrollIndicatorView(frame: .zero), ScrollIndicatorView(frame: .zero)]
+        for indicator in indicatorViews { addSubview(indicator) }
+    }
+
     internal override func establishInsets(for rect: CGRect, in region: CGRect, excluded: UIEdgeInsets,
-                                           indicatorBottomExclusion: CGFloat) -> Bool {
+                                           indicatorTopExclusion: CGFloat, indicatorBottomExclusion: CGFloat) -> Bool {
         let safeAreaChanged = super.establishInsets(for: rect, in: region, excluded: excluded,
-                                                    indicatorBottomExclusion: indicatorBottomExclusion)
-        let oldPadding = indicatorBottomPadding
-        // S23: the lower indicator exclusion is independent of the content safe area.
+            indicatorTopExclusion: indicatorTopExclusion, indicatorBottomExclusion: indicatorBottomExclusion)
+        let oldTopPadding = indicatorTopPadding
+        let oldBottomPadding = indicatorBottomPadding
+        // S23: the indicator exclusion is independent of the content safe area.
+        indicatorTopPadding = min(indicatorTopExclusion, max(0, region.minY + indicatorTopExclusion - rect.minY))
         indicatorBottomPadding = min(indicatorBottomExclusion,
                                      max(0, rect.maxY - region.maxY + indicatorBottomExclusion))
-        return safeAreaChanged || oldPadding != indicatorBottomPadding
+        return safeAreaChanged || oldTopPadding != indicatorTopPadding || oldBottomPadding != indicatorBottomPadding
     }
 
     internal override func screenGeometryDidChange(viewportSizeChanged: Bool) {
@@ -135,12 +141,17 @@ open class UIScrollView: UIView {
     open override func layoutSubviews() {
         super.layoutSubviews()
         retainSafeAreaInsets()
-        let offset = constrainedOffset(contentOffset)
-        if offset != contentOffset { layer.bounds.origin = offset }
-        layoutIndicators()
+        let requested = contentOffset
+        let offset = constrainedOffset(requested)
+        if offset != requested { layer.bounds.origin = offset }
+        if (indicatorTopPadding > 0 || indicatorBottomPadding > 0)
+            && (contentSize.width > bounds.width || contentSize.height > bounds.height) {
+            ensureIndicatorViews()
+        }
+        layoutIndicators(requestedOffset: requested)
     }
 
-    private func layoutIndicators() {
+    private func layoutIndicators(requestedOffset: CGPoint) {
         guard indicatorViews.count == 2 else { return }
         let inset = adjustedContentInset
         let width = bounds.width
@@ -150,7 +161,6 @@ open class UIScrollView: UIView {
               inset.top.isFinite, inset.left.isFinite, inset.bottom.isFinite, inset.right.isFinite else { return }
 
         let scale = UIScreen.main.scale
-        let safe = safeAreaInsets
         let bottomPadding = indicatorBottomPadding
         func align(_ value: CGFloat) -> CGFloat {
             (value * scale).rounded() / scale
@@ -159,7 +169,7 @@ open class UIScrollView: UIView {
         // its safe-area padding does not already provide it.
         func thumb(viewport: CGFloat, extent: CGFloat, leading: CGFloat, trailing: CGFloat,
                    offset: CGFloat, leadingPadding: CGFloat, trailingPadding: CGFloat,
-                   vertical: Bool) -> (CGFloat, CGFloat) {
+                   vertical: Bool, beyondEnd: Bool) -> (CGFloat, CGFloat) {
             let total = extent + leading + trailing
             let trackStart = 3 + leadingPadding
             let trackEnd = 3 + trailingPadding
@@ -174,18 +184,21 @@ open class UIScrollView: UIView {
             }
             let length = distance == 0 ? track : max(36, align(track * (viewport / total)))
             let progress = distance > 0 ? min(1, max(0, (offset + leading) / distance)) : 0
+            let endClearance = trailingPadding >= 3 && !beyondEnd ? 0 : 3 + 2 / scale
             let position = distance == 0 ? trackStart :
-                min(trackStart + (track - length) * progress, leadingPadding + track - length - 2 / scale)
+                min(trackStart + (track - length) * progress, trackStart + track - length - endClearance)
             return (align(offset + position), length)
         }
 
         let offset = contentOffset
         let (y, verticalLength) = thumb(viewport: height, extent: contentSize.height,
             leading: inset.top, trailing: inset.bottom, offset: offset.y,
-            leadingPadding: safe.top, trailingPadding: bottomPadding, vertical: true)
+            leadingPadding: indicatorTopPadding, trailingPadding: bottomPadding, vertical: true,
+            beyondEnd: requestedOffset.y > offset.y)
         let (x, horizontalLength) = thumb(viewport: width, extent: contentSize.width,
             leading: inset.left, trailing: inset.right, offset: offset.x,
-            leadingPadding: bottomPadding, trailingPadding: bottomPadding, vertical: false)
+            leadingPadding: bottomPadding, trailingPadding: bottomPadding, vertical: false,
+            beyondEnd: requestedOffset.x > offset.x)
         indicatorViews[0].frame = CGRect(x: offset.x + width - 6, y: y, width: 3, height: verticalLength)
         indicatorViews[1].frame = CGRect(x: x, y: offset.y + height - 6, width: horizontalLength, height: 3)
         for indicator in indicatorViews { indicator.updateThumb() }

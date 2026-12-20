@@ -32,6 +32,16 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private weak var attachedWindow: UIWindow?
     private var hasAttachedWindow = false
     private var establishedSafeAreaInsets: UIEdgeInsets = .zero
+    private struct ScrollInsetGeometry: Equatable {
+        var scroll: ObjectIdentifier
+        var rect: CGRect
+        var viewport: CGSize
+        var safe: UIEdgeInsets
+        var adjusted: UIEdgeInsets
+        var consumed: UIEdgeInsets
+        var indicatorTop: CGFloat
+    }
+    private var establishedScrollInsetGeometry: ScrollInsetGeometry?
     private static var animationsEnabled = true
     // The layer owner is weak and has cleared when the parent begins teardown.
     private var releasingSuperview: Unmanaged<UIView>?
@@ -166,6 +176,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private func updateWindow(_ newWindow: UIWindow?) {
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
+        establishedScrollInsetGeometry = nil
         for child in layerSubviews { child.updateWindow(newWindow) }
     }
     open var tag: Int = 0
@@ -198,34 +209,49 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         return nil
     }
+    private func retainScrollContentInsets(in scroll: UIScrollView) -> Bool {
+        let geometry = ScrollInsetGeometry(scroll: ObjectIdentifier(scroll),
+            rect: convert(bounds, to: scroll), viewport: scroll.bounds.size,
+            safe: scroll.safeAreaInsets, adjusted: scroll.adjustedContentInset,
+            consumed: scroll.safeAreaContentInset, indicatorTop: scroll.indicatorTopPadding)
+        // Growing the content alone does not invalidate an established descendant
+        // exclusion region when the viewport and its adjustment remain the same.
+        guard geometry != establishedScrollInsetGeometry else { return false }
+        let inset = geometry.adjusted
+        let viewport = geometry.viewport
+        let content = scroll.contentSize
+        guard content.width.isFinite, content.height.isFinite,
+              viewport.width.isFinite, viewport.height.isFinite,
+              inset.top.isFinite, inset.left.isFinite, inset.bottom.isFinite, inset.right.isFinite else { return false }
+
+        let fitsWidth = content.width <= viewport.width - inset.left - inset.right
+        let fitsHeight = content.height <= viewport.height - inset.top - inset.bottom
+        let region = CGRect(x: fitsWidth ? -inset.left : 0, y: fitsHeight ? -inset.top : 0,
+                            width: fitsWidth ? viewport.width : content.width,
+                            height: fitsHeight ? viewport.height : content.height)
+        let safe = geometry.safe
+        let consumed = geometry.consumed
+        let excluded = UIEdgeInsets(top: max(0, safe.top - consumed.top),
+                                    left: max(0, safe.left - consumed.left),
+                                    bottom: max(0, safe.bottom - consumed.bottom),
+                                    right: max(0, safe.right - consumed.right))
+        establishedScrollInsetGeometry = geometry
+        return establishInsets(for: geometry.rect, in: region, excluded: excluded,
+                               indicatorTopExclusion: geometry.indicatorTop, indicatorBottomExclusion: 0)
+    }
+
     internal func retainSafeAreaInsets(viewportSizeChanged: Bool = false) {
         var changed = false
         if let host = (self as? UIWindow) ?? window, host.hasEstablishedSafeArea {
             if let scroll = enclosingScrollView {
-                let adjusted = scroll.adjustedContentInset
-                let safe = scroll.safeAreaInsets
-                // A scroll view's children use its content coordinates and
-                // the safe-area contribution its adjusted inset has not consumed.
-                let width = max(scroll.contentSize.width, scroll.bounds.width - adjusted.left - adjusted.right)
-                let height = max(scroll.contentSize.height, scroll.bounds.height - adjusted.top - adjusted.bottom)
-                if width.isFinite, height.isFinite {
-                    func remaining(_ excluded: CGFloat, _ inset: CGFloat) -> CGFloat {
-                        max(0, excluded - max(0, inset))
-                    }
-                    let consumed = scroll.safeAreaContentInset
-                    let excluded = UIEdgeInsets(
-                        top: remaining(safe.top, consumed.top), left: remaining(safe.left, consumed.left),
-                        bottom: remaining(safe.bottom, consumed.bottom), right: remaining(safe.right, consumed.right))
-                    let region = CGRect(x: 0, y: 0, width: width, height: height)
-                    changed = establishInsets(for: convert(bounds, to: scroll), in: region, excluded: excluded,
-                        indicatorBottomExclusion: remaining(scroll.indicatorBottomPadding, consumed.bottom))
-                }
+                changed = retainScrollContentInsets(in: scroll)
             } else {
                 // The pinned screen's inset, limited by the host's excluded regions.
                 let screenFrame = host.screen.bounds
                 let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
                 changed = establishInsets(for: rect, in: screenFrame,
-                    excluded: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0), indicatorBottomExclusion: 62)
+                    excluded: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0),
+                    indicatorTopExclusion: 62, indicatorBottomExclusion: 62)
             }
         }
         if changed || viewportSizeChanged {
@@ -234,7 +260,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     internal func establishInsets(for rect: CGRect, in region: CGRect, excluded: UIEdgeInsets,
-                                  indicatorBottomExclusion: CGFloat) -> Bool {
+                                  indicatorTopExclusion: CGFloat, indicatorBottomExclusion: CGFloat) -> Bool {
         let previous = establishedSafeAreaInsets
         establishedSafeAreaInsets = UIEdgeInsets(
             top: min(excluded.top, max(0, region.minY + excluded.top - rect.minY)),

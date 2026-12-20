@@ -485,32 +485,48 @@ remain separate.
   The implementation calculates this portion separately and uses the
   same calculation for the outer adjusted inset and its descendants.
 
-## Fitting nested content, frame changes and indicators awaiting oracle answers
+## Fitting nested content, frame changes and indicators
 
-- D15 and S18–S19: The eight `safe_area_nested_growth_*` probes cross an
-  unset content size and a nonzero fitting content size with automatic
-  and never adjustment, each with zero or explicit outer content insets
-  of top 10 and bottom 20. Plain children at the viewport's top, bottom,
-  and 30 points above its bottom distinguish the viewport region from
-  one reduced by the explicit insets. A nested scroll view at the origin
-  has overflowing content. Each probe records the children's safe-area
-  insets, inner adjusted insets, offset, and callback log, at entry and
-  after layout, then immediately and after layout when outer content
-  grows 600 points taller than the viewport. Outer adjusted insets and
-  offset are recorded with each state. These observations test whether
-  the available viewport determines the descendant exclusion region
-  while content fits or is unset.
+- D15 and S18–S19: The eight `safe_area_nested_growth_*` probes record
+  children of an outer scroll view whose content is unset or fits the
+  viewport. With zero explicit insets the top, bottom, and near-bottom
+  children have safe-area insets of 62, 34, and 4 respectively on the
+  corresponding edges. With explicit top 10 and bottom 20 insets they
+  have 52, 34, and 14. The model uses a viewport-sized region beginning
+  at the negative leading adjusted inset when content fits. When the
+  content grows under never adjustment, the established child insets
+  remain unchanged even after layout. Under automatic adjustment the
+  growing content consumes the safe-area contribution, and layout
+  updates the child insets to zero, translating the nested scroll
+  offset to zero and delivering one adjusted-inset callback.
 - `safe_area_nested_child_frame_automatic` and
-  `safe_area_nested_child_frame_never` move the plain and nested scroll
-  children from the top to the interior and the content end, then back
-  to the top. They record immediately and after layout, distinguishing
-  child geometry refresh from a layout-time refresh.
-- S23: `snapshot_nested_indicator_automatic_start`,
-  `snapshot_nested_indicator_automatic_end`,
-  `snapshot_nested_indicator_never_start` and
-  `snapshot_nested_indicator_never_end` place a nested scroll view at
-  the start or end of tall outer content in a shown window, scroll
-  the outer view to that boundary, and change the inner offset. Their
-  snapshots record both hierarchies and indicator frames, with inner
-  safe and adjusted insets and the outer offset. The comparison tests
-  how consumed safe-area contributions affect nested indicator padding.
+  `safe_area_nested_child_frame_never` show immediate child geometry
+  refresh. Under never adjustment the top inset changes from 62 to zero
+  in the interior, the bottom becomes 34 at the content end, and the
+  top returns to 62 at the origin. Under automatic adjustment the
+  child insets remain zero.
+- S23: `snapshot_nested_indicator_automatic_start` and
+  `snapshot_nested_indicator_never_start` show the inner indicator's
+  top exclusion of 62 in both adjustment modes, independent of the
+  consumed safe-area contribution. The never-start snapshot also
+  has outer indicators despite an unchanged zero offset. The two
+  `snapshot_nested_indicator_*_end` snapshots show no inner lower
+  indicator clearance and the horizontal thumb length is 263 1/3.
+  The structural model propagates the top indicator exclusion through
+  content coordinates and establishes indicators during layout of an
+  overflowing viewport with indicator clearance. The two end snapshots
+  also show the outer vertical thumb reaching its padded track end when
+  the offset is assigned at the content boundary. In contrast,
+  `snapshot_indicator_safe_area_full_never` requests an offset beyond
+  the boundary and records a thumb ending 3 2/3 points before that
+  track end. The model distinguishes a requested offset beyond the
+  boundary from one already at it during layout.
+
+## Not probed
+
+- The matched geometry comparison of an exact end offset and an
+  out-of-range offset followed by two successive layouts remains open.
+  Use a full-screen scroll view under never adjustment, content size
+  600 by 900, and vertical offsets 26 and 35. Record both indicator
+  frames and the bounds origin after each layout. The present model
+  uses the requested offset during layout to decide trailing clearance.
