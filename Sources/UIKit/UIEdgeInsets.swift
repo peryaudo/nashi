@@ -5,18 +5,14 @@ import Foundation
 import CoreGraphics
 internal import NashiRuntime
 
-@frozen public struct UIEdgeInsets: Equatable, Codable, Sendable, BitwiseCopyable {
-    public var top: CGFloat
-    public var left: CGFloat
-    public var bottom: CGFloat
-    public var right: CGFloat
+import NashiUIKitTypes
+
+public typealias UIEdgeInsets = NashiUIKitTypes.UIEdgeInsets
+
+extension UIEdgeInsets: @retroactive Equatable, @retroactive Codable {
     public static let zero = UIEdgeInsets()
-    public init() { self.init(top: 0, left: 0, bottom: 0, right: 0) }
-    public init(top: CGFloat, left: CGFloat, bottom: CGFloat, right: CGFloat) {
-        self.top = top
-        self.left = left
-        self.bottom = bottom
-        self.right = right
+    public static func == (lhs: UIEdgeInsets, rhs: UIEdgeInsets) -> Bool {
+        lhs.top == rhs.top && lhs.left == rhs.left && lhs.bottom == rhs.bottom && lhs.right == rhs.right
     }
     public init(from decoder: any Decoder) throws {
         var container = try decoder.unkeyedContainer()

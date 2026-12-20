@@ -250,35 +250,25 @@ remain separate.
 - S2: The five raw-value probes record sequential values starting at zero in their listed case order, and preserve unknown integer raw values. The rates are 0.998 and 0.99.
 - S3–S5: `offset_bounds`, `bounds_origin`, `bounds_whole`, `layer_bounds` and `offset_conversion` establish the shared bounds origin and unchanged child frame.
 - S6–S9: The offset property and method probes retain out-of-range offsets, even with bouncing disabled. `offset_precision` records 10.1 as 10 and 1/3 unchanged, consistent with alignment to the pinned screen scale. `size_shrink` and `size_shrink_layout` clamp to the smaller content extent and then zero on frame growth. `frame_resize` and `bounds_resize` preserve an in-range offset.
-- S10–S13: `animated_immediate_detached` records the final offset immediately. `animated_immediate_window` records the initial offset. The end-state probes record the requested offset, including beyond the content, and the last requested offset wins.
+- S10–S13: `animated_immediate_detached` records the final offset immediately. `animated_immediate_window` records the initial offset. The end-state probes record the requested offset, including beyond the content. `animated_interrupt_method` and `animated_replace` hold the later request. `animated_interrupt_property` records (40, 202) after an assignment of (40, 60) while the earlier animation is in flight. The target completes the earlier change before the assignment, and therefore holds (40, 60).
 - S14–S15: `inset_offset_empty` moves an empty view to the negative leading insets. `inset_offset_zero` and `inset_offset_nonzero` preserve the offset with content present. Both detached adjustment probes return the assigned insets.
 - S16–S17: The window adjustment probes record top 62 and bottom 34 for the full pinned screen, and zero inside the safe area. Automatic and scrollable axes add vertical safe area when content height exceeds bounds height, including by one point, or vertical bouncing is forced. Always adds the entire safe area.
 - S18–S19: `adjusted_entry_offset` moves to negative top on entry and zero on switching to never, then stays zero on switching back. `adjusted_callback_entry` records the adjusted inset and moved offset inside the callback. `adjusted_callback` records one callback per changed inset and none on identical values or behavior-only changes without safe area.
 - S20: `layout_changes` records layout for changed offset or bounds origin, but none for identical offset, size or inset changes in that setup.
 - S21–S22: `size_precision` and `size_storage` preserve size values. `edge_insets_coding` confirms the unkeyed representation. `edge_insets_equality` records field equality and `edge_insets_description` the imported struct spelling.
-- S23: The snapshots show unmodified child frames. The offset snapshots include two transparent indicator subtrees, absent in the zero, inset and small-content snapshots.
+- S23: The snapshots show unmodified child frames. The offset snapshots include two transparent indicator subtrees, absent in the zero, inset and small-content snapshots without offset changes. The additional results are below.
 - S24: `size_nan`, `size_infinity`, `inset_nan` and `inset_infinity` retain the assigned nonfinite values. Nonfinite offsets terminate the process as described above.
 
 ## Not probed
 
-- Size and frame changes with existing negative or beyond-end offsets, where the content grows rather than shrinks.
-- Changes to adjusted insets with an existing nonzero offset on window entry or subsequent window visibility changes.
+- Size and frame changes with existing negative (-20, -30) or beyond-end (500, 700) offsets, where content grows from (300, 400) to (400, 500) rather than shrinking. Record the offset before and after the change and after layout.
+- Changes to adjusted insets with an existing offset of (20, 35) on window entry or subsequent hide/show. Record adjusted insets and offset before entry, after layout and after each visibility change.
 
-## Follow-up observations requested
+## Follow-up oracle answers
 
-- S23: `snapshot_indicator_*` varies the viewport and content dimensions, overflow axes,
-  content insets, and offsets at and outside both ends. These snapshots record the complete
-  structure using the same API as the original snapshots. The general layout rule awaits
-  these oracle answers.
-- S7: `offset_half_pixel_property`, `offset_half_pixel_method` and `offset_half_pixel_bounds`
-  record input, resulting offset and bounds origin as bits, for positive and negative
-  positions just below, at and just above half-pixel boundaries at the screen's scale.
-  They distinguish rounding direction, ties and whether the three setters share the rule.
-- S22: The oracle golden for `edge_insets_description` records both `UIEdgeInsets(top: 10.0,
-  left: 20.0, bottom: 30.0, right: 40.0)` and the reflective spelling with `__C.` prefixed.
-  Reflection is part of this probe's explicitly observed public behavior. The exception for
-  differing Objective-C class names does not apply to this value type. The original probe
-  retains both strings and requires the oracle spelling on the target.
-- Geometry records use scalar component arrays in the same order as the original ProbeKit
-  conversions, retaining `.geometry` comparison and every recorded key. This applies to
-  the public and holdout probes that formerly handed the recorder a geometry value directly.
+- S7: `offset_half_pixel_property` and `offset_half_pixel_method` record nearest-pixel alignment with ties toward positive infinity and a positive zero for negative offsets near zero. The negative one-third and two-thirds outputs differ by one ULP from the corresponding negated positive outputs. Aligning the fractional part above the integral floor and adding that floor reproduces these bits. `offset_half_pixel_bounds` preserves the input bits directly.
+- S22: `edge_insets_description` records both `UIEdgeInsets(top: 10.0, left: 20.0, bottom: 30.0, right: 40.0)` and its reflective spelling prefixed by `__C.`. The target uses a C struct in a separate Clang module, staged with the foundational headers and exposed through UIKit. This matches the value type's imported identity as well as its fields.
+- S23: `snapshot_indicator_before_start`, `snapshot_indicator_beyond_end` and `snapshot_indicator_small_with_offset` show that layout clamps the bounds origin after a programmatic offset outside the content; the offset property probes read the unclamped value before layout. The two single-axis snapshots still have both transparent indicator views. Their cross-axis thickness is 3 and their trailing edge lies 3 points from the viewport edge. The interior colored view has alpha 0.35 and corner radius 1.5.
+- The indicator geometry in `snapshot_indicator_wide_viewport`, `snapshot_indicator_tall_viewport` and `snapshot_indicator_inset_only_overflow` is consistent with a track of viewport minus 6 vertically or minus 9 horizontally, with a thumb length proportional to the viewport divided by total content extent including insets, at least 36 for overflow. The asymmetric inset, near-end, at-end, nested and large-ratio snapshots constrain position along that track and the trailing clearance. The model uses a leading distance of 3, progress along the scrollable extent, and an upper position limit of track minus thumb length minus two screen pixels.
+- `snapshot_indicator_small_with_offset` records thumb lengths of content extent minus 6 and trailing alignment when the content fits but an offset beyond its end was requested. Subsequent layout after another setNeedsLayout without a new offset, negative insets that make the total content extent nonpositive, and viewports of 10 by 12 are not probed. Record the indicator subtrees and bounds after layout in each case.
+- The geometry records now use scalar arrays. This retains their recorded fields and geometry comparison while permitting the recorder to accept the target's values.

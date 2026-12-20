@@ -4,6 +4,7 @@
 // docs/known-gaps/UIKit/UIScrollView.md.
 import Foundation
 import CoreGraphics
+import NashiUIKitTypes
 internal import NashiRuntime
 
 @MainActor
@@ -50,13 +51,22 @@ open class UIScrollView: UIView {
             precondition(newValue.x.isFinite && newValue.y.isFinite)
             let scale = UIScreen.main.scale
             func aligned(_ value: CGFloat) -> CGFloat {
-                let pixels = value * scale
-                return pixels.isFinite ? pixels.rounded() / scale : value
+                let integral = value.rounded(.down)
+                let pixels = (value - integral) * scale
+                return integral + (pixels + 0.5).rounded(.down) / scale
             }
-            bounds.origin = CGPoint(x: aligned(newValue.x), y: aligned(newValue.y))
+            let alignedOffset = CGPoint(x: aligned(newValue.x), y: aligned(newValue.y))
+            guard alignedOffset != contentOffset else { return }
+            bounds.origin = alignedOffset
+            if indicatorViews.isEmpty {
+                indicatorViews = [ScrollIndicatorView(frame: .zero), ScrollIndicatorView(frame: .zero)]
+                for indicator in indicatorViews { addSubview(indicator) }
+            }
         }
     }
-    private func constrainOffset() {
+    private var indicatorViews: [ScrollIndicatorView] = []
+
+    private func constrainOffset(duringLayout: Bool = false) {
         let inset = adjustedContentInset
         var offset = contentOffset
         if contentSize.width.isFinite && inset.left.isFinite && inset.right.isFinite {
@@ -65,7 +75,10 @@ open class UIScrollView: UIView {
         if contentSize.height.isFinite && inset.top.isFinite && inset.bottom.isFinite {
             offset.y = min(max(offset.y, -inset.top), max(-inset.top, contentSize.height - bounds.height + inset.bottom))
         }
-        if offset != contentOffset { contentOffset = offset }
+        if offset != contentOffset {
+            if duringLayout { layer.bounds.origin = offset }
+            else { contentOffset = offset }
+        }
     }
     open func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
         self.contentOffset = contentOffset
@@ -108,7 +121,55 @@ open class UIScrollView: UIView {
         let visible = window?.isHidden == false
         updateAdjustedInset(followLeadingEdge: visible && !hasEnteredVisibleWindow)
         hasEnteredVisibleWindow = visible
+        let requestedOffset = contentOffset
+        constrainOffset(duringLayout: true)
+        layoutIndicators(requestedOffset: requestedOffset)
     }
+
+    private func layoutIndicators(requestedOffset: CGPoint) {
+        guard indicatorViews.count == 2 else { return }
+        let inset = adjustedContentInset
+        let width = bounds.width
+        let height = bounds.height
+        guard width.isFinite, height.isFinite,
+              contentSize.width.isFinite, contentSize.height.isFinite,
+              inset.top.isFinite, inset.left.isFinite, inset.bottom.isFinite, inset.right.isFinite else { return }
+
+        let scale = UIScreen.main.scale
+        func align(_ value: CGFloat) -> CGFloat {
+            (value * scale).rounded() / scale
+        }
+        // S23: each axis has its own track, with the horizontal track
+        // stopping short of the vertical indicator.
+        func thumb(viewport: CGFloat, extent: CGFloat, leading: CGFloat, trailing: CGFloat,
+                   offset: CGFloat, requested: CGFloat, vertical: Bool) -> (CGFloat, CGFloat) {
+            let total = extent + leading + trailing
+            let track = max(0, viewport - (vertical ? 6 : 9))
+            let distance = max(0, total - viewport)
+            if total < viewport {
+                let length = max(0, min(track, total - 6))
+                let position = requested > -leading ? viewport - 3 - length : 3
+                return (align(offset + position), align(length))
+            }
+            let length = distance == 0 ? track : max(36, align(track * (viewport / total)))
+            let progress = distance > 0 ? min(1, max(0, (offset + leading) / distance)) : 0
+            let position = distance == 0 ? 3 :
+                min(3 + (track - length) * progress, track - length - 2 / scale)
+            return (align(offset + position), length)
+        }
+
+        let offset = contentOffset
+        let (y, verticalLength) = thumb(viewport: height, extent: contentSize.height,
+            leading: inset.top, trailing: inset.bottom, offset: offset.y,
+            requested: requestedOffset.y, vertical: true)
+        let (x, horizontalLength) = thumb(viewport: width, extent: contentSize.width,
+            leading: inset.left, trailing: inset.right, offset: offset.x,
+            requested: requestedOffset.x, vertical: false)
+        indicatorViews[0].frame = CGRect(x: offset.x + width - 6, y: y, width: 3, height: verticalLength)
+        indicatorViews[1].frame = CGRect(x: x, y: offset.y + height - 6, width: horizontalLength, height: 3)
+        for indicator in indicatorViews { indicator.updateThumb() }
+    }
+
     open var isScrollEnabled: Bool {
         get { nashiUnimplemented("UIScrollView.isScrollEnabled") }
         set { nashiUnimplemented("UIScrollView.isScrollEnabled") }
@@ -274,5 +335,22 @@ open class UIScrollView: UIView {
         private init(value: Int) { rawValue = value }
         public static var automatic: IndexDisplayMode { IndexDisplayMode(value: 0) }
         public static var alwaysHidden: IndexDisplayMode { IndexDisplayMode(value: 1) }
+    }
+}
+
+@MainActor
+private final class ScrollIndicatorView: UIView {
+    private let thumb = UIView()
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        alpha = 0
+        thumb.backgroundColor = UIColor(red: 0, green: 0, blue: 0, alpha: 0.35)
+        thumb.layer.cornerRadius = 1.5
+        addSubview(thumb)
+    }
+    required init?(coder: NSCoder) { nashiUnimplemented("ScrollIndicatorView.init(coder:)") }
+
+    func updateThumb() {
+        thumb.frame = bounds
     }
 }

@@ -3,6 +3,7 @@
 // Model hierarchy and geometry from docs/spec/UIKit/UIView.md.
 import Foundation
 import CoreGraphics
+import NashiUIKitTypes
 import QuartzCore
 internal import NashiRuntime
 

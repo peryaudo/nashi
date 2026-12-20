@@ -61,36 +61,20 @@ the simulator takes, are not reproduced.
 
 ## Public probe results
 
-The final target judge reported 133/186 passing. The following compile probes wait for types
-outside this area: `compile_UIScrollView_bottomEdgeEffect`, `compile_UIScrollView_contentLayoutGuide`,
+The final target judge reported 189/203 passing. The following compile probes wait for types outside this area:
+`compile_UIScrollView_bottomEdgeEffect`, `compile_UIScrollView_contentLayoutGuide`,
 `compile_UIScrollView_directionalPressGestureRecognizer`, `compile_UIScrollView_frameLayoutGuide`,
 `compile_UIScrollView_leftEdgeEffect`, `compile_UIScrollView_panGestureRecognizer`,
 `compile_UIScrollView_pinchGestureRecognizer`, `compile_UIScrollView_refreshControl`,
 `compile_UIScrollView_rightEdgeEffect`, `compile_UIScrollView_topEdgeEffect`,
 `compile_UIScrollView_touchesShouldBegin_with_in`, and `compile_protocols_UIScrollView`.
 
-`animated_immediate_window` observes the offset before the simulator's animation finishes,
-which differs from the target's immediate completion.
+`animated_immediate_window` observes the offset before the simulator's animation finishes.
+`animated_interrupt_property` assigns an offset while the simulator is still animating and
+records the continued animation's displacement. On the target the animation has already
+ended, so the assignment determines the final offset. Both differences follow from the
+item's immediate-completion requirement.
 
-`snapshot_offset` and `snapshot_nested` contain transient indicator subtrees. Additional
-oracle geometry is needed to determine indicator layout over the content and viewport domain.
-`edge_insets_description` records the imported struct's Swift module name (`__C`) in its
-reflection; the target struct is defined in UIKit.
-
-The following probes ended in the geometry recorder on the target. The implementation
-cannot determine the value comparison from these runs:
-
-- `adjusted_entry_offset`
-- `animated_beyond`, `animated_final`, `animated_immediate_detached`, `animated_interrupt_method`,
-  `animated_interrupt_property`, `animated_replace`, `animated_same`
-- `bounds_origin`, `bounds_resize`, `bounds_whole`
-- `defaults_frame`, `defaults_init`, `frame_resize`
-- `inset_offset_empty`, `inset_offset_nonzero`, `inset_offset_zero`, `layer_bounds`, `nonanimated_final`
-- `offset_bounds`, `offset_conversion`, `offset_finite_neighbor`, `offset_large_finite`,
-  `offset_method_beyond`, `offset_method_empty`, `offset_method_negative`,
-  `offset_no_bounce_beyond`, `offset_no_bounce_empty`, `offset_no_bounce_negative`,
-  `offset_nonfinite_precondition`, `offset_property_beyond`, `offset_property_empty`,
-  `offset_property_negative`
-- `size_precision`, `size_shrink`, `size_shrink_layout`, `size_storage`
-
-The fixed-layout representations are explicitly frozen. Their raw-value and conformance probes, and edge-inset coding and equality, pass the final run.
+The default transparent indicator subtrees are modeled for structural snapshots. Showing
+and hiding indicators in response to gestures, flashing, changing their style and explicit
+indicator insets remain outside this area's scope.
