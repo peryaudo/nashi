@@ -684,28 +684,38 @@ The detached values of a saved child after deletion remain unprobed.
 
 ## Inverse inference and shared relationships
 
-The following additional U9 public cases await oracle observations.
+The following additional U9 public probes establish inverse inference and
+shared relationship behavior:
 
-- `relationship_explicit_and_secondary` observes a parent with an explicitly
-  inverted to-many relationship and a second optional to-one relationship
-  to the same child type. It reads schema inverse names, then assigns the
-  second relationship to a child belonging to another parent, saves, clears
-  the relationship and saves again. At each step it records both parent
-  arrays, both children's parent references and the secondary references,
-  with fresh-context reads after each save.
-- `relationship_self_reference_implicit` observes an undecorated optional
-  self-reference, including whether the destination receives a reciprocal
-  reference, whether the chain of three models is inserted with the root,
-  and the stored chain and schema inverse name.
-- `relationship_self_tree` observes a self-referencing tree with an explicit
-  parent/children inverse on the same type. It records both sides before and
-  after inserting and saving the root, then moves a leaf to another branch
-  and records the held and freshly fetched tree.
-- `relationship_many_to_many_remove` and `relationship_many_to_many_delete`
-  use an explicit inverse and three models on each side, each initially
-  sharing two members with other models. They add links from both ends,
-  observe schema inverse names and both sides before and after insertion and
-  save, and fetch the shared memberships in a second context. The removal
-  case removes a member from one group without deleting it. The deletion
-  case repeats the removal and then deletes a member shared by two groups,
-  observing the held and stored membership before and after each save.
+- `relationship_explicit_and_secondary`: the explicitly paired children and
+  parent properties name each other as inverses. The secondary optional
+  relationship has no inverse. Assigning it to another parent's child and
+  clearing it leaves both parent arrays and both children's parent references
+  intact before insertion, after save and in a fresh context.
+- `relationship_self_reference_implicit`: a sole optional self-reference
+  is its own inferred inverse. Assigning the first node's next to the second
+  links both directions; assigning the second's next to the third breaks the
+  initial pair and links the second and third. Inserting and saving only the
+  first node leaves the other two detached, and the sole stored row has no
+  next reference. This confirms the reciprocal behavior of a self-reference.
+- `relationship_self_tree`: explicitly paired parent and children
+  relationships on one type name each other as inverses. Inserting the root
+  attaches its descendants; saving and fetching preserve both sides. Moving
+  a leaf to another branch updates both arrays and the leaf's parent.
+- `relationship_many_to_many_remove` and `relationship_many_to_many_delete`:
+  explicitly paired to-many relationships preserve shared memberships from
+  either assignment direction, on insertion, save and fresh-context fetch.
+  Removing one membership removes only the matching inverse link. Deleting
+  a shared member and saving clears its links from both remaining groups
+  and detaches the member.
+
+The general inference rule when several unpaired relationships point to the
+same type remains unprobed. A model with two optional references to another
+model that has one optional reference back, with no explicit inverse,
+would establish whether either relationship is inferred and whether assignment
+updates the other model.
+
+The in-memory implementation indexes records and held instances by stable
+identifier token, retaining their ordered collections for iteration. A
+materialization traversal refreshes each clean registered model at most
+once per fetch, save, rollback or lookup, including cyclic and shared graphs.

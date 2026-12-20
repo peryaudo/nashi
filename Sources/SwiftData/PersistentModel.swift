@@ -366,6 +366,27 @@ internal func destination(_ type: Any.Type) -> (any PersistentModel.Type)? {
     (type as? any PersistentModel.Type) ?? (type as? any ModelReference.Type)?.target
 }
 
+internal func inverseProperty(
+    for key: AnyKeyPath, owner: any PersistentModel.Type, target: any PersistentModel.Type
+) -> Schema.PropertyMetadata? {
+    let properties = owner.schemaMetadata
+    let candidates = target.schemaMetadata.filter {
+        destination(Swift.type(of: $0.keypath).valueType) == owner
+    }
+    let explicit = (properties.first { $0.keypath == key }?.metadata as? Schema.Relationship)?.inverseKeyPath
+    if let explicit { return candidates.first { $0.keypath == explicit } }
+    if let incoming = candidates.first(where: {
+        ($0.metadata as? Schema.Relationship)?.inverseKeyPath == key
+    }) { return incoming }
+    guard candidates.count == 1, let candidate = candidates.first,
+          (candidate.metadata as? Schema.Relationship)?.inverseKeyPath == nil,
+          !properties.contains(where: {
+              $0.keypath != key &&
+                  ($0.metadata as? Schema.Relationship)?.inverseKeyPath == candidate.keypath
+          }) else { return nil }
+    return candidate
+}
+
 internal class MemoryState {
     var values: [AnyKeyPath: Any] = [:]
     var identifier: PersistentIdentifier
@@ -462,14 +483,7 @@ internal class MemoryState {
 
     private func updateInverse(_ target: any PersistentModel, owner: any PersistentModel, key: AnyKeyPath,
                                adding: Bool, markDirty: Bool = true) {
-        let property = type(of: owner).schemaMetadata.first { $0.keypath == key }
-        let explicit = (property?.metadata as? Schema.Relationship)?.inverseKeyPath
-        let candidates = type(of: target).schemaMetadata.filter {
-            destination(type(of: $0.keypath).valueType) == type(of: owner)
-        }
-        let inverse = candidates.first { $0.keypath == explicit || ($0.metadata as? Schema.Relationship)?.inverseKeyPath == key }
-            ?? (candidates.count == 1 ? candidates.first : nil)
-        guard let inverse else { return }
+        guard let inverse = inverseProperty(for: key, owner: type(of: owner), target: type(of: target)) else { return }
         let state = target.memory
         let existing = state.values[inverse.keypath].map(referencedModels) ?? []
         var next = existing.filter { $0 !== owner }

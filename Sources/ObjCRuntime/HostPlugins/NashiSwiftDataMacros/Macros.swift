@@ -46,6 +46,8 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
             }
         }
         let name = model.name.text
+        let memberType = context.makeUniqueName("Member")
+        let resultType = context.makeUniqueName("Result")
         let seed = fields.map { "data.setTransformableValue(forKey: \\\(name).\($0.0), to: _\($0.0))" }.joined(separator: "; ")
         let restore = fields.map { "_\($0.0) = backingData.getTransformableValue(forKey: \\\(name).\($0.0))" }.joined(separator: "; ")
         let metadata = fields.map { "SwiftData.Schema.PropertyMetadata(name: \"\($0.0)\", keypath: \\\(name).\($0.0), defaultValue: \($0.2), metadata: \($0.1))" }.joined(separator: ", ")
@@ -57,14 +59,14 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
             "private let _$observationRegistrar = Observation.ObservationRegistrar()",
             // Swift ObservationTracked asks its owning type whether to notify on assignment.
             // Persistent equality is owned by the store, so every assignment is observable here.
-            "private nonisolated func shouldNotifyObservers<Member>(_ oldValue: Member, _ newValue: Member) -> Bool { true }",
+            "private nonisolated func shouldNotifyObservers<\(memberType)>(_ oldValue: \(memberType), _ newValue: \(memberType)) -> Bool { true }",
             """
-            nonisolated func access<Member>(keyPath: KeyPath<\(model.name), Member>) {
+            nonisolated func access<\(memberType)>(keyPath: KeyPath<\(model.name), \(memberType)>) {
                 _$observationRegistrar.access(self, keyPath: keyPath)
             }
             """,
             """
-            nonisolated func withMutation<Member, Result>(keyPath: KeyPath<\(model.name), Member>, _ mutation: () throws -> Result) rethrows -> Result {
+            nonisolated func withMutation<\(memberType), \(resultType)>(keyPath: KeyPath<\(model.name), \(memberType)>, _ mutation: () throws -> \(resultType)) rethrows -> \(resultType) {
                 try _$observationRegistrar.withMutation(of: self, keyPath: keyPath, mutation)
             }
             """

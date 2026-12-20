@@ -36,10 +36,10 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         }
         for entity in entities {
             for relation in entity.relationships {
-                guard let target = entitiesByName[relation.destination] else { continue }
-                let candidates = target.relationships.filter { $0.destination == entity.name }
-                let inverse = candidates.first { $0.keypath == relation.inverseKeyPath || $0.inverseKeyPath == relation.keypath } ?? (candidates.count == 1 ? candidates.first : nil)
-                relation.inverseName = inverse?.name
+                guard let key = relation.keypath,
+                      let owner = Swift.type(of: key).rootType as? any PersistentModel.Type,
+                      let target = destination(Swift.type(of: key).valueType) else { continue }
+                relation.inverseName = inverseProperty(for: key, owner: owner, target: target)?.name
             }
         }
     }

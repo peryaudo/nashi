@@ -5,7 +5,19 @@ internal import NashiRuntime
 
 public class ModelContext: Equatable {
     private var registered: [any PersistentModel] = []
-    private var loading = Set<PersistentIdentifier>()
+    private var registeredByToken: [UUID: any PersistentModel] = [:]
+    private var visited = Set<UUID>()
+
+    private func register(_ model: any PersistentModel) {
+        registered.append(model)
+        registeredByToken[model.persistentModelID.token] = model
+    }
+
+    private func heldModel(for identifier: PersistentIdentifier) -> (any PersistentModel)? {
+        guard let model = registeredByToken[identifier.token],
+              model.persistentModelID == identifier else { return nil }
+        return model
+    }
 
     internal func insertModel(_ model: any PersistentModel) {
         let state = model.memory
@@ -20,7 +32,7 @@ public class ModelContext: Equatable {
         state.context = self
         state.inserted = true
         state.dirty = true
-        registered.append(model)
+        register(model)
         state.finishInitialRelationships(owner: model)
         for value in state.values.values {
             for related in referencedModels(value) { insertModel(related) }
@@ -29,6 +41,7 @@ public class ModelContext: Equatable {
 
     private func detach(_ model: any PersistentModel) {
         registered.removeAll { $0 === model }
+        registeredByToken.removeValue(forKey: model.persistentModelID.token)
         model.memory.context = nil
         model.memory.dirty = false
         model.memory.inserted = false
@@ -38,23 +51,22 @@ public class ModelContext: Equatable {
 
     private func materialize(_ record: MemoryRecord) -> any PersistentModel {
         let model: any PersistentModel
-        if let existing = registered.first(where: { $0.persistentModelID == record.identifier }) {
+        if let existing = heldModel(for: record.identifier) {
             if existing.memory.dirty || existing.memory.deleted || !existing.memory.changedKeys.isEmpty { return existing }
             model = existing
         } else {
             model = record.instantiate()
             model.memory.context = self
-            registered.append(model)
+            register(model)
         }
-        guard loading.insert(record.identifier).inserted else { return model }
-        defer { loading.remove(record.identifier) }
+        guard visited.insert(record.identifier.token).inserted else { return model }
         model.memory.values = resolvedValues(record)
         return model
     }
 
     private func resolvedValues(_ record: MemoryRecord) -> [AnyKeyPath: Any] {
         record.resolvedValues { token in
-            container.records.first(where: { $0.identifier.token == token }).map(materialize)
+            container.record(token: token).map(materialize)
         }
     }
 
@@ -77,6 +89,8 @@ public class ModelContext: Equatable {
 
     private func fetchModels<T>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
         try container.lock.withLock {
+            visited.removeAll()
+            defer { visited.removeAll() }
             let offset = descriptor.fetchOffset ?? 0
             let limit = descriptor.fetchLimit ?? 0
             guard offset >= 0 else {
@@ -90,9 +104,10 @@ public class ModelContext: Equatable {
                 models.append(model)
             }
             if descriptor.includePendingChanges {
+                let present = Set(models.map(ObjectIdentifier.init))
                 let additional: [T] = insertedModelsArray.compactMap { model in
                     guard let typed = model as? T, !typed.isDeleted,
-                          !models.contains(where: { $0 === typed }) else { return nil }
+                          !present.contains(ObjectIdentifier(typed)) else { return nil }
                     return typed
                 }
                 models.append(contentsOf: additional)
@@ -189,7 +204,7 @@ public class ModelContext: Equatable {
         guard !removedTokens.isEmpty else { return }
 
         for record in container.records where !removedTokens.contains(record.identifier.token) {
-            let held = registered.first { $0.persistentModelID == record.identifier }
+            let held = heldModel(for: record.identifier)
             let changedKeys = held?.memory.changedKeys ?? []
             var required = record.requiredReferences(excluding: changedKeys)
             if let held, !changedKeys.isEmpty {
@@ -212,7 +227,7 @@ public class ModelContext: Equatable {
         var committed: [ObjectIdentifier: [AnyKeyPath: Any]] = [:]
         var removed = Set<PersistentIdentifier>()
         for model in deletions where !model.memory.inserted {
-            if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
+            if let record = container.record(for: model.persistentModelID) {
                 committed[ObjectIdentifier(model)] = resolvedValues(record)
                 removed.insert(record.identifier)
             }
@@ -233,7 +248,7 @@ public class ModelContext: Equatable {
                 clearRelationships(of: model)
             }
         }
-        container.records.removeAll { removed.contains($0.identifier) }
+        container.removeRecords(removed)
         for model in deletions {
             if let held = unsaved[ObjectIdentifier(model)] {
                 // An unsaved deleted instance retains its held relationships.
@@ -252,17 +267,16 @@ public class ModelContext: Equatable {
 
     private func stage(_ model: any PersistentModel) {
         let state = model.memory
-        if let index = container.records.firstIndex(where: { $0.identifier == state.identifier }) {
+        if let previous = container.record(for: state.identifier) {
             // Attributes save the held snapshot, whereas untouched relationships
             // retain their current committed values.
-            let previous = container.records[index]
             for (key, value) in resolvedValues(previous) where
                 destination(Swift.type(of: key).valueType) != nil && !state.changedKeys.contains(key) {
                 state.values[key] = value
             }
-            container.records[index] = MemoryRecord(model)
+            container.storeRecord(MemoryRecord(model))
         } else if state.inserted && state.identifier.storeIdentifier == nil {
-            container.records.append(MemoryRecord(model))
+            container.storeRecord(MemoryRecord(model))
         } else {
             // A stale registration or an explicitly reinserted permanent identifier
             // whose record was deleted has no stored row to update.
@@ -294,7 +308,7 @@ public class ModelContext: Equatable {
 
     private func removeMergedModel(_ model: any PersistentModel, heldValues: [AnyKeyPath: Any]) {
         clearRelationships(of: model)
-        container.records.removeAll { $0.identifier == model.persistentModelID }
+        container.removeRecords([model.persistentModelID])
         // The incoming instance remains registered without a stored row.
         model.memory.values = heldValues
         model.memory.inserted = false
@@ -304,7 +318,7 @@ public class ModelContext: Equatable {
 
     private func mergeConflicts(for model: any PersistentModel, among eligible: Set<PersistentIdentifier>) {
         let state = model.memory
-        guard let source = container.records.first(where: { $0.identifier == state.identifier }) else { return }
+        guard let source = container.record(for: state.identifier) else { return }
         let collisions = conflicts(with: source, among: eligible)
         guard let destination = collisions.last else { return }
         let target = materialize(destination)
@@ -333,7 +347,7 @@ public class ModelContext: Equatable {
             removeMergedModel(loser, heldValues: loser.memory.values)
         }
         // Further collisions can arise from a partial update to a surviving row.
-        if let merged = container.records.first(where: { $0.identifier == target.persistentModelID }) {
+        if let merged = container.record(for: target.persistentModelID) {
             for duplicate in conflicts(with: merged, among: eligible) {
                 let loser = materialize(duplicate)
                 removeMergedModel(loser, heldValues: loser.memory.values)
@@ -344,6 +358,8 @@ public class ModelContext: Equatable {
 
     private func commit() throws {
         try container.lock.withLock {
+            visited.removeAll()
+            defer { visited.removeAll() }
             for model in insertedModelsArray + modelsToUpdate + deletedModelsArray {
                 validateConfiguration(for: model)
             }
@@ -374,12 +390,11 @@ public class ModelContext: Equatable {
             for model in registered where model.memory.dirty || !model.memory.changedKeys.isEmpty || model.memory.inserted {
                 let state = model.memory
                 if state.identifier.storeIdentifier == nil,
-                   let index = container.records.firstIndex(where: { $0.identifier == state.identifier }) {
-                    let record = container.records[index]
+                   let record = container.record(for: state.identifier) {
                     container.nextIdentifier += 1
                     state.identifier = PersistentIdentifier(token: state.identifier.token, storeIdentifier: container.storeID,
                                                             entityName: state.identifier.entityName, savedOrder: container.nextIdentifier)
-                    container.records[index] = record.replacingIdentifier(state.identifier)
+                    container.storeRecord(record.replacingIdentifier(state.identifier))
                 }
                 state.inserted = false
                 state.dirty = false
@@ -449,14 +464,16 @@ public class ModelContext: Equatable {
     }
 
     internal func lookup(_ id: PersistentIdentifier) -> (any PersistentModel)? {
-        if let model = registered.first(where: { $0.persistentModelID == id }) { return model }
+        if let model = heldModel(for: id) { return model }
         return container.lock.withLock {
-            container.records.first(where: { $0.identifier == id }).map(materialize)
+            visited.removeAll()
+            defer { visited.removeAll() }
+            return container.record(for: id).map(materialize)
         }
     }
 
     public func registeredModel<T>(for persistentModelID: PersistentIdentifier) -> T? where T: PersistentModel {
-        registered.first { $0.persistentModelID == persistentModelID } as? T
+        heldModel(for: persistentModelID) as? T
     }
 
     public func delete<T>(_ model: T) where T: PersistentModel {
@@ -478,8 +495,10 @@ public class ModelContext: Equatable {
 
     public func rollback() {
         container.lock.withLock {
+            visited.removeAll()
+            defer { visited.removeAll() }
             for model in registered {
-                if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
+                if let record = container.record(for: model.persistentModelID) {
                     model.memory.values = resolvedValues(record)
                     model.memory.dirty = false
                     model.memory.inserted = false

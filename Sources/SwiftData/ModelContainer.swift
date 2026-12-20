@@ -119,7 +119,35 @@ public class ModelContainer: Equatable, @unchecked Sendable {
     internal let storeID = UUID().uuidString
     internal var nextIdentifier: UInt64 = 0
     internal let lock = NSRecursiveLock()
-    internal var records: [MemoryRecord] = []
+    internal private(set) var records: [MemoryRecord] = []
+    private var recordIndices: [UUID: Int] = [:]
+
+    internal func record(token: UUID) -> MemoryRecord? {
+        recordIndices[token].map { records[$0] }
+    }
+
+    internal func record(for identifier: PersistentIdentifier) -> MemoryRecord? {
+        guard let record = record(token: identifier.token), record.identifier == identifier else { return nil }
+        return record
+    }
+
+    internal func storeRecord(_ record: MemoryRecord) {
+        let token = record.identifier.token
+        if let index = recordIndices[token] {
+            records[index] = record
+        } else {
+            recordIndices[token] = records.count
+            records.append(record)
+        }
+    }
+
+    internal func removeRecords(_ identifiers: Set<PersistentIdentifier>) {
+        guard !identifiers.isEmpty else { return }
+        records.removeAll { identifiers.contains($0.identifier) }
+        recordIndices = Dictionary(uniqueKeysWithValues: records.enumerated().map {
+            ($0.element.identifier.token, $0.offset)
+        })
+    }
 
     public init(
         for givenSchema: Schema,
