@@ -217,28 +217,57 @@ public struct PersistentIdentifier: Hashable, Comparable, Codable, Identifiable,
 
     public init(from decoder: any Decoder) throws {
         let fields = try Representation(from: decoder).implementation
-        guard let token = UUID(uuidString: String(fields.uriRepresentation.dropFirst("urn:uuid:".count))),
-              fields.uriRepresentation.hasPrefix("urn:uuid:"),
-              fields.isTemporary == (fields.storeIdentifier == nil) else {
-            throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Invalid persistent identifier"))
+        let invalid = DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Invalid persistent identifier"))
+        guard fields.isTemporary == (fields.storeIdentifier == nil) else { throw invalid }
+
+        if let typedKey = fields.typedPrimaryKey {
+            guard let store = fields.storeIdentifier,
+                  let components = URLComponents(string: fields.uriRepresentation),
+                  components.scheme == "developer-provided", components.host == store,
+                  components.path == "/" + fields.entityName + "/" + fields.primaryKey,
+                  components.port == nil, components.query == nil, components.fragment == nil,
+                  components.user == nil, components.password == nil else { throw invalid }
+            self.init(storeIdentifier: store, entityName: fields.entityName, savedOrder: nil,
+                      primaryKey: fields.primaryKey, typedPrimaryKey: typedKey)
+            return
+        }
+
+        guard fields.uriRepresentation.hasPrefix("urn:uuid:"),
+              let token = UUID(uuidString: String(fields.uriRepresentation.dropFirst("urn:uuid:".count))) else {
+            throw invalid
         }
         var order: UInt64?
-        if !fields.isTemporary && fields.typedPrimaryKey == nil {
-            guard let saved = UInt64(fields.primaryKey) else {
-                throw DecodingError.dataCorrupted(.init(codingPath: decoder.codingPath, debugDescription: "Invalid saved primary key"))
-            }
+        if !fields.isTemporary {
+            guard let saved = UInt64(fields.primaryKey) else { throw invalid }
             order = saved
         }
         self.init(token: token, storeIdentifier: fields.storeIdentifier, entityName: fields.entityName,
-                  savedOrder: order, primaryKey: fields.typedPrimaryKey == nil ? nil : fields.primaryKey,
-                  typedPrimaryKey: fields.typedPrimaryKey)
+                  savedOrder: order)
     }
 
     public func encode(to encoder: any Encoder) throws {
+        let uri: String
+        if let primaryKey, let storeIdentifier {
+            // The factory identifier represents its logical key as URI components.
+            var components = URLComponents()
+            components.scheme = "developer-provided"
+            components.host = storeIdentifier
+            let allowed = CharacterSet.urlPathAllowed.subtracting(CharacterSet(charactersIn: "/%"))
+            guard let entity = entityName.addingPercentEncoding(withAllowedCharacters: allowed),
+                  let key = primaryKey.addingPercentEncoding(withAllowedCharacters: allowed) else {
+                throw EncodingError.invalidValue(self, .init(codingPath: encoder.codingPath, debugDescription: "Invalid persistent identifier path"))
+            }
+            components.percentEncodedPath = "/" + entity + "/" + key
+            guard let representation = components.string else {
+                throw EncodingError.invalidValue(self, .init(codingPath: encoder.codingPath, debugDescription: "Invalid persistent identifier URI"))
+            }
+            uri = representation
+        } else {
+            uri = "urn:uuid:" + token.uuidString
+        }
         let fields = Representation.Implementation(entityName: entityName, isTemporary: storeIdentifier == nil,
             primaryKey: primaryKey ?? savedOrder.map(String.init) ?? token.uuidString,
-            storeIdentifier: storeIdentifier, typedPrimaryKey: typedPrimaryKey,
-            uriRepresentation: "urn:uuid:" + token.uuidString)
+            storeIdentifier: storeIdentifier, typedPrimaryKey: typedPrimaryKey, uriRepresentation: uri)
         try Representation(implementation: fields).encode(to: encoder)
     }
 

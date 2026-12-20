@@ -530,9 +530,12 @@ The additional review cases have oracle goldens:
   storeIdentifier and typedPrimaryKey fields, and its integer and string
   keys for 12 compare equal. The implementation preserves that coding
   structure and round-trip identity using the logical primary key and its
-  typed Codable value. The URI spelling and exact variable key contents
-  were not observed. Generated tokens use a UUID URN for the implementation's
-  round trip. Temporary identifiers have a strict lexical ordering by their
+  typed Codable value. `identifier_factory_uri_components` establishes the
+  factory URI: scheme developer-provided, the supplied store as host, and
+  entity name and primary key as path components, without a port, query,
+  fragment or user information, for the fixed inputs store, Row and 12.
+  Generated saved and temporary identifier URI spelling was not observed;
+  generated tokens use a UUID URN for the implementation's round trip. Temporary identifiers have a strict lexical ordering by their
   token, with temporary identifiers before saved ones. Saved ordering is
   numerical within an entity and store.
 - `entity_expression_defaults` records the function result 19, optional
@@ -559,9 +562,8 @@ The additional review cases have oracle goldens:
   an unchanged relationship therefore retains the current stored membership,
   refreshing the saving instance, whereas attributes save the held snapshot.
 
-`identifier_factory_uri_components` isolates the encoded URI of a factory
-identifier with fixed store name, entity name and integer key. It records
-parsed URI components (scheme, host, port, path segments and the presence of
-other components) to establish coding compatibility. Because its inputs are
-fixed, it does not need to observe a generated store identifier or a complete
-URI string. This probe awaits an oracle golden.
+The exact generated saved and temporary URI contents remain unprobed.
+The factory representation is now established for the fixed input by
+`identifier_factory_uri_components`; URI escaping for keys or entity names
+that contain URI delimiters is not recorded. The implementation percent-encodes
+each path component independently.
