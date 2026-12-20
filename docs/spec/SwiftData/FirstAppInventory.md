@@ -218,3 +218,8 @@ The two ModelConfiguration conformance entries point to the independent compile 
 imports SwiftData and ProbeKit. The original combined witness retains its Query check. The refreshed oracle
 goldens and the filtered target run confirm that all eleven revised and new witnesses pass. The remaining
 seven macro witnesses require the compiler plugin and the five Query witnesses wait for `SwiftData/QueryDeclarations`.
+
+The first-app report maps the syntactic attribute argument `.unique` to the documented member
+`Schema.Attribute.Option.unique`. The target witness `compile_Schema_Attribute_Option_unique` passes
+independently of the `Attribute` macro expansion. The regenerated report shows 25 of the 27 SwiftData
+rows declared, with only `Query` and `Query.init(filter:sort:)` deferred.

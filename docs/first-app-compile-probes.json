@@ -13,7 +13,7 @@
     {"probe": "Foundation/FirstAppInventory/compile_ownership_member_NSValue_cgRectValue", "reference": ".cgRectValue", "symbol": "NSValue.cgRectValue"},
     {"probe": "Foundation/FirstAppInventory/compile_ownership_type_ObservableObject", "reference": "ObservableObject", "symbol": "ObservableObject"},
     {"probe": "Foundation/NSError/compile_ownership_constant_NSUserCancelledError", "reference": "NSUserCancelledError", "symbol": "NSUserCancelledError"},
-    {"probe": "SwiftData/FirstAppInventory/compile_ownership_macro_Attribute", "reference": "Attribute", "symbol": "Attribute", "related": [{"reference": "Attribute.unique", "symbol": "Attribute(.unique)"}]},
+    {"probe": "SwiftData/FirstAppInventory/compile_ownership_macro_Attribute", "reference": "Attribute", "symbol": "Attribute", "related": [{"reference": "Attribute.unique", "symbol": "Schema.Attribute.Option.unique"}]},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_macro_Model", "reference": "Model", "symbol": "Model"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_macro_ModelActor", "reference": "ModelActor", "symbol": "ModelActor"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_macro_Relationship", "reference": "Relationship", "symbol": "Relationship"},
