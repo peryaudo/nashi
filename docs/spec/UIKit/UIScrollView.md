@@ -222,6 +222,8 @@ Edge insets
     sums of the opposite fields;
   - fields that add up to the width exactly, and to more than it, on one axis and on both: a size of zero, a negative size
     kept, or `CGRect.null`;
+  - a rectangle of width 1 with left and right fields of 1e16 and -1e16, respectively: stored width bits distinguish
+    sequential subtraction from subtraction of the sum of the fields;
   - a rectangle with negative width and height: standardized first, so that the result is inside the same area, or the
     fields applied to the stored origin and size. Use unequal fields, so that the two differ;
   - `CGRect.null`, `CGRect.infinite` and `CGRect.zero` with zero and with nonzero fields: returned as they are, or computed on;
@@ -236,6 +238,8 @@ Edge insets
   - not well formed: the empty text, no braces, three numbers, five numbers, a missing closing brace, text after it, a word
     in the place of the third number, `;` as separator, and the nested form of a rectangle. Each gives `zero`, or the
     fields read before the fault. Use nonzero numbers, so that the two differ.
+  - empty individual fields, numeric prefixes followed by letters, leading text before the opening brace, and exponent
+    overflow: distinguish rejection of the whole string from field-wise conversion and record the resulting field bits.
 
 Structural snapshots
 
@@ -305,10 +309,13 @@ remain separate.
 - S26: `edge_string_whole_signed`, `edge_string_precision` and `edge_string_nonfinite` record braces, comma-space separators and numbers consistent with 17 significant digits in general decimal format, including signed zero, lowercase exponent and lowercase nonfinite spellings.
 - S27: `edge_parse_spacing` accepts spaces around braces and numbers. `edge_parse_number_forms` accepts signed decimal fractions and exponents, and replaces nonfinite spellings with zero. `edge_parse_bad_field` replaces an unrecognized field with zero while preserving the other fields. `edge_parse_bad_arity` requires at least four fields and ignores a fifth. `edge_parse_bad_delimiters` requires the opening and closing braces and comma separators, rejects the nested rectangle form shown, and ignores trailing text after the closing brace. These acceptances go beyond D23's documented well-formed input. The three `edge_string_roundtrip_*` probes preserve finite bits, including negative zero, and replace nonfinite spellings with zero.
 
-### Not probed
+### Probes awaiting oracle
 
-- `NSCoder.uiEdgeInsets(for:)` is not established for empty individual fields, numeric prefixes followed by letters, leading text before the opening brace, or decimal exponents that overflow (for example `{1,,3,4}`, `{1x,2,3,4}`, `prefix {1,2,3,4}`, `{1e999,2,3,4}`). The implementation requires the initial brace after whitespace and uses the existing NSString numeric conversion for each field.
-- `CGRect.inset(by:)` arithmetic order for fractional fields causing rounding differences is unmeasured. A rectangle of width 1 with a left field of 1e16 and right field of -1e16 would distinguish sequential subtraction from subtraction of the sum.
+- S27: `edge_parse_empty_field`, `edge_parse_partial_number`, `edge_parse_leading_text` and `edge_parse_overflow`
+  record all four field bits separately for `{1,,3,4}`, `{1x,2,3,4}`, `prefix {1,2,3,4}` and `{1e999,2,3,4}`.
+  The answers distinguish whole-string rejection, zero replacement of individual fields, numeric prefix acceptance and overflow.
+- S25: `edge_rect_rounding_order` records the stored result width in bits using width 1, left inset 1e16 and right inset
+  -1e16. Sequential subtraction yields zero and subtraction of the sum yields one.
 
 ## Follow-up oracle answers
 
