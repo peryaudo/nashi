@@ -952,9 +952,11 @@ class Item(ItemStart):
             code, land = self.preland()
             if land["status"] == "failed":
                 output = land["output"]
+                diagnostic = text(land.get("reason"))
+                detail = output + ("\n" + diagnostic if diagnostic else "")
                 signature = self.judge_failure(output)
                 if not signature:
-                    self.defect(f"harness/check-signature gave no valid result for {output}")
+                    self.defect(f"harness/check-signature gave no valid result for {detail}")
                 collisions = [unit for unit in sorted(signature) if self.name_collision_areas(unit)]
                 if collisions:
                     self.repair_name_collisions(output, collisions)
@@ -965,7 +967,8 @@ class Item(ItemStart):
                 task = ("Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n"
                         f"{output}\n{REPEAT if state == 'warn' else ''}")
                 if state == "stuck":
-                    self.stuck(f"pre-landing lints repeated three times in a row: {output}", failure=task)
+                    self.stuck(f"pre-landing lints repeated three times in a row: {detail}",
+                               failure=task.rstrip() + ("\n" + diagnostic if diagnostic else ""))
                 origin = dict(item=sorted(signature), main=[], varying=[])
                 return self.repair_landing(output, origin, {}, preland_task=task.rstrip())
             if land["status"] == "passed":

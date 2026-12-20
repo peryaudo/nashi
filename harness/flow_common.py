@@ -709,7 +709,7 @@ class ItemStart:
             self.enter("Start")
 
     def landing_error(self, tool, result, output=None):
-        reason = f"{tool}: {result['reason']}" + (": " + output if output else "")
+        reason = f"{tool}: {result['reason']}" + ("\nOutput: " + output if output else "")
         if result.get("cause") in ("git-lock", "rebase-in-progress", "merge-driver"):
             self.planner.update(status="blocked", reason=reason)
             self.finish("blocked", reason)

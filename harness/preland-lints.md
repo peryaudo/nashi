@@ -26,7 +26,7 @@ one JSON object on one line. The exit code and `status` must agree.
 | --- | --- | --- |
 | 0 | `clean` | Rebase-only or continuation mode completed. The flow can proceed. |
 | 0 | `passed` | `output` identifies the successful run. Proceed to `harness/land`. |
-| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. Apply the routing and repeat rules below before retrying. |
+| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1, or the item’s `tools/check` failed to load. `reason` holds a bounded diagnostic tail of failed commands. Apply the routing and repeat rules below before retrying. |
 | 1 | `conflict` | The flow receives `item` and `pending: true` with Git paused and any driver diagnostics from the [landing result](land-result.md). Standalone calls abort and report `item`, `paths` and `protected`. |
 | 1 | `dirty` | Tracked changes or untracked files stopped the command before rebase and linting. Handle `item`, `paths` and `protected` as in [landing result version 1](land-result.md). |
 | 2 | `error` | Report `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
@@ -35,18 +35,25 @@ Rebase errors use the cleanup, bounded and redacted diagnostics, and
 `cause` rules in [landing result version 1](land-result.md). The flow
 ends `blocked` for `git-lock`, `rebase-in-progress` or `merge-driver`
 and gives the planner the reason. Other errors end `stuck` with the
-reason and, when available, the output path.
+reason and, when available, the output path. For lint execution errors,
+`reason` identifies the commands that could not run and includes their
+redacted diagnostic tail. If a failed lint ends the run because its signature
+is invalid or repeated, the flow also includes its diagnostic tail. The tail
+is limited to 1500 characters, plus the omission marker and error command
+summary when applicable. Redaction precedes shortening.
 
 `output` is the absolute path of a fresh file under the item's `.build/`.
 It records each command, exit status and combined standard output and error.
 The report starts with `preland-lints: report version 2` and ends with
 `preland-lints: complete (N commands)`, where N matches the number of rows.
-Failed rows use the same diagnostic formatting and redaction as `make check`.
+Rows keep the complete combined output with the same line escaping and
+holdout redaction as `make check`.
 If loading the item’s `tools/check` raises an exception or calls `sys.exit`,
 the report instead contains one `$ tools/check (exit 1)` block with the
 load diagnostic. The root judge redacts holdout names in both kinds of report.
-The runner keeps a copy with the step. An absent or invalid result stops the
-item as stuck. The two item flows exercise this contract in
+The runner keeps a copy with the step under `harness/state/`, including
+reports from lint execution errors, so it survives removal of the worktree.
+An absent or invalid result stops the item as stuck. The two item flows exercise this contract in
 `harness/tests/test_dispatch.py`.
 
 For `failed`, use the [same owner rules as landing](land-result.md)

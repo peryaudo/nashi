@@ -5074,7 +5074,10 @@ fi
         self.assertIn(outputs[0], first.splitlines())
         self.assertIn(outputs[1], second.splitlines())
         self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", "pre-landing lints repeated three times in a row: " + outputs[2]))
+                         ("stuck", "pre-landing lints repeated three times in a row: " + outputs[2] + "\n" +
+                          json.loads(reports[2].with_name(reports[2].name.replace(".judge.out", ".out")).read_text())["reason"]))
+        self.assertIn("claudemd-check: missing fixture", result["reason"])
+        self.assertNotIn(HELD, result["reason"])
         digest = "sha256:" + hashlib.sha256(HELD.encode()).hexdigest()
         expected = {"units": [[REPAIR_LINT, s] for s in
                               ("claudemd-check: missing fixture", "limited bash -c " + REPAIR_LINT, digest)]}
@@ -5108,15 +5111,29 @@ fi
 
     def test_lint_exit_two_stops_even_when_another_lint_found_a_problem(self):
         write(Path(self.root, TRACE_LINTS[1]), "#!/bin/sh\nexit 1\n", 0o755)
-        write(Path(self.root, LINTS[2]), "#!/bin/sh\necho unavailable >&2\nexit 2\n", 0o755)
+        write(Path(self.root, LINTS[2]), "#!/bin/sh\necho 'first diagnostic'\n"
+              "i=0; while [ \"$i\" -lt 1000 ]; do echo 'long earlier diagnostic line'; i=$((i+1)); done\n"
+              "echo \"$SYNTHETIC_PATH\"\necho unavailable >&2\nexit 2\n", 0o755)
         git(self.root, "commit", "-qm", "broken lint", "--", TRACE_LINTS[1], LINTS[2])
-        reason = self.assert_lint_stopped()
+        with patch.dict(os.environ, SYNTHETIC_PATH=HELD):
+            reason = self.assert_lint_stopped()
         report, = self.run_dir.glob("*.judge.out")
         answer = json.loads(report.with_name(report.name.replace(".judge.out", ".out")).read_text())
         self.assertEqual(answer["status"], "error")
-        self.assertEqual(reason, "harness/preland-lints: could not run tools/thirdparty-similarity (exit 2): " +
-                         answer["output"])
-        self.assertIn("unavailable", report.read_text().splitlines())
+        self.assertIn("unavailable", reason.splitlines())
+        self.assertIn("could not run tools/thirdparty-similarity (exit 2)", reason)
+        self.assertNotIn("first diagnostic", reason)
+        self.assertNotIn(HELD, reason)
+        self.assertLess(len(reason), 2000)
+        self.tick(1000)
+        self.assertFalse(Path(self.root, ".worktrees", self.run_dir.name).exists())
+        archived, = Path(self.dispatcher.HISTORY).glob(self.run_dir.name + ".*")
+        self.assertEqual(json.loads((archived / "result.json").read_text())["reason"], reason)
+        saved = (archived / report.name).read_text()
+        self.assertIn("first diagnostic", saved.splitlines())
+        self.assertIn("unavailable", saved.splitlines())
+        self.assertEqual(saved.splitlines().count("long earlier diagnostic line"), 1000)
+        self.assertNotIn(HELD, saved)
 
     def test_no_lint_json_stops_with_the_diagnostic_even_on_exit_zero(self):
         write(Path(self.root, "harness/preland-lints"), "#!/bin/sh\necho missing >&2\n", 0o755)
@@ -5277,7 +5294,8 @@ exit 2
         reason = self.assert_lint_stopped()
         report, = self.run_dir.glob("*.judge.out")
         output = json.loads(report.with_name(report.name.replace(".judge.out", ".out")).read_text())["output"]
-        self.assertEqual(reason, "harness/check-signature gave no valid result for " + output)
+        self.assertTrue(reason.startswith("harness/check-signature gave no valid result for " + output + "\n"))
+        self.assertIn(f"{TRACE_LINTS[1]} (exit 1)", reason.splitlines())
         self.assertEqual(list(self.run_dir.glob("*.judge.units.json")), [])
 
     def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
@@ -6076,7 +6094,7 @@ exit 129
     def test_preland_reports_a_check_import_error_as_an_item_failure(self):
         self.change_check("from check_details import UNDEFINED_CHECK_NAME")
         answer = self.preland(1)
-        self.assertEqual(set(answer), {"status", "output"})
+        self.assertEqual(set(answer), {"status", "output", "reason"})
         self.assertEqual(answer["status"], "failed")
         lines = Path(answer["output"]).read_text().splitlines()
         self.assertEqual([line for line in lines if line.startswith("$ ")], ["$ tools/check (exit 1)"])

@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from check_details import PRELAND_COMPLETE, PRELAND_REPORT, failed_output, public_output
+from check_details import PRELAND_COMPLETE, PRELAND_REPORT, public_output
 from check_worker import Unavailable, regular, worker
 from holdout_names import HoldoutNames
 
@@ -67,20 +67,36 @@ def main(item, mode):
                       or "invalid pre-landing lint configuration")
     if status == "load-error":
         results = [("tools/check", 1, results)]
+    failures = []
+    errors = []
+    error_headers = []
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=build, prefix="preland-",
                                      suffix=".out", delete=False) as out:
         print(PRELAND_REPORT, file=out)
         for command, code, text in results:
-            body = failed_output(command, text, held) if code else public_output(command, text, held)
+            body = public_output(command, text, held)
             body = "\n".join(" " + line if line.startswith(PRELAND_COMPLETE) else line
                              for line in body.split("\n"))
-            print(f"$ {held.safe(command)} (exit {code})\n{body}", file=out)
+            header = f"{held.safe(command)} (exit {code})"
+            print(f"$ {header}\n{body}", file=out)
+            if code:
+                diagnostic = f"{header}\n{body.rstrip()}"
+                failures.append(diagnostic)
+                if code != 1:
+                    errors.append(diagnostic)
+                    error_headers.append(header)
         print(f"{PRELAND_COMPLETE} ({len(results)} commands)", file=out)
-    errors = [f"{held.safe(command)} (exit {code})" for command, code, _ in results if code not in (0, 1)]
-    if errors:
-        return report(2, "error", output=out.name, reason="could not run " + ", ".join(errors))
-    if any(code for _, code, _ in results):
-        return report(1, "failed", output=out.name)
+    if failures:
+        # Redact the complete lines before taking a bounded tail, so a cut
+        # cannot expose a fragment of a private name.
+        diagnostic = "\n".join(errors or failures)
+        if len(diagnostic) > 1500:
+            diagnostic = "... earlier output omitted ...\n" + diagnostic[-1500:]
+            if errors:
+                diagnostic = ", ".join(error_headers)[:300] + "\n" + diagnostic
+        if errors:
+            return report(2, "error", output=out.name, reason="could not run " + diagnostic)
+        return report(1, "failed", output=out.name, reason=diagnostic)
     return report(0, "passed", output=out.name)
 
 

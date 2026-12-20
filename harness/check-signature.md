@@ -40,9 +40,9 @@ before naming units in a repair prompt or planner result.
 For commands whose lint output is split by line, Python unittest progress,
 separators, timings, and result summaries contribute no units. A failing or
 errored test contributes its case ID. Its traceback and any accompanying
-lint self-test failure summary contribute no additional units. The judge
-normalizes the unittest transcript before truncating lint output, and
-failure replay applies the same rules to raw command output.
+lint self-test failure summary contribute no additional units. `tools/check` normalizes the unittest transcript before truncating lint
+output. The pre-landing report keeps complete redacted output, and the
+signature reader and failure replay apply the same rules to its transcript.
 
 For `tools/api-docs-check --check`, lines starting with
 `api-docs-check: main: ` report merge-base findings outside the item's
