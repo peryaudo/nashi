@@ -217,3 +217,14 @@ The standard environment probe sets the mounted locale explicitly to `en_US_POSI
 locale default. The environment description probe records emptiness because the description may include private names.
 The probes record initial and late counts and use bounded run-loop turns for mounted changes. The oracle has yet to
 confirm the signatures and observed behavior.
+
+## Ended the process
+
+- Oracle request `001797757977740-99d565f4`, B6: assigning `AnyHashable("other")` to the
+  `wrappedValue` of a `Binding<AnyHashable>` projected from an initialized, mutable
+  `Binding<Int>` holding `7` ended the process with a failed cast from `String` to `Int`.
+  A projected binding must receive a value whose underlying value can be cast to the
+  original binding's value type. The rejected probe was discarded through `tools/conform`.
+  `binding_hashable_before_mismatch` observes the projection immediately before the assignment,
+  and `binding_hashable_same_type_write` uses the same string input with a string base.
+  The earlier `binding_hashable_value` observes an integer input with the integer base.
