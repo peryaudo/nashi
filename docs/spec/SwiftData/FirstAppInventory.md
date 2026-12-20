@@ -52,6 +52,10 @@ is under one of three areas of the backlog, and all compile probes are this area
 | `SwiftData/Query` | the struct `Query`, its conformance and initializer, and the macro `Query()` |
 | `SwiftData/Store` | everything else |
 
+`SwiftData/Store` later transcribed its types whole and put the entries of `SchemaMigrationPlan`,
+`DataStoreConfiguration` and `Schema.Relationship.DeleteRule` under areas of their own; see
+[its memo](Store.md#scope).
+
 None of the three is listed in `conformance/TARGET_AREAS.txt` by this item. Every type entry has
 `membersTranscribed` false: only the members the first app uses are entered, and the owning area
 transcribes the rest. A coverage figure computed now says nothing about the whole module.

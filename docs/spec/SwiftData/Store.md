@@ -1,0 +1,284 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftData/Store
+
+The store of SwiftData, as far as it is held in memory: schema, configuration, container, context,
+fetch, save, uniqueness, relationships with an inverse, and the model actor. The macros are
+`SwiftData/Macros`, `@Query` is `SwiftData/Query`. The oracle has not run for this area: nothing below is
+an observation except where a golden of `SwiftData/FirstAppInventory` is named.
+
+## Sources
+
+Read 2026-12-19 from developer.apple.com (the JSON form of the reference pages, one page a second). Each
+symbol's page is the `url` of its entry in `api-docs/SwiftData.json`. Cited below, under
+https://developer.apple.com/documentation/swiftdata unless a full address is given:
+
+| Tag | Page |
+|---|---|
+| [X] | https://developer.apple.com/documentation/swiftdata/modelcontext |
+| [Xi] | https://developer.apple.com/documentation/swiftdata/modelcontext/insert(_:) |
+| [Xd] | https://developer.apple.com/documentation/swiftdata/modelcontext/delete(_:) |
+| [Xm] | https://developer.apple.com/documentation/swiftdata/modelcontext/model(for:) |
+| [Xr] | https://developer.apple.com/documentation/swiftdata/modelcontext/registeredmodel(for:) |
+| [Xa] | https://developer.apple.com/documentation/swiftdata/modelcontext/autosaveenabled |
+| [Xs] | https://developer.apple.com/documentation/swiftdata/modelcontext/save() |
+| [Xt] | https://developer.apple.com/documentation/swiftdata/modelcontext/transaction(block:) |
+| [Xb] | https://developer.apple.com/documentation/swiftdata/modelcontext/rollback() |
+| [Xf] | https://developer.apple.com/documentation/swiftdata/modelcontext/fetch(_:) |
+| [FD] | https://developer.apple.com/documentation/swiftdata/fetchdescriptor (and the pages of its properties) |
+| [C] | https://developer.apple.com/documentation/swiftdata/modelcontainer (and the pages of its members) |
+| [MC] | https://developer.apple.com/documentation/swiftdata/modelconfiguration (and the pages of its members) |
+| [V] | https://developer.apple.com/documentation/swiftdata/schema/version-swift.struct (and the pages of its members) |
+| [PM] | https://developer.apple.com/documentation/swiftdata/persistentmodel |
+| [PI] | https://developer.apple.com/documentation/swiftdata/persistentidentifier |
+| [BD] | https://developer.apple.com/documentation/swiftdata/backingdata |
+| [RC] | https://developer.apple.com/documentation/swiftdata/relationshipcollection |
+| [Arr] | https://developer.apple.com/documentation/swift/array and https://developer.apple.com/documentation/swift/optional |
+| [uniq] | https://developer.apple.com/documentation/swiftdata/schema/attribute/option/unique |
+| [R] | https://developer.apple.com/documentation/swiftdata/relationship(_:deleterule:minimummodelcount:maximummodelcount:originalname:inverse:hashmodifier:) |
+| [Rel] | https://developer.apple.com/documentation/swiftdata/defining-data-relationships-with-enumerations-and-model-classes |
+| [Pre] | https://developer.apple.com/documentation/swiftdata/preserving-your-apps-model-data-across-launches |
+| [Srv] | https://developer.apple.com/documentation/swiftdata/maintaining-a-local-copy-of-server-data |
+| [MA] | https://developer.apple.com/documentation/swiftdata/modelactor (and the pages of its members) |
+| [mMA] | https://developer.apple.com/documentation/swiftdata/modelactor() |
+| [W1] | https://developer.apple.com/videos/play/wwdc2023/10195/ (Model your schema with SwiftData) |
+| [W2] | https://developer.apple.com/videos/play/wwdc2023/10196/ (Dive deeper into SwiftData) |
+
+[W1] and [W2] were read through a summary of the page's transcript, so a claim that rests on them alone
+is also listed under "Unspecified".
+
+## Scope
+
+Implemented and probed in this area: what the sections "Documented behavior" and "Unspecified" name.
+Every other member of a type the area owns is declared and traps; the list is in
+[the gaps file](../../known-gaps/SwiftData/Store.md).
+
+The area owns, and `api-docs` has whole: `Schema`, `Schema.Version`, `Schema.Attribute` and its `Option`,
+`Schema.Relationship` and its `Option`, `Schema.Entity`, `Schema.PropertyMetadata`, `SchemaProperty`,
+`ModelConfiguration` with `GroupContainer` and `CloudKitDatabase`, `ModelContainer`, `ModelContext`,
+`FetchDescriptor`, `PersistentModel`, `PersistentIdentifier` with `ID`, `BackingData`,
+`RelationshipCollection`, `ModelActor`, `ModelExecutor`, `SerialModelExecutor`,
+`DefaultSerialModelExecutor` and `SwiftDataError`.
+
+Types that the signatures name but another area implements have their entries under that area, which is
+listed nowhere yet (`DECISIONS.md`, 2026-12-14, the decision on which area owns which entries):
+
+| Area | Types |
+|---|---|
+| `SwiftData/DeleteRules` | `Schema.Relationship.DeleteRule` (`nullify` alone is declared) |
+| `SwiftData/Migration` | `SchemaMigrationPlan`, `VersionedSchema` |
+| `SwiftData/History` | `HistoryDescriptor`, `HistoryTransaction` |
+| `SwiftData/DataStore` | `DataStoreConfiguration`, `EditingState` |
+| `SwiftData/BatchedFetch` | `FetchResultsCollection` |
+
+## What the declarations say
+
+- Availability is iOS 17.0 except: `PersistentIdentifier` and its members iOS 16.0 (its inventory entry
+  said 17.0 and is corrected); `Schema.entity(for:)`, `Schema.entityName(for:)`, the members of history
+  and data stores, `erase()` iOS 18.0; `PersistentModel.Root` and the variadic
+  `Schema.init(_:version:)` iOS 26.0.
+- Six entries date from iOS 27.0, later than the oracle's iOS 26.2, and are not declared:
+  `PersistentIdentifier.isTemporary`, `ModelContainer.configurationName(forStoreIdentifier:)`,
+  `ModelContainer.storeIdentifier(forConfigurationNamed:)`, `Schema.Attribute.isCodable`,
+  `Schema.Attribute.Option.codable` and `SwiftDataError.unknownDataStoreSchema`.
+- `ModelContainer.deleteAllData()` is deprecated; `erase()` is the later call.
+- Requirements, as the pages mark them. `PersistentModel`: `init(backingData:)`, `schemaMetadata`,
+  `persistentBackingData`, `Root` (defaulted to `Self`); all its other members are extension members [PM].
+  `ModelActor`: `modelContainer` and `modelExecutor`; `modelContext`, `unownedExecutor` and the subscript
+  are extension members [MA]. `SchemaProperty`: all eight, with default implementations of `isAttribute`,
+  `isOptional`, `isRelationship` and `isTransient`. `BackingData`: all.
+- A stored constant of the documentation (`let`) is declared as a read-only property, since a declared
+  body may only trap. An implementation may make it a constant again.
+- `BackingData` has `getValue(forKey:)` and `setValue(forKey:to:)` in five forms each, chosen by the value:
+  a model, an optional model, a collection of models, a `Codable` value, and a collection of models that
+  is itself `Codable` [BD]. `PersistentModel` repeats them.
+- `Array` and `Optional` conform to `RelationshipCollection` [Arr]; the condition is not documented (U11).
+
+### What the implementation has to add
+
+- **D1.** `PersistentModel.createBackingData()` returns `some BackingData<P>`. A body that only traps gives
+  the compiler no underlying type, so the entry exists and the declaration does not. The implementation
+  adds it with its own concrete type, which stays non-public.
+- **D2.** `@Model` must now generate the three requirements named above, and `@ModelActor` must generate
+  `modelContainer`, `modelExecutor` and an initializer [mMA]. The requirements have no defaults, as the
+  documentation gives none, so a `@Model` class does not compile on the target until the macro does so.
+- **D3.** A public helper that an expansion calls must be a documented symbol. The documented ones are
+  `createBackingData()`, `getValue(forKey:)`, `setValue(forKey:to:)`, `persistentBackingData`,
+  `Schema.PropertyMetadata.init(name:keypath:defaultValue:metadata:)`, the initializers of
+  `Schema.Attribute` and `Schema.Relationship`, and `DefaultSerialModelExecutor.init(modelContext:)`.
+- **D4.** What the area does not implement must trap and not pass silently: in particular a container whose
+  configuration is not in memory, one given a migration plan, and a relationship constraint it does not
+  enforce.
+
+## Documented behavior
+
+### Schema
+
+- A version has a major, minor and patch part, none negative. Versions order by the precedence of semantic
+  versioning, and have a textual description whose form is not given [V] (U1).
+- A schema built from types has version 1.0.0 unless one is given. The container's `schema` is the one
+  passed to its initializer [C].
+- A schema finds related model types from the types it is given [W2] (U2).
+- A model's stored properties become attributes when their type is a basic value or `Codable`, and
+  relationships when it is a model or a collection of models [Pre].
+
+### Configuration and container
+
+- `isStoredInMemoryOnly` is false by default, and true makes storage last only as long as the process
+  holds it; `allowsSave` is true by default and says whether the storage can be written [MC].
+- A container has at least one configuration. With none given it makes one from the entitlements and the
+  type's defaults [C].
+- `mainContext` is bound to the main actor, and autosave is on for it; a context made by
+  `ModelContext(container)` has autosave off and gives back that container [C] [Xa] [X].
+
+### Context
+
+- An inserted model has a temporary identifier until the first save that includes it, then a permanent
+  one. `rollback()` before that save drops the model [Xi].
+- Inserting the root of a graph of related models inserts the rest, also when some are already known [X].
+- `hasChanges` is true while there is unsaved work [X]. `insertedModelsArray`, `changedModelsArray` and
+  `deletedModelsArray` hold what the next save writes, changes and removes.
+- `save()` writes the pending inserts, changes and deletes [Xs]. `transaction(block:)` runs its closure
+  and then does the same [Xt].
+- `delete(_:)` takes effect at the next save; an unsaved model is simply dropped [Xd].
+- `rollback()` drops pending inserts and deletes and returns changed models to the last committed state [Xb].
+- `registeredModel(for:)` gives nil for an identifier the context does not know [Xr]. `model(for:)` gives,
+  for such an identifier, an unsaved model that carries it [Xm].
+
+### Fetch
+
+- Without a predicate all models of the type match; with no match the result is empty [Xf] [FD].
+- Sort descriptors apply in the order of the array. `fetchLimit` is nil by default and nil means no limit.
+  `fetchOffset` skips that many matches, and an offset at or past the end gives nothing; its type is
+  optional and its documented default is 0 (U7). Limit and offset combine [FD].
+- `includePendingChanges` is true by default: unsaved changes take part in the match. False matches the
+  persisted state [FD].
+- `fetchCount(_:)` gives the number of matches, `fetchIdentifiers(_:)` their identifiers.
+
+### Uniqueness
+
+- No two models of a type have the same value of a `.unique` attribute [uniq].
+- Inserting a model whose unique value exists updates the stored one and is no error [Srv] [W1]. Which
+  object remains and when the replacement happens is not documented (U8).
+
+### Relationships
+
+- `inverse` names the property on the other model that forms the other side [R] [Rel].
+- The default delete rule is `nullify`: deleting a model clears the references to it and keeps the
+  related models [Rel].
+- Both counts default to 0. They are enforced for an optional property only when it is not nil [R].
+
+### Model actor
+
+- The actor's context serializes its work; code uses `modelContext` and not the executor's [MA].
+- The subscript gives the model of an identifier as the asked type, or nil.
+- `unownedExecutor` is a reference to the actor's model executor, so the executor runs the actor's jobs.
+
+## Unspecified: confirm with a probe
+
+Rules for all of these: one in-memory container per case with a configuration name of its own; autosave off
+unless the case is about it; never record an identifier, a URL or a hash, only comparisons of them; sort every
+fetch whose order is not the subject; record a thrown error as its type and, for `SwiftDataError`, which of
+the documented constants it equals.
+
+- **U1. Version.** Description of (1,0,0), (0,0,0), (1,2,3), (10,20,30): three parts joined by points, or
+  another form. `<` over the pairs (1,9,9)/(2,0,0), (1,2,0)/(1,10,0), (1,0,1)/(1,0,2) and equal versions: part
+  by part as numbers, or as text.
+- **U2. Schema contents.** For two models joined by a relationship, the sorted names of `entities` when both
+  types are passed and when only one is: whether the second is found. `entitiesByName` keys, `version` by
+  default and when (2,1,0) is passed, `entityName(for:)`.
+- **U3. Entity contents.** For a model with a plain, an optional, a `.unique`, a `@Transient` and a to-many
+  property: sorted names of `attributes`, `relationships`, `storedProperties`; `uniquenessConstraints`; for
+  each property `isOptional`, `isUnique`, `isTransient`, `isAttribute`, `isRelationship`; for the
+  relationship `destination`, `inverseName`, `isToOneRelationship`, `minimumModelCount`,
+  `maximumModelCount`. Tells whether a transient property is in the entity and whether an inverse found by
+  inference is written there.
+- **U4. Configuration.** `name` for nil, "" and "stub", each by the six-argument initializer and by
+  `init(isStoredInMemoryOnly:)`: empty, "default" or the text given. `isStoredInMemoryOnly`, `allowsSave`,
+  and `schema == nil`. `url.path` for an in-memory configuration may hold a path of the machine: record only
+  whether it equals "/dev/null" and its last component. Equality of two configurations with equal arguments
+  and with a different name. The type of `id`, as text, and whether it equals `name`: no page gives it, so
+  the conformance to `Identifiable` is not declared.
+- **U5. Container.** `configurations.count` and the names for one and two in-memory configurations;
+  `container.schema === schema`; `mainContext === mainContext` on two reads; `autosaveEnabled` of both kinds
+  of context; `context.container === container`; `==` of a container, and of a context, with itself and with
+  another. Two containers made from equal in-memory configurations: whether a model saved in one is
+  fetched in the other. Two configurations of the same name in one container: an error or not, and which.
+  A type that is not in the schema: what `insert` followed by `save`, and a fetch, do (bounded separately:
+  the process may end).
+- **U6. Life of an insert.** Read `hasChanges`, the counts of the three arrays, `fetchCount` with and without
+  pending changes, `model.modelContext === context`, `model.hasChanges` and `model.isDeleted` at: before
+  insert, after insert, after save, after a property change, after setting a property to the value it has,
+  after save, after delete, after save. Whether `persistentModelID` before and after the first save are
+  equal; whether `storeIdentifier` is nil before and after; `entityName`; whether an identifier read before
+  the save still finds the model by `registeredModel(for:)`. Inserting the same model twice.
+- **U7. Fetch.** Five models with equal sort keys in two of them. Order for one and two descriptors, forward
+  and reverse; nil values in an optional key, first or last in each direction; text keys "a", "B", "é", "10",
+  "2" with the default comparison and with `.lexical`. Limit 0, 2 and above the count; offset 0, 1, the count,
+  above it; both together; the default of `fetchOffset`, nil or 0. Whether `fetchCount` heeds limit and
+  offset. Identity: two fetches give the same object, and the object is the one inserted.
+- **U7a. Predicates on the store.** The forms of `docs/spec/Foundation/Predicate.md` (equality with a
+  captured value, `localizedStandardContains`, an optional array captured and `contains`, conditional
+  `if`/`else`), each over saved models and again over unsaved ones, against the same predicate evaluated in
+  memory on an array. Also a to-many property's `isEmpty` and `contains(where:)`. The first-app forms first.
+  A form the store refuses: the error, and whether it is refused also when only unsaved models exist.
+- **U7b. Pending changes.** One saved model changed without a save so that it starts, and one so that it
+  stops, matching; one unsaved and one deleted model: results with `includePendingChanges` true and false,
+  and the property values seen on the models the second fetch gives.
+- **U8. Uniqueness.** Models with a unique `code` and a plain `value`. (a) Insert A(1), save, insert B(1), and
+  read before and after the save: `fetchCount`, the values fetched, which of A and B (by `===`) is fetched,
+  each one's `modelContext == nil`, `isDeleted` and own `value`, and the identifier's equality with A's old
+  one. (b) Both inserted before one save, in both orders: which values win. (c) B saved from a second context:
+  what the first context's A and a new fetch there show. (d) A property changed so that it collides: error or
+  merge. (e) B with a nil optional or an empty to-many where A had a value: overwritten or kept. (f) A with
+  related models and a B without them: what becomes of them. (g) Two unique attributes that collide with two
+  different models.
+- **U9. Relationships.** A parent with `@Relationship(inverse:)` to a to-many of children with an optional
+  parent. Set the child's parent, or append to the parent's array, and read the other side: before either is
+  inserted, after insert without save, after save. Insert the parent alone and count the children; insert a
+  child alone and count the parents. Remove a child from the array; move a child to a second parent; append
+  the same child twice. Order of the array as appended and, after a save, in a second context: compare as a
+  set and record only whether the order was kept, since a varying order is no golden. The same without
+  `@Relationship` on either side: whether the inverse is inferred. Delete the parent with the default rule:
+  the child's parent before and after the save, and the children's count.
+- **U10. Transaction, rollback, delete.** `hasChanges` after `transaction`; whether work pending before the
+  call is written too; a closure that throws: which error leaves the call, and whether the inserts made in
+  the closure, and those made before it, are dropped, pending or saved; a transaction in a transaction.
+  `rollback` after an insert, a change and a delete each: counts, property values, `modelContext`. A save
+  with `allowsSave` false: the error. Autosave of `mainContext`: after an insert and one turn of the run loop,
+  `hasChanges` and what a second context fetches; only a case whose answer does not vary is kept.
+- **U11. `RelationshipCollection`.** A compile probe passes `[Model]` and `[Model]?` to a generic function
+  over `RelationshipCollection` and assigns `PersistentElement.self` to `Model.Type`; a second records
+  whether `Model?` and `Set<Model>` are accepted, each in a probe of its own since a refusal does not build.
+  Declared on the target: an array of models, and an optional of a conforming collection.
+- **U12. Model actor.** From an actor made with the generated `init(modelContainer:)`: `modelContainer ===`
+  the one given; `modelContext` the same object on two reads, different from `mainContext` and equal to the
+  executor's; `autosaveEnabled`; `Thread.isMainThread` in an isolated method, for an actor made on the main
+  actor and one made in a detached task; the subscript for a known identifier, for one of another type, and
+  for one deleted. Insert and save in the actor, then fetch in `mainContext`: the count, and the value of a
+  model the main context already held and has not fetched again, and after it fetches.
+- **U13. Two contexts.** A save in one, then in the other: a new fetch, the property values of a model held
+  from before, and which value stays when both changed the same property and both save (error or last one).
+- **U14. Model identity.** `==` and hash equality of a model with itself and of the same record fetched in
+  two contexts; of two unsaved models with equal values; `id == persistentModelID`; a model used as the key of
+  a set from before to after its first save, whether it is still found.
+- **U15. Value kinds.** One model with `Bool`, `Int`, `Int64`, `Double`, `Float`, `String`, `Date`, `Data`,
+  `UUID`, `URL`, `Decimal`, an optional of each, `[String]`, a `Codable` structure and a `Codable` enumeration
+  with raw values: save, then read from a second context, and record equality with what was written, for
+  ordinary and extreme values (empty, the largest integers, -0.0, infinity; NaN in a case of its own).
+
+Ended processes are recorded only as such, with the precondition and the probe pair that bounds it.
+
+## Order of work for the probes
+
+The first app needs, in this order: U7 and U7a, U8 (a) and (b), U9, U12, U10's plain transaction, U5, U4. Every
+current entry of the area also needs a compile probe, or `tools/api-docs-check` refuses the area when it is
+listed. Entries of one type may share a probe. The probes of members that the target does not implement
+only type-check them, within closures that are never called.
+
+## Not probed
+
+- Everything under "Unspecified": no golden of this area exists.
+- Whether two in-memory containers alive at once can disturb each other in a probe process; U5's pair of
+  containers with equal configurations settles it and should be recorded first.
+- Constraint counts of relationships (`minimumModelCount`, `maximumModelCount`): a to-many with a minimum of 1
+  saved empty and with a maximum of 2 saved with three, recording the error and the state after it.
