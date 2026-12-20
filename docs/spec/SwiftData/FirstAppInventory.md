@@ -332,7 +332,10 @@ The signature is the one in `api-docs/SwiftUI.json` and the public witness
 `SwiftUI/FirstAppInventory/compile_ownership_member_modelContainer`.
 The modifier traps until the Query area implements container injection.
 
-`Query` declares the main-actor type and its DynamicProperty conformance.
+`Query` declares the main-actor property wrapper and its DynamicProperty
+conformance. Its initializer takes the optional predicate, descriptors and
+transaction with the documented defaults [Qt]. The initializer and getter
+trap until the Query area implements fetching and view updates.
 The `Query()` plugin generates a peer with the leading underscore and an
 accessor that reads the peer's wrapped value, as required by the declaration
 and the backing-peer assignment in `compile_macro_Query`.
@@ -344,5 +347,11 @@ page gives a main-actor, preconcurrency, read-only property returning the generi
 property's read-only status and isolation come from the documentation.
 
 The related SwiftUI signatures and compile witnesses are recorded in
-[SwiftUI/FirstAppInventory](../SwiftUI/FirstAppInventory.md). The new witnesses
-await oracle verification and target declaration implementation.
+[SwiftUI/FirstAppInventory](../SwiftUI/FirstAppInventory.md). All five new
+compile witnesses have oracle goldens recording `compiles: true`. They do
+not execute the initializer, getter, or modifiers. The context property
+and scene and view modifiers are declared in extensions in SwiftData, with
+trapping accessors and bodies.
+
+The completed target declaration run reported 57/57 PASS for this inventory,
+including the macro and both initializer witnesses.

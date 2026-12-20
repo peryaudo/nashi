@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftUI/FirstAppInventory
 
-The target build succeeds. After applying the witness inventory, the public
-conformance judge reports 291/421 PASS (130 FAIL), including the new
-`compile_View_modifier_unconstrained` witness. All failing probes are
-listed below and remain unskipped.
+The target build succeeds. After the Query declaration additions, the public
+conformance judge reports 295/425 PASS (130 FAIL), with all four new Query
+integration witnesses passing in focused runs. All failing probes remain
+listed below and unskipped.
 The UIKit `UIImage` signature is now available and its compile probe passes.
 
 ## Missing signature dependencies
@@ -17,7 +17,7 @@ The UIKit `UIImage` signature is now available and its compile probe passes.
   reported 0/1 PASS because the witness's receiver `Text` lacks its `View`
   conformance. It waits for that conformance. The additional public witness
   `compile_View_modelContainer_EmptyView` checks the modifier independently
-  and awaits its first oracle and target runs.
+  and passes against its oracle golden.
 
 The stroke members remain undeclared until their signature dependencies are available.
 

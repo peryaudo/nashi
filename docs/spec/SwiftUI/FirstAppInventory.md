@@ -626,4 +626,11 @@ pages fetched on 2026-12-20, with compile-only witnesses in this inventory.
   new witness.
 
 The functions that reference the modifier and context APIs are never invoked.
-The new compile witnesses await oracle verification and a target judge run.
+Each of the four SwiftUI witnesses above has an oracle golden recording
+`compiles: true`. `Transaction` is declared in SwiftUI. The SwiftData module
+extends `EnvironmentValues`, `Scene` and `View` because it builds after
+SwiftUI. Their accessors and modifier bodies trap pending Query implementation.
+
+All four new witnesses passed in focused target runs. The full inventory
+judge reported 295/425 PASS (130 FAIL), compared with 291/421 PASS before the
+four additions. The original Text modifier witness remains a known gap.

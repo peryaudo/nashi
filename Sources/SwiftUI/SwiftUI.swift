@@ -115,6 +115,8 @@ public nonisolated struct Divider {
     public nonisolated init() { nashiUnimplemented("Divider.init()") }
 }
 
+@frozen public struct Transaction {}
+
 public protocol DynamicProperty {
     mutating func update()
 }
