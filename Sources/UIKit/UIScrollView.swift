@@ -96,15 +96,21 @@ open class UIScrollView: UIView {
     }
     private var previousAdjustedInset: UIEdgeInsets = .zero
     private var hasEnteredVisibleWindow = false
-    private func updateAdjustedInset(followLeadingEdge: Bool = false) {
+    private func updateAdjustedInset(followLeadingEdge: Bool = false, translateOffset: Bool = false) {
         let adjusted = adjustedContentInset
         let previous = previousAdjustedInset
         guard adjusted != previous else { return }
         previousAdjustedInset = adjusted
         var offset = contentOffset
-        if followLeadingEdge {
-            if offset.x == -previous.left && adjusted.left.isFinite { offset.x = -adjusted.left }
-            if offset.y == -previous.top && adjusted.top.isFinite { offset.y = -adjusted.top }
+        if translateOffset || followLeadingEdge {
+            if translateOffset || offset.x == -previous.left {
+                let x = offset.x + previous.left - adjusted.left
+                if x.isFinite { offset.x = x }
+            }
+            if translateOffset || offset.y == -previous.top {
+                let y = offset.y + previous.top - adjusted.top
+                if y.isFinite { offset.y = y }
+            }
         }
         if offset != contentOffset { contentOffset = offset }
         adjustedContentInsetDidChange()
@@ -116,11 +122,18 @@ open class UIScrollView: UIView {
         didSet { updateAdjustedInset(followLeadingEdge: contentInsetAdjustmentBehavior == .never) }
     }
     open func adjustedContentInsetDidChange() {} // Default callback, memo D16.
+    internal override func windowAttachmentDidChange() {
+        hasEnteredVisibleWindow = false
+        updateWindowInsets()
+    }
+    private func updateWindowInsets() {
+        let entered = window?.hasBeenShown == true && !hasEnteredVisibleWindow
+        if entered { hasEnteredVisibleWindow = true }
+        updateAdjustedInset(translateOffset: entered)
+    }
     open override func layoutSubviews() {
         super.layoutSubviews()
-        let visible = window?.isHidden == false
-        updateAdjustedInset(followLeadingEdge: visible && !hasEnteredVisibleWindow)
-        hasEnteredVisibleWindow = visible
+        updateWindowInsets()
         let requestedOffset = contentOffset
         constrainOffset(duringLayout: true)
         layoutIndicators(requestedOffset: requestedOffset)

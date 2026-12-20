@@ -172,8 +172,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         willMove(toWindow: newWindow)
         for child in subviews { child.willChangeWindow(newWindow) }
     }
+    internal func windowAttachmentDidChange() {}
     private func didChangeWindow() {
         for child in subviews { child.didChangeWindow() }
+        windowAttachmentDidChange()
         didMoveToWindow()
     }
     private func attach(_ view: UIView, position: ([CALayer]) -> Int) {
@@ -350,7 +352,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func layoutMarginsDidChange() { nashiUnimplemented("UIView.layoutMarginsDidChange()") }
     open var safeAreaInsets: UIEdgeInsets {
-        guard let host = (self as? UIWindow) ?? window, !host.isHidden, !isHidden else { return .zero }
+        guard let host = (self as? UIWindow) ?? window, host.hasBeenShown, !isHidden else { return .zero }
         // Pinned screen safe area, UIScrollView/adjusted_window_small.
         let screenFrame = host.screen.bounds
         let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
@@ -608,6 +610,7 @@ open class UIWindow: UIView {
     private var presentationContainer: UIView?
     private var contentContainer: UIView?
     private var appearancePending = false
+    internal private(set) var hasBeenShown = false
     private var presentationGeneration = 0
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
@@ -639,6 +642,7 @@ open class UIWindow: UIView {
                     resignKey()
                 }
             } else {
+                hasBeenShown = true
                 presentRoot()
             }
         }

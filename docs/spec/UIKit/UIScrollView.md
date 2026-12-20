@@ -99,7 +99,7 @@ Insets
 - D14. `automatic` always adjusts vertically for the content view of a controller shown by a navigation or tab bar
   controller, and adjusts horizontally where the scroll view scrolls horizontally and the safe area is not zero there
   [cases]. What it does outside such a controller is not said; see S16.
-- D15. The safe area insets of a view are zero while it is in no hierarchy or not visible [safe].
+- D15. The safe area insets of a view are zero while it is in no hierarchy or not visible [safe]. The simulator retains the adjusted safe-area contribution for a scroll view whose previously shown window is hidden, as observed in S18.
 - D16. `adjustedContentInsetDidChange()` is called on the scroll view when the adjusted insets change [didChange].
 
 Others that touch the goal
@@ -272,14 +272,17 @@ remain separate.
 - `snapshot_indicator_small_with_offset` records thumb lengths of content extent minus 6 and trailing alignment when the content fits but an offset beyond its end was requested. Subsequent layout after another setNeedsLayout without a new offset, negative insets that make the total content extent nonpositive, and viewports of 10 by 12 are not probed. Record the indicator subtrees and bounds after layout in each case.
 - The geometry records now use scalar arrays. This retains their recorded fields and geometry comparison while permitting the recorder to accept the target's values.
 
-## Follow-up probes awaiting oracle answers
+## Content growth and window visibility
 
-- S8: `size_grow_negative` and `size_grow_beyond` record offsets (-20, -30) and (500, 700)
-  before increasing content size from (300, 400) to (400, 500), immediately after the change,
-  and after layout. They distinguish retaining the original offset from clamping it to the
-  new extent, and immediate clamping from clamping during layout.
-- S18: `adjusted_visibility_nonzero_offset` records adjusted insets and offset starting from
-  (20, 35) in a detached scroll view. It then attaches the view to a shown full-screen window,
-  hides the window, and shows it again, observing the values immediately and after layout at
-  each transition. This distinguishes adjustment of the offset from adjustment of the insets
-  alone at a nonzero initial position.
+- S8: `size_grow_negative` records (-20, -30) before increasing content from (300, 400)
+  to (400, 500), and (0, 0) immediately afterward and after layout. `size_grow_beyond`
+  records (500, 700) before growth and (300, 420) afterward and after layout. Growth
+  clamps the offset immediately to the new extent, as shrinking does.
+- S18: `adjusted_visibility_nonzero_offset` records zero insets and (20, 35) while
+  detached. Immediately on attaching to an already shown full-screen window, the
+  adjusted insets are (62, 0, 34, 0) and the offset is (20, -27). Layout, hiding the
+  window, layout while hidden, showing it again and subsequent layout all retain these
+  values. On first entry to a shown window, the offset moves by the difference of
+  the leading adjusted insets even when it starts away from the leading edge.
+  Previously established safe-area contributions persist through the window's hide/show
+  transition, contrary to a reading of D15 in which a hidden ancestor resets those insets.
