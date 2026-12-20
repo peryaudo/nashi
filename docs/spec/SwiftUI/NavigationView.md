@@ -116,7 +116,6 @@ The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, 
 - V4: `two_builder_children` gives only the second view a title and records whether each child evaluates and lays out.
 - V5: `inner_style` applies the style on the content inside the builder.
 - E2 and E3: `title_change_default`, `title_change_styled`, and `item_resize` record mounting and one state change, including all three body counts and the geometry and title after each step. The revised `title_change_default`, `titled_default` and `untitled_default` add a second capture after a longer settle before any state change.
-- The holdout covers titled mounting with the explicit stack style and a differently sized toolbar item, untitled fixed content, a title change with the shorthand style, and state-driven resizing of a toolbar item. Its public counterparts vary the inputs and record the same observations.
 
 The mounted probes use UIApplication.windows to save the previous key window. Its documented membership includes hidden and shown app-owned windows (UIKit/FirstAppInventory.md, B1); the target tracks live windows weakly at creation, in creation order for the currently supported normal window level. Ordering across levels and lifetime observations of this application-wide property remain unprobed.
 
