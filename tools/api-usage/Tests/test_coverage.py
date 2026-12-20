@@ -89,7 +89,7 @@ class UsageCoverage(unittest.TestCase):
         declared = runpy.run_path(str(TOOL.with_name("first-app")))["declared"]
         self.assertEqual(declared(self.root, "Kit"), ({
             name: {False} for name in ("Value", "Value.visible()", "Value._underscored()", "Value.unavailable()", "Value.count")
-        }, {}))
+        }, {}, set(), {}))
 
     def test_first_app_traps_in_external_extensions_and_unresolved_candidates(self):
         self.docs(symbol("Value", "struct"), symbol("Alternate", "struct"),
@@ -141,6 +141,56 @@ func ambiguous() { unknown.action() }
                                   "|---|---|---|---|\n"
                                   "| Kit | Value.action() | Extensions | unresolved candidate |\n"
                                   "| Kit | Value.run() | Extensions | attributed |\n")
+
+    def test_first_app_traps_in_superclasses_and_full_witness_call_names(self):
+        self.docs(symbol("Base", "class"), symbol("Middle", "class"),
+                  symbol("Child", "class"), symbol("Override", "class"),
+                  symbol("Contract", "protocol"),
+                  symbol("Child.notification", "property", compileProbe=None),
+                  symbol("Override.notification", "property", compileProbe=None),
+                  symbol("execute(_:_:)", "function", declaration="func execute(_ value: Int, _ body: () -> Void)"))
+        self.put("Sources/Kit/Base.swift", """public class Base {
+    public class var notification: Int { nashiUnimplemented("Base.notification") }
+}
+public class Middle: Base {}
+public class Child: Middle, Contract {}
+public class Override: Base {
+    public override class var notification: Int { 1 }
+}
+public protocol Contract {}
+public extension Contract {
+    static var notification: Int { 2 }
+}
+public func execute(_ value: Int, _ body: () -> Void) { nashiUnimplemented("execute(_:_:)") }
+""")
+        self.put("docs/first-app-ownership.json", json.dumps({"version": 2, "groups": [], "aliases": []}))
+        source = "public probe fixture\n"
+        self.put("conformance/goldens/" + PROBE + ".json", json.dumps({
+            "schema": 1, "probe": PROBE, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+            "records": [{"key": "compiles", "kind": "value", "value": True}], "screenshots": []}))
+        self.put("docs/first-app-compile-probes.json", json.dumps({"version": 2, "entries": [
+            {"probe": PROBE, "reference": "execute(_:)", "symbol": "execute(_:)"}
+        ]}))
+        self.put("app/Package.swift", """// swift-tools-version: 6.1
+import PackageDescription
+let package = Package(name: "Fixture", targets: [.target(name: "Fixture")])
+""")
+        self.put("app/Sources/Fixture/App.swift", """import Kit
+let child = Child.notification
+let overridden = Override.notification
+execute(1) {}
+""")
+        result = run([TOOL.with_name("first-app"), "--root", self.root, "--app", self.root / "app"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.root / "docs/first-app.md").read_text()
+        self.assertIn("| Child.notification | members | 1 | yes | no entry | Child.notification | Child.notification: yes | app/Sources/Fixture/App.swift (1) |\n", report)
+        self.assertIn("| Override.notification | members | 1 | yes | no entry | Override.notification | Override.notification: no | app/Sources/Fixture/App.swift (1) |\n", report)
+        self.assertIn(f"| execute(_:) | members | 1 | yes | yes | execute(_:_:) (oracle compiles: {PROBE}) | execute(_:_:): yes | app/Sources/Fixture/App.swift (1) |\n", report)
+        self.assertEqual(report.split("## Symbols with trapping declarations\n", 1)[1],
+                         "\n| Module | Symbol | Trapping source modules | Reference evidence |\n"
+                         "|---|---|---|---|\n"
+                         "| Kit | Child.notification | Kit | attributed |\n"
+                         "| Kit | execute(_:_:) | Kit | attributed |\n")
 
     def first_app_reference_columns(self, markdown):
         lines = []

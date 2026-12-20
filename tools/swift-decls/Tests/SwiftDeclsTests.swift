@@ -202,6 +202,7 @@ final class SwiftDeclsTests: XCTestCase {
 
     func testInheritanceClausesAreListed() throws {
         let report = try scan([("f.swift", "public class C: NSObject, P {}\nextension C.D: Q where T: R {}\nstruct S {}\n")])
+        XCTAssertEqual(report.files[0].declarations.filter(\.isClass).map(\.name), ["C"])
         XCTAssertEqual(report.files[0].inheritance, [Inheritance(type: "C", inherits: ["NSObject", "P"], line: 1),
                                                      Inheritance(type: "C.D", inherits: ["Q"], line: 2)])
     }
@@ -347,7 +348,7 @@ final class SwiftDeclsTests: XCTestCase {
         }
         let answer = try SwiftDeclsCore.run([directory + "/good.swift"])
         let report = try JSONDecoder().decode(Report.self, from: Data(answer.utf8))
-        XCTAssertEqual(report.format, 5)
+        XCTAssertEqual(report.format, 6)
         XCTAssertEqual(report.files.map(\.path), [directory + "/good.swift"])
         XCTAssertEqual(report.files[0].declarations.map(\.name), ["f()"])
     }

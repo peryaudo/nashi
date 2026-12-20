@@ -316,7 +316,7 @@ excluded from framework counts. SwiftSyntax cannot determine receiver types,
 resolve overloads, or discover the exports of frameworks whose inventory is absent. Some
 local members and standard-library references can occur among unresolved rows.
 `swift-decls` supplies public source declaration names, including inactive branches, using the
-[version 5 declaration report](../swift-decls/README.md).
+[version 6 declaration report](../swift-decls/README.md).
 A passing public compile probe from a listed target area is target evidence,
 including TypeIndex compile probes. A host pass is reported independently. `some` means only some matching entries qualify;
 `no entry` means there is no compile probe specified. Missing inventories are expected
@@ -329,7 +329,11 @@ reports every candidate symbol: yes if all matching source declarations have a d
 declaration matches or there is no named candidate. Any trapping accessor counts.
 Public declarations are scanned across all Sources modules. A member of an external
 receiver is matched by its written symbol name, including module-qualified extensions;
-members of locally declared types in unrelated modules are excluded. Unresolved rows
+members of locally declared types in unrelated modules are excluded. Where the receiver
+has no matching declaration, its source-declared superclass chain supplies inherited
+members. Initializer inheritance requires additional evidence. A witness call spelling
+omitting a label can resolve to the full inventory name when the entry links the same
+compile witness and contains the written labels in order. Unresolved rows
 report the status of each named candidate with its candidate module. The closing table
 lists distinct candidate symbols with at least one trapping declaration, the source
 modules declaring those bodies, and whether the reference is attributed or unresolved.

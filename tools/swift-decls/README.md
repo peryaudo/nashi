@@ -13,17 +13,21 @@ directory, a FIFO), a file that is not UTF-8, or one the parser reports syntax e
 run with exit status 1 and one line on standard error; a wrong command line exits 2. On success
 the answer is one JSON object on standard output, exit status 0.
 
-## Format, version 5
+## Format, version 6
 
 ```
-{"format": 5, "files": [<file>...]}            one <file> per argument, in the order given
+{"format": 6, "files": [<file>...]}            one <file> per argument, in the order given
 <file>        {"path", "declarations", "stubs", "inheritance", "comments", "unremovedAppleLanguages"}
-declaration   {"name", "kind", "line", "enclosing", "graphVisible", "traps"}
+declaration   {"name", "kind", "line", "enclosing", "graphVisible", "traps", "isClass"}
 stub          {"name", "what", "line"}
 inheritance   {"type", "inherits", "line"}
 comment       {"kind", "line", "endLine", "text"}
 unremovedAppleLanguages   [<line>...]
 ```
+
+Version 6 adds the Boolean `isClass` for declarations written as a class. The first
+inherited type of a class can be a superclass or a protocol; readers resolve it against
+class declarations before following superclass members.
 
 Version 5 adds the Boolean `traps` to each declaration. It is true when a function, initializer,
 subscript or property accessor body consists solely of a direct `nashiUnimplemented` call

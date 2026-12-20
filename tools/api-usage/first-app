@@ -132,19 +132,33 @@ def declared(root, module):
     files = coverage.source_files(root, ("Sources", module))
     paths = [Path(root).joinpath(*parts) for parts in files if parts[-1].endswith(".swift")]
     if not paths:
-        return {}, {}
+        return {}, {}, set(), {}
     data = command([ROOT / ".build/debug/swift-decls", *paths])
-    # tools/swift-decls/README.md, version 5. This report counts source declarations,
+    # tools/swift-decls/README.md, version 6. This report counts source declarations,
     # including those omitted by the compiler's symbol graph.
-    if data["format"] != 5 or [item["path"] for item in data["files"]] != list(map(str, paths)):
+    if data["format"] != 6 or [item["path"] for item in data["files"]] != list(map(str, paths)):
         raise coverage.Unusable(f"invalid declaration report for {module}")
     entries = []
+    classes = set()
+    inherited = defaultdict(set)
     for file in data["files"]:
+        local_classes = set()
         for entry in file["declarations"]:
             if (type(entry["traps"]) is not bool or type(entry["name"]) is not str or not entry["name"]
-                    or type(entry["enclosing"]) is not str or type(entry["kind"]) is not str):
+                    or type(entry["enclosing"]) is not str or type(entry["kind"]) is not str
+                    or type(entry["isClass"]) is not bool or type(entry["line"]) is not int):
                 raise coverage.Unusable(f"invalid declaration in {file['path']}")
             entries.append(entry)
+            if entry["isClass"]:
+                classes.add(entry["name"])
+                local_classes.add((entry["name"], entry["line"]))
+        for entry in file["inheritance"]:
+            if (type(entry["type"]) is not str or not entry["type"] or type(entry["line"]) is not int
+                    or type(entry["inherits"]) is not list
+                    or any(type(parent) is not str or not parent for parent in entry["inherits"])):
+                raise coverage.Unusable(f"invalid inheritance in {file['path']}")
+            if (entry["type"], entry["line"]) in local_classes and entry["inherits"]:
+                inherited[entry["type"]].add(entry["inherits"][0])
     roots = {entry["name"] for entry in entries
              if not entry["enclosing"] and entry["kind"] in {"type", "typealias"}}
     statuses = defaultdict(set)
@@ -154,10 +168,30 @@ def declared(root, module):
         statuses[name].add(traps)
         if enclosing and enclosing.partition(".")[0] not in roots:
             extensions[name].add(traps)
-    return dict(statuses), dict(extensions)
+    return dict(statuses), dict(extensions), classes, dict(inherited)
 
 
-def matching_declarations(module, symbol, declarations, extensions):
+def superclass_index(declarations, classes, inherited):
+    """Resolve the first inherited type of each class to a source-declared class."""
+    result = defaultdict(set)
+    for module, types in inherited.items():
+        for subclass, parents in types.items():
+            for parent in parents:
+                prefix, dot, name = parent.partition(".")
+                if dot and prefix in declarations:
+                    candidates = {(prefix, name)} if name in classes[prefix] else set()
+                elif parent in declarations[module]:
+                    candidates = {(module, parent)} if parent in classes[module] else set()
+                else:
+                    candidates = {(source, parent) for source, names in declarations.items() if parent in names}
+                if len(candidates) == 1:
+                    source, name = next(iter(candidates))
+                    if name in classes[source]:
+                        result[module, subclass].add((source, name))
+    return result
+
+
+def direct_declarations(module, symbol, declarations, extensions):
     """Match the module's own declarations and members of externally defined types."""
     matches = {}
     if bodies := declarations[module].get(symbol):
@@ -168,6 +202,30 @@ def matching_declarations(module, symbol, declarations, extensions):
         bodies = members.get(module + "." + symbol, set()) | members.get(symbol, set())
         if bodies:
             matches[source] = matches.get(source, set()) | bodies
+    return matches
+
+
+def matching_declarations(module, symbol, declarations, extensions, superclasses):
+    """Prefer a declaration on the receiver, then walk its source superclass chain."""
+    matches = defaultdict(set)
+    pending = [(module, symbol)]
+    seen = set()
+    while pending:
+        source_module, candidate = pending.pop()
+        if (source_module, candidate) in seen:
+            continue
+        seen.add((source_module, candidate))
+        direct = direct_declarations(source_module, candidate, declarations, extensions)
+        if direct:
+            for source, bodies in direct.items():
+                matches[source].update(bodies)
+            continue
+        stem, _ = usage["call_parts"](candidate)
+        receiver, dot, member = stem.rpartition(".")
+        if dot and member != "init":
+            suffix = candidate[len(receiver):]
+            pending.extend((parent_module, parent + suffix)
+                           for parent_module, parent in superclasses.get((source_module, receiver), ()))
     return matches
 
 
@@ -488,16 +546,22 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     indices = {}
     declarations = {}
     extensions = {}
+    classes = {}
+    inherited = {}
     source_modules = {parts[1] for parts in coverage.source_files(root, ("Sources",), required=True)
                       if len(parts) > 2 and parts[-1].endswith(".swift")}
     for module in sorted(modules | source_modules):
-        declarations[module], extensions[module] = declared(root, module)
+        declarations[module], extensions[module], classes[module], inherited[module] = declared(root, module)
+    superclasses = superclass_index(declarations, classes, inherited)
+    symbols_by_probe = defaultdict(list)
     suffixes = defaultdict(lambda: defaultdict(list))
     for module in sorted(modules):
         data = coverage.read(root, ("api-docs", module + ".json"), f"api-docs/{module}.json")
         symbols = coverage.parse_symbols(data, module, module) if data is not None else []
         indices[module] = usage["index_symbols"](symbols)
         for symbol in symbols:
+            if probe := symbol.get("compileProbe"):
+                symbols_by_probe[module, probe].append(symbol)
             stem, labels = usage["call_parts"](symbol["name"])
             if "." in stem:
                 suffixes[module][stem.rpartition(".")[2]].append((labels, symbol))
@@ -547,10 +611,32 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     trapping_symbols = defaultdict(set)
     trap_evidence = defaultdict(set)
 
+    def witness_names(module, witness):
+        symbol = witness["symbol"]
+        if symbol in indices[module][1]:
+            return {symbol}
+        # The oracle mapping records the written call, which can omit a trailing
+        # closure label. Inventory entries linked to that witness identify full names.
+        stem, labels = usage["call_parts"](symbol)
+        if labels is None:
+            return {symbol}
+        names = set()
+        for entry in symbols_by_probe[module, witness["probe"]]:
+            documented_stem, documented_labels = usage["call_parts"](entry["name"])
+            if (stem == documented_stem and documented_labels is not None
+                    and contains_labels(documented_labels, labels)):
+                names.add(entry["name"])
+        return names or {symbol}
+
+    def candidate_names(module, qualified, matches, exact):
+        return ({entry["name"] for entry in matches}
+                or set().union(*(witness_names(module, entry) for entry in exact))
+                or {qualified})
+
     def describe_traps(module, names, *, unresolved):
         statuses = []
         for symbol in sorted(names):
-            matches = matching_declarations(module, symbol, declarations, extensions)
+            matches = matching_declarations(module, symbol, declarations, extensions, superclasses)
             bodies = set().union(*matches.values())
             trap = ("yes" if bodies == {True} else "some" if True in bodies else
                     "no" if bodies == {False} else "unknown")
@@ -812,7 +898,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             if candidates:
                 for module, qualified, matches in candidates:
                     exact = witnesses.get(module, ())
-                    names = sorted({entry["name"] for entry in matches} or {entry["symbol"] for entry in exact} or {qualified})
+                    names = sorted(candidate_names(module, qualified, matches, exact))
                     evidence.append(module + ": " + ", ".join(names))
                     trap_statuses.extend(describe_traps(module, names, unresolved=True))
                     if exact:
@@ -831,14 +917,15 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             # The app is built for iOS: an overload that only other platforms have is none of its.
             matches = [entry for entry in matches if not off_ios(entry)] or matches
             exact = witnesses.get(module, ())
-            names = {entry["name"] for entry in matches} or {entry["symbol"] for entry in exact} or {qualified}
+            names = candidate_names(module, qualified, matches, exact)
             probes = ({entry.get("compileProbe") for entry in matches} | {entry["probe"] for entry in exact}) or {None}
             passed = {probe for probe in probes if probe in public and why(probe) is None}
             checked = "yes" if passed == probes else "some" if passed else "no" if probes - {None} else "no entry"
-            found = {symbol for symbol in names if matching_declarations(module, symbol, declarations, extensions)}
-            target_witnesses = {entry["symbol"]: entry["targetProbe"] for entry in exact
+            found = {symbol for symbol in names if matching_declarations(module, symbol, declarations, extensions, superclasses)}
+            target_witnesses = {symbol: entry["targetProbe"] for entry in exact
                                 if "targetProbe" in entry and on_target(entry["targetProbe"])
-                                and why(entry["targetProbe"]) is None}
+                                and why(entry["targetProbe"]) is None
+                                for symbol in witness_names(module, entry)}
             found.update(names & target_witnesses.keys())
             target_passed = {probe for probe in passed if on_target(probe)}
             has_target_witness = any(on_target(probe) for probe in probes & observed)
@@ -903,6 +990,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                   "Trap status describes public source bodies: yes, no, some (mixed overloads or branches),",
                   "or unknown (no matching source declaration or no named candidate). Any trapping accessor counts.",
                   "Externally defined receiver extensions are matched across source modules by their written names.",
+                  "Inherited members are matched through source-declared superclasses when the receiver lacks a declaration.",
+                  "Witness call spellings can resolve to full inventory labels when the inventory links the same compile probe.",
                   "Unresolved rows report statuses of named candidates without establishing receiver ownership.",
                   "Files list source-relative paths and reference counts, including package checkouts.",
                   "See `tools/api-usage/README.md` for limitations."])

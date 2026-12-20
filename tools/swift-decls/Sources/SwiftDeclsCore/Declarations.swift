@@ -24,6 +24,8 @@ public struct Declaration: Codable, Equatable, Sendable {
     public var graphVisible: Bool = true
     /// True when a body consists solely of a call to nashiUnimplemented.
     public var traps: Bool = false
+    /// True for a class declaration, whose first inherited type may be its superclass.
+    public var isClass: Bool = false
 }
 
 /// A body of a public member that does nothing, or gives one literal, and says nothing about it.
@@ -60,7 +62,7 @@ public struct FileReport: Codable, Equatable, Sendable {
 
 public struct Report: Codable, Equatable, Sendable {
     /// The version of the format tools/swift-decls/README.md states.
-    public var format = 5
+    public var format = 6
     public var files: [FileReport] = []
 }
 
@@ -328,7 +330,8 @@ struct Walker {
     mutating func record(_ name: String, _ kind: String, _ token: TokenSyntax, _ context: Context, _ decl: DeclSyntax, traps: Bool = false) {
         declarations.append(Declaration(name: (context.path + [name]).joined(separator: "."), kind: kind, line: line(token),
                                         enclosing: context.path.joined(separator: "."),
-                                        graphVisible: context.graphVisible && !graphHiddenName(name) && !graphHiddenDeclaration(decl), traps: traps))
+                                        graphVisible: context.graphVisible && !graphHiddenName(name) && !graphHiddenDeclaration(decl), traps: traps,
+                                        isClass: decl.is(ClassDeclSyntax.self)))
     }
 
     mutating func decl(_ decl: DeclSyntax, in context: Context) {
