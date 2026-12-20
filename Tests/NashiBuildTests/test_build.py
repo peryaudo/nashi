@@ -186,6 +186,45 @@ class BuildTests(unittest.TestCase):
                 self.assertFalse((scratch / "missing.png").exists())
                 self.assertEqual(command("tree", "--session", provided).stdout, document + "\n")
                 command("screenshot", "--session", provided, "-o", image)
+                self.assertIn("session rejected text input", command("type", "unfocused", "--session", provided, status=1).stderr)
+                for point in ("NaN,0", "0,inf", "-inf,0", "1e309,0", "1e308,0", "0", "1,0", "-1,0"):
+                    with self.subTest(point=point):
+                        command("tap", "--session", provided, "--", point, status=1)
+                command("tap", "0.5,0.5", "--session", provided)
+                self.assertEqual(command("tree", "--session", provided).stdout, "{}\n")
+                text = '{"typed":"こんにちは"}'
+                command("type", "--session", provided, "--", text)
+                self.assertEqual(command("tree", "--session", provided).stdout, text + "\n")
+                command("type", "", "--session", provided, status=1)
+                # Malformed wire requests must fail without changing the focused input.
+                import socket
+                fd = os.open(sessions / provided, os.O_DIRECTORY | os.O_RDONLY)
+                try:
+                    def payload(kind, body):
+                        return bytes([kind]) + len(body).to_bytes(4, "big") + body
+                    for packet, diagnostic in (
+                        (b"\x03\x00", "incomplete input length"),
+                        (b"\x04" + (1_048_577).to_bytes(4, "big"), "invalid input payload"),
+                        (payload(4, b"\xff"), "invalid input payload"),
+                        (payload(4, b""), "invalid input payload"),
+                        (payload(3, b"nan,0"), "invalid tap coordinates"),
+                        (payload(3, b"1e309,0"), "invalid tap coordinates"),
+                    ):
+                        with self.subTest(packet=packet), socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+                            client.settimeout(5)
+                            client.connect(f"/proc/self/fd/{fd}/requests.sock")
+                            client.sendall(packet)
+                            client.shutdown(socket.SHUT_WR)
+                            with client.makefile("rb") as response:
+                                header = response.read(9)
+                                self.assertEqual(len(header), 9)
+                                self.assertEqual(header[0], 1)
+                                body = response.read()
+                                self.assertEqual(len(body), int.from_bytes(header[1:], "big"))
+                                self.assertEqual(body.decode(), diagnostic)
+                finally:
+                    os.close(fd)
+                self.assertEqual(command("tree", "--session", provided).stdout, text + "\n")
                 for mode in ("invalid-scale", "invalid-width", "invalid-height", "overflow", "invalid-buffer"):
                     session = launch("--arg", mode)
                     result = command("screenshot", "--session", session, "-o", scratch / "invalid.png", status=1)
@@ -313,13 +352,27 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
 
     def test_app_scenario_launch_matches_recorded_minimal_app(self):
         from contextlib import redirect_stdout
+        import copy
         import io
+        from unittest.mock import patch
         runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
         fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
         oracle = json.loads(fixture.read_text())
         source = runpy.run_path(str(REPOSITORY / "harness/tests/test_oracle_app_tree.py"))["app_source"]()
         self.assertEqual(hashlib.sha256(source.encode()).hexdigest(), oracle["source_sha256"])
-        with tempfile.TemporaryDirectory(prefix="nashi-scenario-test-") as scratch:
+        pin = json.loads((REPOSITORY / "oracle/ORACLE_ENV.json").read_text())
+        locale = pin["locale"]
+        language = locale.replace("-", "_").split("_")[0]
+        source = "import Foundation\n" + source.replace(
+            "    var window: UIWindow?", """    var window: UIWindow?
+    @objc func tapped(_ recognizer: UITapGestureRecognizer) {
+        recognizer.view?.backgroundColor = .blue
+    }""").replace("        controller.view.addSubview(view)", """        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(_:))))
+        controller.view.addSubview(view)""").replace("        let window = UIWindow", f"""        precondition(Array(CommandLine.arguments.dropFirst()) == ["-AppleLocale", {json.dumps(locale)}, "-AppleLanguages", {json.dumps(f'({language})')}])
+        precondition(ProcessInfo.processInfo.environment["TZ"] == {json.dumps(pin['timezone'])})
+        let window = UIWindow""")
+        with tempfile.TemporaryDirectory(prefix="nashi-scenario-test-") as scratch, \
+                patch.dict(os.environ, {"TZ": "Pacific/Honolulu"}):
             app = Path(scratch)
             package = self.make_package(scratch)
             package.rename(app / "src")
@@ -331,7 +384,8 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                                       "file": "fixtures/body.json", "contentType": "application/json"}],
                         "steps": [{"id": "launch", "action": "launch",
                                    "wait": {"snapshot": {"fixtures": [], "changed": False}}},
-                                  {"id": "tap", "action": "tap", "element": {"type": "any"},
+                                  {"id": "tap", "action": "tap", "coordinate": [
+                                      {"width": [100, 100], "height": [40, 40], "region": [0, 0, 1, 1]}],
                                    "wait": {"type": "any"}}]}
             data = json.dumps(manifest).encode()
             (app / "scenario.json").write_bytes(data)
@@ -347,11 +401,86 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             self.assertEqual(output.getvalue(), "launch: PASS\n")
             with self.assertRaisesRegex(ValueError, "does not cover"):
                 runner["replay"](app, None)
+            # The tap expectation is a test prediction of the app's own gesture action.
+            # Only the launch tree was observed on the oracle.
+            tapped = copy.deepcopy(oracle["tree"])
+            child = tapped
+            while child["children"]:
+                child = child["children"][0]
+            self.assertEqual(child["backgroundColor"], [1.0, 0.0, 0.0, 1.0])
+            child["backgroundColor"] = [0.0, 0.0, 1.0, 1.0]
+            report["steps"].append({"id": "tap", "tree": tapped})
+            recording.write_text(json.dumps(report))
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(runner["replay"](app, None), 0)
+            self.assertEqual(output.getvalue(), "launch: PASS\ntap: PASS\n")
             report["steps"][0]["tree"]["class"] = "DifferentWindow"
             recording.write_text(json.dumps(report))
             with redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(runner["replay"](app, 0), 1)
             self.assertIn('tree[0].class: expected "DifferentWindow", got "UIWindow"', output.getvalue())
+
+    def test_app_scenario_text_reaches_live_host_provider(self):
+        from contextlib import redirect_stdout
+        import copy
+        import io
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        helpers = runpy.run_path(str(REPOSITORY / "harness/tests/test_oracle_app_tree.py"))
+        node = helpers["snapshot_node"]("UILabel", [])
+        node["text"] = {"string": "", "pointSize": 12}
+        # This explicit host app produces its snapshot from its current input state.
+        # The expected trees below test the host protocol, not an Apple observation.
+        source = f'''import Foundation
+import NashiHost
+var focused = false
+var text = ""
+let template = #"{json.dumps(node)}"#
+let server = try SessionRequestServer(tree: {{
+    var tree = try! JSONSerialization.jsonObject(with: Data(template.utf8)) as! [String: Any]
+    tree["text"] = ["string": text, "pointSize": 12] as [String: Any]
+    return String(decoding: try! JSONSerialization.data(withJSONObject: tree), as: UTF8.self)
+}}, tap: {{ x, y in
+    guard x >= 0, x < 100, y >= 0, y < 40 else {{ return false }}
+    focused = true
+    text = "focused"
+    return true
+}}, type: {{ input in
+    guard focused else {{ return false }}
+    text = input
+    return true
+}})!
+while true {{ try server.serveNextRequest(timeoutMilliseconds: -1) }}
+'''
+        with tempfile.TemporaryDirectory(prefix="nashi-scenario-input-") as scratch:
+            app = Path(scratch)
+            package = self.make_package(scratch)
+            package.rename(app / "src")
+            (app / "src/Sources/MinimalApp/main.swift").write_text(source)
+            (app / "fixtures").mkdir()
+            (app / "fixtures/body.json").write_text("{}")
+            text = "こんにちは"
+            manifest = {"version": 1, "project": "MinimalApp.xcodeproj", "target": "MinimalApp",
+                        "fixtures": [{"method": "GET", "url": "https://example.invalid/",
+                                      "file": "fixtures/body.json", "contentType": "application/json"}],
+                        "steps": [{"id": "launch", "action": "launch", "wait": {"type": "any"}},
+                                  {"id": "tap", "action": "tap", "element": {"type": "any"}, "wait": {"type": "any"}},
+                                  {"id": "type", "action": "type", "element": {"type": "any"},
+                                   "text": text, "wait": {"type": "any"}}]}
+            data = json.dumps(manifest).encode()
+            (app / "scenario.json").write_bytes(data)
+            expected = []
+            for step, value in zip(manifest["steps"], ("", "focused", text)):
+                tree = copy.deepcopy(node)
+                tree["text"]["string"] = value
+                expected.append({"id": step["id"], "tree": tree})
+            report = {"result": 1, "schema": 1, "exit": 0, "ok": True,
+                      "scenario_sha256": hashlib.sha256(data).hexdigest(),
+                      "oracle_env_sha256": hashlib.sha256((REPOSITORY / "oracle/ORACLE_ENV.json").read_bytes()).hexdigest(),
+                      "unmatched_requests": [], "steps": expected}
+            (app / "recording.json").write_text(json.dumps(report))
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(runner["replay"](app, None), 0)
+            self.assertEqual(output.getvalue(), "launch: PASS\ntap: PASS\ntype: PASS\n")
 
     def test_app_scenario_replays_and_reports_each_step(self):
         from contextlib import redirect_stdout

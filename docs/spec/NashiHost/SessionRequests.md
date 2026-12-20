@@ -65,3 +65,21 @@ The pinned device scale is recorded by `screen_metrics` in
 [AppLaunch](../UIKit/AppLaunch.md). The screenshot integration test checks opaque
 red and blue view interiors, their scaled frame edges and adjacent white pixels
 in the decoded PNG from a launched minimal app.
+
+## Input requests (version 1 additive extension)
+
+Request bytes 3 (tap) and 4 (type) are followed by a four-byte unsigned
+big-endian payload length and that many UTF-8 bytes. Payloads must contain
+1 through 1,048,576 bytes. Tap payloads contain two finite decimal point
+coordinates separated by a comma, in key-window coordinates. Text payloads
+contain the text to deliver to the focused input. A successful input response
+has an empty payload. An invalid payload, unavailable provider or rejected
+input returns a failure diagnostic using the same response header.
+
+`nashi tap x,y` and `nashi type text` select the session as observation commands
+do. The explicit NashiHost server can supply tap and text providers returning
+whether delivery succeeded. UIKit handles a tap in the key window through
+its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit
+has no text-input responder implementation yet, so its session reports an
+unavailable text provider. Selector resolution, focus, and editing behavior
+are owed by the later input and controls work.

@@ -12,15 +12,20 @@ public enum SessionRequestError: Error {
     case systemCall(Int32)
 }
 
+public enum SessionRequest {
+    case tree, screenshot
+    case tap(Double, Double)
+    case type(String)
+}
+
 // Wire format: docs/spec/NashiHost/SessionRequests.md.
 // The app owns this server and calls serveNextRequest on the thread that owns its UI.
-// Providers run synchronously on that thread, with nil indicating unavailable content.
 public final class SessionTransport {
     public let listener: Int32
     private let directory: Int32
-    private let response: (UInt8) -> SessionResponse
+    private let response: (SessionRequest) -> SessionResponse
 
-    public init?(response: @escaping (UInt8) -> SessionResponse) throws {
+    public init?(response: @escaping (SessionRequest) -> SessionResponse) throws {
         guard let path = getenv("NASHI_SESSION_DIRECTORY") else { return nil }
         let directory = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW)
         guard directory >= 0 else { throw SessionRequestError.systemCall(errno) }
@@ -83,11 +88,57 @@ public final class SessionTransport {
         }
         var request: UInt8 = 0
         guard recv(client, &request, 1, 0) == 1 else { return true }
-        switch response(request) {
+        let decoded: SessionRequest
+        switch request {
+        case 1: decoded = .tree
+        case 2: decoded = .screenshot
+        case 3, 4:
+            guard let size = readBytes(client, count: 4) else {
+                sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))
+                return true
+            }
+            let count = size.reduce(0) { ($0 << 8) | Int($1) }
+            guard count > 0, count <= 1_048_576,
+                  let bytes = readBytes(client, count: count),
+                  let text = String(validating: bytes, as: UTF8.self) else {
+                sendResponse(client, status: 1, bytes: Array("invalid input payload".utf8))
+                return true
+            }
+            if request == 3 {
+                let parts = text.split(separator: ",", omittingEmptySubsequences: false)
+                guard parts.count == 2, let x = Double(parts[0]), let y = Double(parts[1]),
+                      x.isFinite, y.isFinite else {
+                    sendResponse(client, status: 1, bytes: Array("invalid tap coordinates".utf8))
+                    return true
+                }
+                decoded = .tap(x, y)
+            } else {
+                decoded = .type(text)
+            }
+        default:
+            sendResponse(client, status: 1, bytes: Array("unknown session request".utf8))
+            return true
+        }
+        switch response(decoded) {
         case .success(let bytes): sendResponse(client, status: 0, bytes: bytes)
         case .failure(let message): sendResponse(client, status: 1, bytes: Array(message.utf8))
         }
         return true
+    }
+
+    private func readBytes(_ client: Int32, count: Int) -> [UInt8]? {
+        var bytes = [UInt8](repeating: 0, count: count)
+        let complete = bytes.withUnsafeMutableBytes { buffer in
+            var offset = 0
+            while offset < count {
+                let received = recv(client, buffer.baseAddress!.advanced(by: offset), count - offset, 0)
+                if received < 0 && errno == EINTR { continue }
+                guard received > 0 else { return false }
+                offset += received
+            }
+            return true
+        }
+        return complete ? bytes : nil
     }
 
     private func sendResponse(_ client: Int32, status: UInt8, bytes: [UInt8]) {

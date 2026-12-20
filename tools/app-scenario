@@ -30,13 +30,13 @@ def directory(path):
     return path
 
 
-def recording(path, manifest, data, count):
+def recording(path, manifest, data, pin_data, count):
     report = compare.loads(run.read_regular(str(path), "scenario recording").decode())
     if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
             or report.get("ok") is not True or type(report.get("exit")) is not int or report["exit"] != 0
             or type(report.get("schema")) is not int or report["schema"] != compare.SCHEMA
             or report.get("scenario_sha256") != hashlib.sha256(data).hexdigest()
-            or report.get("oracle_env_sha256") != hashlib.sha256((ROOT / "oracle/ORACLE_ENV.json").read_bytes()).hexdigest()
+            or report.get("oracle_env_sha256") != hashlib.sha256(pin_data).hexdigest()
             or report.get("unmatched_requests") != [] or not isinstance(report.get("steps"), list)):
         raise ValueError(f"{path}: invalid or stale scenario recording")
     steps = report["steps"]
@@ -208,18 +208,25 @@ def replay(app, limit, *, nashi=ROOT / "nashi"):
     count = len(manifest["steps"]) if limit is None else limit + 1
     if not 1 <= count <= len(manifest["steps"]):
         raise ValueError("--steps must be between 0 and the number of steps after launch")
-    steps = recording(app / "recording.json", manifest, data, count)
+    pin_data = (ROOT / "oracle/ORACLE_ENV.json").read_bytes()
+    steps = recording(app / "recording.json", manifest, data, pin_data, count)
     source = directory(app / "src")
+    pin = compare.loads(pin_data.decode())
+    locale = pin["locale"]
+    language = next((part for part in re.split("[_-]", locale) if part), "en")
+    launch_args = ["--arg=-AppleLocale", f"--arg={locale}",
+                   "--arg=-AppleLanguages", f"--arg=({language})"]
     with tempfile.TemporaryDirectory(prefix="nashi-scenario-") as scratch:
         def command(*args):
-            result = subprocess.run([str(nashi), *map(str, args)], cwd=scratch,
+            env = dict(os.environ, TZ=pin["timezone"]) if args[0] == "run" else None
+            result = subprocess.run([str(nashi), *map(str, args)], cwd=scratch, env=env,
                                     stdout=subprocess.PIPE, text=True, timeout=180)
             if result.returncode:
                 raise ValueError(f"nashi {args[0]} failed (exit {result.returncode})")
             return result.stdout
 
         command("build", source)
-        session = json.loads(command("run", source, "--fixtures", app / "fixtures", "--json"))["session"]
+        session = json.loads(command("run", source, "--fixtures", app / "fixtures", *launch_args, "--json"))["session"]
         if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
             raise ValueError("invalid nashi session ID")
         pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())

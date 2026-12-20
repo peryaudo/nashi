@@ -33,17 +33,24 @@ public final class SessionRequestServer {
     private let transport: SessionTransport
 
     public init?(tree: @escaping () -> String? = { nil },
-                 screenshot: @escaping () -> SessionImage? = { nil }) throws {
+                 screenshot: @escaping () -> SessionImage? = { nil },
+                 tap: @escaping (Double, Double) -> Bool = { _, _ in false },
+                 type: @escaping (String) -> Bool = { _ in false }) throws {
         guard let transport = try SessionTransport(response: { request in
             switch request {
-            case 1:
+            case .tree:
                 guard let document = tree() else { return .failure("session provides no tree") }
                 return .success(Array(document.utf8))
-            case 2:
+            case .screenshot:
                 guard let image = screenshot() else { return .failure("session provides no screenshot") }
                 guard let png = image.png() else { return .failure("session provided an invalid RGBA image") }
                 return .success(png)
-            default: return .failure("unknown session request")
+            case .tap(let x, let y):
+                return tap(x, y) ? .success([]) : .failure("session rejected tap")
+            case .type(let text):
+                return type(text) ? .success([]) : .failure("session rejected text input")
+            @unknown default:
+                return .failure("unknown session request")
             }
         }) else { return nil }
         self.transport = transport

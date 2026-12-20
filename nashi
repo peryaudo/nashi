@@ -848,7 +848,7 @@ def launch(root, args, name):
     return 0
 
 
-def session_request(directory, request, description):
+def session_request(directory, request, description, payload=None):
     # Wire format: docs/spec/NashiHost/SessionRequests.md.
     # A directory descriptor keeps the Unix socket address short even in deeply nested projects.
     fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
@@ -867,7 +867,12 @@ def session_request(directory, request, description):
                     if time.monotonic() >= deadline:
                         raise ValueError(f"session provides no {description} (no request server)") from error
                     time.sleep(0.02)
-            client.sendall(bytes([request]))
+            message = bytes([request])
+            if payload is not None:
+                if not 0 < len(payload) <= 1_048_576:
+                    raise ValueError("input payload must contain 1 to 1048576 bytes")
+                message += len(payload).to_bytes(4, "big") + payload
+            client.sendall(message)
             with client.makefile("rb") as response:
                 header = response.read(9)
                 if len(header) != 9 or header[0] not in (0, 1):
@@ -898,6 +903,25 @@ def observe_session(root, args):
         output(args, "path", args.output)
 
 
+def input_session(root, args):
+    directory = session_directory(root, args.session)
+    if args.command == "tap":
+        parts = args.selector.split(",")
+        if len(parts) != 2:
+            raise ValueError("tap currently requires x,y point coordinates")
+        x, y = map(float, parts)
+        if not math.isfinite(x) or not math.isfinite(y):
+            raise ValueError("tap coordinates must be finite")
+        request, payload = 3, f"{x},{y}"
+    else:
+        request, payload = 4, args.text
+    response = session_request(directory, request, args.command, payload.encode("utf-8"))
+    if response:
+        raise ValueError("invalid input response")
+    if args.json or os.environ.get("NASHI_OUTPUT") == "json":
+        print(json.dumps({"ok": True}))
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build, install and launch Nashi apps.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -916,7 +940,11 @@ def main():
     tree = commands.add_parser("tree", help="print the session snapshot document")
     screenshot = commands.add_parser("screenshot", help="write the session image as PNG")
     screenshot.add_argument("-o", "--output", type=Path, default=Path("screenshot.png"))
-    for command in (tree, screenshot):
+    tap = commands.add_parser("tap", help="tap a point in the session window")
+    tap.add_argument("selector")
+    type_text = commands.add_parser("type", help="send text to the session's input provider")
+    type_text.add_argument("text")
+    for command in (tree, screenshot, tap, type_text):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
     paths = fs.add_subparsers(dest="operation", required=True)
@@ -924,7 +952,7 @@ def main():
     selection = path.add_mutually_exclusive_group()
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
-    for command in (build, install, run, path, tree, screenshot):
+    for command in (build, install, run, path, tree, screenshot, tap, type_text):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -938,6 +966,8 @@ def main():
             return build_app(args)
         elif args.command in ("tree", "screenshot"):
             observe_session(root, args)
+        elif args.command in ("tap", "type"):
+            input_session(root, args)
         elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)
             _, container = installed_app(private_directory(root), name)

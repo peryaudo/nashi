@@ -55,9 +55,26 @@ if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "verify-windo
         CommandLine.arguments.contains("invalid-width") ? -1 : 1
     let height = CommandLine.arguments.contains("invalid-height") ? 0 : 1
     let buffer = CommandLine.arguments.contains("invalid-buffer") ? [] : pixels
+    var input = ""
+    var focused = false
     let server = try SessionRequestServer(
-        tree: { empty ? nil : #"{"root":{"class":"FixedView","frame":[0,0,1,1]}}"# },
-        screenshot: { empty ? nil : SessionImage(width: width, height: height, scale: scale, rgba: buffer) }
+        tree: {
+            if empty { return nil }
+            if focused { return input }
+            return #"{"root":{"class":"FixedView","frame":[0,0,1,1]}}"#
+        },
+        screenshot: { empty ? nil : SessionImage(width: width, height: height, scale: scale, rgba: buffer) },
+        tap: { x, y in
+            guard x >= 0, x < 1, y >= 0, y < 1 else { return false }
+            focused = true
+            input = "{}"
+            return true
+        },
+        type: { text in
+            guard focused else { return false }
+            input = text
+            return true
+        }
     )!
     while true {
         try server.serveNextRequest(timeoutMilliseconds: -1)

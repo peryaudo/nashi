@@ -485,7 +485,10 @@ requires a recording of launch (oracle `--steps 1`), and omitting the option
 requires a complete recording. A missing or stale recording is an error.
 
 The runner uses `nashi build` on `apps/<name>/src`, then `nashi run` with the
-scenario fixtures in a fresh session and data container. It uses the previous
+scenario fixtures in a fresh session and data container. The launch passes
+`-AppleLocale` and `-AppleLanguages` arguments and `TZ` from the pinned
+oracle environment, using the same language derivation as the Mac runner.
+It uses the previous
 Linux snapshot to select a point for `nashi tap` and sends text with `nashi type`.
 The geometry selectors follow the rules above. Element matching uses recorded
 public view classes and accessibility labels, with geometry as a fallback.
@@ -495,4 +498,6 @@ Each captured tree is compared by the shared snapshot comparator in
 `tools/comparator/compare.py` at the default three-times screen scale. The
 first difference is printed for each failing step. Failures to build, launch,
 interact, settle, or compare cause a nonzero exit. Launch reactivation requires
-a future CLI operation. Input delivery requires the `NashiHost/TapAndType` item.
+a future CLI operation. The CLI delivers point taps to UIKit and text to
+explicit NashiHost input providers. UIKit focus and text editing await the
+responder and controls implementation.

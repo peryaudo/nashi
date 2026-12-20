@@ -7,9 +7,9 @@ internal import NashiRuntime
 
 // The session tree schema is described in docs/spec/NashiHost/SessionRequests.md.
 @MainActor
-internal func sessionSnapshotResponse(_ request: UInt8) -> SessionResponse {
+internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
     switch request {
-    case 1:
+    case .tree:
         guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
         window.layoutIfNeeded()
         do {
@@ -17,11 +17,21 @@ internal func sessionSnapshotResponse(_ request: UInt8) -> SessionResponse {
         } catch {
             return .failure("session tree contains non-finite geometry or appearance")
         }
-    case 2:
+    case .screenshot:
         guard let window = UIWindow.keyWindow else { return .failure("session provides no screenshot") }
         window.layoutIfNeeded()
         return screenshot(window)
-    default: return .failure("unknown session request")
+    case .tap(let x, let y):
+        guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
+        let point = CGPoint(x: x, y: y)
+        window.layoutIfNeeded()
+        guard window.bounds.contains(point) else { return .failure("tap lies outside the key window") }
+        UIApplication.shared.injectTap(at: point, in: window)
+        return .success([])
+    case .type:
+        return .failure("session has no text input provider")
+    @unknown default:
+        return .failure("unknown session request")
     }
 }
 
