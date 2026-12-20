@@ -5,7 +5,7 @@ import Foundation
 internal import NashiRuntime
 
 @objc(UNUserNotificationCenter)
-public class UNUserNotificationCenter: NSObject, @unchecked Sendable {
+public class UNUserNotificationCenter: NSObject {
     private init(unavailable: Void) { nashiUnimplemented("UNUserNotificationCenter.init") }
 
     public class func current() -> UNUserNotificationCenter {
@@ -21,11 +21,11 @@ public class UNUserNotificationCenter: NSObject, @unchecked Sendable {
         nashiUnimplemented("UNUserNotificationCenter.getNotificationSettings(completionHandler:)")
     }
 
-    public func notificationSettings() async -> UNNotificationSettings {
+    public nonisolated(nonsending) func notificationSettings() async -> UNNotificationSettings {
         nashiUnimplemented("UNUserNotificationCenter.notificationSettings()")
     }
 
-    public func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool {
+    public nonisolated(nonsending) func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool {
         nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:)")
     }
 }
@@ -40,7 +40,7 @@ public protocol UNUserNotificationCenterDelegate: NSObjectProtocol {
 }
 
 @objc(UNNotificationSettings)
-public class UNNotificationSettings: NSObject, @unchecked Sendable {
+public class UNNotificationSettings: NSObject {
     private init(unavailable: Void) { nashiUnimplemented("UNNotificationSettings.init") }
 
     public var authorizationStatus: UNAuthorizationStatus {

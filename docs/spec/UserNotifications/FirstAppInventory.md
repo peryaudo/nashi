@@ -157,26 +157,27 @@ named by no entry. Thirty-one probes are new:
   each type does not conform to `Sendable`. The type declarations in `api-docs/UserNotifications.json`
   already omit that conformance. The repaired `compile_UNUserNotificationCenter_conforms_Sendable`
   and `compile_UNNotificationSettings_conforms_Sendable` use overloads with and without the
-  generic constraint and record which overload the compiler selects for each class. Goldens
-  for the repaired probes are pending.
+  generic constraint and record which overload the compiler selects for each class. Both
+  oracle goldens record `conforms: false`.
 - U4. Whether the compiler accepts delegate classes that omit `@Sendable` from their escaping
   completion handlers, as the first app does. `compile_delegate_plain_willPresent` and
   `compile_delegate_plain_didReceive` declare separate conforming classes with the app's handler
-  types. Both recorded `compiles: true` on the oracle in result `001797747050258-17412d5b`.
+  types. Both oracle goldens record `compiles: true`.
   Acceptance alone cannot establish that an optional Objective-C
   requirement matches the method without diagnostics.
 
 The Linux baseline run reported 0/51 PASS (51 FAIL), because the host lacks the UserNotifications
 module. After the declarations were added and the inventory moved to the Nashi target,
-`make conform FILTER=UserNotifications/FirstAppInventory` reported 51/51 PASS. See
+`make conform FILTER=UserNotifications/FirstAppInventory` reported 51/51 PASS. After the
+four follow-up probes and the isolation correction, it reported 55/55 PASS. See
 [known gaps](../../known-gaps/UserNotifications/FirstAppInventory.md).
 
-The target declares the async center calls and settings with sendable reference types so that
-the Swift 6 call sites in `compile_UNUserNotificationCenter_notificationSettings` and
-`compile_UNUserNotificationCenter_requestAuthorization_options` type-check. Those oracle witnesses
-establish the calls' compile acceptance. U3's compiler diagnostics show that the actual classes
-lack `Sendable` conformance. The target needs to reconcile the async calls' compile acceptance
-with those diagnostics without adding the class conformances.
+The Swift 6 call sites in `compile_UNUserNotificationCenter_notificationSettings` and
+`compile_UNUserNotificationCenter_requestAuthorization_options` type-check on the oracle.
+Together with U3, this constrains the declaration surface. The target uses
+`nonisolated(nonsending)` on the two async methods to permit those calls without claiming
+`Sendable` conformance for either class. This is a declaration choice and does not establish
+the executor on which the system performs the operation.
 The target's optional delegate requirement for presentation uses a trapping internal Objective-C
 bridge for the Swift-defined option set. The notification delivery area must implement the
 callback's representation and conversion before it delivers notifications.
