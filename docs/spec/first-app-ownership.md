@@ -182,8 +182,9 @@ for the direct observations and the storage-size precondition.
 
 The app's `localizedStandardContains(_:)` string call is attributed to Foundation
 and now has its documented StringProtocol inventory entry in Foundation/String.
-The typed compile witness and locale-independent matching, nonmatching and boundary
-probes are pending oracle observation. See `docs/spec/Foundation/String.md`.
+The oracle compiled the typed StringProtocol witness. Matching, case-insensitive
+matching and Substring search returned true; nonmatching search and empty needle
+or receiver returned false. See `docs/spec/Foundation/String.md`.
 
 ## Target observations
 
@@ -229,3 +230,9 @@ getter and storage witnesses) and Foundation/FirstAppInventory `3/3 PASS`. Found
 `300/300 PASS` and `10/10 PASS` for regression cases.
 The generated report uses those current target verdicts, establishing the
 Foundation declaration and compile status of `NSValue.cgRectValue`.
+
+The Foundation/String target judge reported `1018/1140 PASS` and `10/10 PASS`
+for regression cases. All seven localized standard search probes passed. The 122
+failures are the existing general text differences listed in `docs/known-gaps.md`
+under Foundation/String, with no failures in the public passing list. The report
+now records `StringProtocol.localizedStandardContains(_:)` as declared and passing.

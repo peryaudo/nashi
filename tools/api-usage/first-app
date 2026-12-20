@@ -503,7 +503,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 # The mapping is an explicit witness for the written call, including re-exported names.
                 witnesses[module] = exact
             matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
-            if name.startswith(".") and not matches and qualified not in declarations[module] and (module in scope or module in owners):
+            documented_member = member_hints.get(stem.removeprefix("."), {}).get(module, "").startswith("documented ownership:")
+            if name.startswith(".") and not matches and qualified not in declarations[module] and (module in scope or module in owners or documented_member):
                 member_stem, member_labels = usage["call_parts"](name[1:])
                 suffix_matches = suffixes[module].get(member_stem, ())
                 matches = [entry for documented, entry in suffix_matches if member_labels == documented]

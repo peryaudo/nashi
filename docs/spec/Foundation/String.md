@@ -136,7 +136,11 @@ The [StringProtocol member reference](https://developer.apple.com/documentation/
 
 The new inventory entry uses the StringProtocol declaration and its documented availability. The compile probe checks the generic signature for String and Substring in both receiver and argument positions.
 
-The first app follow-up probes cover ordinary matching and nonmatching substring results, case differences for locale-invariant ASCII letters, empty arguments and receivers, and search within a Substring. Their ASCII inputs avoid locale-sensitive letters, accent distinctions, and language-specific collation rules, so their results do not depend on a host locale. They do not establish how other locale-specific searches behave. See also the existing oracle observations under “Added for Foundation/Predicate” below.
+The oracle compile witness `compile_localizedStandardContains` succeeds for String and Substring. The value probes `localizedStandardContains_match`, `localizedStandardContains_case_match` and `localizedStandardContains_substring` record true. `localizedStandardContains_no_match`, `localizedStandardContains_empty_needle` and `localizedStandardContains_empty_receiver` record false. The implementation uses the existing range search with the documented case and diacritic insensitivity and current locale.
+
+The first app follow-up probes use ASCII inputs that avoid locale-sensitive letters, accent distinctions, and language-specific collation rules. See also the accent equivalence observations under “Added for Foundation/Predicate” below.
+
+Not probed: width differences and collation or accent equivalence in other locale configurations. The ASCII observations do not establish these results.
 
 ## Classification under ADR-0155
 

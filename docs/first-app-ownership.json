@@ -4,7 +4,7 @@
     {
       "module": "Foundation",
       "basis": "documented",
-      "source": "docs/spec/Foundation/String.md, Not in this area",
+      "source": "docs/spec/Foundation/String.md, First app inventory follow-up: localized standard search",
       "roots": [],
       "members": ["localizedStandardContains"]
     },
