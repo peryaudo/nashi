@@ -87,6 +87,17 @@ class APIDocsCheckTests(unittest.TestCase):
         self.commit("list the feature")
         self.judge(1, f"api-docs-check: {AREA}: Widget type entry is still in {INDEX}")
 
+    def test_new_listing_of_a_module_without_a_document_is_a_finding(self):
+        self.targets("Absent/Feature", AREA)
+        self.commit("list an undocumented module")
+        self.judge(1, "api-docs-check: Absent/Feature: api-docs/Absent.json does not exist",
+                   f"api-docs-check: {AREA}: Widget type entry is still in {INDEX}")
+
+    def test_a_document_the_branch_removed_is_still_an_error(self):
+        self.already_listed()
+        self.docs.unlink()
+        self.judge(2, "api-docs-check: api-docs/Example.json does not exist")
+
     def test_new_listing_accepts_moved_type_with_compile_probe(self):
         self.targets(AREA)
         self.write_symbols(symbol("Widget", "struct", AREA, membersTranscribed=True), self.member)

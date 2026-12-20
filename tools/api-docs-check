@@ -145,6 +145,11 @@ def check(root, targets, oracle_version):
         selected = areas & added
         if not modified and not selected:
             continue
+        if (selected and key not in old_modes
+                and coverage.read(root, ("api-docs", module + ".json"), path) is None):
+            # The branch lists the area, so the missing document is its own finding.
+            failures.update(f"{area}: {path} does not exist" for area in selected)
+            continue
         entries = coverage.load_symbols(root, module)
         prior = {}
         owned = set()
