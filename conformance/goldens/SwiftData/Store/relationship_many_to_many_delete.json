@@ -1,0 +1,306 @@
+{
+  "probe": "SwiftData/Store/relationship_many_to_many_delete",
+  "records": [
+    {
+      "key": "groupInverse",
+      "kind": "value",
+      "value": "groups"
+    },
+    {
+      "key": "memberInverse",
+      "kind": "value",
+      "value": "members"
+    },
+    {
+      "key": "initial.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "initial.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "initial.groupMembers",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "initial.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [1, 2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "inserted.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "inserted.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "inserted.groupMembers",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "inserted.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [1, 2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "saved.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "saved.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "saved.groupMembers",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "saved.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [1, 2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "stored.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "stored.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "stored.groupMembers",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "stored.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [1, 2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "removed.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "removed.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "removed.groupMembers",
+      "kind": "value",
+      "value": [
+        [10],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "removed.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "removalSaved.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "removalSaved.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "removalSaved.groupMembers",
+      "kind": "value",
+      "value": [
+        [10],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "removalSaved.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "removalStored.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "removalStored.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "removalStored.groupMembers",
+      "kind": "value",
+      "value": [
+        [10],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "removalStored.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "deleted.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "deleted.memberCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "deleted.groupMembers",
+      "kind": "value",
+      "value": [
+        [10],
+        [20, 30],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "deleted.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [2],
+        [2, 3]
+      ]
+    },
+    {
+      "key": "pendingDeletion",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deletionSaved.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "deletionSaved.memberCodes",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "deletionSaved.groupMembers",
+      "kind": "value",
+      "value": [
+        [10],
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "deletionSaved.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [2]
+      ]
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deletionStored.groupCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "deletionStored.memberCodes",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "deletionStored.groupMembers",
+      "kind": "value",
+      "value": [
+        [10],
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "deletionStored.memberGroups",
+      "kind": "value",
+      "value": [
+        [1, 3],
+        [2]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50acfe71788420ba6257a743bb0483ffd373345a189b5a604834f986cd079def"
+}

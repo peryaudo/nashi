@@ -1,0 +1,158 @@
+{
+  "probe": "SwiftData/Store/relationship_self_tree",
+  "records": [
+    {
+      "key": "parentInverse",
+      "kind": "value",
+      "value": "children"
+    },
+    {
+      "key": "childrenInverse",
+      "kind": "value",
+      "value": "parent"
+    },
+    {
+      "key": "initial.codes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "initial.parents",
+      "kind": "value",
+      "value": [null, 1, 1, 2]
+    },
+    {
+      "key": "initial.children",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [4],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "inserted.codes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "inserted.parents",
+      "kind": "value",
+      "value": [null, 1, 1, 2]
+    },
+    {
+      "key": "inserted.children",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [4],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "saved.codes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "saved.parents",
+      "kind": "value",
+      "value": [null, 1, 1, 2]
+    },
+    {
+      "key": "saved.children",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [4],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "stored.codes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "stored.parents",
+      "kind": "value",
+      "value": [null, 1, 1, 2]
+    },
+    {
+      "key": "stored.children",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [4],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "moved.codes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "moved.parents",
+      "kind": "value",
+      "value": [null, 1, 1, 3]
+    },
+    {
+      "key": "moved.children",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [],
+        [4],
+        []
+      ]
+    },
+    {
+      "key": "moveSaved.codes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "moveSaved.parents",
+      "kind": "value",
+      "value": [null, 1, 1, 3]
+    },
+    {
+      "key": "moveSaved.children",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [],
+        [4],
+        []
+      ]
+    },
+    {
+      "key": "moveStored.codes",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "moveStored.parents",
+      "kind": "value",
+      "value": [null, 1, 1, 3]
+    },
+    {
+      "key": "moveStored.children",
+      "kind": "value",
+      "value": [
+        [2, 3],
+        [],
+        [4],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea685f3752ca7f2dd14e13751a916839570c5c20e26fd2377680dfbab1f446b1"
+}

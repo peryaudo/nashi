@@ -1,0 +1,167 @@
+{
+  "probe": "SwiftData/Store/relationship_explicit_and_secondary",
+  "records": [
+    {
+      "key": "Child.parent.inverse",
+      "kind": "value",
+      "value": "children"
+    },
+    {
+      "key": "Parent.children.inverse",
+      "kind": "value",
+      "value": "parent"
+    },
+    {
+      "key": "Parent.featured.inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.parents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "initial.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "initial.featured",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "assigned.parents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "assigned.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "assigned.featured",
+      "kind": "value",
+      "value": [10, null]
+    },
+    {
+      "key": "inserted.parents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "inserted.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "inserted.featured",
+      "kind": "value",
+      "value": [10, null]
+    },
+    {
+      "key": "assignedSaved.parents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "assignedSaved.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "assignedSaved.featured",
+      "kind": "value",
+      "value": [10, null]
+    },
+    {
+      "key": "assignedStored.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "assignedStored.featured",
+      "kind": "value",
+      "value": [10, null]
+    },
+    {
+      "key": "assignedStored.parents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "cleared.parents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "cleared.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "cleared.featured",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "clearedSaved.parents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "clearedSaved.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "clearedSaved.featured",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "clearedStored.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10]
+      ]
+    },
+    {
+      "key": "clearedStored.featured",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "clearedStored.parents",
+      "kind": "value",
+      "value": [2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b4588dbae5eea56a03ce40c47cef5cf901305aaff1ec88f0c049b7bcfaa0fc2"
+}

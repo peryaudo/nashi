@@ -1,0 +1,68 @@
+{
+  "probe": "SwiftData/Store/relationship_self_reference_implicit",
+  "records": [
+    {
+      "key": "inverseName",
+      "kind": "value",
+      "value": "next"
+    },
+    {
+      "key": "firstLink.next",
+      "kind": "value",
+      "value": [2, 1, null]
+    },
+    {
+      "key": "firstLink.attached",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "secondLink.next",
+      "kind": "value",
+      "value": [null, 3, 2]
+    },
+    {
+      "key": "secondLink.attached",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "inserted.next",
+      "kind": "value",
+      "value": [null, 3, 2]
+    },
+    {
+      "key": "inserted.attached",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "saved.next",
+      "kind": "value",
+      "value": [null, 3, 2]
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "storedCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedNext",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "storedSelfLinks",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dcd45c906b66625d0d0ef731d624b1195c67eb605681eae49348915411ad68c"
+}
