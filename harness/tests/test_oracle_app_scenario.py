@@ -63,7 +63,7 @@ class ScenarioTests(unittest.TestCase):
             request = {"method": "GET", "url": "https://example.invalid/unmatched"}
             (exchange / "unmatched-a.json").write_text(json.dumps(request))
             crash = exchange / "Example-crash.ips"
-            crash.write_text("{}\n" + json.dumps({
+            crash_report = {
                 "exception": {"signal": "SIGABRT", "type": "EXC_CRASH"},
                 "termination": {"namespace": "SIGNAL", "code": 6},
                 "usedImages": [{"name": "Example.debug.dylib"}, {"name": "UIKit"},
@@ -71,7 +71,11 @@ class ScenarioTests(unittest.TestCase):
                 "threads": [{"frames": [{"imageIndex": 0, "symbol": "appFunction"},
                                         {"imageIndex": 1, "symbol": "frameworkFunction"},
                                         {"imageIndex": 2, "symbol": "testFunction"}]}],
-            }))
+                "lastExceptionBacktrace": [{"imageIndex": 1, "symbol": "exceptionFrameworkFunction"},
+                                           {"imageIndex": 0, "symbol": "appRaisedException", "imageOffset": 42},
+                                           {"imageIndex": 2, "symbol": "testTriggeredException", "imageOffset": 84}],
+            }
+            crash.write_text("{}\n" + json.dumps(crash_report))
             diagnostic = app_scenario.failure_diagnostics(exchange, {crash}, "Example", "[...]\nXcode output")
             head, sep, tail = diagnostic.partition("[...]\n")
             self.assertEqual((sep, tail), ("[...]\n", "Xcode output"))
@@ -82,7 +86,14 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual(report, [{"signal": "SIGABRT", "exceptionType": "EXC_CRASH",
                                        "termination": {"namespace": "SIGNAL", "code": 6}, "frames": [
                                            {"image": "Example.debug.dylib", "symbol": "appFunction", "imageOffset": None},
-                                           {"image": "NashiScenario", "symbol": "testFunction", "imageOffset": None}]}])
+                                           {"image": "NashiScenario", "symbol": "testFunction", "imageOffset": None}],
+                                       "lastExceptionBacktrace": [
+                                           {"image": "Example.debug.dylib", "symbol": "appRaisedException", "imageOffset": 42},
+                                           {"image": "NashiScenario", "symbol": "testTriggeredException", "imageOffset": 84}]}])
+            del crash_report["lastExceptionBacktrace"]
+            crash.write_text("{}\n" + json.dumps(crash_report))
+            del report[0]["lastExceptionBacktrace"]
+            self.assertEqual(app_scenario.crash_diagnostics({crash}, "Example"), report)
             (exchange / "unmatched-a.json").write_text('{}')
             with self.assertRaises(ValueError):
                 app_scenario.unmatched_requests(exchange)

@@ -177,6 +177,22 @@ def crash_paths(target):
     return set(directory.glob(target + "-*.ips")) | set(directory.glob("NashiScenario-Runner-*.ips"))
 
 
+def own_crash_frames(frames, images, target):
+    own_images = {target, target + ".debug.dylib", "NashiScenario", "NashiScenario.debug.dylib"}
+    if not isinstance(frames, list):
+        raise ValueError("invalid crash frame list")
+    result = []
+    for frame in frames:
+        image_index = frame["imageIndex"]
+        if type(image_index) is not int or image_index < 0:
+            raise ValueError("invalid crash frame image index")
+        image = images[image_index]
+        if image.get("name") in own_images:
+            result.append({"image": image["name"], "symbol": frame.get("symbol"),
+                           "imageOffset": frame.get("imageOffset")})
+    return result
+
+
 def crash_diagnostics(paths, target):
     reports = []
     for path in sorted(paths):
@@ -187,18 +203,15 @@ def crash_diagnostics(paths, target):
             report = run.strict_json(body.encode(), "crash report")
             exception = report["exception"]
             termination = report["termination"]
+            images = report["usedImages"]
             frames = []
             for thread in report["threads"]:
-                for frame in thread.get("frames", []):
-                    image_index = frame["imageIndex"]
-                    if type(image_index) is not int or image_index < 0:
-                        raise ValueError("invalid crash frame image index")
-                    image = report["usedImages"][image_index]
-                    if image.get("name") in {target, target + ".debug.dylib", "NashiScenario", "NashiScenario.debug.dylib"}:
-                        frames.append({"image": image["name"], "symbol": frame.get("symbol"),
-                                       "imageOffset": frame.get("imageOffset")})
-            reports.append({"signal": exception.get("signal"), "exceptionType": exception.get("type"),
-                            "termination": termination, "frames": frames})
+                frames.extend(own_crash_frames(thread.get("frames", []), images, target))
+            summary = {"signal": exception.get("signal"), "exceptionType": exception.get("type"),
+                       "termination": termination, "frames": frames}
+            if "lastExceptionBacktrace" in report:
+                summary["lastExceptionBacktrace"] = own_crash_frames(report["lastExceptionBacktrace"], images, target)
+            reports.append(summary)
         except (ValueError, KeyError, TypeError, IndexError, UnicodeError) as error:
             reports.append({"report": path.name, "error": str(error)})
     return reports
