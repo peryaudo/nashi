@@ -264,7 +264,9 @@ Opacity
 - S28. `isOpaque` and the layer's `isOpaque`, read together on a detached scroll view: on a new one; after `isOpaque` is set
   to false and then to true; after `backgroundColor` is set to an opaque color, to one with alpha 0.5 and to nil, each
   with `isOpaque` left alone and after it was set to false. The answers to tell apart: the assignment is kept in both,
-  in the view only, or ignored; and the background color changes neither, the layer's value only, or both.
+  in the view only, or ignored; and the background color changes neither, the layer's value only, or both. With a solid
+  or translucent background already present, assign false and then true to the view. Also assign the layer's opacity
+  directly, with and without a background, to distinguish independent opacity state from a shared store.
 
 Structural snapshots
 
@@ -307,9 +309,9 @@ S28: `opaque_default` records true for both the view and layer.
 and (true, true) after clearing the background. `opaque_background_false` records (false, false)
 at all three background assignments. The four override compile probes also have oracle goldens.
 
-Not probed: assigning isOpaque with a non-nil background already present, and directly changing
-the layer's opacity before reading the view's opacity. The model keeps the view's explicit hint
-and applies it to the layer on an explicit assignment.
+The additional public probes `opaque_assignment_with_background`, `opaque_layer_assignment` and
+`opaque_layer_assignment_with_background` record the view and layer opacity after explicit assignments
+with existing backgrounds and after direct layer assignments. These interactions await oracle observation.
 
 ## Ended the process
 
