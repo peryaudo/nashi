@@ -219,3 +219,19 @@ The window of these probes is 402 x 874 points with a safe area from y 62 to y 8
   be recorded whole (R68).
 - Everything between the start and the end of an animation: frames at given times, the order of `onDisappear` and the end of a removal, and the number of frames drawn. The inputs would be a sample of the presentation at fixed times.
 - Pixels: the profile of a blur (B5 of [Controls](Controls.md)), the mirrored drawing of an asymmetric image under a right-to-left direction, the blending of two opacities, and the reach of a style into the safe area.
+
+## Baseline probe coverage
+
+The public set covers the documented modifiers, preference propagation and ordering,
+fixed and flexible layer proposals, nested and grouped views, safe-area style edges,
+opacity lifecycle and identity, offset composition and frames, enabled environment
+propagation, layout direction, and animation closure semantics and settled updates.
+The reserved sample uses different sizes and inputs for the same behaviors in
+overlay, style background, opacity, blur, offset, disabled, direction flipping,
+and linear animation and animation equality.
+
+R19 limits a probe to one second. The default spring's two-second settling interval
+cannot be observed within that limit. The default animation is therefore exercised
+at mounting, by closure execution and equality; spring-driven frame changes at
+rest remain to be settled by a bounded oracle observation. Delayed frame updates
+use a 0.1-second linear animation with a 0.2-second delay to leave settling margin.
