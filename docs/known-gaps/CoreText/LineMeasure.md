@@ -34,20 +34,32 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 - **Scripts**: right-to-left and complex scripts, Japanese line breaking, vertical text, font fallback for
   characters the font lacks, hyphenation, tabs.
 
-## Oracle coverage requiring repair
+## Not verified against the oracle: proportional Latin fonts
 
-The following public probes have goldens that record unavailable Liberation Sans
-files. The target can register these files, so a simulator bundle containing the
-fonts as unregistered resources and a fresh oracle run are needed to compare the values.
-The oracle bundle function currently transports only the pinned BIZ faces. A harness
-item must add both Liberation Sans files as ordinary resources, without adding them
-to `UIAppFonts`, so explicit process registration can be observed.
+Measuring with a font of proportional advances and kerning (Liberation Sans) is **not verified against the
+oracle**. Unit tests on the target show it under the assumptions A1 to A4 of the spec memo; that is no statement
+that the simulator answers the same. Open are kerning, the table the metrics come from, a leading other than
+0 in line heights, and breaks in a kerned paragraph.
+
+The simulator's app carries only the two BIZ UDGothic faces. These public probes name Liberation Sans. They and their
+goldens, which record the font as unavailable, stay as they are. The target can register the files and measures them,
+so the probes may fail there:
 
 - `font_metrics_proportional`, `font_name_proportional`, `registration_results`
 - `line_pair_kerning`, `line_space_kerning`, `line_ligatures`
 - `break_paragraph_regular`, `break_paragraph_bold`
 - `suggest_line_heights_proportional`, `suggest_line_heights_proportional_fractional`
 - `frame_origins_proportional`, `suggested_frame_fit_proportional`
+
+`font_name_matching` has the name too, but only in the list that a fallback is compared with, and its golden holds.
+
+`harness/oracle-more-test-fonts` brings the fonts into the simulator's app and has the probes recorded afresh. Until then no
+further probe that needs another font file inside the simulator is written.
+
+## Open with the fonts the oracle has
+
+U40 to U44 of the spec memo: the rounding of the line step at fractional sizes, breaks at soft hyphen, no-break space and zero
+width space, the comma, a long paragraph, and the exact height at which a further line fits.
 
 ## Public conformance blockers
 
@@ -58,6 +70,7 @@ selects the Nashi target. Unregistration is outside the declared API in
 this item. The probe setup now guards simulator-only cleanup with `canImport(Darwin)`;
 the Linux target retains its process registrations, as described in the spec memo.
 A fresh oracle and target judge run must verify the repair.
+The goldens of these 46 still carry the source hash from before the guard changed.
 
 - `break_below_glyph_width`, `break_exact_widths`, `break_forced`,
   `break_fractional`, `break_long_words`, `break_multiple_spaces`,

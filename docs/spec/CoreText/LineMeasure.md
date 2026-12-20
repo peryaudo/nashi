@@ -5,8 +5,8 @@ Spec memo for measuring a Latin string set in one test font: a `CTFont` by name 
 bounds of a `CTLine`, and the size, the line breaks and the line origins that a `CTFramesetter` gives for a width
 (PROMPT.md §7.6 step 2). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): oracle answers appear below. The original
-expected values were hypotheses.
+State of this memo (2026-12-19): what the simulator answered is under "Oracle answers", each point with its golden.
+Only BIZ UDGothic was measured there. Everything said of Liberation Sans is a hypothesis about Apple's behavior.
 
 ## Sources
 
@@ -125,20 +125,19 @@ Read from the files in `conformance/fonts/`, in units of 1/2048 em. These are fa
   space 569. Pairs: AV, VA, 11 -152, To, Te -227, Wa -76, space-A -113, P-space -37.
 
 How a probe comes to a test font
-- The oracle's app bundles the two BIZ files and names them in `UIAppFonts` (`oracle/OracleHost/run.py`,
-  `bundle`), so `CTFontCreateWithName` should find them there.
-- Liberation is sent to the Mac with the tree, but is neither in the app's bundle nor registered. A probe has to
-  register the file, for which it needs its path. Whether a path built from `#filePath` can be read inside the simulator
-  is not known.
+- The oracle's app bundles the two BIZ files `oracle/ORACLE_ENV.json` pins under `test_fonts` and names them in
+  `UIAppFonts` (`oracle/OracleHost/run.py`, `bundle`), so `CTFontCreateWithName` finds them there.
+- Liberation Sans is not inside the simulator. The public probes that name it recorded it as unavailable. They stay as
+  they are with their goldens and are listed in the gaps file. **No further probe uses a font other than the
+  two BIZ faces** (ADR-0261, amended 2026-12-20).
 - On the Linux target nothing is registered before the probe. Each probe that uses a font registers it first, in the process
   scope, and ignores the answer (U4), then checks the PostScript name of the font it got before it
   measures. A wrong name means a fallback font, whose numbers must not become a golden of a test font.
-- If no path can be had, the BIZ probes stand, and the Liberation questions (marked **L**) are reported as needing a
-  change of the harness, which no product item makes.
+- Questions marked **L** need a proportional font and stay open until `harness/oracle-more-test-fonts`.
 
 ## Expected values
 
-Hypotheses for the implementation until the goldens are there.
+Hypotheses written before the oracle ran. Where "Oracle answers" says otherwise, that holds (N4 does not: the height has more to it).
 
 - N1. Metrics are the `hhea` values times size / 2048, with the descent positive. Liberation Sans at 16: ascent
   14.484375, descent 3.390625, leading 0.5234375. With the `OS/2` typo values it would be 11.6484375, 3.3671875,
@@ -246,6 +245,22 @@ Declarations
   in order. With `import CoreText` alone `CGFloat`, `CGSize` and `CGPath` are visible: here `CoreText` exports
   `CoreGraphics` again, which no page says.
 
+Left open by the first goldens, all with BIZ UDGothic
+- U40. The parts of the line height at sizes where they can be told apart. The ascent and descent of BIZ add up to exactly the size,
+  so at 13 and 20 every candidate gives the same step. At the sizes 14.4, 12.25 and 17.1 the step between the lines of a frame, and
+  the suggested height of 1, 2 and 3 lines, differ: step 15, 12, 17 if ascent and descent are each rounded and added;
+  14.4, 12.25, 17.1 if exact; 14, 12, 17 if the sum is rounded; 15, 13, 19 if each is rounded up; 15, 13, 18 if the sum is.
+- U41. Breaks at a soft hyphen, a no-break space and a zero width space. At 70 the whole first word of these strings fitted, so
+  nothing had to break there. At 50, with `aaa\u{00AD}bbb ccc`, `aaa\u{00A0}bbb ccc` and `aaa\u{200B}bbb ccc`: a first line that ends after the
+  special character (range length 4) means an opportunity; one that takes characters of "bbb" (length 5 or 6) means none. For the soft hyphen
+  also whether the line gets a visible hyphen: its width is 30 without and 40 with one.
+- U42. The comma at a width where an opportunity after it would be used: "aa,bb cc" broke as "aa,b" and "b cc" at 40, which
+  speaks against one; "aa, bb,cc" at 70 shows the same with a space available before: "aa, " or "aa, bb," on the first line.
+- U43. A paragraph of some 200 characters of words of mixed length at 100, 150, 200 and 300 with each BIZ face at 20: ranges of
+  all lines. Filling each line as far as it goes, against a choice over the whole paragraph. It takes the place of U25 for the oracle.
+- U44. A height for the suggested size near the thresholds: "aaa bbb ccc" at 30 wide, size 20, heights 20.4, 20.5, 21, 40.4, 40.5, 41,
+  60.4, 60.5 and 61. The fit range grows at the unrounded extent (20.40234375 and so on) or at the rounded one. The same for a frame.
+
 ## Not probed
 
 - Out-of-bounds string ranges, line indexes beyond the count and attribute values of another type than
@@ -253,96 +268,98 @@ Declarations
   and (0, 12) in an 11-character string; a `String` under the font key.
 - The persistent and user scopes, which change the device beyond the process.
 
-## Probe coverage before the oracle
-
-The public behavior probes separate font metrics and name lookup, registration and scope values, line
-measurements, the break opportunities and fractional width thresholds, constrained suggested sizes, and
-frame ranges and origins. They exercise the bridged types and compare equality and hash consistency without
-recording a hash value. The protected sample varies font sizes, words, whitespace, composed characters,
-width thresholds, explicit breaks, height constraints, requested ranges, origins and equality inputs from
-these same public behaviors.
+## How the public probes find the font
 
 The file lookup tries the app bundle, a location relative to the probe source and the checkout-relative
-font directory. The probes check the returned PostScript name before recording metrics. If the simulator
-cannot locate a font, the probe records its unavailability instead of measuring a fallback. Liberation
-measurements and first registration therefore depend on the oracle having access to the files (U1, U4,
-U10–U12, U25, U28, U33). The oracle must settle this before those measurements can be used.
+font directory. If the font cannot be had, the probe records its unavailability instead of measuring a fallback.
 
-On the simulator (`canImport(Darwin)`), a successful explicit process registration is undone at the end of a probe using
-`CTFontManagerUnregisterFontsForURL` (https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)).
-A registration that was already present is left in place. On the target, per-probe registration establishes
-the test-font state described above, pending the separate unregistration API in the gaps file. The registration
-error probe removes its temporary non-font fixture before returning. No probe records a filesystem path.
+On the simulator (`canImport(Darwin)`), a successful explicit process registration is undone at the end of a probe with
+[`CTFontManagerUnregisterFontsForURL`](https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)).
+A registration that was already present is left in place. On the target the registration lasts as long as the process (D5);
+unregistration is in the gaps file. No probe records a filesystem path.
 
 ## Oracle answers
 
-The public goldens establish the following for BIZ UDGothic. The proportional-font
-goldens instead record `testFontAvailable = false`; the proportional metric table,
-kerning, paragraph wrapping and leading questions remain open.
+From `conformance/goldens/CoreText/LineMeasure/`, BIZ UDGothic regular at 20 unless a size is named. Names in backticks are the goldens.
 
-- U1–U2, U5: `font_metrics_regular`, `font_metrics_bold` and
-  `font_metrics_default_fractional` show linear scaling, positive descent and
-  the cap and x-height values from the font table. Zero size becomes 12.
-- U3: `font_name_matching` shows case-insensitive PostScript matching, family
-  matching to regular, and full-name matching to bold. Unknown and empty names
-  do not select either test face.
-- U4: `registration_results` shows false with an error for an already registered
-  file, a nonexistent file and a non-font file. First successful registration is
-  still unobserved.
-- U6: `object_equality` shows font equality by face and size, identity equality
-  for setters, and equal but differently hashed independently created lines
-  and frames with matching content.
-- U7–U8: `scope_values` records 0, 1, 2, 2 for the named values, and round trips
-  even the unnamed UInt32 values tested. `font_attribute_key` records NSFont.
-- U9, U13–U17: `line_fixed_width`, `line_fractional_width`,
-  `line_trailing_spaces`, `line_empty`, `line_newlines`,
-  `line_unicode_composition` and `line_metrics_glyphs` show the unrounded
-  half-em advances, trailing space included in width (including NBSP),
-  zero metrics on empty lines, zero advance but one glyph per line feed,
-  composed and decomposed acute e as one glyph and respective UTF-16 ranges,
-  and font metrics independent of glyphs.
-- U18–U24, U26: `break_exact_widths`, `break_multiple_spaces`,
-  `break_long_words`, `break_below_glyph_width`, `break_punctuation`,
-  `break_forced` and `break_fractional` establish breaks at fitting words
-  excluding trailing spaces, with all following spaces retained, character
-  fallback when no word fits, at least one character even at narrow widths,
-  opportunities at hyphen and slash, and explicit line separators included
-  in the preceding line. CRLF is one break, without a final empty line.
-- U27–U32: `suggest_widths`, `suggest_forced_breaks`,
-  `suggest_line_heights_fractional`, `suggest_height_limit`,
-  `suggest_ranges`, `suggest_empty` and `suggested_frame_fit` show width
-  excluding trailing spaces, and heights consistent with a rounded baseline
-  and ceiling of the descent-inclusive final extent. Height zero is unlimited
-  for suggestions. At size 20, exact multiples of 20 can fit one fewer line
-  than the nominal height suggests. Requested range locations are preserved.
-- U33–U38: `frame_origins`, `frame_origin_buffer`, `frame_height_limits`,
-  `frame_requested_ranges` and `frame_empty` show a rounded first baseline,
-  origins relative to the path bounding box, zero origin-range length meaning
-  all remaining lines, requested zero string length expanded to the text end,
-  and absolute line ranges.
+Fonts
+- U1, U2. `font_metrics_regular`, `font_metrics_bold`, `font_metrics_default_fractional`: ascent, descent, cap height and
+  x-height are the table values times size / 2048, not rounded; the descent is positive, the leading 0. Which of the
+  tables is read cannot be seen, since those of BIZ agree.
+- U3. `font_name_matching`: the PostScript name matches in any letter case; the family name gives the regular face, the full name of the
+  bold face the bold one. An unknown or empty name gives neither test face.
+- U4. `registration_results`: false with the error filled for a file already registered, a missing file and a file that is no
+  font. Successful first registration was not observed.
+- U5. `font_metrics_default_fractional`: size 0 reads back as 12 with the metrics of 12; 12.5 is kept.
+- U6. `object_equality`: fonts are equal by face and size. Two framesetters of one string are unequal. Two lines, and two frames, with
+  the same content are equal, yet their hashes differ: a pair that breaks the contract of `Hashable`, and is right here.
+- U7. `scope_values`: `none` 0, `process` 1, `persistent` 2, `user` 2 and equal to `persistent`. `init(rawValue:)` gives
+  a value for every number asked for (0 to 5, `UInt32.max`), also where no case is named.
+- U8. `font_attribute_key`: `NSFont`.
+
+A line
+- U9, U17. `line_fixed_width`, `line_fractional_width`, `line_metrics_glyphs`: the width is the sum of the advances, not rounded (71.5 for
+  11 characters at 13). Ascent, descent and leading are those of the font, whatever the glyphs.
+- U13. `line_trailing_spaces`: the width includes white space at both ends. The trailing white space width counts every space at the end, a
+  no-break space too, and the whole of a line of spaces; leading spaces do not count.
+- U14. `line_empty`: all zero, with the range (0, 0) and no glyph.
+- U15. `line_newlines`: a line feed is one glyph of width 0, and the range covers the whole string. At the end it adds nothing
+  to the trailing white space width.
+- U16. `line_unicode_composition`: both forms of "é" are one glyph 10 wide, with ranges of length 1 and 2.
+
+Line breaks
+- U18, U24. `break_exact_widths`, `break_fractional`: a line takes the words whose width without the trailing space is at most the
+  width; equal fits (70 at 70, 45.5 at 45.5; not at 69.5 and 45.49).
+- U19. `break_multiple_spaces`: all spaces stay on the line they end, at 30 and at 50.
+- U20, U21. `break_long_words`, `break_below_glyph_width`: a word wider than the width starts on a new line and is
+  broken between characters after the last that fits. At least one character goes on each line, also if it is too wide.
+- U22. `break_punctuation`: a break after a hyphen-minus and after a slash, which stay on the line before. No break after the
+  comma in "aa,bb" at 40. The soft hyphen and the zero width space are 0 wide. Whether they, or a no-break space, can end a line is open: U41.
+- U23. `break_forced`: line feed, carriage return, the pair as one, U+2028 and U+2029 end a line and belong to it. An empty line has the
+  range of its line feed, width 0 and the step of the others. No further line follows a line feed at the end.
+- U26. `break_exact_widths`: the width of a line in a frame includes its trailing white space (80 for "aaa bbb "); the trailing
+  white space width is 10.
+
+The suggested size
+- U27. `suggest_widths`: the widest line without its trailing white space; not the constraint. "ab   " without a limit: 20.
+- U28. `suggest_widths`, `suggest_line_heights_fractional`: 21, 41, 61 and 121 for 1, 2, 3 and 6 lines at 20; 13, 26, 39 and 130 for 1, 2, 3 and 10
+  at 13. This fits: first baseline at the rounded ascent, one step per further line, the descent added unrounded, the whole
+  rounded up (18 + 2.40 gives 21; 11 + 1.56 gives 13). How the step is made is open: U40.
+- U29. `suggest_height_limit`, 30 wide: no limit at height 0 (all 11 characters, 61). Nothing fits at 10 and 20, with the fit range
+  (0, 0) and size 0 by 0; one line at 39.5 and 40; two at 59 and 60. So a line counts only if all of it fits, by the
+  extent of U28, where three lines need more than 60. The exact threshold is open: U44.
+- U30, U31. `suggest_ranges`, `suggest_empty`: the fit range starts at the location asked for, and length 0 runs to the end of the text; (0, 11)
+  answers as (0, 0). The empty string and the range (11, 0) give size 0 by 0 and a fit range of length 0 at the location.
+- U32. `suggested_frame_fit`: a frame of the suggested size shows all of the text, for the strings of U18 and U23.
+
+Frames
+- U33, U34. `frame_origins`: x is 0, the first y the height less the rounded ascent (182 of 200 at 20, 189 at 13), then 20 and 13 down for each
+  line. Moving the path to (10, 20) changes nothing.
+- U35. `frame_origin_buffer`: (0, 0) and (1, 0) write to the last line, (1, 1) one origin; the rest of the buffer is not touched.
+- U36. `frame_height_limits`: the same number of lines as U29 at each height, but none at height 0, where a frame has no room.
+- U37, U38. `frame_requested_ranges`, `frame_empty`: a length of 0 reads back as the length to the end of the text, (4, 0) as (4, 7). The
+  ranges of the lines count from the start of the whole string.
+
+Not answered: U10, U11, U12, U25 and the Liberation parts of U1, U28 and U33, for want of the font.
+
+## A proportional font, on the target only
+
+Unit tests on the target measure Liberation Sans. They show that kerned, proportional advances are handled as this memo assumes;
+they do not show that Core Text does the same, and no text may call it matching. Expected values come from the files, by these assumptions:
+
+- A1. Ascent, descent and leading are the `hhea` values (N1).
+- A2. Pair kerning is on without an attribute (N2, U10), a pair with a space included (U11). At 16: "AV" 20.15625, "To" 16.8984375, "11" 16.609375,
+  "Wa" 23.40625. The sum of the single advances is larger by 1.1875, 1.7734375, 1.1875 and 0.59375.
+- A3. "fi" and "office" have as many glyphs as characters (U12), as the font has no `liga`.
+- A4. Lines break by the rules of U18 to U20, with the width of the kerned text.
+
+How a leading other than 0 enters the line height and the suggested height is not assumed here: a test may check that a frame of the suggested
+size shows all of the text, and no fixed height. The font has to be found by explicit registration of its file (D5).
 
 ## Remaining observation needs
 
-The proportional-file lookup needs an oracle bundle path so the probes record
-actual Liberation Sans values rather than availability. The oracle host's `bundle`
-function copies only the two pinned BIZ faces to the simulator app and registers them
-via `UIAppFonts`. Its Swift source staging does not transport arbitrary files as app
-resources. A harness item must copy `conformance/fonts/LiberationSans-Regular.ttf`
-and `conformance/fonts/LiberationSans-Bold.ttf` into the signed app as ordinary,
-unregistered resources, leaving `UIAppFonts` limited to BIZ. The existing bundle
-lookup will then find them, and the registration probe can observe first registration.
-Both files already exist with their OFL notice. This repair needs a harness change
-because the area probes cannot alter app bundling. Embedding repeated copies of the
-font files in Swift sources would bypass the test-font resource mechanism and increase
-compile cost. Until the bundle change, the proportional goldens remain availability
-observations and do not settle the proportional measurement questions.
-
-The unsigned scope raw-value initializer round-trips the sampled unknown values.
-The isolated target build log for `scope_values` identifies a compiler assertion during
-SIL generation: `Non-trivial type with BitwiseCopyable conformance!?: CTFontManagerScope`.
-Explicit typed intermediate values did not avoid the assertion during a fresh isolated
-judge invocation. The probe's original expressions are retained because the failure
-is in lowering the type and there is already an oracle golden for those expressions.
-The target's implementation or toolchain must resolve the lowering failure before
-this probe can be compared.
-Nonidentity matrices, nonfinite/negative dimensions and font sizes remain unobserved.
+- `harness/oracle-more-test-fonts` brings the Liberation files into the oracle's app as unregistered resources, so that the probes named in the
+  gaps file can be recorded afresh. It also lets a successful first registration be seen (U4).
+- `scope_values` did not build on the target: the compiler stopped in SIL generation over `CTFontManagerScope` and its
+  `BitwiseCopyable` conformance. The golden stands; the target's declaration has to change, keeping the entries of the API list.
+- Matrices other than the identity, and nonfinite or negative sizes and dimensions, are not observed.
