@@ -61,13 +61,17 @@ properties, and capture values outside the predicate closure.
   and directs the caller to use `flatMap(_:)` explicitly, as this probe does.
   The golden records evaluation of the explicit `flatMap` form.
 
+## Named-parameter form awaiting oracle answer
+
+`captured_optional_codes_named_input` asks whether the oracle accepts
+`#Predicate<Country> { country in captured?.contains(country.code) == true }`
+and, if so, what it evaluates for code `AB` and captures nil, empty,
+`["CD", "AB"]`, and `["CD", "ab"]`. A target smoke test produced false,
+false, true and false for those four cases. The earlier oracle diagnostic
+concerns the shorthand `$0` form, and the existing golden concerns explicit
+`flatMap`. The named-parameter form awaits its own oracle answer.
+
 ## Not probed
 
-The named-parameter optional chaining form
-`input in captured?.contains(input.code) == true` lacks a golden. The diagnostic
-reported by the probe author concerns the shorthand `$0` form. A target
-smoke test with named input and code `AB` produced false, false, true and
-false for nil, empty, matching and nonmatching captures. The target compiler
-rejected the shorthand form with the same recommendation to use `flatMap(_:)`.
 Other expression families and conversions awaiting coverage are listed in
 `docs/known-gaps/Foundation/Predicate.md`.

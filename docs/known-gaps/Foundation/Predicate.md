@@ -40,9 +40,10 @@ its membership argument accesses the predicate input. The compiler recommends
 explicit `flatMap(_:)`. The repaired public probe has a golden for that form,
 including missing, empty, matching and nonmatching captures. The shorthand optional
 chaining form has no evaluation golden because the oracle compiler rejects it.
-The named-parameter form `input in captured?.contains(input.code) == true`
-has no public oracle probe yet. The named-parameter form compiles and runs on
-the target, and the unit-test program checks the four capture cases locally.
+The named-parameter form `country in captured?.contains(country.code) == true`
+compiles and runs on the target. The new public probe
+`captured_optional_codes_named_input` awaits an oracle result for the four
+capture cases checked locally by the target unit-test program.
 
 ## Unavailable on the target
 
