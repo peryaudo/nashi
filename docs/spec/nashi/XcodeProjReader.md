@@ -46,8 +46,9 @@ and diagnosed. For the selected project or target configuration, external files
 are diagnosed for both `baseConfigurationReference` and the synchronized-folder
 form (`baseConfigurationReferenceAnchor` and `baseConfigurationReferenceRelativePath`).
 Either field of the synchronized-folder form also triggers a diagnostic when the
-other field is missing. Build setting evaluation, other build phases, resource processing,
-package resolution and compilation are subsequent work.
+other field is missing. The plan describes the project graph. The directory
+build entry point evaluates the supported settings and executes the build as
+described below.
 
 
 `nashi build <directory>` selects the single Xcode project in the directory when
@@ -69,3 +70,14 @@ The presence of the dictionary opts into the scene lifecycle as described in
 [SceneLifecycle](../UIKit/SceneLifecycle.md), D1. Remaining `INFOPLIST_KEY_*`
 settings generate individual unsupported-setting diagnostics. This includes the
 first app's launch screen, indirect input and device-specific orientation settings.
+
+## Pinned application build verification
+
+`./nashi build apps/clean-architecture-swiftui/src` exited successfully with
+the pinned app revision `9eca97b8cfff96a14084b564b1fefd949c93d232` and its
+EnvironmentOverrides dependency at `d0b763a678d254e51c74c48e83119bd063250ba3`.
+Both source checkouts were unchanged. The Debug build produced
+`.build/nashi/debug/CountriesSwiftUI.app/CountriesSwiftUI` under the app source
+directory, an executable Linux ELF binary. The bundle includes Info.plist,
+NashiAppIcons and the de, en and ja localization directories. The build reports
+the unsupported generated Info.plist settings above as warnings.

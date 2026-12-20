@@ -662,7 +662,10 @@ Two additional public value probes exercise the documented append overloads
 appending a custom `Hashable` struct without `Codable` conformance.
 `navigation_path_is_empty_after_copy_append` records `originalIsEmpty` and
 `copyIsEmpty` after appending an integer to a copy of an initially empty path.
-The oracle results for these two probes are pending.
+The oracle records `isEmpty: false` for the custom hashable append, and
+`originalIsEmpty: true`, `copyIsEmpty: false` for the copy append. Both public
+probes pass on the target. The array's value semantics preserve the original
+path when its copy is mutated.
 
 Not probed: equality of two paths containing the same or different values.
 Equality remains unimplemented.
