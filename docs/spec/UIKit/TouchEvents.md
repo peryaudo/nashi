@@ -248,7 +248,9 @@ Without a delivered touch: hit-testing and chain
   `sendAction(_:to:from:for:)`: a target with each of the three selector forms, with the arguments it got; a target that does not
   implement the selector (false, or the process ended: independent dangerous probe); nil with no first responder.
   Distinguish a search that reaches an application delegate implementing the selector from no such search, without
-  installing a first responder.
+  installing a first responder. Also distinguish a search beginning at a responder sender from one
+  that ignores the sender: send with nil target from a view whose superview implements the selector, and from a view
+  that implements the same selector itself, with no first responder installed.
 
 Delivered touches: not for a probe of this area
 
@@ -307,6 +309,10 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 
 - Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. `button_mask_intermediate_values` records each mask from 4 through 62, all equal to 2 raised to the button number minus one. Together the records establish a contiguous supported range from zero through 62 (zero and one share bit zero), with the recorded outside values returning zero.
 - Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
+
+## Awaiting oracle results
+
+- Q11. `application_send_nil_target_sender` compares two responder senders in one shown window, a plain view whose superview handles the selector and a view that also handles it itself. The separate call counts and handled results distinguish searching from the sender, starting above it, or ignoring its chain. The probe installs no first responder, uses the host's standing responder state, and hides the window before returning.
 
 ## Not probed
 - Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
