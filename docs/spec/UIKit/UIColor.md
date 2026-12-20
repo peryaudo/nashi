@@ -309,9 +309,16 @@ resolution calls. All three new compile probes have successful oracle goldens.
   the inner dynamic color from each of its possible fixed results.
   `dynamic_provider_semantic_resolution` performs the same explicit style sequence
   with a provider returning `UIColor.label`, comparing identity and Quartz values
-  with direct semantic resolution. Reading Quartz from a result that remains
-  dynamic observes the oracle host's standing current traits. The probes change
-  no process-wide trait state. Both new observations await oracle goldens.
+  with direct semantic resolution. The probes change no process-wide trait state.
+  The goldens record both custom providers called once per explicit resolution,
+  each with the requested light or dark style, including the repeated light
+  resolution. The result is identical to the corresponding fixed color and
+  differs from the inner dynamic color. Reading Quartz and resolving that fixed
+  result again add no provider calls. The semantic-provider golden similarly
+  records one outer call per resolution and components and space matching direct
+  label resolution, with identity distinct from the dynamic label. These
+  observations confirm that explicit resolution continues through returned
+  dynamic colors using the requested traits.
 - U35. `trait_style_roundtrip` records whether each of the three style cases
   is preserved by the initializer and getter, without relying on raw values.
   All three golden rows confirm exact style preservation.
