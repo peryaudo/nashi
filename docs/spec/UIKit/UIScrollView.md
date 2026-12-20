@@ -261,8 +261,7 @@ remain separate.
 
 ## Not probed
 
-- Size and frame changes with existing negative (-20, -30) or beyond-end (500, 700) offsets, where content grows from (300, 400) to (400, 500) rather than shrinking. Record the offset before and after the change and after layout.
-- Changes to adjusted insets with an existing offset of (20, 35) on window entry or subsequent hide/show. Record adjusted insets and offset before entry, after layout and after each visibility change.
+- Frame changes with existing negative or beyond-end offsets.
 
 ## Follow-up oracle answers
 
@@ -272,3 +271,15 @@ remain separate.
 - The indicator geometry in `snapshot_indicator_wide_viewport`, `snapshot_indicator_tall_viewport` and `snapshot_indicator_inset_only_overflow` is consistent with a track of viewport minus 6 vertically or minus 9 horizontally, with a thumb length proportional to the viewport divided by total content extent including insets, at least 36 for overflow. The asymmetric inset, near-end, at-end, nested and large-ratio snapshots constrain position along that track and the trailing clearance. The model uses a leading distance of 3, progress along the scrollable extent, and an upper position limit of track minus thumb length minus two screen pixels.
 - `snapshot_indicator_small_with_offset` records thumb lengths of content extent minus 6 and trailing alignment when the content fits but an offset beyond its end was requested. Subsequent layout after another setNeedsLayout without a new offset, negative insets that make the total content extent nonpositive, and viewports of 10 by 12 are not probed. Record the indicator subtrees and bounds after layout in each case.
 - The geometry records now use scalar arrays. This retains their recorded fields and geometry comparison while permitting the recorder to accept the target's values.
+
+## Follow-up probes awaiting oracle answers
+
+- S8: `size_grow_negative` and `size_grow_beyond` record offsets (-20, -30) and (500, 700)
+  before increasing content size from (300, 400) to (400, 500), immediately after the change,
+  and after layout. They distinguish retaining the original offset from clamping it to the
+  new extent, and immediate clamping from clamping during layout.
+- S18: `adjusted_visibility_nonzero_offset` records adjusted insets and offset starting from
+  (20, 35) in a detached scroll view. It then attaches the view to a shown full-screen window,
+  hides the window, and shows it again, observing the values immediately and after layout at
+  each transition. This distinguishes adjustment of the offset from adjustment of the insets
+  alone at a nonzero initial position.
