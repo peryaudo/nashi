@@ -681,3 +681,31 @@ these paths:
   while remaining attached. A second context reads the same stored membership.
 
 The detached values of a saved child after deletion remain unprobed.
+
+## Inverse inference and shared relationships
+
+The following additional U9 public cases await oracle observations.
+
+- `relationship_explicit_and_secondary` observes a parent with an explicitly
+  inverted to-many relationship and a second optional to-one relationship
+  to the same child type. It reads schema inverse names, then assigns the
+  second relationship to a child belonging to another parent, saves, clears
+  the relationship and saves again. At each step it records both parent
+  arrays, both children's parent references and the secondary references,
+  with fresh-context reads after each save.
+- `relationship_self_reference_implicit` observes an undecorated optional
+  self-reference, including whether the destination receives a reciprocal
+  reference, whether the chain of three models is inserted with the root,
+  and the stored chain and schema inverse name.
+- `relationship_self_tree` observes a self-referencing tree with an explicit
+  parent/children inverse on the same type. It records both sides before and
+  after inserting and saving the root, then moves a leaf to another branch
+  and records the held and freshly fetched tree.
+- `relationship_many_to_many_remove` and `relationship_many_to_many_delete`
+  use an explicit inverse and three models on each side, each initially
+  sharing two members with other models. They add links from both ends,
+  observe schema inverse names and both sides before and after insertion and
+  save, and fetch the shared memberships in a second context. The removal
+  case removes a member from one group without deleting it. The deletion
+  case repeats the removal and then deletes a member shared by two groups,
+  observing the held and stored membership before and after each save.
