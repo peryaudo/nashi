@@ -28,7 +28,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M11 First app first: declarations (ADR-0261)
 
-- [ ] fix SwiftData/QueryDeclarations after=SwiftData/FirstAppDeclarations,SwiftUI/FirstAppDeclarations,SwiftData/Macros -- The symbols of `SwiftData` that `docs/first-app.md` lists and whose declarations need a type of `SwiftUI` are declared on the target as their `api-docs` entries give them: the property wrapper `Query` with its conformance to `DynamicProperty` and the initializers the first app uses, the `@Query` macro in the forms the app writes, as a plugin beside the other SwiftData macros, and the environment's `modelContext` with the `modelContainer` modifiers, each body trapping through `nashiUnimplemented` until `SwiftData/Query` implements it, so that the report shows every symbol of the module declared and its compile probes build against the target's modules.
 - [ ] app FirstApp/Compiles after=nashi/BuildFirstApp -- `nashi build apps/clean-architecture-swiftui/src` exits 0 and leaves the executable of the app.
 
 ## M6 First app first: images (ADR-0261)
