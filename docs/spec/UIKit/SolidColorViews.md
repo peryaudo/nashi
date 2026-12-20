@@ -132,7 +132,7 @@ The following model explains the ordinary interior samples, with the oracle evid
 given under "Oracle answers" below. Large radii have additional behavior outside the bounds,
 described there along with the limits of the candidate path model. The renderer uses
 quarter-circle cubic arcs with the unclamped radius and the nonzero winding fill rule
-for the positive finite radii and nonempty bounds sampled in U11–U13 and U18. The sampled
+for the positive finite radii and nonempty bounds sampled in U11–U13, U18 and U25. The sampled
 nonfinite behavior is in U21. The same contour can enclose area when a bounds axis is
 zero (U22). U24 rules out the finite single-precision range as a sufficient
 criterion for drawing a positive radius and observes rectangular coverage for
@@ -372,8 +372,11 @@ coverage; differences establish distinct background and clipping rules.
 All sixteen `ordinary_radius_*_background` and `ordinary_radius_*_clip` goldens record
 binary coverage. The target matches all sixteen with the existing unclamped cubic contour
 and nonzero-winding fill. These observations extend the sampled domain of U11–U13 to the
-eight geometries above, including fractional radii. They do not establish an alternative
-coverage rule for ordinary radii or resolve the exterior deviation documented above.
+eight geometries above, including fractional radii. Ordinary-size corner radii match the
+oracle at the interior and exterior sample positions in all sixteen cases, for background
+rendering and child clipping alike. The existing renderer satisfies this item's ordinary-radius
+coverage requirement. The historical fractional exterior coverage observations above concern
+the separate edge-coverage question and remain recorded there.
 
 ## How every probe records
 
