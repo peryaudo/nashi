@@ -1141,8 +1141,27 @@ but the sorted fetch returns a different instance with code 10. The
 implementation retains the failed insertion's snapshot locally in the saving
 context for this fetch, without adding a row to the committed store.
 
-Not probed: the fetched replacement instance's context, identifier and
-relationship after rollback, a second fetch or save after rollback, or a
-fresh context reading the same container after rollback. The pending changes
-to a previously saved owner, and predicate traversal through a pending owner
-from another model to the retained duplicate, are also unprobed.
+The following additional cases ask about the persistence of that fetched
+replacement instance and about other pending fetch paths:
+
+- `unique_duplicate_pending_required_after_rollback_identity` records
+  identifier equality with the pre-rollback owner, attachment, inserted status
+  and context changes for the replacement instance. Its separate reference
+  variant compares the required target's object and identifier with both
+  original and incoming targets.
+- The `refetch` and `save` variants of that case record visibility on a
+  subsequent fetch, including object and identifier comparisons, and in a
+  fresh context. The save variant attempts a further save and records its
+  outcome and error domain and code before fetching again.
+- `unique_duplicate_saved_owner_fetch` saves an owner with a required
+  reference to the surviving target, then changes it to the already merged
+  duplicate. It fetches by the owner's own code and records pending status,
+  errors and return identity. The reference variant additionally compares
+  the held and fetched reference with the duplicate.
+- `unique_duplicate_pending_owner_traversal` inserts an owner referring to
+  the duplicate and another model referring to that pending owner. A
+  predicate traverses both relationships to compare the target's code. Its
+  reference variant records both held and fetched owner and target identity.
+
+The preceding separate reference cases keep potentially terminating reads
+out of the fetch and identity cases. Oracle answers are pending.
