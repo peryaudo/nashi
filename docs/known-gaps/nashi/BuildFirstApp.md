@@ -18,3 +18,11 @@ Both Debug and Release builds now succeed, and their generated Info.plist files
 contain the scene manifest. The launch-screen generation, indirect input and
 iPad/iPhone orientation build settings emit unsupported-setting warnings. Their
 metadata generation is outside the currently supported Xcode setting subset.
+
+The `FirstApp/Compiles` item independently restored the pinned app and its
+dependencies with `tools/clone-apps clean-architecture-swiftui` (exit 0, app
+revision `9eca97b8cfff96a14084b564b1fefd949c93d232`). In that item worktree,
+`./nashi build apps/clean-architecture-swiftui/src` exited 0 and produced
+`apps/clean-architecture-swiftui/src/.build/nashi/debug/CountriesSwiftUI.app/CountriesSwiftUI`.
+The file passed `test -x`. The build emitted the four unsupported-setting
+warnings described above and Swift compiler warnings.
