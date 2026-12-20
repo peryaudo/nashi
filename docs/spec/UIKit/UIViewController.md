@@ -459,6 +459,9 @@ The window has an explicit frame and is shown with the container as its root; th
   `replace_root_from_presented_did_appear`). Record the callbacks of A, B and D, the original presentation's completion,
   root identity, presentation references and attachment before and on return from the nested assignment, on return from
   `present`, and after the run loop.
+  Use the same initial presentation and record the same boundaries when A assigns D once from A's `viewWillDisappear(_:)`
+  (`replace_root_from_presenter_will_disappear`). Also record the state and callback log after explicit layout of the window and
+  D's view, to observe any remaining attachment or callback changes.
 
 ### Presentation styles
 
@@ -612,11 +615,9 @@ open and not requests; the gaps file says what the oracle records and what the t
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
 - A16 measures root replacement after presentation has settled; A17 measures replacement from the presented controller's appearance
-  callbacks. Replacement outside those callbacks while a presentation or dismissal is pending, or during a dismissal appearance
+  callbacks and the presenter's `viewWillDisappear`. Replacement outside those callbacks while a presentation or dismissal is pending, or during a dismissal appearance
   callback, is unmeasured. The target invalidates old dismissal requests and checks that the presentation's
   original root still owns the window before restoring a covered presenter.
-  In particular, A17 has no case where the presenting A assigns D from A's `viewWillDisappear` during `present(B, animated: false)`.
-  Record the same completion, callback, attachment and reference states as A17 for this earlier callback boundary.
 - I8 measures an affine rotation and one anchor change. Other affine matrices, and restoring identity after the rotation, are
   unmeasured. The target retains insets for a nonidentity affine transform assigned after attachment and resumes recomputation
   on a return to identity.
