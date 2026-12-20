@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_UserNotifications_FirstAppInventory_compile_UNNotificationSettings_conforms_Sendable(_ r: Recorder) {
-    func requireSendable<T: Sendable>(_: T.Type) {}
-    requireSendable(UNNotificationSettings.self)
-    r.record("compiles", true)
+    func conforms<T>(_: T.Type) -> Bool { false }
+    func conforms<T: Sendable>(_: T.Type) -> Bool { true }
+    r.record("conforms", conforms(UNNotificationSettings.self))
 }
