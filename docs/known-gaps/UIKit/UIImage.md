@@ -46,7 +46,7 @@ The target implements the construction and attribute APIs. Drawing, tinting, res
 encoding await their later implementations. The remaining public probes below are unedited and
 unskipped. The target judge (`make conform FILTER=UIKit/UIImage`) reported
 `public 111/204 PASS (12 FAIL, 81 TRAP)`. The truncated JPEG probe now reaches
-the unimplemented renderer format initializer, as do the other mixed decode/drawing probes.
+the unimplemented renderer initializer, as do the other mixed decode/drawing probes.
 IDs are relative to `UIKit/UIImage/`.
 
 ### Drawing and renderer prerequisites

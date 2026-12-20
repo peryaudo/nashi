@@ -286,7 +286,7 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
 }
 
 // Shared metadata lookup for UIKit's PNG and JPEG initialization (UIImage memo U7).
-@_spi(Nashi) public func nashiImageSourceOrientation(_ source: CGImageSource) -> UInt32 {
+package func nashiImageSourceOrientation(_ source: CGImageSource) -> UInt32 {
     source.data.withUnsafeBytes { bytes in
         let base = bytes.bindMemory(to: UInt8.self).baseAddress
         switch source.type {
@@ -298,7 +298,7 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
 }
 
 // UIImage accepts JPEGs whose scan data ends early (UIImage memo U8).
-@_spi(Nashi) public func nashiImageSourceCreatePartialJPEG(_ source: CGImageSource) -> CGImage? {
+package func nashiImageSourceCreatePartialJPEG(_ source: CGImageSource) -> CGImage? {
     guard source.type == "public.jpeg" else { return nil }
     return decodeSourceImage(source.data, type: source.type, allowTruncatedJPEG: true)
 }

@@ -3,7 +3,7 @@
 import Foundation
 import CoreGraphics
 import NashiUIKitTypes
-@_spi(Nashi) import ImageIO
+import ImageIO
 internal import NashiRuntime
 
 // docs/spec/UIKit/UIImage.md, D1–D10 and U1–U10, U50–U52.
@@ -112,11 +112,17 @@ open class UIImage: NSObject, @unchecked Sendable {
     open var capInsets: UIEdgeInsets { .zero }
     open var resizingMode: ResizingMode { .tile }
     open var alignmentRectInsets: UIEdgeInsets { alignment }
+    // docs/spec/UIKit/UIImage.md, D29 and U10: supported bitmap images have no animations.
     open var images: [UIImage]? { nil }
+    // docs/spec/UIKit/UIImage.md, D29 and U10.
     open var duration: TimeInterval { 0 }
+    // docs/spec/UIKit/UIImage.md, D29 and U10: bitmap rather than symbol backing.
     open var isSymbolImage: Bool { false }
+    // docs/spec/UIKit/UIImage.md, U2 and U10.
     open var flipsForRightToLeftLayoutDirection: Bool { false }
+    // docs/spec/UIKit/UIImage.md, U10.
     open var baselineOffsetFromBottom: CGFloat? { nil }
+    // docs/spec/UIKit/UIImage.md, U10: ordinary bitmap backing.
     open var isHighDynamicRange: Bool { false }
 
     open override func isEqual(_ object: Any?) -> Bool {

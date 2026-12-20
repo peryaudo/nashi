@@ -66,7 +66,8 @@ open class UIGraphicsImageRendererContext: UIGraphicsRendererContext {}
 
 @objc(UIGraphicsRendererFormat)
 open class UIGraphicsRendererFormat: NSObject {
-    open var bounds: CGRect { nashiUnimplemented("UIGraphicsRendererFormat.bounds") }
+    // UIGraphicsImageRenderer memo U1 and UIImage memo U49: standalone formats have zero bounds.
+    open var bounds: CGRect { .zero }
 }
 
 @objc(UIGraphicsImageRendererFormat)
@@ -80,18 +81,16 @@ open class UIGraphicsImageRendererFormat: UIGraphicsRendererFormat {
         public static let extended = Self(rawValue: 1)!
         public static let standard = Self(rawValue: 2)!
     }
-    open var scale: CGFloat
-    open var opaque: Bool
-    open var preferredRange: Range
-    open override var bounds: CGRect { .zero }
+    // UIGraphicsImageRenderer memo U1: pinned screen scale and standalone defaults.
+    open var scale: CGFloat = 3
+    open var opaque: Bool = false
+    open var preferredRange: Range = .automatic
 
-    public override init() { nashiUnimplemented("UIGraphicsImageRendererFormat.init()") }
-
-    internal init(imageScale: CGFloat, opaque: Bool) {
+    internal convenience init(imageScale: CGFloat, opaque: Bool) {
+        self.init()
         scale = imageScale
         self.opaque = opaque
         preferredRange = .unspecified
-        super.init()
     }
 }
 

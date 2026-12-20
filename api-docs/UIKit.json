@@ -9749,6 +9749,17 @@
       "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_Range_standard"
     },
     {
+      "name": "UIGraphicsImageRendererFormat.Range.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/range_raw_values"
+    },
+    {
       "name": "UIGraphicsImageRendererFormat.Range.init(rawValue:)",
       "kind": "init",
       "declaration": "init?(rawValue: Int)",
@@ -12024,6 +12035,17 @@
       "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_rightMirrored"
     },
     {
+      "name": "UIImage.Orientation.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/orientation_raw_values"
+    },
+    {
       "name": "UIImage.Orientation.init(rawValue:)",
       "kind": "init",
       "declaration": "init?(rawValue: Int)",
@@ -12181,6 +12203,17 @@
       "compileProbe": "UIKit/UIImage/compile_UIImage_RenderingMode_alwaysTemplate"
     },
     {
+      "name": "UIImage.RenderingMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/rendering_raw_values"
+    },
+    {
       "name": "UIImage.RenderingMode.init(rawValue:)",
       "kind": "init",
       "declaration": "init?(rawValue: Int)",
@@ -12292,6 +12325,17 @@
       "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum/stretch",
       "area": "UIKit/UIImage",
       "compileProbe": "UIKit/UIImage/compile_UIImage_ResizingMode_stretch"
+    },
+    {
+      "name": "UIImage.ResizingMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/resizing_raw_values"
     },
     {
       "name": "UIImage.ResizingMode.init(rawValue:)",

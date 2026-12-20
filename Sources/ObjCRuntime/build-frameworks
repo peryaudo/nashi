@@ -1020,7 +1020,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                       threads, steps[-1:]))
     image_directory = os.path.join(SOURCES, "ImageIO")
     image_sources = [os.path.join(image_directory, name) for name in tree_files(image_directory, ".swift")]
-    codec_flags = ["-import-underlying-module", "-lm", "-I", os.path.join(image_directory, "Codecs")]
+    codec_flags = ["-package-name", "NashiUI", "-import-underlying-module", "-lm", "-I", os.path.join(image_directory, "Codecs")]
     codec_flags += [argument for flag in codec_cflags for argument in ("-Xcc", flag)]
     codec_flags += ["-Xlinker", "--no-as-needed", *codec_libraries, "-Xlinker", "--as-needed"]
     steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, codec_flags), threads, steps[-1:]))
