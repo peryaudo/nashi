@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_attached_controller",
+  "records": [
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9cf3d2dd62168cc80a7b59db7ebb9462c13a205ec58e5a5dc93e7e3bcc8daba"
+}

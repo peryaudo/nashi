@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/key_input_leading_combining_mark",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [769, 122]
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": [101, 769, 122]
+    },
+    {
+      "key": "deleted",
+      "kind": "value",
+      "value": [122]
+    },
+    {
+      "key": "nextInsertion",
+      "kind": "value",
+      "value": [120, 122]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0c54c8245b7d4f51dd0a8746b83d6baaeec7972fd06061e4101d6d6a3340025"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_view_candidate_order",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transfer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["eligible", "eligible", "eligible", "eligible", "eligible", "resign", "resignReturned", "eligible", "eligible", "eligible", "eligible"]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66549fd143307b373c6083f4d2107402389fd09f6d08de94d32c3ee87be7f92f"
+}

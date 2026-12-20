@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextInput/focus_control_candidate_refusal",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialEligibilityReads",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "initialFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "incumbentAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transfer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["eligible", "resign"]
+    },
+    {
+      "key": "refusedEligibilityReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6c67c4b4e71a9d0a9a4caa9c857d28a4d4674e6d006c00a7cb23d331a14929c"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/TextInput/focus_disable_refusing_field",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "canResign",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "queryEvents",
+      "kind": "value",
+      "value": ["willing"]
+    },
+    {
+      "key": "queryDelegateCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["willing"]
+    },
+    {
+      "key": "disableDelegateCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "canResignAfterDisable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "disabledQueryEvents",
+      "kind": "value",
+      "value": ["willing"]
+    },
+    {
+      "key": "disabledQueryDelegateCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focusedAfterQuery",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dff762a64bdd5a14f100cbc80bb86f600829586db3c2164739a760005af3850"
+}
