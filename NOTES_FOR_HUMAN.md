@@ -19,6 +19,8 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 
 ## Open observations
 
+- **A question on §2.2; nothing waits for it.** May Nashi itself use or ship OFL-1.1 fonts, beyond tests? Section 2.2 item 3 does not list OFL and item 9 admits it for tests only. Until you say yes, the product names no font: the system font comes from files the user gives by a setting, and an app that asks for it without the setting traps with a message that names the setting (`UIKit/UIFontTextStyles`). With a yes, Nashi could bring a default system font such as Liberation Sans.
+
 - **A question on §2.3a; nothing waits for it.** May Nashi declare a type under Apple's name when the official documentation names it only in the signatures of other symbols and gives it no page? The case is `_ConditionalContent`, which the pages of `ViewBuilder.buildEither` give as their result. Until you say yes, `SwiftUI/FirstAppDeclarations` returns a documented type such as `AnyView` in its place (ADR-0261); the cost is a few failing compile probes named in the gaps file, and that an app which spells the name does not compile. The first app does not spell it.
 
 - **Objective-C block literal storage still needs simulator observations.** The public N9 probes confirm that `__NSStackBlock__` and `__NSGlobalBlock__` are registered directly under `NSBlock`. The remaining coverage gap is the dynamic class and chain of an uncopied capturing Objective-C literal and a file-scope Objective-C literal. See [the probe requirements](docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
