@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_Binding_constant",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e22c1dfe8bfdc69547a74df55a78499cafef660b38f9808cd3aef6b5aa50e79"
+}

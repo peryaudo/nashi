@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_requirements_PreviewProvider",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f01e2ac575727980fe4f1ef2b1876e99ee19fb1dc15b92974e68a525c5a6114e"
+}

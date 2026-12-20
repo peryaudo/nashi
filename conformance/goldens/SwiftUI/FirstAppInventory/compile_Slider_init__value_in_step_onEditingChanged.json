@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_Slider_init__value_in_step_onEditingChanged",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7fc3ea8b868a4d34318ba4b8599f0565d0accde6db3bb871f1ba98d39f37762"
+}

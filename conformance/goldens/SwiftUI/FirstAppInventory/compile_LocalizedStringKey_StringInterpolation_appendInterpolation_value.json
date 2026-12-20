@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_LocalizedStringKey_StringInterpolation_appendInterpolation_value",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e99d16f030f8ad3dede28fa787599a53721abb8d4d5e65b7afd5d5642f06e0d"
+}

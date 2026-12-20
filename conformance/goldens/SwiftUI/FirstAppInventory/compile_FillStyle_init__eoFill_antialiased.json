@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_FillStyle_init__eoFill_antialiased",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c742b1892ea6678732ae4d769f4265ca2d2fef86435735461e8525a02617afa"
+}

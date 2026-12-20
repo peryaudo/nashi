@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_conformances_VStack",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7fd7b2c4a97a0cfa4b7e7104311cb42b920fcc06caea0b443eefe9bdd229b42"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_LocalizedStringKey_StringInterpolation_appendLiteral",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe801dac15b4f5e97d6f2e0c8ffbee368a5dfe08e1f4ba9594889d44f9e7f894"
+}

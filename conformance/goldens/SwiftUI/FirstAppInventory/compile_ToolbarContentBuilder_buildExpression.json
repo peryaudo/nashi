@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ToolbarContentBuilder_buildExpression",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfcd80639091d2730d16a42b3de8deb8158ef6373187897bdd861a913c4ce2b5"
+}

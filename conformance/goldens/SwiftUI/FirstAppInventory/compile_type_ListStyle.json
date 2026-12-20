@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_type_ListStyle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef3d3089de6f0b8ffb5d7d73f1d30ea52bfdafdfc780bb5837c07936326b2515"
+}

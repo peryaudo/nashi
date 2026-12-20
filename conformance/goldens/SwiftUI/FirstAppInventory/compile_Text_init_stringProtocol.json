@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_Text_init_stringProtocol",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ad7b827c4957e031d7f8997c761fcf9ae5db6fc8f584891e9a6ce8c1bfa9361"
+}

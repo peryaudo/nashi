@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_type_ToolbarItemPlacement",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee60a4bc81d8d8a4d864df7eae60cb23be53b4cbde3119622aa42c997f282593"
+}

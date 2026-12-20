@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_type_Font_Weight",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d524167f5dbb1e34a4bd4271d7c3e855f90062a8aa4ff6a5e036d374bf9b3f6"
+}

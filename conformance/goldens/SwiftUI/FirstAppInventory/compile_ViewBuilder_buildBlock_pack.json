@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildBlock_pack",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad59a0ca66077e9a40f567ad5abdb9a743273e69d101475ba5212f858a36a174"
+}

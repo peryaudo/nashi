@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_View_navigationTitle_string",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d75d7b4a46d85559f4e4f33bcb76cfaab169b40c9b4b64faa25a5703e83e2d4"
+}

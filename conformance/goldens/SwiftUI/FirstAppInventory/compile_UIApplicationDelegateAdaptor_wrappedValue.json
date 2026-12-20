@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_UIApplicationDelegateAdaptor_wrappedValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56b5960f8949bef62fe5417045bfe67eb2329d584e10cdd7eacb6c53ee0a97fd"
+}

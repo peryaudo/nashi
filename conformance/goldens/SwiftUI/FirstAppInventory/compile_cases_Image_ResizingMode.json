@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_cases_Image_ResizingMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45f07d1d7a34ac94fbae0c7631ff07e9f2d0c98130951df7e8ee367238dc3adf"
+}

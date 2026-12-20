@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_SearchFieldPlacement_automatic",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd21046fcfb2f1bc81fc1d13f8a9374f7bfb558aa176354b4b422f1e7cb88370"
+}

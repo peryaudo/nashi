@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_requirements_PreferenceKey",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10bc502b147f026a4d72d8967839a988eec4ba52f40a882fc0929a7f0148f7ea"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_UIApplicationDelegateAdaptor_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5c9c665e37648bc9b38a429d2af6d83b66aa26ddb489a041fec78bd49860a8a"
+}

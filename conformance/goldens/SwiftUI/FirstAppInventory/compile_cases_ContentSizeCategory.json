@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_cases_ContentSizeCategory",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67664df9b569226a170660b69e0b4b93c15a11f7318b258b49e546e7ea9bdf3c"
+}

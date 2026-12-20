@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_SceneBuilder_buildBlock_pack",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a00817683ebb0d2b912bca236eb60368c8ec5cc25a6854833c78f7909c279bcd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_UIHostingController_init__coder",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a64a30ac3b78cdf99c03f10b6ff4e877058ed8f3f2e3872db8196ad4d3cde9d5"
+}

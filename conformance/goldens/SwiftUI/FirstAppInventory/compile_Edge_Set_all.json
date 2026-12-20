@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_Edge_Set_all",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d6fdb1c0bb9b5859a986ab05b85e28b2d06ba6ad2ff48eb6c64845a8d5c81d0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_EnvironmentValues_subscript",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57e67b7a8f6ee945e6cafe88a844900fd99c8454fdd5ff40ae4147bd6e8f498b"
+}

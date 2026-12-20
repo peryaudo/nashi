@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_HorizontalAlignment_center",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89c179aedd360ac6d3752eb86f73f09b5c7d7e363b9e77dedbef9f3abe8458ac"
+}

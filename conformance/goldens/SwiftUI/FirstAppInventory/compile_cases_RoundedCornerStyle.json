@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_cases_RoundedCornerStyle",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6170e81b889dc96ad3dc5f89c5ec85d81f8cea5dcd414134c6581abf3398b07"
+}

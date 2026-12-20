@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_NavigationLink_init_value_hashable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b86feb7cbdf2e31e4c14bc8d82fc3fbaa1178cc4b653df61e463109ea54ec38"
+}

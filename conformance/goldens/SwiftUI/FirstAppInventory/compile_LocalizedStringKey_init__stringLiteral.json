@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_LocalizedStringKey_init__stringLiteral",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce5e6a847046ebb6865e3fcda4751336ff41e358b0caeb235e84f889b94dc4fc"
+}
