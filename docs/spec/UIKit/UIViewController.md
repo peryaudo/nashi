@@ -85,6 +85,12 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   then A and B receive `viewDidDisappear` with both references cleared. A's view still has a superview during that callback, but no
   window. B's view has neither. Only D is attached to the window and remains the root
   (`replace_root_from_presented_will_appear`, `replace_root_from_presented_did_appear`).
+  If A makes the replacement from its original `viewWillDisappear`, D loads, starts appearing and is attached before B receives
+  `viewWillAppear`. The old presentation references remain and A and B are detached when the nested assignment returns. B then receives
+  `viewWillAppear` with zero insets, followed by the same safe-area changes, appearance and completion as the replacement from B's
+  `viewWillAppear`. The subsequent dismissal and root callbacks have the same order and attachment state. Only D is attached and both
+  presentation references are nil after the run loop. Explicit layout changes neither state nor the callback log
+  (`replace_root_from_presenter_will_disappear`).
 - A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`).
   `forwarding_disabled_initial` records no automatic callbacks during the container's appearance, and records
   `willAppear`, `isAppearing`, `didAppear` in the subsequent manual transition.
