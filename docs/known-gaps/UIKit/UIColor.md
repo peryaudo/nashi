@@ -1,6 +1,6 @@
 # UIColor known gaps
 
-The target judge reports 195/207 public probes passing, with twelve failures.
+The target judge reports 198/210 public probes passing, with twelve failures.
 
 The oracle and target values for the following unchanged public probes are
 recorded in the [UIColor section of the known-gaps document](../../known-gaps.md#uikituicolor).
@@ -12,3 +12,6 @@ recorded in the [UIColor section of the known-gaps document](../../known-gaps.md
   `conversion_generic_rgb_getRed`, `conversion_device_rgb_getWhite`,
   `conversion_extended_srgb_getWhite`, and `conversion_generic_rgb_getWhite`
   wait for exact CoreGraphics color-space conversion arithmetic.
+
+Successful named-color lookup remains unverified against the oracle, as
+recorded in `docs/known-gaps/nashi/Resources.md`.

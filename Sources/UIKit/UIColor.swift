@@ -37,6 +37,22 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         super.init()
     }
 
+    public convenience init?(named name: String) {
+        // See docs/spec/nashi/Resources.md for the compiled color record format.
+        guard !name.isEmpty, !name.contains("/"), !name.contains("\0"),
+              let url = Bundle.main.url(forResource: name, withExtension: "plist", subdirectory: "NashiColors"),
+              let data = try? Data(contentsOf: url),
+              let record = try? PropertyListDecoder().decode(NamedColorRecord.self, from: data),
+              record.colorSpace == "srgb", record.components.count == 4,
+              record.components.allSatisfy({ $0.isFinite && (0...1).contains($0) }) else { return nil }
+        self.init(cgColor: Self.makeColor(CGColorSpace.sRGB, record.components.map { CGFloat($0) }))
+    }
+
+    private struct NamedColorRecord: Decodable {
+        let colorSpace: String
+        let components: [Double]
+    }
+
     public init(white: CGFloat, alpha: CGFloat) {
         quartz = Self.makeColor(CGColorSpace.extendedGray, [white, alpha])
         native = true

@@ -210,9 +210,9 @@ Consequences on the target, until a documented overload is available:
 - A literal with an interpolated value (`"\(n) items"`) does not compile against Nashi. [LV],
   checked again on 2026-12-19, documents interpolation in `String(localized:)`. The public probe
   `string_interpolated_translation` uses an interpolated `String` and `Int` with a bundle table
-  whose translated value reverses the two positional arguments. An oracle answer will determine
-  whether the translated format is found and the arguments substituted. Under R6 that record
-  alone does not supply the overload declarations.
+  whose translated value reverses the two positional arguments. Its oracle golden records
+  `7 tickets for Mina`, establishing translated lookup and substitution for these arguments.
+  Under R6 that record alone does not supply the overload declarations.
 
 ### The table files [RG] [PL]
 
@@ -450,7 +450,8 @@ depend on the simulator installation.
 ## Not probed
 
 - The interpolation overload declarations remain undocumented. The public interpolation use
-  described above awaits its oracle answer. See docs/known-gaps.md.
+  described above has an oracle answer, but the overload declarations remain outstanding.
+  See `docs/known-gaps/Foundation/LocalizedStrings.md`.
 
 ## Implementation status
 

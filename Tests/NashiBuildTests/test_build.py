@@ -576,12 +576,9 @@ print("5")
                 "Hello %@": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Hallo %@"}}}}}}
             write_json(catalog, strings)
             (target / "main.swift").write_text('''import UIKit
-let bundle = Bundle.main
-let url = bundle.url(forResource: "Accent", withExtension: "plist", subdirectory: "NashiColors")!
-let record = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil) as! [String: Any]
-precondition(record["colorSpace"] as! String == "srgb")
-let components = record["components"] as! [Double]
-let color = UIColor(red: components[0], green: components[1], blue: components[2], alpha: components[3])
+let color = UIColor(named: "Accent")!
+precondition(UIColor(named: "") == nil && UIColor(named: "Missing") == nil)
+precondition(color.cgColor.colorSpace?.name == CGColorSpace.sRGB)
 var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
 precondition(color.getRed(&r, green: &g, blue: &b, alpha: &a))
 precondition(abs(r - 0.25) < 0.00001 && abs(g - 128.0/255) < 0.00001 && abs(b - 0.75) < 0.00001 && a == 1)
@@ -667,6 +664,11 @@ for language in ["en", "de"] {
                     with self.assertRaisesRegex(ValueError, "invalid red component"):
                         compile_resources([assets], bundle, {})
             self.assertFalse((bundle / "NashiColors/Accent.plist").exists())
+            components["red"] = "0.25"
+            (color / "Contents.json").write_text(json.dumps({**metadata, "colors": [
+                {"idiom": "universal", "color": {"color-space": "display-p3", "components": components}}]}))
+            with self.assertRaisesRegex(ValueError, "unsupported color space display-p3"):
+                compile_resources([assets], bundle, {})
 
     def test_rejects_unsupported_settings_and_resources(self):
         cases = (
