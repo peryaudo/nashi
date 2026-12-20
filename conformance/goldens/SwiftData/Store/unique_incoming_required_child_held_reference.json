@@ -1,0 +1,60 @@
+{
+  "probe": "SwiftData/Store/unique_incoming_required_child_held_reference",
+  "records": [
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 134111
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [
+        [true, false, false]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "heldParent",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "heldIdentifier",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "heldMembership",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d3a36beaa40f16abad84c00233cf62aa0bb04c68e6ba063112b55c22f3f818"
+}

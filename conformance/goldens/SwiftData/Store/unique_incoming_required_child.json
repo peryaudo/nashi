@@ -1,0 +1,52 @@
+{
+  "probe": "SwiftData/Store/unique_incoming_required_child",
+  "records": [
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 134111
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [
+        [true, false, false]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79e87f70bb48f352c3e2ef10f8729094c980ea2ab569518fdb4fef4db0b7b530"
+}

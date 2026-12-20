@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftData/Store/unique_collision_mixed_references_unpaired_reference",
+  "records": [
+    {
+      "key": "observerInverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 134111
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedCodes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "storedObserverCodes",
+      "kind": "value",
+      "value": [100, 200]
+    },
+    {
+      "key": "storedObserverTargets",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40e207fd612f159ff2c61ee1fe8c16d443b8f88ba574d6fc63cbde275626e604"
+}

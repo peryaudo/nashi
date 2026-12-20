@@ -1,0 +1,55 @@
+{
+  "probe": "SwiftData/Store/unique_incoming_required_child_stored_reference",
+  "records": [
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 134111
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": [
+        [true, false, false]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "storedParentIdentifiers",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "storedParentFetched",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ed8b86d76ab548e878fffd1d84f2b2c058d7f34074f046837897f7d0e29958a"
+}
