@@ -143,8 +143,8 @@ extension Array: RelationshipCollection where Element: PersistentModel {
     public typealias PersistentElement = Element
 }
 
-extension Optional: RelationshipCollection where Wrapped: RelationshipCollection {
-    public typealias PersistentElement = Wrapped.PersistentElement
+extension Optional: RelationshipCollection where Wrapped: Sequence, Wrapped.Element: PersistentModel {
+    public typealias PersistentElement = Wrapped.Element
 }
 
 public struct PersistentIdentifier: Hashable, Comparable, Codable, Identifiable, Sendable {

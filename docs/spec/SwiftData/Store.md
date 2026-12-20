@@ -196,7 +196,7 @@ the documented constants it equals.
   and `schema == nil`. `url.path` for an in-memory configuration may hold a path of the machine: record only
   whether it equals "/dev/null" and its last component. Equality of two configurations with equal arguments
   and with a different name. The type of `id`, as text, and whether it equals `name`: no page gives it, so
-  the conformance to `Identifiable` is not declared.
+  the runtime and compile probes below establish the conformance to `Identifiable` and its URL identifier.
 - **U5. Container.** `configurations.count` and the names for one and two in-memory configurations;
   `container.schema === schema`; `mainContext === mainContext` on two reads; `autosaveEnabled` of both kinds
   of context; `context.container === container`; `==` of a container, and of a context, with itself and with
@@ -279,16 +279,13 @@ only type-check them, within closures that are never called.
 
 ## Not probed
 
-- Excluding pending changes in a fetch when a saved model was modified: record
-  whether the returned instance is identical to the modified one, its context,
-  and whether the original retains its changed value and pending state after
-  the fetch. Do the same for a pending deletion.
-- An entity whose property declaration order differs from its name order:
-  record storedProperties and relationship order to distinguish the two.
-- For an in-memory configuration with allowsSave false, identify the specific
-  SwiftDataError constant from the outer container initializer catch.
-- Negative fetchLimit and fetchOffset: observe each on a bounded saved and
-  pending data set, separately for fetch and fetchCount.
+- Excluding pending changes for a pending deletion: record whether the fetched
+  instance is identical to the deleted original, its context, and whether the
+  original remains deleted and listed afterward.
+- Negative fetchLimit and fetchOffset with pending changes, and with fetchCount:
+  observe each separately on a bounded data set. For a negative offset, record
+  NSError.domain and code. The implementation uses the generic invalid-argument
+  POSIX error until the oracle identifies the domain and code.
 
 - The variants listed under "Unspecified" beyond the observations below remain unprobed.
 - Whether two in-memory containers alive at once can disturb each other in a probe process; U5's pair of
@@ -364,8 +361,9 @@ with positive limits (including the nearest offset of one).
   records natural, case-insensitive ordering by default and lexical ordering
   when requested. `fetch_pending` matches stored values when pending changes
   are excluded, and returns stored property values for a changed model that no
-  longer matches. Identity and the fate of pending changes after that fetch
-  are unrecorded.
+  longer matches. `fetch_excluding_pending_identity` confirms the original
+  registered instances are returned and refreshed, while the changed flags and
+  membership in changedModelsArray remain.
 - U7a: `predicate_conditional`, `predicate_localized`,
   `predicate_optional_array`, and `predicate_relationship` record agreement
   with in-memory predicate evaluation for their tested expressions.
@@ -385,8 +383,8 @@ with positive limits (including the nearest offset of one).
   catch. The matching source digest establishes that the throw occurs before
   the inner save call, during container initialization. The documentation
   describes configuration read-only behavior through allowsSave, but the
-  simulator refuses this in-memory configuration at initialization. The error
-  constant is unrecorded.
+  simulator refuses this in-memory configuration at initialization.
+  `read_only_container_error` identifies .loadIssueModelContainer.
   `rollback_changes` records restored values and detached unsaved inserts.
 - U12: `actor_context` records a stable executor context with autosave off
   and visibility of the actor's save in the main context.
@@ -433,7 +431,9 @@ The oracle answered these questions as follows.
   confirms Identifiable conformance and the associated ID type.
 - The compiler rejects a plain optional model unless its wrapped type is a
   Sequence of persistent models, and rejects Set<Model> as a
-  RelationshipCollection. The repaired metatype checks await goldens.
+  RelationshipCollection. The repaired metatype checks confirm that an optional
+  model and a bare Set<Model> do not conform, while optional arrays and
+  optional sets of models do.
 - `fetch_excluding_pending_identity` returns the original objects and identifiers
   in the same context. It restores saved values on the returned objects while
   retaining their changed flags and membership in changedModelsArray. The
@@ -442,4 +442,5 @@ The oracle answered these questions as follows.
 - `entity_stored_property_order` records declaration order: zebra, apple, middle,
   banana.
 - Both negative descriptor setters retain -1. `fetch_negative_limit` returns
-  all three saved values in order; `fetch_negative_offset` throws NSError.
+  all three saved values in order, and `fetch_negative_offset` throws NSError.
+  Its domain and code are not recorded.

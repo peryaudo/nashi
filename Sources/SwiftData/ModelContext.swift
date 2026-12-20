@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Declarations: docs/spec/SwiftData/Store.md and api-docs/SwiftData.json.
 import Foundation
+import Glibc
 internal import NashiRuntime
 
 public class ModelContext: Equatable {
@@ -62,13 +63,19 @@ public class ModelContext: Equatable {
 
     private func fetchModels<T>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
         try container.lock.withLock {
-            var matches: [(T, T)] = []
+            let offset = descriptor.fetchOffset ?? 0
+            let limit = descriptor.fetchLimit ?? 0
+            guard offset >= 0 else {
+                // The oracle establishes NSError; its domain and code are unprobed.
+                throw NSError(domain: NSPOSIXErrorDomain, code: Int(EINVAL))
+            }
+            var matches: [(model: T, comparison: T)] = []
             for record in container.records {
                 guard record.type == T.self, let model = materialize(record) as? T else { continue }
                 if descriptor.includePendingChanges && model.isDeleted { continue }
                 let comparison = descriptor.includePendingChanges || (!model.memory.dirty && !model.memory.deleted)
                     ? model : record.instantiate() as! T
-                matches.append((comparison, comparison))
+                matches.append((model, comparison))
             }
             if descriptor.includePendingChanges {
                 matches += insertedModelsArray.compactMap { ($0 as? T).map { ($0, $0) } }
@@ -83,11 +90,18 @@ public class ModelContext: Equatable {
                 }
                 return false
             }
-            let offset = descriptor.fetchOffset ?? 0
-            let limit = descriptor.fetchLimit ?? 0
-            precondition(offset >= 0 && limit >= 0)
             let window = matches.dropFirst(offset)
-            return (limit == 0 ? window : window.prefix(limit)).map { $0.0 }
+            let selected = limit <= 0 ? window : window.prefix(limit)
+            // Match and sort on saved values before restoring only the returned models.
+            // Keep their registered identity and pending change state.
+            if !descriptor.includePendingChanges {
+                for (model, comparison) in selected where model !== comparison {
+                    if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
+                        model.memory.values = resolvedValues(record)
+                    }
+                }
+            }
+            return selected.map(\.model)
         }
     }
 
@@ -183,7 +197,7 @@ public class ModelContext: Equatable {
     }
 
     public func fetchCount<T>(_ descriptor: FetchDescriptor<T>) throws -> Int where T: PersistentModel {
-        precondition((descriptor.fetchOffset ?? 0) == 0 || (descriptor.fetchLimit ?? 0) > 0)
+        precondition((descriptor.fetchOffset ?? 0) <= 0 || (descriptor.fetchLimit ?? 0) > 0)
         return try fetchModels(descriptor).count
     }
 

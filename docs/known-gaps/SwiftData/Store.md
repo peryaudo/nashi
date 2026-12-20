@@ -43,7 +43,9 @@ None of the types named here as missing has an `api-docs` entry yet, unless its 
 
 ## Undocumented
 
-- The condition under which `Array` conforms to `RelationshipCollection` (memo, U11). The oracle compiler identified the condition for Optional.
+- The documentation does not give the condition under which `Array` conforms
+  to `RelationshipCollection` (memo, U11). The oracle compiler identified the
+  condition for Optional, and the metatype probes confirm it.
 - `ModelConfiguration.name` has no page of its own: see
   [FirstAppInventory](FirstAppInventory.md#undocumented-member).
 

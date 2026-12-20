@@ -7177,6 +7177,45 @@
       "compileProbe": "SwiftData/Store/compile_relationship_collection",
       "requirementOf": "RelationshipCollection",
       "note": "The oracle compiler diagnostic establishes the Wrapped.Element : PersistentModel condition; the positive compile probes establish the associated element type."
+    },
+    {
+      "name": "ModelConfiguration:Identifiable",
+      "kind": "conformance",
+      "declaration": "extension ModelConfiguration : Identifiable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/Store/compile_configuration_identifiable",
+      "note": "Oracle compile_configuration_identifiable establishes this conformance."
+    },
+    {
+      "name": "ModelConfiguration.id",
+      "kind": "property",
+      "declaration": "var id: URL { get }",
+      "requirementOf": "Identifiable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/Store/compile_configuration_identifiable",
+      "note": "Oracle configuration_identifier records the associated ID type as Foundation.URL."
     }
   ]
 }

@@ -8,7 +8,8 @@ public protocol DataStoreConfiguration: Hashable {
     var schema: Schema? { get set }
 }
 
-public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConvertible, Sendable {
+public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConvertible, Identifiable, Sendable {
+    public var id: URL { url }
     public static func == (lhs: ModelConfiguration, rhs: ModelConfiguration) -> Bool {
         lhs.name == rhs.name && lhs.schema == rhs.schema && lhs.isStoredInMemoryOnly == rhs.isStoredInMemoryOnly && lhs.allowsSave == rhs.allowsSave
     }
