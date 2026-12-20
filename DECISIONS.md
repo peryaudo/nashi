@@ -1581,3 +1581,12 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - CoreText's font for an unknown name is the regular face of the setting too, under a name of Nashi's own, in place of a fixed path to a host font.
 - The backend's sources use no Foundation-only API in the build of the value types without Foundation, or lie outside that build.
 - Rejected: requiring a system-installed font (OFL is not on the list of PROMPT.md §2.2.3, and §2.2.9 admits OFL fonts for tests only); searching the host for a default face (left to the human by the amendment); a default path in `nashi run` (it would name a font in the product).
+
+## ADR-0269 — Fonts under the SIL Open Font License may be part of the product
+
+- Purpose: Nashi can bring a default system font, so that an app's text looks the same on every machine and runs without a font setting.
+- 2026-12-20. Situation: Apple's system font cannot be used (§2.1 item 8), nearly every free font is under OFL 1.1, and §2.2 admitted OFL for test fonts only. `UIKit/UIFontTextStyles` failed its landing on that, and the product has since named no font: an app that asks for the system font without `NASHI_SYSTEM_FONT_REGULAR` and its siblings ends with a message (ADR-0267). The console asked the human whether Nashi itself may use or include OFL fonts, and not only in tests; the human answered yes the same day.
+- Decision: §2.2 item 4 admits OFL 1.1 for font files only, unmodified, with their license file. The product may require such fonts, use them at runtime and ship them. `tools/license-check` takes a row of OFL-1.1 of the kinds `system` and `vendored` besides `test-only`, and in a vendored directory of such a row it accepts font files and the directory's own papers alone.
+- Unmodified, because OFL reserves font names to the original and a changed copy would need another name and license care of its own. Font files only, because the license is written for fonts and nothing else here needs it.
+- This permits; it does not choose a font. Which one the product brings, and how the settings of ADR-0267 override it, is the planner's to queue. The statements of ADR-0261, ADR-0264 and ADR-0267 that OFL is for tests only describe the rule before this ADR.
+- Rejected: adding OFL to the allowlist of item 3, which would admit it for code too.

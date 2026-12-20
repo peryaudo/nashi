@@ -69,6 +69,7 @@ Implementation order is always decided by "frequency of use across the target ap
 4. **Usable under conditions:**
    - MPL-2.0: use unmodified, and keep it separated at the file level.
    - LGPL: only via dynamic linking to shared libraries installed on the system, and usable **only for optional features** (the GTK 4 viewer, additional codecs, etc.). Do not make it a required dependency of the frameworks themselves or of `nashi` itself. Do not incorporate its source.
+   - SIL Open Font License 1.1 (OFL): font files only, unmodified, with their license file. Nashi may require such fonts, use them at runtime and ship them, for example as its default system font.
    - APSL 2.0: limited to Apple's official OSS (objc4, etc.). Isolate it in a dedicated directory and an independent library, preserve the original license notices, and confine the changes you make to within that library. Do not mix it into the same files as Nashi's own Apache-2.0 code.
 5. **Not usable:** GPL, AGPL, SSPL, non-commercial-only, and code with an unknown license. Codecs known to involve patent royalties (such as HEIC, which uses HEVC) are not bundled with the product and are recorded in `known-gaps.md`.
 6. **Selection criteria:** fits the allowlist, is widely used, is currently maintained, builds on Linux x86_64 and arm64, and does not require the network at runtime. If there are multiple candidates, choose the one with fewer dependencies and deterministic output. Record the selection in an ADR.

@@ -125,7 +125,8 @@ The license file of a vendored directory (any of LICENSE_FILES but NOTICE) must 
 its row declares: every text of LICENSE_TEXTS for each part of the expression (`<id>` or
 `<id> WITH <exception>`), in one file; an expression of another form or with a part that has no
 text there fails. The same holds for LICENSE at the root (Apache-2.0) and for OFL.txt beside the
-test fonts (OFL-1.1).
+test fonts (OFL-1.1). OFL-1.1 is for fonts alone (§2.2 item 4): a vendored directory whose row has
+it holds font files and the files of DIRECTORY_FILES, and nothing else.
 
 A number of files that a text states for a directory of ThirdParty/ is compared with the record of
 it. The texts are the rows and the prose of THIRD_PARTY_NOTICES.md, NOTICE, and the
@@ -181,13 +182,14 @@ CONDITIONAL = {
     "LGPL-2.1-only": {"system-optional"},
     "LGPL-3.0-or-later": {"system-optional"},
     "APSL-2.0": {"vendored-apple-oss"},
-    "OFL-1.1": {"test-only"},
+    "OFL-1.1": {"test-only", "system", "vendored"},
 }
 # ADR-0180 (2) permits unmodified MPL-2.0 list data in the MIT libpsl directory.
 MPL_PSL_DIGESTS = {
     "ThirdParty/libpsl/public_suffix_list.dat": "be3c5efd9195a1085de3e1520363d0bce8908752a69790d561fd90a7833f78c6",
     "ThirdParty/libpsl/src/suffixes_dafsa.h": "c41440520ab3af6cb51c2bf49995bdfbf539a0f1908a431147749a64007169a2",
 }
+FONT_SUFFIXES = (".ttf", ".otf", ".ttc")
 KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only", "adapted"}
 # ADR-0099: where the source of an adaptation may come from (Apple's official OSS
 # repositories of PROMPT.md §2.1 item 4, and the data of the Unicode Character Database),
@@ -1259,7 +1261,7 @@ def check(root):
         else:
             errors.append("%s: license %r is not on the allowlist" % (name, license_id))
     fonts = os.path.join(root, "conformance", "fonts")
-    if os.path.isdir(fonts) and any(f.lower().endswith((".ttf", ".otf", ".ttc")) for f in os.listdir(fonts)):
+    if os.path.isdir(fonts) and any(f.lower().endswith(FONT_SUFFIXES) for f in os.listdir(fonts)):
         if not os.path.exists(os.path.join(fonts, "OFL.txt")):
             errors.append("conformance/fonts/ holds fonts without OFL.txt")
         license_file_states(os.path.join(fonts, "OFL.txt"), "conformance/fonts/OFL.txt", "OFL-1.1", errors)
@@ -1285,6 +1287,11 @@ def check(root):
     for name, row in rows.items():
         if row["kind"].startswith("vendored") and not os.path.isdir(os.path.join(third_party, name)):
             errors.append("%s is recorded as vendored but ThirdParty/%s does not exist" % (name, name))
+        if row["kind"] == "vendored" and row["license"] == "OFL-1.1":
+            own = "ThirdParty/%s/" % name
+            for listed in map(os.fsdecode, listed_files(root)):
+                if listed.startswith(own) and listed[len(own):] not in DIRECTORY_FILES and not listed.lower().endswith(FONT_SUFFIXES):
+                    errors.append("%s: OFL-1.1 is accepted for font files only" % listed)
     adapted_directories(root, rows, moved, errors)
     package_dependencies(root, rows, errors)
     for required in ("LICENSE", "NOTICE"):
@@ -3173,6 +3180,22 @@ class SelfTest(unittest.TestCase):
                             self.rows = [OBJC4_ROW, row]
                             self.write(license_file, text)
                             self.assertEqual(self.errors(), expected)
+
+    def test_the_product_may_hold_and_require_fonts_under_the_font_license_and_nothing_else(self):
+        self.rows += [("somefont", "1", "OFL-1.1", "vendored", "https://example.org/f", "system font"),
+                      ("hostfont", "1", "OFL-1.1", "system", "https://example.org/g", "system font")]
+        self.name_in_notice("OFL-1.1")
+        self.write("ThirdParty/somefont/LICENSE.txt", "SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n")
+        self.write("ThirdParty/somefont/Some-Regular.ttf", "font\n")
+        self.assertEqual(self.errors(), [])
+        self.write("ThirdParty/somefont/tool.py", "x = 1\n")
+        self.assertEqual(self.errors(), ["ThirdParty/somefont/tool.py: OFL-1.1 is accepted for font files only"])
+        self.remove("ThirdParty/somefont/tool.py")
+        self.write("ThirdParty/somefont/LICENSE.txt", "a font license\n")
+        self.assertEqual(self.errors(), ["ThirdParty/somefont: no license file states OFL-1.1, the license THIRD_PARTY_NOTICES.md declares"])
+        for kind in ("package", "toolchain", "system-optional", "adapted"):
+            self.rows = [OBJC4_ROW, ("somefont", "1", "OFL-1.1", kind, "https://example.org/f", "x")]
+            self.assertIn("somefont: OFL-1.1 may only be used as ['system', 'test-only', 'vendored']", self.errors())
 
     def test_the_root_license_and_the_font_license_state_theirs(self):
         self.write("LICENSE", "                                 Apache License\n  Version 1.1\n")
