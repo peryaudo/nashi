@@ -406,6 +406,27 @@ internal class MemoryState {
         identifier = PersistentIdentifier(entityName: String(describing: type))
     }
 
+    func savepoint() -> () -> Void {
+        { [values, identifier, context, dirty, inserted, changedKeys, originalMemberships,
+           implicitMemberships, unresolvedRequiredInverses, deferredInverseRepairs, deleted,
+           invalidated, initializedRelationships, pendingInitialReferences] in
+            self.values = values
+            self.identifier = identifier
+            self.context = context
+            self.dirty = dirty
+            self.inserted = inserted
+            self.changedKeys = changedKeys
+            self.originalMemberships = originalMemberships
+            self.implicitMemberships = implicitMemberships
+            self.unresolvedRequiredInverses = unresolvedRequiredInverses
+            self.deferredInverseRepairs = deferredInverseRepairs
+            self.deleted = deleted
+            self.invalidated = invalidated
+            self.initializedRelationships = initializedRelationships
+            self.pendingInitialReferences = pendingInitialReferences
+        }
+    }
+
     func prepareInitialRelationships() {
         guard !initializedRelationships else { return }
         initializedRelationships = true

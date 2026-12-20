@@ -461,8 +461,35 @@ public class ModelContext: Equatable {
         return result
     }
 
-    private func removeMergedModel(_ model: any PersistentModel, heldValues: [AnyKeyPath: Any]) {
+    private func removeMergedModel(_ model: any PersistentModel, heldValues: [AnyKeyPath: Any]) throws {
+        let token = model.persistentModelID.token
         clearRelationships(of: model)
+        for record in container.records where record.identifier.token != token {
+            let held = heldModel(for: record.identifier)
+            var revised = record
+            for (key, links) in record.relationshipTokens {
+                let current = held.flatMap { owner in
+                    owner.memory.changedKeys.contains(key) ? owner.memory.values[key].map(referencedModels) : nil
+                }?.map { $0.persistentModelID.token } ?? links
+                guard links.contains(token) || current.contains(token) else { continue }
+                if current.contains(token) {
+                    guard inverseProperty(for: key, owner: record.type, target: Swift.type(of: model)) != nil else {
+                        throw NSError(domain: "NSCocoaErrorDomain", code: 1560)
+                    }
+                    guard let reference = Swift.type(of: key).valueType as? any ModelReference.Type else {
+                        throw NSError(domain: "NSCocoaErrorDomain", code: 134111)
+                    }
+                    let owner = held ?? materialize(record)
+                    if let value = owner.memory.values[key] {
+                        owner.memory.write(key, reference.make(referencedModels(value).filter {
+                            $0.persistentModelID.token != token
+                        }), owner: owner)
+                    }
+                }
+                revised = revised.replacingRelationship(key, with: current.filter { $0 != token })
+            }
+            if record.relationshipTokens != revised.relationshipTokens { container.storeRecord(revised) }
+        }
         container.removeRecords([model.persistentModelID])
         // The incoming instance remains registered without a stored row.
         model.memory.values = heldValues
@@ -475,7 +502,7 @@ public class ModelContext: Equatable {
         model.memory.deferredInverseRepairs.removeAll()
     }
 
-    private func mergeConflicts(for model: any PersistentModel, among eligible: Set<PersistentIdentifier>) {
+    private func mergeConflicts(for model: any PersistentModel, among eligible: Set<PersistentIdentifier>) throws {
         let state = model.memory
         guard let source = container.record(for: state.identifier) else { return }
         let collisions = conflicts(with: source, among: eligible)
@@ -499,17 +526,18 @@ public class ModelContext: Equatable {
                 target.memory.write(key, value, owner: target)
             }
         }
-        removeMergedModel(model, heldValues: heldValues)
+        try removeMergedModel(model, heldValues: heldValues)
         stage(target)
         for duplicate in collisions where duplicate.identifier != destination.identifier {
-            let loser = materialize(duplicate)
-            removeMergedModel(loser, heldValues: loser.memory.values)
+            guard let current = container.record(for: duplicate.identifier) else { continue }
+            let loser = materialize(current)
+            try removeMergedModel(loser, heldValues: loser.memory.values)
         }
         // Further collisions can arise from a partial update to a surviving row.
         if let merged = container.record(for: target.persistentModelID) {
             for duplicate in conflicts(with: merged, among: eligible) {
                 let loser = materialize(duplicate)
-                removeMergedModel(loser, heldValues: loser.memory.values)
+                try removeMergedModel(loser, heldValues: loser.memory.values)
             }
         }
         stage(target)
@@ -525,6 +553,22 @@ public class ModelContext: Equatable {
             let deletions = deletedModelsArray
             let repairs = pendingInverseRepairs()
             let membershipChanges = try validateRequiredRelationships(deletions, repairs: repairs)
+            let restoreStore = container.savepoint()
+            let originalRegistrations = registered
+            let originalIndex = registeredByToken
+            let restoreModels = registered.map { $0.memory.savepoint() }
+            var committed = false
+            defer {
+                if !committed {
+                    for model in registered where originalIndex[model.persistentModelID.token] == nil {
+                        model.memory.context = nil
+                    }
+                    restoreStore()
+                    restoreModels.forEach { $0() }
+                    registered = originalRegistrations
+                    registeredByToken = originalIndex
+                }
+            }
             for repair in repairs {
                 if let reference = Swift.type(of: repair.key).valueType as? any ModelReference.Type {
                     repair.owner.memory.write(repair.key, reference.make([repair.partner]), owner: repair.owner)
@@ -541,10 +585,10 @@ public class ModelContext: Equatable {
             }
             var eligible = Set(container.records.filter { $0.identifier.storeIdentifier != nil }.map(\.identifier))
             for model in changes {
-                mergeConflicts(for: model, among: eligible)
+                try mergeConflicts(for: model, among: eligible)
             }
             for model in inserts {
-                mergeConflicts(for: model, among: eligible)
+                try mergeConflicts(for: model, among: eligible)
                 eligible.insert(model.persistentModelID)
             }
 
@@ -592,6 +636,7 @@ public class ModelContext: Equatable {
                 state.unresolvedRequiredInverses.removeAll()
                 state.deferredInverseRepairs.removeAll()
             }
+            committed = true
         }
     }
 

@@ -123,6 +123,15 @@ public class ModelContainer: Equatable, @unchecked Sendable {
     private var recordIndices: [UUID: Int] = [:]
     internal var deletedRecords: [UUID: MemoryRecord] = [:]
 
+    internal func savepoint() -> () -> Void {
+        { [records, recordIndices, deletedRecords, nextIdentifier] in
+            self.records = records
+            self.recordIndices = recordIndices
+            self.deletedRecords = deletedRecords
+            self.nextIdentifier = nextIdentifier
+        }
+    }
+
     internal func record(token: UUID) -> MemoryRecord? {
         recordIndices[token].map { records[$0] }
     }

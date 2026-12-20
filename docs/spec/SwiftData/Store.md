@@ -998,4 +998,23 @@ reading the committed state after the attempted save.
 Required references are read in separate cases from the save and row counts,
 so a terminating access can be distinguished from save failure. Reference
 observations compare identity without reading attributes of a possibly missing
-backing record. Oracle answers are pending.
+backing record.
+
+The six `unique_unpaired_optional_*` and `unique_unpaired_required_*` goldens
+record a failed save, with NSCocoaErrorDomain code 1560 rather than
+`SwiftDataError.modelValidationFailure`. The original target's row and label
+remain, no owner is saved, and the held owner still refers to the incoming
+target, with an identifier distinct from the original.
+
+The three `unique_modify_required_children*` and three
+`unique_double_collision_required_children*` goldens record a failed save with
+NSCocoaErrorDomain code 134111. Both original parent rows and their labels
+remain; the children retain their original parent identifiers and memberships
+in the saving and fresh contexts. The original objects remain attached.
+
+Thus uniqueness replacement must fail atomically if it would remove a row
+still referenced by an unpaired relationship or a required inverse. The
+implementation restores the pending state on failure to preserve the held
+references and leave the committed store unchanged. The error when both kinds of remaining reference
+occur in one save, and the treatment of an incoming unique parent with a new
+required child whose inverse could be moved during replacement, are not probed.
