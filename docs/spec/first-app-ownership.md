@@ -9,9 +9,9 @@ references, including the explicit receiver spelling used in a member witness.
 
 ## Oracle answers
 
-The 235 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
+The 245 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
 UserNotifications, Dispatch, Foundation and Combine, plus two target-area Foundation
-witnesses (237 total), each have a current
+witnesses (247 total), each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
 
@@ -108,6 +108,17 @@ written EnvironmentValues receiver and the dependency's constructor-origin
 receiver, distinguishing the same-spelled declarations on unrelated app types.
 The compile probes do not establish runtime values or defaults.
 
+The ten further qualified witnesses record `compiles = true` for the typed
+`UNNotificationResponse.notification` and `UNNotification.request` reads returning
+`UNNotification` and `UNNotificationRequest`, respectively. The other eight
+witnesses compile the qualified SwiftUI values `HorizontalAlignment.leading`,
+`Alignment.leading`, `Edge.Set.leading`, `LayoutDirection.leftToRight`,
+`ColorScheme.light`, `ColorScheme.dark`, `Font.Weight.light`, and
+`TextAlignment.center`. The report lists multiple same-module receiver candidates
+for the implicit `.leading` and `.light` spellings where the syntax does not
+identify the precise receiving type. The compile goldens establish availability
+of these references independently of the Linux target verdicts.
+
 ## Source receiver evidence
 
 The source-only collector retains roots from explicit type annotations, constructor
@@ -156,20 +167,10 @@ and two same-size non-rectangle encodings. Getter calls with 24-byte and
 40-byte encodings ended the process. See `docs/spec/Foundation/NSNumber.md`
 for the direct observations and the storage-size precondition.
 
-The remaining source call `response.notification.request` has no direct typed
-request-property witness yet. Compile a `UNNotification.request` read returning
-`UNNotificationRequest` (and the preceding `UNNotificationResponse.notification`
-read returning `UNNotification`) to establish this intermediate member. The app
-also uses implicit SwiftUI alignment, edge, layout direction, color scheme, and
-font-weight values. Qualified references for `HorizontalAlignment.leading`,
-`Alignment.leading`, `Edge.Set.leading`, `LayoutDirection.leftToRight`,
-`ColorScheme.light`, `ColorScheme.dark`, `Font.Weight.light`, and
-`TextAlignment.center` would establish the missing receiver candidates.
-
 ## Target observations
 
-The filtered Linux conform judges reported `0/165 PASS` for SwiftUI, `0/24 PASS`
-for SwiftData, `0/18 PASS` for UIKit, and `0/18 PASS` for UserNotifications. Their
+The filtered Linux conform judges reported `0/173 PASS` for SwiftUI, `0/24 PASS`
+for SwiftData, `0/18 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.

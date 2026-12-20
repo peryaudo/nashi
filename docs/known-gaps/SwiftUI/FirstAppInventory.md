@@ -2,7 +2,7 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 165 probes wait for
+module in the filtered probe build, so these 173 probes wait for
 harness/first-app-modules and SwiftUI/FirstAppDeclarations.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
@@ -13,17 +13,21 @@ Probe IDs below are relative to this area.
 - `compile_ownership_macro_Entry`
 - `compile_ownership_macro_Preview`
 - `compile_ownership_member_Alignment_bottomTrailing`
+- `compile_ownership_member_Alignment_leading`
 - `compile_ownership_member_Alignment_trailing`
 - `compile_ownership_member_Animation_easeInOut_duration`
 - `compile_ownership_member_Animation_linear_duration`
 - `compile_ownership_member_Button_init_action_label`
 - `compile_ownership_member_CircularProgressViewStyle_init`
+- `compile_ownership_member_ColorScheme_dark`
+- `compile_ownership_member_ColorScheme_light`
 - `compile_ownership_member_Color_clear`
 - `compile_ownership_member_Color_init`
 - `compile_ownership_member_ContentMode_fit`
 - `compile_ownership_member_ContentSizeCategory_allCases`
 - `compile_ownership_member_Divider_init`
 - `compile_ownership_member_Edge_Set_bottom`
+- `compile_ownership_member_Edge_Set_leading`
 - `compile_ownership_member_Edge_Set_top`
 - `compile_ownership_member_EmptyView_init`
 - `compile_ownership_member_EnvironmentValues_accessibilityEnabled_set`
@@ -37,6 +41,7 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_EnvironmentValues_locale`
 - `compile_ownership_member_EnvironmentValues_sizeCategory_set`
 - `compile_ownership_member_EnvironmentValues_sizeCategory`
+- `compile_ownership_member_Font_Weight_light`
 - `compile_ownership_member_Font_callout`
 - `compile_ownership_member_Font_caption2`
 - `compile_ownership_member_Font_caption`
@@ -49,7 +54,9 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_Group_init`
 - `compile_ownership_member_GroupedListStyle_init`
 - `compile_ownership_member_HStack_init`
+- `compile_ownership_member_HorizontalAlignment_leading`
 - `compile_ownership_member_Image_init_uiImage`
+- `compile_ownership_member_LayoutDirection_leftToRight`
 - `compile_ownership_member_LayoutDirection_rightToLeft`
 - `compile_ownership_member_List_init_id`
 - `compile_ownership_member_List_init`
@@ -73,6 +80,7 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_Spacer_init`
 - `compile_ownership_member_StackNavigationViewStyle_init`
 - `compile_ownership_member_StrokeStyle_init_lineWidth`
+- `compile_ownership_member_TextAlignment_center`
 - `compile_ownership_member_Text_init`
 - `compile_ownership_member_ToolbarItem_init`
 - `compile_ownership_member_VStack_init_alignment`
