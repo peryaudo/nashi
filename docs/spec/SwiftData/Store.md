@@ -602,26 +602,28 @@ each path component independently.
   objects. Root values with pending changes included remain available to
   the predicate, as observed by `fetch_pending`.
 
-The effects of reinsertion after editing other properties, changes to an
-incoming replacement's unique key, unsaved relationship membership changes
-in predicates, and sorting by a related model's property remain unprobed.
+The effects of reinsertion after editing other properties and changes to an
+incoming replacement's unique key remain unprobed.
 
 ## Pending membership and sorting review
 
-- U7: `sort_related_pending` and `sort_optional_related_pending` sort by a
-  required or optional to-one relationship's integer property. After a saved
-  baseline they change only the two related values, reversing the sort keys,
-  and observe order, related values, object identity and pending flags with
-  includePendingChanges enabled and disabled.
-- U7b: `predicate_many_pending_membership` moves a matching child from one
-  saved parent's array to another without changing its score.
-  `predicate_one_pending_membership` removes a saved to-one link and adds the
-  same parent to a different child, also without modifying related attributes.
-  Both record the saved baseline and compare the two pending-change settings,
-  including the returned values, held relationships and remaining pending work.
-- U6: `reinsert_saved_deletion_fetch` fetches and counts while a model is
-  reinserted following its committed deletion, before saving again. It
-  observes both pending-change settings, object and identifier identity,
-  insertion membership and flags, and reads the eventual stored row.
-
-These additional observations await oracle goldens.
+- U7: `sort_related_pending` and `sort_optional_related_pending` record
+  that a sort following a required or optional to-one relationship uses
+  the current related values when includePendingChanges is true. Excluding
+  pending changes restores the order based on saved related values, while
+  both returned models and their related objects retain identity and their
+  current unsaved attribute values. This differs from relationship predicate
+  matching, which uses recorded related attributes under both settings.
+- U7b: `predicate_many_pending_membership` and
+  `predicate_one_pending_membership` record that a root's pending relationship
+  membership changes take part in matching when includePendingChanges is
+  true. Excluding pending changes matches the saved membership and restores
+  it on the returned root only. Both the original pending changes and inverse
+  values on the related objects remain as they were before the fetch, even
+  where the restored root and pending inverse disagree.
+- U6: `reinsert_saved_deletion_fetch` records that an explicitly reinserted
+  model is returned with its original object and identifier when pending
+  changes are included, and counts as one match. With pending changes
+  excluded, the fetch and count are empty. Neither fetch changes the
+  attachment, insertion or pending flags. The next save leaves no stored row,
+  as in `reinsert_saved_deletion`.

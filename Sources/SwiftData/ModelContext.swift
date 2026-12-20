@@ -135,8 +135,12 @@ public class ModelContext: Equatable {
                 matches = try matches.filter { try predicate.evaluate($0.comparison) }
             }
             matches.sort { lhs, rhs in
+                // Relationship sorting uses live related values when pending
+                // changes are included, unlike relationship predicate matching.
+                let left = descriptor.includePendingChanges ? lhs.model : lhs.comparison
+                let right = descriptor.includePendingChanges ? rhs.model : rhs.comparison
                 for descriptor in descriptor.sortBy {
-                    let result = descriptor.compare(lhs.comparison, rhs.comparison)
+                    let result = descriptor.compare(left, right)
                     if result != .orderedSame { return result == .orderedAscending }
                 }
                 return false
