@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/indigo_linen_napkin",
+  "records": [
+    {
+      "key": "-15",
+      "kind": "value",
+      "value": [0.12425, 10.720459, 1071.0]
+    },
+    {
+      "key": "-7",
+      "kind": "value",
+      "value": [0.12465, 10.720459, 1071.0]
+    },
+    {
+      "key": "-1",
+      "kind": "value",
+      "value": [0.12495, 10.720459, 1071.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.12505, 10.720459, 1071.0]
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": [0.12535, 10.720459, 1071.0]
+    },
+    {
+      "key": "15",
+      "kind": "value",
+      "value": [0.12575, 10.720459, 1071.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3d86a46a8af13c1b264afc2c87a51d86edd795c7f6ae7cdd49c3270c5407426"
+}

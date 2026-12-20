@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/birch_bark_scroll",
+  "records": [
+    {
+      "key": "19.015625",
+      "kind": "value",
+      "value": [9.972061, 1074.0]
+    },
+    {
+      "key": "19.140625",
+      "kind": "value",
+      "value": [10.037613, 1074.0]
+    },
+    {
+      "key": "19.234375",
+      "kind": "value",
+      "value": [10.077385, 1073.0]
+    },
+    {
+      "key": "19.265625",
+      "kind": "value",
+      "value": [10.093758, 1073.0]
+    },
+    {
+      "key": "19.359375",
+      "kind": "value",
+      "value": [10.142876, 1073.0]
+    },
+    {
+      "key": "19.484375",
+      "kind": "value",
+      "value": [10.198853, 1072.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "126ad9b8626b6ef38887c4a6f26e1ff4183f0a88212a71b1deaf1a836ae742cd"
+}

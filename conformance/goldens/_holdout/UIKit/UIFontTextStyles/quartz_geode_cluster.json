@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/quartz_geode_cluster",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d65a3565bafaa4828a0e6851d86c6a7ae306acf46c4b638cfad61f48399afdf6"
+}

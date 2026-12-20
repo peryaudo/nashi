@@ -1,0 +1,93 @@
+{
+  "probe": "UIKit/UIFontTextStyles/optical_units_medium_26_0",
+  "records": [
+    {
+      "key": "25.75",
+      "kind": "value",
+      "value": [13.264771, 1055.0]
+    },
+    {
+      "key": "25.78125",
+      "kind": "value",
+      "value": [13.280869, 1055.0]
+    },
+    {
+      "key": "25.8125",
+      "kind": "value",
+      "value": [13.296967, 1055.0]
+    },
+    {
+      "key": "25.84375",
+      "kind": "value",
+      "value": [13.313065, 1055.0]
+    },
+    {
+      "key": "25.875",
+      "kind": "value",
+      "value": [13.329163, 1055.0]
+    },
+    {
+      "key": "25.90625",
+      "kind": "value",
+      "value": [13.345261, 1055.0]
+    },
+    {
+      "key": "25.9375",
+      "kind": "value",
+      "value": [13.361359, 1055.0]
+    },
+    {
+      "key": "25.96875",
+      "kind": "value",
+      "value": [13.377457, 1055.0]
+    },
+    {
+      "key": "26.0",
+      "kind": "value",
+      "value": [13.393555, 1055.0]
+    },
+    {
+      "key": "26.03125",
+      "kind": "value",
+      "value": [13.409653, 1055.0]
+    },
+    {
+      "key": "26.0625",
+      "kind": "value",
+      "value": [13.425751, 1055.0]
+    },
+    {
+      "key": "26.09375",
+      "kind": "value",
+      "value": [13.441849, 1055.0]
+    },
+    {
+      "key": "26.125",
+      "kind": "value",
+      "value": [13.457947, 1055.0]
+    },
+    {
+      "key": "26.15625",
+      "kind": "value",
+      "value": [13.474045, 1055.0]
+    },
+    {
+      "key": "26.1875",
+      "kind": "value",
+      "value": [13.490143, 1055.0]
+    },
+    {
+      "key": "26.21875",
+      "kind": "value",
+      "value": [13.506241, 1055.0]
+    },
+    {
+      "key": "26.25",
+      "kind": "value",
+      "value": [13.509521, 1054.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c5fadb8d41ae7e19269a45c4ee69e836f2e9399d25ff62fccd2e340a0495fa1"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/frosted_window_lattice",
+  "records": [
+    {
+      "key": "25.765625",
+      "kind": "value",
+      "value": [13.524437, 1075.0]
+    },
+    {
+      "key": "25.890625",
+      "kind": "value",
+      "value": [13.59005, 1075.0]
+    },
+    {
+      "key": "25.984375",
+      "kind": "value",
+      "value": [13.639259, 1075.0]
+    },
+    {
+      "key": "26.015625",
+      "kind": "value",
+      "value": [13.655663, 1075.0]
+    },
+    {
+      "key": "26.109375",
+      "kind": "value",
+      "value": [13.692123, 1074.0]
+    },
+    {
+      "key": "26.234375",
+      "kind": "value",
+      "value": [13.757675, 1074.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f93eddf80a3a589044b508b13d23e48267a8fcecd7e466fff989c9c286f2fee4"
+}

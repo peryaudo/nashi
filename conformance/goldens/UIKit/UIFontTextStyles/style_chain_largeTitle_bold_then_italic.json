@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_chain_largeTitle_bold_then_italic",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "0.resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [34.0, 32.373047, -8.201172, 40.574219, 0.425781, 23.956055, 17.796875]
+    },
+    {
+      "key": "1.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.descriptorTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [34.0, 32.373047, -8.201172, 40.574219, 0.425781, 23.956055, 17.265625]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2110f178484408a91ce4c53600aabf58df8d4ec2b4c89eb012b4f0aaca00fc69"
+}

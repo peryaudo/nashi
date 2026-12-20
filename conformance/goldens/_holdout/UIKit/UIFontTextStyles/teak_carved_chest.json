@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/teak_carved_chest",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 1026
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "975ba8c7fcb7795645aa21b8e87a5876dfe3ba6e89de3b4e5d6f625da0dc42b2"
+}

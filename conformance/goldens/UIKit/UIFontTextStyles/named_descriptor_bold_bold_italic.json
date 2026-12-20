@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_descriptor_bold_bold_italic",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 1026
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5fbd2f07174c46705320596c38627df079edaf5e941d7e5dd4fb93168f07fc0"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/amethyst_mosaic_tiles",
+  "records": [
+    {
+      "key": "17.765625",
+      "kind": "value",
+      "value": [9.325218, 1075.0]
+    },
+    {
+      "key": "17.890625",
+      "kind": "value",
+      "value": [9.390831, 1075.0]
+    },
+    {
+      "key": "17.984375",
+      "kind": "value",
+      "value": [9.440041, 1075.0]
+    },
+    {
+      "key": "18.015625",
+      "kind": "value",
+      "value": [9.447647, 1074.0]
+    },
+    {
+      "key": "18.109375",
+      "kind": "value",
+      "value": [9.496811, 1074.0]
+    },
+    {
+      "key": "18.234375",
+      "kind": "value",
+      "value": [9.562363, 1074.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c1ee8510b88baf39305f2f956cfbe5a3fdec70ea40d9ed4c45a95f40a52ca3f"
+}

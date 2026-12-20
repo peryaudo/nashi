@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/emerald_fern_fronds",
+  "records": [
+    {
+      "key": "17.765625",
+      "kind": "value",
+      "value": [9.464012, 1091.0]
+    },
+    {
+      "key": "17.890625",
+      "kind": "value",
+      "value": [9.530602, 1091.0]
+    },
+    {
+      "key": "17.984375",
+      "kind": "value",
+      "value": [9.580544, 1091.0]
+    },
+    {
+      "key": "18.015625",
+      "kind": "value",
+      "value": [9.597191, 1091.0]
+    },
+    {
+      "key": "18.109375",
+      "kind": "value",
+      "value": [9.647133, 1091.0]
+    },
+    {
+      "key": "18.234375",
+      "kind": "value",
+      "value": [9.713722, 1091.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aafc94a4d0baaf80443daaab0e1a83b0990c27ba6f291c64511bbee54045b70"
+}

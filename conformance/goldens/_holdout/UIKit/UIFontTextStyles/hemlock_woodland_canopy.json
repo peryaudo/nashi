@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/hemlock_woodland_canopy",
+  "records": [
+    {
+      "key": "-15",
+      "kind": "value",
+      "value": [0.34925, 10.27356, 1093.0]
+    },
+    {
+      "key": "-7",
+      "kind": "value",
+      "value": [0.34965, 10.27356, 1093.0]
+    },
+    {
+      "key": "-1",
+      "kind": "value",
+      "value": [0.34995, 10.27356, 1093.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.35005, 10.27356, 1093.0]
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": [0.35035, 10.27356, 1093.0]
+    },
+    {
+      "key": "15",
+      "kind": "value",
+      "value": [0.35075, 10.27356, 1093.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8fc7ae6ee520c72aef36177ae73ae1cc8c26eafdee4f8d6ddfcd841215a68ff"
+}

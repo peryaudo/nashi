@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weighted_system_descriptor_chain_italic_then_bold",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "0.resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 8.948242]
+    },
+    {
+      "key": "1.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "1.resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 9.072754]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7619fd7a9fb367a0d2d815a526d4f8fbf427dd248e1088b798d7b9634bdfa6e5"
+}

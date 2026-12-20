@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/lichen_granite_boulder",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "0.resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [24.0, 22.851563, -5.789063, 28.640625, 0.0, 16.910156, 12.269531]
+    },
+    {
+      "key": "1.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "1.resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [24.0, 22.851563, -5.789063, 28.640625, 0.0, 16.910156, 12.492188]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cabae1e5c5e4274751e25e4df85b8bb6189c65d0e490bfa7d397fe293dc5d903"
+}

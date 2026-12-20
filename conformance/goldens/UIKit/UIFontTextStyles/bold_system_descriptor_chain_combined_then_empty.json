@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_system_descriptor_chain_combined_then_empty",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.descriptorTraits",
+      "kind": "value",
+      "value": 16387
+    },
+    {
+      "key": "0.resultTraits",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 9.072754]
+    },
+    {
+      "key": "1.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.descriptorTraits",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "1.resultTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 8.948242]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1509182981b1a29f1e1b7aba23e8ff04071af9551d0d78693ed4215ff7ce391"
+}

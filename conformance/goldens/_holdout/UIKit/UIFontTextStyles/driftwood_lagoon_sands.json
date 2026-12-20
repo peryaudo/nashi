@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/driftwood_lagoon_sands",
+  "records": [
+    {
+      "key": "25.765625",
+      "kind": "value",
+      "value": [13.914444, 1106.0]
+    },
+    {
+      "key": "25.890625",
+      "kind": "value",
+      "value": [13.981949, 1106.0]
+    },
+    {
+      "key": "25.984375",
+      "kind": "value",
+      "value": [14.032578, 1106.0]
+    },
+    {
+      "key": "26.015625",
+      "kind": "value",
+      "value": [14.049454, 1106.0]
+    },
+    {
+      "key": "26.109375",
+      "kind": "value",
+      "value": [14.100082, 1106.0]
+    },
+    {
+      "key": "26.234375",
+      "kind": "value",
+      "value": [14.167587, 1106.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "390f4d006db9ab98b6f22b01e81e91f121adbee38294c603fba891f8dbc26c34"
+}

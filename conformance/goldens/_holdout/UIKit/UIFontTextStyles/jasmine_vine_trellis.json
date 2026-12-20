@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/jasmine_vine_trellis",
+  "records": [
+    {
+      "key": "-15",
+      "kind": "value",
+      "value": [0.34925, 13.571289, 1069.0]
+    },
+    {
+      "key": "-7",
+      "kind": "value",
+      "value": [0.34965, 13.571289, 1069.0]
+    },
+    {
+      "key": "-1",
+      "kind": "value",
+      "value": [0.34995, 13.571289, 1069.0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [0.35005, 13.571289, 1069.0]
+    },
+    {
+      "key": "7",
+      "kind": "value",
+      "value": [0.35035, 13.571289, 1069.0]
+    },
+    {
+      "key": "15",
+      "kind": "value",
+      "value": [0.35075, 13.571289, 1069.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dae4d5fc92e3f07db79b5b9cf65b9297f65f6f00943876038dba742ba7166178"
+}

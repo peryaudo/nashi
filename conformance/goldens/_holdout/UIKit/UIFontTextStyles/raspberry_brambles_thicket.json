@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/raspberry_brambles_thicket",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc7ea0893ef31d74a276f13fa998592527d6c8a8f159a46f17b921e3a2b57003"
+}

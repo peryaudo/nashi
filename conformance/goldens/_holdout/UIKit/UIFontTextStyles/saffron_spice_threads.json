@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/saffron_spice_threads",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 1026
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1a8f7603583e12311227d8d3a10265b6148be355104581e512bc350a0b2ab97"
+}

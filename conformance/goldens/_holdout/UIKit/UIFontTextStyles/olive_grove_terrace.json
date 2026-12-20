@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/olive_grove_terrace",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "0.resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [32.0, 30.46875, -7.71875, 38.1875, 0.0, 22.546875, 16.5625]
+    },
+    {
+      "key": "1.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "1.resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [32.0, 30.46875, -7.71875, 38.1875, 0.0, 22.546875, 16.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b2053c54a7dc930b4e4f37b16b63c1ac1130d520f9ba619767d480cf7d28e25"
+}

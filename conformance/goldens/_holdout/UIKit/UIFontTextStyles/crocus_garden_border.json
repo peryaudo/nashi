@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/crocus_garden_border",
+  "records": [
+    {
+      "key": "20.265625",
+      "kind": "value",
+      "value": [10.657265, 1077.0]
+    },
+    {
+      "key": "20.390625",
+      "kind": "value",
+      "value": [10.713043, 1076.0]
+    },
+    {
+      "key": "20.484375",
+      "kind": "value",
+      "value": [10.762299, 1076.0]
+    },
+    {
+      "key": "20.515625",
+      "kind": "value",
+      "value": [10.778717, 1076.0]
+    },
+    {
+      "key": "20.609375",
+      "kind": "value",
+      "value": [10.817909, 1075.0]
+    },
+    {
+      "key": "20.734375",
+      "kind": "value",
+      "value": [10.883522, 1075.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85e9bcfb1cf7963652b03ce2a896907b1dcc45460a9539057f40cb8461272b2e"
+}

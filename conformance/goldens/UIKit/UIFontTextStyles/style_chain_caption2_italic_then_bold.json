@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_chain_caption2_italic_then_bold",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "0.resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [11.0, 10.473633, -2.65332, 13.126953, -0.126953, 7.750488, 5.790039]
+    },
+    {
+      "key": "1.available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "1.resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [11.0, 10.473633, -2.65332, 13.126953, -0.126953, 7.750488, 5.870605]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55cfa9b1def710eadc3dd8bf86c7b74575887398e028da500025e8fb38da0a95"
+}
