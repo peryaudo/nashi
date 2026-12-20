@@ -9684,7 +9684,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewmodifier/content",
       "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_ViewModifier"
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewModifier_content_type"
     },
     {
       "name": "VStack",
@@ -11067,6 +11067,649 @@
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Never_body",
       "note": "The member has no page under Never; the page is that of the View requirement. Availability is that of the entry Never:View."
+    },
+    {
+      "name": "Edge.top",
+      "kind": "case",
+      "declaration": "case top",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/edge/top",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Edge"
+    },
+    {
+      "name": "Edge.leading",
+      "kind": "case",
+      "declaration": "case leading",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/edge/leading",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Edge"
+    },
+    {
+      "name": "Edge.bottom",
+      "kind": "case",
+      "declaration": "case bottom",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/edge/bottom",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Edge"
+    },
+    {
+      "name": "Edge.trailing",
+      "kind": "case",
+      "declaration": "case trailing",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/edge/trailing",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Edge"
+    },
+    {
+      "name": "Edge.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: Edge.AllCases { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Edge",
+      "requirementOf": "CaseIterable"
+    },
+    {
+      "name": "Edge.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Edge.RawValue { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Edge_raw_witness",
+      "requirementOf": "RawRepresentable",
+      "note": "Associated raw type is recorded by the new oracle witness; concrete alias awaits its answer."
+    },
+    {
+      "name": "Edge.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Edge.RawValue)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Edge_raw_witness",
+      "requirementOf": "RawRepresentable",
+      "note": "The witness records the associated raw type; OptionSet requires a nonfailable initializer."
+    },
+    {
+      "name": "Edge.Set.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Edge.Set.RawValue { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Edge_Set_raw_witness",
+      "requirementOf": "RawRepresentable",
+      "note": "Associated raw type is recorded by the new oracle witness; concrete alias awaits its answer."
+    },
+    {
+      "name": "Edge.Set.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Edge.Set.RawValue)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Edge_Set_raw_witness",
+      "requirementOf": "OptionSet",
+      "note": "The witness records the associated raw type; OptionSet requires a nonfailable initializer."
+    },
+    {
+      "name": "SafeAreaRegions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: SafeAreaRegions.RawValue { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_SafeAreaRegions_raw_witness",
+      "requirementOf": "RawRepresentable",
+      "note": "Associated raw type is recorded by the new oracle witness; concrete alias awaits its answer."
+    },
+    {
+      "name": "SafeAreaRegions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: SafeAreaRegions.RawValue)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_SafeAreaRegions_raw_witness",
+      "requirementOf": "OptionSet",
+      "note": "The witness records the associated raw type; OptionSet requires a nonfailable initializer."
+    },
+    {
+      "name": "Binding.id",
+      "kind": "property",
+      "declaration": "var id: Value.ID { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/binding/id",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_id_witness",
+      "where": "Value : Identifiable",
+      "requirementOf": "Identifiable"
+    },
+    {
+      "name": "ToolbarItem.id",
+      "kind": "property",
+      "declaration": "var id: ID { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/identifiable/id-swift.property",
+      "area": "SwiftUI/NavigationStack",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_ToolbarItem_id_witness",
+      "where": "ID : Hashable",
+      "requirementOf": "Identifiable",
+      "note": "Concrete String witness awaits oracle confirmation."
+    },
+    {
+      "name": "Binding.Index",
+      "kind": "typealias",
+      "declaration": "typealias Index = Value.Index",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/index",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "Binding.Element",
+      "kind": "typealias",
+      "declaration": "typealias Element = Binding<Value.Element>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/sequence/element",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Sequence",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "Binding.startIndex",
+      "kind": "property",
+      "declaration": "var startIndex: Value.Index { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/startindex",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "Binding.endIndex",
+      "kind": "property",
+      "declaration": "var endIndex: Value.Index { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/endindex",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "Binding.index(after:)",
+      "kind": "method",
+      "declaration": "func index(after i: Value.Index) -> Value.Index",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/index(after:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "Binding.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(position: Value.Index) -> Binding<Value.Element> { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/subscript(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "Binding.index(before:)",
+      "kind": "method",
+      "declaration": "func index(before i: Value.Index) -> Value.Index",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/bidirectionalcollection/index(before:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
+      "where": "Value : MutableCollection, Value : BidirectionalCollection",
+      "requirementOf": "BidirectionalCollection",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "Binding.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> Iterator",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/sequence/makeiterator()",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_witnesses",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Sequence",
+      "note": "Witness signature inferred from the standard-library protocol requirement, with generic and concrete oracle checks pending."
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.init(literalCapacity:interpolationCount:)",
+      "kind": "init",
+      "declaration": "init(literalCapacity: Int, interpolationCount: Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol/init(literalcapacity:interpolationcount:)",
+      "area": "SwiftUI/Text",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_init",
+      "requirementOf": "StringInterpolationProtocol"
+    },
+    {
+      "name": "_FormatSpecifiable",
+      "kind": "protocol",
+      "declaration": "protocol _FormatSpecifiable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-378v9",
+      "area": "SwiftUI/Text",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_numeric_constraint",
+      "note": "Named as a generic constraint on the documented overload. Protocol requirements are not specified by that page; numeric witnesses await oracle confirmation.",
+      "membersTranscribed": false
+    },
+    {
+      "name": "_PreviewProvider",
+      "kind": "protocol",
+      "declaration": "protocol _PreviewProvider",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/previewprovider",
+      "area": "SwiftUI/Previews",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_PreviewProvider_inheritance",
+      "note": "Named as an inherited protocol in the documented PreviewProvider declaration. Its own requirements are not specified by the page.",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Edge.RawValue",
+      "kind": "typealias",
+      "declaration": "typealias RawValue",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Edge_raw_witness",
+      "requirementOf": "RawRepresentable",
+      "note": "Underlying type is unspecified by the conformance page and awaits the metatype observation."
+    },
+    {
+      "name": "Edge.Set.RawValue",
+      "kind": "typealias",
+      "declaration": "typealias RawValue",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Edge_Set_raw_witness",
+      "requirementOf": "RawRepresentable",
+      "note": "Underlying type is unspecified by the conformance page and awaits the metatype observation."
+    },
+    {
+      "name": "SafeAreaRegions.RawValue",
+      "kind": "typealias",
+      "declaration": "typealias RawValue",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_SafeAreaRegions_raw_witness",
+      "requirementOf": "RawRepresentable",
+      "note": "Underlying type is unspecified by the conformance page and awaits the metatype observation."
+    },
+    {
+      "name": "Edge.AllCases",
+      "kind": "typealias",
+      "declaration": "typealias AllCases",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_cases_Edge",
+      "requirementOf": "CaseIterable",
+      "note": "Underlying type awaits the metatype observation."
+    },
+    {
+      "name": "Binding.Iterator",
+      "kind": "typealias",
+      "declaration": "typealias Iterator",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/sequence",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_witnesses",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Sequence",
+      "note": "Underlying type awaits the metatype observation."
+    },
+    {
+      "name": "Binding.Indices",
+      "kind": "typealias",
+      "declaration": "typealias Indices",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_witnesses",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "note": "Underlying type awaits the metatype observation."
+    },
+    {
+      "name": "Binding.index(_:offsetBy:)",
+      "kind": "method",
+      "declaration": "func index(_ i: Value.Index, offsetBy distance: Int) -> Value.Index",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/index(_:offsetby:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_random_access_witness",
+      "where": "Value : MutableCollection, Value : RandomAccessCollection",
+      "requirementOf": "RandomAccessCollection",
+      "note": "Required traversal operation; generic witness awaits the oracle."
+    },
+    {
+      "name": "Binding.distance(from:to:)",
+      "kind": "method",
+      "declaration": "func distance(from start: Value.Index, to end: Value.Index) -> Int",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/distance(from:to:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_random_access_witness",
+      "where": "Value : MutableCollection, Value : RandomAccessCollection",
+      "requirementOf": "RandomAccessCollection",
+      "note": "Required traversal operation; generic witness awaits the oracle."
     }
   ]
 }

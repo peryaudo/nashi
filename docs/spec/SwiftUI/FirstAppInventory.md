@@ -362,3 +362,70 @@ Other signature dependencies are currently absent from target modules: UIKit's `
 CoreGraphics' `CGLineCap` and `CGLineJoin`, and SwiftData's `ModelContainer`. The external
 `Entry` macro declaration also needs host plugin support for its expansion. The two
 `Preview` forms have the headless plugin support described above.
+
+## Inventory witness follow-up
+
+The standard-library protocols [Collection](https://developer.apple.com/documentation/swift/collection),
+[Sequence](https://developer.apple.com/documentation/swift/sequence),
+[Identifiable](https://developer.apple.com/documentation/swift/identifiable),
+[RawRepresentable](https://developer.apple.com/documentation/swift/rawrepresentable),
+[OptionSet](https://developer.apple.com/documentation/swift/optionset) and
+[StringInterpolationProtocol](https://developer.apple.com/documentation/swift/stringinterpolationprotocol)
+provide the public requirements of the documented conformances. The added entries use those
+requirements and the conditional conformance constraints already established in U12 and U14.
+The new probes await the pinned compiler. They are compile witnesses, with metatype names
+recorded where the documentation leaves an associated type unspecified.
+
+- `compile_Binding_collection_generic` and `compile_Binding_collection_witnesses` check the
+  index, element, traversal and subscript signatures through mutable generic collections and
+  through `Binding<[Int]>`. The latter records the concrete `Index`, `Element`, `Iterator` and
+  `Indices` metatypes. `compile_Binding_random_access_witness` checks offset and distance.
+  The concrete iterator and indices aliases await the oracle result. The documented
+  [`Binding.id`](https://developer.apple.com/documentation/swiftui/binding/id) is checked with
+  an identifiable wrapped value with a String ID. `compile_ToolbarItem_id_witness` checks
+  the String-valued ID of `ToolbarItem<String, Text>`.
+- The [Edge](https://developer.apple.com/documentation/swiftui/edge) page lists top, leading,
+  bottom and trailing. The four cases now have entries and an exhaustive switch witness.
+  That witness records `Edge.AllCases`. The three raw witnesses establish a failable
+  `Edge` initializer and nonfailable option-set initializers for `Edge.Set` and
+  `SafeAreaRegions`, recording their `RawValue` types. The entries use the associated type
+  pending those concrete type observations.
+- `compile_StringInterpolation_init` checks the protocol initializer with two Int counts.
+  `compile_StringInterpolation_numeric_constraint` uses the generic constraint named in the
+  [interpolation overload](https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-378v9),
+  with Int, Double and Float witnesses. The page names `_FormatSpecifiable` but does not
+  document its requirements. A protocol declaration with incomplete membership is entered;
+  no additional requirements are inferred.
+- `compile_ViewModifier_content_type` records the metatype of the documented `Content`
+  alias through a conformer and checks the general `body(content:)` signature. The existing
+  `compile_ViewModifier_body_never` checks the constrained signature returning Never.
+  The concrete underlying type of the alias awaits the oracle; the
+  [Content page](https://developer.apple.com/documentation/swiftui/viewmodifier/content) omits it.
+- `compile_ViewBuilder_conditional_type` checks the common two-parameter result type named in
+  the [buildEither declaration](https://developer.apple.com/documentation/swiftui/viewbuilder/buildeither(first:)),
+  including generic View arguments and a concrete pair of different Views. The result is
+  required to conform to View. The documentation names the result but does not give its own
+  declaration, so its declaration kind and minimum generic constraints remain unspecified.
+  `compile_PreviewProvider_inheritance` checks the base protocol named on the
+  [PreviewProvider page](https://developer.apple.com/documentation/swiftui/previewprovider).
+  Its own requirements are not described by that page.
+- `compile_initializer_result_types` checks the concrete List, ForEach (both initializers),
+  Group, Section, Picker, Slider and ProgressView types listed under Not probed.
+  `compile_ContentSizeCategory_allCases_type` checks the array type in U8.
+  `compile_ForEach_content_constraint`, `compile_Group_content_constraint`,
+  `compile_ViewBuilder_buildBlock_unconstrained` and `compile_ViewBuilder_buildIf_unconstrained`
+  test the unconstrained forms as printed by the current declaration pages. A rejection
+  establishes a missing constraint and calls for correcting the corresponding entry and witness.
+  `compile_PreviewTrait_fixedLayout_constraint` checks the documented same-type restriction
+  using `Preview.ViewTraits`. The invalid Int specialization cannot be a successful compile
+  witness, and the inventory already records the restriction.
+
+These additions do not yet establish the actual associated-type names, generic constraints
+omitted by the current pages, or declarations of undocumented requirements. Those facts await
+oracle observations. The `Entry` macro plugin and missing target-module types remain separate gaps.
+
+`compile_ViewBuilder_conditional_constraint` additionally checks the unconstrained generic
+form printed by the builder page, separately from the positive View-constrained witness.
+The associated-type inventory rows for `RawValue`, `AllCases`, `Iterator` and `Indices`
+record the public names; their right-hand sides must be filled from the oracle's recorded
+metatypes before generating concrete declarations.
