@@ -358,5 +358,17 @@ remain separate.
   inset, and reserving additional corner clearance only when the padding
   is insufficient, is consistent with these measurements and the
   detached snapshots. The same proportional thumb-sizing calculation
-  then uses the shortened track. Other nonzero safe-area configurations
-  are not probed.
+  then uses the shortened track. The indicator track-padding rule across other safe-area configurations awaits
+  the following probes.
+
+## Indicator track-padding probes awaiting oracle answers
+
+- S23: `snapshot_indicator_safe_area_top_only` and
+  `snapshot_indicator_safe_area_bottom_only` use the same content size, viewport size and
+  assigned offset, with overlap of only the top or only the bottom excluded region.
+  `snapshot_indicator_safe_area_full_never` and `snapshot_indicator_safe_area_full_automatic`
+  compare the two adjustment behaviors at the same full-screen frame and assigned offset.
+  Each records both safe and adjusted insets, the offset, and the complete hierarchy,
+  including indicator frames. These distinguish padding based on the raw safe-area insets
+  from padding based on the adjusted insets, and symmetric padding from independent
+  leading and trailing padding.
