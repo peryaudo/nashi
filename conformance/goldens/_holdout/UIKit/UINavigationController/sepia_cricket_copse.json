@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UINavigationController/sepia_cricket_copse",
+  "records": [
+    {
+      "key": "before.backItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.requestedTitle",
+      "kind": "value",
+      "value": "Jazz"
+    },
+    {
+      "key": "before.visibleTexts",
+      "kind": "value",
+      "value": ["Jazz", "Notes"]
+    },
+    {
+      "key": "after.backItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.topItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.requestedTitle",
+      "kind": "value",
+      "value": "Ink"
+    },
+    {
+      "key": "after.visibleTexts",
+      "kind": "value",
+      "value": ["Ink", "Notes"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "929e267aee4ed3b272ae67b4697b8874094034c5e083f960d2d593c90e987fec"
+}
