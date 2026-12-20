@@ -1,0 +1,67 @@
+{
+  "probe": "UIKit/UIColor/dynamic_equality_different_providers",
+  "records": [
+    {
+      "key": "darkDiffers.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "darkDiffers.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "darkDiffers.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "darkDiffers.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "darkDiffers.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "lightDiffers.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lightDiffers.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "lightDiffers.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "lightDiffers.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lightDiffers.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0392f793e3fda27dcc99830b4aef4fb6fbd3ec9cc2033b4b2688075d8fe2f1ab"
+}

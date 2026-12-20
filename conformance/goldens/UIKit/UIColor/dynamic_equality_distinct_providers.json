@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIColor/dynamic_equality_distinct_providers",
+  "records": [
+    {
+      "key": "sameResults.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameResults.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "sameResults.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "sameResults.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameResults.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstCalls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondCalls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50984ceccae96cfe72c51756c133b9c59d297710eff43bcd47e480c7b2ca6eee"
+}

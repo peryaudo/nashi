@@ -1,0 +1,71 @@
+{
+  "probe": "UIKit/UIColor/dynamic_equality_fixed",
+  "records": [
+    {
+      "key": "standingStyles",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "constant.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "constant.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "constant.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "constant.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "constant.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "varying.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "varying.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "varying.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "varying.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "varying.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [],
+        []
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e4787fccbb9a4541db9067e5138f763b7dc7aa232748ff2c580db62cc918491"
+}

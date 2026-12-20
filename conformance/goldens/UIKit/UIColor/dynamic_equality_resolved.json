@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIColor/dynamic_equality_resolved",
+  "records": [
+    {
+      "key": "dynamicAndResolved.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dynamicAndResolved.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "dynamicAndResolved.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "dynamicAndResolved.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dynamicAndResolved.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resolvedPair.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resolvedPair.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "resolvedPair.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "resolvedPair.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resolvedPair.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9902094e60b2de0fa195f4973148cb2a21a0040ad7cf6b7db49b76a95d6b23ad"
+}

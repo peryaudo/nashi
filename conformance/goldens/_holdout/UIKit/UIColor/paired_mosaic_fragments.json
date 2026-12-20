@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/paired_mosaic_fragments",
+  "records": [
+    {
+      "key": "pair.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pair.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "pair.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "pair.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pair.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56cb2ee2654f58acec0272aa9acacec9e10d0a63630dd6b41efa01a6d2f01a2b"
+}

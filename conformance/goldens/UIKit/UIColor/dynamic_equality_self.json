@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/dynamic_equality_self",
+  "records": [
+    {
+      "key": "self.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "self.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "self.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "self.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "self.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40799d4a9c5c2ade7cc711e5947bc61236e82f0815f23b194d1c279ef6638834"
+}

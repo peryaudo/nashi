@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/overlapping_pigment_samples",
+  "records": [
+    {
+      "key": "pair.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pair.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "pair.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "pair.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pair.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "404c750e2019890d868cfab4e2ca6ff74b080f95c795e8679e9ae0d4c589a1b1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIColor/dynamic_equality_other_types",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3c82509a7093b3ffb8b50b4f0f50e316f168eea3719a0cd60551e1e8483b5c9"
+}

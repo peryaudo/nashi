@@ -1,0 +1,1008 @@
+{
+  "probe": "UIKit/UIColor/semantic_equality_repeated",
+  "records": [
+    {
+      "key": "systemRed.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemRed.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemRed.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemRed.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemRed.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemOrange.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemOrange.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemOrange.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemOrange.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemOrange.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemYellow.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemYellow.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemYellow.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemYellow.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemYellow.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGreen.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGreen.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGreen.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGreen.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGreen.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemMint.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemMint.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemMint.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemMint.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemMint.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemTeal.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemTeal.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemTeal.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemTeal.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemTeal.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemCyan.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemCyan.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemCyan.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemCyan.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemCyan.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemBlue.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBlue.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemBlue.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemBlue.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBlue.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemIndigo.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemIndigo.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemIndigo.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemIndigo.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemIndigo.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemPurple.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemPurple.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemPurple.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemPurple.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemPurple.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemPink.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemPink.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemPink.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemPink.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemPink.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemBrown.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBrown.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemBrown.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemBrown.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBrown.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemBackground.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBackground.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemBackground.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemBackground.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBackground.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondarySystemBackground.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemBackground.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondarySystemBackground.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "secondarySystemBackground.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemBackground.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tertiarySystemBackground.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemBackground.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "tertiarySystemBackground.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "tertiarySystemBackground.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemBackground.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGroupedBackground.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGroupedBackground.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGroupedBackground.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGroupedBackground.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGroupedBackground.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondarySystemGroupedBackground.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemGroupedBackground.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemGroupedBackground.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "groupTableViewBackground.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupTableViewBackground.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "groupTableViewBackground.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "groupTableViewBackground.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupTableViewBackground.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemFill.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemFill.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemFill.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemFill.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemFill.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondarySystemFill.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemFill.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondarySystemFill.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "secondarySystemFill.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemFill.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tertiarySystemFill.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemFill.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "tertiarySystemFill.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "tertiarySystemFill.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemFill.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "quaternarySystemFill.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quaternarySystemFill.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "quaternarySystemFill.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "quaternarySystemFill.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quaternarySystemFill.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "label.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "label.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "label.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondaryLabel.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondaryLabel.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondaryLabel.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "secondaryLabel.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondaryLabel.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tertiaryLabel.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiaryLabel.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "tertiaryLabel.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "tertiaryLabel.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiaryLabel.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "quaternaryLabel.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quaternaryLabel.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "quaternaryLabel.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "quaternaryLabel.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quaternaryLabel.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "placeholderText.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "placeholderText.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "placeholderText.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "placeholderText.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "placeholderText.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "separator.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "separator.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "separator.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "separator.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "separator.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "opaqueSeparator.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "opaqueSeparator.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "opaqueSeparator.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "opaqueSeparator.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "opaqueSeparator.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "link.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "link.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "link.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "link.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "link.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tintColor.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tintColor.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "tintColor.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "tintColor.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tintColor.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "darkText.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkText.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "darkText.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "darkText.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkText.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "lightText.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightText.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "lightText.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "lightText.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightText.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGray.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGray.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGray.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGray2.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray2.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGray2.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGray2.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray2.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGray3.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray3.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGray3.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGray3.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray3.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGray4.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray4.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGray4.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGray4.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray4.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGray5.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray5.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGray5.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGray5.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray5.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "systemGray6.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray6.isEqual",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "systemGray6.operators",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "systemGray6.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGray6.setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5134350b7604a6f6e50d1d54e225f2df644861b23b0446aa7521d743635ddcc4"
+}

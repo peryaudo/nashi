@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/dynamic_equality_shared_provider",
+  "records": [
+    {
+      "key": "shared.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shared.isEqual",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "shared.operators",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "shared.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shared.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b6f4d9de355e07929107f02413d8eb864e8520b8d3dd23af477485cc9100a3a"
+}
