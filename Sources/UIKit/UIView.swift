@@ -658,7 +658,7 @@ open class UIWindow: UIView {
                 hit.touchesBegan([touch], with: event)
             }
         case .ended:
-            guard let hit = touch.view else { return }
+            let hit = touch.view
             var eligible: [UIGestureRecognizer] = []
             for rec in touch.recognizers ?? [] {
                 guard rec.isEnabled, let tap = rec as? UITapGestureRecognizer else { rec.activeTouch = nil; continue }
@@ -700,19 +700,20 @@ open class UIWindow: UIView {
             }
             // A cycle cannot resolve by recognition of any of its members.
             for rec in pending { rec.activeTouch = nil }
-            if winners.contains(where: { $0.cancelsTouchesInView }) {
+            let suppressDelayedTouches = !event.beganDelivered && winners.contains { $0.delaysTouchesBegan }
+            if suppressDelayedTouches || winners.contains(where: { $0.cancelsTouchesInView }) {
                 if event.beganDelivered {
                     touch.currentPhase = .cancelled
-                    hit.touchesCancelled([touch], with: event)
+                    hit?.touchesCancelled([touch], with: event)
                 }
                 touch.hitView = nil
             } else {
                 if !event.beganDelivered {
                     touch.currentPhase = .began
-                    hit.touchesBegan([touch], with: event)
+                    hit?.touchesBegan([touch], with: event)
                     touch.currentPhase = .ended
                 }
-                hit.touchesEnded([touch], with: event)
+                hit?.touchesEnded([touch], with: event)
             }
         default: nashiUnimplemented("UIWindow.sendEvent(_:)")
         }

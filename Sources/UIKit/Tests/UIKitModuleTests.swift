@@ -1062,6 +1062,11 @@ final class UIKitTouchDeliveryTests: XCTestCase {
             @MainActor final class RefusingDelegate: NSObject, UIGestureRecognizerDelegate {
                 func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { false }
             }
+            final class RemovingReceiver: UIView {
+                override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+                    removeFromSuperview()
+                }
+            }
             @MainActor final class FailureDelegate: NSObject, UIGestureRecognizerDelegate {
                 var requiresFailure = false
                 var requiredToFailBy = false
@@ -1198,6 +1203,45 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 precondition(action.count == 7 && otherAction.count == 3)
                 precondition(firstDelegate.requiresQueries == 3 && secondDelegate.requiredByQueries == 3)
                 precondition(secondDelegate.requiresQueries == 3 && firstDelegate.requiredByQueries == 3)
+
+                // D35: a successful recognizer discards delayed touches even without cancellation.
+                let delayedReceiver = Receiver(frame: receiver.frame)
+                window.addSubview(delayedReceiver)
+                let delayedAction = Action()
+                let delayed = UITapGestureRecognizer(target: delayedAction, action: #selector(Action.tapped(_:)))
+                delayed.delaysTouchesBegan = true
+                delayed.cancelsTouchesInView = false
+                delayedReceiver.addGestureRecognizer(delayed)
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(delayedReceiver.phases.isEmpty)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(delayedAction.count == 1 && delayedReceiver.phases.isEmpty)
+                delayed.delegate = delegate
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(delayedReceiver.phases == [.began, .ended])
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(delayedAction.count == 1)
+
+                // Target-only lifetime check: the hit view releases itself during began.
+                delayed.delegate = nil
+                delayed.delaysTouchesBegan = false
+                weak var removedView: RemovingReceiver?
+                weak var removedRecognizer: UITapGestureRecognizer?
+                do {
+                    let removing = RemovingReceiver(frame: delayedReceiver.bounds)
+                    let childRecognizer = UITapGestureRecognizer()
+                    childRecognizer.delegate = delegate
+                    removing.addGestureRecognizer(childRecognizer)
+                    delayedReceiver.addSubview(removing)
+                    removedView = removing
+                    removedRecognizer = childRecognizer
+                }
+                precondition(removedView != nil && removedRecognizer != nil)
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(delayedAction.count == 2 && delayed.state == .possible)
+                precondition(delayed.numberOfTouches == 0 && delayed.location(in: nil) == .zero)
+                precondition(removedView == nil && removedRecognizer == nil)
             }
             MainActor.assumeIsolated { verify() }
             """
