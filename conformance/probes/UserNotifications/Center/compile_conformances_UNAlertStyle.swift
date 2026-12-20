@@ -6,16 +6,16 @@ import ProbeKit
 @MainActor
 func probe_UserNotifications_Center_compile_conformances_UNAlertStyle(_ r: Recorder) {
     func requireBitwiseCopyable<T: BitwiseCopyable>(_: T.Type) {}
-    requireBitwiseCopyable(UNAlertStyle:BitwiseCopyable.self)
+    requireBitwiseCopyable(UNAlertStyle.self)
     func requireEquatable<T: Equatable>(_: T.Type) {}
-    requireEquatable(UNAlertStyle:BitwiseCopyable.self)
+    requireEquatable(UNAlertStyle.self)
     func requireHashable<T: Hashable>(_: T.Type) {}
-    requireHashable(UNAlertStyle:BitwiseCopyable.self)
+    requireHashable(UNAlertStyle.self)
     func requireRawRepresentable<T: RawRepresentable>(_: T.Type) {}
-    requireRawRepresentable(UNAlertStyle:BitwiseCopyable.self)
+    requireRawRepresentable(UNAlertStyle.self)
     func requireSendable<T: Sendable>(_: T.Type) {}
-    requireSendable(UNAlertStyle:BitwiseCopyable.self)
+    requireSendable(UNAlertStyle.self)
     func requireSendableMetatype<T: SendableMetatype>(_: T.Type) {}
-    requireSendableMetatype(UNAlertStyle:BitwiseCopyable.self)
+    requireSendableMetatype(UNAlertStyle.self)
     r.record("compiles", true)
 }

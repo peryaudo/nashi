@@ -6,16 +6,16 @@ import ProbeKit
 @MainActor
 func probe_UserNotifications_Center_compile_conformances_UNShowPreviewsSetting(_ r: Recorder) {
     func requireBitwiseCopyable<T: BitwiseCopyable>(_: T.Type) {}
-    requireBitwiseCopyable(UNShowPreviewsSetting:BitwiseCopyable.self)
+    requireBitwiseCopyable(UNShowPreviewsSetting.self)
     func requireEquatable<T: Equatable>(_: T.Type) {}
-    requireEquatable(UNShowPreviewsSetting:BitwiseCopyable.self)
+    requireEquatable(UNShowPreviewsSetting.self)
     func requireHashable<T: Hashable>(_: T.Type) {}
-    requireHashable(UNShowPreviewsSetting:BitwiseCopyable.self)
+    requireHashable(UNShowPreviewsSetting.self)
     func requireRawRepresentable<T: RawRepresentable>(_: T.Type) {}
-    requireRawRepresentable(UNShowPreviewsSetting:BitwiseCopyable.self)
+    requireRawRepresentable(UNShowPreviewsSetting.self)
     func requireSendable<T: Sendable>(_: T.Type) {}
-    requireSendable(UNShowPreviewsSetting:BitwiseCopyable.self)
+    requireSendable(UNShowPreviewsSetting.self)
     func requireSendableMetatype<T: SendableMetatype>(_: T.Type) {}
-    requireSendableMetatype(UNShowPreviewsSetting:BitwiseCopyable.self)
+    requireSendableMetatype(UNShowPreviewsSetting.self)
     r.record("compiles", true)
 }

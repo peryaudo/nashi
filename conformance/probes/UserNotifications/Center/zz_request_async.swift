@@ -33,6 +33,7 @@ func probe_UserNotifications_Center_zz_request_async(_ r: Recorder) {
     r.record("before", before.read())
     let answer = Box<(Bool?, String?, Int?)?>(nil)
     Task.detached {
+        let center = UNUserNotificationCenter.current()
         do {
             let granted = try await center.requestAuthorization(options: [.alert, .sound])
             answer.update { $0 = (granted, nil, nil) }

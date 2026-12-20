@@ -6,16 +6,16 @@ import ProbeKit
 @MainActor
 func probe_UserNotifications_Center_compile_conformances_UNNotificationSetting(_ r: Recorder) {
     func requireBitwiseCopyable<T: BitwiseCopyable>(_: T.Type) {}
-    requireBitwiseCopyable(UNNotificationSetting:BitwiseCopyable.self)
+    requireBitwiseCopyable(UNNotificationSetting.self)
     func requireEquatable<T: Equatable>(_: T.Type) {}
-    requireEquatable(UNNotificationSetting:BitwiseCopyable.self)
+    requireEquatable(UNNotificationSetting.self)
     func requireHashable<T: Hashable>(_: T.Type) {}
-    requireHashable(UNNotificationSetting:BitwiseCopyable.self)
+    requireHashable(UNNotificationSetting.self)
     func requireRawRepresentable<T: RawRepresentable>(_: T.Type) {}
-    requireRawRepresentable(UNNotificationSetting:BitwiseCopyable.self)
+    requireRawRepresentable(UNNotificationSetting.self)
     func requireSendable<T: Sendable>(_: T.Type) {}
-    requireSendable(UNNotificationSetting:BitwiseCopyable.self)
+    requireSendable(UNNotificationSetting.self)
     func requireSendableMetatype<T: SendableMetatype>(_: T.Type) {}
-    requireSendableMetatype(UNNotificationSetting:BitwiseCopyable.self)
+    requireSendableMetatype(UNNotificationSetting.self)
     r.record("compiles", true)
 }
