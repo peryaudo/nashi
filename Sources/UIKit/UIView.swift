@@ -333,7 +333,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     // Window changes notify the outermost controllers in a moved view subtree.
     // Each controller forwards appearance to its contained controllers itself.
-    private var outermostViewControllers: [UIViewController] {
+    internal var outermostViewControllers: [UIViewController] {
         if let owningController { return [owningController] }
         return subviews.flatMap { $0.outermostViewControllers }
     }

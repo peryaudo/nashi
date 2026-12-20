@@ -185,7 +185,9 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   `willMove(nil)`, `didMove(nil)`, `willMove(L)`, and explicit `didMove(L)` with no appearance callbacks. L lays out before K
   and the final containment and attachment are with L. The initial appearance log in `settled_child_move_between_containers`
   records `viewWillAppear` and `viewDidAppear` in A, K, M, L order. Its appearing and layout phases run in A, L, K, M order.
-  The opposing-order sibling case awaits an oracle observation.
+  In `initial_sibling_opposite_view_order`, containment remains K, L and subviews remain L, K before showing and after settling.
+  `viewWillAppear` and `viewDidAppear` are forwarded A, K, L, and the appearing and layout phases run A, K, L. Together the two
+  probes distinguish reverse subview order for the layout phases from containment order for the will- and did-appearance phases.
 
 ### Presentation styles and stored values
 
@@ -640,7 +642,7 @@ The window has an explicit frame and is shown with the container as its root; th
   under "Recorded answers". An additional probe (`initial_sibling_opposite_view_order`) adds K, then L to A before showing
   its window, but inserts their views in L, K order. Record both orders before showing and after settling, the attachment state,
   and the joint initial appearance and layout callbacks. With these inputs a reverse containment traversal gives L then K,
-  while a reverse subview traversal gives K then L. The additional observation awaits the oracle.
+  while a reverse subview traversal gives K then L. Answered in A23 under "Recorded answers".
 
 ### Presentation styles
 
@@ -794,7 +796,7 @@ Answered, and kept as the description of the existing probes. Further questions 
   appearing phase as soon as it reenters the window. Moving-out flags on direct removal reflect a pending containment removal
   or interrupted moving-in appearance. A same-window transfer between containers leaves appearance intact and schedules
   the destination's layout before the former container's. During initial appearance, the target forwards sibling layout
-  in reverse containment order, while the will- and did-appearance callbacks use containment order.
+  in reverse view hierarchy order, while the will- and did-appearance callbacks use containment order (A23's two sibling-order probes).
 - P24: the target revalidates the presentation slot, containment, window and original root after loading a full-screen or
   over-full-screen destination, preserving a competing presentation or replacement root. Detaching the original root's view after
   `present` returns does not cancel the queued presentation while its original container remains in the window. For `fullScreen`

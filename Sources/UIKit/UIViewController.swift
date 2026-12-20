@@ -550,7 +550,11 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     }
     internal func forwardLayoutDescendants(_ animated: Bool, appearing: Bool, whileCurrent: () -> Bool = { true }) {
         let forwards = appearing && shouldAutomaticallyForwardAppearanceMethods
-        for child in containedViewControllers.reversed() {
+        let children = containedViewControllers
+        // A23: layout visits controller views in reverse view hierarchy order,
+        // while willAppear and didAppear follow the containment order.
+        let layoutOrder = (viewIfLoaded?.subviews ?? []).flatMap { $0.outermostViewControllers }.reversed()
+        for child in layoutOrder where children.contains(where: { $0 === child }) {
             guard whileCurrent() else { return }
             if forwards {
                 guard !child.attachmentAppearanceRoot, child.appearanceStarting else { continue }
