@@ -1039,6 +1039,27 @@
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_constant"
     },
     {
+      "name": "Binding.formIndex(after:)",
+      "kind": "method",
+      "declaration": "func formIndex(after i: inout Binding<Value>.Index)",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/formindex(after:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/SignatureTypesInventory/compile_Binding_formIndex_after",
+      "note": "SwiftUI has no page for this member; the page is that of the Collection requirement. Availability and condition are those of the entry Binding:Collection."
+    },
+    {
       "name": "Button",
       "kind": "struct",
       "declaration": "nonisolated struct Button<Label> where Label : View",
