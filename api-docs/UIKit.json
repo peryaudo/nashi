@@ -36442,6 +36442,16 @@
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/placeholder",
       "area": "UIKit/UITextField",
       "compileProbe": "UIKit/UITextField/compile_UITextField_placeholder"
+    },
+    {
+      "name": "UIControl.isEnabled",
+      "kind": "property",
+      "declaration": "var isEnabled: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontrol/isenabled",
+      "area": "UIKit/UIControl",
+      "compileProbe": "UIKit/TextInput/compile_UIControl_isEnabled"
     }
   ]
 }

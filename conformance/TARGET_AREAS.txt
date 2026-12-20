@@ -161,6 +161,7 @@ SwiftUI/Controls
 SwiftUI/Appearance
 SwiftData/StoreOnDisk
 UIKit/KeyboardNotifications
+UIKit/TextInput
 SwiftUI/List
 SwiftUI/Shapes
 SwiftUI/FormControls

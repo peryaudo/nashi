@@ -50,6 +50,13 @@ The probes override the three properties and `resignFirstResponder()` in app sub
 field that way, so that initializer must work for them. The `UIKeyInput` pages give the platforms but no version, so their
 entries keep an empty availability.
 
+`UIControl.isEnabled` is also needed for U11. The public oracle golden
+`conformance/goldens/UIKit/TextInput/focus_field_eligibility.json` confirms the field accepts assignment of a
+Boolean and distinguishes disabled from enabled eligibility. The inventory lists the inherited read-write Boolean
+property ([isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/isenabled)) with availability left
+empty pending documentation confirmation. The member compile probe checks both accessors on `UIControl` itself.
+Separate public probes record the default and the results of assigning false then true.
+
 ## Documented behavior
 
 - D1 [become]. The call asks the system to make the receiver its window's first responder and answers whether it now is.
