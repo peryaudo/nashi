@@ -461,16 +461,42 @@ public class ModelContext: Equatable {
         return result
     }
 
+    private func currentLinks(in record: MemoryRecord, key: AnyKeyPath) -> [UUID] {
+        if let held = heldModel(for: record.identifier), held.memory.changedKeys.contains(key),
+           let value = held.memory.values[key] {
+            return referencedModels(value).map { $0.persistentModelID.token }
+        }
+        return record.relationshipTokens[key] ?? []
+    }
+
+    private func validateMergeRemoval(_ losers: [MemoryRecord]) throws {
+        var hasUnpairedReference = false
+        for loser in losers {
+            let token = loser.identifier.token
+            for record in container.records where record.identifier.token != token {
+                for key in record.relationshipTokens.keys where currentLinks(in: record, key: key).contains(token) {
+                    if inverseProperty(for: key, owner: record.type, target: loser.type) == nil {
+                        hasUnpairedReference = true
+                    } else if Swift.type(of: key).valueType is any PersistentModel.Type {
+                        throw NSError(domain: "NSCocoaErrorDomain", code: 134111)
+                    }
+                }
+            }
+        }
+        if hasUnpairedReference { throw NSError(domain: "NSCocoaErrorDomain", code: 1560) }
+    }
+
     private func removeMergedModel(_ model: any PersistentModel, heldValues: [AnyKeyPath: Any]) throws {
         let token = model.persistentModelID.token
+        if let record = container.record(for: model.persistentModelID) {
+            try validateMergeRemoval([record])
+        }
         clearRelationships(of: model)
         for record in container.records where record.identifier.token != token {
             let held = heldModel(for: record.identifier)
             var revised = record
             for (key, links) in record.relationshipTokens {
-                let current = held.flatMap { owner in
-                    owner.memory.changedKeys.contains(key) ? owner.memory.values[key].map(referencedModels) : nil
-                }?.map { $0.persistentModelID.token } ?? links
+                let current = currentLinks(in: record, key: key)
                 guard links.contains(token) || current.contains(token) else { continue }
                 if current.contains(token) {
                     guard inverseProperty(for: key, owner: record.type, target: Swift.type(of: model)) != nil else {
@@ -507,6 +533,7 @@ public class ModelContext: Equatable {
         guard let source = container.record(for: state.identifier) else { return }
         let collisions = conflicts(with: source, among: eligible)
         guard let destination = collisions.last else { return }
+        try validateMergeRemoval([source] + collisions.filter { $0.identifier != destination.identifier })
         let target = materialize(destination)
         let heldValues = state.values
         let incoming = resolvedValues(source)

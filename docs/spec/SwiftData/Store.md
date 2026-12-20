@@ -1015,9 +1015,7 @@ in the saving and fresh contexts. The original objects remain attached.
 Thus uniqueness replacement must fail atomically if it would remove a row
 still referenced by an unpaired relationship or a required inverse. The
 implementation restores the pending state on failure to preserve the held
-references and leave the committed store unchanged. The error when both kinds of remaining reference
-occur in one save, and the treatment of an incoming unique parent with a new
-required child whose inverse could be moved during replacement, are not probed.
+references and leave the committed store unchanged.
 
 The following U8 probes address those two open cases:
 
@@ -1035,4 +1033,15 @@ The following U8 probes address those two open cases:
   committed rows, identifiers, and membership. Separate variants observe
   the stored required and unpaired references by identifier.
 
-These cases await oracle results.
+All three `unique_incoming_required_child*` goldens record NSCocoaErrorDomain
+134111. The original parent's identifier and label remain the only saved
+parent, and no child is saved. The held child still refers to the incoming
+parent by object and identifier, both remain attached, and membership is
+unchanged. The collision must therefore be checked before transferring any
+incoming relationships to the surviving parent.
+
+All three `unique_collision_mixed_references*` goldens also record
+NSCocoaErrorDomain 134111. The original codes, labels, parent identifiers,
+children, memberships and observers remain saved, with each reference to its
+original parent. A required inverse takes precedence over the unpaired
+reference error when both refer to a collision loser.
