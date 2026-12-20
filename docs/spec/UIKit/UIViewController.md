@@ -486,6 +486,10 @@ The presenting controller A is the root of a visible key window of the screen's 
   `safe_area_after_anchor_point`). Record both views' insets before the change, immediately after it and after layout.
   Record the child view, controller and nested view safe-area callbacks at the setter and layout boundaries, including any
   callbacks caused by reading the insets themselves. This distinguishes recomputation in the setter from recomputation on read or layout.
+  Use the identical initial hierarchy for two further independent changes: assign the child view's `frame` with a new origin and size
+  (`safe_area_after_frame`, I6), or assign the child's `additionalSafeAreaInsets` with no preceding geometry change
+  (`safe_area_after_additional`, I7). Record both views and the same callback boundaries to distinguish immediate descendant updates
+  from updates deferred to layout.
   To measure the lifetime of retained safe-area geometry, repeat the attached affine transform and anchor-point cases, each followed
   by layout and then a separate center, bounds or additional-insets assignment. The six public probes are
   `safe_area_transform_then_center`, `safe_area_transform_then_bounds`, `safe_area_transform_then_additional`,
