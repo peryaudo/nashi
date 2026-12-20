@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UIBarPosition_any",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "647abd899e70b283db0cc2a062b310464ed6e3cd86ba02da1ed310e4aad87623"
+}

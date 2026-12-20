@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UIBarStyle_black",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "793b5376e7fb445faebfc69507d5f282ad54ca6bba7c2c198af78a5987a088e7"
+}

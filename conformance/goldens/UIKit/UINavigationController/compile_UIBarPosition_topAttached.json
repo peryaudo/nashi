@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UIBarPosition_topAttached",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9d271c71bd2e8fd79909db621c756af334d506dd7104e9dccfa6b5d29483644"
+}

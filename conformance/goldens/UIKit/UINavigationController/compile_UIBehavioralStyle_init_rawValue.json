@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UIBehavioralStyle_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e34d37f97c3293c2e67d5af92c7643fc4b7c141097c7b38b6bdf7f88e4bfc4b"
+}

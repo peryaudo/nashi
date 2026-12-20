@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UIBarMetrics_compactPrompt",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d970610e08ad2dc513178e833098ab0a4ccf10747ba2a9a53bc7b5d3b4e7350"
+}

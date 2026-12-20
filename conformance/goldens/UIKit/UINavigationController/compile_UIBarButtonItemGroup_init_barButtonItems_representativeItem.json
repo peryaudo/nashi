@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UIBarButtonItemGroup_init_barButtonItems_representativeItem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "153c41f606413f6e035f2434d2c04ec0e92526e7f5fed33eafdc293a10ed7f44"
+}

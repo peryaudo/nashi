@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_conformances_UIBarStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ab47dda0d941eee0ec78f029c492b44f112e1ed50a2bd304f564b9ba61fbd80"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UINavigationController/compile_UIBehavioralStyle_mac",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fd5c33f80c8e18696e8c9c6c7c91fff594ff8b535e9a2af491ca00878104ef2"
+}
