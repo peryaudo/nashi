@@ -47,7 +47,7 @@ https://developer.apple.com/library/archive/documentation/GraphicsImaging/Concep
 
 ## Scope
 
-The 129 entries below, of those in `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/CGImage"`.
+The 131 entries below, of those in `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/CGImage"`.
 The area also holds the entries of `CGImageAlphaInfo` and `CGBitmapInfo` that `CoreGraphics/BitmapContext`
 probes, and those that complete its types, which [CGImageInventory.md](CGImageInventory.md) describes.
 
@@ -65,8 +65,9 @@ probes, and those that complete its types, which [CGImageInventory.md](CGImageIn
 How the entries were transcribed: a platform without a version on the page is left out of
 `availability`; `==`, `hash(into:)`, `hashValue` and `rawValue` have no member page here and carry
 `requirementOf` with the protocol's page; a declaration from iOS 27.3 deprecated on its page keeps
-`deprecatedAt`, and is not deprecated for the oracle's SDK. Each entry has a compile probe of its
-own. `Copyable`, `Escapable` and `SendableMetatype` have no entries.
+`deprecatedAt`, and is not deprecated for the oracle's SDK. Protocol requirements can share the
+conformance's compile probe, as `allCases` does for the two CaseIterable enumerations.
+`Copyable`, `Escapable` and `SendableMetatype` have no entries.
 
 Not specified here: masking (`masking(_:)`, `copy(maskingColorComponents:)`) and what they do when
 drawn (`CoreGraphics/ClipMasks`), drawing, that of an image mask by itself included

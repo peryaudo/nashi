@@ -17,10 +17,10 @@ public final class CGImage: Hashable, @unchecked Sendable {
     public var alphaInfo: CGImageAlphaInfo { CGImageAlphaInfo(rawValue: bitmapInfo.rawValue & 31)! }
     public var byteOrderInfo: CGImageByteOrderInfo { CGImageByteOrderInfo(rawValue: bitmapInfo.rawValue & 28672)! }
     public var pixelFormatInfo: CGImagePixelFormatInfo { CGImagePixelFormatInfo(rawValue: bitmapInfo.rawValue & 983040)! }
-    public var utType: CFString? { nil } // Raw images have no encoded type (memo U9).
+    public let utType: CFString?
     private let decodeStorage: UnsafeMutablePointer<CGFloat>?
     public var decode: UnsafePointer<CGFloat>? { decodeStorage.map { UnsafePointer($0) } }
-    private init(width: Int, height: Int, component: Int, pixel: Int, stride: Int, space: CGColorSpace?, bitmap: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, interpolate: Bool, intent: CGColorRenderingIntent) {
+    private init(width: Int, height: Int, component: Int, pixel: Int, stride: Int, space: CGColorSpace?, bitmap: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, interpolate: Bool, intent: CGColorRenderingIntent, utType: CFString? = nil) {
         self.width = width
         self.height = height
         self.bitsPerComponent = component
@@ -32,6 +32,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
         provider.imageOwners += 1
         self.shouldInterpolate = interpolate
         self.renderingIntent = intent
+        self.utType = utType // Raw images have no encoded type (memo U9).
         if let decode {
             let count = (space?.numberOfComponents ?? 1) * 2
             let storage = UnsafeMutablePointer<CGFloat>.allocate(capacity: count)
@@ -104,7 +105,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
         return duplicate(space: colorSpace, width: width, height: height, stride: bytesPerRow, provider: dataProvider!)
     }
     private func duplicate(space: CGColorSpace?, width: Int, height: Int, stride: Int, provider: CGDataProvider) -> CGImage {
-        CGImage(width: width, height: height, component: bitsPerComponent, pixel: bitsPerPixel, stride: stride, space: space, bitmap: bitmapInfo, provider: provider, decode: decode, interpolate: shouldInterpolate, intent: renderingIntent)
+        CGImage(width: width, height: height, component: bitsPerComponent, pixel: bitsPerPixel, stride: stride, space: space, bitmap: bitmapInfo, provider: provider, decode: decode, interpolate: shouldInterpolate, intent: renderingIntent, utType: utType)
     }
     // The public perturbation observations in U16 describe reads of the remaining
     // packed length over source-stride spans. A split packed row terminates readback.

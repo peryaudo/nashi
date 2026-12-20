@@ -10936,6 +10936,17 @@
       "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_CaseIterable"
     },
     {
+      "name": "CGImageByteOrderInfo.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: AllCases { get }",
+      "requirementOf": "CaseIterable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_CaseIterable"
+    },
+    {
       "name": "CGImageByteOrderInfo:CustomDebugStringConvertible",
       "kind": "conformance",
       "declaration": "extension CGImageByteOrderInfo : CustomDebugStringConvertible",
@@ -11251,6 +11262,17 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_CaseIterable"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: AllCases { get }",
+      "requirementOf": "CaseIterable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
       "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_CaseIterable"
     },
