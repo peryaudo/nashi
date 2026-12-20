@@ -3,6 +3,7 @@
 // UIColor from docs/spec/UIKit/UIColor.md. System color properties are in UIColor+Dynamic.swift.
 
 internal import NashiRuntime
+internal import Glibc
 
 @objc(UIColor)
 open class UIColor: NSObject, NSCopying, @unchecked Sendable {
@@ -124,8 +125,18 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         case CGColorSpace.extendedSRGB, CGColorSpace.sRGB: return values
         case CGColorSpace.extendedGray: return [values[0], values[0], values[0], quartz.alpha]
         case "kCGColorSpaceDeviceGray", CGColorSpace.genericGrayGamma2_2:
-            let gray = CGFloat(Float(values[0]))
-            return [gray, gray, gray, quartz.alpha]
+            let gray = Float(values[0])
+            let encoded: Float
+            if gray <= 0.04045 {
+                encoded = gray
+            } else {
+                let base = Float(0.055 / 1.055).addingProduct(Float(1 / 1.055), gray)
+                let linear = Float(pow(Double(base), Double(Float(2.4))))
+                let power = Float(pow(Double(linear), Double(1 / Float(2.4))))
+                encoded = power / Float(1 / 1.055) - 0.055
+            }
+            let component = CGFloat(encoded)
+            return [component, component, component, quartz.alpha]
         default:
             return quartz.converted(to: CGColorSpace(name: CGColorSpace.extendedSRGB)!,
                                     intent: .defaultIntent, options: nil)?.components

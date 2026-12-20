@@ -50,8 +50,8 @@ The entries of this area in `api-docs/UIKit.json`, declared in two files:
   because an extension cannot hold a designated initializer. It retains its provider for explicit resolution.
 - `resolvedColor(with:)` in `Sources/UIKit/UIColor.swift` passes the supplied collection to the
   retained provider and returns its result. Fixed colors return themselves. This follows [Dyn].
-- `Sources/UIKit/UIColor+Dynamic.swift` declares the eighteen adaptable colors of [Std] and the twenty
-  colors of [UI] but the two of [Text]. Their values await oracle observations. The inventory in
+- `Sources/UIKit/UIColor+Dynamic.swift` implements the eighteen adaptable colors of [Std] and the twenty
+  colors of [UI] but the two of [Text], using the observed palette in U33. The inventory in
   `UIKit/UITraitCollection` ([TraitStyleInventory.md](TraitStyleInventory.md)) includes the style
   initializer and getter of `UITraitCollection` and the three style cases of `UIUserInterfaceStyle`,
   along with the enum's other documented members and conformances. The inventory of other trait
@@ -240,11 +240,11 @@ Compile probes
 - A pattern `CGColor`, which is the likely case of a space the getters refuse. The target declares no
   patterns. If every color of U8 converts, the false result and the untouched arguments stay unobserved.
 
-## Explicit style resolution awaiting oracle observations
+## Explicit style resolution
 
 The existing [T] and [Dyn] references describe traits and explicit resolution. The
 inventory adds the public style initializer, style getter and enum used by the
-resolution calls, with oracle compilation still to verify their spelling and types.
+resolution calls. All three new compile probes have successful oracle goldens.
 
 - U33. The five public semantic resolution probes cover the full palette listed in
   the area's inventory, including legacy text and table background colors. Each
@@ -252,14 +252,55 @@ resolution calls, with oracle compilation still to verify their spelling and typ
   components and bits for explicitly constructed light, dark and unspecified styles.
   Tint color is observed under the oracle host's standing app tint, and unspecified
   style under the host's standing default appearance. The probes change neither.
+  The goldens establish these observations for the host:
+
+  - `semantic_accent_resolution` and `semantic_gray_resolution`: the twelve accent
+    colors and `systemGray` are bounded sRGB; `systemGray2` through `systemGray6`
+    use extended sRGB. The RGB channels are expressed as integer multiples of
+    1/255 and all alphas are one. `systemGray` has the same values in both styles.
+  - `semantic_background_resolution`: the primary background is extended gray
+    white in light and black in dark. The secondary background is extended sRGB
+    (242, 242, 247)/255 in light and (28, 28, 30)/255 in dark. The tertiary
+    background is extended gray white in light and extended sRGB (44, 44, 46)/255
+    in dark. Grouped backgrounds use the same values, in the combinations given
+    by the golden; the legacy table background matches the grouped primary.
+  - `semantic_fill_resolution`: all four fills use extended sRGB with channels
+    in integer multiples of 1/255; their light and dark alphas are respectively
+    (0.20, 0.36), (0.16, 0.32), (0.12, 0.24) and (0.08, 0.18).
+  - `semantic_foreground_resolution`: `label` uses gamma 2.2 gray at zero in light
+    and one in dark, with alpha one. The dark label RGB getter produces 1 + 2^-23
+    in each channel, while its Quartz components are exactly one. This agrees
+    with the gray-to-extended-sRGB endpoint observation in CoreGraphics/CGColor
+    `conversion_ramp_gamma_gray_to_extended_srgb`. Secondary, tertiary and
+    quaternary labels and placeholder text use bounded sRGB. Separator,
+    opaque separator and link use extended sRGB. Tint matches the system blue
+    components in bounded sRGB under the observed host tint. Fixed `darkText`
+    and `lightText` retain their extended gray components.
+  - Every recorded getter succeeds. Unspecified style has the same recorded
+    values and space as light throughout. The target uses the light palette
+    for unspecified style until a trait environment is available.
+
+  The target's bounded gray-to-RGB getter models the observed conversion via
+  normalized Float sRGB decoding and reciprocal-scale encoding. It gives the
+  observed unit endpoint and the 0.18 gray control. The exact conversion rounding
+  over the full range remains unresolved as described in CoreGraphics/CGColor.
 - U34. `dynamic_provider_resolution` distinguishes eager invocation, invocation
   on each resolution and reuse by resolving a provider repeatedly in different
   styles. It records the invocation count and delivered styles before and after
   resolution, returned Quartz components and identity against the supplied colors.
   `fixed_resolution_identity` records identity and components for independently
   initialized RGB and gray colors and a fixed named color in all three styles.
+  The goldens record no calls at initialization and exactly one call per explicit
+  resolution, even on repeated styles. The provider sees each requested style,
+  including unspecified, and return values have the same identity and components
+  as its results. Fixed colors retain identity and components in all three styles.
 - U35. `trait_style_roundtrip` records whether each of the three style cases
   is preserved by the initializer and getter, without relying on raw values.
+  All three golden rows confirm exact style preservation.
+
+The target judge reports 209/221 public probes passing. All eleven new
+compile, trait style, semantic palette and explicit resolution probes pass.
+The twelve earlier failures remain listed in `docs/known-gaps/UIKit/UIColor.md`.
 - The holdout in UIKit/UIColor samples explicit resolution across palette categories
   with a changed style sequence and dynamic provider invocation and identity with
   different returned colors and resolution order. Full coverage resides under
