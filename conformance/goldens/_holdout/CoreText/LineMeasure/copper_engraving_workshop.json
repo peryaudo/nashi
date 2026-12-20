@@ -1,0 +1,134 @@
+{
+  "probe": "CoreText/LineMeasure/copper_engraving_workshop",
+  "records": [
+    {
+      "key": "11.3.1.fit",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "11.3.1.size",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [],
+        "width": 11.3
+      }
+    },
+    {
+      "key": "11.3.2.fit",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "11.3.2.size",
+      "kind": "text",
+      "value": {
+        "height": 23.0,
+        "lines": [],
+        "width": 11.3
+      }
+    },
+    {
+      "key": "11.3.4.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "11.3.4.size",
+      "kind": "text",
+      "value": {
+        "height": 45.0,
+        "lines": [],
+        "width": 11.3
+      }
+    },
+    {
+      "key": "15.75.1.fit",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "15.75.1.size",
+      "kind": "text",
+      "value": {
+        "height": 16.0,
+        "lines": [],
+        "width": 15.75
+      }
+    },
+    {
+      "key": "15.75.2.fit",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "15.75.2.size",
+      "kind": "text",
+      "value": {
+        "height": 32.0,
+        "lines": [],
+        "width": 15.75
+      }
+    },
+    {
+      "key": "15.75.4.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "15.75.4.size",
+      "kind": "text",
+      "value": {
+        "height": 64.0,
+        "lines": [],
+        "width": 15.75
+      }
+    },
+    {
+      "key": "18.2.1.fit",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "18.2.1.size",
+      "kind": "text",
+      "value": {
+        "height": 19.0,
+        "lines": [],
+        "width": 18.2
+      }
+    },
+    {
+      "key": "18.2.2.fit",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "18.2.2.size",
+      "kind": "text",
+      "value": {
+        "height": 37.0,
+        "lines": [],
+        "width": 18.2
+      }
+    },
+    {
+      "key": "18.2.4.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "18.2.4.size",
+      "kind": "text",
+      "value": {
+        "height": 73.0,
+        "lines": [],
+        "width": 18.2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c35f9c8ad3ef7dd15ebc985b244a5179d4f16735761b91eef824e5993af363a"
+}

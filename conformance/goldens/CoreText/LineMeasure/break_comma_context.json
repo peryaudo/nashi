@@ -1,0 +1,76 @@
+{
+  "probe": "CoreText/LineMeasure/break_comma_context",
+  "records": [
+    {
+      "key": "comma.range",
+      "kind": "value",
+      "value": [0, 9]
+    },
+    {
+      "key": "comma.visible",
+      "kind": "value",
+      "value": [0, 9]
+    },
+    {
+      "key": "comma.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 182.0],
+        [0.0, 162.0]
+      ]
+    },
+    {
+      "key": "comma.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "comma.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "comma.glyphs0",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "comma.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "comma.trailing1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "comma.glyphs1",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "comma.lines",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "050ae2185237645b1d1318a8861e0d2f4972acf60f7cc63ba21c87ffff8579c8"
+}

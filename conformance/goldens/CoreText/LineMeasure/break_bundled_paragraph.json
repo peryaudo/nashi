@@ -1,0 +1,2652 @@
+{
+  "probe": "CoreText/LineMeasure/break_bundled_paragraph",
+  "records": [
+    {
+      "key": "BIZUDGothic-Regular.100.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0],
+        [0.0, 842.0],
+        [0.0, 822.0],
+        [0.0, 802.0],
+        [0.0, 782.0],
+        [0.0, 762.0],
+        [0.0, 742.0],
+        [0.0, 722.0],
+        [0.0, 702.0],
+        [0.0, 682.0],
+        [0.0, 662.0],
+        [0.0, 642.0],
+        [0.0, 622.0],
+        [0.0, 602.0],
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0],
+        [0.0, 522.0],
+        [0.0, 502.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs0",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs1",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs2",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs3",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs4",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs5",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing6",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs6",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics7",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing7",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs7",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics8",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing8",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs8",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics9",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing9",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs9",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics10",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing10",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs10",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics11",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing11",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs11",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics12",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing12",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs12",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics13",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing13",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs13",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics14",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing14",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs14",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics15",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing15",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs15",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics16",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing16",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs16",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics17",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing17",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs17",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics18",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing18",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs18",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics19",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing19",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs19",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics20",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing20",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs20",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics21",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing21",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs21",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics22",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing22",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs22",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics23",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing23",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs23",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics24",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.trailing24",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.glyphs24",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 500.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 10],
+            "width": 100.0
+          },
+          {
+            "height": 20.0,
+            "range": [10, 10],
+            "width": 100.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [31, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 7],
+            "width": 70.0
+          },
+          {
+            "height": 20.0,
+            "range": [47, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [53, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 5],
+            "width": 50.0
+          },
+          {
+            "height": 20.0,
+            "range": [66, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [77, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [83, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [91, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [97, 7],
+            "width": 70.0
+          },
+          {
+            "height": 20.0,
+            "range": [104, 5],
+            "width": 50.0
+          },
+          {
+            "height": 20.0,
+            "range": [109, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [117, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [121, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [129, 7],
+            "width": 70.0
+          },
+          {
+            "height": 20.0,
+            "range": [136, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [147, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [156, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [165, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [174, 10],
+            "width": 100.0
+          },
+          {
+            "height": 20.0,
+            "range": [184, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [195, 6],
+            "width": 60.0
+          }
+        ],
+        "width": 110.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0],
+        [0.0, 842.0],
+        [0.0, 822.0],
+        [0.0, 802.0],
+        [0.0, 782.0],
+        [0.0, 762.0],
+        [0.0, 742.0],
+        [0.0, 722.0],
+        [0.0, 702.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs0",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs1",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs2",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs3",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs4",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs5",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing6",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs6",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics7",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing7",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs7",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics8",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing8",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs8",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics9",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing9",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs9",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics10",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing10",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs10",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics11",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing11",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs11",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics12",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing12",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs12",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics13",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing13",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs13",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.metrics14",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.trailing14",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.glyphs14",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Regular.150.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 300.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 15],
+            "width": 150.0
+          },
+          {
+            "height": 20.0,
+            "range": [31, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [47, 14],
+            "width": 140.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [77, 14],
+            "width": 140.0
+          },
+          {
+            "height": 20.0,
+            "range": [91, 13],
+            "width": 130.0
+          },
+          {
+            "height": 20.0,
+            "range": [104, 13],
+            "width": 130.0
+          },
+          {
+            "height": 20.0,
+            "range": [117, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [129, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [141, 15],
+            "width": 150.0
+          },
+          {
+            "height": 20.0,
+            "range": [156, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [168, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [184, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [195, 6],
+            "width": 60.0
+          }
+        ],
+        "width": 160.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0],
+        [0.0, 842.0],
+        [0.0, 822.0],
+        [0.0, 802.0],
+        [0.0, 782.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs0",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs1",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs2",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs3",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs4",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs5",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing6",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs6",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics7",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing7",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs7",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics8",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing8",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs8",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics9",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing9",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs9",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.metrics10",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.trailing10",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.glyphs10",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Regular.200.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 220.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 21],
+            "width": 210.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [77, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [97, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [117, 19],
+            "width": 190.0
+          },
+          {
+            "height": 20.0,
+            "range": [136, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [156, 18],
+            "width": 180.0
+          },
+          {
+            "height": 20.0,
+            "range": [174, 21],
+            "width": 210.0
+          },
+          {
+            "height": 20.0,
+            "range": [195, 6],
+            "width": 60.0
+          }
+        ],
+        "width": 210.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.glyphs0",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.glyphs1",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.glyphs2",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.glyphs3",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.glyphs4",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.glyphs5",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.trailing6",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.glyphs6",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "BIZUDGothic-Regular.300.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 140.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 31],
+            "width": 310.0
+          },
+          {
+            "height": 20.0,
+            "range": [31, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [91, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [121, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [151, 27],
+            "width": 270.0
+          },
+          {
+            "height": 20.0,
+            "range": [178, 23],
+            "width": 230.0
+          }
+        ],
+        "width": 310.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0],
+        [0.0, 842.0],
+        [0.0, 822.0],
+        [0.0, 802.0],
+        [0.0, 782.0],
+        [0.0, 762.0],
+        [0.0, 742.0],
+        [0.0, 722.0],
+        [0.0, 702.0],
+        [0.0, 682.0],
+        [0.0, 662.0],
+        [0.0, 642.0],
+        [0.0, 622.0],
+        [0.0, 602.0],
+        [0.0, 582.0],
+        [0.0, 562.0],
+        [0.0, 542.0],
+        [0.0, 522.0],
+        [0.0, 502.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs0",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs1",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs2",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs3",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs4",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs5",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing6",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs6",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics7",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing7",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs7",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics8",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing8",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs8",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics9",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing9",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs9",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics10",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing10",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs10",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics11",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing11",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs11",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics12",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing12",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs12",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics13",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing13",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs13",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics14",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing14",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs14",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics15",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing15",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs15",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics16",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing16",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs16",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics17",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing17",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs17",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics18",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing18",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs18",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics19",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing19",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs19",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics20",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing20",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs20",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics21",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing21",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs21",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics22",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing22",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs22",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics23",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing23",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs23",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.metrics24",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.trailing24",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.glyphs24",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Bold.100.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 500.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 10],
+            "width": 100.0
+          },
+          {
+            "height": 20.0,
+            "range": [10, 10],
+            "width": 100.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [31, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 7],
+            "width": 70.0
+          },
+          {
+            "height": 20.0,
+            "range": [47, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [53, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 5],
+            "width": 50.0
+          },
+          {
+            "height": 20.0,
+            "range": [66, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [77, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [83, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [91, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [97, 7],
+            "width": 70.0
+          },
+          {
+            "height": 20.0,
+            "range": [104, 5],
+            "width": 50.0
+          },
+          {
+            "height": 20.0,
+            "range": [109, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [117, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [121, 8],
+            "width": 80.0
+          },
+          {
+            "height": 20.0,
+            "range": [129, 7],
+            "width": 70.0
+          },
+          {
+            "height": 20.0,
+            "range": [136, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [147, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [156, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [165, 9],
+            "width": 90.0
+          },
+          {
+            "height": 20.0,
+            "range": [174, 10],
+            "width": 100.0
+          },
+          {
+            "height": 20.0,
+            "range": [184, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [195, 6],
+            "width": 60.0
+          }
+        ],
+        "width": 110.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0],
+        [0.0, 842.0],
+        [0.0, 822.0],
+        [0.0, 802.0],
+        [0.0, 782.0],
+        [0.0, 762.0],
+        [0.0, 742.0],
+        [0.0, 722.0],
+        [0.0, 702.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs0",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs1",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs2",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs3",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs4",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs5",
+      "kind": "value",
+      "value": 14
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing6",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs6",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics7",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing7",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs7",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics8",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing8",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs8",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics9",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing9",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs9",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics10",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing10",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs10",
+      "kind": "value",
+      "value": 15
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics11",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing11",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs11",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics12",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing12",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs12",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics13",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing13",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs13",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.metrics14",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.trailing14",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.glyphs14",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Bold.150.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 300.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [16, 15],
+            "width": 150.0
+          },
+          {
+            "height": 20.0,
+            "range": [31, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [47, 14],
+            "width": 140.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [77, 14],
+            "width": 140.0
+          },
+          {
+            "height": 20.0,
+            "range": [91, 13],
+            "width": 130.0
+          },
+          {
+            "height": 20.0,
+            "range": [104, 13],
+            "width": 130.0
+          },
+          {
+            "height": 20.0,
+            "range": [117, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [129, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [141, 15],
+            "width": 150.0
+          },
+          {
+            "height": 20.0,
+            "range": [156, 12],
+            "width": 120.0
+          },
+          {
+            "height": 20.0,
+            "range": [168, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [184, 11],
+            "width": 110.0
+          },
+          {
+            "height": 20.0,
+            "range": [195, 6],
+            "width": 60.0
+          }
+        ],
+        "width": 160.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0],
+        [0.0, 842.0],
+        [0.0, 822.0],
+        [0.0, 802.0],
+        [0.0, 782.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs0",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs1",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs2",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs3",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs4",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs5",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing6",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs6",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics7",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing7",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs7",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics8",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing8",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs8",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics9",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing9",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs9",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.metrics10",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.trailing10",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.glyphs10",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "BIZUDGothic-Bold.200.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 220.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [20, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [40, 21],
+            "width": 210.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 16],
+            "width": 160.0
+          },
+          {
+            "height": 20.0,
+            "range": [77, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [97, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [117, 19],
+            "width": 190.0
+          },
+          {
+            "height": 20.0,
+            "range": [136, 20],
+            "width": 200.0
+          },
+          {
+            "height": 20.0,
+            "range": [156, 18],
+            "width": 180.0
+          },
+          {
+            "height": 20.0,
+            "range": [174, 21],
+            "width": 210.0
+          },
+          {
+            "height": 20.0,
+            "range": [195, 6],
+            "width": 60.0
+          }
+        ],
+        "width": 210.0
+      }
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.range",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.visible",
+      "kind": "value",
+      "value": [0, 201]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0],
+        [0.0, 902.0],
+        [0.0, 882.0],
+        [0.0, 862.0]
+      ]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.glyphs0",
+      "kind": "value",
+      "value": 31
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.glyphs1",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.trailing2",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.glyphs2",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.trailing3",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.glyphs3",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.metrics4",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.trailing4",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.glyphs4",
+      "kind": "value",
+      "value": 30
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.metrics5",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.trailing5",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.glyphs5",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.metrics6",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.trailing6",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.glyphs6",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "BIZUDGothic-Bold.300.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 140.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 31],
+            "width": 310.0
+          },
+          {
+            "height": 20.0,
+            "range": [31, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [61, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [91, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [121, 30],
+            "width": 300.0
+          },
+          {
+            "height": 20.0,
+            "range": [151, 27],
+            "width": 270.0
+          },
+          {
+            "height": 20.0,
+            "range": [178, 23],
+            "width": 230.0
+          }
+        ],
+        "width": 310.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c78960dc9ba5bbb6d2546d309cb7a1776a90aaf183d890dda85673b10a7d8c7"
+}

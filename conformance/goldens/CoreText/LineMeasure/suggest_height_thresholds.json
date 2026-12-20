@@ -1,0 +1,134 @@
+{
+  "probe": "CoreText/LineMeasure/suggest_height_thresholds",
+  "records": [
+    {
+      "key": "20.4.fit",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "20.4.size",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "20.5.fit",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "20.5.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "21.0.fit",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "21.0.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "40.4.fit",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "40.4.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "40.5.fit",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "40.5.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "41.0.fit",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "41.0.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "60.4.fit",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "60.4.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "60.5.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "60.5.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "61.0.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "61.0.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 30.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6440ffe4381b8a83a2aae634028465ec1a1df4dcd3b8e91cfb0b30e1e91fad14"
+}
