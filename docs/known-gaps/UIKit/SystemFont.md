@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/SystemFont
 
-The Nashi-target judge reports 30/42 PASS and 12 FAIL. The selected
+The Nashi-target judge reports 47/60 PASS and 13 FAIL. The selected
 Liberation Sans faces are resolved at runtime, and shaping uses the
 shared HarfBuzz backend. These measurements exceed the SystemFont width
 allowance. The height records matched. The values below are points as
@@ -21,5 +21,6 @@ printed by the judge.
 | footnote_kerning | 72.744141 | 67.932617 |
 | headline_accent | 78.109790 | 82.186035 |
 | title1_accent | 119.041016 | 129.212891 |
+| weighted_light_accent | 74.183285 | 78.450684 |
 
 These are replacement-face differences under T1–T5 of the spec memo.

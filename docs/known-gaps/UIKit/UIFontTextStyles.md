@@ -42,7 +42,7 @@ The target has no declaration of a type in the signature, so the compile probes 
 ## Known difference of the system font
 
 Widths of system-font text come from Liberation Sans and differ from the oracle. The strings beyond the `SystemFont/` allowance are
-listed with both widths in [SystemFont](SystemFont.md). `subheadline` and the weights light and bold are not measured yet (S25 of the memo).
+listed with both widths in [SystemFont](SystemFont.md), including the measurements of `subheadline` and the weights light and bold (S25 of the memo).
 
 The compile probes `compile_UIFont_TextStyle_metrics` and
 `compile_UIFont_Weight_symbolWeight` wait for `UIFontMetrics` and
@@ -50,7 +50,8 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 
 ## Public judge results
 
-The Nashi-target judge reports 509/517 PASS and 8 FAIL. All optical-size,
+The Nashi-target judge reports 549/557 PASS and 8 FAIL. The independent
+vertical metrics for light, regular and bold at all seven first-app sizes pass. All optical-size,
 custom-weight, font-resize, descriptor metric, trait-conversion and
 named-font behavioral probes pass. The fractional-anchor optical model
 resolves the 60 prior rounding failures.
@@ -66,7 +67,7 @@ goldens and fail.
 
 Each compares the width of one string in the font under test with its width in
 named weights of the same size. The oracle column is what the goldens record.
-The target column follows from the two faces: regular serves the weights below
+The target column is confirmed by the judge: regular serves the weights below
 semibold, bold serves semibold and above.
 
 | Probe | Record | Equal width on the oracle | Equal width on the target |
@@ -79,7 +80,7 @@ semibold, bold serves semibold and above.
 | `descriptor_bold_headline` | `20.0.sameWidth` | neither semibold nor bold | semibold and bold |
 | `descriptor_bold_title1` | `0.0.sameWidth`, `20.0.sameWidth` | bold, not semibold | semibold and bold |
 
-See [SystemFont](SystemFont.md) for the 12 shaped measurements outside
+See [SystemFont](SystemFont.md) for the 13 shaped measurements outside
 the system-font allowance.
 
 ## Beyond the goal, with probes on the branch

@@ -156,7 +156,7 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - T5. By the trial's counts this choice puts 30 of the 42 recorded strings within the allowance: title1 5 of 6, headline 5, callout 6,
   caption1 2, caption2 2, footnote 4, body 6. The trial has no shaping, so the numbers of the target may differ. No correction of the
   widths may be fitted to single strings or goldens (PROMPT.md §2.3.1). A probe that the choice cannot meet goes to the gaps
-  file with its numbers. The target judge records 30/42 PASS and 12 FAIL with shaping; see the SystemFont gaps file.
+  file with its numbers. With the additional S25 measurements, the target judge records 47/60 PASS and 13 FAIL with shaping; see the SystemFont gaps file.
 - T6. The implementation loads the system-installed Liberation Sans regular and bold faces from the distribution font directories.
   The Italic and Bold Italic faces of the same family serve the observed descriptor conversions. It shares the process font registry and HarfBuzz shaper with CoreText through the private backend of ADR-0267. Missing faces trap.
 - T7. `fontName` and `familyName` of a system font are not matched: the target has another font. They trap until an area
@@ -236,24 +236,20 @@ feasible set bounded by the public records; they are not values read
 from Apple font data or a uniquely recovered internal representation.
 An independent calculation reproduces all 1,384 public optical and
 custom-weight records from S16/S22. The Nashi-target judge reports
-509/517 PASS with no optical, resize or descriptor metric failures;
+549/557 PASS with no optical, resize or descriptor metric failures;
 the six remaining width comparisons and two missing-type compile
 probes are listed in the gaps file.
 
-## Unspecified: confirm with a probe
+## Additional first-app oracle observations
 
-Both lie inside the goal. The probes below have been written and await oracle observations.
-
-- S24. Do `pointSize`, `ascender`, `descender` and `lineHeight` of `systemFont(ofSize:weight:)` follow the linear rule of M1 in
-  light and in bold at 28, 16, 15, 13, 12 and 11? The ascent, descent and line height of these two weights are recorded from the
-  weighted factory at 17 only; at other sizes `xHeight` alone is. Recording the four metrics for each pair of weight and size
-  tells a rule without weight from one that changes with it. The `weighted_vertical_*` probes record these four metrics
-  independently for light, regular and bold at all seven distinct first-app sizes.
-- S25. What width and height does one line have in `subheadline`, and in `systemFont(ofSize:weight:)` with light and with bold?
-  `UIKit/SystemFont` holds the six strings of the trial for the other seven styles only. The same strings in `subheadline`, and
-  in light and bold at 17, recorded as `text`, tell which strings the replacement faces bring within the tolerance (T5) and whether
-  the height is the `lineHeight` of M1 there too. The target has no lighter face than regular (T4). The new
-  `subheadline_*`, `weighted_light_*` and `weighted_bold_*` probes record the six strings separately.
+- S24. The `weighted_vertical_*` goldens record `pointSize`, `ascender`, `descender` and `lineHeight` independently for light,
+  regular and bold at 28, 17, 16, 15, 13, 12 and 11 points. All follow M1, with identical vertical metrics across the three
+  weights at each recorded size. The target judge passes all 21 probes.
+- S25. The `UIKit/SystemFont/subheadline_*`, `weighted_light_*` and `weighted_bold_*` goldens record the six trial strings
+  separately at 15 points for subheadline and 17 points for the two explicit weights. The recorded heights equal M1 line height.
+  The target judge passes 17 of these 18 probes. `weighted_light_accent` records width 74.183285 points on the oracle and
+  78.450684 points on the target, exceeding the allowance. The target uses regular for light (T4), and this difference is listed
+  with the other replacement-face differences in the SystemFont gaps file.
 
 ## Not probed
 
@@ -273,13 +269,13 @@ Both lie inside the goal. The probes below have been written and await oracle ob
 
 ## Probe coverage
 
-The public set records S1–S23; the new S24 and S25 probes await goldens. The `vertical_metrics_*` and
+The public set records S1–S25. The `vertical_metrics_*` and
 `bold_vertical_metrics_*` probes isolate the four required metrics for each of the eight first-app styles,
 including availability and the bold trait for the descriptor variant. The `bold_factory_vertical_*` probes
 record the same metrics for the bold system factory at first-app sizes. The existing compile probes cover
 the declarations used here. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
-font. Each of the seven styles of the trial has independent single-line
+font. All eight first-app styles and the explicit light and bold weights at 17 points have independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
 The named-font probes register and check the BIZ faces as described in
 LineMeasure, and restore successful explicit registrations on Darwin.
