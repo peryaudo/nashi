@@ -13,8 +13,22 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = Path('apps/clean-architecture-swiftui')
 RECORD = APP / 'recorded-trees.json'
 DOCUMENT = Path('docs/first-app-trees.md')
-sys.path.insert(0, str(ROOT / 'oracle/OracleHost'))
-from run import strict_json
+
+
+def strict_json(data, what):
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f'{what} states the key {key!r} twice')
+            result[key] = value
+        return result
+
+    def reject_constant(name):
+        raise ValueError(f'{what} holds {name}, which is not JSON')
+
+    return json.loads(data.decode('utf-8'), object_pairs_hook=unique_pairs,
+                      parse_constant=reject_constant)
 
 
 def read_regular(path):
