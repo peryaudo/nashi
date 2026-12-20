@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/TextInput/focus_field_override_queries",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligibilityQueries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "eligibilityDelegateCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acquisitionQueries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "acquisitionDelegateCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatQueries",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "repeatDelegateCalls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stillFocused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refusalQueries",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "refusalDelegateCalls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "focusedAfterRefusal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d368407fc1152ce1898e236162cc7cdf6055e30259d6440009d82e16fb0f4e8"
+}
