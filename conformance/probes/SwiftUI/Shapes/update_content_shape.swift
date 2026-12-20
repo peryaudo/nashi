@@ -133,7 +133,10 @@ private struct Child: View {
     var body: some View {
         journal.counts["child", default: 0] += 1
         return Color.red.frame(width: CGFloat(70 + count), height: 40).measured("child")
-            .onAppear { count += 1 }
+            .onAppear {
+                journal.counts["appear", default: 0] += 1
+                count += journal.counts["appear", default: 0]
+            }
     }
 }
 
