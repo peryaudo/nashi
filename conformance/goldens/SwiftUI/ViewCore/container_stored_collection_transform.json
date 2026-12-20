@@ -1,0 +1,339 @@
+{
+  "probe": "SwiftUI/ViewCore/container_stored_collection_transform",
+  "records": [
+    {
+      "key": "initCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "collection": 1,
+        "reader": 1,
+        "root": 1,
+        "transform": 1
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {
+        "collection": 0,
+        "reader": 16,
+        "root": 0,
+        "transform": 0
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "1": [0.0, 62.0, 402.0, 149.2],
+        "2": [0.0, 219.2, 402.0, 149.2],
+        "collection": [0.0, 376.4, 402.0, 149.2],
+        "reader": [0.0, 533.6, 402.0, 149.2],
+        "transform": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialLateCounts",
+      "kind": "value",
+      "value": {
+        "collection": 1,
+        "reader": 1,
+        "root": 1,
+        "transform": 1
+      }
+    },
+    {
+      "key": "immediate0",
+      "kind": "value",
+      "value": {
+        "collection": 1,
+        "reader": 1,
+        "root": 1,
+        "transform": 1
+      }
+    },
+    {
+      "key": "layout0",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 2,
+        "transform": 2
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 2,
+        "transform": 2
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "collection": 0,
+        "reader": 16,
+        "root": 1,
+        "transform": 0
+      }
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "1": [0.0, 62.0, 402.0, 149.2],
+        "2": [0.0, 219.2, 402.0, 149.2],
+        "collection": [0.0, 376.4, 402.0, 149.2],
+        "reader": [0.0, 533.6, 402.0, 149.2],
+        "transform": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0LateCounts",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 2,
+        "transform": 2
+      }
+    },
+    {
+      "key": "immediate1",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 2,
+        "transform": 2
+      }
+    },
+    {
+      "key": "layout1",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 3,
+        "transform": 2
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 3,
+        "transform": 2
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "collection": 0,
+        "reader": 16,
+        "root": 2,
+        "transform": 0
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "1": [0.0, 62.0, 402.0, 149.2],
+        "2": [0.0, 219.2, 402.0, 149.2],
+        "collection": [0.0, 376.4, 402.0, 149.2],
+        "reader": [0.0, 533.6, 402.0, 149.2],
+        "transform": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1LateCounts",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 3,
+        "transform": 2
+      }
+    },
+    {
+      "key": "immediate2",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 3,
+        "transform": 2
+      }
+    },
+    {
+      "key": "layout2",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 4,
+        "transform": 2
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 4,
+        "transform": 2
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {
+        "collection": 0,
+        "reader": 16,
+        "root": 3,
+        "transform": 0
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "1": [0.0, 62.0, 402.0, 149.2],
+        "2": [0.0, 219.2, 402.0, 149.2],
+        "collection": [0.0, 376.4, 402.0, 149.2],
+        "reader": [0.0, 533.6, 402.0, 149.2],
+        "transform": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step2Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step2LateCounts",
+      "kind": "value",
+      "value": {
+        "collection": 2,
+        "reader": 1,
+        "root": 4,
+        "transform": 2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35715fde7049e80fe4953d98249a32a8b6b8a6b7d0092e5c50fc7c06bda67f3d"
+}
