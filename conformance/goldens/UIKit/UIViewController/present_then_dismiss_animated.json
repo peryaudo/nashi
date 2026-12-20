@@ -2,6 +2,11 @@
   "probe": "UIKit/UIViewController/present_then_dismiss_animated",
   "records": [
     {
+      "key": "completed",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "clear",
       "kind": "value",
       "value": false
@@ -321,5 +326,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "54c46ca44996bdb8c71d46128c37133a95b38d1bcd0b44e5b196dcea89d2bc89"
+  "source_sha256": "2c899e1d63beab9823929ff1323f1d7c70e360c6fac706140467befd5cfb0ba2"
 }

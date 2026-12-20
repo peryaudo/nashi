@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIViewController/additional_right_nan",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, "NaN"]
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [63.0, 2.0, 37.0, "NaN"]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": [63.0, 2.0, 37.0, "NaN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06d6c4f2947849a5c5639f3cd156dd41dcdf053e2b2f6579ebc96fcadae460de"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIViewController/additional_top_negative_infinity",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["-Infinity", 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": ["-Infinity", 2.0, 37.0, 4.0]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": ["-Infinity", 2.0, 37.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9a424850c211fe817d8dde41a89e7350c4e02983973285e0d154ff082202530"
+}

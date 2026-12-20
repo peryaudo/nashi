@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIViewController/additional_right_positive_infinity",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, "+Infinity"]
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [63.0, 2.0, 37.0, "+Infinity"]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": [63.0, 2.0, 37.0, "+Infinity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d81f924709912205a52aaee5e0a864fe6ed21f50612924abd6a73f5c05908d3c"
+}
