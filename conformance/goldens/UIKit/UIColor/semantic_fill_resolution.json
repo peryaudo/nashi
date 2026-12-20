@@ -1,0 +1,368 @@
+{
+  "probe": "UIKit/UIColor/semantic_fill_resolution",
+  "records": [
+    {
+      "key": "systemFill.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemFill.light.rgba",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.2]
+    },
+    {
+      "key": "systemFill.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc999999999999a"]
+    },
+    {
+      "key": "systemFill.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "systemFill.light.components",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.2]
+    },
+    {
+      "key": "systemFill.light.componentBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc999999999999a"]
+    },
+    {
+      "key": "secondarySystemFill.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemFill.light.rgba",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.16]
+    },
+    {
+      "key": "secondarySystemFill.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc47ae147ae147b"]
+    },
+    {
+      "key": "secondarySystemFill.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "secondarySystemFill.light.components",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.16]
+    },
+    {
+      "key": "secondarySystemFill.light.componentBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc47ae147ae147b"]
+    },
+    {
+      "key": "tertiarySystemFill.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemFill.light.rgba",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.12]
+    },
+    {
+      "key": "tertiarySystemFill.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fbeb851eb851eb8"]
+    },
+    {
+      "key": "tertiarySystemFill.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "tertiarySystemFill.light.components",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.12]
+    },
+    {
+      "key": "tertiarySystemFill.light.componentBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fbeb851eb851eb8"]
+    },
+    {
+      "key": "quaternarySystemFill.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quaternarySystemFill.light.rgba",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "quaternarySystemFill.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fdd1d1d1d1d1d1d", "3fdd1d1d1d1d1d1d", "3fe0101010101010", "3fb47ae147ae147b"]
+    },
+    {
+      "key": "quaternarySystemFill.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "quaternarySystemFill.light.components",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "quaternarySystemFill.light.componentBits",
+      "kind": "value",
+      "value": ["3fdd1d1d1d1d1d1d", "3fdd1d1d1d1d1d1d", "3fe0101010101010", "3fb47ae147ae147b"]
+    },
+    {
+      "key": "systemFill.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemFill.dark.rgba",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.36]
+    },
+    {
+      "key": "systemFill.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fd70a3d70a3d70a"]
+    },
+    {
+      "key": "systemFill.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "systemFill.dark.components",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.36]
+    },
+    {
+      "key": "systemFill.dark.componentBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fd70a3d70a3d70a"]
+    },
+    {
+      "key": "secondarySystemFill.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemFill.dark.rgba",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.32]
+    },
+    {
+      "key": "secondarySystemFill.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fd47ae147ae147b"]
+    },
+    {
+      "key": "secondarySystemFill.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "secondarySystemFill.dark.components",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.32]
+    },
+    {
+      "key": "secondarySystemFill.dark.componentBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fd47ae147ae147b"]
+    },
+    {
+      "key": "tertiarySystemFill.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemFill.dark.rgba",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.24]
+    },
+    {
+      "key": "tertiarySystemFill.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fceb851eb851eb8"]
+    },
+    {
+      "key": "tertiarySystemFill.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "tertiarySystemFill.dark.components",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.24]
+    },
+    {
+      "key": "tertiarySystemFill.dark.componentBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fceb851eb851eb8"]
+    },
+    {
+      "key": "quaternarySystemFill.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quaternarySystemFill.dark.rgba",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    },
+    {
+      "key": "quaternarySystemFill.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fc70a3d70a3d70a"]
+    },
+    {
+      "key": "quaternarySystemFill.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "quaternarySystemFill.dark.components",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    },
+    {
+      "key": "quaternarySystemFill.dark.componentBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fc70a3d70a3d70a"]
+    },
+    {
+      "key": "systemFill.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemFill.unspecified.rgba",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.2]
+    },
+    {
+      "key": "systemFill.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc999999999999a"]
+    },
+    {
+      "key": "systemFill.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "systemFill.unspecified.components",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.2]
+    },
+    {
+      "key": "systemFill.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc999999999999a"]
+    },
+    {
+      "key": "secondarySystemFill.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemFill.unspecified.rgba",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.16]
+    },
+    {
+      "key": "secondarySystemFill.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc47ae147ae147b"]
+    },
+    {
+      "key": "secondarySystemFill.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "secondarySystemFill.unspecified.components",
+      "kind": "value",
+      "value": [0.470588, 0.470588, 0.501961, 0.16]
+    },
+    {
+      "key": "secondarySystemFill.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fde1e1e1e1e1e1e", "3fde1e1e1e1e1e1e", "3fe0101010101010", "3fc47ae147ae147b"]
+    },
+    {
+      "key": "tertiarySystemFill.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemFill.unspecified.rgba",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.12]
+    },
+    {
+      "key": "tertiarySystemFill.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fbeb851eb851eb8"]
+    },
+    {
+      "key": "tertiarySystemFill.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "tertiarySystemFill.unspecified.components",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.12]
+    },
+    {
+      "key": "tertiarySystemFill.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fdd9d9d9d9d9d9e", "3fdd9d9d9d9d9d9e", "3fe0101010101010", "3fbeb851eb851eb8"]
+    },
+    {
+      "key": "quaternarySystemFill.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "quaternarySystemFill.unspecified.rgba",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "quaternarySystemFill.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fdd1d1d1d1d1d1d", "3fdd1d1d1d1d1d1d", "3fe0101010101010", "3fb47ae147ae147b"]
+    },
+    {
+      "key": "quaternarySystemFill.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "quaternarySystemFill.unspecified.components",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "quaternarySystemFill.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fdd1d1d1d1d1d1d", "3fdd1d1d1d1d1d1d", "3fe0101010101010", "3fb47ae147ae147b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cdca5a41a4a0d45edc89c4cc0573d59bc5550afc119df433e41e0915f26f2d4"
+}

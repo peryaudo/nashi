@@ -1,0 +1,113 @@
+{
+  "probe": "UIKit/UIColor/alternating_requests",
+  "records": [
+    {
+      "key": "initialCalls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step.0.calls",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.0.components",
+      "kind": "value",
+      "value": [0.1, 0.25, 0.5, 0.65]
+    },
+    {
+      "key": "step.0.identity",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "step.1.calls",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "step.1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.1.components",
+      "kind": "value",
+      "value": [0.1, 0.25, 0.5, 0.65]
+    },
+    {
+      "key": "step.1.identity",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "step.2.calls",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "step.2.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step.2.components",
+      "kind": "value",
+      "value": [0.8, 0.45]
+    },
+    {
+      "key": "step.2.identity",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "step.3.calls",
+      "kind": "value",
+      "value": [0, 0, 1, 2]
+    },
+    {
+      "key": "step.3.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "step.3.components",
+      "kind": "value",
+      "value": [0.3, 0.2]
+    },
+    {
+      "key": "step.3.identity",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "step.4.calls",
+      "kind": "value",
+      "value": [0, 0, 1, 2, 0]
+    },
+    {
+      "key": "step.4.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "step.4.components",
+      "kind": "value",
+      "value": [0.1, 0.25, 0.5, 0.65]
+    },
+    {
+      "key": "step.4.identity",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4408caf5e0bba3c7e0a32e1df94e7dad595e8fa9b7b4408017c3e344efb42daa"
+}

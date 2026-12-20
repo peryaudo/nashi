@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/trait_style_roundtrip",
+  "records": [
+    {
+      "key": "style.0",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "style.1",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "style.2",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d581a2d319212c5c36dea1f181b5f8dbc194ee0493eeb1b288d29ba72b3dcf0c"
+}

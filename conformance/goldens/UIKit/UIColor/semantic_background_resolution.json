@@ -1,0 +1,638 @@
+{
+  "probe": "UIKit/UIColor/semantic_background_resolution",
+  "records": [
+    {
+      "key": "systemBackground.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBackground.light.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "systemBackground.light.rgbaBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "systemBackground.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "systemBackground.light.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "systemBackground.light.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemBackground.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemBackground.light.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "secondarySystemBackground.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemBackground.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "secondarySystemBackground.light.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "secondarySystemBackground.light.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemBackground.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemBackground.light.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tertiarySystemBackground.light.rgbaBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemBackground.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "tertiarySystemBackground.light.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "tertiarySystemBackground.light.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "systemGroupedBackground.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGroupedBackground.light.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "systemGroupedBackground.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "systemGroupedBackground.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "systemGroupedBackground.light.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "systemGroupedBackground.light.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemGroupedBackground.light.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.light.rgbaBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "secondarySystemGroupedBackground.light.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.light.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.light.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.light.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.light.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "groupTableViewBackground.light.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupTableViewBackground.light.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "groupTableViewBackground.light.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "groupTableViewBackground.light.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "groupTableViewBackground.light.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "groupTableViewBackground.light.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "systemBackground.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBackground.dark.rgba",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "systemBackground.dark.rgbaBits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "systemBackground.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "systemBackground.dark.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "systemBackground.dark.componentBits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemBackground.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemBackground.dark.rgba",
+      "kind": "value",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "secondarySystemBackground.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fbc1c1c1c1c1c1c", "3fbc1c1c1c1c1c1c", "3fbe1e1e1e1e1e1e", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemBackground.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "secondarySystemBackground.dark.components",
+      "kind": "value",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "secondarySystemBackground.dark.componentBits",
+      "kind": "value",
+      "value": ["3fbc1c1c1c1c1c1c", "3fbc1c1c1c1c1c1c", "3fbe1e1e1e1e1e1e", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemBackground.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemBackground.dark.rgba",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "tertiarySystemBackground.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fc6161616161616", "3fc6161616161616", "3fc7171717171717", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemBackground.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "tertiarySystemBackground.dark.components",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "tertiarySystemBackground.dark.componentBits",
+      "kind": "value",
+      "value": ["3fc6161616161616", "3fc6161616161616", "3fc7171717171717", "3ff0000000000000"]
+    },
+    {
+      "key": "systemGroupedBackground.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGroupedBackground.dark.rgba",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "systemGroupedBackground.dark.rgbaBits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "systemGroupedBackground.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "systemGroupedBackground.dark.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "systemGroupedBackground.dark.componentBits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemGroupedBackground.dark.rgba",
+      "kind": "value",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fbc1c1c1c1c1c1c", "3fbc1c1c1c1c1c1c", "3fbe1e1e1e1e1e1e", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "secondarySystemGroupedBackground.dark.components",
+      "kind": "value",
+      "value": [0.109804, 0.109804, 0.117647, 1.0]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.dark.componentBits",
+      "kind": "value",
+      "value": ["3fbc1c1c1c1c1c1c", "3fbc1c1c1c1c1c1c", "3fbe1e1e1e1e1e1e", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.dark.rgba",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.dark.rgbaBits",
+      "kind": "value",
+      "value": ["3fc6161616161616", "3fc6161616161616", "3fc7171717171717", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.dark.components",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.dark.componentBits",
+      "kind": "value",
+      "value": ["3fc6161616161616", "3fc6161616161616", "3fc7171717171717", "3ff0000000000000"]
+    },
+    {
+      "key": "groupTableViewBackground.dark.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupTableViewBackground.dark.rgba",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "groupTableViewBackground.dark.rgbaBits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "groupTableViewBackground.dark.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "groupTableViewBackground.dark.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "groupTableViewBackground.dark.componentBits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000"]
+    },
+    {
+      "key": "systemBackground.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemBackground.unspecified.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "systemBackground.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "systemBackground.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "systemBackground.unspecified.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "systemBackground.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemBackground.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemBackground.unspecified.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "secondarySystemBackground.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemBackground.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "secondarySystemBackground.unspecified.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "secondarySystemBackground.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemBackground.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemBackground.unspecified.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "tertiarySystemBackground.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemBackground.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "tertiarySystemBackground.unspecified.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "tertiarySystemBackground.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "systemGroupedBackground.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "systemGroupedBackground.unspecified.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "systemGroupedBackground.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "systemGroupedBackground.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "systemGroupedBackground.unspecified.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "systemGroupedBackground.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondarySystemGroupedBackground.unspecified.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "secondarySystemGroupedBackground.unspecified.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "secondarySystemGroupedBackground.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.unspecified.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.unspecified.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "tertiarySystemGroupedBackground.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "groupTableViewBackground.unspecified.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "groupTableViewBackground.unspecified.rgba",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "groupTableViewBackground.unspecified.rgbaBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    },
+    {
+      "key": "groupTableViewBackground.unspecified.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "groupTableViewBackground.unspecified.components",
+      "kind": "value",
+      "value": [0.94902, 0.94902, 0.968627, 1.0]
+    },
+    {
+      "key": "groupTableViewBackground.unspecified.componentBits",
+      "kind": "value",
+      "value": ["3fee5e5e5e5e5e5e", "3fee5e5e5e5e5e5e", "3feefefefefefeff", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "385de66e31d6748674655889ae176a04be65049418559e606987ad67ec9502fb"
+}

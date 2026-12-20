@@ -1,0 +1,488 @@
+{
+  "probe": "UIKit/UIColor/revisit_after_switching",
+  "records": [
+    {
+      "key": "0.0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0.rgba",
+      "kind": "value",
+      "value": [0.0, 0.854902, 0.764706, 1.0]
+    },
+    {
+      "key": "0.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.0.components",
+      "kind": "value",
+      "value": [0.0, 0.854902, 0.764706, 1.0]
+    },
+    {
+      "key": "0.1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.1.rgba",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "0.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.1.components",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "0.2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.2.rgba",
+      "kind": "value",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "0.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.2.components",
+      "kind": "value",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "0.3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.3.rgba",
+      "kind": "value",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "0.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.3.components",
+      "kind": "value",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "0.4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.4.rgba",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "0.4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.4.components",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "0.5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.5.rgba",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    },
+    {
+      "key": "0.5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.5.components",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    },
+    {
+      "key": "1.0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0.rgba",
+      "kind": "value",
+      "value": [0.0, 0.784314, 0.701961, 1.0]
+    },
+    {
+      "key": "1.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.0.components",
+      "kind": "value",
+      "value": [0.0, 0.784314, 0.701961, 1.0]
+    },
+    {
+      "key": "1.1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.1.rgba",
+      "kind": "value",
+      "value": [0.898039, 0.898039, 0.917647, 1.0]
+    },
+    {
+      "key": "1.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.1.components",
+      "kind": "value",
+      "value": [0.898039, 0.898039, 0.917647, 1.0]
+    },
+    {
+      "key": "1.2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.2.rgba",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "1.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.2.components",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "1.3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.3.rgba",
+      "kind": "value",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "1.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.3.components",
+      "kind": "value",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "1.4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.4.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "1.4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "1.4.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "1.5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.5.rgba",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "1.5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.5.components",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "2.0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.0.rgba",
+      "kind": "value",
+      "value": [0.0, 0.784314, 0.701961, 1.0]
+    },
+    {
+      "key": "2.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "2.0.components",
+      "kind": "value",
+      "value": [0.0, 0.784314, 0.701961, 1.0]
+    },
+    {
+      "key": "2.1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.1.rgba",
+      "kind": "value",
+      "value": [0.898039, 0.898039, 0.917647, 1.0]
+    },
+    {
+      "key": "2.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.1.components",
+      "kind": "value",
+      "value": [0.898039, 0.898039, 0.917647, 1.0]
+    },
+    {
+      "key": "2.2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.2.rgba",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "2.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "2.2.components",
+      "kind": "value",
+      "value": [0.235294, 0.235294, 0.262745, 0.6]
+    },
+    {
+      "key": "2.3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.3.rgba",
+      "kind": "value",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "2.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.3.components",
+      "kind": "value",
+      "value": [0.776471, 0.776471, 0.784314, 1.0]
+    },
+    {
+      "key": "2.4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.4.rgba",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0]
+    },
+    {
+      "key": "2.4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "2.4.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "2.5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.5.rgba",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "2.5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.5.components",
+      "kind": "value",
+      "value": [0.454902, 0.454902, 0.501961, 0.08]
+    },
+    {
+      "key": "3.0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.0.rgba",
+      "kind": "value",
+      "value": [0.0, 0.854902, 0.764706, 1.0]
+    },
+    {
+      "key": "3.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "3.0.components",
+      "kind": "value",
+      "value": [0.0, 0.854902, 0.764706, 1.0]
+    },
+    {
+      "key": "3.1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.1.rgba",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "3.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.1.components",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "3.2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.2.rgba",
+      "kind": "value",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "3.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "3.2.components",
+      "kind": "value",
+      "value": [0.921569, 0.921569, 0.960784, 0.6]
+    },
+    {
+      "key": "3.3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.3.rgba",
+      "kind": "value",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "3.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.3.components",
+      "kind": "value",
+      "value": [0.219608, 0.219608, 0.227451, 1.0]
+    },
+    {
+      "key": "3.4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.4.rgba",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "3.4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.4.components",
+      "kind": "value",
+      "value": [0.172549, 0.172549, 0.180392, 1.0]
+    },
+    {
+      "key": "3.5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.5.rgba",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    },
+    {
+      "key": "3.5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.5.components",
+      "kind": "value",
+      "value": [0.462745, 0.462745, 0.501961, 0.18]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "471149f161429f53e4804ea4cd7aa25c891db72515b643515515144f09e15d0b"
+}

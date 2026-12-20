@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UITraitCollection_init_userInterfaceStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a070b37a074a6f3b2cccc764824ebfb2d9f8021a8bc9b3e7772bce8e51054b3b"
+}

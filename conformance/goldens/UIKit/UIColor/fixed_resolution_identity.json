@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UIColor/fixed_resolution_identity",
+  "records": [
+    {
+      "key": "0.0.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0.components",
+      "kind": "value",
+      "value": [0.15, 0.45, 0.75, 0.55]
+    },
+    {
+      "key": "0.1.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.1.components",
+      "kind": "value",
+      "value": [0.15, 0.45, 0.75, 0.55]
+    },
+    {
+      "key": "0.2.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.2.components",
+      "kind": "value",
+      "value": [0.15, 0.45, 0.75, 0.55]
+    },
+    {
+      "key": "1.0.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0.components",
+      "kind": "value",
+      "value": [0.25, 0.6]
+    },
+    {
+      "key": "1.1.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.1.components",
+      "kind": "value",
+      "value": [0.25, 0.6]
+    },
+    {
+      "key": "1.2.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.2.components",
+      "kind": "value",
+      "value": [0.25, 0.6]
+    },
+    {
+      "key": "2.0.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.0.components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "2.1.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.1.components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "2.2.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.2.components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05980e96883cf53b9952a752897a6e49fa48095c4dcfeb8f10ee268445bceee9"
+}
