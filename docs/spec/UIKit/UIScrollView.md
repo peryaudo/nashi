@@ -522,11 +522,14 @@ remain separate.
   track end. The model distinguishes a requested offset beyond the
   boundary from one already at it during layout.
 
-## Not probed
+## Requested offset and indicator relayout probes awaiting oracle answers
 
-- The matched geometry comparison of an exact end offset and an
-  out-of-range offset followed by two successive layouts remains open.
-  Use a full-screen scroll view under never adjustment, content size
-  600 by 900, and vertical offsets 26 and 35. Record both indicator
-  frames and the bounds origin after each layout. The present model
-  uses the requested offset during layout to decide trailing clearance.
+- S23: `snapshot_indicator_never_relayout_exact_end` and
+  `snapshot_indicator_never_relayout_beyond_end` each construct a fresh
+  full-screen scroll view under never adjustment, with content size
+  600 by 900. They assign offsets (20, 26) and (20, 35) respectively,
+  record the requested offset, and record the complete hierarchy and
+  bounds origin after each of two successive layouts. The second layout
+  is requested without assigning another offset. These matched cases
+  distinguish trailing clearance determined by the original request
+  from clearance determined by the clamped bounds origin on relayout.
