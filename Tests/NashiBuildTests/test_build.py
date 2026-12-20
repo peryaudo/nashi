@@ -110,6 +110,24 @@ class BuildTests(unittest.TestCase):
             self.assertEqual({path.name for path in (scratch / ".nashi/sessions").iterdir()},
                              {session, app_session, "latest"})
 
+    def test_coretext_liberation_sans_measurement(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-coretext-") as scratch:
+            executable = Path(scratch) / "measure"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 *flags["swiftc_flags"], str(HERE / "CoreTextMeasure.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            result = subprocess.run(
+                [executable, REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf",
+                 REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"],
+                capture_output=True, text=True, timeout=10)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, "")
+            self.assertEqual(result.stderr, "")
+
     def test_session_requests(self):
         with tempfile.TemporaryDirectory(prefix="nashi-requests-") as scratch:
             scratch = Path(scratch) / ("nested-" + "x" * 100)

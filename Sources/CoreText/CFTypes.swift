@@ -7,6 +7,7 @@ public typealias CFArray = NSArray
 public typealias CFAttributedString = NSAttributedString
 public typealias CFURL = NSURL
 
+@frozen
 public struct CFRange: Sendable, BitwiseCopyable {
     public var location: CFIndex
     public var length: CFIndex

@@ -25,7 +25,7 @@ public class CTFramesetter: Hashable {
         let chars = Array(substring.string)
         let ascent = CTFontGetAscent(font).rounded()
         let descent = CTFontGetDescent(font)
-        let step = (CTFontGetAscent(font) + descent + CTFontGetLeading(font)).rounded()
+        let step = ascent + descent.rounded() + CTFontGetLeading(font).rounded()
         var lines: [CTLine] = []
         var origins: [CGPoint] = []
         var start = 0
@@ -77,8 +77,8 @@ public func CTFramesetterSuggestFrameSizeWithConstraints(
     fitRange?.pointee = frame.visible
     guard let first = frame.lines.first, let last = frame.lines.last else { return .zero }
     let width = frame.lines.map { $0.width - $0.trailing }.max() ?? 0
-    let step = (first.ascent + first.descent + first.leading).rounded()
-    return CGSize(width: width.rounded(.up),
+    let step = first.ascent.rounded() + first.descent.rounded() + first.leading.rounded()
+    return CGSize(width: width,
         height: (first.ascent.rounded() + CGFloat(frame.lines.count - 1) * step + last.descent).rounded(.up))
 }
 

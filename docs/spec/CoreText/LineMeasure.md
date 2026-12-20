@@ -261,7 +261,7 @@ Left open by the first goldens, all with BIZ UDGothic
 - U44. A height for the suggested size near the thresholds: "aaa bbb ccc" at 30 wide, size 20, heights 20.4, 20.5, 21, 40.4, 40.5, 41,
   60.4, 60.5 and 61. The fit range grows at the unrounded extent (20.40234375 and so on) or at the rounded one. The same for a frame.
 
-## Additional probes awaiting oracle answers
+## Additional public probes
 
 The existing declaration compile probes cover the area API. The new behavior probes use only the pinned
 BIZ UDGothic files and check the returned PostScript name before measuring.
@@ -329,7 +329,7 @@ Line breaks
 - U20, U21. `break_long_words`, `break_below_glyph_width`: a word wider than the width starts on a new line and is
   broken between characters after the last that fits. At least one character goes on each line, also if it is too wide.
 - U22. `break_punctuation`: a break after a hyphen-minus and after a slash, which stay on the line before. No break after the
-  comma in "aa,bb" at 40. The soft hyphen and the zero width space are 0 wide. Whether they, or a no-break space, can end a line is open: U41.
+  comma in "aa,bb" at 40. The soft hyphen and the zero width space are 0 wide. See U41 below for their break opportunities.
 - U23. `break_forced`: line feed, carriage return, the pair as one, U+2028 and U+2029 end a line and belong to it. An empty line has the
   range of its line feed, width 0 and the step of the others. No further line follows a line feed at the end.
 - U26. `break_exact_widths`: the width of a line in a frame includes its trailing white space (80 for "aaa bbb "); the trailing
@@ -339,10 +339,10 @@ The suggested size
 - U27. `suggest_widths`: the widest line without its trailing white space; not the constraint. "ab   " without a limit: 20.
 - U28. `suggest_widths`, `suggest_line_heights_fractional`: 21, 41, 61 and 121 for 1, 2, 3 and 6 lines at 20; 13, 26, 39 and 130 for 1, 2, 3 and 10
   at 13. This fits: first baseline at the rounded ascent, one step per further line, the descent added unrounded, the whole
-  rounded up (18 + 2.40 gives 21; 11 + 1.56 gives 13). How the step is made is open: U40.
+  rounded up (18 + 2.40 gives 21; 11 + 1.56 gives 13). U40 below distinguishes the rounded parts.
 - U29. `suggest_height_limit`, 30 wide: no limit at height 0 (all 11 characters, 61). Nothing fits at 10 and 20, with the fit range
   (0, 0) and size 0 by 0; one line at 39.5 and 40; two at 59 and 60. So a line counts only if all of it fits, by the
-  extent of U28, where three lines need more than 60. The exact threshold is open: U44.
+  extent of U28, where three lines need more than 60. U44 below narrows the threshold.
 - U30, U31. `suggest_ranges`, `suggest_empty`: the fit range starts at the location asked for, and length 0 runs to the end of the text; (0, 11)
   answers as (0, 0). The empty string and the range (11, 0) give size 0 by 0 and a fit range of length 0 at the location.
 - U32. `suggested_frame_fit`: a frame of the suggested size shows all of the text, for the strings of U18 and U23.
@@ -354,6 +354,18 @@ Frames
 - U36. `frame_height_limits`: the same number of lines as U29 at each height, but none at height 0, where a frame has no room.
 - U37, U38. `frame_requested_ranges`, `frame_empty`: a length of 0 reads back as the length to the end of the text, (4, 0) as (4, 7). The
   ranges of the lines count from the start of the whole string.
+
+Additional observations
+- U40. `frame_fractional_baselines` and `suggest_fractional_baselines`: the step is 15, 12 and 17 for sizes 14.4, 12.25 and 17.1,
+  respectively, consistent with rounding ascent and descent separately and adding them. Suggested heights are 15/30/45, 13/25/37 and
+  18/35/52 for one, two and three lines. Suggested width retains fractional advances (14.4, 12.25 and 17.1).
+- U41. `break_special_spaces`: at width 50 the soft hyphen and zero width space end the first line at range (0, 4), width 30,
+  with three glyphs. The no-break space gives a forced break at range (0, 5), width 50, with five glyphs.
+- U42. `break_comma_context`: first line (0, 4), width 40, so the available space before the comma-containing word is used.
+- U43. `break_bundled_paragraph`: both faces give identical ranges consistent with filling each line greedily at the four widths.
+- U44. `suggest_height_thresholds` and `frame_height_thresholds`: no further line fits at 20.4/40.4/60.4, and one further line fits at
+  20.5/40.5/60.5, consistent with using the unrounded extent for fit and rounding up the returned suggested height.
+- `line_bold_fractional`: the bold face retains fractional advances and the font metrics for each of the measured single-style strings.
 
 Not answered: U10, U11, U12, U25 and the Liberation parts of U1, U28 and U33, for want of the font.
 
@@ -368,13 +380,10 @@ they do not show that Core Text does the same, and no text may call it matching.
 - A3. "fi" and "office" have as many glyphs as characters (U12), as the font has no `liga`.
 - A4. Lines break by the rules of U18 to U20, with the width of the kerned text.
 
-How a leading other than 0 enters the line height and the suggested height is not assumed here: a test may check that a frame of the suggested
-size shows all of the text, and no fixed height. The font has to be found by explicit registration of its file (D5).
+How a leading other than 0 enters the line height and the suggested height is unobserved. The target currently adds rounded leading to the rounded ascent and descent for the baseline step. The target test checks that a frame of its suggested size shows all of the text, with no fixed expected height. The font has to be found by explicit registration of its file (D5).
 
 ## Remaining observation needs
 
 - `harness/oracle-more-test-fonts` brings the Liberation files into the oracle's app as unregistered resources, so that the probes named in the
   gaps file can be recorded afresh. It also lets a successful first registration be seen (U4).
-- `scope_values` did not build on the target: the compiler stopped in SIL generation over `CTFontManagerScope` and its
-  `BitwiseCopyable` conformance. The golden stands; the target's declaration has to change, keeping the entries of the API list.
 - Matrices other than the identity, and nonfinite or negative sizes and dimensions, are not observed.

@@ -4,6 +4,7 @@ import CoreGraphics
 import Foundation
 internal import NashiRuntime
 
+@frozen
 public struct CTFontManagerScope: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
     public static let none = CTFontManagerScope(rawValue: 0)!
     public static let process = CTFontManagerScope(rawValue: 1)!
