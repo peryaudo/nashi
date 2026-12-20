@@ -1045,3 +1045,20 @@ NSCocoaErrorDomain 134111. The original codes, labels, parent identifiers,
 children, memberships and observers remain saved, with each reference to its
 original parent. A required inverse takes precedence over the unpaired
 reference error when both refer to a collision loser.
+
+## References made after a successful unique replacement
+
+The `unique_saved_duplicate_*` cases extend U8 with a separate save for each
+step. They save an original target, insert and save its unique duplicate, then
+construct and insert a new owner referring to the retained duplicate instance.
+Four model shapes distinguish a required and an optional to-one property,
+each with and without an explicit to-many inverse. Each records the schema
+inverse, the attachment and identifier equality after replacement, the outcome
+of the later owner save (including error domain and code), and committed target
+labels, identifiers and owner codes in a fresh context.
+
+Separate held-reference and stored-reference cases compare the reference with
+both target identifiers and the corresponding context's objects. For the
+paired shapes, separate held and stored membership cases record counts and
+owner identity. The save cases do not read the potentially invalid relationship.
+Oracle answers for these cases are pending.
