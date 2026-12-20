@@ -394,11 +394,9 @@ Additional observations
   fractions at 30 and 40 break after three and four characters. These distinguish forced character breaks from break
   opportunities at the internal hyphen-minus and slash. `break_dash_variants`: U+2010, U+2013 and U+2014 end the
   first line at length four at both widths. `break_nonbreaking_variants`: U+2011 gives first line lengths four and five
-  at widths 50 and 60, consistent with forced breaks. In the earlier version of that probe U+202F produced different line metrics (ascent 18.564453, descent
-  4.716797, versus BIZ 17.597656 and 2.402344) and width 12.041016 for the trailing character. The BIZ regular file's
-  character map lacks U+202F, so these measurements require font fallback beyond this area's scope. They cannot establish
-  a BIZ-only typographic measurement for the narrow no-break space. The revised input with U+00A0 between digits awaits
-  a fresh oracle answer.
+  at widths 50 and 60, consistent with forced breaks. The revised numeric input with U+00A0 gives first line lengths
+  five and six, with widths 50 and 60 respectively. All lines retain the BIZ metrics. There is no break opportunity
+  at the nonbreaking space; the line breaks within the following digits when the expression is too wide.
 - U46. `suggest_zero_width`: zero width and the largest finite width give identical fit ranges and sizes at each tested
   height; zero width means unlimited width for suggested-size measurement.
 
@@ -433,8 +431,8 @@ reach `nashiUnimplemented`, as does a non-nil frame attributes argument to sugge
 ## Target verification
 
 After the BIZ lookup repair and oracle refresh, `make conform FILTER=CoreText/LineMeasure` reported 133/133 PASS.
-After the review changes and five additional probes, it reported 137/138 PASS; the earlier `break_nonbreaking_variants`
-failed on U+202F, which requires font fallback. The revised U+00A0 input awaits an oracle refresh and a new target judge run. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
+After the review changes, five additional probes and the refreshed U+00A0 case of `break_nonbreaking_variants`,
+it reported 138/138 PASS. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
 `test_coretext_liberation_sans_measurement`, passed with explicit registration of the Liberation Sans regular face,
 including the P-space fitting-width regression and the unsupported layout diagnostics. The unchanged proportional-font public probes
 still record unavailability, so their passing results do not verify proportional measurement against the oracle.
