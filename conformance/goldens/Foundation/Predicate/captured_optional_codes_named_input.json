@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Predicate/captured_optional_codes_named_input",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matching",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nonmatching",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ba73bbac2436c8bd13c7c76005ff64149fa17b6c1bbdd7ba166eb276136b668"
+}
