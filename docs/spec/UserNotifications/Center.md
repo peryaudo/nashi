@@ -78,7 +78,7 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   `false`, with `true` or with an error would be an arbitrary value (PROMPT.md §2.3.2), since D6 puts the answer after the person's.
 - Answers given through `nashi` (§8 L6) are not part of this item. So a request with `provisional`, which D7 answers without a
   person, traps. An empty request returns false without an error and leaves authorization undetermined (Q7).
-- All other option sets have unspecified outcomes and are outside this fake until observed. The known gaps file lists them.
+- All other option sets have unspecified outcomes and trap through `nashiUnimplemented` until observed. The known gaps file lists them.
 
 ## Oracle answers
 
@@ -98,8 +98,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   the fresh state and answered within the bounded wait with false and no error. Settings also answered,
   and authorization remained `notDetermined`. Thus the empty request is answered independently of a person's
   authorization decision, unlike the nonempty request in Q6. D6 does not describe this empty-options outcome.
-  Q7 also asks whether the empty-options completion runs before the call returns and whether it runs on the main thread,
-  with the caller on the main thread. The new timing probe distinguishes both possibilities for each observation.
+  `zz_request_z_empty_timing` records that the empty-options completion answered after the call returned and off
+  the main thread, with the caller on the main thread.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation

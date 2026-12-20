@@ -59,14 +59,14 @@ public class UNUserNotificationCenter: NSObject {
     }
 
     public func requestAuthorization(options: UNAuthorizationOptions = [], completionHandler: @escaping @Sendable (Bool, (any Error)?) -> Void) {
-        if options.contains(.provisional) {
-            nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:completionHandler:)")
-        }
         if options.isEmpty {
             Self.responseQueue.async {
                 completionHandler(false, nil)
             }
             return
+        }
+        guard options == [.alert, .sound] else {
+            nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:completionHandler:)")
         }
         lock.lock()
         pendingAuthorization.append(completionHandler)
