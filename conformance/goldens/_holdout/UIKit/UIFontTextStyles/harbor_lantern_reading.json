@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/harbor_lantern_reading",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [11.0, 10.473633, -2.65332, 13.126953]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "016ac4103c341e02bd79ffc20c9f331f8ba58eb224f40d846695fd7d269a2584"
+}

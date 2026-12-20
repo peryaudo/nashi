@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/evening_window_measure",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.0, 14.282227, -3.618164, 17.900391]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e58fa77c63defa47e4650786bb7b80709cb24bbec8a14b80874d7253a7b80eb6"
+}

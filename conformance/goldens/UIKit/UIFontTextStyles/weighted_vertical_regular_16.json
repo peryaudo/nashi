@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weighted_vertical_regular_16",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [16.0, 15.234375, -3.859375, 19.09375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68213378cde568dc217cff8972e590c508feeaacaf2830fdc36a54cfea3b03bc"
+}

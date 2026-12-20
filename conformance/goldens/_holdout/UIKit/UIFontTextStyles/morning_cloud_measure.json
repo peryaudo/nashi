@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/morning_cloud_measure",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fad11da667abfcc30238f08efb6d17179cff14e489f773f9e84a4824cee7ba94"
+}

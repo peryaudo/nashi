@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/vertical_metrics_callout",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [16.0, 15.234375, -3.859375, 19.09375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22a2f46f06f839a8563ca200a1b9e03939c02636ecf8264466f3a8be8d02435b"
+}

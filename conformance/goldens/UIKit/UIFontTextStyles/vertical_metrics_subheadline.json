@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/vertical_metrics_subheadline",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.0, 14.282227, -3.618164, 17.900391]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa12c04fe31901cbd188fd05f97c36c6a10336540420e6b5ae1e05e195324ad6"
+}

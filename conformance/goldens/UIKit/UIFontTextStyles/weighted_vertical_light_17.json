@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weighted_vertical_light_17",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c364b05553ffc1c017d1e25c8fbfa66f74b487834d2ff6e5d8be3fddf3c87418"
+}

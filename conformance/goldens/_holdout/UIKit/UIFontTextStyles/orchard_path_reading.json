@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/orchard_path_reading",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f95ae03a6a4a09223948111b4baeb3f442f4cf3f00d9b7aa9a98b09454250e87"
+}

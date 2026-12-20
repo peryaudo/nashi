@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_vertical_metrics_title1",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [28.0, 26.660156, -6.753906, 33.414063]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d04ab7c32944926d92c3382ed28194ad06ca55e243826a15e2e36bbfcf6e04e8"
+}

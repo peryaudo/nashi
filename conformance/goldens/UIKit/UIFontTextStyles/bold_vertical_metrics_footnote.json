@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_vertical_metrics_footnote",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faa9fe6bb2f08eee6f5781f2ff9d44c968dc5a712c583d9fab7d14f56b3c70d3"
+}

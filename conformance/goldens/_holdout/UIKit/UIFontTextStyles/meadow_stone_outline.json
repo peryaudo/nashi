@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/meadow_stone_outline",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.0, 14.282227, -3.618164, 17.900391]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cd4c9c526da26eb5b0ddd0b8c5ce0e601bbb612f17f3a65d3d4c0ab5534ba9a"
+}

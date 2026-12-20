@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weighted_vertical_bold_11",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [11.0, 10.473633, -2.65332, 13.126953]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08fc93001422f7b76e355e1871d0a451f7eec1722c69a917a15978027277a5d7"
+}

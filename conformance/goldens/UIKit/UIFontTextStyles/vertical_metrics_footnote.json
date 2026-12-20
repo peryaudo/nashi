@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/vertical_metrics_footnote",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5e5715f2f8521425441261a54974778297fdc35c7b8ef98906c17d8aca94d91"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/copper_leaf_outline",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49dc8e2ebfd11286844c8179de4a53599833ae6a3acbe859377bc390fca205f"
+}

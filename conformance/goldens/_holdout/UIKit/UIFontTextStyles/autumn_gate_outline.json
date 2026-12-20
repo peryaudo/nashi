@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/autumn_gate_outline",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [16.0, 15.234375, -3.859375, 19.09375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae2bcb70fbbc49975d672d75e062030d7c387dfa2bda0e17cd0298a1b1ca6876"
+}
