@@ -30,6 +30,7 @@ Read 2026-12-19, one page at a time, in their JSON form under `https://developer
 | [clips] | U/uiview/clipstobounds |
 | [safe] | U/uiview/safeareainsets |
 | [bounds] | U/uiview/bounds |
+| [inherited] | U/uiview/init(frame:), /init(coder:), /isopaque, /layoutsubviews() |
 | [insets] | U/uiedgeinsets, with its members |
 | [insetsEqual] | U/uiedgeinsetsequaltoedgeinsets(_:_:) |
 | [equal] | https://developer.apple.com/documentation/swift/equatable/==(_:_:) |
@@ -66,7 +67,12 @@ its entry.
 ## Declarations
 
 - The class is isolated to the main actor [SV]. It has no page for an initializer: `init(frame:)`, `init()` and
-  `init(coder:)` are those of `UIView`, inherited.
+  `init(coder:)` are documented for `UIView` only.
+- Nashi's class overrides four members of `UIView`: `init(frame:)`, `init(coder:)`, `isOpaque` and `layoutSubviews()`. Each
+  has an entry of its own under `UIScrollView` and this area, with the declaration, the availability and the URL of the
+  inherited member's page [inherited]. The page of `UIScrollView` does not list them, so the entries say what
+  the subclass offers to a caller, not that Apple's class overrides the member. Any public override added later needs such an
+  entry. `init()` is not declared again and has none.
 - `delegate` is weak on its page. The Swift declaration computes the property and does not write `weak`; the
   implementation must not retain the delegate.
 - The pages give the enumerations an initializer from `Int` and no numbers. The raw values are data of their own: record
@@ -119,6 +125,17 @@ Others that touch the goal
   asks for the top left corner.
 - D18. `delegate` is not retained [delegate]. `scrollViewDidScroll(_:)` is described for a scroll by the user [didScroll];
   the page does not say whether a programmatic change calls it.
+
+Inherited members
+
+- D24. `init(frame:)` is the initializer for a view made in code; a view that comes from a nib goes through `init(coder:)`,
+  which takes its attributes from the archive [inherited]. `init(coder:)` traps on the target (the gaps file names it).
+- D25. `isOpaque` is true by default and only a hint for drawing; the page tells to set it to false for a view that is not
+  fully opaque, and says that it has no effect in the view classes of the system [inherited]. What a scroll view gives back
+  after an assignment is not said; see S28.
+- D26. `layoutSubviews()` is for subclasses to override and for the system to call; an app asks for it with
+  `setNeedsLayout()` or `layoutIfNeeded()` [inherited]. What a scroll view does in it is known only from the oracle
+  answers to S20 and S23.
 
 ### Edge insets
 
@@ -242,6 +259,13 @@ Edge insets
   - empty individual fields, numeric prefixes followed by letters, leading text before the opening brace, and exponent
     overflow: distinguish rejection of the whole string from field-wise conversion and record the resulting field bits.
 
+Opacity
+
+- S28. `isOpaque` and the layer's `isOpaque`, read together on a detached scroll view: on a new one; after `isOpaque` is set
+  to false and then to true; after `backgroundColor` is set to an opaque color, to one with alpha 0.5 and to nil, each
+  with `isOpaque` left alone and after it was set to false. The answers to tell apart: the assignment is kept in both,
+  in the view only, or ignored; and the background color changes neither, the layer's value only, or both.
+
 Structural snapshots
 
 - S23. Each by `r.snapshot`: a scroll view with two subviews at offset (0, 0); the same at (20, 35); with
@@ -276,6 +300,13 @@ bounds and coordinate conversion, out-of-range and fractional values, inset effe
 programmatic movement, hierarchy snapshots, rectangle insetting, numeric formatting and text parsing with alternate inputs.
 Public goldens have been collected for S1–S27.
 Animated end-state probes bound run-loop driving to less than one second as required by R19.
+
+### Not probed
+
+- S28: `defaults_init` and `defaults_frame` record `isOpaque` as true on a new view. No golden records the layer's value or any
+  of the assignments; the inputs listed in S28 settle them.
+- The compile probes `compile_UIScrollView_init_frame`, `compile_UIScrollView_init_coder`, `compile_UIScrollView_isOpaque` and
+  `compile_UIScrollView_layoutSubviews`, named by the entries of the four overrides, are still to be written and recorded.
 
 ## Ended the process
 

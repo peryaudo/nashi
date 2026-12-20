@@ -2,13 +2,15 @@
 # Known gaps: UIKit/UIScrollView
 
 What the area leaves out. The memo is `docs/spec/UIKit/UIScrollView.md`. `api-docs/UIKit.json` holds every member the page of
-`UIScrollView` (https://developer.apple.com/documentation/uikit/uiscrollview) lists, read on 2026-12-19.
+`UIScrollView` (https://developer.apple.com/documentation/uikit/uiscrollview) lists, read on 2026-12-19,
+and the four members of `UIView` that Nashi's class overrides.
 
 ## Declared, not implemented
 
 Outside the goal of the area; each traps through `nashiUnimplemented`. The memo does not specify their behavior beyond what it
 cites.
 
+- Archiving: `init(coder:)`, as for `UIView`. The compile probe shows its declaration only.
 - Dragging: `isScrollEnabled`, `isDirectionalLockEnabled`, `isPagingEnabled`, `scrollsToTop`, `isTracking`, `isDragging`,
   `bouncesHorizontally`, `bouncesVertically`,
   `transfersHorizontalScrollingToParent`, `transfersVerticalScrollingToParent`, `touchesShouldBegin(_:with:in:)`,

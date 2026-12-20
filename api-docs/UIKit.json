@@ -19521,6 +19521,56 @@
       "url": "https://developer.apple.com/documentation/foundation/nscoder/uiedgeinsets(for:)",
       "area": "UIKit/UIScrollView",
       "compileProbe": "UIKit/UIScrollView/compile_NSCoder_uiEdgeInsets_for"
+    },
+    {
+      "name": "UIScrollView.init(frame:)",
+      "kind": "init",
+      "declaration": "init(frame: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(frame:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_init_frame"
+    },
+    {
+      "name": "UIScrollView.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(coder:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_init_coder"
+    },
+    {
+      "name": "UIScrollView.isOpaque",
+      "kind": "property",
+      "declaration": "var isOpaque: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/isopaque",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isOpaque"
+    },
+    {
+      "name": "UIScrollView.layoutSubviews()",
+      "kind": "method",
+      "declaration": "func layoutSubviews()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_layoutSubviews"
     }
   ]
 }
