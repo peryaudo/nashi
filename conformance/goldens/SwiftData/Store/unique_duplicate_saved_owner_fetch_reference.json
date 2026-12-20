@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_saved_owner_fetch_reference",
+  "records": [
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedReference",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedTargetID",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "heldReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldTargetID",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b194ce4ec9871bcfc599a90f1e7bc51ccc1aa8dceb7103514eca2635d0bc205"
+}

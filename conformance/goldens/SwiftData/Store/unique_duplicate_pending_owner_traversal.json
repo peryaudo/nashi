@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_owner_traversal",
+  "records": [
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "heldGroup",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53b476d46f24a4e68b398102ce8e67304129e62f73e4a56492cb06d29ccaf95b"
+}

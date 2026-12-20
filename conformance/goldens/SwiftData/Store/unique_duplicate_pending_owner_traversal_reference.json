@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_owner_traversal_reference",
+  "records": [
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "heldGroup",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedOwner",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedReference",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedTargetID",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldTargetID",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbddfd11d40e1b46e30990e7557aa743646befd52548ec9352379055177a5790"
+}

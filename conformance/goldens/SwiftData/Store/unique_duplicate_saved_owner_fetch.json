@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_saved_owner_fetch",
+  "records": [
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "095741a7fdebb0a2f4a0a141951f937e70965b70e74641c92d3f9ee3f4a0d3e1"
+}
