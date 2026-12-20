@@ -357,9 +357,17 @@ private final class Collector: SyntaxVisitor {
     /// A written type annotation can also be an opaque result type.
     private func annotationRoot(_ type: TypeSyntax) -> String? {
         if let opaque = type.as(SomeOrAnyTypeSyntax.self) { return annotationRoot(opaque.constraint) }
-        if type.is(ArrayTypeSyntax.self) { return "Array<>" }
+        if let array = type.as(ArrayTypeSyntax.self) {
+            return "Array<" + (typePath(array.element) ?? "") + ">"
+        }
         if type.is(DictionaryTypeSyntax.self) { return "Dictionary<>" }
         guard let path = typePath(type) else { return nil }
+        if let simple = type.as(IdentifierTypeSyntax.self), ["Array", "Set"].contains(path),
+           let arguments = simple.genericArgumentClause?.arguments, arguments.count == 1,
+           let argument = arguments.first, case .type(let elementType) = argument.argument,
+           let element = typePath(elementType) {
+            return path + "<" + element + ">"
+        }
         let specialized = type.as(IdentifierTypeSyntax.self)?.genericArgumentClause != nil
             || type.as(MemberTypeSyntax.self)?.genericArgumentClause != nil
         return specialized ? path + "<>" : path
@@ -493,9 +501,17 @@ private final class Collector: SyntaxVisitor {
                     }
                 }
             }
-            if let closure = scope.as(ClosureExprSyntax.self), let clause = closure.signature?.parameterClause {
+            if let closure = scope.as(ClosureExprSyntax.self) {
+                guard let clause = closure.signature?.parameterClause else {
+                    if name == "$0" { return collectionPredicateRoot(closure) }
+                    ancestor = scope.parent
+                    continue
+                }
                 switch clause {
                 case .simpleInput(let params):
+                    if let first = params.first, first.name.text == name {
+                        return collectionPredicateRoot(closure)
+                    }
                     if params.contains(where: { $0.name.text == name }) { return nil }
                 case .parameterClause(let params):
                     if let parameter = params.parameters.first(where: { ($0.secondName ?? $0.firstName).text == name }) {
@@ -559,6 +575,16 @@ private final class Collector: SyntaxVisitor {
         return nil
     }
 
+    /// A first(where:) predicate receives the collection's element. The report
+    /// resolves this path only when the preceding receiver is a known collection.
+    private func collectionPredicateRoot(_ closure: ClosureExprSyntax) -> String? {
+        guard let argument = closure.parent?.as(LabeledExprSyntax.self), argument.label?.text == "where",
+              let call = argument.parent?.parent?.as(FunctionCallExprSyntax.self),
+              let member = call.calledExpression.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "first",
+              let base = member.base, let owner = deepReceiverRoot(base) else { return nil }
+        return owner + ".first."
+    }
+
     private func callbackArgumentRoot(_ argument: LabeledExprSyntax) -> String? {
         guard let arguments = argument.parent?.as(LabeledExprListSyntax.self),
               let call = arguments.parent?.as(FunctionCallExprSyntax.self),
@@ -584,6 +610,10 @@ private final class Collector: SyntaxVisitor {
     }
 
     private func implicitRoot(_ node: MemberAccessExprSyntax) -> String? {
+        let expression = call(of: node).map(Syntax.init) ?? Syntax(node)
+        if let parameter = expression.parent?.as(InitializerClauseSyntax.self)?.parent?.as(FunctionParameterSyntax.self) {
+            return annotationRoot(parameter.type)
+        }
         if let binding = node.parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
            let type = binding.typeAnnotation?.type { return annotationRoot(type) }
         var ancestor = node.parent
@@ -705,7 +735,11 @@ private final class Collector: SyntaxVisitor {
     }
 
     override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind {
-        _ = declareType(node.name)
+        if let name = declareType(node.name), extendedReferences, localDepth == 0,
+           let target = annotationRoot(node.initializer.value) {
+            let owner = (enclosingTypes.flatMap { $0 } + [name]).joined(separator: ".")
+            facts.propertyTypes[owner + ".<alias>", default: []].insert(target)
+        }
         genericScopes.append(genericNames(node.genericParameterClause))
         return .visitChildren
     }

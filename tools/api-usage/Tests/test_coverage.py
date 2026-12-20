@@ -134,6 +134,61 @@ func show(error: ExternalError) { _ = error.description }
         self.assertIn("| .choice | members | 1 | yes | yes | Returned.choice (documented argument type: Returned) |\n", report)
         self.assertIn(f"| .otherChoice | members | 1 | no | no | Returned.otherChoice (oracle argument type: Returned) (oracle compiles: {context_probe}) (receiver candidate) |\n", report)
 
+    def test_first_app_resolves_aliases_and_collection_elements(self):
+        self.docs(symbol("Value", "struct"), symbol("Value.init(_:)", "init"),
+                  symbol("Value.value", "property"), symbol("Mapping", "protocol"),
+                  symbol("Value:Mapping", "conformance"), symbol("Mapping.map(_:)", "method"),
+                  symbol("Item", "struct"), symbol("Item.name", "property"),
+                  symbol("Item.value", "property"), symbol("Item.url", "property"),
+                  symbol("Components", "struct"),
+                  symbol("Components.items", "property", declaration="var items: [Item]? { get }"))
+        self.put("docs/first-app-ownership.json", json.dumps({"version": 2, "groups": [], "aliases": []}))
+        self.put("docs/first-app-compile-probes.json", json.dumps({"version": 2, "entries": []}))
+        self.put("app/Package.swift", """// swift-tools-version: 6.1
+import PackageDescription
+let package = Package(name: "Fixture", targets: [.target(name: "Fixture")])
+""")
+        self.put("app/Sources/Fixture/App.swift", """import Kit
+typealias LocalStore<T> = Value<T>
+extension LocalStore {
+    func ownMember() {}
+    func use() {
+        _ = value
+        _ = self.value
+        _ = map({ $0 })
+        self.ownMember()
+    }
+}
+struct Holder {
+    let store: LocalStore<Int>
+    init(store: LocalStore<Int> = .init(1)) { self.store = store }
+    func read() { _ = self.store.value }
+}
+let explicit = LocalStore<Int>(2)
+func read(items: Set<Item>, components: Components) {
+    _ = items.first?.url
+    guard let query = components.items else { return }
+    if let item = query.first(where: { $0.name == "key" }) { _ = item.value }
+}
+""")
+        (self.root / "packages").mkdir()
+        result = run([TOOL.with_name("first-app"), "--root", self.root,
+                      "--app", self.root / "app", "--packages", self.root / "packages"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.root / "docs/first-app.md").read_text()
+        section = report.split("## Kit\n", 1)[1].split("## Unresolved\n", 1)[0]
+        self.assertIn("| Value.init(_:) | members | 1 | yes | yes | Value.init(_:) |\n", section)
+        self.assertIn("| .init(_:) | members | 1 | yes | yes | Value.init(_:) (written receiver root: Value) |\n", section)
+        values = [line.split(" | ") for line in section.splitlines()
+                  if "Value.value (written receiver root: Value)" in line]
+        self.assertEqual(sum(int(row[2]) for row in values), 3)
+        self.assertTrue(all(row[3:5] == ["yes", "yes"] for row in values))
+        self.assertIn("| .map(_:) | members | 1 | yes | yes | Mapping.map(_:) (documented receiver result: Value) |\n", section)
+        self.assertIn("| .url | members | 1 | yes | yes | Item.url (documented receiver result: Set&lt;Item&gt;.first) |\n", section)
+        self.assertIn("| .name | members | 1 | yes | yes | Item.name (documented receiver result: Components.items.first) |\n", section)
+        self.assertIn("| .value | members | 1 | yes | yes | Item.value (documented receiver result: Components.items.first(where:)) |\n", section)
+        self.assertNotIn("ownMember()", section)
+
     def test_first_app_report_reads_production_and_dependency_sources(self):
         self.docs(symbol("Value", "struct"), symbol("Value.init()", "init"),
                   symbol("Value.missing", "property", compileProbe=None),

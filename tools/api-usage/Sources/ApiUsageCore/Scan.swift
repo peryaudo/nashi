@@ -260,6 +260,19 @@ public enum Scan {
             let types = propertyTypes[key] ?? Set(propertyTypes.filter { $0.key.hasSuffix("." + key) }.values.flatMap { $0 })
             return types.count == 1 ? types.first : nil
         }
+        func aliasTarget(_ owner: String, member: String) -> String? {
+            var current = owner
+            var visited: Set<String> = []
+            while visited.insert(current).inserted {
+                let type = current.replacingOccurrences(of: "<>", with: "")
+                if declares(type, member: member) { return nil }
+                guard let target = propertyType(type, member: "<alias>") else {
+                    return current == owner ? nil : current
+                }
+                current = target
+            }
+            return nil
+        }
         func isOwn(_ reference: ScopedName) -> Bool {
             let root = String(reference.name.prefix { $0 != "." && $0 != "<" })
             return topLevel.contains(root) || reference.enclosing.contains { nested[$0]?.contains(root) ?? false }
@@ -285,7 +298,11 @@ public enum Scan {
                 if bareExtension, let separator = reference.name.range(of: "..") {
                     let owner = String(reference.name[..<separator.lowerBound])
                     let member = String(reference.name[separator.upperBound...])
-                    if declares(owner, member: member) || isOwn(reference) { continue }
+                    if declares(owner, member: member) { continue }
+                    if let target = aliasTarget(owner, member: member) {
+                        reference.name = target + ".." + member
+                    }
+                    if isOwn(reference) { continue }
                     tally.members[marker + reference.name, default: 0] += count
                     continue
                 }
@@ -310,6 +327,20 @@ public enum Scan {
                             tail = tail.drop(while: { $0 == "." })
                             reference.name = rootType + ".." + tail
                         }
+                    }
+                }
+                if let separator = reference.name.range(of: "..") {
+                    let owner = String(reference.name[..<separator.lowerBound])
+                    let tail = reference.name[separator.upperBound...]
+                    let member = String(tail.drop(while: { $0 == "." }).prefix { $0 != "(" })
+                    if let target = aliasTarget(owner, member: member) {
+                        let directExtensionCall = reference.enclosing.contains(owner) && tail.hasPrefix(".") && !tail.hasPrefix("..")
+                        reference.name = target + ".." + (directExtensionCall ? String(tail.dropFirst()) : String(tail))
+                    }
+                } else if let initializer = reference.name.range(of: ".init(") {
+                    let owner = String(reference.name[..<initializer.lowerBound])
+                    if let target = aliasTarget(owner, member: "init") {
+                        reference.name = target.replacingOccurrences(of: "<>", with: "") + reference.name[initializer.lowerBound...]
                     }
                 }
                 let bareRoot = reference.name.components(separatedBy: "..").first ?? reference.name

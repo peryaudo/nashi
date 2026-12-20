@@ -279,14 +279,40 @@ def current_verdicts(root, paths, public, configured_targets):
     return why, label, on_target, set(observed)
 
 
+def collection_element(spelling):
+    """The element type kept in a source or documented collection result."""
+    spelling = spelling.removesuffix("?").removesuffix("!")
+    owner, opening, element = spelling.partition("<")
+    if opening and owner in {"Array", "Set"} and element.endswith(">"):
+        return element[:-1] or None
+    return None
+
+
+def receiver_parts(spelling):
+    """Split a tally path, keeping its generic argument and call labels intact."""
+    parts = []
+    depth = 0
+    start = 0
+    for index, character in enumerate(spelling):
+        if character in "<(":
+            depth += 1
+        elif character in ">)":
+            depth -= 1
+        elif character == "." and depth == 0:
+            parts.append(spelling[start:index])
+            start = index + 1
+    return parts + [spelling[start:]]
+
+
 def resolved_property_chain(receiver, indices, property_types, known_types, collection_results, unwrap_final=False):
     """Follow every recorded intermediate member, or leave the origin unresolved."""
-    parts = receiver.split(".")
+    parts = receiver_parts(receiver)
     explicit = parts[0] if parts[0] in indices else None
     if explicit:
         parts = parts[1:]
     # A root can itself be a nested type. Prefer its longest known spelling.
     roots = [i for i in range(1, len(parts)) if ".".join(parts[:i]) in known_types
+             or collection_element(".".join(parts[:i]))
              or any(key.startswith(".".join(parts[:i]) + ".") for key in property_types)]
     if not roots:
         return None
@@ -296,6 +322,10 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
     used_app_property = False
     for position, member in enumerate(parts[split:], start=split):
         unwrap = unwrap_final and position == len(parts) - 1
+        element = collection_element(current)
+        if element and member in {"first", "first(where:)"}:
+            current, module = element, None
+            continue
         path = current.removesuffix("<>") + "." + member
         qualified_path = module + "." + path if module else path
         if path in property_types or qualified_path in property_types:
@@ -311,6 +341,9 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
                 module, current = prefix, base
             used_app_property = True
             continue
+        alias = property_types.get(current.removesuffix("<>") + ".<alias>", set())
+        if len(alias) == 1:
+            path = next(iter(alias)).removesuffix("<>") + "." + member
         results = set()
         for owner_module, (_, entries, functions, methods) in indices.items():
             if module and module != owner_module:
@@ -422,8 +455,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 if protocol:
                     conformances[receiver_type].add(protocol)
     known_types.update({"String", "Bool", "Int", "Double", "Float", "Array", "Dictionary", "Set", "Optional", "Result"})
-    collection_results = {spelling: "Array<>" for element in known_types
-                          for spelling in (f"[{element}]", f"[{element}]?", f"Array<{element}>", f"Array<{element}>?")}
+    collection_results = {spelling: result for element in known_types
+                          for result, spellings in ((f"Array<{element}>", (f"[{element}]", f"[{element}]?", f"Array<{element}>", f"Array<{element}>?")),
+                                                    (f"Set<{element}>", (f"Set<{element}>", f"Set<{element}>?")))
+                          for spelling in spellings}
     rows = defaultdict(list)
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
@@ -473,7 +508,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 receiver, deep, constructor = argument_result, False, False
             else:
                 receiver, separator, implicit_untyped = "", "", True
-        generic_receiver = "<>" in receiver
+        generic_receiver = "<>" in receiver or collection_element(receiver) is not None
         receiver = receiver.replace("<>", "")
         documented_result = None
         if deep and not generated_owner:
@@ -482,8 +517,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 result, used_app_property = resolved
                 documented_result = receiver, used_app_property
                 receiver, deep = result, False
-                generic_receiver = "<>" in receiver
+                generic_receiver = "<>" in receiver or collection_element(receiver) is not None
                 receiver = receiver.replace("<>", "")
+        if not deep and collection_element(receiver):
+            receiver = receiver.partition("<")[0]
         expected_unresolved = expected_type and (deep or not separator)
         written_receiver = bool(separator and not deep and not constructor and not generated_owner)
         name = "." + member if member else receiver
@@ -584,7 +621,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             if not witnesses or receiver_module in witnesses:
                 candidates = [item for item in candidates if item[0] == receiver_module]
                 if not candidates:
-                    qualified = receiver + name if expected_type and stem == ".init" else name
+                    element_result = documented_result and receiver_parts(documented_result[0])[-1] in {"first", "first(where:)"}
+                    qualified = receiver + name if (expected_type and stem == ".init" or element_result) else name
                     candidates = [(receiver_module, qualified, [])]
         receiver_evidence = bool(separator and (explicit_module or len(owners) == 1)
                                  and (not witnesses or any(module in owners for module in witnesses)))

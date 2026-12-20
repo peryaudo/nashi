@@ -182,6 +182,23 @@ three subsequent `map` calls to Combine's `Publisher` member candidates. The app
 and the typed `Text.font(.title)` call in `SwiftUI/FirstAppInventory/compile_ownership_member_Text_font_title`.
 The latter supplies the exact contextual argument key for both app references.
 
+The app declares `Store<State> = CurrentValueSubject<State, Never>` in
+Utilities/Store.swift. Written alias targets now resolve the two explicit
+constructor calls, the default-argument initializer in DependencyInjection/DIContainer.swift,
+and the alias's value reads and writes (including the bare subscript getter).
+The Combine inventory entries for `CurrentValueSubject.init(_:)`,
+`CurrentValueSubject.value` and the `Publisher` conformance establish the
+corresponding declaration and compile evidence. App-defined alias extension
+members retain their app ownership.
+The written `Set<UIOpenURLContext>` parameter supplies the element type for
+`urlContexts.first?.url`. The receiver is a UIKit type established by the
+`compile_ownership_type_UIOpenURLContext` oracle witness, but the property
+still needs a typed compile witness. Foundation's documented optional
+`[URLQueryItem]` result from `URLComponents.queryItems` supplies the element
+for the `first(where:)` predicate and its bound result. The existing
+`URLQueryItem.name` and `URLQueryItem.value` entries and public compile probes
+establish those members' declaration and compile status.
+
 ## Not probed
 
 The mapping deliberately distinguishes a type or function reference from a call.

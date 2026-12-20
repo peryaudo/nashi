@@ -243,7 +243,12 @@ also use the exact contextual key (for example, `^method(_:)..member` with symbo
 paths retain the call spelling, including argument labels. Source-declared method
 results share the `propertyTypes` mapping with written property types. Documented
 simple method result types and inventoried conformances can establish the receiver
-of a subsequent call. An attribute argument
+of a subsequent call. The source tally retains a written typealias target in
+`propertyTypes` under the alias's name followed by `.<alias>`. Alias constructors
+and direct member roots resolve through that target unless the app declares the
+member on the alias. The resolver retains written Array and Set element types in
+angle brackets and follows documented collection property types to the element
+for `first`, `first(where:)`, and the latter's predicate argument. An attribute argument
 origin carries `&` followed by the attribute name. A directly returned implicit
 member uses the declared function result, including `Self` in an extension.
 Multiple candidate modules
