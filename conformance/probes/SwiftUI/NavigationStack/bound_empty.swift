@@ -121,9 +121,9 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
         r.record(phase + "Writes", journal.writes)
         r.record(phase + "PreferenceOrder", journal.outer.map { $0.name })
         let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) }, uniquingKeysWith: { _, new in new })
-        r.record(phase + "OuterFrames", outer, as: .geometry)
-        r.record(phase + "LocalFrames", journal.local, as: .geometry)
-        r.record(phase + "Insets", journal.insets, as: .geometry)
+        r.record(phase + "OuterFrames", outer, as: outer.isEmpty ? .value : .geometry)
+        r.record(phase + "LocalFrames", journal.local, as: journal.local.isEmpty ? .value : .geometry)
+        r.record(phase + "Insets", journal.insets, as: journal.insets.isEmpty ? .value : .geometry)
         r.record(phase + "Events", journal.events)
         r.record(phase + "Enabled", journal.enabled)
         let navigation = controllers(host)
@@ -133,11 +133,11 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
         r.record(phase + "BarFrames", found.map { bar in
             let frame = bar.convert(bar.bounds, to: window)
             return [Double(frame.minX), Double(frame.minY), Double(frame.width), Double(frame.height)]
-        }, as: .geometry)
+        }, as: found.isEmpty ? .value : .geometry)
         let titleLabels = found.flatMap { labels($0) }
         r.record(phase + "BarLabelText", titleLabels.map { $0.text ?? "" })
-        r.record(phase + "BarLabelSizes", titleLabels.map { Double($0.font.pointSize) }, as: .geometry)
-        r.record(phase + "BarLabelHeights", titleLabels.map { Double($0.bounds.height) }, as: .geometry)
+        r.record(phase + "BarLabelSizes", titleLabels.map { Double($0.font.pointSize) }, as: titleLabels.isEmpty ? .value : .geometry)
+        r.record(phase + "BarLabelHeights", titleLabels.map { Double($0.bounds.height) }, as: titleLabels.isEmpty ? .value : .geometry)
         r.record(phase + "BarLabelHidden", titleLabels.map { $0.isHidden })
         r.snapshotCurrent(phase + "Tree", host.view)
     }
