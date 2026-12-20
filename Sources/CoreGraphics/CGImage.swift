@@ -106,6 +106,54 @@ public final class CGImage: Hashable, @unchecked Sendable {
     private func duplicate(space: CGColorSpace?, width: Int, height: Int, stride: Int, provider: CGDataProvider) -> CGImage {
         CGImage(width: width, height: height, component: bitsPerComponent, pixel: bitsPerPixel, stride: stride, space: space, bitmap: bitmapInfo, provider: provider, decode: decode, interpolate: shouldInterpolate, intent: renderingIntent)
     }
+    // The public perturbation observations in U16 describe reads of the remaining
+    // packed length over source-stride spans. A split packed row terminates readback.
+    private static func repack(_ bytes: Data, start: Int, sourceStride: Int,
+                               packedStride: Int, height: Int, shift: Int) -> Data {
+        var result = Data()
+        let (total, overflow) = height.multipliedReportingOverflow(by: packedStride)
+        guard !overflow else { return result }
+        var remaining = total
+        var offset = start
+        while remaining > 0 && offset < bytes.count {
+            let request = remaining
+            var span = request
+            while span > 0 && offset < bytes.count {
+                let available = min(packedStride, span, bytes.count - offset)
+                if available < packedStride && available == span {
+                    // A request ending inside a row continues at the next request's
+                    // source position. Only the adjacent-byte pairs are returned.
+                    var raw = Array(bytes[offset..<offset + available])
+                    let (skip, skipOverflow) = (request / packedStride).multipliedReportingOverflow(by: sourceStride - packedStride)
+                    let (next, nextOverflow) = (offset + available).addingReportingOverflow(skip)
+                    if !skipOverflow && !nextOverflow && next < bytes.count {
+                        let count = min(packedStride - available, bytes.count - next)
+                        raw.append(contentsOf: bytes[next..<next + count])
+                    }
+                    for i in 0..<max(0, raw.count - 1) {
+                        result.append((raw[i] << shift) | (raw[i + 1] >> (8 - shift)))
+                    }
+                    return result
+                }
+                for i in 0..<available {
+                    var sample = bytes[offset + i] << shift
+                    if i + 1 < available { sample |= bytes[offset + i + 1] >> (8 - shift) }
+                    result.append(sample)
+                }
+                remaining -= available
+                let (next, nextOverflow) = offset.addingReportingOverflow(sourceStride)
+                if nextOverflow { return result }
+                offset = next
+                span = max(0, span - sourceStride)
+            }
+            let (skip, skipOverflow) = (request / packedStride).multipliedReportingOverflow(by: sourceStride - packedStride)
+            let (next, nextOverflow) = offset.addingReportingOverflow(skip)
+            if skipOverflow || nextOverflow { break }
+            offset = next
+        }
+        return result
+    }
+
     public func cropping(to rect: CGRect) -> CGImage? {
         let bounds = CGRect(x: 0, y: 0, width: width, height: height)
         if rect.isInfinite { return self }
@@ -126,24 +174,8 @@ public final class CGImage: Hashable, @unchecked Sendable {
         } else {
             let packedRow = (w * bitsPerPixel + shift + 7) / 8
             stride = packedRow
-            cropped = Data()
-            var offset = start
-            for k in 0..<h {
-                guard offset < bytes.count else { break }
-                for i in 0..<packedRow where offset + i < bytes.count {
-                    var sample = bytes[offset + i] << shift
-                    if i + 1 < packedRow && offset + i + 1 < bytes.count { sample |= bytes[offset + i + 1] >> (8 - shift) }
-                    cropped.append(sample)
-                }
-                let next = k + 1
-                let crossesStride = h * packedRow > bytesPerRow
-                if next == 1 && crossesStride {
-                    offset += bytesPerRow
-                } else {
-                    let extra = next == 2 && crossesStride ? 1 : 0
-                    offset += (h + 2 - next + extra) * bytesPerRow - (h + 1 - next + extra) * packedRow
-                }
-            }
+            cropped = Self.repack(bytes, start: start, sourceStride: bytesPerRow,
+                                  packedStride: packedRow, height: h, shift: shift)
         }
         guard let provider = CGDataProvider(data: cropped) else { return nil }
         return duplicate(space: colorSpace, width: w, height: h, stride: stride, provider: provider)

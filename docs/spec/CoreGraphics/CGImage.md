@@ -603,6 +603,29 @@ Copies and crops
   - `crop_four_bit_perturb_24_10_w5_h6` returns 11 bytes at stride 3. The first
     three packed rows start at 0, 10 and 62. Output byte 9 takes source bytes
     72 and 73; byte 10 takes bytes 73 and 102.
+  The four further perturbation goldens return full packed rows:
+
+  | Public probe | S | p | H | Zero-based source row starts | Count |
+  | --- | --- | --- | --- | --- | --- |
+  | `crop_four_bit_perturb_24_9_w5_h7` | 9 | 3 | 7 | 0, 9, 18, 69, 78, 111, 132 | 21 |
+  | `crop_four_bit_perturb_24_9_w5_h8` | 9 | 3 | 8 | 0, 9, 18, 75, 84, 123, 150, 171 | 24 |
+  | `crop_four_bit_perturb_24_8_w7_h5` | 8 | 4 | 5 | 0, 8, 16, 44, 60 | 20 |
+  | `crop_four_bit_perturb_24_8_w7_h6` | 8 | 4 | 6 | 0, 8, 16, 48, 56, 76 | 24 |
+
+  Together with the earlier perturbation mappings, these results fit a single
+  read model. Set the requested length to the remaining packed byte count `N`,
+  initially `H*p`. From the current source position, take a span of `N` source
+  bytes, copying at most `p` bytes from each `S`-byte row. Each complete packed
+  row is shifted by the crop's bit offset, with zero bits entering the last byte.
+  After the span's complete rows, advance past the last source row by
+  `(N/p)*(S-p)` additional bytes, reduce `N` by the packed bytes produced, and
+  repeat. Here `N/p` is integer division. If the span ends within the first
+  `p` bytes of a source row, its partial bytes are followed by the bytes at
+  the end of the span plus `(N/p)*(S-p)`. Shift the resulting row by pairing
+  adjacent bytes, omit the final byte, and end the read. This accounts for the
+  partial four-bit mappings above as well as the new multiple-span full rows.
+  The model is inferred from the recorded mappings and lengths.
+
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
@@ -695,13 +718,6 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   confirmed by `mask_8_8`. No documented construction route within this area's scope is
   known to produce the required source. A public route that does so would allow recording
   the actual source alpha mode, copy existence, properties and bytes.
-- U16, `cropping(to:)` for unaligned sub-byte crops with `H*p > S`: a general
-  rule for the subsequent source positions and partial output length remains
-  unspecified beyond the recorded cases in U16. In particular, vary source stride and crop
-  height around successive multiples of the packed stride, recording each perturbed byte
-  and the complete returned byte array. The four further cases described in U16
-  await oracle observations to distinguish further source-stride boundaries from
-  partial output rows.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
