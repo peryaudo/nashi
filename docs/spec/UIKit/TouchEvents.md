@@ -401,6 +401,16 @@ and the behavioral probes confirm the protocol and its methods are available. Th
 other members and direct compile verification are owed by their own areas. No additional traits or
 control tracking behavior is declared here.
 
+The target currently gives `UITextField` a true `canBecomeFirstResponder` regardless of window
+membership. The earlier focus probes used app-defined responders with eligibility overrides and
+therefore did not establish the system field's behavior. The new public `focus_text_field` probe
+uses a [UITextField](https://developer.apple.com/documentation/uikit/uitextfield) with default
+configuration. It records `canBecomeFirstResponder` and `isFirstResponder` before attachment, in
+a shown key window, and after removal. It also records acquisition and resignation return values,
+focus immediately after each operation, and resignation eligibility while focused. These observations
+will establish the field's own focus lifecycle and distinguish eligibility that depends on window
+membership from eligibility that holds outside a window. The oracle answer is pending.
+
 ### Real typing through XCUITest
 
 The own-source minimal scenario in `harness/tests/minimal_scenario.py` uses an app-defined view
