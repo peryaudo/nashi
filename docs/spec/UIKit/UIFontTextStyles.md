@@ -193,21 +193,13 @@ for other system sizes. This does not establish the optical-sizing rule.
 
 ## Not probed
 
-- The optical-size rule for system x-height, especially sizes between 19 and
-  34, and how resizing a font preserves its optical design. Record x-height
-  across sizes and all weights, including custom raw weights, and compare
-  a resized font with a directly created one of the same characteristics.
-- `preferredFont(forTextStyle:)` with an unknown style.
-
-- Sizes of 0 and below, NaN and infinity in the factories and in `init(name:size:)`: the pages ask for a size above 0. Inputs that would settle
-  them: `systemFont(ofSize: 0)` and `UIFont(name: "BIZUDGothic-Regular", size: -1)`, each in a probe of its own.
 - A value under `.font` that is not a `UIFont`, for example a `String`.
 - Text without `.font`: it needs Helvetica, which is no test font. `("ab" as NSString).size(withAttributes: nil)` would settle it.
 - Other content size categories and a preferred language of D3, which change the device or need `UITraitCollection`'s initializers.
 
 ## Probe coverage
 
-The public set records S1–S15. The system-font width comparisons in S7–S9
+The public set records S1–S18. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. Each of the seven first-app styles has independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
@@ -217,4 +209,59 @@ LineMeasure, and restore successful explicit registrations on Darwin.
 The holdout coverage samples system metrics at other sizes and weights,
 preferred-style metrics and nil-trait equivalence, named-font metrics,
 measurement and resizing, and single-line system-font text with other
-strings. Its full sources are under `conformance/holdout/`.
+strings. Additional samples cover intermediate optical sizes, custom weights
+and resizing across the optical-size transition. Its full sources are under
+`conformance/holdout/`.
+
+
+## Additional unspecified behavior
+
+- S16. Does the normalized x-height change continuously, in design-unit
+  steps, or at discrete optical-size boundaries? The `system_xheight_*`
+  probes sample every named weight across 8–100 points, with denser
+  sampling near 19–28 points. Custom raw weights between named values and
+  beyond the named range distinguish interpolation from nearest-weight
+  selection. Resizing from both sides of the transition to the same
+  destination compares the result's x-height with that of a direct factory
+  call. The oracle must establish the rule before the metric can be
+  generalized to unmeasured sizes and weights.
+- S17. The system, weighted system, bold system and registered-name
+  factories each get independent calls with zero, negative, NaN,
+  positive infinity and negative infinity. The probes record availability
+  for the failable named factory and all seven metrics if a font is
+  returned. Finite values are numbers and nonfinite metrics are classified
+  as strings, so the recorder can distinguish defaulting, clamping and
+  propagation. If a call ends the oracle process, the result will need
+  the R64 follow-up before a precondition can be inferred.
+- S18. An unknown raw text style is passed to each preferred-font factory
+  in isolation. The seven metrics and equality with body distinguish
+  fallback to the known default from another returned font.
+
+## Width distinctions and replacement-family coverage
+
+The S7–S9 public goldens retain exact width-equality observations for
+the original system family. They distinguish regular, semibold, bold, and neither of
+the two compared weights. The body comparison identifies regular alone. The bold
+factory and headline identify semibold alone. The bold descriptors
+of body and headline at their default size identify semibold alone,
+and the title1 descriptor identifies bold alone. At an explicit
+20 points the body descriptor identifies semibold alone, the headline
+descriptor identifies neither semibold nor bold, and the title1
+descriptor identifies bold alone.
+
+T1 and T4 select two physical Liberation Sans faces and preserve their
+native advances. Consequently all named weights mapped to each face
+have the same width at the same size. The exact equality arrays cannot
+all match the oracle with this mapping. S7–S9 remain in the public set
+as observations of the Apple behavior. Separate descriptor metric
+probes and a bold-factory object-equality probe allow these behaviors
+to be judged independently of the widths. The test-font measurements
+remain exact and the SystemFont text measurements retain their existing
+tolerance.
+
+Resolving the residual width-equality failures requires a planner
+decision about the replacement-family constraint or acceptance of the
+documented difference under the system-font goal. The current
+replacement choice permits no string-specific adjustments or
+golden-derived width correction. No existing width-equality check or
+comparison tolerance has been changed.

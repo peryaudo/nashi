@@ -67,3 +67,18 @@ The regular-weight factor at 17 does not predict the optical-size changes
 at 19, 20, 28, 34 and 100. The optical-size rule needs more observation.
 
 See [SystemFont](SystemFont.md) for the 42 measurement traps.
+
+
+## Exact system width comparisons
+
+Even with the shaping backend available, the selected regular and bold
+Liberation Sans faces cannot reproduce the distinct width equality arrays
+in `body_weight_comparison`, `bold_weight_comparison`,
+`headline_weight_comparison`, `descriptor_bold_body`,
+`descriptor_bold_headline` and `descriptor_bold_title1`.
+The oracle distinguishes weights which share a replacement face and, at
+20 points, distinguishes a resized headline descriptor from both
+semibold and bold system factories. The memo's replacement-family
+constraint and the existing probes are retained. A planner decision is
+needed for this residual difference. Independent descriptor metric and
+bold object-equality probes allow the remaining observations to be judged.
