@@ -3,10 +3,10 @@
 
 ## Target conformance
 
-The second target run reported `CoreGraphics/CGImage: public 331/361 PASS (30 FAIL)`.
-The following probes differed. A further C-layout and provider lifetime repair is pending a repeat run.
+`make build` passed with zero errors and zero warnings. The latest `make conform FILTER=CoreGraphics/CGImage`
+reported `CoreGraphics/CGImage: public 339/361 PASS (22 FAIL)`. The following probes remain unedited.
 
-Unaligned four-bit crops. The memo U16 does not yet establish the general partial-row rule.
+Unaligned four-bit crops. The memo U16 does not yet establish the general partial-row rule beyond the already recorded cases.
 
 - `crop_four_bit_offset_row`
 - `crop_four_bit_perturb_24_10_w5_h6`
@@ -28,13 +28,6 @@ Non-finite crop input (allowed by the item goal).
 
 - `crop_nan`
 
-Pointer provider lifetime (pending the restored pool ownership).
-
-- `direct_both`
-- `direct_pointer`
-- `provider_memory_8_false`
-- `provider_memory_8_true`
-
 Mutable CFData requires preserving the bridged NSData reference. The current Data alias copies the value.
 
 - `provider_mutable_false`
@@ -46,13 +39,6 @@ Reflected class names differ from the Objective-C class names. The current CFDat
 - `reflected_CFURL`
 - `reflected_CGDataProvider`
 - `reflected_CGImage`
-
-Imported structures and enumerations (pending the C-layout repair).
-
-- `reflected_CGDataProviderDirectCallbacks`
-- `reflected_CGDataProviderSequentialCallbacks`
-- `reflected_CGImageByteOrderInfo`
-- `reflected_CGImagePixelFormatInfo`
 
 ## Members without specified behavior
 

@@ -694,7 +694,10 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   rule for the subsequent source positions and partial output length remains
   unspecified beyond the recorded cases in U16. In particular, vary source stride and crop
   height around successive multiples of the packed stride, recording each perturbed byte
-  and the complete returned byte array.
+  and the complete returned byte array. In particular, for a 13-by-24 four-bit image
+  and crop x 1, y 0, width 5, compare stride 9 with crop heights 7 and 8 against the
+  existing height-6 case. Also compare width 7, stride 8, crop heights 5 and 6.
+  These cases distinguish further source-stride boundaries from partial output rows.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
