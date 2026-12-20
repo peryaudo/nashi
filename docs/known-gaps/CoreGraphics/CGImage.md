@@ -3,21 +3,16 @@
 
 ## Target conformance
 
-The first target run reported `CoreGraphics/CGImage: public 322/361 PASS (39 FAIL)`.
-The following probes differed in that run. The fixed-layout types and revised crop and sequential
-read implementations are pending a repeat run.
+The second target run reported `CoreGraphics/CGImage: public 331/361 PASS (30 FAIL)`.
+The following probes differed. A further C-layout and provider lifetime repair is pending a repeat run.
 
-- `compile_CGImagePixelFormatInfo_RGB101010`
-- `compile_CGImagePixelFormatInfo_RGB555`
-- `compile_CGImagePixelFormatInfo_RGB565`
-- `compile_CGImagePixelFormatInfo_RGBCIF10`
+Unaligned four-bit crops. The memo U16 does not yet establish the general partial-row rule.
+
 - `crop_four_bit_offset_row`
 - `crop_four_bit_perturb_24_10_w5_h6`
 - `crop_four_bit_perturb_24_10_w7_h3`
 - `crop_four_bit_perturb_24_7_w5_h3`
-- `crop_four_bit_perturb_24_7_w7_h3`
 - `crop_four_bit_perturb_24_8`
-- `crop_four_bit_perturb_24_8_w5_h4`
 - `crop_four_bit_perturb_24_8_w5_h5`
 - `crop_four_bit_perturb_24_8_w5_h6`
 - `crop_four_bit_perturb_24_9_w5_h6`
@@ -27,25 +22,37 @@ read implementations are pending a repeat run.
 - `crop_four_bit_tall`
 - `crop_four_bit_tall_distinct_pattern`
 - `crop_four_bit_tall_other_origin`
-- `crop_four_bit_tall_wide_crop`
 - `crop_four_bit_three_rows`
-- `crop_mask_perturb_24_10_w5_h6`
-- `crop_mask_perturb_24_8_w5_h5`
-- `crop_mask_perturb_24_8_w5_h6`
-- `crop_mask_perturb_24_9_w5_h6`
+
+Non-finite crop input (allowed by the item goal).
+
 - `crop_nan`
+
+Pointer provider lifetime (pending the restored pool ownership).
+
+- `direct_both`
+- `direct_pointer`
+- `provider_memory_8_false`
+- `provider_memory_8_true`
+
+Mutable CFData requires preserving the bridged NSData reference. The current Data alias copies the value.
+
 - `provider_mutable_false`
 - `provider_mutable_true`
+
+Reflected class names differ from the Objective-C class names. The current CFData and CFURL aliases are values.
+
 - `reflected_CFData`
 - `reflected_CFURL`
 - `reflected_CGDataProvider`
+- `reflected_CGImage`
+
+Imported structures and enumerations (pending the C-layout repair).
+
 - `reflected_CGDataProviderDirectCallbacks`
 - `reflected_CGDataProviderSequentialCallbacks`
-- `reflected_CGImage`
 - `reflected_CGImageByteOrderInfo`
 - `reflected_CGImagePixelFormatInfo`
-- `sequential_nil_info`
-- `values_CGImagePixelFormatInfo`
 
 ## Members without specified behavior
 
