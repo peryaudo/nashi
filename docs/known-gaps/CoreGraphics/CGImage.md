@@ -4,7 +4,8 @@
 ## Target conformance
 
 `make build` passed with zero errors and zero warnings. The latest `make conform FILTER=CoreGraphics/CGImage`
-reported `CoreGraphics/CGImage: public 358/365 PASS (7 FAIL)`. All ordinary crop probes pass.
+reported `CoreGraphics/CGImage: public 360/367 PASS (7 FAIL)`. All ordinary crop probes pass,
+including the nonzero-index Data slice readback and crop.
 The following probes remain unedited.
 
 Non-finite crop input (allowed by the item goal).

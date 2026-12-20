@@ -318,7 +318,6 @@ Data providers
   preserving the slice's indices from returning data indexed from zero. `crop_provider_data_slice`
   uses the same slice as a 3-by-3 RGBA image and records the bytes of a 2-by-2 crop at (1, 1),
   distinguishing offsets relative to the slice from offsets relative to the original buffer.
-  Both await oracle observation.
 - U23. `releaseData`: how often it is called, with which arguments, and when: after the last
   reference to the provider goes, with an image still holding the provider, and after that
   image goes. Whether reading `data` before it changes that, and whether a `Data` read earlier stays valid.
@@ -670,6 +669,10 @@ Data providers
 
 - U22. `provider_empty` and both `provider_memory_0_*` return nil, with nil data. `provider_bytes`
   and `provider_single` return the initial bytes on both reads.
+  `provider_data_slice` records input start index 10, returned start index 0,
+  count 36 and bytes 10 through 45. `crop_provider_data_slice` records a successful
+  crop with bytes 26 through 45, preserving the source row stride and addressing
+  bytes relative to the slice's beginning.
 - U23. Both `provider_memory_8_true` and `provider_memory_8_false` read provider.data
   before dropping the provider and record no release before the pool drains, then one release
   with size 8 and matching data pointer (the callback receives the info needed to access its
