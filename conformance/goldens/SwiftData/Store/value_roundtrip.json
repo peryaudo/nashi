@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/value_roundtrip",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc2b6506017bd701af9ae9abf67031f66092cebf5216a819f4e33754bbfa4efb"
+}

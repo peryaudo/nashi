@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftData/Store/fetch_window",
+  "records": [
+    {
+      "key": "defaults",
+      "kind": "value",
+      "value": [null, 0]
+    },
+    {
+      "key": "0.0.labels",
+      "kind": "value",
+      "value": ["A", "B", "C", "D", "E"]
+    },
+    {
+      "key": "0.0.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "0.1.labels",
+      "kind": "value",
+      "value": ["B", "C", "D", "E"]
+    },
+    {
+      "key": "0.5.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "0.7.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "2.0.labels",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "2.0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.1.labels",
+      "kind": "value",
+      "value": ["B", "C"]
+    },
+    {
+      "key": "2.1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.5.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "2.5.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "2.7.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "2.7.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "8.0.labels",
+      "kind": "value",
+      "value": ["A", "B", "C", "D", "E"]
+    },
+    {
+      "key": "8.0.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "8.1.labels",
+      "kind": "value",
+      "value": ["B", "C", "D", "E"]
+    },
+    {
+      "key": "8.1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "8.5.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "8.5.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "8.7.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "8.7.count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bac64531219e44906ffc8375af1f7962164c750bb11c589d3bb0903f5cbef9d2"
+}

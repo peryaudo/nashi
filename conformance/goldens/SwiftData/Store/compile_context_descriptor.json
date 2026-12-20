@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/compile_context_descriptor",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96494c2a80c6566b651b90fede691e97e9790a4a8258ff44990d8d15242ac73a"
+}

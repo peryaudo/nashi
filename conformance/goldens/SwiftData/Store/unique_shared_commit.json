@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/unique_shared_commit",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "validValues",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f951d52fbf12dc3ae5fe9e5416569833e75803d2f45267b3493fcff28dc3289"
+}
