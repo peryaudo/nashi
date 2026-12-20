@@ -3,8 +3,9 @@
 
 `UIKit/UIImage` covers images made at run time from a `CGImage` or from PNG and JPEG data. The
 members and conformances below are named on
-https://developer.apple.com/documentation/uikit/uiimage (read 2026-12-19) and have no `api-docs` entry
-and no probe. The class entry therefore has `membersTranscribed: false`.
+https://developer.apple.com/documentation/uikit/uiimage (read 2026-12-19 and 2026-12-20).
+The class inventory now has compile probes for these declarations, with their oracle observations
+pending. Their runtime behavior remains outside the M6 construction slice.
 
 - Asset catalogs: `init(named:)`, `init(named:in:compatibleWith:)`, `init(named:in:with:)`,
   `init(imageLiteralResourceName:)`, `init(resource:)`, `imageAsset`. They need a compiled catalog in the
@@ -34,8 +35,31 @@ and no probe. The class entry therefore has `membersTranscribed: false`.
   `init(named:inBundle:compatibleWithTraitCollection:)`, `init(named:inBundle:withConfiguration:)`.
 - Archives and item providers: `init(coder:)` and the conformances `NSCoding`, `NSSecureCoding`,
   `NSItemProviderReading`, `NSItemProviderWriting`, `UIItemProviderPresentationSizeProviding`.
-- Other conformances: `UIAccessibilityIdentification`, `AttachableAsImage`, `JournalingSuggestionAsset`,
+- Other conformances: `UIAccessibilityIdentification`, `JournalingSuggestionAsset`,
   `SendableMetatype`, `Copyable`, `Escapable`.
+
+`AttachableAsImage` is listed by Apple, but its Testing protocol requires Swift 6.3 and Xcode 26.4
+(https://developer.apple.com/documentation/testing/attachableasimage). The oracle is pinned to
+Xcode 26.3 and Swift 6.2.4, so it cannot verify this conformance. The class inventory omits this
+conformance until the oracle supports it, as for CGImage in `docs/spec/CoreGraphics/CGImageInventory.md`.
+
+The newly listed `UIImage.Configuration`, `UIImage.SymbolConfiguration`, `UIImage.DynamicRange`
+and `UIImageReader` have type compile probes. Their own member inventories remain open.
+The two asynchronous preparation forms are also transcribed and probed. The alternate initializer
+spellings each have a distinct compile probe, pending the pinned compiler's answer.
+
+These public compile probes require other modules or types, whose declarations must be available
+on the target for the corresponding references to compile. If missing, the probes remain unskipped.
+
+- `compile_UIImage_ciImage`, `compile_UIImage_init_ciImage`,
+  `compile_UIImage_init_ciImage_scale_orientation`, `compile_UIImage_init_CIImage_legacy`,
+  `compile_UIImage_init_CIImage_scale_orientation_legacy` require CoreImage's `CIImage`.
+- `compile_UIImage_init_resource` requires DeveloperToolsSupport's `ImageResource`.
+- `compile_UIImage_conforms_JournalingSuggestionAsset` requires JournalingSuggestions.
+- `compile_UIImage_imageAsset` requires `UIImageAsset`.
+- `compile_UIImage_conforms_NSItemProviderReading`, `compile_UIImage_conforms_NSItemProviderWriting`
+  and `compile_UIImage_conforms_UIItemProviderPresentationSizeProviding` require the corresponding
+  item-provider protocols.
 
 `UIEdgeInsets` (https://developer.apple.com/documentation/uikit/uiedgeinsets), the type of `capInsets` and
 `alignmentRectInsets`, is owned by `UIKit/UIScrollView`, which transcribes and declares it.

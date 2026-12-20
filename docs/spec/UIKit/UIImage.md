@@ -45,12 +45,20 @@ Read 2026-12-19 from developer.apple.com, at most one page per second, in their 
 
 ## Scope
 
-The entries of `api-docs/UIKit.json` with `"area": "UIKit/UIImage"`: the class with the members below,
-and the enumerations `UIImage.Orientation`, `UIImage.RenderingMode` and `UIImage.ResizingMode`, whole.
+The entries of `api-docs/UIKit.json` with `"area": "UIKit/UIImage"` cover the class's documented
+member inventory and the enumerations `UIImage.Orientation`, `UIImage.RenderingMode` and
+`UIImage.ResizingMode`, whole.
 
-- The class entry has `membersTranscribed: false`: images from asset catalogs, system symbols, Core
-  Image, animations, files and archives are left out. `docs/known-gaps/UIKit/UIImage.md` lists every
-  documented member and conformance without an entry.
+- On 2026-12-20 the class inventory was completed from [I] and each newly listed member's official
+  declaration page (the `url` of its entry). It includes asset catalogs, system symbols, configurations,
+  files, Core Image, animations, display preparation and thumbnails, baseline and RTL copies, dynamic
+  range, standard system images, and deprecated cap-width APIs. Both asynchronous preparation
+  forms are documented on the completion-handler pages and have their own entries and probes.
+  The class entry now has `membersTranscribed: true`. The nested `Configuration`, `SymbolConfiguration`
+  and `DynamicRange` types and the related top-level `UIImageReader` have type references; their own
+  member inventories are outside this item's construction slice. The alternate initializer spellings
+  on [I] have compile probes too, with one entry for each distinct Swift signature. Their oracle
+  build results are pending.
 - Beyond the members the goal of the area names, these have entries because they are attributes of
   the same images: `capInsets`, `resizingMode`, `renderingMode`, the alignment insets,
   `withHorizontallyFlippedOrientation()`, `drawAsPattern(in:)`, `imageRendererFormat` (which
@@ -64,7 +72,12 @@ and the enumerations `UIImage.Orientation`, `UIImage.RenderingMode` and `UIImage
   `CoreGraphics/ImageDrawing`, decoding to `ImageIO/ImageSource`, the renderer to
   `UIKit/UIGraphicsImageRenderer`. Probes use them without this area listing them.
 - What an image view does with an image is `UIKit/UIImageView`.
-- `SendableMetatype`, `Copyable` and `Escapable`, which the page lists, have no entry.
+- The additional listed conformances have individual compile probes, including `SendableMetatype`,
+  `Copyable`, `Escapable` and `JournalingSuggestionAsset`. `AttachableAsImage` requires Xcode 26.4
+  and Swift 6.3, newer than the pinned oracle's Xcode 26.3 and Swift 6.2.4
+  (https://developer.apple.com/documentation/testing/attachableasimage, see
+  [CoreGraphics/CGImageInventory](../CoreGraphics/CGImageInventory.md), Entries that cannot be probed).
+  Its conformance has no compile probe or entry on this oracle.
 - A platform for which a page states no version is left out of the entry. The pages of `pngData()`,
   `jpegData(compressionQuality:)`, `Orientation` and `ResizingMode` state only watchOS 2.0. This says
   nothing about iOS; the compile probes show whether they are there.
@@ -522,7 +535,8 @@ No public golden for this area records a process ending.
   would take one dynamic color, one image, and drawing under a light and a dark trait collection.
 - The colors of samples on an edge or in the transition between two source pixels of an enlarged
   image: they belong to `CoreGraphics/ImageDrawing` and `CoreGraphics/EdgeCoverage`.
-- Images from asset catalogs, symbols, files, animations and Core Image: see the known gaps.
+- Runtime behavior of images from asset catalogs, symbols, files, animations and Core Image: see the
+  known gaps. The compile probes reference these APIs without loading assets or creating images.
 - Purging and reloading of image data under memory pressure: no public value shows it.
 - HEIC data: a codec with patent royalties (PROMPT.md §2.3a).
 

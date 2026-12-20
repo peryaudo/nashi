@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import Foundation
+import CoreGraphics
+import ProbeKit
+
+@MainActor
+func probe_UIKit_UIImage_compile_UIImage_init_systemName_withConfiguration(_ r: Recorder) {
+    let _: (String, UIImage.Configuration?) -> UIImage? = { UIImage(systemName: $0, withConfiguration: $1) }
+    r.record("compiles", true)
+}
