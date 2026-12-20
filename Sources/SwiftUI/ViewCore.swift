@@ -56,15 +56,50 @@ private func hasFunctionPayload(_ value: Any) -> Bool {
     }
 }
 
-private func sameRepresentation<T>(_ lhs: T, _ rhs: T) -> Bool {
-    withUnsafeBytes(of: lhs) { left in
+private func compareRepresentation<T>(_ lhs: T, _ rhs: T) -> (same: Bool, hasPadding: Bool) {
+    var foundField = false
+    var same = true
+    var hasPadding = false
+    var end = 0
+    _forEachField(of: T.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, _ in
+        foundField = true
+        func compare<F>(_: F.Type) {
+            if offset > end { hasPadding = true }
+            end = offset + MemoryLayout<F>.size
+            let left = withUnsafePointer(to: lhs) {
+                UnsafeRawPointer($0).advanced(by: offset).assumingMemoryBound(to: F.self).pointee
+            }
+            let right = withUnsafePointer(to: rhs) {
+                UnsafeRawPointer($0).advanced(by: offset).assumingMemoryBound(to: F.self).pointee
+            }
+            let comparison = compareRepresentation(left, right)
+            same = same && comparison.same
+            hasPadding = hasPadding || comparison.hasPadding
+        }
+        compare(type)
+        return same
+    }
+    if foundField { return (same, hasPadding || end < MemoryLayout<T>.size) }
+    let identical = withUnsafeBytes(of: lhs) { left in
         withUnsafeBytes(of: rhs) { right in left.elementsEqual(right) }
     }
+    return (identical, false)
 }
 
-private func compareReferenceBacked<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> Bool? {
+private func sameRepresentation<T>(_ lhs: T, _ rhs: T) -> Bool {
+    compareRepresentation(lhs, rhs).same
+}
+
+private enum FirstComparison {
+    case none, state, input
+}
+
+private func compareReferenceBacked<T>(_ lhs: T, _ rhs: Any, firstComparison: FirstComparison) -> Bool? {
     guard !_isPOD(T.self), let rhs = rhs as? T else { return nil }
-    return !firstInputComparison || sameRepresentation(lhs, rhs)
+    guard firstComparison != .none else { return true }
+    let comparison = compareRepresentation(lhs, rhs)
+    // The first comparison of a padded nontrivial input refreshes the body.
+    return comparison.same && (firstComparison != .input || !comparison.hasPadding)
 }
 
 // Compare stored function representations before reflection can reabstract them.
@@ -123,12 +158,12 @@ internal func equalEnvironmentValue<Value>(_ lhs: Value, _ rhs: Value, structura
     return equal(lhs, rhs, structural: structural)
 }
 
-private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputComparison: Bool = false) -> Bool {
+private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstComparison: FirstComparison = .none) -> Bool {
     guard type(of: lhs) == type(of: rhs) else { return false }
     if let lhs = lhs as? Any.Type, let rhs = rhs as? Any.Type { return lhs == rhs }
     if let lhs = lhs as? AnyKeyPath, let rhs = rhs as? AnyKeyPath { return lhs == rhs }
     if let lhs = lhs as? WeakNode, let rhs = rhs as? WeakNode { return lhs.value === rhs.value }
-    if firstInputComparison, let assignment = lhs as? any InitialInputRefresh,
+    if firstComparison == .input, let assignment = lhs as? any InitialInputRefresh,
        assignment.requiresInitialRefresh { return false }
     if let lhs = lhs as? Color, let rhs = rhs as? Color {
         if let left = lhs.color, let right = rhs.color { return left.isEqual(right) }
@@ -141,7 +176,7 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputC
         semanticEqual = compare(comparable)
         if !structural || !semanticEqual { return semanticEqual }
         // Reference-backed Equatable values compare their representation once, then their equality.
-        if let same = compareReferenceBacked(lhs, rhs, firstInputComparison: firstInputComparison) { return same }
+        if let same = compareReferenceBacked(lhs, rhs, firstComparison: firstComparison) { return same }
         if lhs is any BinaryInteger || lhs is any BinaryFloatingPoint || lhs is Bool {
             return true
         }
@@ -152,20 +187,20 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputC
     case "e":
         guard let a = reflectionEnumCase(lhs), let b = reflectionEnumCase(rhs),
               String(validatingCString: a) == String(validatingCString: b) else { return false }
-        if let same = compareEnumPayload(lhs, rhs, firstInputComparison: firstInputComparison) { return same }
+        if let same = compareEnumPayload(lhs, rhs, firstInputComparison: firstComparison != .none) { return same }
     case "s", "t": break
     default: return semanticEqual || equalFunction(lhs, rhs)
     }
     let count = reflectionCount(lhs, type: type(of: lhs))
     guard count == reflectionCount(rhs, type: type(of: rhs)) else { return false }
-    let functions = style == "s" || style == "t" ? functionFields(lhs, rhs, firstInputComparison: firstInputComparison) : [:]
+    let functions = style == "s" || style == "t" ? functionFields(lhs, rhs, firstInputComparison: firstComparison != .none) : [:]
     for index in 0..<count {
         if let same = functions[index] {
             guard same else { return false }
             continue
         }
         let a = storedChild(lhs, at: index), b = storedChild(rhs, at: index)
-        guard a.label == b.label, equal(a.value, b.value, structural: structural, firstInputComparison: firstInputComparison) else { return false }
+        guard a.label == b.label, equal(a.value, b.value, structural: structural, firstComparison: firstComparison) else { return false }
     }
     return true
 }
@@ -202,6 +237,7 @@ internal enum EvaluationContext {
     static var node: ViewNode? { scope?.node }
     static var bindingReads: BindingReadScope? { scope?.bindingReads }
     static let deferredOwner = EvaluationLocal<ViewNode?>("DeferredOwner", initial: nil)
+    static let mountedBindingRead = EvaluationLocal("MountedBindingRead", initial: false)
     static var readingDeferredOwner: ViewNode? { scope?.deferredOwner }
     static var closureOwner: WeakNode? { (readingDeferredOwner ?? node).map(WeakNode.init) }
     static let environmentLookup = EvaluationLocal<EnvironmentLookup?>("EnvironmentLookup", initial: nil)
@@ -334,6 +370,9 @@ internal protocol MountProperty {
         lock.withLock {
             if let reader = EvaluationContext.node {
                 readers[ObjectIdentifier(reader)] = WeakNode(reader)
+                if !EvaluationContext.mountedBindingRead.value, let node {
+                    readers[ObjectIdentifier(node)] = WeakNode(node)
+                }
             }
             if let owner = EvaluationContext.readingDeferredOwner {
                 readers[ObjectIdentifier(owner)] = WeakNode(owner)
@@ -347,7 +386,7 @@ internal protocol MountProperty {
         guard EvaluationContext.node == nil else { return }
         let targets = lock.withLock {
             guard node != nil else { return [ViewNode]() }
-            let changed = !equal(storedValue, value, structural: !hasCompared, firstInputComparison: !hasCompared)
+            let changed = !equal(storedValue, value, structural: !hasCompared, firstComparison: hasCompared ? .none : .state)
             hasCompared = true
             storedValue = value
             guard changed else { return [ViewNode]() }
@@ -427,7 +466,8 @@ extension Binding: MountProperty {
            node.refreshedConstants.insert(slot).inserted {
             node.dirty = true
         }
-        let getter = read, setter = write
+        let read = self.read, setter = write
+        let getter = { EvaluationContext.mountedBindingRead.withValue(true, read) }
         let identity = BindingReadIdentity()
         self = Binding(read: {
             if let scope = EvaluationContext.bindingReads {
@@ -501,7 +541,7 @@ extension Environment: MountProperty {
     func changedInput(_ previous: Any, _ input: Any, revision: Int) -> Bool {
         guard inputRevision != revision else { return false }
         let changed = !equal(previous, input, structural: !(input is any Equatable) || !hasComparedInputs,
-                             firstInputComparison: !hasComparedInputs)
+                             firstComparison: hasComparedInputs ? .none : .input)
         hasComparedInputs = true
         return changed
     }
@@ -707,12 +747,29 @@ internal nonisolated struct EnvironmentView<Content: View, Value>: View, LayoutV
     let content: Content
     let keyPath: WritableKeyPath<EnvironmentValues, Value>
     let transform: (inout Value) -> Void
+    let closureOwner: WeakNode?
     fileprivate var requiresInitialRefresh: Bool { containsEnvironmentFields(content) }
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        var next = environment
-        transform(&next[keyPath: keyPath])
-        return engine.build(content, node: node.child(0), environment: next, revision: revision)
+        if node.dirty || node.inputRevision != revision || node.environmentInput?.sameAssignments(as: environment, structural: true) != true {
+            node.dirty = false
+            let initial = node.environmentOutput == nil
+            let next = EvaluationContext.deferredOwner.withValue(closureOwner?.value) {
+                EvaluationContext.evaluate(on: node) {
+                    var next = environment
+                    if initial {
+                        var installation = environment
+                        transform(&installation[keyPath: keyPath])
+                    }
+                    transform(&next[keyPath: keyPath])
+                    return next
+                }
+            }
+            node.environmentInput = environment
+            node.environmentOutput = next
+            node.inputRevision = revision
+        }
+        return engine.build(content, node: node.child(0), environment: node.environmentOutput!, revision: revision)
     }
 }
 internal nonisolated struct PreferenceView<Content: View, Key: PreferenceKey>: View, LayoutView {
