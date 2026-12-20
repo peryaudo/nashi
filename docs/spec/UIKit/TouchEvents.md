@@ -362,23 +362,34 @@ Public API references for the focus contract are
 [isFirstResponder](https://developer.apple.com/documentation/uikit/uiresponder/isfirstresponder), and
 [UIKeyInput](https://developer.apple.com/documentation/uikit/uikeyinput).
 The existing responder-chain reference [chain] distinguishes the responder of a touch from the
-responder used for other events. The new declarations and observations are pending oracle compiler
-and runtime confirmation. Direct retrieval of the additional documentation pages was unavailable to this worker.
+responder used for other events. The oracle compiler and runtime have confirmed the added public probes. Direct retrieval of the
+additional documentation pages was unavailable to the probe author and implementer.
 
-### Unspecified until the oracle runs
+### Oracle answers
 
 The probes use views implementing `UIKeyInput` whose acquisition and resignation eligibility can be
 controlled independently. A fresh visible key window contains both, and each probe resigns any acquired
-focus and hides its window before returning. The oracle host has no standing key window of its own.
+focus and hides its window before returning.
 
-- `focus_acquisition` records whether an eligible view becomes focused and whether a repeated acquisition succeeds.
-- `focus_refusal` and `focus_default_responder` distinguish an explicit refusal from the default view's eligibility and return values.
-- `focus_detached` asks whether a willing view can acquire focus with no window.
-- `focus_resignation` and `focus_resignation_refused` distinguish an ordinary resignation, a repeated resignation and refusal by the incumbent.
-- `focus_transfer`, `focus_transfer_blocked` and `focus_transfer_candidate_refuses` distinguish a successful replacement from refusal by either participant. Both views' focus flags are recorded after the attempt, so a refusal that clears focus and a refusal that preserves it differ.
+- `focus_acquisition`: an eligible view initially has no focus and can resign. Acquisition and repeated acquisition return true, and the other view remains unfocused.
+- `focus_refusal`: a view returning false from `canBecomeFirstResponder` does not acquire focus. `focus_default_responder` records default eligibility false, resignation eligibility true, and false for acquisition and resignation on an unfocused plain view.
+- `focus_detached`: a willing view removed from its superview remains eligible, but acquisition returns false and it remains unfocused.
+- `focus_resignation`: acquisition and resignation return true, then the view is unfocused and a repeated resignation returns false. `focus_resignation_refused` records that an incumbent refusing resignation returns false and remains focused.
+- `focus_transfer`: an eligible new responder acquires focus and the incumbent loses it. `focus_transfer_blocked` and `focus_transfer_candidate_refuses` record false for replacement when the incumbent refuses resignation or the candidate refuses acquisition, with the incumbent retaining focus in each case.
 
-The holdout repeats transfer and incumbent refusal with the roles exchanged. These are observations of
-focus only. Calls to the app-defined key-input methods would test app code if made directly in these probes.
+The target holds a weak focused responder per window, removes the association when its owning view leaves
+that window, and uses the key window's responder for host typing. Focus in a hidden or non-key window,
+focus when a responder leaves its window, and reentrant eligibility overrides have no public observation
+here. Probes could acquire in one window, change the key window, remove a focused view or perform a nested
+acquisition during a resignation override, and record both responders' focus flags and return values.
+The target's least-assuming choices are recorded here as pending observation.
+
+The nominal `UITextInputTraits` and `UIControl` declarations support the recorded API shapes
+`UIKeyInput : UITextInputTraits` and `UITextField : UIControl` in `api-docs/UIKit.json`.
+`compile_type_UITextField` confirms that the field also inherits `UIView`; `compile_type_UIKeyInput`
+and the behavioral probes confirm the protocol and its methods are available. The inherited types'
+other members and direct compile verification are owed by their own areas. No additional traits or
+control tracking behavior is declared here.
 
 ### Real typing through XCUITest
 
@@ -388,13 +399,25 @@ The app requests its focus after showing the window and marks successful acquisi
 green background. Launch and the existing tap capture the empty field. The subsequent `type` step taps
 that field and sends `café` through XCUITest, then captures the tree containing the field's actual text.
 The existing app-scenario judge supplies the recording and compares all three trees with the target.
-The field is in the API class list so ProbeKit can distinguish it and record its text. No input behavior
-from this interaction is established until the live oracle and target replay have run. This also requires
-the target's field/text snapshot support, in addition to first-responder dispatch.
+The field is in the API class list so ProbeKit can distinguish it and record its text. The target routes
+the host's text request through `UIKeyInput.insertText(_:)` on the key window's actual focused responder
+and records the public field's string. The local scenario test checks the app's focus marker and field
+string before and after typing. This is target-only evidence. The live oracle judge must establish the
+interaction match and the field's other snapshot values, including its default font size, accessibility
+metadata, and public descendants. The target does not declare the field's font or accessibility APIs yet.
 
 `key_input_insert`, `key_input_empty_delete` and `key_input_unicode_delete` exercise the documented
 [UIKeyInput](https://developer.apple.com/documentation/uikit/uikeyinput) methods on a system text
 field through the protocol, recording its [text](https://developer.apple.com/documentation/uikit/uitextfield/text)
 and `hasText`. Empty deletion and insertion distinguish an unchanged empty value from nil, and the
-multi-scalar emoji distinguishes deletion of a grapheme from deletion of smaller units. These direct
-calls do not establish how an external keyboard reaches the active input; the live scenario addresses that question.
+multi-scalar emoji distinguishes deletion of a grapheme from deletion of smaller units. `key_input_insert`
+records `café` and true for `hasText` after insertion into an explicitly empty field. `key_input_empty_delete`
+records an unchanged empty string and false both after deletion and after inserting an empty string.
+`key_input_unicode_delete` records `a👩‍💻`, then `a` after one deletion and an empty string after the second;
+`hasText` is true after the first and false after the second. The implementation appends text and removes
+one extended grapheme cluster. Initial nil text, editing a nil value, selection and cursor-relative edits
+are not established by these probes. A probe could set nil, insert an empty and a nonempty value, delete
+until empty and record the optional text after each call. The target leaves nil unchanged on empty edits.
+These direct calls do not establish external keyboard delivery; the live scenario addresses that question.
+
+The target comparison passed all 208 public `UIKit/TouchEvents` probes after this implementation.

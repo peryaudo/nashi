@@ -28,8 +28,13 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         guard window.bounds.contains(point) else { return .failure("tap lies outside the key window") }
         UIApplication.shared.injectTap(at: point, in: window)
         return .success([])
-    case .type:
-        return .failure("session has no text input provider")
+    case .type(let text):
+        guard let responder = UIWindow.keyWindow?.focusedResponder,
+              let input = responder as? any UIKeyInput else {
+            return .failure("session has no focused text input")
+        }
+        input.insertText(text)
+        return .success([])
     @unknown default:
         return .failure("unknown session request")
     }
@@ -107,14 +112,24 @@ private func rgba(_ color: UIColor?) throws -> String {
 @MainActor
 private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
     let children = try view.subviews.map { try snapshot($0, in: window) }
-    // UIView and UIWindow are the currently implemented public view classes.
+    // Match the recorded public classes by exact type, leaving app subclasses private.
     let name: String
     if type(of: view) == UIView.self {
         name = "UIView"
     } else if type(of: view) == UIWindow.self {
         name = "UIWindow"
+    } else if type(of: view) == UIControl.self {
+        name = "UIControl"
+    } else if type(of: view) == UITextField.self {
+        name = "UITextField"
     } else {
         name = "<private>"
+    }
+    var extraFields = ""
+    if name == "UITextField", let field = view as? UITextField {
+        let text = try field.text.map { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) } ?? "null"
+        // The field's font API is not declared yet.
+        extraFields = ",\"text\":{\"string\":\(text),\"pointSize\":null}"
     }
     let layer = view.layer
     let t = layer.transform
@@ -126,6 +141,6 @@ private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
         "alpha":\(number(Double(view.alpha))),"backgroundColor":\(rgba(view.backgroundColor)),
         "tintColor":\(rgba(view.tintColor)),"layer":{"position":\(numbers([layer.position.x, layer.position.y])),
         "bounds":\(rect(layer.bounds)),"transform":\(transform),"cornerRadius":\(number(Double(layer.cornerRadius))),
-        "opacity":\(number(Double(layer.opacity)))},"children":[\(children.joined(separator: ","))]}
+        "opacity":\(number(Double(layer.opacity)))},"children":[\(children.joined(separator: ","))]\(extraFields)}
         """
 }

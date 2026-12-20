@@ -15488,6 +15488,16 @@
       "compileProbe": "UIKit/TouchEvents/compile_UIResponder_resignFirstResponder"
     },
     {
+      "name": "UITextInputTraits",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UITextInputTraits",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits",
+      "area": "UIKit/UITextInputTraits",
+      "membersTranscribed": false
+    },
+    {
       "name": "UIKeyInput",
       "kind": "protocol",
       "declaration": "@MainActor protocol UIKeyInput : UITextInputTraits",
@@ -15529,6 +15539,16 @@
       "compileProbe": "UIKit/TouchEvents/compile_UIKeyInput_deleteBackward"
     },
     {
+      "name": "UIControl",
+      "kind": "class",
+      "declaration": "@MainActor class UIControl : UIView",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontrol",
+      "area": "UIKit/UIControl",
+      "membersTranscribed": false
+    },
+    {
       "name": "UITextField",
       "kind": "class",
       "declaration": "@MainActor class UITextField : UIControl",
@@ -15538,6 +15558,15 @@
       "area": "UIKit/UITextField",
       "compileProbe": "UIKit/TouchEvents/compile_type_UITextField",
       "membersTranscribed": false
+    },
+    {
+      "name": "UITextField:UIKeyInput",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UIKeyInput",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField"
     },
     {
       "name": "UITextField.text",

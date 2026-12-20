@@ -87,8 +87,8 @@ open class UIApplication: UIResponder {
             }
             object = explicitTarget
         } else {
-            // TouchEvents Q11: a responder sender is the first candidate, followed by next.
-            var candidate = sender as? UIResponder
+            // TouchEvents D22 and Q11: start at focus, or at the responder sender when none exists.
+            var candidate = UIWindow.keyWindow?.focusedResponder ?? sender as? UIResponder
             var visited = Set<ObjectIdentifier>()
             var receiver: UIResponder?
             while let current = candidate, visited.insert(ObjectIdentifier(current)).inserted {

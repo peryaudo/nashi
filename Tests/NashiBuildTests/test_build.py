@@ -440,9 +440,13 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json"))["session"]
             pid = int((app / ".nashi/sessions" / session / "pid").read_text())
             try:
-                launch, tap = scenario["steps"]
+                launch, tap, type_step = scenario["steps"]
                 before, ready = runner["capture"](command, launch["wait"], None)
                 self.assertTrue(ready)
+                fields = [node for node in runner["visible"](before) if node["class"] == "UITextField"]
+                self.assertEqual(len(fields), 1)
+                self.assertEqual(fields[0]["text"]["string"], "")
+                self.assertEqual(fields[0]["backgroundColor"], [0, 1, 0, 1])
                 point = runner["coordinate"](before, tap["coordinate"])
                 self.assertIsNotNone(point)
                 command("tap", f"{point[0]},{point[1]}")
@@ -452,6 +456,15 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 changed = [node for node in runner["visible"](after) if node["frame"][2:] == [120, 40]]
                 self.assertEqual(len(changed), 1)
                 self.assertEqual(changed[0]["backgroundColor"], [0, 0, 1, 1])
+                point = runner["coordinate"](after, type_step["coordinate"])
+                self.assertIsNotNone(point)
+                command("tap", f"{point[0]},{point[1]}")
+                command("type", "--", type_step["text"])
+                typed, ready = runner["capture"](command, type_step["wait"], runner["structure"](after))
+                self.assertTrue(ready)
+                fields = [node for node in runner["visible"](typed) if node["class"] == "UITextField"]
+                self.assertEqual(len(fields), 1)
+                self.assertEqual(fields[0]["text"]["string"], type_step["text"])
             finally:
                 os.kill(pid, signal.SIGTERM)
 

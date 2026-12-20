@@ -10,6 +10,37 @@ internal import NashiRuntime
 @objc(UIResponder)
 open class UIResponder: NSObject {
     open var next: UIResponder? { /* TouchEvents D24: a plain responder has no next responder. */ nil }
+    // Focus is held weakly by the window, independently of the touch responder chain.
+    internal var focusWindow: UIWindow? {
+        if let window = self as? UIWindow { return window }
+        if let view = self as? UIView { return view.window }
+        if let controller = self as? UIViewController { return controller.viewIfLoaded?.window }
+        return nil
+    }
+    // docs/spec/UIKit/TouchEvents.md: focus_default_responder.
+    open var canBecomeFirstResponder: Bool { false }
+    // docs/spec/UIKit/TouchEvents.md: focus_default_responder.
+    open var canResignFirstResponder: Bool { true }
+    open var isFirstResponder: Bool { focusWindow?.focusedResponder === self }
+    @discardableResult
+    open func becomeFirstResponder() -> Bool {
+        guard let window = focusWindow else { return false }
+        if window.focusedResponder === self { return true }
+        guard canBecomeFirstResponder, focusWindow === window else { return false }
+        if let previous = window.focusedResponder, previous !== self {
+            guard previous.resignFirstResponder(), focusWindow === window else { return false }
+        }
+        guard window.focusedResponder == nil || window.focusedResponder === self else { return false }
+        window.focusedResponder = self
+        return true
+    }
+    @discardableResult
+    open func resignFirstResponder() -> Bool {
+        guard let window = focusWindow, window.focusedResponder === self, canResignFirstResponder,
+              window.focusedResponder === self else { return false }
+        window.focusedResponder = nil
+        return true
+    }
     open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesBegan(touches, with: event) } }
     open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesMoved(touches, with: event) } }
     open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesEnded(touches, with: event) } }
@@ -145,6 +176,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func tintColorDidChange() {}
     open var window: UIWindow? { attachedWindow }
     private func updateWindow(_ newWindow: UIWindow?) {
+        if let previous = attachedWindow, previous !== newWindow,
+           let responder = previous.focusedResponder,
+           responder === self || responder === owningController {
+            previous.focusedResponder = nil
+        }
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
         for child in layerSubviews { child.updateWindow(newWindow) }
@@ -594,6 +630,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 @objc(UIWindow)
 open class UIWindow: UIView {
     internal private(set) static weak var keyWindow: UIWindow?
+    internal weak var focusedResponder: UIResponder?
     private var controller: UIViewController?
     private var presentedController: UIViewController?
     private var presentationContainer: UIView?

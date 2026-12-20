@@ -9,7 +9,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TouchEvents.md`.
   `UIPinchGestureRecognizer`, `UIRotationGestureRecognizer`, `UISwipeGestureRecognizer`, `UIHoverGestureRecognizer`. None is declared.
 - Multi-touch: more than one finger, `isMultipleTouchEnabled` and `isExclusiveTouch` on `UIView`, and the effect of
   `numberOfTouchesRequired` above 1. The properties are declared; the views' two are unimplemented.
-- `UIControl` with its target and action and its event tracking, and the controls built on it.
+- `UIControl` target/action and event tracking, and controls other than the partial `UITextField` editing scope.
 - App-defined recognizers. The module `UIKit.UIGestureRecognizerSubclass` is not provided, and the methods for subclasses
   are not declared: the four touch and four press methods of the recognizer, `touchesEstimatedPropertiesUpdated(_:)`, `reset()`,
   `ignore(_:for:)` (two), `canPrevent(_:)`, `canBePrevented(by:)`, `shouldReceive(_:)`, `shouldRequireFailure(of:)`,
@@ -79,3 +79,9 @@ The package-only tap injection accepts a caller-supplied timestamp (zero by defa
 The target judge passed all 185 public TouchEvents probes. The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` also passed on the target. Its assertions are documentation-based and do not compare with an oracle.
 
 - First-responder acquisition, refusal, resignation and transfer have probes pending oracle confirmation and implementation. Unicode text delivery through `UIKeyInput` and the text-bearing session snapshot await the real app-scenario recording and replay.
+
+The target judge passed all 208 public TouchEvents probes, including the additional focus and direct key-input probes in the memo.
+The target can route `nashi type` to the focused field, but the live scenario is still needed to establish
+the interaction snapshots. `UITextInputTraits`, `UIControl` and `UITextField` are partially declared;
+font and accessibility defaults, input traits, selection, cursor/marked-text editing, keyboard appearance,
+and focus across window or scene changes remain outside these observations.

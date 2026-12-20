@@ -79,14 +79,13 @@ input returns a failure diagnostic using the same response header.
 `nashi tap x,y` and `nashi type text` select the session as observation commands
 do. The explicit NashiHost server can supply tap and text providers returning
 whether delivery succeeded. UIKit handles a tap in the key window through
-its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit
-has no text-input responder implementation yet, so its session reports an
-unavailable text provider. Selector resolution, focus, and editing behavior
-are owed by the later input and controls work.
+its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit delivers text through `UIKeyInput.insertText(_:)` on the key window's actual first responder.
+A session without a focused input returns a failure diagnostic. The target's direct focus and editing
+behavior is established by the public `UIKit/TouchEvents` goldens; selector resolution and more general
+editing behavior are owed by the later input and controls work.
 
-The missing UIKit text path requires public `UIResponder` first-responder
-members and the `UIKeyInput` protocol. The focus declarations and probes are recorded in [TouchEvents](../UIKit/TouchEvents.md#first-responder-focus-and-key-input-additional-scope), pending oracle confirmation. A text request must identify the
-actual first responder and deliver text through its input API. A tap's hit view
-alone does not establish focus. The recorded interaction and focus contract
-must be supplied by the appropriate spec/probe and oracle app work before
-claiming that the UIKit path matches. The live minimal-app scenario now also asks the oracle to capture the focused field before and after Unicode typing. Its replay requires UIKit focus and text-input support and a text-bearing tree snapshot.
+The focus contract is in `docs/spec/UIKit/TouchEvents.md`. The live minimal-app scenario records
+launch, tap and Unicode typing through XCUITest and compares the resulting trees with the target.
+Field text is included in the target snapshot; the field's font and accessibility metadata await
+oracle observation and their UIKit APIs. The target-only test verifies that typing reaches the
+focused text field. The landing judge determines the interaction match.
