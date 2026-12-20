@@ -489,3 +489,10 @@ The target has no CoreFoundation module for the probes' CFData and CFBoolean
 accessors, although CoreGraphics represents CFData with Data. Image drawing
 is a separate CoreGraphics area. These dependencies and the remaining image
 source behaviors are recorded in the area's known-gaps file.
+
+The separate public target verdicts for `source_png` and `source_jpeg`
+were each 1/1 PASS. The two enum reflection probes, supported identifiers
+and UIKit import visibility also passed their individual target runs. The
+`decode_png` and `decode_jpeg` probes failed to compile because their
+CoreFoundation imports are absent on the target. The area judge reached
+its 200-build retry limit before it could run the remaining public probes.

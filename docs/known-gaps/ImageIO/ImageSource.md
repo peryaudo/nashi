@@ -111,8 +111,63 @@ CoreGraphics/ImageDrawing. The existing probes are retained.
 
 The supported-identifier inventory is declared; GIF and WebP image and frame
 decoding remain outstanding. Thumbnail creation, detailed image properties and
-the remaining incremental transitions also remain outstanding. The full public
-area judge is running.
+the remaining incremental transitions also remain outstanding. The full public-area judge exited 2 after its limit of 200 build retries.
+It reported 200 of 642 probes excluded by compiler diagnostics, with the first
+failure at `apng_default_excluded.swift:4:13` (`no such module 'CoreFoundation'`).
+It did not run the remaining probes or print a final pass count. The list
+above names the 351 public probes with this import dependency, from their
+source imports. `source_identity` additionally requires CFGetTypeID, and
+`mutable_data_ownership` requires the mutable CFData bridge. `class_reflection`
+awaits the foreign Swift class names of CGImageSourceRef and CFArrayRef.
+
+Separate public target verdicts were 1/1 PASS each for `source_png`,
+`source_jpeg`, `supported_identifiers`, `CGImageSourceStatus_reflection`,
+`CGImagePropertyOrientation_reflection` and
+`compile_uikit_import_visibility`. `decode_png` and `decode_jpeg` each
+reported 0/1 PASS with the CoreFoundation build error. `source_gif` and
+`source_webp` each reported 0/1 PASS with an unimplemented
+`CGImageSourceGetCount` trap. `class_reflection` reported 0/1 PASS because
+the source and array have different reflected class names.
+
+The following additional public probes exercise the deferred behaviors
+without the CoreFoundation imports. They did not receive individual verdicts
+in the area run; the names identify the remaining implementation scope.
+
+
+
+- GIF and WebP count and image operations
+
+  `hint_gif_0`, `hint_gif_1`, `hint_gif_2`, `hint_gif_3`,
+  `hint_gif_4`, `hint_gif_5`, `hint_webp_0`, `hint_webp_1`,
+  `hint_webp_2`, `hint_webp_3`, `hint_webp_4`, `hint_webp_5`,
+  `outside_gif_image_1`, `outside_gif_image_9223372036854775807`, `outside_gif_properties_1`, `outside_gif_properties_9223372036854775807`,
+  `outside_gif_status_1`, `outside_gif_status_9223372036854775807`, `outside_gif_thumbnail_1`, `outside_gif_thumbnail_9223372036854775807`,
+  `outside_webp_image_1`, `outside_webp_image_9223372036854775807`, `outside_webp_properties_1`, `outside_webp_properties_9223372036854775807`,
+  `outside_webp_status_1`, `outside_webp_status_9223372036854775807`, `outside_webp_thumbnail_1`, `outside_webp_thumbnail_9223372036854775807`,
+  `update_nonincremental_gif`, `update_nonincremental_webp`.
+
+- Incremental loading
+
+  `incremental_gif_after_final`, `incremental_gif_cut_final`, `incremental_gif_final`, `incremental_gif_fresh`,
+  `incremental_gif_growing`, `incremental_gif_shorter`, `incremental_gif_suffix`, `incremental_gif_two_frame_fresh`,
+  `incremental_gif_two_frame_growing`, `incremental_jpeg_after_final`, `incremental_jpeg_cut_final`, `incremental_jpeg_final`,
+  `incremental_jpeg_fresh`, `incremental_jpeg_growing`, `incremental_jpeg_progressive_fresh`, `incremental_jpeg_progressive_growing`,
+  `incremental_jpeg_shorter`, `incremental_jpeg_suffix`, `incremental_png_after_final`, `incremental_png_cut_final`,
+  `incremental_png_final`, `incremental_png_fresh`, `incremental_png_growing`, `incremental_png_shorter`,
+  `incremental_png_suffix`, `incremental_webp_after_final`, `incremental_webp_cut_final`, `incremental_webp_final`,
+  `incremental_webp_fresh`, `incremental_webp_growing`, `incremental_webp_shorter`, `incremental_webp_suffix`.
+
+- Thumbnail sizing
+
+  `thumbnail_limit_0`, `thumbnail_limit_1`, `thumbnail_limit_12_5`, `thumbnail_limit_15`,
+  `thumbnail_limit_24`, `thumbnail_limit_48`, `thumbnail_limit_64`, `thumbnail_limit_7`,
+  `thumbnail_limit_aspect_2_96_1`, `thumbnail_limit_aspect_2_96_24`, `thumbnail_limit_aspect_2_96_8`, `thumbnail_limit_aspect_96_2_1`,
+  `thumbnail_limit_aspect_96_2_24`, `thumbnail_limit_aspect_96_2_8`, `thumbnail_limit_infinity`, `thumbnail_limit_minus1`,
+  `thumbnail_limit_nan`, `thumbnail_limit_negative_infinity`, `thumbnail_limit_string`.
+
+The non-finite thumbnail inputs `thumbnail_limit_infinity`,
+`thumbnail_limit_negative_infinity`, and `thumbnail_limit_nan` remain in
+the sizing group with their goldens unchanged.
 
 ## Further specification scope
 
