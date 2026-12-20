@@ -307,11 +307,32 @@ public final class CGContext: Hashable {
         guard !rect.isEmpty else { return }
         guard drawingPixelBytes == 4, let space = image.colorSpace,
               let bytes = image.dataProvider?.data,
+              image.decode == nil, !image.bitmapInfo.contains(.floatComponents),
               [CGColorSpaceModel.rgb, .monochrome, .indexed].contains(space.model),
               [8, 16].contains(image.bitsPerComponent),
               let w = Int32(exactly: width), let h = Int32(exactly: height),
               let stride = Int32(exactly: drawingStride),
               width <= 16_384 else {
+            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+        }
+        let sampleSpace = space.model == .indexed ? space.baseColorSpace : space
+        guard let sampleSpace,
+              sampleSpace == CGColorSpaceCreateDeviceRGB() || sampleSpace.name == CGColorSpace.sRGB ||
+              (space.model != .indexed && (sampleSpace == CGColorSpaceCreateDeviceGray() ||
+               sampleSpace.name == CGColorSpace.genericGrayGamma2_2)) else {
+            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+        }
+        // U7–U8: the default interpolation filter is unknown. Only sample
+        // directly when source pixels map one-to-one onto device pixels.
+        let sx = rect.width / CGFloat(image.width)
+        let sy = rect.height / CGFloat(image.height)
+        let a = ctm.a * sx, b = ctm.b * sx
+        let c = ctm.c * sy, d = ctm.d * sy
+        let origin = rect.origin.applying(ctm)
+        guard ((abs(a) == 1 && b == 0 && c == 0 && abs(d) == 1) ||
+               (a == 0 && abs(b) == 1 && abs(c) == 1 && d == 0)),
+              origin.x.isFinite, origin.y.isFinite,
+              origin.x == origin.x.rounded(), origin.y == origin.y.rounded() else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
         let inverse = ctm.inverted()
@@ -369,7 +390,6 @@ public final class CGContext: Hashable {
         defer { pixman_image_unref(destination) }
         var pixels = [UInt32](repeating: 0, count: width)
         var maskPixels = [UInt32](repeating: 0, count: width)
-        let linearScale = image.shouldInterpolate && (rect.width != CGFloat(image.width) || rect.height != CGFloat(image.height))
         for row in 0..<height {
             for column in 0..<width {
                 let amount = Self.coverageProduct(coverage?[row*width+column] ?? 255,
@@ -383,18 +403,7 @@ public final class CGContext: Hashable {
                 u = Self.clamp(u); v = Self.clamp(v)
                 let x = u*CGFloat(image.width)
                 let y = v*CGFloat(image.height)
-                var rgba: [CGFloat]
-                if linearScale {
-                    let sx = max(0, min(CGFloat(image.width-1), x-0.5))
-                    let sy = max(0, min(CGFloat(image.height-1), y-0.5))
-                    let x0 = Int(sx), y0 = Int(sy)
-                    let dx = sx-CGFloat(x0), dy = sy-CGFloat(y0)
-                    let p = sample(x0,y0), q = sample(min(x0+1,image.width-1),y0)
-                    let r = sample(x0,min(y0+1,image.height-1)), t = sample(min(x0+1,image.width-1),min(y0+1,image.height-1))
-                    rgba = (0..<4).map { c in (p[c]*(1-dx)+q[c]*dx)*(1-dy)+(r[c]*(1-dx)+t[c]*dx)*dy }
-                } else {
-                    rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
-                }
+                let rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
                 var packed: UInt32 = 0
                 for c in 0..<4 {
                     packed |= UInt32((Self.clamp(rgba[c]*state.alpha)*255).rounded()) << (8*c)

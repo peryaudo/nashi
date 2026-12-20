@@ -23,6 +23,14 @@ Six separate narrow runs then each reported 1/1 PASS: `decode_png`,
 `decode_png_provider`, `decode_jpeg`, `decode_jpeg_provider`, `source_png`
 and `source_jpeg`.
 
+After the drawing review restricted `CGContext.draw(_:in:byTiling:)` to
+supported color spaces, integer components without decode arrays and
+pixel-aligned one-to-one drawing, the build passed. Twenty individual
+source and decode runs passed, covering both ordinary source probes,
+all ordinary PNG and JPEG drawn probes, and `decode_jpeg_cmyk_provider`.
+The unsupported drawing operations are recorded in
+`docs/known-gaps/CoreGraphics/ImageDrawing.md`.
+
 For `decode_jpeg_cmyk`, the oracle records a 48 × 32 GenericCMYK image
 with 8-bit components and a 192-byte stride. The first drawn sRGB sample
 is (0.733333, 0.27451, 0.282353, 1). The target passes the separate
