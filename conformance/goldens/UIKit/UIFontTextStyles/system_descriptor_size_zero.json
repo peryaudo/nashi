@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_descriptor_size_zero",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 9.014648]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae34dd704dd5d8c1f5b3c0e6a6f41825c9ec5537a9646135359391f36d0b7740"
+}

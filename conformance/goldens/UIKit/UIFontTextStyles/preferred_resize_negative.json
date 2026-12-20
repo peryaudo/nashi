@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_resize_negative",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 1.712891, 11.978027, 9.072754]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "999b265ea893d3a3002a17d88f54523c9fb9d65f7603dfb2ea1b7ee97f56b582"
+}

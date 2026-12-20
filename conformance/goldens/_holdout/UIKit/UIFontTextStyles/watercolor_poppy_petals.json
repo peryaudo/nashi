@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/watercolor_poppy_petals",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [19.0, 18.09082, -4.583008, 22.673828, 0.0, 13.387207, 9.95459]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8378f2010c02e1e5374c72d4256736d7d6f1d59ccd1dbf1e6471dcc2d855b3b0"
+}

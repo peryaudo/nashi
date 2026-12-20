@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_resize_negative_infinity",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [20.0, 17.597656, -2.402344, 20.0, 0.0, 15.302734, 10.820313]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7a037ef0457d927cf18095a1edddfb9b49406e393e7ac9a6f4b07897b44b248"
+}

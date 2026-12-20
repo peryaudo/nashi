@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_descriptor_size_infinity",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": ["infinity", "infinity", "-infinity", "infinity", "nan", "infinity", "nan"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12964e59ff4290398f74d14fe3f1592cfcf9c92f6a5e0ef70922affa6b6f4806"
+}

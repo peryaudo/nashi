@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_descriptor_size_negative_infinity",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 9.014648]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dff61ead79def044a7d19a0c0e5db1dac680069566df5d4f5f95782aa7a015f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weighted_factory_weight_nan",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 8.931641]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6df31e06feabd6a67ab47991fb8444b6f0d5cfd0685d87adad1147207a1964a4"
+}

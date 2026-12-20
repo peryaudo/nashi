@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/honeycomb_wax_cells",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [25.0, 23.803711, -6.030273, 29.833984, 0.0, 17.614746, 13.330078]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fec8c8dc341b27548d04ab082b0938e23b18d732187e0c1de539436810d88584"
+}

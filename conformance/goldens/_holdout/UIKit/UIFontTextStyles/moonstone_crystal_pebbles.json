@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/moonstone_crystal_pebbles",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672, 0.0, 9.159668, 6.830078]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3b955ff9ef0c852b984b9b6f863319542e073564fffd421ce6bc22d85802004"
+}

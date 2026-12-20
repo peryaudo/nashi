@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weighted_factory_large_weight_infinity",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [28.0, 26.660156, -6.753906, 33.414063, 0.0, 19.728516, 15.09375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75b7a3190041f64635ccd71605661562f290af774e66dbefe1e8b2b575d9773a"
+}

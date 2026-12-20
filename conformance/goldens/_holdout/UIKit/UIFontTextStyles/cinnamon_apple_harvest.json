@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/cinnamon_apple_harvest",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [22.0, 20.947266, -5.306641, 26.253906, 0.0, 15.500977, 11.956055]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a3f862a228b00b6ae906a91ee610e2dbebc4337a174e93ac8d142ef12f61308"
+}

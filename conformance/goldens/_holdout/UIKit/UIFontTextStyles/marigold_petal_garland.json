@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/marigold_petal_garland",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [23.0, 21.899414, -5.547852, 27.447266, 0.0, 16.205566, 11.814453]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf806e7c49f23ad15dece47d4e8437bfe2cdfd756a30b58358516303fdbaa6cd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_resize_zero",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 9.014648]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e46d270cef2c68331f8f9647bf6f1956f8a474ea6177bfbb58abe1080c1e57"
+}

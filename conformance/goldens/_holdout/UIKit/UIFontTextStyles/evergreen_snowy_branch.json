@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/evergreen_snowy_branch",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313, 1.679687, 8.455078, 6.316406]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "408b4c8a7d8edbaa75f9e655790716b2bfd39b8f966e6483a8b45bf3dac06ce9"
+}

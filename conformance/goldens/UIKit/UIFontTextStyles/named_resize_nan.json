@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_resize_nan",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [20.0, 17.597656, -2.402344, 20.0, 0.0, 15.302734, 10.820313]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91138977d3053797c449b6eb7ce5de49a5e8984f482a5cc046784629406b444b"
+}
