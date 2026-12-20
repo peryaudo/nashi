@@ -32347,6 +32347,116 @@
       "url": "https://developer.apple.com/documentation/uikit/uibarappearance/init()",
       "area": "UIKit/UINavigationBarAppearance",
       "compileProbe": "UIKit/UINavigationController/compile_UINavigationBarAppearance_init"
+    },
+    {
+      "name": "UIResponder.keyboardDidShowNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardDidShowNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboarddidshownotification",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardDidShowNotification"
+    },
+    {
+      "name": "UIResponder.keyboardDidHideNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardDidHideNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboarddidhidenotification",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardDidHideNotification"
+    },
+    {
+      "name": "UIResponder.keyboardWillChangeFrameNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardWillChangeFrameNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardwillchangeframenotification",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardWillChangeFrameNotification"
+    },
+    {
+      "name": "UIResponder.keyboardDidChangeFrameNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardDidChangeFrameNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboarddidchangeframenotification",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardDidChangeFrameNotification"
+    },
+    {
+      "name": "UIResponder.keyboardFrameBeginUserInfoKey",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardFrameBeginUserInfoKey: String",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardframebeginuserinfokey",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardFrameBeginUserInfoKey"
+    },
+    {
+      "name": "UIResponder.keyboardAnimationDurationUserInfoKey",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardAnimationDurationUserInfoKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardanimationdurationuserinfokey",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardAnimationDurationUserInfoKey"
+    },
+    {
+      "name": "UIResponder.keyboardAnimationCurveUserInfoKey",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardAnimationCurveUserInfoKey: String",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardanimationcurveuserinfokey",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardAnimationCurveUserInfoKey"
+    },
+    {
+      "name": "UIResponder.keyboardIsLocalUserInfoKey",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardIsLocalUserInfoKey: String",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardislocaluserinfokey",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardIsLocalUserInfoKey"
     }
   ]
 }

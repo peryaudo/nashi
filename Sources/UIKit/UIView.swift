@@ -14,6 +14,14 @@ open class UIResponder: NSObject {
     nonisolated public class var keyboardWillShowNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillShowNotification") }
     nonisolated public class var keyboardWillHideNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillHideNotification") }
     nonisolated public class var keyboardFrameEndUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardFrameEndUserInfoKey") }
+    nonisolated public class var keyboardDidShowNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardDidShowNotification") }
+    nonisolated public class var keyboardDidHideNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardDidHideNotification") }
+    nonisolated public class var keyboardWillChangeFrameNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillChangeFrameNotification") }
+    nonisolated public class var keyboardDidChangeFrameNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardDidChangeFrameNotification") }
+    nonisolated public class var keyboardFrameBeginUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardFrameBeginUserInfoKey") }
+    nonisolated public class var keyboardAnimationDurationUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardAnimationDurationUserInfoKey") }
+    nonisolated public class var keyboardAnimationCurveUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardAnimationCurveUserInfoKey") }
+    nonisolated public class var keyboardIsLocalUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardIsLocalUserInfoKey") }
 
     open var next: UIResponder? { /* TouchEvents D24: a plain responder has no next responder. */ nil }
     open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesBegan(touches, with: event) } }
