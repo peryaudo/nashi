@@ -39,14 +39,3 @@ would tell.
 ## Target hit region choices
 
 The target intersects the shape with the gesture frame, uses local coordinates, and evaluates closed contours with the selected fill rule. Group modifiers apply to the individual laid-out members. The oracle has no touch observation for these choices.
-
-## Public probe setup limitations
-
-- `content_shape_group` records separate group children and the neighboring
-  view's frame. On the target it fails to compile at the undeclared
-  `Color.green`. The setup can use `Color(UIColor.green)`.
-- `shape_layers` records the base, background, overlay and outer frames as
-  90 by 53 at (156, 424.5), and the host snapshot. The target fails to
-  compile the closure form of `overlay`. The declared view-argument
-  `overlay(_:alignment:)` now shares the background layout machinery and
-  can be used with the same measured stroke as its argument.
