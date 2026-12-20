@@ -6,8 +6,11 @@
       "kind": "value",
       "value": [
         {
+          "balancedMargins": true,
           "centered": true,
           "clipped": true,
+          "fitsFirstLineHeight": true,
+          "fitsFirstLineWidth": true,
           "fitsMeasuredWidth": false,
           "hidden": false,
           "size": 17.0,
@@ -23,8 +26,7 @@
           "barHeight": 54.0,
           "barWidth": 402.0,
           "containerVertical": [11.666667, 20.666667],
-          "leadingMargin": 183.0,
-          "trailingMargin": 183.333333,
+          "firstLineWidthResidual": 0.317492,
           "verticalFrame": [11.666667, 20.666667]
         }
       ]
@@ -32,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3e115bd853b7fae86c56c8f516178ee7dc07ee57c0d88dbdf55e7750262be175"
+  "source_sha256": "c836cb1678182d03853fbf6e2d20927e1f40f3457e2d9f847be03a0e53034fda"
 }
