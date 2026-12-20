@@ -230,3 +230,16 @@ The target decides these by the documentation, and where it is silent by the las
 
 What would settle them on the oracle is a real touch from outside of the process, by XCUITest: taps on the switch, on the label, on each segment and on the track, and a drag in three parts,
 with the written values and the calls of `onEditingChanged` shown on screen.
+
+## Probe coverage
+
+The compile probes exercise the new SwiftUI signatures and the documented UIKit
+control members without constructing UIKit controls at runtime. Public layout
+probes cover bounded and ideal sizes, stack spacing, labels, divider orientation,
+and circular progress style scope. Public state probes record the available
+UIKit values, frames, owner and sibling counts, model values, and setter logs.
+A separate tree recording of the composed form follows the same state changes.
+The holdout samples the public behaviors of bounded layout, stack spacing,
+divider orientation, state writes, missing picker tags, and the composed progress
+style with alternate ordinary inputs. The holdout source coverage is under
+`conformance/holdout/`. Oracle observations are still pending.
