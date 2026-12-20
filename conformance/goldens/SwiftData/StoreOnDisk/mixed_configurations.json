@@ -7,22 +7,32 @@
       "value": false
     },
     {
-      "key": "errorType",
+      "key": "savedRows",
       "kind": "value",
-      "value": "NSError"
+      "value": ["row"]
     },
     {
-      "key": "errorDomain",
+      "key": "savedOthers",
       "kind": "value",
-      "value": "NSCocoaErrorDomain"
+      "value": [7]
     },
     {
-      "key": "errorCode",
+      "key": "diskFileExists",
       "kind": "value",
-      "value": 513
+      "value": true
+    },
+    {
+      "key": "rows",
+      "kind": "value",
+      "value": ["row"]
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": []
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8f898159a0ceffa9e825e5a8e32a7f10ad9b28b23447798bfc48b0916dc3f2a6"
+  "source_sha256": "0cd541da89507476fc23dd872c2f9700b9cd8c6590314a9cc1781b800f55653f"
 }
