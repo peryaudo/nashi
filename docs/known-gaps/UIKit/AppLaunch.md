@@ -87,3 +87,7 @@ correction reported 102 of 111 passing, with the eight callback gaps that fail i
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.
+
+The public conformance run for `UIKit/AppLaunchQuarantined` again reported 102 of 111 passing, with the same
+nine failures named above. The callback failures await `UIKit/AppLaunchReentrantPresentation`. The quarantine
+decision requires the probe author's changes and repeat oracle observations under §7.2.
