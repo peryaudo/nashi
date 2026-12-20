@@ -227,10 +227,12 @@ from other same-spelled members in the app.
 
 The app's `extension ModelContainer` reads the bare property in
 `configurations.first?.name`. The `compile_ownership_type_ModelContainer`
-witness establishes the receiver type, but no compile witness yet establishes
-its `configurations` property's collection type or `ModelConfiguration.name`.
-The bare property remains in Unresolved instead of being omitted. The collector
-retains the full collection access path for subsequent typed witnesses.
+witness establishes the receiver type. The new
+`compile_ownership_member_ModelContainer_configurations` and
+`compile_ownership_member_ModelConfiguration_name` oracle goldens establish
+successful compilation with a `Set<ModelConfiguration>` result and a `String`
+name result respectively. The typed collection result allows the report to
+follow the path from the bare property to its element's name.
 
 ## Not probed
 
@@ -258,7 +260,7 @@ or receiver returned false. See `docs/spec/Foundation/String.md`.
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/180 PASS` for SwiftUI, `0/25 PASS`
+The filtered Linux conform judges reported `0/180 PASS` for SwiftUI, `0/27 PASS`
 for SwiftData, `0/29 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding

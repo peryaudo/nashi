@@ -22,6 +22,8 @@
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelActor_modelContainer", "reference": "ModelActor.modelContainer", "symbol": "ModelActor.modelContainer"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelActor_modelContext", "reference": "ModelActor.modelContext", "symbol": "ModelActor.modelContext"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelConfiguration_init", "reference": "ModelConfiguration.init(_:schema:isStoredInMemoryOnly:)", "symbol": "ModelConfiguration.init(_:schema:isStoredInMemoryOnly:)"},
+    {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelConfiguration_name", "reference": "ModelConfiguration.name", "symbol": "ModelConfiguration.name", "resultType": "String"},
+    {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelContainer_configurations", "reference": "ModelContainer.configurations", "symbol": "ModelContainer.configurations", "resultType": "Set<ModelConfiguration>"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelContainer_init", "reference": "ModelContainer.init(for:configurations:)", "symbol": "ModelContainer.init(for:configurations:)"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelContext_fetch", "reference": ".fetch(_:)", "symbol": "ModelContext.fetch(_:)"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelContext_insert", "reference": ".insert(_:)", "symbol": "ModelContext.insert(_:)"},
