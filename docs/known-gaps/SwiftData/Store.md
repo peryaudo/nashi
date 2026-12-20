@@ -111,9 +111,11 @@ The set of probes of this area is closed. These points are open for
 
 ## Probe status
 
-The eight `actor_subscript_*` probes (`known`, `wrong_type`, `changed_held`, `changed_unheld`,
-`deleted_held`, `deleted_held_value`, `deleted_unheld`, `deleted_unheld_value`) have no golden. The oracle
-answer for the subscript of a model actor is therefore unknown, and the target cannot be judged on it.
+The six surviving `actor_subscript_*` probes have goldens newer than the judged
+run above. The target has yet to be judged on them. The two deleted-model value
+reads were discarded after the oracle terminated when accessing the persisted
+label of an invalidated model. The memo records this under "Ended the process"
+in the model actor section.
 
 `context_sequential_required_child_parent_fetch`, `context_sequential_required_child_insert_delete`,
 `unique_sequential_required_parent_membership` and `context_model_known_identifier` have goldens newer

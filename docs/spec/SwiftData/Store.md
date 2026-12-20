@@ -292,8 +292,6 @@ only type-check them, within closures that are never called.
   observe each separately on a bounded data set, including the error domain and
   code if the request throws.
 
-- The subscript of a model actor: the inputs are those of the `actor_subscript_*`
-  probes, which have no golden (see "Model actor and context identifier lookups").
 - A save after the fetch of `context_sequential_required_child_parent_fetch`,
   which emptied the held parent's array while the inserted child was pending:
   whether the child is stored with its parent, and what both arrays then hold.
@@ -1325,5 +1323,22 @@ the lookup. `model(for:)` then gives a model of the right type, attached to the
 fresh context, with the identifier asked for and the stored label. Afterwards
 `registeredModel(for:)` gives that same object, and so does a fetch.
 
-The eight `actor_subscript_*` probes have no golden, so this memo states no
-answer for the subscript.
+The six surviving `actor_subscript_*` goldens record a known identifier
+returning an attached model with the saved identifier and original label.
+An identifier of the wrong type returns nil. After a writer changes and saves
+the label, the actor reads the updated label, including when it already holds
+the model. After a writer deletes and saves the model, the actor still receives
+an attached model with the matching identifier. If the actor held it before
+the deletion, the lookup returns the same object.
+
+### Ended the process
+
+The oracle terminated in `actor_subscript_deleted_held_value` and
+`actor_subscript_deleted_unheld_value` when reading `row.label` on the `Row`
+returned by the actor's subscript after another context deleted the row and
+saved. Both a previously held row and a newly looked-up row terminated with
+the diagnostic that the model was invalidated because its backing data could
+no longer be found. Reading a persisted property requires backing data that
+has not been removed from the store. Both probes were discarded. The existing
+deleted-identifier lookup probes stop before the property read, and the changed
+and known identifier probes cover the nearest saved inputs with backing data.
