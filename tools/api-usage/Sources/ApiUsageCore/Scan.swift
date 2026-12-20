@@ -279,8 +279,16 @@ public enum Scan {
             for (original, count) in file.memberReferences {
                 var reference = original
                 let expected = reference.name.hasPrefix("=")
-                let marker = expected ? "=" : ""
-                if expected { reference.name.removeFirst() }
+                let bareExtension = reference.name.hasPrefix("~")
+                let marker = expected ? "=" : bareExtension ? "~" : ""
+                if expected || bareExtension { reference.name.removeFirst() }
+                if bareExtension, let separator = reference.name.range(of: "..") {
+                    let owner = String(reference.name[..<separator.lowerBound])
+                    let member = String(reference.name[separator.upperBound...])
+                    if declares(owner, member: member) || isOwn(reference) { continue }
+                    tally.members[marker + reference.name, default: 0] += count
+                    continue
+                }
                 if let separator = reference.name.range(of: "..") {
                     let owner = String(reference.name[..<separator.lowerBound])
                     var tail = reference.name[separator.upperBound...]
@@ -289,7 +297,7 @@ public enum Scan {
                     if bare {
                         let types = Set(reference.enclosing.compactMap { propertyType($0, member: owner) })
                         rootType = types.count == 1 ? types.first : nil
-                    } else if tail.hasPrefix("."), let dot = owner.lastIndex(of: ".") {
+                    } else if tail.hasPrefix("."), !owner.contains("("), let dot = owner.lastIndex(of: ".") {
                         rootType = propertyType(String(owner[..<dot]), member: String(owner[owner.index(after: dot)...]))
                     } else {
                         rootType = nil
@@ -324,6 +332,8 @@ public enum Scan {
                     } else if !ownProperty {
                         tally.members[marker + reference.name, default: 0] += count
                     }
+                } else if reference.name.contains("..") && reference.name.components(separatedBy: "..").first?.contains("(") == true {
+                    tally.members[marker + reference.name, default: 0] += count
                 } else if isOwn(reference), let separator = reference.name.range(of: "..") {
                     let owner = String(reference.name[..<separator.lowerBound]).replacingOccurrences(of: "<>", with: "")
                     let bases = inherited[owner, default: []].subtracting(topLevel)

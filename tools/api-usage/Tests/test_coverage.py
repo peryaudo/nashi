@@ -76,6 +76,64 @@ class UsageCoverage(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         return result.stderr
 
+    def test_first_app_resolves_extension_properties_and_call_results(self):
+        self.docs(symbol("Value", "struct"), symbol("Returned", "struct"),
+                  symbol("Mapping", "protocol"), symbol("Returned:Mapping", "conformance"),
+                  symbol("Value.environment", "property"), symbol("Value.userInfo", "property"),
+                  symbol("Value.make()", "method", declaration="func make() -> Returned"),
+                  symbol("Mapping.map(_:)", "method"),
+                  symbol("Returned.choice", "property"),
+                  symbol("Value.convert(using:)", "method", declaration="func convert(using value: Returned) -> Int"),
+                  symbol("ExternalError.description", "property"))
+        self.put("docs/first-app-ownership.json", json.dumps({"version": 2, "groups": [], "aliases": []}))
+        context_probe = "Kit/FirstAppInventory/compile_ownership_member_contextual"
+        context_source = "// Fixture: Value accepts Returned.otherChoice in contextual(_:)\n"
+        self.put("conformance/probes/" + context_probe + ".swift", context_source)
+        self.put("conformance/goldens/" + context_probe + ".json", json.dumps({
+            "schema": 1, "probe": context_probe, "source_sha256": hashlib.sha256(context_source.encode()).hexdigest(),
+            "records": [{"key": "compiles", "kind": "value", "value": True}], "screenshots": []}))
+        self.put("docs/first-app-compile-probes.json", json.dumps({"version": 2, "entries": [
+            {"probe": context_probe, "reference": "^contextual(_:)..otherChoice", "symbol": "Returned.otherChoice"}]}))
+        self.put("app/Package.swift", """// swift-tools-version: 6.1
+import PackageDescription
+let package = Package(name: "Fixture", targets: [.target(name: "Fixture")])
+""")
+        self.put("app/Sources/Fixture/App.swift", """import Kit
+struct Local {
+    var environment: Int
+    var choice: Int
+    var otherChoice: Int
+    var description: Int
+    func map(_ transform: () -> Int) {}
+}
+extension Value {
+    func localResult() -> Returned { fatalError() }
+    func use() {
+        _ = environment["key"]
+        _ = userInfo
+        _ = make().map { $0 }
+        _ = localResult().map { $0 }
+        _ = self.convert(using: .choice)
+        _ = self.contextual(.otherChoice)
+    }
+    func shadow(environment: Int) { _ = environment }
+    func shadowLocal() { let userInfo = 1; _ = userInfo }
+}
+func show(error: ExternalError) { _ = error.description }
+""")
+        (self.root / "packages").mkdir()
+        result = run([TOOL.with_name("first-app"), "--root", self.root,
+                      "--app", self.root / "app", "--packages", self.root / "packages"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.root / "docs/first-app.md").read_text()
+        self.assertIn("| .environment | members | 1 | yes | yes | Value.environment (written receiver root: Value) |\n", report)
+        self.assertIn("| .userInfo | members | 1 | yes | yes | Value.userInfo (written receiver root: Value) |\n", report)
+        self.assertIn("| .map() | members | 1 | yes | yes | Mapping.map(_:) (documented receiver result: Value.make()) |\n", report)
+        self.assertIn("| .map() | members | 1 | yes | yes | Mapping.map(_:) (resolved app property chain: Value.localResult()) |\n", report)
+        self.assertIn("| .description | members | 1 | yes | yes | ExternalError.description (written receiver root: ExternalError) |\n", report)
+        self.assertIn("| .choice | members | 1 | yes | yes | Returned.choice (documented argument type: Returned) |\n", report)
+        self.assertIn(f"| .otherChoice | members | 1 | no | no | Returned.otherChoice (oracle argument type: Returned) (oracle compiles: {context_probe}) (receiver candidate) |\n", report)
+
     def test_first_app_report_reads_production_and_dependency_sources(self):
         self.docs(symbol("Value", "struct"), symbol("Value.init()", "init"),
                   symbol("Value.missing", "property", compileProbe=None),

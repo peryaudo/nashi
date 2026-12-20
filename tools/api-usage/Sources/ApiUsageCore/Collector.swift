@@ -383,6 +383,16 @@ private final class Collector: SyntaxVisitor {
         return nil
     }
 
+    private func extensionType(at node: some SyntaxProtocol) -> String? {
+        var ancestor = node.parent
+        while let scope = ancestor {
+            if let ext = scope.as(ExtensionDeclSyntax.self) { return typePath(ext.extendedType) }
+            if scope.is(ClassDeclSyntax.self) || scope.is(StructDeclSyntax.self) || scope.is(ActorDeclSyntax.self) || scope.is(EnumDeclSyntax.self) { break }
+            ancestor = scope.parent
+        }
+        return nil
+    }
+
     private func expressionOrigin(_ expression: ExprSyntax, allowLocalMember: Bool = false) -> String? {
         if let cast = expression.as(AsExprSyntax.self) { return annotationRoot(cast.type) }
         if let sequence = expression.as(SequenceExprSyntax.self),
@@ -396,6 +406,15 @@ private final class Collector: SyntaxVisitor {
             if call.calledExpression.is(ArrayExprSyntax.self) { return "Array<>" }
             if call.calledExpression.is(DictionaryExprSyntax.self) { return "Dictionary<>" }
             if let type = typePath(call.calledExpression) { return type + ".." }
+            if let member = call.calledExpression.as(MemberAccessExprSyntax.self), let base = member.base,
+               let owner = deepReceiverRoot(base), let name = identifier(member.declName.baseName) {
+                return owner + "." + name + labels(call) + "."
+            }
+            if let reference = call.calledExpression.as(DeclReferenceExprSyntax.self),
+               let name = identifier(reference.baseName), !isBoundValue(name, at: reference),
+               let owner = extensionType(at: reference) {
+                return owner + "." + name + labels(call) + "."
+            }
             return staticExpressionRoot(call.calledExpression).map { $0 + ".<result>." }
         }
         if let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
@@ -532,6 +551,10 @@ private final class Collector: SyntaxVisitor {
         }
         if let optional = expression.as(OptionalChainingExprSyntax.self) {
             return deepReceiverRoot(optional.expression)
+        }
+        if let reference = expression.as(DeclReferenceExprSyntax.self), let name = identifier(reference.baseName),
+           !isBoundValue(name, at: reference), let owner = extensionType(at: reference) {
+            return owner + "." + name
         }
         return nil
     }
@@ -690,7 +713,12 @@ private final class Collector: SyntaxVisitor {
 
     override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind {
         if isMember(node), !isOverride(node.modifiers), let name = identifier(node.name) {
-            recordDeclaredMember(name + labels(node.signature.parameterClause))
+            let spelling = name + labels(node.signature.parameterClause)
+            recordDeclaredMember(spelling)
+            if extendedReferences, let result = node.signature.returnClause.flatMap({ propertyAnnotationRoot($0.type) }) {
+                let owner = enclosingTypes.flatMap { $0 }.joined(separator: ".")
+                if !owner.isEmpty { facts.propertyTypes[owner + "." + spelling, default: []].insert(result) }
+            }
         } else if extendedReferences, !isMember(node), localDepth == 0, let name = identifier(node.name) {
             facts.declaredMembers.insert(name + labels(node.signature.parameterClause))
         }
@@ -823,19 +851,14 @@ private final class Collector: SyntaxVisitor {
             }
         } else if extendedReferences, let name = identifier(node.baseName) {
             if let call = call(of: node) {
-                var ancestor = node.parent
-                var extensionType: String?
-                while let scope = ancestor {
-                    if let ext = scope.as(ExtensionDeclSyntax.self) {
-                        extensionType = typePath(ext.extendedType)
-                        break
-                    }
-                    if scope.is(ClassDeclSyntax.self) || scope.is(StructDeclSyntax.self) || scope.is(ActorDeclSyntax.self) || scope.is(EnumDeclSyntax.self) { break }
-                    ancestor = scope.parent
+                record(member: (extensionType(at: node).map { $0 + "..." } ?? "") + name + labels(call))
+            } else {
+                if let owner = extensionType(at: node) {
+                    record(member: "~" + owner + ".." + name)
                 }
-                record(member: (extensionType.map { $0 + "..." } ?? "") + name + labels(call))
-            } else if let access = node.parent?.as(MemberAccessExprSyntax.self), access.base?.id == node.id {
-                record(member: name)
+                if let access = node.parent?.as(MemberAccessExprSyntax.self), access.base?.id == node.id {
+                    record(member: name)
+                }
             }
         }
         return .visitChildren

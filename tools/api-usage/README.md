@@ -236,7 +236,14 @@ type-shaped attribute supplies that attribute as a candidate backing-storage typ
 The backing-storage name itself belongs to the app. An unresolved assigned type
 cannot supply a module candidate.
 A single-argument method context carries `^` and its written call spelling; agreeing
-documented parameter types can establish the expected type. An attribute argument
+documented parameter types can establish the expected type. A typed oracle witness can
+also use the exact contextual key (for example, `^method(_:)..member` with symbol
+`ArgumentType.member`). Bare nonlocal property references inside extensions carry
+`~` and the extended type, and require direct member evidence. Written method result
+paths retain the call spelling, including argument labels. Source-declared method
+results share the `propertyTypes` mapping with written property types. Documented
+simple method result types and inventoried conformances can establish the receiver
+of a subsequent call. An attribute argument
 origin carries `&` followed by the attribute name. A directly returned implicit
 member uses the declared function result, including `Self` in an extension.
 Multiple candidate modules

@@ -82,7 +82,7 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertEqual(result.members[".schedule()"], 1)
         XCTAssertEqual(result.members["Widget....render()"], 1)
         XCTAssertEqual(result.members["Configuration.standard...configure()"], 1)
-        XCTAssertEqual(result.members["Factory.<result>...activate()"], 1)
+        XCTAssertEqual(result.members["Factory.current()...activate()"], 1)
         XCTAssertEqual(result.members["generatedValue"], 1)
         XCTAssertNil(result.members["queue"])
         XCTAssertEqual(result.members["Options..banner"], 1)

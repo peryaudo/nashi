@@ -168,6 +168,19 @@ compiles `@Attribute(.unique)`. Its related contextual reference supplies the
 SwiftData candidate for this argument without attributing a nominal `Attribute`
 member declaration to the macro.
 
+The bare property references in the app's `ProcessInfo` and `Notification`
+extensions match `ProcessInfo.environment` and `Notification.userInfo` in the
+Foundation inventory. The directly written `Error` receiver matches the
+inventory entry `Error.localizedDescription`, independently of app declarations
+of that spelling on other types. The source declaration of `Store.updates(for:)`
+returns `AnyPublisher`, and the documented `NotificationCenter.publisher(for:object:)`
+returns `NotificationCenter.Publisher`. Both types have documented `Publisher`
+conformances in the inventories. These result paths allow the report to attribute
+three subsequent `map` calls to Combine's `Publisher` member candidates. The app's
+`.font(.title)` argument remains unresolved pending a typed contextual witness for
+`SwiftUI.Font.title` in that call; `SwiftUI/FirstAppInventory/compile_ownership_member_font`
+only establishes the spelling with `.footnote`.
+
 ## Not probed
 
 The mapping deliberately distinguishes a type or function reference from a call.

@@ -296,7 +296,7 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
     used_app_property = False
     for position, member in enumerate(parts[split:], start=split):
         unwrap = unwrap_final and position == len(parts) - 1
-        path = current + "." + member
+        path = current.removesuffix("<>") + "." + member
         qualified_path = module + "." + path if module else path
         if path in property_types or qualified_path in property_types:
             values = property_types.get(path, set()) | property_types.get(qualified_path, set())
@@ -312,9 +312,15 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
             used_app_property = True
             continue
         results = set()
-        for owner_module, (_, entries, _, _) in indices.items():
+        for owner_module, (_, entries, functions, methods) in indices.items():
             if module and module != owner_module:
                 continue
+            if "(" in member:
+                matches = entries.get(path, ()) or usage["match_member_call"](path, functions, methods)
+                for entry in matches:
+                    result = entry["declaration"].rsplit(" -> ", 1)[-1]
+                    if result in known_types:
+                        results.add((owner_module, result))
             for entry in entries.get(path, ()):
                 if entry["kind"] != "property":
                     continue
@@ -408,6 +414,13 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     known_types = set().union(*(set(index[0]) for index in indices.values()))
     known_types.update(name for _, entries, _, _ in indices.values() for name, group in entries.items()
                        if any(entry["kind"] in usage["TYPE_KINDS"] for entry in group))
+    conformances = defaultdict(set)
+    for _, entries, _, _ in indices.values():
+        for name, group in entries.items():
+            if any(entry["kind"] == "conformance" for entry in group):
+                receiver_type, _, protocol = name.partition(":")
+                if protocol:
+                    conformances[receiver_type].add(protocol)
     known_types.update({"String", "Bool", "Int", "Double", "Float", "Array", "Dictionary", "Set", "Optional", "Result"})
     collection_results = {spelling: "Array<>" for element in known_types
                           for spelling in (f"[{element}]", f"[{element}]?", f"Array<{element}>", f"Array<{element}>?")}
@@ -418,7 +431,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         expected_type = written.startswith("=")
         attribute_context = written.startswith("&")
         argument_context = written.startswith("^")
-        receiver, separator, member = written.lstrip("!=&^").partition("..")
+        bare_extension = written.startswith("~")
+        receiver, separator, member = written.lstrip("!=&^~").partition("..")
         constructor = member.startswith("..")
         deep = member.startswith(".") and not constructor
         if constructor or deep:
@@ -439,8 +453,22 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 continue
         scope = scopes[written, kind]
         argument_result = None
+        contextual_witnesses = {}
         if argument_context:
             argument_result = documented_argument_type(receiver, scope, suffixes, known_types, own)
+            if not argument_result:
+                # A typed oracle call can establish an argument context absent
+                # from the inventory. Use the exact contextual reference key.
+                contextual_witnesses = {module: oracle_probes[module, written] for module in modules
+                                        if (module, written) in oracle_probes}
+                receivers = {(module, entry["symbol"].rpartition(".")[0])
+                             for module, group in contextual_witnesses.items() for entry in group}
+                if len(receivers) == 1:
+                    module, argument_result = next(iter(receivers))
+                    if not argument_result:
+                        contextual_witnesses = {}
+                else:
+                    contextual_witnesses = {}
             if argument_result:
                 receiver, deep, constructor = argument_result, False, False
             else:
@@ -460,6 +488,20 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         written_receiver = bool(separator and not deep and not constructor and not generated_owner)
         name = "." + member if member else receiver
         stem, labels = usage["call_parts"](name)
+        if separator and not deep and not constructor and not bare_extension:
+            concrete = receiver.partition(".")[2] if receiver.partition(".")[0] in modules else receiver
+            if not any(own.get(concrete + stem, ())) and not any(
+                    entries.get(concrete + name, ()) or usage["match_member_call"](concrete + name, functions, methods)
+                    for _, entries, functions, methods in indices.values()):
+                protocols = {protocol for protocol in conformances.get(concrete, ())
+                             if any(entries.get(protocol + name, ()) or usage["match_member_call"](protocol + name, functions, methods)
+                                    for _, entries, functions, methods in indices.values())}
+                if len(protocols) == 1:
+                    original_receiver = receiver
+                    receiver = next(iter(protocols))
+                    if documented_result is None:
+                        documented_result = original_receiver, False
+                    generic_receiver = False
         own_stems = [stem] if "." in stem else [stem, "." + stem]
         if separator:
             own_stems.append(receiver + stem)
@@ -485,7 +527,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 owners[module] = "root oracle compile: " + ", ".join(entry["probe"] for entry in root_probes)
             if root_name in types or root_name in declarations[module]:
                 owners[module] = "receiver type inventory or declaration"
-            exact = oracle_probes.get((module, qualified), ())
+            exact = contextual_witnesses.get(module, ()) or oracle_probes.get((module, qualified), ())
             if separator:
                 receiver_member = receiver.removeprefix(module + ".") + name
                 direct_witness = oracle_probes.get((module, receiver_member), ())
@@ -513,6 +555,12 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                                if documented is not None and contains_labels(documented, member_labels)]
             if matches or qualified in declarations[module] or module in witnesses:
                 candidates.append((module, qualified, matches))
+        if separator and not deep and not constructor and not owners:
+            owners = {module: "direct member inventory, declaration or witness" for module in direct_member_modules}
+        if bare_extension:
+            candidates = [item for item in candidates if item[0] in direct_member_modules]
+            if not candidates:
+                continue
         # An explicit module qualifier can disambiguate. Ordinary imports cannot,
         # since another module may re-export an equally named declaration.
         if generated_owner:
@@ -526,7 +574,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         constructor_candidates = {module for module in receiver_modules
                                   if (module == explicit_module or (module, receiver.removeprefix(module + ".").partition(".")[0]) in oracle_probes)
                                   and receiver.removeprefix(module + ".").partition(".")[0] not in indices[module][0]}
-        if (deep or constructor) and not (receiver_modules & supported_modules or constructor and constructor_candidates):
+        if (deep and "(" in receiver and not witnesses or
+                (deep or constructor) and not (receiver_modules & supported_modules or constructor and constructor_candidates)):
             separator = ""
             explicit_module = None
             owners = {}
@@ -642,7 +691,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                       "unknown" if passed and not has_target_witness else "no")
             detail = ", ".join(sorted(names))
             if argument_result:
-                detail += f" (documented argument type: {argument_result})"
+                basis = "oracle argument type" if contextual_witnesses else "documented argument type"
+                detail += f" ({basis}: {argument_result})"
             elif attribute_context and separator:
                 detail += f" (attribute argument origin: {receiver})"
             elif documented_result:
