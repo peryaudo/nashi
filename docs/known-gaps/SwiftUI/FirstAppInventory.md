@@ -2,7 +2,7 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 154 probes wait for
+module in the filtered probe build, so these 155 probes wait for
 harness/first-app-modules and SwiftUI/FirstAppDeclarations.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
@@ -107,6 +107,7 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_padding_edges`
 - `compile_ownership_member_padding_length`
 - `compile_ownership_member_padding`
+- `compile_ownership_member_preference`
 - `compile_ownership_member_refreshable`
 - `compile_ownership_member_resizable`
 - `compile_ownership_member_searchable`

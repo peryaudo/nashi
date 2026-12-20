@@ -9,9 +9,9 @@ references, including the explicit receiver spelling used in a member witness.
 
 ## Oracle answers
 
-The 218 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
+The 225 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
 UserNotifications, Dispatch, Foundation and Combine, plus two target-area Foundation
-witnesses (220 total), each have a current
+witnesses (227 total), each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
 
@@ -87,6 +87,17 @@ and trailing closure, `UNAuthorizationOptions.alert` and `.sound`,
 IDs and written spellings are in the compile mapping. A longer receiver chain root
 can help distinguish a same-spelled app member when a matching module witness exists.
 
+The seven further public compile goldens record `compiles = true` for both
+written Dispatch `asyncAfter` call spellings (the explicit `execute:` witness
+uses a `DispatchWorkItem`, the trailing-closure witness an empty closure),
+`Color.clear.preference(key:value:)` with a minimal `PreferenceKey` and an Int,
+and the read and nil assignment of `UNUserNotificationCenter.current().delegate`.
+The `NSValue_cgRectValue` witnesses compile the property on `Foundation.NSValue`
+both with Foundation alone and with UIKit imported. The report attributes the
+reference to Foundation based on the Foundation-only availability and the
+written NSValue receiver; the UIKit witness also establishes visibility in that
+import configuration.
+
 ## Source receiver evidence
 
 The source-only collector retains roots from explicit type annotations, constructor
@@ -113,20 +124,19 @@ compile probe. Additional missing inventory names remain in Unresolved until the
 public declarations or qualified witnesses supply ownership evidence. An app-defined
 nested type such as `EnvironmentValues.Diff` is excluded from the framework inventory.
 
-The source uses `DispatchQueue.main.asyncAfter` with a `DispatchTime` deadline
-and either a trailing closure or an explicit `execute` argument. It also uses
-`Color.clear.preference(key:value:)` and `UNUserNotificationCenter.current().delegate`.
-The existing witnesses of the intermediate `main`, `clear`, and `current` references
-do not establish their result types or these subsequent members. Independent compile
-witnesses for the written calls and the delegate property would settle the ownership
-candidates without inferring the type of an intermediate expression. The source cast
-to `NSValue` establishes the receiver of `cgRectValue`; its declaring module and target
-compile availability still need a qualified witness, including which import is required.
+These observations do not record the getter result type or
+its behavior for arbitrary NSValue storage. `Foundation/KVC/g6_rect_bytes` records
+the CGRect type encoding `{CGRect={CGPoint=dd}{CGSize=dd}}` and four boxed
+coordinates through KVC. A direct `cgRectValue` value observation needs a typed
+CGRect result, coordinates from an NSValue created using that encoding, and
+separate observations for other boxed encodings and sizes. The getter is not yet
+in `api-docs/Foundation.json`; an inventory entry is required before exposing it
+on the target.
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/154 PASS` for SwiftUI, `0/24 PASS`
-for SwiftData, `0/17 PASS` for UIKit, and `0/16 PASS` for UserNotifications. Their
+The filtered Linux conform judges reported `0/155 PASS` for SwiftUI, `0/24 PASS`
+for SwiftData, `0/18 PASS` for UIKit, and `0/18 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.
@@ -150,8 +160,17 @@ now have declarations under Sources/Foundation, so the item lists that area in
 probe and oracle golden, and routes the original qualified alias witness through the
 Foundation implementation that declares it.
 
-The current target judges reported Foundation/FirstAppInventory `2/2 PASS`,
+The previous target judges reported Foundation/FirstAppInventory `2/2 PASS`,
 Foundation/CombineAliases `29/29 PASS` and Foundation/NSError `526/526 PASS`, including
 the compile and value probes of `NSUserCancelledError`. The report overlays these
 current public results on the recorded passing list. The formerly failing Foundation
 witnesses now pass, so their outstanding probe-placement and inventory notes are resolved.
+
+The Dispatch ownership area is now listed in `conformance/TARGET_AREAS.txt` and
+the filtered target judge reported `6/6 PASS`, including both new `asyncAfter`
+call spellings. Foundation/FirstAppInventory reported `2/3 PASS` with the new
+`compile_ownership_member_NSValue_cgRectValue` failing to compile. Its oracle
+compile witness is available, but the target declaration and getter behavior
+remain open pending the inventory and direct value observations above. This
+failure is distinct from the missing-module gaps. The generated report uses the
+current target verdicts for both areas.
