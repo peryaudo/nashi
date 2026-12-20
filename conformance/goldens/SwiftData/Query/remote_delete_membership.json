@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Query/remote_delete_membership",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b57378c8fa0cea61979d34feb4c365bbe7659041382b57aeab8e2ddcd959089e"
+}

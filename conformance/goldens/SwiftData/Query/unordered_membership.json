@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Query/unordered_membership",
+  "records": [
+    {
+      "key": "beforeSave",
+      "kind": "value",
+      "value": ["1", "2", "3"]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": ["1", "2", "3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf8b0d79e3d229e6086dc8d2eedbc65667796418b5bf64a3d20fb467602721f5"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftData/Query/saved_pending_membership",
+  "records": [
+    {
+      "key": "beforeSaveForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "beforeSaveReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "beforeSaveOptionalForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "beforeSaveOptionalReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "beforeSaveDescriptorForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "beforeSaveDescriptorReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "beforeSaveFetchForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "beforeSaveFetchReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledOptionalForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledOptionalReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledDescriptorForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledDescriptorReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledFetchForward",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    },
+    {
+      "key": "settledFetchReverse",
+      "kind": "value",
+      "value": ["pending", "saved"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58fa860199e1e3e4c1e316485ebb4426cfdd3b319505a0a3ef2aef6c3ee78ef4"
+}
