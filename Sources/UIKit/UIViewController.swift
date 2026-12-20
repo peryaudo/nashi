@@ -238,22 +238,28 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     controller.view.removeFromSuperview()
                     controller.modalContainer = nil
                 }
-                @MainActor func finish(_ controller: UIViewController) {
+                @MainActor func disconnect(_ controller: UIViewController) {
                     controller.presenter?.presented = nil
                     controller.presenter = nil
+                }
+                @MainActor func finish(_ controller: UIViewController) {
                     if disappearing.contains(where: { $0 === controller }) {
                         controller.forwardDidDisappear(flag)
                     }
                     controller.dismissing = false
                 }
-                for controller in interrupted { finish(controller) }
-                for controller in descendants.reversed() where !interrupted.contains(where: { $0 === controller }) {
+                for controller in interrupted {
+                    disconnect(controller)
                     finish(controller)
                 }
-                source.presented = nil
-                target.presenter = nil
+                for controller in descendants.reversed() where !interrupted.contains(where: { $0 === controller }) {
+                    disconnect(controller)
+                    finish(controller)
+                }
+                let targetWasInterrupted = interrupted.contains(where: { $0 === target })
+                if !targetWasInterrupted { disconnect(target) }
                 if full { source.forwardDidAppear(flag) }
-                if !interrupted.contains(where: { $0 === target }) { finish(target) }
+                if !targetWasInterrupted { finish(target) }
                 completion?()
             }
         }

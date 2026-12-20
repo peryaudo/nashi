@@ -113,7 +113,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let sizeChanged = previousSize != layer.bounds.size
             retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
             if sizeChanged { setNeedsLayout() }
-            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var bounds: CGRect {
@@ -584,9 +583,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     internal func refreshSafeAreaAfterAdditionalInsets() {
-        let geometryChanged = retainedSafeAreaFrame != nil
         retainedSafeAreaFrame = nil
-        refreshSafeArea(includingDescendants: !geometryChanged)
+        refreshSafeArea(includingDescendants: false)
+        // I7: contained controller roots observe the new parent insets before their own setters run.
+        for child in subviews where child.owningController != nil {
+            child.refreshSafeArea(includingDescendants: false)
+        }
     }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
@@ -904,14 +906,22 @@ open class UIWindow: UIView {
             let previous = presentedController
             let interrupted = appearancePending && previous?.viewIfLoaded?.window === self
             appearancePending = false
-            if let previous {
-                disappearingRoots.append(previous)
-                if interrupted { previous.forwardIsAppearing(false) }
-                previous.forwardWillDisappear(false)
-            }
             presentedController = nil
             controller = newValue
-            previous?.viewIfLoaded?.removeFromSuperview()
+            presentationGeneration += 1
+            let generation = presentationGeneration
+            if let previous {
+                if interrupted { previous.forwardIsAppearing(false) }
+                previous.forwardWillDisappear(false)
+                disappearingRoots.append(previous)
+                if presentedController !== previous {
+                    previous.viewIfLoaded?.removeFromSuperview()
+                }
+            }
+            guard presentationGeneration == generation else {
+                if presentedController == nil { finishRootDisappearances() }
+                return
+            }
             if !isHidden, newValue != nil {
                 presentRoot()
             } else if interrupted {
@@ -1115,6 +1125,7 @@ open class UIWindow: UIView {
         guard isPresenting(controller, generation) else { return }
         appearancePending = false
         finishRootDisappearances()
+        guard isPresenting(controller, generation) else { return }
         controller.forwardDidAppear(false)
     }
     open override func layoutSubviews() {

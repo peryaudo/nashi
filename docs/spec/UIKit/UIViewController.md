@@ -176,7 +176,10 @@ the question stays there as the description of its probe. In a log, "A > B" mean
     then has 12.
   - `safe_area_after_bounds`: changing the bounds origin and size gives the child top 52 immediately; the nested top remains 32
     until layout, then becomes 52.
-  - Both setters deliver the child view callback followed by its controller callback before returning. Layout delivers the nested
+  - `safe_area_after_frame`: assigning a new frame gives the child top 22 immediately and the nested top remains 32 until layout,
+    when it becomes 12. `safe_area_after_additional`: assigning (15, 3, 5, 7) to the child controller's additional insets gives the
+    child (57, 3, 5, 7) immediately, with the nested top remaining 32 until layout, when it becomes 47.
+  - All four setters deliver the child view callback followed by its controller callback before returning. Layout delivers the nested
     view callback. Reading the insets at either point adds no callback.
   - `safe_area_after_transform` and `safe_area_after_anchor_point`: assigning an affine rotation or changing the anchor respectively
     leaves both insets unchanged immediately and after layout, with no callbacks.
@@ -512,8 +515,10 @@ The presenting controller A is the root of a visible key window of the screen's 
   `animated: true` (P5, P9), the arguments, the completion and the point at which `present` returns have to match; the intermediate
   frames and the time do not exist on the target.
 - Insets of the pinned device are a property of the screen (I1), not of a probe's window. A window elsewhere follows whatever rule I2 shows.
-- Changes made from inside one of the callbacks of this memo, such as presenting from `viewWillAppear(_:)` or removing the container from a
-  child's callback, are not asked for. The four reference reads and State only observe.
+- During dismissal the target clears each old presentation relationship once before its completion callbacks, preserving any new
+  presentation established by a callback. During root replacement it installs the new root and invalidates the old appearance generation
+  before sending the old root disappearance callbacks. It checks that generation before proceeding with the replacement or completing a
+  root appearance. The precise oracle behavior for nested changes from these callbacks is unmeasured.
 
 ## Advice to the probe author
 
@@ -551,6 +556,11 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
+- `dismiss(animated:completion:)` on a full-screen presenter whose `viewDidAppear` presents the just-dismissed controller again:
+  record the callbacks, references, completion and `isBeingPresented` before and after the run loop.
+- `UIWindow.rootViewController` changed from the old root's `viewWillDisappear` during a replacement, and from its
+  `viewDidDisappear` during the new root's appearance: record the nested assignment's root, all appearance callbacks, and the final
+  root and view attachment of each controller.
 - I8 measures an affine rotation and one anchor change. Other affine matrices, and restoring identity after the rotation, are
   unmeasured. The target retains insets for a nonidentity affine transform assigned after attachment and resumes recomputation
   on a return to identity.
