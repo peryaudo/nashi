@@ -338,6 +338,24 @@ class LongRunTest(unittest.TestCase):
         result = self.run_it("wait", "unbounded", "5")
         self.assertEqual((result.returncode, result.stdout), (0, "state=exited\nexit=6\nfinished\n"))
 
+    def test_many_ended_children_are_collected_without_a_scan_for_each(self):
+        script = """
+import subprocess, sys, time
+import long_run_worker as worker
+worker.enable_subreaper()
+children = [subprocess.Popen(["/bin/true"]) for _ in range(300)]
+while any(open(f"/proc/{each.pid}/stat").read().rsplit(")", 1)[1].split()[0] != "Z" for each in children):
+    time.sleep(0.01)
+scans = []
+scan = worker.kill_children
+worker.kill_children = lambda preserve: scans.append(len(worker.child_pids())) or scan(preserve)
+worker.reap_children(children[0])
+print(scans[0], len(worker.child_pids()), children[0].returncode, len(scans) <= 3)
+"""
+        ran = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=60,
+                             env=dict(os.environ, PYTHONPATH=HARNESS))
+        self.assertEqual((ran.stdout.split(), ran.stderr), (["300", "0", "0", "True"], ""))
+
     def test_worker_preserves_exit_status_and_reaps_leftover_child(self):
         env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="15")
         started = self.run_it("start", "leftover", "bash", "-c",

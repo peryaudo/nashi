@@ -49,19 +49,21 @@ def reap_children(child, preserve=None):
     while True:
         killed, preserved = kill_children(preserve)
         pending.update(killed)
-        try:
-            pid, status = os.waitpid(-1, os.WNOHANG)
-        except ChildProcessError:
-            return
-        pending.discard(pid)
-        if pid == child.pid:
-            child.returncode = os.waitstatus_to_exitcode(status)
-        elif pid == 0:
-            # If a shared service remains, let it be adopted outside this
-            # reaper. Check again after waitpid in case new orphans arrived.
-            if not pending and preserved and child_pids() <= preserved:
+        # Collect everything that has ended before the next scan: a long run leaves thousands.
+        pid = -1
+        while pid:
+            try:
+                pid, status = os.waitpid(-1, os.WNOHANG)
+            except ChildProcessError:
                 return
-            time.sleep(0.01)
+            pending.discard(pid)
+            if pid == child.pid:
+                child.returncode = os.waitstatus_to_exitcode(status)
+        # If a shared service remains, let it be adopted outside this
+        # reaper. Check again after waitpid in case new orphans arrived.
+        if not pending and preserved and child_pids() <= preserved:
+            return
+        time.sleep(0.01)
 
 
 def supervise(child, deadline):
