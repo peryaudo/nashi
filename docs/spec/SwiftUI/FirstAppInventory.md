@@ -80,7 +80,8 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/<Type>`, one unlisted area per type ([ViewCore](ViewCore.md), "Which area the entries are under") | `View`, `ViewModifier`, `ViewBuilder`, `EmptyView`, `ModifiedContent`, `Group`, `ForEach`, `Binding`, `Environment`, `EnvironmentValues`, `GeometryReader`, `GeometryProxy`, `CoordinateSpaceProtocol`, `UIHostingController`; `Alignment`, `HorizontalAlignment`, `VerticalAlignment`, `Edge`, `EdgeInsets`, `Rectangle` ([Layout](Layout.md)) |
 | `SwiftUI/Updates` | `EnvironmentalModifier`, `EquatableView` |
 | `SwiftUI/Layout` | the stacks, `Spacer`, `Divider`, `ContentMode`, `SafeAreaRegions` |
-| `SwiftUI/Text` | `Text`, `LocalizedStringKey`, `TextAlignment`, `Font` |
+| `SwiftUI/Text` | `LocalizedStringKey`, `TextAlignment` |
+| `SwiftUI/TextType`, `SwiftUI/Font`, `SwiftUI/StringInterpolation`, unlisted ([Text](Text.md), "Which area the entries are under") | `Text`; `Font`; `LocalizedStringKey.StringInterpolation`, `_FormatSpecifiable` |
 | `SwiftUI/Controls` | `Button`, `Image`, `ProgressView` and its style |
 | `SwiftUI/List` | `List`, `Section`, `ListStyle`, `GroupedListStyle` |
 | `SwiftUI/NavigationStack` | `NavigationStack`, `NavigationPath`, `NavigationLink`, the navigation view style, the toolbar types |

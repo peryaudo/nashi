@@ -290,6 +290,14 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var layoutDirection: LayoutDirection = .leftToRight
     public var locale: Locale = Locale(identifier: "")
     public var sizeCategory: ContentSizeCategory = .large
+    public var font: Font? {
+        get { nashiUnimplemented("EnvironmentValues.font") }
+        set { nashiUnimplemented("EnvironmentValues.font") }
+    }
+    public var multilineTextAlignment: TextAlignment {
+        get { nashiUnimplemented("EnvironmentValues.multilineTextAlignment") }
+        set { nashiUnimplemented("EnvironmentValues.multilineTextAlignment") }
+    }
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
         get {
             guard let stored = values[ObjectIdentifier(key)] else {
@@ -327,16 +335,26 @@ public struct EnvironmentValues: CustomStringConvertible {
 @frozen public struct Font: Equatable, Hashable, Sendable {
     @frozen public struct Weight: BitwiseCopyable, Equatable, Hashable, Sendable {
         public static var light: Font.Weight { nashiUnimplemented("Font.Weight.light") }
+        public static var regular: Font.Weight { nashiUnimplemented("Font.Weight.regular") }
+        public static var semibold: Font.Weight { nashiUnimplemented("Font.Weight.semibold") }
+        public static var bold: Font.Weight { nashiUnimplemented("Font.Weight.bold") }
         public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Font.Weight.==") }
         public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Font.Weight.hash(into:)") }
     }
+    public static var largeTitle: Font { nashiUnimplemented("Font.largeTitle") }
     public static var title: Font { nashiUnimplemented("Font.title") }
+    public static var title2: Font { nashiUnimplemented("Font.title2") }
+    public static var title3: Font { nashiUnimplemented("Font.title3") }
     public static var headline: Font { nashiUnimplemented("Font.headline") }
+    public static var body: Font { nashiUnimplemented("Font.body") }
     public static var subheadline: Font { nashiUnimplemented("Font.subheadline") }
     public static var callout: Font { nashiUnimplemented("Font.callout") }
     public static var footnote: Font { nashiUnimplemented("Font.footnote") }
     public static var caption: Font { nashiUnimplemented("Font.caption") }
     public static var caption2: Font { nashiUnimplemented("Font.caption2") }
+    public static func custom(_ name: String, fixedSize: CGFloat) -> Font { nashiUnimplemented("Font.custom(_:fixedSize:)") }
+    public func bold() -> Font { nashiUnimplemented("Font.bold()") }
+    public func weight(_ weight: Font.Weight) -> Font { nashiUnimplemented("Font.weight(_:)") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Font.==") }
     public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Font.hash(into:)") }
 }
@@ -610,6 +628,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 
 @frozen public nonisolated struct Text: Equatable, Sendable {
     public init<S>(_ content: S) where S : StringProtocol { nashiUnimplemented("Text.init(_:)") }
+    public init(verbatim content: String) { nashiUnimplemented("Text.init(verbatim:)") }
     public init(_ key: LocalizedStringKey, tableName: String? = nil, bundle: Bundle? = nil, comment: StaticString? = nil) { nashiUnimplemented("Text.init(_:tableName:bundle:comment:)") }
     public nonisolated func bold() -> Text { nashiUnimplemented("Text.bold()") }
     public nonisolated func font(_ font: Font?) -> Text { nashiUnimplemented("Text.font(_:)") }
@@ -766,6 +785,7 @@ public extension View {
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { EquatableView(content: self) }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { nashiUnimplemented("View.flipsForRightToLeftLayoutDirection(_:)") }
+    nonisolated func font(_ font: Font?) -> some View { nashiUnimplemented("View.font(_:)") }
     nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(fixed: width), AxisConstraint(fixed: height), alignment)) }
     nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(minimum: minWidth, ideal: idealWidth, maximum: maxWidth), AxisConstraint(minimum: minHeight, ideal: idealHeight, maximum: maxHeight), alignment)) }
     nonisolated func hidden() -> some View { LayoutModifierView(content: self, operation: .hidden) }

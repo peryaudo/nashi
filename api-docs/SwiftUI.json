@@ -3468,7 +3468,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Font",
       "membersTranscribed": false
     },
@@ -3487,7 +3487,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font"
     },
     {
@@ -3505,7 +3505,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font"
     },
     {
@@ -3523,7 +3523,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font"
     },
     {
@@ -3541,7 +3541,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font"
     },
     {
@@ -3559,7 +3559,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/title",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_title"
     },
     {
@@ -3577,7 +3577,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/headline",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_headline"
     },
     {
@@ -3595,7 +3595,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/subheadline",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_subheadline"
     },
     {
@@ -3613,7 +3613,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/callout",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_callout"
     },
     {
@@ -3631,7 +3631,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/footnote",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_footnote"
     },
     {
@@ -3649,7 +3649,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/caption",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_caption"
     },
     {
@@ -3667,7 +3667,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/caption2",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_caption2"
     },
     {
@@ -3685,7 +3685,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/weight",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Font_Weight",
       "membersTranscribed": false
     },
@@ -3704,7 +3704,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/weight",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font_Weight"
     },
     {
@@ -3722,7 +3722,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/weight",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font_Weight"
     },
     {
@@ -3740,7 +3740,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/weight",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font_Weight"
     },
     {
@@ -3758,7 +3758,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/weight",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font_Weight"
     },
     {
@@ -3776,7 +3776,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/weight",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Font_Weight"
     },
     {
@@ -3794,7 +3794,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/font/weight/light",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Font_Weight_light"
     },
     {
@@ -4959,7 +4959,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_LocalizedStringKey_StringInterpolation",
       "membersTranscribed": false
     },
@@ -4978,7 +4978,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_LocalizedStringKey_StringInterpolation"
     },
     {
@@ -4996,7 +4996,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendliteral(_:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_LocalizedStringKey_StringInterpolation_appendLiteral"
     },
     {
@@ -5014,7 +5014,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-4lyw3",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_LocalizedStringKey_StringInterpolation_appendInterpolation_string"
     },
     {
@@ -5032,7 +5032,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-378v9",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_LocalizedStringKey_StringInterpolation_appendInterpolation_value"
     },
     {
@@ -7536,7 +7536,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Text",
       "membersTranscribed": false
     },
@@ -7555,7 +7555,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Text"
     },
     {
@@ -7573,7 +7573,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Text"
     },
     {
@@ -7591,7 +7591,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Text"
     },
     {
@@ -7609,7 +7609,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Text"
     },
     {
@@ -7627,7 +7627,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/init(_:)-9d1g4",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Text_init_stringProtocol"
     },
     {
@@ -7645,7 +7645,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/init(_:tablename:bundle:comment:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Text_init"
     },
     {
@@ -7663,7 +7663,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/bold()",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_bold"
     },
     {
@@ -7681,7 +7681,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/font(_:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Text_font_title"
     },
     {
@@ -7699,7 +7699,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/text/fontweight(_:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_fontWeight"
     },
     {
@@ -10551,7 +10551,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Font_equal",
       "note": "The member has no page under Font; the page is that of the Equatable requirement. Availability is that of the entry Font:Equatable."
     },
@@ -10571,7 +10571,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Font_hash_into",
       "note": "The member has no page under Font; the page is that of the Hashable requirement. Availability is that of the entry Font:Hashable."
     },
@@ -10591,7 +10591,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Font_Weight_equal",
       "note": "The member has no page under Font.Weight; the page is that of the Equatable requirement. Availability is that of the entry Font.Weight:Equatable."
     },
@@ -10611,7 +10611,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/Font",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Font_Weight_hash_into",
       "note": "The member has no page under Font.Weight; the page is that of the Hashable requirement. Availability is that of the entry Font.Weight:Hashable."
     },
@@ -11127,7 +11127,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/TextType",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Text_equal",
       "note": "The member has no page under Text; the page is that of the Equatable requirement. Availability is that of the entry Text:Equatable."
     },
@@ -11543,7 +11543,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/stringinterpolationprotocol/init(literalcapacity:interpolationcount:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_init",
       "requirementOf": "StringInterpolationProtocol"
     },
@@ -11918,7 +11918,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-378v9",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_numeric_constraint",
       "note": "Pinned compiler request 001797747826108-31536f0e identifies SwiftUI._FormatSpecifiable as Equatable and distinguishes it from Foundation._FormatSpecifiable. Other requirements remain unspecified. Request 001797748039134-e8dc9314 reports ambiguity even when qualified with SwiftUI; the numeric calls instead use the documented specifier overload to witness the constraint without naming the ambiguous protocol.",
       "membersTranscribed": false
@@ -12172,7 +12172,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:specifier:)",
-      "area": "SwiftUI/Text",
+      "area": "SwiftUI/StringInterpolation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_numeric_constraint",
       "note": "The documented specifier overload has the same generic constraint and provides typed numeric witnesses without a reference to the ambiguous protocol name."
     },
@@ -13512,6 +13512,244 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/onchange(of:initial:_:)-8wgw9",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Updates/compile_View_onChange_initial_no_arguments"
+    },
+    {
+      "name": "EnvironmentValues.font",
+      "kind": "property",
+      "declaration": "var font: Font? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/font",
+      "area": "SwiftUI/EnvironmentValues"
+    },
+    {
+      "name": "EnvironmentValues.multilineTextAlignment",
+      "kind": "property",
+      "declaration": "var multilineTextAlignment: TextAlignment { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/multilinetextalignment",
+      "area": "SwiftUI/EnvironmentValues"
+    },
+    {
+      "name": "Font.largeTitle",
+      "kind": "property",
+      "declaration": "static let largeTitle: Font",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/largetitle",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.title2",
+      "kind": "property",
+      "declaration": "static let title2: Font",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/title2",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.title3",
+      "kind": "property",
+      "declaration": "static let title3: Font",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/title3",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.body",
+      "kind": "property",
+      "declaration": "static let body: Font",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/body",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.custom(_:fixedSize:)",
+      "kind": "method",
+      "declaration": "static func custom(_ name: String, fixedSize: CGFloat) -> Font",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/custom(_:fixedsize:)",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.bold()",
+      "kind": "method",
+      "declaration": "func bold() -> Font",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/bold()",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.weight(_:)",
+      "kind": "method",
+      "declaration": "func weight(_ weight: Font.Weight) -> Font",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight(_:)",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.Weight.regular",
+      "kind": "property",
+      "declaration": "static let regular: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/regular",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.Weight.semibold",
+      "kind": "property",
+      "declaration": "static let semibold: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/semibold",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Font.Weight.bold",
+      "kind": "property",
+      "declaration": "static let bold: Font.Weight",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/font/weight/bold",
+      "area": "SwiftUI/Font"
+    },
+    {
+      "name": "Text.init(verbatim:)",
+      "kind": "init",
+      "declaration": "init(verbatim content: String)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/text/init(verbatim:)",
+      "area": "SwiftUI/TextType"
+    },
+    {
+      "name": "View.font(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func font(_ font: Font?) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/font(_:)",
+      "area": "SwiftUI/View"
     }
   ]
 }
