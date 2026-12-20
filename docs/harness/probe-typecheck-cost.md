@@ -1,143 +1,162 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Cost of the type-check after a failed probe build
 
-## Measurement, 2026-12-19
+## Production stage, 2026-12-19
 
-The failing stage is kept in the item worktree at `.build/typecheck-cost/stage/`.
-It contains 1,200 unmodified public CoreGraphics source files (every fourth path
-in the sorted list of the 4,800 Swift files under `conformance/probes/CoreGraphics/`).
-The files were copied with unique names into a single module. We used Swift 6.4.3,
-the Nashi frontend and the target, search paths, resource directory, module cache,
-plugin path, and ProbeKit include path of the worktree's built Nashi target. The
-experiment isolates what `Runner.type_check` does with file lists and primary
-file lists. A `-c` frontend invocation with 38 primary files and an output for
-each failed with status 1 and a source diagnostic for `import CoreFoundation`.
-The frontend is then run with `-typecheck`, retaining all 1,200 inputs and the
-same common flags (`-swift-version 6 -module-name ProbeStage -parse-as-library
--Onone -diagnostic-style llvm`).
+A public `tools/conform --filter UIKit --no-write` run, using the ordinary Linux
+Swift 6.4.3 frontend, produced a failed host stage in slot 2. There were 1,293
+public UIKit probes belonging to the toolchain build, seven runner self-probes,
+and the stage's three other sources (`Stage.swift`, `RegisteredProbes.swift`,
+`Staged.swift`), 1,303 sources in all. The runner staged and generated everything
+itself. The target runner occupied the other slot at the beginning, as in an
+ordinary run of this filter. `tools/build` built the host in its slot with
+`swift build --product ProbeHost --jobs 32`. Its frontend job failed with the
+source diagnostic `no such module 'UIKit'`. All 1,293 public sources imported
+UIKit unconditionally. The runner's `blame_importers` added the other 1,292
+probes to the build's error list.
 
-For each measurement, the primary list is every 32nd source starting at index
-0 or 1, in sorted path order. The candidate combines the two lists, sorted,
-into one invocation. Each invocation used `-stats-output-dir <directory>`,
-`-trace-stats-events` and `-debug-time-expression-type-checking`. User plus system
-CPU seconds come from child `getrusage`; compiler timers below are user seconds.
-The runs were serial, under `harness/limited`; the cgroup scope was unavailable
-and it used ulimit. All three type-checks exited with status 1.
+The measurement was installed on `Runner.type_check` and `Runner.tools_at_once`
+for this public run only. It retained the stage in place between the two
+invocations of `type_check`, let that method obtain the actual failed frontend
+job from the build log and construct the commands, and added `/usr/bin/time`
+to report CPU, elapsed time and peak resident memory. The measurement stopped
+before the next build changed the stage. The runner's usual cleanup then
+removed the stage and released the slot. The numeric records and frontend
+statistics are kept under `.build/typecheck-cost/production/` in the item
+worktree. No generated registration source or probe was edited.
 
-| Primary sources | CPU s | Sema user s | Parse and resolve imports user s | Import resolution events | Semantic analysis events |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 38, share 0 | 0.592 | 0.360 | 0.109 | 1,200 | 38 |
-| 38, share 1 | 0.680 | 0.438 | 0.117 | 1,200 | 38 |
-| 76, merged | 1.132 | 0.853 | 0.122 | 1,200 | 76 |
+The production share count was chosen by `frontends`, with its usual CPU,
+free-memory and occupied-slot inputs. The original uninstrumented frontend
+pass (apart from `time`) ran five concurrent frontends. The second invocation
+added `-stats-output-dir`, `-trace-stats-events` and
+`-debug-time-expression-type-checking` to every command. By then the target
+part had completed and there was more free memory, so `frontends` chose 14.
+Each pass type-checked every source as a primary exactly once. All frontends
+returned status 1. The two invocations used the same stage and the same real
+failed job's search paths and options. The profile's different share count
+also changed the repetition of the raw diagnostic (each frontend reports the
+fatal import), so its raw diagnostic dictionary is not used as the equality
+comparison.
 
-Every primary file has expression timing entries in both original shares. The
-sums of the expression timings by file have medians of 4.29 and 4.32 ms, maxima
-of 41.69 and 65.72 ms, and totals of 255 and 316 ms. The five most expensive
-files in each share account for 47% and 53% of the expression timing sum. The
-cost is uneven, but it is spread over the files; neither share spends seconds
-solving a single expression. Expression timers can nest, so their sums are
-indicative of concentration and are not additive CPU accounting.
+| Pass | Frontends | CPU seconds | Elapsed seconds | CPU seconds per source |
+| --- | ---: | ---: | ---: | ---: |
+| Original type-check | 5 | 1,233.32 | 283.41 | 0.947 |
+| Instrumented type-check | 14 | 1,715.69 | 169.74 | 1.317 |
 
-The repeated work is visible in the trace: both original shares resolve imports
-for all 1,200 sources, even though their primary files are disjoint. The respective
-AST source-buffer counts are 1,229 and 1,226. The merged share resolves imports
-1,200 times. Its CPU time is 0.140 seconds (11%) lower than the sum of the two
-original shares; semantic analysis time is comparable after merging, while import
-resolution time is nearly halved. This measurement does not reproduce the 2–5
-CPU seconds per probe reported in the item. As a cross-check, two disjoint 38-file
-shares of a separate 1,200-source public Combine sample on the official Linux
-Swift frontend took 1.882 and 2.625 CPU seconds, with 1.503 and 2.196 user seconds
-in sema and 0.110 and 0.113 in parse/import resolution. Both of those shares
-compiled in type-check mode.
+CPU time is the sum of user and system times of all frontends, as measured by
+`time`. The five original frontends individually used 229.82–269.78 CPU seconds
+and reached 1.9–2.5 GiB peak resident memory. In the instrumented pass the
+frontend's own user-time counters locate the cost as follows. Timers nest and
+must not be added to each other.
 
-## Complete public-source measurement on the ordinary Linux frontend
-
-The Combine sample is also kept in the item worktree, at
-`.build/typecheck-cost/host/stage/`. It contains the first 1,200 of every sixth
-path in the sorted list of Swift files under `conformance/probes/Combine/`.
-On a second run we measured every one of the 32 original shares with
-`-stats-output-dir` and `-debug-time-expression-type-checking`. A real `-c`
-invocation with all 1,200 inputs and the 38 primaries of share 2 (one output per
-primary) returned status 1, with the source diagnostic `value of type 'RunLoop'
-has no member 'minimumTolerance'`. The frontends used the ordinary Swift 6.4.3
-compiler with the same common flags as above and `-I .build/debug` for the
-built modules. They were run serially with `harness/limited`.
-
-| All 32 shares | Result |
+| Frontend timer | Summed user seconds |
 | --- | ---: |
-| Primary sources together | 1,200 |
-| Failed shares | 23 |
-| Files receiving error diagnostics | 23 |
-| CPU seconds total | 57.059 |
-| CPU seconds per primary, mean | 0.0475 |
-| CPU seconds per share, min / median / max | 1.307 / 1.611 / 3.212 |
-| Sema user seconds total | 46.157 |
-| Parse and resolve imports user seconds total | 3.902 |
-| AST source-buffer count per share, min / max | 1,243 / 1,264 |
+| `perform-sema` | 1,691.382 |
+| `Type checking and Semantic analysis` | 1,690.464 |
+| `typecheck-stmt` | 1,687.639 |
+| `typecheck-decl` | 1,453.584 |
+| `typecheck-expr` | 271.753 |
+| `parse-and-resolve-imports` | 2.161 |
+| `Import resolution` | 2.041 |
 
-Expression timing entries cover all 1,200 primary files. Their sums by file
-have a median of 15.95 ms, a maximum of 164.98 ms, and a total of 26,936 ms.
-The top five files together account for 2.82% of that sum. On this stage
-neither a few exceptional files nor the repeated imports explain the majority
-of the measured CPU time. Sema across disjoint primaries takes most of it.
+The traces recorded 1,303 import resolution events in **every** frontend
+(18,242 in all), but only 1,303 semantic-analysis events in total. The shares
+repeat import resolution, which is less than 0.2% of the measured CPU cost;
+repartitioning them would not remove the expensive semantic analysis.
 
-A further run compared two failing shares with the merged share, using all
-three frontend statistics flags. Each of the original shares contained 38
-primaries. All three invocations returned status 1.
+Every source has expression timing entries. Summing the reported expression
+wall times by source gives a median of 3.89 ms, a maximum of 24.34 s, 218
+sources at or above one second, 214 at or above two seconds, and 202 at or
+above five seconds. The top five sources account for 5.86% of the timing sum.
+These are nested wall timings, not per-file CPU measurements. Independently,
+outermost `typecheck-decl` trace durations cover all 1,303 files, have a median
+of 4.07 ms and maximum of 15.05 s, and the top five account for 4.83% of those
+durations. The cost is concentrated in hundreds of files rather than a few
+outliers or spread evenly across all files. The expression timing sum of the
+registration table is 346 ms, of `Stage.swift` 0.21 ms, and of `Staged.swift`
+0.54 ms. The large generated table is not the source of the expense.
 
-| Primary sources | CPU s | Sema user s | Parse and resolve imports user s | Import resolution events | Semantic analysis events |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| 38, share 2 | 1.914 | 1.506 | 0.115 | 1,200 | 38 |
-| 38, share 4 | 1.853 | 1.462 | 0.123 | 1,200 | 38 |
-| 76, merged | 3.625 | 2.999 | 0.128 | 1,200 | 76 |
+The earlier flat public-source experiment on 1,200 Combine probes found
+57.06 CPU seconds over 32 shares, or 0.0475 seconds per source; those sources
+mostly import available modules. The actual failing UIKit stage is about 20
+times as expensive without instrumentation and 28 times as expensive with
+instrumentation. It spends almost all its CPU in semantic analysis despite
+the fatal missing import. The historical 2–5 CPU seconds per file is not the
+mean on this particular stage and machine, but the real invocation now
+exhibits the expensive recovery work that the flat sample missed. It is
+especially visible in the tail of the per-source timings. The stats do not
+attribute the cost to a repeated parse or import lookup, and the data do not
+establish that the historical measurement used the same stage or concurrency.
 
-The diagnostic multiset for the two separate shares equals that for the merged
-share in this particular run (six error diagnostics). The merged share saved
-0.142 CPU seconds, or 3.8%, again principally by reducing import resolution.
-The comparison fixture below establishes that this equality is not general.
+## Removing the work after a fatal import
 
-Both experiments are reconstructed failing public-source stages, without the
-generated registration table or self-probes. The attempt to generate a full
-public-only registration table for the CoreGraphics sample was stopped because
-the registry tool requires an empty second probe tree and the implementer hook
-refused its creation. The present target build in `tools/build` uses whole-module
-optimization, and the fallback's `stage_job` requires a failed job with primary
-files. The ordinary Linux frontend measurement covers an entire set of source
-shares of a kept failing stage at the requested scale; it does not include the
-production runner's generated files. Neither measurement reproduces the
-reported 2–5 CPU seconds per primary file, so the costs of the complete
-production stage and of its generated files remain unmeasured.
+The Swift frontend's `-resolve-imports` action, described by its own `-help`,
+parses and resolves imports in the supplied sources without performing
+semantic analysis of bodies. `-show-diagnostics-after-fatal`, described in
+`-help-hidden`, enables diagnostics otherwise suppressed after a fatal error.
+On Swift 6.4.3 a fixture with an unresolved import, an invalid redeclaration,
+and a missing function in another file reports just `no such module` with
+`-typecheck`. Adding `-show-diagnostics-after-fatal` exposes the redeclaration
+and missing-function errors as well. `-resolve-imports` with the original
+flags reports the same fatal import as `-typecheck`. The frontend has been
+continuing the expensive analysis to no diagnostic effect.
 
-## Why the measured saving cannot be used
+The runner now tries import resolution first when a failed ordinary-toolchain
+build reported a missing module. It uses the exact original frontend commands
+and primary shares, changing only the frontend action. It accepts the answers
+only when every frontend exits with status 1 and has exactly one source
+error for a missing module. A different answer, an ended
+frontend, or a job with `-show-diagnostics-after-fatal` uses the full type-check
+path. The same placement, diagnostic order, duplicate diagnostics between
+shares, build-diagnostic precedence and importer inference remain in use.
+Jobs that did not report a missing module use the existing path directly.
 
-The fixture `test_merging_real_frontend_shares_can_change_probe_verdicts` in
-`conformance/ProbeKit/Linux/test_settles.py` exercises the real frontend through
-`Runner.type_check`. It has three probe sources in different areas. The build
-fails in the first probe with an unresolved function. The second probe also
-uses an unresolved function and declares a function that collides with a
-function in the third probe. With the three original primary shares, both
-colliding declarations are diagnosed separately, and the runner leaves all
-three probes out. With one merged share, the compiler reports the redeclaration
-in the second probe only. The remaining third probe then compiles successfully
-by itself. The test checks the full diagnostic strings as the runner attributes
-them and the success of the surviving source. Thus reducing the number of
-frontends can change both the printed diagnostics and which probes run.
+## Before and after on the same runner-written stage
 
-The same collision shows why a primary cannot be omitted simply because that
-file did not change: a declaration in another file can affect it. Restricting
-the type-check to earlier build errors would miss a probe that the original
-fallback leaves out. The shared record's hints identify sources that did not
-compile in another package state; they say nothing about previously compiling
-sources that now fail. The worktree's own exclusions also carry diagnostics
-whose current replacement may differ if the first failed build or type-check
-names the same probe. Skipping a trusted exclusion in a staged round, even when
-its final verdict remains `build_error`, could change that diagnostic. The
-existing runner already avoids staging exclusions when its signatures permit it.
+A second normal public UIKit run held its failed host stage in slot 2 while
+comparing the new and old paths. Both used five concurrent frontends, the
+production count observed in the first baseline. The new path was invoked
+first and the old path was invoked on exactly the same stage, failed job and
+share partition with the preflight disabled. This time neither invocation
+carried the statistics flags; `/usr/bin/time` measured each command. The runner
+kept raw diagnostic dictionaries in memory for comparison, then applied the
+usual build-diagnostic precedence and importer inference to both. The numeric
+records are in `.build/typecheck-cost/production-compare/`.
 
-The measured repeated work is import resolution across independent frontend
-processes. There is no safe saving established by these measurements: merging
-shares changes the fixture's verdict, and restricting them on earlier findings
-would discard information the original path can report. Keep the fallback's
-behavior as it is. The fixture records the counterexample to the proposed
-optimization. The narrow fixture test passed with the official Linux Swift
-6.4.3 frontend.
+| Action | Frontends | CPU seconds | Elapsed seconds |
+| --- | ---: | ---: | ---: |
+| `-typecheck` | 5 | 1,273.60 | 293.67 |
+| `-resolve-imports` | 5 | 1.05 | 0.265 |
+
+Every frontend in both passes returned status 1. The comparison printed
+`exact raw diagnostics True` and `exact verdict and details True`; both passes
+named the same one probe with the same five diagnostic repetitions, and after
+build-diagnostic precedence and importer inference both excluded the same
+1,293 probes with identical details. The new frontend path used 99.92% less CPU
+and about 128–130 MiB peak resident memory per frontend. The measurement stopped
+before subsequent builds because the two paths had already been compared on
+exactly the same failing stage. The real source-stage comparison and the fixture
+below exercise different types of errors.
+
+## Equivalence fixtures
+
+`test_import_resolution_preserves_real_frontend_verdicts_and_diagnostics` in
+`conformance/ProbeKit/Linux/test_settles.py` runs the real compiler on a
+stage with two probes importing a missing module, another with a semantic
+error and a survivor. The old and new paths are driven through `Runner.type_check`.
+It asserts all the raw diagnostics including repetitions between the original
+shares, the combined build and type-check results, the next build's diagnosis
+of the semantic error after the two importing probes are removed, and the
+successful build of the survivor. It also asserts the full path is used if
+post-fatal diagnostics were requested, another real syntax diagnostic precedes
+the missing import, or the import-resolution preflight fails to give the
+required answer.
+
+The earlier fixture `test_merging_real_frontend_shares_can_change_probe_verdicts`
+shows why merging the shares themselves is unsafe. A declaration collision is
+diagnosed for both primary declarations in separate shares, but for only one
+when they are merged. Removing that probe then lets the other compile. The
+new path retains each original share. It also retains the entire source list,
+so a declaration in one probe can still affect another. Exclusions from another
+worktree do not establish the diagnostics of this build; the runner need not
+trust them to obtain the measured saving.

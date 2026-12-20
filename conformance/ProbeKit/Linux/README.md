@@ -123,9 +123,9 @@ probes that do not compile and not all of them, and how many it names depends on
 were scheduled; the type-check that follows it names the rest whose errors a type-check finds
 ("The type-check after a failed build").
 
-**A module the build lacks.** A frontend ends at the first import it cannot resolve, so one build
-names one probe of a job, and a type-check one of each frontend, however many probes import the
-module. When a build says of a probe `no such module 'X'`, every other staged probe with a line
+**A module the build lacks.** A frontend suppresses diagnostics after the first fatal import
+it cannot resolve, so one build names one probe of a job, and a type-check one of each frontend,
+however many probes import the module. When a build says of a probe `no such module 'X'`, every other staged probe with a line
 `import X` (or `@preconcurrency import X`) and no `#if` is `build_error` with it, with that
 error at its own line: the sources of one build are compiled with the same modules.
 
@@ -297,7 +297,14 @@ share of them for each of as many frontends at once as the build had CPUs (the C
 those of the build that failed, so the errors are the compiler's on this tree and this stage;
 they are placed in probes as the build's are, and every probe they name is left out as one the
 build named, with the diagnostics of the type-check. A probe the build named keeps the build's
-diagnostics. Errors that only a later stage of the compiler finds (in SIL) are not type-check
+diagnostics. When the failed toolchain build reported `no such module`, the runner first runs
+`-resolve-imports` with the same flags, sources, and primary shares, unless the job requests
+diagnostics after a fatal error. If every frontend returns status 1 with a single source error
+for a missing module, its diagnostics suffice: Swift suppresses subsequent diagnostics after this
+fatal import even though `-typecheck` continues semantic analysis. Otherwise the full type-check
+runs. The production-stage measurement and diagnostic equivalence tests are described in
+`docs/harness/probe-typecheck-cost.md`.
+Errors that only a later stage of the compiler finds (in SIL) are not type-check
 errors and are found by the builds as before, and so is everything the search by halving finds.
 The next build is then of what is left: it succeeds, or names what the type-check could not.
 The type-check runs once a build of a part, after the first failed build that names probes and

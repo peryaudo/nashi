@@ -287,6 +287,112 @@ class Settles(unittest.TestCase):
                                   capture_output=True, text=True, timeout=30)
         self.assertEqual(survivor.returncode, 0, survivor.stderr)
 
+    def test_import_resolution_preserves_real_frontend_verdicts_and_diagnostics(self):
+        made = runner.Runner(self.home, limiter=[])
+        compiler = shutil.which("swiftc")
+        self.assertIsNotNone(compiler)
+        bodies = ["import NashiFixtureMissing\nfunc a() { missingA() }",
+                  "import NashiFixtureMissing\nfunc b() { missingB() }",
+                  "func c() { missingC() }", "func d() {}"]
+        probes = [runner.Probe("Mod/Area/" + name, False, name,
+                               ("// SPDX-License-Identifier: Apache-2.0\n" + body + "\n").encode())
+                  for name, body in zip("abcd", bodies)]
+        files = []
+        for probe in probes:
+            path = os.path.join(made.stage, *probe.staged_parts())
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            made.replace(path, probe.source)
+            files.append(path)
+        table = os.path.join(os.path.dirname(files[0]), "zz.swift")
+        made.replace(table, b"// SPDX-License-Identifier: Apache-2.0\n")
+        command = [compiler, "-frontend", "-c", "-diagnostic-style", "llvm", "-primary-file",
+                   *files, table, "-o", os.path.join(self.home, "a.o")]
+        build = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(build.returncode, 1, build.stderr)
+        diagnostics = made.log_diagnostics(build.stderr)
+        log = os.path.join(self.home, "build.log")
+        made.replace(log, (runner.FAILED_FRONTEND + "\n" + shlex.join(command) + "\n" + build.stderr).encode())
+        answer = {"log": log, "diagnostics": diagnostics}
+        import_error = "conformance/probes/Mod/Area/%s.swift:2:8: error: no such module 'NashiFixtureMissing'"
+        expected = {"Mod/Area/a": import_error % "a", "Mod/Area/b": import_error % "b"}
+        results, invocations = [], []
+        for build_answer, action in (({"log": log}, "-typecheck"), (answer, "-resolve-imports")):
+            with unittest.mock.patch.object(runner, "frontends", return_value=3), \
+                    unittest.mock.patch.object(made, "tools_at_once", wraps=made.tools_at_once) as calls:
+                checked = made.type_check(build_answer, probes, table, [])
+            self.assertEqual(calls.call_count, 1)
+            self.assertEqual([argv[2] for argv in calls.call_args.args[0]], [action] * 3)
+            invocations.append(calls.call_args.args[0])
+            self.assertEqual(checked, {"Mod/Area/a": "\n".join([import_error % "a"] * 3)})
+            blamed, stray = made.blame(answer, probes, table, [])
+            self.assertEqual(stray, [])
+            made.blame_importers(probes, blamed)
+            blamed.update({key: value for key, value in checked.items() if key not in blamed})
+            made.blame_importers(probes, blamed)
+            self.assertEqual(blamed, expected)
+            # Once the missing imports are removed, the other failing probe is found by the build.
+            remaining = subprocess.run([compiler, "-frontend", "-c", "-diagnostic-style", "llvm",
+                                        "-primary-file", *files[2:], table, "-o", os.path.join(self.home, "c.o")],
+                                       capture_output=True, text=True, timeout=30)
+            self.assertEqual(remaining.returncode, 1, remaining.stderr)
+            more, stray = made.blame({"diagnostics": made.log_diagnostics(remaining.stderr)}, probes, table, [])
+            self.assertEqual(stray, [])
+            blamed.update(more)
+            survivor = subprocess.run([compiler, "-frontend", "-c", "-primary-file", files[3], table,
+                                       "-o", os.path.join(self.home, "d.o")], capture_output=True, text=True, timeout=30)
+            self.assertEqual(survivor.returncode, 0, survivor.stderr)
+            results.append(blamed)
+        expected["Mod/Area/c"] = "conformance/probes/Mod/Area/c.swift:2:12: error: cannot find 'missingC' in scope"
+        self.assertEqual(results, [expected, expected])
+        self.assertEqual(invocations[1], [argv[:2] + ["-resolve-imports"] + argv[3:] for argv in invocations[0]])
+
+        # If diagnostics after a fatal error are requested, body errors are visible and must be checked.
+        command.insert(3, "-show-diagnostics-after-fatal")
+        made.replace(log, (runner.FAILED_FRONTEND + "\n" + shlex.join(command) + "\n").encode())
+        with unittest.mock.patch.object(runner, "frontends", return_value=3), \
+                unittest.mock.patch.object(made, "tools_at_once", wraps=made.tools_at_once) as calls:
+            checked = made.type_check(answer, probes, table, [])
+        self.assertEqual(calls.call_count, 1)
+        self.assertEqual([argv[2] for argv in calls.call_args.args[0]], ["-typecheck"] * 3)
+        self.assertEqual(checked["Mod/Area/c"], expected["Mod/Area/c"])
+
+        # A preflight whose answer is neither just a fatal import nor a successful full type-check
+        # cannot decide any verdict. The original shares run in that case.
+        command.remove("-show-diagnostics-after-fatal")
+        made.replace(log, (runner.FAILED_FRONTEND + "\n" + shlex.join(command) + "\n").encode())
+        real = made.tools_at_once
+        another_error = "a.swift:2:8: error: no such module 'NashiFixtureMissing'\nb.swift:2:8: error: expected expression"
+        for status, message in ((0, ""), (1, "error: unknown option"), (1, another_error), (2, ""), (-9, "")):
+            with self.subTest(status=status, message=message):
+                def preflight(commands, timeout, cwd=None):
+                    if commands[0][2] == "-resolve-imports":
+                        return [(status, message)] * len(commands)
+                    return real(commands, timeout, cwd=cwd)
+
+                with unittest.mock.patch.object(runner, "frontends", return_value=3), \
+                        unittest.mock.patch.object(made, "tools_at_once", side_effect=preflight) as other:
+                    checked = made.type_check(answer, probes, table, [])
+                self.assertEqual(other.call_count, 2)
+                self.assertEqual([argv[2] for argv in other.call_args_list[1].args[0]], ["-typecheck"] * 3)
+                self.assertEqual(checked, {"Mod/Area/a": "\n".join([import_error % "a"] * 3)})
+
+        # A syntax diagnostic before the fatal import is a different preflight answer. The
+        # real compiler must take the full path and preserve that diagnostic as well.
+        probes[0] = runner.Probe(probes[0].id, False, "a", b"// SPDX-License-Identifier: Apache-2.0\nfunc a() { let x = }\n")
+        made.replace(files[0], probes[0].source)
+        build = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        self.assertEqual(build.returncode, 1, build.stderr)
+        made.replace(log, (runner.FAILED_FRONTEND + "\n" + shlex.join(command) + "\n" + build.stderr).encode())
+        answer = {"log": log, "diagnostics": made.log_diagnostics(build.stderr)}
+        with unittest.mock.patch.object(runner, "frontends", return_value=3):
+            previous = made.type_check({"log": log}, probes, table, [])
+            with unittest.mock.patch.object(made, "tools_at_once", wraps=made.tools_at_once) as calls:
+                optimized = made.type_check(answer, probes, table, [])
+        self.assertEqual([call.args[0][0][2] for call in calls.call_args_list], ["-resolve-imports", "-typecheck"])
+        self.assertEqual(optimized, previous)
+        self.assertEqual(optimized["Mod/Area/a"], "conformance/probes/Mod/Area/a.swift:2:20: error: expected initial value after '='")
+        self.assertEqual(optimized["Mod/Area/b"], "\n".join([import_error % "b"] * 3))
+
     def test_a_frontend_that_ends_with_another_status_ends_the_run_and_its_output_is_kept(self):
         tree, _, _ = self.small("status 2")
         _, stop, _ = self.run_tree(tree)

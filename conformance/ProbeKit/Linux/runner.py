@@ -115,8 +115,9 @@ PACKAGE_FILE = "Package.swift"
 PACKAGE_TIMEOUT = 300
 COLOR = re.compile(r"\x1b\[[0-9;]*m")
 DIAGNOSTIC = re.compile(r"(?P<file>[^:\s][^:]*):(?P<line>\d{1,9}):(?P<column>\d{1,9}): (?P<severity>error|warning): (?P<message>.*)\Z")
-# What a frontend says of an import it cannot resolve, after which it reads no other source; and the
-# spelling of an import that every compiler reads alike (README.md, "A module the build lacks").
+# A missing module is a fatal import diagnostic: the frontend can continue semantic analysis but
+# suppresses later diagnostics. The spelling of an unconditional import is independent of compiler
+# settings (README.md, "A module the build lacks").
 NO_MODULE = re.compile(r"no such module '(?P<module>\w+)'\Z")
 PLAIN_IMPORT = re.compile(rb"^(?P<before>(?:@preconcurrency )?import )(?P<module>\w+)[ \t]*$", re.M)
 CONDITION = re.compile(rb"^[ \t]*#if\b", re.M)
@@ -1664,8 +1665,9 @@ class Runner:
 
     def blame_importers(self, staged, blamed):
         """Adds to `blamed` the probes that import, in so many words, a module of which the build
-        said in another probe that there is none. A frontend ends at the first such import, so a
-        build names one probe of a job, however many import the module; the sources of one build
+        said in another probe that there is none. The frontend suppresses diagnostics after the
+        first such import, so a build names one probe of a job, however many import the module;
+        the sources of one build
         are compiled with the same modules, so the others' imports fail as that one's did."""
         missing = set()
         for probe in staged:
@@ -1812,7 +1814,31 @@ class Runner:
         def unplaced(status, err):
             return status == 1 and not any(item["severity"] == "error" for item in self.log_diagnostics(err))
 
-        done = self.tools_at_once([command("primary-%d" % index, sources[index::count]) for index in range(count)], TYPE_CHECK_TIMEOUT, cwd=self.root)
+        commands = [command("primary-%d" % index, sources[index::count]) for index in range(count)]
+        done = None
+        # The compiler suppresses diagnostics after a fatal missing import, even while it spends
+        # time type-checking the bodies. Resolve imports with the very same primary shares first
+        # when the failed build saw that error, and require it in every answer before using them.
+        if self.kind == "toolchain" and "-show-diagnostics-after-fatal" not in base and any(
+                item["severity"] == "error" and NO_MODULE.fullmatch(item["message"])
+                for item in answer.get("diagnostics", [])):
+            action = len(self.limiter) + 2
+            imports = self.tools_at_once([argv[:action] + ["-resolve-imports"] + argv[action + 1:] for argv in commands],
+                                         TYPE_CHECK_TIMEOUT, cwd=self.root)
+
+            def missing_import(status, err):
+                if status != 1 or was_ended(status, err):
+                    return False
+                errors = [line for line in COLOR.sub("", err).splitlines() if SAYS_ERROR.search(line)]
+                if len(errors) != 1:
+                    return False
+                match = DIAGNOSTIC.match(errors[0])
+                return match is not None and match["severity"] == "error" and NO_MODULE.fullmatch(match["message"]) is not None
+
+            if all(missing_import(*result) for result in imports):
+                done = imports
+        if done is None:
+            done = self.tools_at_once(commands, TYPE_CHECK_TIMEOUT, cwd=self.root)
         # An error in no file is of the command line when the frontend gives one for a source that
         # compiles too, and else of the sources of its share, which the builds go on to search.
         refused = False
