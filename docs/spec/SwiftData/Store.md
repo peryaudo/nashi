@@ -1082,3 +1082,27 @@ required inverse succeeds in `unique_incoming_required_child`. Together
 these observations support rejecting the replacement even when the losing
 target's to-many relationship is empty. The implementation validates the
 relationship's schema when the target is merged away.
+
+## Pending-owner fetches after a successful unique replacement
+
+The `unique_duplicate_pending_*` cases extend U7 and U8. Each saves an
+original target, then its duplicate, and inserts a new owner pointing to the
+retained duplicate instance through an unpaired to-one property. They fetch
+in the same context, with pending changes included by default:
+
+- `unique_duplicate_pending_required_sorted` sorts owners by their own code
+  before saving the owner.
+- `unique_duplicate_pending_required_sorted_after_failure` first attempts the
+  owner save, records its outcome and error domain and code, then performs the
+  same sorted fetch.
+- `unique_duplicate_pending_required_predicate` filters owners by their own
+  code before saving.
+- `unique_duplicate_pending_optional_nil_predicate` uses an optional reference
+  and filters owners whose reference is nil before saving.
+
+Each records whether the owner is pending, the fetched codes and whether
+returned owners are the held instance. Separate reference variants record
+whether the fetched and held references still designate the duplicate object
+and identifier, and nil status for the optional case. The fetch-only cases
+avoid reading the potentially invalid reference, so that the fetch outcome
+can be isolated. Oracle answers are pending.
