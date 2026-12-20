@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UINavigationController/replace_distinct_boundary",
+  "records": [
+    {
+      "key": "after.stack",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "after.children",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "after.top",
+      "kind": "value",
+      "value": "C"
+    },
+    {
+      "key": "after.visible",
+      "kind": "value",
+      "value": "C"
+    },
+    {
+      "key": "after.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.loaded",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "after.parent",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "after.attached",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "after.nav",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "after.items",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "after.itemIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f87f07828f062615cbb0572f94af275ddb55db1ac83137bb00ecc01876b0d5e5"
+}

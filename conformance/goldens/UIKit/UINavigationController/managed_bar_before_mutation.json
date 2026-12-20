@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UINavigationController/managed_bar_before_mutation",
+  "records": [
+    {
+      "key": "topIsRootItem",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "candidateInBar",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "before.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "before.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "before.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.loaded",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.attached",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.itemIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf19eb4994ff06da8738d296b36d23be9c41370ba2cc61264fe84e9c2f157951"
+}

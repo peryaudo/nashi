@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UINavigationController/push_navigation_before",
+  "records": [
+    {
+      "key": "candidateTop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "candidateParent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "before.stack",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.children",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.top",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "before.visible",
+      "kind": "value",
+      "value": "A"
+    },
+    {
+      "key": "before.navLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.loaded",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.parent",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.attached",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.nav",
+      "kind": "value",
+      "value": [true, false, false, false]
+    },
+    {
+      "key": "before.items",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "before.itemIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52d862fe967ae73d777e48ea4a6979f6429e9df909f95c09a085c568fd958860"
+}
