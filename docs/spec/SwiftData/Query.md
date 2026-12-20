@@ -175,3 +175,9 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
   it is a mounted query whose fetch throws, then one that succeeds.
 - The moments of autosave beyond what Q9 shows: an insert with autosave on and records of `hasChanges` after turns, after a layout and after the window is hidden.
 - `Scene.modelContainer(_:)` at run time: a launched `WindowGroup` whose root view has a query. `SwiftUI/AppScene` covers launching.
+
+## Probe coverage
+
+The first public set observes Q1–Q25. The hosting-controller probes record the cumulative body log and count at first layout, after turns, and after layout and further turns. The action that copies a query's array into parent state also records its calls separately. The context-identity case leaves the container's default autosave setting in place without writing data. Except for that case, store-backed probes disable autosave and save explicitly where needed. The two unmounted cases ask whether the call or mount ends the process; the empty mounted container provides the bounding case.
+
+The holdout set samples the same behaviors with different data: initial populated results, reverse ordering, filter-only results, matching insertion, visible deletion, entry into a filter after a property change, rollback of insertion, a saved insertion from another context, a rebuilt sort order, and simultaneous updates to two queries in one view. See `conformance/holdout/` for that set. No oracle results have been recorded yet.
