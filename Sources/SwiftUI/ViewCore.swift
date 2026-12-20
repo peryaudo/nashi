@@ -3151,6 +3151,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     weak var node: ViewNode?
     let bar = NavigationHostingBar(frame: .zero)
     lazy var controller = nashiMakeHostedNavigationController(bar)
+    var automaticContainer: UIView?
     var controllers: [AnyHashable: UIViewController] = [:]
     var preferences: [AnyHashable: Preferences] = [:]
     var didInstall = false
@@ -3325,6 +3326,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             navigation.willMove(toParent: nil)
             navigation.viewIfLoaded?.removeFromSuperview()
             navigation.removeFromParent()
+            mount.automaticContainer?.removeFromSuperview()
         }
         if let path {
             let newPath = EvaluationContext.mountedBindingRead.withValue(true) {
@@ -3442,11 +3444,22 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let navigation = mount.controller
-                if navigation.parent !== owner {
-                    owner.addChild(navigation)
-                    host.addSubview(navigation.view)
-                    navigation.didMove(toParent: owner)
+                let attaching = navigation.parent !== owner
+                if attaching { owner.addChild(navigation) }
+                // Automatic NavigationView has an enclosing public UIView in its
+                // mounted hierarchy (titled_default and title_change_default).
+                if automaticStyle {
+                    let container = mount.automaticContainer ?? UIView(frame: .zero)
+                    mount.automaticContainer = container
+                    if container.superview !== host { host.addSubview(container) }
+                    container.frame = host.convert(frame, from: host.window)
+                    container.backgroundColor = host.backgroundColor
+                    if navigation.view.superview !== container { container.addSubview(navigation.view) }
+                } else {
+                    mount.automaticContainer?.removeFromSuperview()
+                    if navigation.view.superview !== host { host.addSubview(navigation.view) }
                 }
+                if attaching { navigation.didMove(toParent: owner) }
                 let controllers = zip(screenKeys, screens).map { key, screen -> UIViewController in
                     let controller = mount.controllers[key] ?? NavigationHostingController(nibName: nil, bundle: nil)
                     mount.controllers[key] = controller
@@ -3456,7 +3469,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 }
                 mount.controllers = mount.controllers.filter { screenKeys.contains($0.key) }
                 if navigation.viewControllers != controllers { navigation.setViewControllers(controllers, animated: false) }
-                navigation.view.frame = host.convert(frame, from: host.window)
+                navigation.view.frame = navigation.view.superview?.convert(frame, from: host.window) ?? frame
                 navigation.view.isUserInteractionEnabled = false
                 let bar = navigation.navigationBar
                 if bar.prefersLargeTitles != largeTitle { bar.prefersLargeTitles = largeTitle }

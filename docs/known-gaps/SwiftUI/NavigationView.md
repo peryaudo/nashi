@@ -32,17 +32,29 @@ The oracle compiled both public probes for documented styles outside the item's 
 - `compile_automatic_style.swift` checks `NavigationViewStyle.automatic`, which is absent on the target.
 - `compile_columns_style.swift` checks `NavigationViewStyle.columns`, which is absent on the target.
 
-## Probe setup awaiting repair
+## Title label geometry
 
-The target judge reports a compile error for `Color.blue`, an undeclared
-member outside this area. The mounted probes can use the existing
-`Color.init(_:)` with a UIKit color instead. Until they compile, their
-oracle geometry, title, snapshot and evaluation records cannot be compared
-with target values:
+After repairing the setup color and implementing app window enumeration, the
+target judge reports **6/21 PASS, 15 FAIL**, with no traps. The two excluded
+style compile probes above account for two failures. The remaining reported
+differences are the system font advances in the title snapshots, as in
+[NavigationStack](NavigationStack.md).
 
-- `fixed_flag_content`, `fixed_flag_default`, `inner_style`
-- `item_resize`, `title_change_default`, `title_change_styled`
+For the following probes the initial snapshot's oracle large title A is
+24 points wide and the target records 24.666667. The inline label is
+11.666667 versus 12.333333 points wide:
+
+- `fixed_flag_content`, `item_resize`
 - `stack_flag_default`, `stack_flag_explicit_style`
-- `titled_default`, `titled_explicit_style`, `titled_stack_style`
-- `two_builder_children`
-- `untitled_default`, `untitled_fixed`, `untitled_stack_style`, `untitled_toolbar`
+- `title_change_styled`, `titled_explicit_style`, `titled_stack_style`
+
+For the following automatic-style probes the blank large title in the initial
+snapshot is 7.333333 points wide on the oracle and 9.666667 on the target:
+
+- `fixed_flag_default`, `inner_style`, `titled_default`
+- `title_change_default`, `untitled_default`, `untitled_fixed`
+
+In `title_change_default` the large title B after the update is 22.333333
+points wide on the oracle and 24.666667 on the target. The judge limits the
+reported differences per probe. The bar and content frames, preferences,
+title values, and evaluation counts have no reported differences.

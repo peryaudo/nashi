@@ -71,7 +71,18 @@ open class UIApplication: UIResponder {
     }
 
     nonisolated public class var openSettingsURLString: String { nashiUnimplemented("UIApplication.openSettingsURLString") }
-    @MainActor @preconcurrency open var windows: [UIWindow] { nashiUnimplemented("UIApplication.windows") }
+    @MainActor @preconcurrency open var windows: [UIWindow] { windowReferences.compactMap(\.value) }
+
+    private final class WindowReference {
+        weak var value: UIWindow?
+        init(_ value: UIWindow) { self.value = value }
+    }
+    private var windowReferences: [WindowReference] = []
+
+    internal func registerWindow(_ window: UIWindow) {
+        windowReferences.removeAll { $0.value == nil }
+        windowReferences.append(WindowReference(window))
+    }
     open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:], completionHandler completion: (@MainActor @Sendable (Bool) -> Void)? = nil) {
         nashiUnimplemented("UIApplication.open(_:options:completionHandler:)")
     }

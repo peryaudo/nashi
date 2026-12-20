@@ -76,6 +76,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         backingLayer.frame = frame
         if let window = self as? UIWindow {
             backingLayer.isHidden = true
+            UIApplication.shared.registerWindow(window)
             window.associateWindowScene(UIApplication.shared.windowScene)
         }
         if self is UIImageView {

@@ -76,7 +76,7 @@ The public goldens record the following observations at 402 by 874 points.
 - V3. `stack_flag_default` and `stack_flag_explicit_style` have identical recorded frames, title, label text and counts; the stack's item body runs twice.
 - V4. `two_builder_children` records only the first child's frame and body, no title and no bar.
 - V5. `inner_style` records the same initial blank bar and root frame as the default container.
-- S1, S2. The mounted cases record one navigation controller with one controller on its stack. The snapshots record the view hierarchy and the title and label values above.
+- S1, S2. The mounted cases record one navigation controller with one controller on its stack. The snapshots record the view hierarchy and the title and label values above. Automatic-style snapshots contain a public UIView enclosing the title and bar decoration; the explicit stack style and NavigationStack snapshots expose the title labels and decoration without that public wrapper.
 
 ### Evaluation
 
@@ -118,4 +118,6 @@ The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, 
 - E2 and E3: `title_change_default`, `title_change_styled`, and `item_resize` record mounting and one state change, including all three body counts and the geometry and title after each step.
 - The holdout covers titled mounting with the explicit stack style and a differently sized toolbar item, untitled fixed content, a title change with the shorthand style, and state-driven resizing of a toolbar item. Its public counterparts vary the inputs and record the same observations.
 
-The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. The repaired probes record empty arrays with exact comparison and nonempty arrays with geometry comparison.
+The mounted probes use UIApplication.windows to save the previous key window. Its documented membership includes hidden and shown app-owned windows (UIKit/FirstAppInventory.md, B1); the target tracks live windows weakly at creation, in creation order for the currently supported normal window level. Ordering across levels and lifetime observations of this application-wide property remain unprobed.
+
+The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. The repaired probes use Color(UIColor.blue) for the toolbar color. They record empty arrays with exact comparison and nonempty arrays with geometry comparison.
