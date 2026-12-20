@@ -153,13 +153,10 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 - U7 follow-up `key_input_assigned_before_focus` and `key_input_assigned_during_focus`: in both cases the assigned text `abcd` becomes `abcdXY` after insertion, then `abcdX`, `abcd`, and `abc` after successive deletions. Focus stays acquired. Acquisition and focused assignment place the insertion position at the end.
 - U11 follow-up `focus_field_delegate_queries`: direct eligibility, successful acquisition and refused acquisition each consult the begin-editing delegate once. Repeated acquisition returns true without calling it. The five eligibility queries seen for the custom input view in U1 therefore do not imply five delegate calls for a text field.
 
+- U11 follow-up `focus_field_override_queries`: a subclass override returning `super.canBecomeFirstResponder` records one eligibility getter query and one delegate call for a direct eligibility query, a successful acquisition and a refused acquisition. Repeat acquisition returns true with zero queries and zero delegate calls. Resignation succeeds, and refused acquisition leaves the field unfocused.
+
 ## Unspecified
 
-- Follow-up to U11: the delegate call counts do not establish how many times a field's overridable eligibility
-  getter is queried. `focus_field_override_queries` counts calls to a `UITextField` subclass override that returns
-  `super.canBecomeFirstResponder`, separately from its delegate's calls, for a direct eligibility query and
-  successful, repeated and refused acquisition. The probe also records the acquisition results and focus flags.
-  Its oracle answer is pending.
 - U10: editing events, notifications and change delegate calls during insertion and deletion. Count each for a focused and detached field. Editing interaction remains in the gaps file.
 - U12: automatic focus on a real tap and its callback phase requires injected oracle touch delivery.
 
@@ -167,7 +164,7 @@ The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the 
 
 - Disabling a focused field, or changing the enabled state of a control during a touch. Record focus, resignation calls and control events. The target stores the enabled state and consults it during field acquisition.
 
-- A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query for custom responders and checks window ownership before installing focus. Query counts for a field subclass overriding eligibility remain unobserved.
+- A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query for custom responders and checks window ownership before installing focus.
 - Inserting strings that join grapheme clusters at the insertion boundary. Record the resulting strings and cursor-relative edits. The target tracks the insertion position in grapheme clusters.
 - Assignment and insertion of other Unicode newline characters and CRLF as text. Record scalar values; the target replaces each newline cluster with a space.
 
@@ -189,7 +186,7 @@ hidden views and non-view responders, insertion position, grapheme deletion, lin
 Direct key input into a focused field also records the resulting text and whether focus survives editing.
 The existing TouchEvents probes cover ordinary acquisition, resignation, refusal, transfer and removal and direct
 key input on detached fields. U10 is outside the editing interaction scope of this item. U12 requires injected touch
-delivery and remains in the gaps file. The follow-up goldens record the answers above. The target judge reported 23/23 PASS for TextInput and 213/213 PASS for TouchEvents.
+delivery and remains in the gaps file. The follow-up goldens record the answers above. The target judge reported 24/24 PASS for TextInput and 213/213 PASS for TouchEvents.
 
 ## Holdout coverage
 

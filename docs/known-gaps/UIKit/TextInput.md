@@ -37,4 +37,4 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 The memo's Not probed section records remaining focus, control eligibility and cursor edge cases.
 
-All 23 public TextInput probes and all 213 public TouchEvents probes pass on the target.
+All 24 public TextInput probes and all 213 public TouchEvents probes pass on the target.
