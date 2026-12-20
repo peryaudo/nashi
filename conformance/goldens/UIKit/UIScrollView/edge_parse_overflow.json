@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_overflow",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": ["7ff0000000000000", "4000000000000000", "4008000000000000", "4010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "397e6965fb383f6e81f2ac37fffda56ae28f32fc3b2e4ed77abbfcd5a9ac3b1b"
+}

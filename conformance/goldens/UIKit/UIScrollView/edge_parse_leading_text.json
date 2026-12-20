@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_leading_text",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": ["3ff0000000000000", "4000000000000000", "4008000000000000", "4010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f38462ae2cb213ef56fafa8b06b0d8b3df3cfd5d222bbce6f03b4d3a5f59b4e"
+}

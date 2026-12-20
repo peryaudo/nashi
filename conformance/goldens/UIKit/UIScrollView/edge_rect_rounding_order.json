@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_rounding_order",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ea52c2eae4f1f7f495145517e4c1d707c5cdbfe7255884c711baa806d86e4b1"
+}

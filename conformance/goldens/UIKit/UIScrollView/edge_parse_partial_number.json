@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_partial_number",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": ["3ff0000000000000", "4000000000000000", "4008000000000000", "4010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b6a898041e83935d9ad80f3fb3f0c5a6c287b67e4f0b32354080201783be6a6"
+}

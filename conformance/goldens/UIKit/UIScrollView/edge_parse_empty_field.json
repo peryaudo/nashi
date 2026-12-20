@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_empty_field",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": ["0", "0", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0197a06cd4799e4ff363f488744ac9db44f778b51670223d37414e4dcb80795"
+}
