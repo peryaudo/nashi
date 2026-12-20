@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_required_surviving_target",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedReference",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "fetchedIdentifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "heldReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "859ecfb9a189e0fd04d214d66fd04cfd0f830f0ee677588db6a6028912d005d7"
+}

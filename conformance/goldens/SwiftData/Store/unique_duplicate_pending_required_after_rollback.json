@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_required_after_rollback",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1570
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "heldOwner",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "ownerDetached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68e3390f6807081f26705297143ab8c74437970bbe59ed09b30190f1c2d8b426"
+}

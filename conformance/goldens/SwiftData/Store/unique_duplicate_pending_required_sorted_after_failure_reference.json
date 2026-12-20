@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftData/Store/unique_duplicate_pending_required_sorted_after_failure_reference",
+  "records": [
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "replacementIdentifiersEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1570
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownerAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ownerCode",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "contextChanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a56f17f117072dc0b0d3535031147e70a0b3d9e34e2b0585d1ae73c336ef0569"
+}
