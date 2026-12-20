@@ -1,6 +1,35 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # ImageIO/ImageSource
 
+## Decode-on-target landing scope
+
+`ImageIO/ImageSource` is in `conformance/TARGET_AREAS.txt`. The ordinary
+PNG and JPEG source and decoder implementation is the landing scope.
+The public oracle records and the existing target verdicts below retain
+the animated PNG, CMYK, subsampling and rounding discrepancies, as well
+as GIF, WebP, properties, thumbnail and incremental loading work.
+
+The 288 CoreFoundation-importing probes named below have oracle records
+in `conformance/goldens/ImageIO/ImageSource/`. On the target their
+compilation requires the missing CoreFoundation module, so no image or
+property sample is available to compare for these probes. The original
+records remain unchanged.
+
+For `decode_jpeg_cmyk`, the oracle records a 48 × 32 GenericCMYK image
+with 8-bit components and a 192-byte stride. The first drawn sRGB sample
+is (0.733333, 0.27451, 0.282353, 1). The target passes the separate
+provider probe but traps when drawing the image. For `source_gif` and
+`source_webp`, the oracle records one complete image, primary index zero
+and a nonnil decoded image. The target recognizes the type and traps at
+the count operation. `class_reflection` records `__C.CGImageSourceRef`
+and `__C.CFArrayRef`, which differ from the target's reflected names.
+
+The non-finite thumbnail cases `thumbnail_limit_nan`,
+`thumbnail_limit_infinity` and `thumbnail_limit_negative_infinity` each
+record a 48 × 32 thumbnail on the oracle. The target thumbnail operation
+is still unimplemented for valid indices. These cases remain deferred
+with their original goldens, along with the finite thumbnail cases below.
+
 ## Target dependencies and remaining behavior
 
 The target builds. Ordinary PNG and JPEG decoding uses libpng and
@@ -27,7 +56,7 @@ ordinary PNG and JPEG decode and independent provider probes now use Data,
 as do the APNG frame and PNG/JPEG subsampling probes. Their original
 provider and drawn samples are preserved in refreshed goldens. The float
 and cache option probes and later PNG frame probe now also read provider
-bytes through Data; their refreshed goldens are pending.
+bytes through Data; their refreshed goldens are committed.
 The following list identifies the remaining CoreFoundation-import dependencies.
 
   `decode_gif`,

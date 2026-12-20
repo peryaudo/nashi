@@ -676,3 +676,11 @@ mapping and identical CMYK decode metadata with or without an Adobe marker.
 The previously failing `apng_default_excluded` passed. The retained
 `frame_order_png_over` access-order difference is the only failure in
 this selection.
+
+The decode-on-target milestone takes the ordinary PNG and JPEG
+implementation as recorded above. Animated PNG composition, CMYK drawing,
+and exact PNG/JPEG subsampling and JPEG inverse-transform rounding remain
+tracked in `docs/known-gaps/ImageIO/ImageSource.md`, together with the
+CoreFoundation-importing probes and the remaining GIF, WebP, thumbnail,
+property and incremental operations. The area is registered in
+`conformance/TARGET_AREAS.txt`.
