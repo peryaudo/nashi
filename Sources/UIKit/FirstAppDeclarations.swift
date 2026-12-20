@@ -53,24 +53,52 @@ open class UIOpenURLContext: NSObject {
     open var url: URL { nashiUnimplemented("UIOpenURLContext.url") }
 }
 
-@objc(UIImage)
-open class UIImage: NSObject, @unchecked Sendable {
-    public override init() { nashiUnimplemented("UIImage.init()") }
-    public init?(data: Data) { nashiUnimplemented("UIImage.init(data:)") }
-}
-
 @objc(UIGraphicsRenderer)
 open class UIGraphicsRenderer: NSObject {}
 
 @objc(UIGraphicsRendererContext)
-open class UIGraphicsRendererContext: NSObject {}
+open class UIGraphicsRendererContext: NSObject {
+    open var cgContext: CGContext { nashiUnimplemented("UIGraphicsRendererContext.cgContext") }
+}
 
 @objc(UIGraphicsImageRendererContext)
 open class UIGraphicsImageRendererContext: UIGraphicsRendererContext {}
 
+@objc(UIGraphicsRendererFormat)
+open class UIGraphicsRendererFormat: NSObject {
+    open var bounds: CGRect { nashiUnimplemented("UIGraphicsRendererFormat.bounds") }
+}
+
+@objc(UIGraphicsImageRendererFormat)
+open class UIGraphicsImageRendererFormat: UIGraphicsRendererFormat {
+    // UIGraphicsImageRenderer memo U2 records an open raw-value domain.
+    @frozen public struct Range: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public static let unspecified = Self(rawValue: -1)!
+        public static let automatic = Self(rawValue: 0)!
+        public static let extended = Self(rawValue: 1)!
+        public static let standard = Self(rawValue: 2)!
+    }
+    open var scale: CGFloat
+    open var opaque: Bool
+    open var preferredRange: Range
+    open override var bounds: CGRect { .zero }
+
+    public override init() { nashiUnimplemented("UIGraphicsImageRendererFormat.init()") }
+
+    internal init(imageScale: CGFloat, opaque: Bool) {
+        scale = imageScale
+        self.opaque = opaque
+        preferredRange = .unspecified
+        super.init()
+    }
+}
+
 @objc(UIGraphicsImageRenderer)
 open class UIGraphicsImageRenderer: UIGraphicsRenderer {
     public convenience init(size: CGSize) { nashiUnimplemented("UIGraphicsImageRenderer.init(size:)") }
+    public init(size: CGSize, format: UIGraphicsImageRendererFormat) { nashiUnimplemented("UIGraphicsImageRenderer.init(size:format:)") }
     open func image(actions: (UIGraphicsImageRendererContext) -> Void) -> UIImage { nashiUnimplemented("UIGraphicsImageRenderer.image(actions:)") }
 }
 

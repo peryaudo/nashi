@@ -459,11 +459,30 @@ Derived copies
 - U54. `alignment_insets`: all four insets read back -3,0,3 as given;
   size, other attributes and sampled drawing remain the same.
 
+## Target implementation slice
+
+The M6 target slice covers CGImage and PNG/JPEG construction, point size, scale, orientation,
+and backing identity. U1–U4 and U10 establish the default attributes and the normalization of
+nonpositive scales (NaN and positive infinity retain their values). U7 establishes the mapping
+from Exif to UIKit orientation. The data initializer uses ImageIO's decoder, including its current
+format support and limitations. For truncated JPEG input it additionally accepts the EOF-related
+scan warning, as in U8. Rendering mode copies, mirrored orientation and alignment insets preserve
+the backing (U13–U14, U26, U53–U54). The image renderer format uses the backing alpha format and
+scale (U49). Drawing, tinting, resizing and encoding operations are outside this slice.
+
 ## Ended the process
 
 No public golden for this area records a process ending.
 
 ## Not probed
+
+- `init(cgImage:scale:orientation:)` with an unrecognized orientation raw value: the raw-value
+  initializer accepts such values (U1), but constructing an image with one and reading its size
+  and orientation is not recorded. The target retains the supplied orientation and uses unswapped
+  dimensions for an unrecognized value.
+- The data decoding and Exif probes include drawing samples obtained through the renderer. Separate
+  attribute and CGImage format/identity records without drawing would judge construction even
+  while renderer and UIImage drawing are pending.
 
 - `resizableImage(withCapInsets:)`: the probes of U33–U41 stand as they are and this area adds no
   further one. They do not settle the following; the inputs named are what would.

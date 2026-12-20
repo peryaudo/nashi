@@ -241,12 +241,12 @@ public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: In
     return image
 }
 
-func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straightAlpha: Bool = false) -> CGImage? {
+func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straightAlpha: Bool = false, allowTruncatedJPEG: Bool = false) -> CGImage? {
     var decoded = NashiSourcePixels()
     let success = data.withUnsafeBytes { bytes in
         switch type {
         case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0)
-        case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, UInt32(factor))
+        case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, UInt32(factor), allowTruncatedJPEG ? 1 : 0)
         case "com.compuserve.gif", "org.webmproject.webp":
             nashiUnimplemented("CGImageSourceCreateImageAtIndex")
         default: return Int32(0)
@@ -283,4 +283,22 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
                 provider: provider, decode: decode.isEmpty ? nil : values.baseAddress,
                 shouldInterpolate: true, intent: .defaultIntent)
     }
+}
+
+// Shared metadata lookup for UIKit's PNG and JPEG initialization (UIImage memo U7).
+@_spi(Nashi) public func nashiImageSourceOrientation(_ source: CGImageSource) -> UInt32 {
+    source.data.withUnsafeBytes { bytes in
+        let base = bytes.bindMemory(to: UInt8.self).baseAddress
+        switch source.type {
+        case "public.png": return nashi_png_orientation(base, bytes.count)
+        case "public.jpeg": return nashi_jpeg_orientation(base, bytes.count)
+        default: return 0
+        }
+    }
+}
+
+// UIImage accepts JPEGs whose scan data ends early (UIImage memo U8).
+@_spi(Nashi) public func nashiImageSourceCreatePartialJPEG(_ source: CGImageSource) -> CGImage? {
+    guard source.type == "public.jpeg" else { return nil }
+    return decodeSourceImage(source.data, type: source.type, allowTruncatedJPEG: true)
 }

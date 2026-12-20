@@ -14,6 +14,17 @@ private struct UnboundedRectangle {
     var builder: RectanglePathBuilder
 }
 
+// ImageDrawing memo U1: named raw values and open raw-value domain.
+@frozen public struct CGInterpolationQuality: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int32
+    public init?(rawValue: Int32) { self.rawValue = rawValue }
+    public static let `default` = Self(rawValue: 0)!
+    public static let none = Self(rawValue: 1)!
+    public static let low = Self(rawValue: 2)!
+    public static let medium = Self(rawValue: 4)!
+    public static let high = Self(rawValue: 3)!
+}
+
 public final class CGContext: Hashable {
     private struct State {
         var shouldAntialias = true
@@ -50,6 +61,10 @@ public final class CGContext: Hashable {
     public let colorSpace: CGColorSpace?
     public let bitmapInfo: CGBitmapInfo
     public let alphaInfo: CGImageAlphaInfo
+    public var interpolationQuality: CGInterpolationQuality {
+        get { nashiUnimplemented("CGContext.interpolationQuality") }
+        set { nashiUnimplemented("CGContext.interpolationQuality") }
+    }
 
     public init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
                  bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace,

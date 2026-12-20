@@ -146,3 +146,4 @@ UserNotifications/Center
 
 UIKit/UIFontTextStyles
 UIKit/SystemFont
+UIKit/UIImage

@@ -323,6 +323,8 @@ typedef struct {
     struct jpeg_error_mgr base;
     jmp_buf jump;
     int corrupt;
+    int truncated;
+    int allow_truncated;
 } NashiJPEGError;
 
 static inline void nashi_jpeg_error(j_common_ptr jpeg) {
@@ -332,7 +334,10 @@ static inline void nashi_jpeg_error(j_common_ptr jpeg) {
 
 static inline void nashi_jpeg_message(j_common_ptr jpeg, int level) {
     NashiJPEGError *error = (NashiJPEGError *)jpeg->err;
-    if (level < 0 && jpeg->err->msg_code != JWRN_JPEG_EOF) error->corrupt = 1;
+    if (level >= 0) return;
+    if (jpeg->err->msg_code == JWRN_JPEG_EOF) error->truncated = 1;
+    else if (!(error->allow_truncated && error->truncated && jpeg->err->msg_code == JWRN_HIT_MARKER))
+        error->corrupt = 1;
 }
 
 // U24: the observed YCbCr conversion is consistent with seven fractional bits.
@@ -413,7 +418,7 @@ static inline int nashi_jpeg_dct(j_decompress_ptr jpeg, NashiSourcePixels *out, 
     return jpeg_finish_decompress(jpeg);
 }
 
-static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, NashiSourcePixels *out, unsigned factor) {
+static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, NashiSourcePixels *out, unsigned factor, int allow_truncated) {
     struct jpeg_decompress_struct *jpeg = calloc(1, sizeof(*jpeg));
     if (!jpeg) return 0;
     NashiJPEGError error;
@@ -421,6 +426,8 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     error.base.error_exit = nashi_jpeg_error;
     error.base.emit_message = nashi_jpeg_message;
     error.corrupt = 0;
+    error.truncated = 0;
+    error.allow_truncated = allow_truncated;
     if (setjmp(error.jump)) {
         jpeg_destroy_decompress(jpeg);
         free(jpeg);
@@ -508,4 +515,71 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     jpeg_destroy_decompress(jpeg);
     free(jpeg);
     return 1;
+}
+
+// Read the single inline SHORT Orientation entry in the primary Exif IFD.
+static inline unsigned nashi_exif_orientation(const unsigned char *bytes, size_t size) {
+    if (size < 8) return 0;
+    int little = !memcmp(bytes, "II", 2);
+    if (!little && memcmp(bytes, "MM", 2)) return 0;
+    #define EXIF16(p) (little ? ((unsigned)(p)[0] | ((unsigned)(p)[1] << 8)) : nashi_be16(p))
+    #define EXIF32(p) (little ? ((uint32_t)EXIF16(p) | ((uint32_t)EXIF16((p)+2) << 16)) : nashi_be32(p))
+    if (EXIF16(bytes+2) != 42) return 0;
+    size_t offset = EXIF32(bytes+4);
+    if (offset > size || size-offset < 2) return 0;
+    unsigned count = EXIF16(bytes+offset);
+    offset += 2;
+    if (count > (size-offset)/12) return 0;
+    for (unsigned i = 0; i < count; ++i) {
+        const unsigned char *entry = bytes+offset+12*i;
+        if (EXIF16(entry) == 0x112 && EXIF16(entry+2) == 3 && EXIF32(entry+4) == 1)
+            return EXIF16(entry+8);
+    }
+    #undef EXIF16
+    #undef EXIF32
+    return 0;
+}
+
+static inline unsigned nashi_png_orientation(const unsigned char *bytes, size_t size) {
+    for (size_t offset = 8; offset <= size && size-offset >= 12;) {
+        size_t length = nashi_be32(bytes+offset);
+        if (length > size-offset-12) break;
+        if (!memcmp(bytes+offset+4, "eXIf", 4))
+            return nashi_exif_orientation(bytes+offset+8, length);
+        if (!memcmp(bytes+offset+4, "IEND", 4)) break;
+        offset += length+12;
+    }
+    return 0;
+}
+
+static inline unsigned nashi_jpeg_orientation(const unsigned char *bytes, size_t size) {
+    struct jpeg_decompress_struct *jpeg = calloc(1, sizeof(*jpeg));
+    if (!jpeg) return 0;
+    NashiJPEGError error;
+    jpeg->err = jpeg_std_error(&error.base);
+    error.base.error_exit = nashi_jpeg_error;
+    error.base.emit_message = nashi_jpeg_message;
+    error.corrupt = 0;
+    error.truncated = 0;
+    error.allow_truncated = 0;
+    if (setjmp(error.jump)) {
+        jpeg_destroy_decompress(jpeg);
+        free(jpeg);
+        return 0;
+    }
+    jpeg_create_decompress(jpeg);
+    jpeg_mem_src(jpeg, bytes, size);
+    jpeg_save_markers(jpeg, JPEG_APP0+1, 0xffff);
+    jpeg_read_header(jpeg, TRUE);
+    unsigned orientation = 0;
+    for (jpeg_saved_marker_ptr marker = jpeg->marker_list; marker; marker = marker->next) {
+        if (marker->marker == JPEG_APP0+1 && marker->data_length >= 6 &&
+            !memcmp(marker->data, "Exif\0\0", 6)) {
+            orientation = nashi_exif_orientation(marker->data+6, marker->data_length-6);
+            break;
+        }
+    }
+    jpeg_destroy_decompress(jpeg);
+    free(jpeg);
+    return orientation;
 }
