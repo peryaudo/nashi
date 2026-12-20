@@ -62,20 +62,10 @@ private func sameRepresentation<T>(_ lhs: T, _ rhs: T) -> Bool {
     }
 }
 
-private protocol StorageComparedCollection {
-    func sameStorage(as other: Any) -> Bool
+private func compareReferenceBacked<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> Bool? {
+    guard !_isPOD(T.self), let rhs = rhs as? T else { return nil }
+    return !firstInputComparison || sameRepresentation(lhs, rhs)
 }
-
-private extension StorageComparedCollection {
-    func sameStorage(as other: Any) -> Bool {
-        guard let other = other as? Self else { return false }
-        return sameRepresentation(self, other)
-    }
-}
-
-extension Array: StorageComparedCollection {}
-extension Dictionary: StorageComparedCollection {}
-extension Set: StorageComparedCollection {}
 
 // Compare stored function representations before reflection can reabstract them.
 private func functionFields<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> [Int: Bool] {
@@ -137,6 +127,7 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputC
     guard type(of: lhs) == type(of: rhs) else { return false }
     if let lhs = lhs as? Any.Type, let rhs = rhs as? Any.Type { return lhs == rhs }
     if let lhs = lhs as? AnyKeyPath, let rhs = rhs as? AnyKeyPath { return lhs == rhs }
+    if let lhs = lhs as? WeakNode, let rhs = rhs as? WeakNode { return lhs.value === rhs.value }
     if firstInputComparison, let assignment = lhs as? any InitialInputRefresh,
        assignment.requiresInitialRefresh { return false }
     if let lhs = lhs as? Color, let rhs = rhs as? Color {
@@ -149,13 +140,9 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputC
         func compare<T: Equatable>(_ lhs: T) -> Bool { (rhs as? T) == lhs }
         semanticEqual = compare(comparable)
         if !structural || !semanticEqual { return semanticEqual }
-        // Stored collection inputs distinguish their representation on the first comparison.
-        if firstInputComparison, let collection = lhs as? any StorageComparedCollection {
-            return collection.sameStorage(as: rhs)
-        }
-        // Collections use their declared equality after the first input comparison.
-        if lhs is any BinaryInteger || lhs is any BinaryFloatingPoint || lhs is Bool
-            || lhs is any Collection || type(of: lhs) == AnyHashable.self || lhs is Locale {
+        // Reference-backed Equatable values compare their representation once, then their equality.
+        if let same = compareReferenceBacked(lhs, rhs, firstInputComparison: firstInputComparison) { return same }
+        if lhs is any BinaryInteger || lhs is any BinaryFloatingPoint || lhs is Bool {
             return true
         }
     }
@@ -214,9 +201,9 @@ internal enum EvaluationContext {
     private static var scope: Scope? { active.value }
     static var node: ViewNode? { scope?.node }
     static var bindingReads: BindingReadScope? { scope?.bindingReads }
-    static let bodyOwner = EvaluationLocal<ViewNode?>("BodyOwner", initial: nil)
     static let deferredOwner = EvaluationLocal<ViewNode?>("DeferredOwner", initial: nil)
     static var readingDeferredOwner: ViewNode? { scope?.deferredOwner }
+    static var closureOwner: WeakNode? { (readingDeferredOwner ?? node).map(WeakNode.init) }
     static let environmentLookup = EvaluationLocal<EnvironmentLookup?>("EnvironmentLookup", initial: nil)
     static let overlaysContent = EvaluationLocal("OverlaysContent", initial: false)
 
@@ -225,10 +212,8 @@ internal enum EvaluationContext {
     }
 
     static func atRoot<T>(_ body: () -> T) -> T {
-        bodyOwner.withValue(nil) {
-            deferredOwner.withValue(nil) {
-                overlaysContent.withValue(false, body)
-            }
+        deferredOwner.withValue(nil) {
+            overlaysContent.withValue(false, body)
         }
     }
 }
@@ -294,7 +279,7 @@ internal enum BindingProjection: Equatable {
 private final class BindingReadIdentity {}
 internal final class BindingIdentity {}
 
-internal final class WeakNode {
+@usableFromInline internal final class WeakNode {
     weak var value: ViewNode?
     init(_ value: ViewNode) { self.value = value }
 }
@@ -564,10 +549,12 @@ fileprivate struct Child {
     func children() -> [Child]
     func children(in node: ViewNode) -> [Child]
     var discoversChildrenBeforeLayout: Bool { get }
+    var deferredClosureOwner: ViewNode? { get }
 }
 
 private extension ContainerView {
     var discoversChildrenBeforeLayout: Bool { false }
+    var deferredClosureOwner: ViewNode? { nil }
     func children(in node: ViewNode) -> [Child] { children() }
 }
 
@@ -602,6 +589,7 @@ extension ForEach: ContainerView where Content: View {
         return original.map { element in Child(key: element[keyPath: id], view: content(element)) }
     }
     @MainActor fileprivate var discoversChildrenBeforeLayout: Bool { true }
+    @MainActor fileprivate var deferredClosureOwner: ViewNode? { closureOwner?.value }
 }
 
 extension ForEach: InitialInputRefresh {
@@ -685,9 +673,7 @@ extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifie
         }
         node.previous = self
         node.inputRevision = revision
-        var layout = EvaluationContext.bodyOwner.withValue(node) {
-            engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
-        }
+        var layout = engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
         // A wrapper returning only the content group exposes its members to the outer layout.
         // Within a wrapper containing siblings, the placeholder occupies a single slot.
         if layout.count == 1 { layout.count = layout.measurementCount }
@@ -781,7 +767,7 @@ internal nonisolated struct PreferenceObserver<Content: View, Key: PreferenceKey
 }
 extension GeometryReader: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let owner = EvaluationContext.bodyOwner.value
+        let owner = closureOwner?.value
         return ViewLayout(count: 1, draw: { rect in
             if node.dirty || node.geometry != rect || node.body == nil || node.inputRevision != revision {
                 node.dirty = false
@@ -792,10 +778,8 @@ extension GeometryReader: LayoutView {
                     EvaluationContext.evaluate(on: node) { content(GeometryProxy(rect: rect)) }
                 }
             }
-            return EvaluationContext.bodyOwner.withValue(owner) {
-                EvaluationContext.overlaysContent.withValue(true) {
-                    engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision).render(in: rect)
-                }
+            return EvaluationContext.overlaysContent.withValue(true) {
+                engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision).render(in: rect)
             }
         })
     }
@@ -918,7 +902,7 @@ extension GeometryReader: LayoutView {
                 node.inputRevision = revision
                 node.bodyRevision = nextRevision()
                 let initial = node.childViews == nil
-                node.childViews = EvaluationContext.deferredOwner.withValue(EvaluationContext.bodyOwner.value) {
+                node.childViews = EvaluationContext.deferredOwner.withValue(container.deferredClosureOwner) {
                     EvaluationContext.evaluate(on: node) {
                         if initial && container.discoversChildrenBeforeLayout {
                             // A dynamically identified collection first discovers its child identities.
@@ -1040,9 +1024,7 @@ extension GeometryReader: LayoutView {
             node.finishEvaluation()
         }
         node.inputRevision = revision
-        return EvaluationContext.bodyOwner.withValue(node) {
-            build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
-        }
+        return build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
     }
 }
 

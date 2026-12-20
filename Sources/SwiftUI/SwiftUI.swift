@@ -330,6 +330,7 @@ public struct EnvironmentValues: CustomStringConvertible {
 public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable {
     internal let id: KeyPath<Data.Element, ID>
     internal let constantRange: Bool
+    internal var closureOwner: WeakNode?
     public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) where Data.Element : Identifiable, ID == Data.Element.ID, Content : View {
         self.init(data, id: \.id, content: content)
     }
@@ -338,15 +339,19 @@ public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID
         self.content = content
         self.id = id
         self.constantRange = false
+        self.closureOwner = EvaluationContext.closureOwner
     }
     public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int, Content : View {
         self.data = data
         self.content = content
         self.id = \.self
         self.constantRange = true
+        self.closureOwner = EvaluationContext.closureOwner
     }
     public var data: Data
-    public var content: (Data.Element) -> Content
+    public var content: (Data.Element) -> Content {
+        didSet { closureOwner = EvaluationContext.closureOwner }
+    }
 }
 
 public struct GeometryProxy {
@@ -358,7 +363,11 @@ public struct GeometryProxy {
 
 @frozen public nonisolated struct GeometryReader<Content> where Content : View {
     @usableFromInline internal let content: (GeometryProxy) -> Content
-    public nonisolated init(@ViewBuilder content: @escaping (GeometryProxy) -> Content) { self.content = content }
+    @usableFromInline internal let closureOwner: WeakNode?
+    public nonisolated init(@ViewBuilder content: @escaping (GeometryProxy) -> Content) {
+        self.content = content
+        self.closureOwner = EvaluationContext.closureOwner
+    }
 }
 
 @frozen public struct Group<Content> {
