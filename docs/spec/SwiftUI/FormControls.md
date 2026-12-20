@@ -143,7 +143,7 @@ The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as bef
 
 ## Oracle observations
 
-- E1, T2, S2, P1: `composition_tree` records a UISwitch of 63 by 28 points, a UISlider of 31 points in height, and a UISegmentedControl of 32 points in height within a 31-point layout. The tree contains UIKit children and private wrapper views.
+- E1, T2, S2, P1: `composition_tree` records a UISwitch of 63 by 28 points, a UISlider of 31 points in height, and a UISegmentedControl of 32 points in height within a 31-point layout. The tree contains UIKit children and private wrapper views. The target uses a private UISegmentedControl subclass for hosted option storage and overrides the documented title and count accessors.
 - E2, E5, T9: `toggle_state_changes` records no setter writes when mounted or changed by the program, constant control and label frames, and the new switch value. Its owner evaluates on a changed value but not an equal write. The label and sibling evaluate at the first change and are then reused.
 - T1, T3–T5: `toggle_flexible_label` reserves 69 points from the offered width; `toggle_narrow_offer` records a 69-point minimum with a zero-width flexible label. `toggle_ideal_size` adds 69 points to the fixed label's ideal width. `toggle_tall_label` and `toggle_empty_label` show a height of at least 28 points, or the height of a taller label. `toggle_multiple_children` records two label views stacked vertically with 8 points between their edges.
 - T8, S3, P3: `toggle_vertical_spacing`, `toggle_horizontal_spacing`, `picker_vertical_spacing`, `picker_horizontal_spacing`, `slider_range_values` record 8-point gaps to fixed color neighbors.
