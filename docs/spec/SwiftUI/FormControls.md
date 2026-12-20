@@ -113,13 +113,21 @@ view, which the snapshot holds under private classes too, and the gaps file says
 `selectedSegmentIndex` is -1 when nothing is selected [USg.sel]. `UISlider` holds a `Float`; a probe that compares its value with a `Double` uses values exact in
 both, such as 0.25. Creating these controls in app code, with target and action, is not part of the area.
 
+`UISegmentedControl` is a subclass of `UIControl` [USg]. Of its members only the three above are declared; its page lists many more, which are in the gaps file.
+Its initializers `init(frame:)` and `init(coder:)` come from `UIControl`. The view that a segmented `Picker` puts into the tree is an instance of
+`UISegmentedControl` itself, as the snapshot names it, and not of a subclass: a subclass that is not public is recorded as private, and its node is then lost
+from the comparison. So the three members answer on the class for the segments that the picker gave it. A member that the picker does not need keeps the body
+`nashiUnimplemented`. `titleForSegment(at:)` takes an index above the last one as the last, and gives nil for a segment without a title [USg.title].
+
 ## Declarations
 
 - Declared before: the types, `Toggle.init(isOn:label:)`, `Slider.init(value:in:step:onEditingChanged:)`, the two `Picker.init(_:selection:content:)`,
   `pickerStyle(_:)`, `SegmentedPickerStyle.init()`, `Divider.init()`.
 - Added: `Slider.init(value:in:onEditingChanged:)`, without which a call with no step got a step of 1; `View.tag(_:includeOptional:)`; `PickerStyle.segmented`.
   They are covered by the compile probe `compile_form_control_members`, which calls each one with and without its default arguments.
-- Added in UIKit: the members of the last section, covered by the compile probe `compile_uikit_controls`.
+- Added in UIKit: the members of the last section, covered by the compile probe `compile_uikit_controls`. The entries of `UISegmentedControl` name a compile probe
+  of the area that owns the type, `UIKit/UISegmentedControl/compile_members`: the class as a `UIControl`, `selectedSegmentIndex` read and written as `Int`,
+  `numberOfSegments` read as `Int`, `titleForSegment(at:)` as `String?`. It calls nothing at run time. `compile_uikit_controls` stays as it is.
 - `PickerStyle` has no public requirement on its page, so an app cannot write a style.
 
 ### Which area the entries are under
@@ -143,7 +151,7 @@ The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as bef
 
 ## Oracle observations
 
-- E1, T2, S2, P1: `composition_tree` records a UISwitch of 63 by 28 points, a UISlider of 31 points in height, and a UISegmentedControl of 32 points in height within a 31-point layout. The tree contains UIKit children and private wrapper views. The target uses a private UISegmentedControl subclass for hosted option storage and overrides the documented title and count accessors.
+- E1, T2, S2, P1: `composition_tree` records a UISwitch of 63 by 28 points, a UISlider of 31 points in height, and a UISegmentedControl of 32 points in height within a 31-point layout. The tree contains UIKit children and private wrapper views; the section "The recorded view tree" gives it whole.
 - E2, E5, T9: `toggle_state_changes` records no setter writes when mounted or changed by the program, constant control and label frames, and the new switch value. Its owner evaluates on a changed value but not an equal write. The label and sibling evaluate at the first change and are then reused.
 - T1, T3–T5: `toggle_flexible_label` reserves 69 points from the offered width; `toggle_narrow_offer` records a 69-point minimum with a zero-width flexible label. `toggle_ideal_size` adds 69 points to the fixed label's ideal width. `toggle_tall_label` and `toggle_empty_label` show a height of at least 28 points, or the height of a taller label. `toggle_multiple_children` records two label views stacked vertically with 8 points between their edges.
 - T8, S3, P3: `toggle_vertical_spacing`, `toggle_horizontal_spacing`, `picker_vertical_spacing`, `picker_horizontal_spacing`, `slider_range_values` record 8-point gaps to fixed color neighbors.
@@ -152,6 +160,62 @@ The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as bef
 - P9: `picker_style_scope` records two pickers under an enclosing segmented style, each 235 by 31 points. The inherited style applies to deferred descendants as specified by D18. The target carries the style in the environment and exercises a picker constructed by `GeometryReader` in `testSegmentedPickerStyleReachesDeferredGeometryContent`.
 - V1, V3, V5, V7: `divider_root` records a horizontal divider one third point thick at scale 3, filling the offered width with an ideal width of 10 points. `divider_horizontal_spacing` and `divider_vertical_spacing` record 8-point gaps; `divider_tree` records no UIKit child.
 - C1 and C2: `composition_progress_style` records a 20 by 20 point progress indicator and the same control sizes as the individual layout probes.
+
+## The recorded view tree
+
+From `composition_tree` (three options, the second selected) and the five phases of `composition_live_tree` (two options). Both are 236 points wide inside the padding
+and at scale 3. The comparison leaves out a private view and puts its public children in its place, so only the public views below have to be there, in this order. All are
+shown with alpha 1, not hidden, opacity equal to alpha, bounds at the origin, no background and corner radius 0 unless said. "Tint" is the recorded default tint
+(0, 0.533333, 1, 1). Frames here are relative to the control, also where a private view stands between.
+
+**Toggle.** `UISwitch` 63 by 28 in a private view 61 wide, at the trailing edge; its own `tintColor` reads nil, while the views below read a color.
+
+| Below the switch | Frame | Other |
+|---|---|---|
+| `UIView` | 0, 0, 63, 28 | background (0.235294, 0.235294, 0.262745, 0.298039) in both states; radius 14; Tint |
+| `UIView` | 0, 0, 63, 28 | radius 14; Tint; holds the next two |
+| - `UIImageView` | off: -567, 0, 630, 31; on: 0, 0, 630, 31 | hidden at mounting while off; visible when on, and still visible after a return to off; Tint |
+| - `UIView` | 0, 0, 63, 28 | Tint; holds two empty `UIImageView` of size 0 at (48, 14), alpha 1 off and 0 on, tint near 0.7 gray, and at (15, 14), alpha 0 off and 1 on, tint white |
+| `UIView` | off: 2, 2, 37, 24; on: 24, 2, 37, 24 | tint of the track's gray when off, green when on; holds a white `UIView` of the same size with radius NaN |
+
+**Slider.** `UISlider` of the offered width by 31; Tint everywhere. Let p be the normalized value and W the width.
+
+| Below the slider | Frame | Other |
+|---|---|---|
+| `UIView` | 0, 21.5, W, 3 | |
+| `UIView` | 0, 12.5, W, 6 | radius 3; holds the next two |
+| - `UIView` | 0, 0, W, 6 | background (0, 0, 0, 0.1) |
+| - `UIView` | 0, 0, 68.25 at p = 0.25 and 167.75 at 0.75, 6 | background Tint; radius 3 |
+| `UIView` | 50 at p = 0.25 and 149 at 0.75, 4, 37, 24 | holds a white `UIView` of the same size with radius NaN |
+
+The two widths are 18.5 + p (W - 37), the center of the thumb. The two places of the thumb are p (W - 37) to a whole point. Values at the ends and other widths are not recorded.
+
+**Picker.** `UISegmentedControl` of the offered width by 32 in a private view 31 high; radius 16; Tint everywhere.
+
+| Below the segmented control | Frame | Other |
+|---|---|---|
+| `UIView` | 0, 0, W, 32 | radius NaN |
+| one `UIImageView` for each option, in order | 0, 78 and 157 with the widths 78, 79, 79; for two options 0 and 118, each 118; height 32 | holds a `UIImageView` of width 0 and height 32 at its trailing edge, which holds another of the same size at 0, 0. The outer one has alpha 0 in the last segment and 1 in the others; the inner one has 1 |
+| `UIView` | 0, 0, W, 32 | holds the next two |
+| - `UIView` | 80, 2, 75, 28 for the second of three; 2, 2, 114, 28 and 120, 2, 114, 28 for the first and second of two | holds a white `UIView` of the same size with radius NaN |
+| - `UIView` | 0, 0, W, 32 | its children are private: the titles |
+
+The edges of the segments fit k W / n rounded down to a whole point; the recorded cases allow other rules. The selected segment's mark is its segment less 2 points on each side.
+The titles are in private views, so their places, which follow the system font, are not compared. Without a selection the mark was not recorded in a tree.
+
+**Progress.** One `UIImageView` of 20 by 20 with Tint in private views. In `composition_live_tree` it stands at the origin of its box. In `composition_tree` the box is
+recorded as 19.666667 high from y = 502.333333 and the image one point above it, at 501.333333. There the unrounded edges of the box, computed from the recorded
+sizes and the 8-point gaps, are 502.1666… and 522.1666…, each half way between two pixels: the upper one went up and the lower one down. The image then fits being centered in the
+box and moved down to a whole point. One case does not establish that rule.
+
+**Divider.** No view. `composition_live_tree` writes the state of the toggle, the slider, the picker and the toggle again; only the nodes named with two values above change.
+
+A tree on the target is built by rules from the state, the sizes and the options of the control, the same in every view. The empty image views are part of it as they
+are recorded. No page gives a meaning to a corner radius that is not a number; that a system view with capsule ends reports it is a reading of these two goldens. If the target cannot
+give one of these values by such a rule, the probe stays failing and the gaps file says which value is missing. It is never set for a probe.
+
+Unspecified: confirm with a probe, after this item (its set is closed): the switch that is on at mounting (its image view at 0, and hidden or not); the mark of a picker without a
+selection (no view, a hidden one, or alpha 0); the segment edges for widths that tell rounding down from other rules, such as W = 235 with three options (78 and 156, or 157).
 
 ## Unspecified: remaining or additional cases
 
@@ -226,6 +290,19 @@ The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as bef
 ## Segmented ideal width (P1)
 
 The second oracle round records 64 and 160 points for two and five "A" titles (`picker_ideal_two_short`, `picker_ideal_five_short`). With all "Longer" titles the widths are 124 and 310 points (`picker_ideal_two_long`, `picker_ideal_five_long`), unchanged when only one title is "Longer" (`picker_ideal_two_mixed`, `picker_ideal_five_mixed`). The three-option `picker_ideal_size` records 186 points. These observations establish equal ideal segment widths governed by the widest title for these cases: 32 points per short segment, 62 per longer segment. Bounded proposals continue to use the offered width.
+
+### The same widths under `SwiftUI/SystemFont`
+
+The widths follow the advance of a title in the system font, which the target does not have (PROMPT.md §7.3 compares such probes in `SystemFont/` with a limit of the larger of 5% and
+2 points). The five probes above that differ stay in this area with their goldens. Beside them the area `SwiftUI/SystemFont` gets probes of the same pickers: three options as
+in `picker_ideal_size`, two with both titles long, two with one long, five with all long, five with one long.
+
+- Only a record of kind `text` is compared with that limit. So each probe records the size of `sizeThatFits(in:)` with an unbounded proposal as a text measurement of one line, and
+  nothing else that depends on a title. A `geometry` record of the same width would be compared to the pixel.
+- The height of that size is not the control's: it is recorded as 127, the control's 31 and 96 more, which fit the safe area of the window. It is the same in the seven goldens here.
+- They confirm the widths 186, 124 and 310. They do not settle the inset or the rounding, and passing there does not make the five probes here pass.
+
+### Open points of the rule
 
 The exact inset, minimum width for empty titles, and rounding of fractional title widths remain unspecified. The target measures title advances with its footnote font, adds a 20-point allowance, rounds each segment width up to a whole point, and enforces a 32-point minimum. This is a layout choice in the absence of a complete metric rule. The target's system font differs from the oracle's, so the longer-title widths remain a gap. The item closes probe coverage after the second review round.
 

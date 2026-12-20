@@ -16943,7 +16943,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol",
       "area": "UIKit/UISegmentedControl",
-      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls",
+      "compileProbe": "UIKit/UISegmentedControl/compile_members",
       "membersTranscribed": false
     },
     {
@@ -16959,7 +16959,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol/selectedsegmentindex",
       "area": "UIKit/UISegmentedControl",
-      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+      "compileProbe": "UIKit/UISegmentedControl/compile_members"
     },
     {
       "name": "UISegmentedControl.numberOfSegments",
@@ -16974,7 +16974,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol/numberofsegments",
       "area": "UIKit/UISegmentedControl",
-      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+      "compileProbe": "UIKit/UISegmentedControl/compile_members"
     },
     {
       "name": "UISegmentedControl.titleForSegment(at:)",
@@ -16989,7 +16989,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uisegmentedcontrol/titleforsegment(at:)",
       "area": "UIKit/UISegmentedControl",
-      "compileProbe": "SwiftUI/FormControls/compile_uikit_controls"
+      "compileProbe": "UIKit/UISegmentedControl/compile_members"
     },
     {
       "name": "UITextField",

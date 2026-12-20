@@ -17,7 +17,8 @@ reported 190/190 PASS, including the compile probes of the declarations. No publ
 
 Every body ends in `nashiUnimplemented`. They have compile probes and no value probe; their behavior is open with `UIKit/TextInput`.
 
-- `UITextField`, `UITextView` and `UIControl`: neither initializer works, so no instance can be made and no subclass can be used.
+- `UITextField` and `UITextView`: neither initializer works, so no instance can be made and no subclass can be used. `UIControl` is made by `init(frame:)`
+  since [FormControls](../SwiftUI/FormControls.md); its `init(coder:)` traps.
   `text`, `delegate` of the field, `hasText`, `insertText(_:)` and `deleteBackward()` trap.
 - `UIKeyboardType`, `UIKeyboardAppearance`, `UIReturnKeyType`, `UITextAutocapitalizationType`, `UITextAutocorrectionType`,
   `UITextSpellCheckingType`, `UITextInlinePredictionType`, `UITextSmartQuotesType`, `UITextSmartDashesType`, `UITextSmartInsertDeleteType`,
