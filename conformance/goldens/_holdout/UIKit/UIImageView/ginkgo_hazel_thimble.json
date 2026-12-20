@@ -7,14 +7,50 @@
       "value": {
         "center": [0.0, 0.0, 1.0, 1.0],
         "gravity": "resize",
-        "kind": "nil",
+        "kind": "CGImage",
         "masks": false,
         "opaque": false,
-        "pixels": [],
+        "pixels": [32, 16],
         "rect": [0.0, 0.0, 1.0, 1.0],
         "redraw": false,
-        "same": false,
-        "scale": 3.0,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_before_display",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_before_turn",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
         "sublayers": 0,
         "subviews": 0
       }
@@ -25,13 +61,49 @@
       "value": {
         "center": [0.0, 0.0, 1.0, 1.0],
         "gravity": "resize",
-        "kind": "nil",
+        "kind": "CGImage",
         "masks": false,
         "opaque": false,
-        "pixels": [],
+        "pixels": [32, 16],
         "rect": [0.0, 0.0, 1.0, 1.0],
         "redraw": false,
-        "same": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_after_display",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_after_turn",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
         "scale": 2.0,
         "sublayers": 0,
         "subviews": 0
@@ -43,14 +115,50 @@
       "value": {
         "center": [0.0, 0.0, 1.0, 1.0],
         "gravity": "resize",
-        "kind": "nil",
+        "kind": "CGImage",
         "masks": false,
         "opaque": false,
-        "pixels": [],
+        "pixels": [32, 16],
         "rect": [0.0, 0.0, 1.0, 1.0],
         "redraw": false,
-        "same": false,
-        "scale": 2.0,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_reset_display",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_reset_turn",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
         "sublayers": 0,
         "subviews": 0
       }
@@ -61,14 +169,50 @@
       "value": {
         "center": [0.0, 0.0, 1.0, 1.0],
         "gravity": "resize",
-        "kind": "nil",
+        "kind": "CGImage",
         "masks": false,
         "opaque": false,
-        "pixels": [],
+        "pixels": [64, 32],
         "rect": [0.0, 0.0, 1.0, 1.0],
         "redraw": false,
-        "same": false,
-        "scale": 3.0,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_before_display",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [64, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_before_turn",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [64, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 2.0,
         "sublayers": 0,
         "subviews": 0
       }
@@ -79,13 +223,49 @@
       "value": {
         "center": [0.0, 0.0, 1.0, 1.0],
         "gravity": "resize",
-        "kind": "nil",
+        "kind": "CGImage",
         "masks": false,
         "opaque": false,
-        "pixels": [],
+        "pixels": [64, 32],
         "rect": [0.0, 0.0, 1.0, 1.0],
         "redraw": false,
-        "same": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_after_display",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [64, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_after_turn",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [64, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
         "scale": 2.0,
         "sublayers": 0,
         "subviews": 0
@@ -97,13 +277,49 @@
       "value": {
         "center": [0.0, 0.0, 1.0, 1.0],
         "gravity": "resize",
-        "kind": "nil",
+        "kind": "CGImage",
         "masks": false,
         "opaque": false,
-        "pixels": [],
+        "pixels": [64, 32],
         "rect": [0.0, 0.0, 1.0, 1.0],
         "redraw": false,
-        "same": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_reset_display",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [64, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_reset_turn",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [64, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
         "scale": 2.0,
         "sublayers": 0,
         "subviews": 0
@@ -112,5 +328,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "41656978dba5cf598efe8d6c2f56e533f5dc16cf52e3fcc16a1d44b226dc46c3"
+  "source_sha256": "1535290034c0169bc840a8abf088ed18d666c8a9fc88223eb17e860cc8b96968"
 }

@@ -1,0 +1,352 @@
+{
+  "probe": "UIKit/UIImageView/animated_image_in_window",
+  "records": [
+    {
+      "key": "1.0_init_immediate_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_init_immediate_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_init_immediate_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_init_immediate_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_init_immediate_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "1.0_init_immediate_frameIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_init_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_init_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_init_turn_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_init_turn_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_init_turn_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "1.0_init_turn_frameIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_setter_immediate_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_setter_immediate_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_setter_immediate_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_setter_immediate_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_setter_immediate_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "1.0_setter_immediate_frameIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_setter_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_setter_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_setter_turn_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_setter_turn_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_setter_turn_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "1.0_setter_turn_frameIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_init_immediate_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_init_immediate_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_init_immediate_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_init_immediate_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_init_immediate_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "0.0_init_immediate_frameIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_init_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_init_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_init_turn_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_init_turn_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_init_turn_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "0.0_init_turn_frameIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_setter_immediate_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_setter_immediate_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_setter_immediate_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_setter_immediate_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_setter_immediate_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "0.0_setter_immediate_frameIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_setter_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_setter_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_setter_turn_array",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_setter_turn_duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_setter_turn_layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "0.0_setter_turn_frameIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03941e681ac727a8cdac6d7b9293181b2090eea13c32e86ce201a19c41d554f1"
+}
