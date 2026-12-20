@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/LocalizedStrings/string_interpolated_translation",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "7 tickets for Mina"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5467d377dc2c9b79045338404cc6580b5fd8c0f4277f4f81e7b202cde9b487b"
+}
