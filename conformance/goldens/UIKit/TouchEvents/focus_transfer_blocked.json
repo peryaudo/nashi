@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/focus_transfer_blocked",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blocked",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08a6e933e31436e821b1f889e95232848c6de6b5bb54054848b62c83193e180b"
+}

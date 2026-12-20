@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TouchEvents/key_input_unicode_delete",
+  "records": [
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": "a👩‍💻"
+    },
+    {
+      "key": "oneDeletion",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "hasText",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twoDeletions",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "845e5d313773c8dba9da687760464f901fb01cd0444c13eca53f033228188b82"
+}

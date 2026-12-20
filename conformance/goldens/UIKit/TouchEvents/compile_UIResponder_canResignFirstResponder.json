@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIResponder_canResignFirstResponder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9630af6d58e1d86fba53206ab746a074edbb0419dd7233b0d0ee68387ce4c1"
+}

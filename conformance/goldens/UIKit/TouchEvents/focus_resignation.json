@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/focus_resignation",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3106deae4d728fb614c2d699e4fb4e16c593c57c30cfbe7c9e95ecda3b67e20"
+}

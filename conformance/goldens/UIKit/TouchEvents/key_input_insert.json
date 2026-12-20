@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/key_input_insert",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "café"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d59f7d3a264933d6679d6264117fa0f72ede717e663ad751d072b424d9dae161"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIResponder_becomeFirstResponder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "762736611fe45eaa58adca06f473ccce93781c135938e93a6b44efd1be65b774"
+}

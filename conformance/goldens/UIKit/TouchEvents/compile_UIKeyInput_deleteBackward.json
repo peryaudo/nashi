@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIKeyInput_deleteBackward",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86a7c508a8df0b15f1be13607351c020aa734de2d12c81772df9254b01802fbf"
+}

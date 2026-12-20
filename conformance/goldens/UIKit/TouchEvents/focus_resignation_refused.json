@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/focus_resignation_refused",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0321fba8c07e003b1fd7c6b0c6bc8b337f4be5ac2d83f26bc8aaf09401df6a39"
+}

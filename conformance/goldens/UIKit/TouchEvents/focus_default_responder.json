@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/focus_default_responder",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "acquire",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resign",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bff9cfcde5f6d7d701977641ef3c7e412f3e959ccfae87ed281068f636c84461"
+}

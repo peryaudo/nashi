@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/alternating_pair_ownership",
+  "records": [
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transferred",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f292c1ce104a491b492cb0cc0019f8405c3714d206d5cf53beea4deefce788af"
+}

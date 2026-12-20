@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/focus_refusal",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c909338d871967b1c11b814e601e91ef25080364f2662b243851605f6a7e3b5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIKeyInput_insertText",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "160bcc326bda5d07e63c99c091c5a6170175c20a5588e3f54af5b92426c94aad"
+}

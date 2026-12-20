@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TouchEvents/focus_acquisition",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterRepeat",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11add0cdf45f23f6e5a96c93f1642832df42065151784ee4efa86219939a9e2b"
+}

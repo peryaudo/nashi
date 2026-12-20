@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UITextField_text",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "079d44840e489af63e50b452e6d085209bc2e1dd070e9e29398fb4eb8bdf48dd"
+}

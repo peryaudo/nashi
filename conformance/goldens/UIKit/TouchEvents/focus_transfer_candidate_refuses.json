@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/focus_transfer_candidate_refuses",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35bda5e536345b4eb8e54b5aa8049fa4e1d5814dc29177e4f9f7fc5916faf203"
+}

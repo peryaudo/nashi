@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/key_input_empty_delete",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "hasText",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterEmptyInsert",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081a3cbc8bd1dc389fd9d5b3f38c890dd8bdcfa89664962fed541cf0fa7f67a0"
+}

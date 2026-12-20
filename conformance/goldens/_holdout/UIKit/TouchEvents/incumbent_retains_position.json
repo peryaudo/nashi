@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/incumbent_retains_position",
+  "records": [
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blocked",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7845015dc7a6aad196e09074f09ebfba5507fb168d4595ec25255025c1985a75"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/focus_transfer",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transferred",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94c3672cc0431e7d33a2120b4fef11ef073607dfedd9b18f0d34f9c41c53b434"
+}

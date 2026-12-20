@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIKeyInput_hasText",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "649e3e992f550a5f9119078ac55882039affbd409db1e93e8ad0d1f5057ecc36"
+}
