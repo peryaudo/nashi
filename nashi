@@ -764,6 +764,55 @@ def generated_info_settings(settings, info):
             print(f"nashi: warning: unsupported generated Info.plist setting {key}", file=sys.stderr)
 
 
+def expand_build_settings(value, settings, ancestors=()):
+    if isinstance(value, str):
+        def substitute(match):
+            key = match.group(1) or match.group(2)
+            if key not in settings:
+                raise ValueError(f"undefined build setting {key}")
+            if key in ancestors:
+                raise ValueError(f"cyclic build setting {key}")
+            if not isinstance(settings[key], str):
+                raise ValueError(f"expected string build setting {key}")
+            return expand_build_settings(settings[key], settings, (*ancestors, key))
+
+        return re.sub(r"\$\(([^)]+)\)|\$\{([^}]+)\}", substitute, value)
+    if isinstance(value, list):
+        return [expand_build_settings(item, settings, ancestors) for item in value]
+    if isinstance(value, dict):
+        return {key: expand_build_settings(item, settings, ancestors) for key, item in value.items()}
+    return value
+
+
+class UniquePlistDictionary(dict):
+    def __setitem__(self, key, value):
+        if key in self:
+            raise ValueError(f"duplicate property list key {key}")
+        super().__setitem__(key, value)
+
+
+def application_info(package, settings, name):
+    if settings.get("INFOPLIST_FILE"):
+        path = regular_file(package / expand_build_settings(settings["INFOPLIST_FILE"], settings))
+        info = plistlib.loads(path.read_bytes(), dict_type=UniquePlistDictionary)
+        if not isinstance(info, dict):
+            raise ValueError(f"{path}: expected an Info.plist dictionary")
+        info = expand_build_settings(info, settings)
+        if info.get("CFBundleExecutable", name) != name:
+            raise ValueError(f"{path} must describe the executable {name}")
+    elif settings.get("GENERATE_INFOPLIST_FILE") == "YES":
+        info = {"CFBundleExecutable": name, "CFBundleIdentifier": settings["PRODUCT_BUNDLE_IDENTIFIER"],
+                "CFBundleName": name, "CFBundlePackageType": "APPL",
+                "CFBundleShortVersionString": settings["MARKETING_VERSION"],
+                "CFBundleVersion": settings["CURRENT_PROJECT_VERSION"]}
+        info = expand_build_settings(info, settings)
+    else:
+        raise ValueError("expected generated application Info.plist or INFOPLIST_FILE")
+    if settings.get("GENERATE_INFOPLIST_FILE") == "YES":
+        generated_info_settings(settings, info)
+    return info
+
+
 def build_xcode_app(args, project, *, quiet=False):
     plan = XcodeProject(project).plan(args.configuration)
     package = Path(plan["source_root"])
@@ -773,21 +822,17 @@ def build_xcode_app(args, project, *, quiet=False):
     target = targets[0]
     if target["target_dependencies"] or target["file_build_settings"]:
         raise ValueError("unsupported application target dependencies or per-file settings")
-    settings = target["build_settings"]
-    name = target["name"] if settings.get("PRODUCT_NAME") == "$(TARGET_NAME)" else settings["PRODUCT_NAME"]
+    settings = {**target["build_settings"], "TARGET_NAME": target["name"],
+                "SRCROOT": str(package), "SOURCE_ROOT": str(package), "PROJECT_DIR": str(project.parent)}
+    name = expand_build_settings(settings["PRODUCT_NAME"], settings)
     if Path(name).name != name or name in ("", ".", ".."):
         raise ValueError("invalid application product name")
     sources = [regular_file(package / source) for source in target["sources"]]
     if not sources or any(source.suffix != ".swift" for source in sources):
         raise ValueError("expected Swift application sources")
     resources = [package / resource for resource in target["resources"]]
-    if settings.get("GENERATE_INFOPLIST_FILE") != "YES" or settings.get("INFOPLIST_FILE"):
-        raise ValueError("expected generated application Info.plist")
-    info = {"CFBundleExecutable": name, "CFBundleIdentifier": settings["PRODUCT_BUNDLE_IDENTIFIER"],
-            "CFBundleName": name, "CFBundlePackageType": "APPL",
-            "CFBundleShortVersionString": settings["MARKETING_VERSION"],
-            "CFBundleVersion": settings["CURRENT_PROJECT_VERSION"]}
-    generated_info_settings(settings, info)
+    settings.update(PRODUCT_NAME=name, EXECUTABLE_NAME=name)
+    info = application_info(package, settings, name)
     flags = target_flags()
     directory = package / ".build" / "nashi" / args.configuration
     directory.mkdir(parents=True, exist_ok=True)

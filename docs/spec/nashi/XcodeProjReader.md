@@ -71,6 +71,19 @@ The presence of the dictionary opts into the scene lifecycle as described in
 settings generate individual unsupported-setting diagnostics. This includes the
 first app's launch screen, indirect input and device-specific orientation settings.
 
+An application target may supply `INFOPLIST_FILE` instead of generating its
+metadata. The build reads the named regular property-list file relative to the
+source root (or at an absolute path). String values, including those inside
+arrays and dictionaries, expand `$(SETTING)` and `${SETTING}` references using
+the merged project and target settings. `TARGET_NAME`, `PRODUCT_NAME`,
+`EXECUTABLE_NAME`, `SRCROOT`, `SOURCE_ROOT` and `PROJECT_DIR` are available from
+the application target and project location. Nested references are resolved;
+undefined and cyclic references fail with the setting name. The plist's other
+values retain their original types, and version keys supplied only in the file
+are preserved. The expanded dictionary is written to the staged bundle, leaving
+the source plist unchanged. The existing minimal oracle scenario fixture and
+the explicit plist build test exercise this supported build path.
+
 ## Pinned application build verification
 
 `./nashi build apps/clean-architecture-swiftui/src` exited successfully with

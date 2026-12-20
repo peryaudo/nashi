@@ -89,6 +89,63 @@ class XcodeProjectTests(unittest.TestCase):
                 self.assertIn("unsupported generated Info.plist setting INFOPLIST_KEY_UILaunchScreen_Generation",
                               result.stderr)
 
+    def test_directory_build_expands_explicit_info_plist(self):
+        settings = ('PRODUCT_NAME = "$(TARGET_NAME)"; INFOPLIST_FILE = "$(SRCROOT)/App Info.plist"; '
+                    'PRODUCT_BUNDLE_IDENTIFIER = "$(ORG).demo"; ORG = org.example;')
+        self.file.write_text(PROJECT.replace('packageProductDependencies = (product,);', '')
+                             .replace('buildPhases = (sources, resources);', 'buildPhases = (sources);')
+                             .replace('settings = { COMPILER_FLAGS = "-D FEATURE"; };', '')
+                             .replace('OTHER = target; CUSTOM = (one, "two words");', settings))
+        (self.root / "Source Files/main.swift").write_text('print("application target")\n')
+        path = self.root / "App Info.plist"
+        info = {"CFBundleExecutable": "$(EXECUTABLE_NAME)",
+                "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+                "CFBundleName": "${PRODUCT_NAME}", "CFBundlePackageType": "APPL",
+                "CFBundleShortVersionString": "2.3", "CFBundleVersion": "45",
+                "Custom": [True, 7, {"Name": "App $(TARGET_NAME)"}]}
+        path.write_bytes(plistlib.dumps(info))
+        result = self.build(self.root)
+        executable = Path(result["executable"])
+        self.assertEqual(subprocess.check_output([executable], text=True), "application target\n")
+        self.assertEqual(plistlib.loads((executable.parent / "Info.plist").read_bytes()),
+                         {**info, "CFBundleExecutable": "Demo", "CFBundleIdentifier": "org.example.demo",
+                          "CFBundleName": "Demo", "Custom": [True, 7, {"Name": "App Demo"}]})
+        self.assertEqual(plistlib.loads(path.read_bytes()), info)
+
+        path.write_bytes(plistlib.dumps({**info, "Custom": "$(UNDEFINED_SETTING)"}))
+        self.assertIn("undefined build setting UNDEFINED_SETTING", self.build(self.root, status=1))
+        self.assertTrue(executable.is_file())
+        path.write_bytes(plistlib.dumps(info))
+        self.file.write_text(self.file.read_text().replace("ORG = org.example;", 'ORG = "$(ORG)";'))
+        self.assertIn("cyclic build setting ORG", self.build(self.root, status=1))
+        self.assertTrue(executable.is_file())
+
+        path.unlink()
+        self.file.write_text(self.file.read_text().replace('ORG = "$(ORG)";', 'ORG = org.example;'))
+        (self.root / ".App Info.plist").write_bytes(plistlib.dumps(info))
+        (self.root / "app info.plist").write_bytes(plistlib.dumps(info))
+        self.assertIn("App Info.plist", self.build(self.root, status=1))
+        for kind in ("directory", "symlink", "fifo"):
+            with self.subTest(kind=kind):
+                if kind == "directory":
+                    path.mkdir()
+                elif kind == "symlink":
+                    path.symlink_to(self.root / ".App Info.plist")
+                else:
+                    os.mkfifo(path)
+                self.assertIn("must be a regular file", self.build(self.root, status=1))
+                if kind == "directory":
+                    path.rmdir()
+                else:
+                    path.unlink()
+        path.write_bytes(b"not a plist")
+        self.assertIn("Invalid file", self.build(self.root, status=1))
+        path.write_bytes(plistlib.dumps(["not a dictionary"]))
+        self.assertIn("expected an Info.plist dictionary", self.build(self.root, status=1))
+        path.write_bytes(plistlib.dumps(info).replace(b"</dict>\n</plist>",
+                                                     b"<key>CFBundleName</key><string>Duplicate</string></dict>\n</plist>"))
+        self.assertIn("duplicate property list key CFBundleName", self.build(self.root, status=1))
+
     def test_explicit_phases_and_configurations(self):
         debug = self.build(self.project, "--plan")
         release = self.build(self.project, "--configuration", "release")
