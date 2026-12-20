@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/copper_under_clouds",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardDidShowNotification"
+    },
+    {
+      "key": "UILabel",
+      "kind": "value",
+      "value": "UIKeyboardDidShowNotification"
+    },
+    {
+      "key": "UITextField",
+      "kind": "value",
+      "value": "UIKeyboardDidShowNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39e259b0e60ad36e470ef3bf610c3cf991d909bdd08d3531b9b30e3881dbdab"
+}

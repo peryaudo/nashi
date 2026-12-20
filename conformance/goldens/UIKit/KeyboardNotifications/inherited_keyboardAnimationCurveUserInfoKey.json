@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardAnimationCurveUserInfoKey",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardAnimationCurveUserInfoKey"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardAnimationCurveUserInfoKey"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardAnimationCurveUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d671ab2c672b2d400322990686f44d89f78891b69f82fe88a601a1d5979b961b"
+}

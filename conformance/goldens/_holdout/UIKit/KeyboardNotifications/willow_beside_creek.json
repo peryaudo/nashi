@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/willow_beside_creek",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardDidHideNotification"
+    },
+    {
+      "key": "UILabel",
+      "kind": "value",
+      "value": "UIKeyboardDidHideNotification"
+    },
+    {
+      "key": "UITextField",
+      "kind": "value",
+      "value": "UIKeyboardDidHideNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82285edde63bb835903868a86e47e5471c1d99542053609878dd19de05fce2dc"
+}

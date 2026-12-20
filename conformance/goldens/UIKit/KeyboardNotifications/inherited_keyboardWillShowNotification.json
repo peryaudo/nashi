@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardWillShowNotification",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardWillShowNotification"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardWillShowNotification"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardWillShowNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f224351f4c2333a220a5f89138b8cfb67c64dd0f09f921efe03b40b5016a5b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardDidHideNotification",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardDidHideNotification"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardDidHideNotification"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardDidHideNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe0c2a03dcf4bce0fb87c4967007937c92c8aa8378b0ce9884aca31d7af4aaff"
+}

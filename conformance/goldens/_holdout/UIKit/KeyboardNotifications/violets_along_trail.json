@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/violets_along_trail",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardIsLocalUserInfoKey"
+    },
+    {
+      "key": "UILabel",
+      "kind": "value",
+      "value": "UIKeyboardIsLocalUserInfoKey"
+    },
+    {
+      "key": "UITextField",
+      "kind": "value",
+      "value": "UIKeyboardIsLocalUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4d879d5e6b50933e25087c23ee4aa322209556900c129f599358ec75c94eef5"
+}

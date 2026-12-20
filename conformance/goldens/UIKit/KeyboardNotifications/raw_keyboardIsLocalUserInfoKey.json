@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/raw_keyboardIsLocalUserInfoKey",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "UIKeyboardIsLocalUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a784b17dff338abaead6d1f4f9f9169e4834f1ebefbd1c0c5421c0611c2c2bd"
+}

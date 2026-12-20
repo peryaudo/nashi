@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardDidShowNotification",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eafc80c870aae4fe5eabad0473b76b0ae16a80491cfd94512277221966fb0f9"
+}

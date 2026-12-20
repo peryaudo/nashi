@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/maple_across_meadow",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardFrameBeginUserInfoKey"
+    },
+    {
+      "key": "UILabel",
+      "kind": "value",
+      "value": "UIKeyboardFrameBeginUserInfoKey"
+    },
+    {
+      "key": "UITextField",
+      "kind": "value",
+      "value": "UIKeyboardFrameBeginUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60e06752139c5177803449ac016470640b5babdfbfc634ac2eb30308a49cc74a"
+}

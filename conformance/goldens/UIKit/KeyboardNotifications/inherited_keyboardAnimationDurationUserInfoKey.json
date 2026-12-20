@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardAnimationDurationUserInfoKey",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardAnimationDurationUserInfoKey"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardAnimationDurationUserInfoKey"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardAnimationDurationUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2a68cec96ad663ca47056544b11d17190bcd989293696a8282a814151531eac"
+}

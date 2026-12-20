@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardIsLocalUserInfoKey",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardIsLocalUserInfoKey"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardIsLocalUserInfoKey"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardIsLocalUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d94aa60e2d663dfcd26426111735f2f9d8414de98c4406647502961663521a4"
+}

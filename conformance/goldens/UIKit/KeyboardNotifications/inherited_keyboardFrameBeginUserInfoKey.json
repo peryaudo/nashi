@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardFrameBeginUserInfoKey",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardFrameBeginUserInfoKey"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardFrameBeginUserInfoKey"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardFrameBeginUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58c4ab96ca62c84a7b25be02ad56eebc09837086a405057bf9558e6b371c34e8"
+}

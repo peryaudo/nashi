@@ -1,0 +1,160 @@
+{
+  "probe": "UIKit/KeyboardNotifications/pebbles_below_bridge",
+  "records": [
+    {
+      "key": "observer_0_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "observer_0_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_0_sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_0_info_count",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_0_payload",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_1_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "observer_1_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_1_sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_1_info_count",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_1_payload",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_2_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "observer_2_names",
+      "kind": "value",
+      "value": ["UIKeyboardWillHideNotification"]
+    },
+    {
+      "key": "observer_2_sender",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "observer_2_info_count",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "observer_2_payload",
+      "kind": "value",
+      "value": [
+        ["north", "south", "short", "smooth", "nearby"]
+      ]
+    },
+    {
+      "key": "observer_3_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "observer_3_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_3_sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_3_info_count",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_3_payload",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_4_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "observer_4_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_4_sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_4_info_count",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_4_payload",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_5_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "observer_5_names",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_5_sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_5_info_count",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "observer_5_payload",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "575e8683d12fa81cbcf4ee18c9048a9b5cc369746d0804a8e78ec424b112047a"
+}

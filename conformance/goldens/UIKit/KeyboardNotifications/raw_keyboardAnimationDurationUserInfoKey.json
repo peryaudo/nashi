@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/raw_keyboardAnimationDurationUserInfoKey",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "UIKeyboardAnimationDurationUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e347ddfb5f895b701201defeb546ba9ec03295ed2090f061b0eddfbd3ac6c719"
+}

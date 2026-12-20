@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/raw_keyboardWillHideNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "UIKeyboardWillHideNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e52dff06f8d531eaf5dc19c2a90261d32d38f59ea0efe2cb739eb3b74f5fadfb"
+}

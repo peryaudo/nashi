@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/raw_keyboardAnimationCurveUserInfoKey",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "UIKeyboardAnimationCurveUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31be28cdbd2da622dec3bcbd1c5f5694b4555aeadd5701dbf41c234873bc54d9"
+}

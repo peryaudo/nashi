@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/raw_keyboardFrameBeginUserInfoKey",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "UIKeyboardFrameBeginUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28d49eb9a0ae54eb6b5e9b6a9cadc470a30ccdfb6e465f0d1e7b9abd39179631"
+}

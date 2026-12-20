@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/raw_keyboardDidShowNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "UIKeyboardDidShowNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0ce28c5252e192c6b5c7de3971adc7aaf1ec0c49eb20512a81c95043ba2dc8c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/raw_keyboardWillChangeFrameNotification",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "UIKeyboardWillChangeFrameNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d80b1c975e1fe9079edb704c7e20b2d916880e9f5dfc33acc78cf837caf60f8e"
+}

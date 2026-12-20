@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardWillChangeFrameNotification",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardWillChangeFrameNotification"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardWillChangeFrameNotification"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardWillChangeFrameNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc149474d930333637135e8dc81f6fbf1b3a9bc02b54cf7014ef7b96bb160cd"
+}

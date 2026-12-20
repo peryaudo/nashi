@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/KeyboardNotifications/inherited_keyboardFrameEndUserInfoKey",
+  "records": [
+    {
+      "key": "UIResponder",
+      "kind": "value",
+      "value": "UIKeyboardFrameEndUserInfoKey"
+    },
+    {
+      "key": "UIApplication",
+      "kind": "value",
+      "value": "UIKeyboardFrameEndUserInfoKey"
+    },
+    {
+      "key": "UIView",
+      "kind": "value",
+      "value": "UIKeyboardFrameEndUserInfoKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e080b7e2ae30e35fd6e4f60891eb66230740c015d5ea7a4a9341ac9cd621be2"
+}
