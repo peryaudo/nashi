@@ -132,19 +132,43 @@ def declared(root, module):
     files = coverage.source_files(root, ("Sources", module))
     paths = [Path(root).joinpath(*parts) for parts in files if parts[-1].endswith(".swift")]
     if not paths:
-        return {}
+        return {}, {}
     data = command([ROOT / ".build/debug/swift-decls", *paths])
     # tools/swift-decls/README.md, version 5. This report counts source declarations,
     # including those omitted by the compiler's symbol graph.
     if data["format"] != 5 or [item["path"] for item in data["files"]] != list(map(str, paths)):
         raise coverage.Unusable(f"invalid declaration report for {module}")
-    statuses = defaultdict(set)
+    entries = []
     for file in data["files"]:
         for entry in file["declarations"]:
-            if type(entry["traps"]) is not bool or type(entry["name"]) is not str or not entry["name"]:
+            if (type(entry["traps"]) is not bool or type(entry["name"]) is not str or not entry["name"]
+                    or type(entry["enclosing"]) is not str or type(entry["kind"]) is not str):
                 raise coverage.Unusable(f"invalid declaration in {file['path']}")
-            statuses[entry["name"]].add(entry["traps"])
-    return dict(statuses)
+            entries.append(entry)
+    roots = {entry["name"] for entry in entries
+             if not entry["enclosing"] and entry["kind"] in {"type", "typealias"}}
+    statuses = defaultdict(set)
+    extensions = defaultdict(set)
+    for entry in entries:
+        name, enclosing, traps = entry["name"], entry["enclosing"], entry["traps"]
+        statuses[name].add(traps)
+        if enclosing and enclosing.partition(".")[0] not in roots:
+            extensions[name].add(traps)
+    return dict(statuses), dict(extensions)
+
+
+def matching_declarations(module, symbol, declarations, extensions):
+    """Match the module's own declarations and members of externally defined types."""
+    matches = {}
+    if bodies := declarations[module].get(symbol):
+        matches[module] = bodies
+    for source, members in extensions.items():
+        # A qualified extension explicitly identifies its receiver's module.
+        # An unqualified external receiver is matched by its written symbol name.
+        bodies = members.get(module + "." + symbol, set()) | members.get(symbol, set())
+        if bodies:
+            matches[source] = matches.get(source, set()) | bodies
+    return matches
 
 
 def contains_labels(documented, written):
@@ -463,12 +487,16 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         p.stem for p in (root / "api-docs").iterdir() if p.suffix == ".json"}
     indices = {}
     declarations = {}
+    extensions = {}
+    source_modules = {parts[1] for parts in coverage.source_files(root, ("Sources",), required=True)
+                      if len(parts) > 2 and parts[-1].endswith(".swift")}
+    for module in sorted(modules | source_modules):
+        declarations[module], extensions[module] = declared(root, module)
     suffixes = defaultdict(lambda: defaultdict(list))
     for module in sorted(modules):
         data = coverage.read(root, ("api-docs", module + ".json"), f"api-docs/{module}.json")
         symbols = coverage.parse_symbols(data, module, module) if data is not None else []
         indices[module] = usage["index_symbols"](symbols)
-        declarations[module] = declared(root, module)
         for symbol in symbols:
             stem, labels = usage["call_parts"](symbol["name"])
             if "." in stem:
@@ -517,6 +545,23 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     rows = defaultdict(list)
     planned_counts = Counter()
     trapping_symbols = defaultdict(set)
+    trap_evidence = defaultdict(set)
+
+    def describe_traps(module, names, *, unresolved):
+        statuses = []
+        for symbol in sorted(names):
+            matches = matching_declarations(module, symbol, declarations, extensions)
+            bodies = set().union(*matches.values())
+            trap = ("yes" if bodies == {True} else "some" if True in bodies else
+                    "no" if bodies == {False} else "unknown")
+            label = module + "." + symbol if unresolved else symbol
+            statuses.append(f"{label}: {trap}")
+            if True in bodies:
+                key = module, symbol
+                trapping_symbols[key].update(source for source, values in matches.items() if True in values)
+                trap_evidence[key].add("unresolved candidate" if unresolved else "attributed")
+        return statuses
+
     for (written, kind), count in sorted(counts.items()):
         sources = ", ".join(f"{path} ({n})" for path, n in sorted(reference_files[written, kind].items()))
         implicit_untyped = written.startswith("!")
@@ -761,6 +806,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             # Imports constrain where a reference might be visible, but cannot establish its owner.
             # Receiver-less members likewise cannot be attributed from their spelling alone.
             evidence = []
+            trap_statuses = []
             if app_match:
                 evidence.append("app declaration also matches")
             if candidates:
@@ -768,6 +814,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                     exact = witnesses.get(module, ())
                     names = sorted({entry["name"] for entry in matches} or {entry["symbol"] for entry in exact} or {qualified})
                     evidence.append(module + ": " + ", ".join(names))
+                    trap_statuses.extend(describe_traps(module, names, unresolved=True))
                     if exact:
                         evidence.append("oracle compile candidates: " + ", ".join(entry["probe"] for entry in exact))
             elif owners:
@@ -777,7 +824,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 evidence.append(origin + ": " + receiver)
             if scope:
                 evidence.append("imports: " + ", ".join(sorted(scope)))
-            rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence), "unknown", sources))
+            rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence),
+                                       "; ".join(trap_statuses) or "unknown", sources))
             continue
         for module, qualified, matches in candidates:
             # The app is built for iOS: an overload that only other platforms have is none of its.
@@ -787,7 +835,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             probes = ({entry.get("compileProbe") for entry in matches} | {entry["probe"] for entry in exact}) or {None}
             passed = {probe for probe in probes if probe in public and why(probe) is None}
             checked = "yes" if passed == probes else "some" if passed else "no" if probes - {None} else "no entry"
-            found = {symbol for symbol in names if symbol in declarations[module]}
+            found = {symbol for symbol in names if matching_declarations(module, symbol, declarations, extensions)}
             target_witnesses = {entry["symbol"]: entry["targetProbe"] for entry in exact
                                 if "targetProbe" in entry and on_target(entry["targetProbe"])
                                 and why(entry["targetProbe"]) is None}
@@ -826,14 +874,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                     planned_counts[module] += 1
             if alias_notes:
                 detail += "; " + "; ".join(alias_notes)
-            trap_statuses = []
-            for symbol in sorted(names):
-                bodies = declarations[module].get(symbol, set())
-                trap = ("yes" if bodies == {True} else "some" if True in bodies else
-                        "no" if bodies == {False} else "unknown")
-                trap_statuses.append(f"{symbol}: {trap}")
-                if True in bodies:
-                    trapping_symbols[module].add(symbol)
+            trap_statuses = describe_traps(module, names, unresolved=False)
             rows[module].append((name, kind, count, status, checked, detail,
                                  "; ".join(trap_statuses), sources))
     lines = ["# First app framework references", "", "Generated by `tools/api-usage/first-app`.",
@@ -860,7 +901,9 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                   "Planned ownership is provisional project scope awaiting official documentation review.",
                   "Rows with genuinely ambiguous ownership are listed once under Unresolved, outside module counts.",
                   "Trap status describes public source bodies: yes, no, some (mixed overloads or branches),",
-                  "or unknown (no matching source declaration). Any trapping accessor counts.",
+                  "or unknown (no matching source declaration or no named candidate). Any trapping accessor counts.",
+                  "Externally defined receiver extensions are matched across source modules by their written names.",
+                  "Unresolved rows report statuses of named candidates without establishing receiver ownership.",
                   "Files list source-relative paths and reference counts, including package checkouts.",
                   "See `tools/api-usage/README.md` for limitations."])
     cell = report["cell"]
@@ -870,10 +913,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         for row in group:
             lines.append("| " + " | ".join(cell(str(value)) for value in row) + " |")
     lines.extend(["", "## Symbols with trapping declarations", "",
-                  "| Module | Symbol |", "|---|---|"])
-    for module, symbols in sorted(trapping_symbols.items()):
-        for symbol in sorted(symbols):
-            lines.append(f"| {cell(module)} | {cell(symbol)} |")
+                  "| Module | Symbol | Trapping source modules | Reference evidence |", "|---|---|---|---|"])
+    for (module, symbol), sources in sorted(trapping_symbols.items()):
+        evidence = ", ".join(sorted(trap_evidence[module, symbol]))
+        lines.append("| " + " | ".join(map(cell, (module, symbol, ", ".join(sorted(sources)), evidence))) + " |")
     return "\n".join(lines) + "\n"
 
 

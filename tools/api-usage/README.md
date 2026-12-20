@@ -326,6 +326,11 @@ not distinct overloads.
 Each reference row names the contributing source files and their counts. The trap column
 reports every candidate symbol: yes if all matching source declarations have a direct
 `nashiUnimplemented` body, some if only some do, no if none do, and unknown if no source
-declaration matches. Any trapping accessor counts. The closing table lists distinct
-candidate symbols with at least one trapping declaration by module. This is a source-body
-inventory, so compile witnesses alone cannot establish trap status.
+declaration matches or there is no named candidate. Any trapping accessor counts.
+Public declarations are scanned across all Sources modules. A member of an external
+receiver is matched by its written symbol name, including module-qualified extensions;
+members of locally declared types in unrelated modules are excluded. Unresolved rows
+report the status of each named candidate with its candidate module. The closing table
+lists distinct candidate symbols with at least one trapping declaration, the source
+modules declaring those bodies, and whether the reference is attributed or unresolved.
+This is a source-body inventory, so compile witnesses alone cannot establish trap status.

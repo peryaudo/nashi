@@ -87,9 +87,60 @@ class UsageCoverage(unittest.TestCase):
 """)
         self.put("Sources/Kit/Extension.swift", "extension Value { public var count: Int { 1 } }\n")
         declared = runpy.run_path(str(TOOL.with_name("first-app")))["declared"]
-        self.assertEqual(declared(self.root, "Kit"), {
+        self.assertEqual(declared(self.root, "Kit"), ({
             name: {False} for name in ("Value", "Value.visible()", "Value._underscored()", "Value.unavailable()", "Value.count")
-        })
+        }, {}))
+
+    def test_first_app_traps_in_external_extensions_and_unresolved_candidates(self):
+        self.docs(symbol("Value", "struct"), symbol("Alternate", "struct"),
+                  symbol("Value.run()", "method", compileProbe=None),
+                  symbol("Value.ready()", "method", compileProbe=None),
+                  symbol("Value.action()", "method", compileProbe=None),
+                  symbol("Alternate.action()", "method", compileProbe=None))
+        self.put("Sources/Kit/Value.swift", "public struct Value {}\npublic struct Alternate {}\n")
+        self.put("Sources/Extensions/Extension.swift", """import Kit
+public extension Value {
+    func run() { nashiUnimplemented("Value.run()") }
+    func action() { nashiUnimplemented("Value.action()") }
+}
+public extension Kit.Value {
+    func ready() {}
+}
+public extension Alternate {
+    func action() {}
+}
+""")
+        self.put("Sources/Unrelated/Value.swift", """public struct Value {
+    public func ready() { nashiUnimplemented("Value.ready()") }
+}
+""")
+        self.put("docs/first-app-ownership.json", json.dumps({"version": 2, "groups": [], "aliases": []}))
+        self.put("docs/first-app-compile-probes.json", json.dumps({"version": 2, "entries": []}))
+        self.put("app/Package.swift", """// swift-tools-version: 6.1
+import PackageDescription
+let package = Package(name: "Fixture", targets: [.target(name: "Fixture")])
+""")
+        self.put("app/Sources/Fixture/App.swift", """import Kit
+func use(_ value: Value) {
+    value.run()
+    value.ready()
+}
+struct Local {
+    func action() {}
+}
+func ambiguous() { unknown.action() }
+""")
+        result = run([TOOL.with_name("first-app"), "--root", self.root, "--app", self.root / "app"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.root / "docs/first-app.md").read_text()
+        self.assertIn("| .run() | members | 1 | yes | no entry | Value.run() (written receiver root: Value) | Value.run(): yes | app/Sources/Fixture/App.swift (1) |\n", report)
+        self.assertIn("| .ready() | members | 1 | yes | no entry | Value.ready() (written receiver root: Value) | Value.ready(): no | app/Sources/Fixture/App.swift (1) |\n", report)
+        unresolved, closing = report.split("## Unresolved\n", 1)[1].split("## Symbols with trapping declarations\n", 1)
+        self.assertIn("| .action() | members | 1 | unknown | unknown | app declaration also matches; Kit: Alternate.action(), Value.action(); imports: Kit | Kit.Alternate.action(): no; Kit.Value.action(): yes | app/Sources/Fixture/App.swift (1) |\n", unresolved)
+        self.assertEqual(closing, "\n| Module | Symbol | Trapping source modules | Reference evidence |\n"
+                                  "|---|---|---|---|\n"
+                                  "| Kit | Value.action() | Extensions | unresolved candidate |\n"
+                                  "| Kit | Value.run() | Extensions | attributed |\n")
 
     def first_app_reference_columns(self, markdown):
         lines = []
@@ -532,7 +583,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn("| OtherValue | types | 2 | yes | no entry | OtherValue |\n", report)
         self.assertIn("| Value.init() | members | 2 | yes | yes | Value.init() | Value.init(): yes | app/Sources/Fixture/App.swift (2) |\n", full_report)
         self.assertIn("| OtherValue | types | 2 | yes | no entry | OtherValue | OtherValue: no | app/Sources/Fixture/App.swift (1), packages/dependency/Sources/Dependency/Dependency.swift (1) |\n", full_report)
-        self.assertTrue(full_report.endswith("| Kit | Value.init() |\n"))
+        self.assertTrue(full_report.endswith("| Kit | Value.init() | Kit | attributed |\n"))
         manifest = self.root / "app/Package.swift"
         production_manifest = manifest.read_text()
         manifest.write_text(production_manifest.replace(
