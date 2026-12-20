@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_type_UIScrollViewDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeb2bffe7a052f4cb0a2466f4d4dc2515dd79b135bd489eaed84285209daab7f"
+}
