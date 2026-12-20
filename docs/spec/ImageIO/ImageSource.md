@@ -437,17 +437,32 @@ dictionaries, layouts and sample values.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.
 - Use from several threads.
-- Exact JPEG provider rounding: a JPEG encoded from known YCbCr blocks with varied
-  luma and chroma, including values near half-byte rounding boundaries, and the
-  complete provider bytes. The current RGB JPEG public samples differ by a byte
-  from libjpeg-turbo in some channels (U24).
-- The subsampling filter: an impulse, alternating colors and a gradient in both
-  axes, at even and odd dimensions, recorded as complete provider rows for
-  factors 2, 3, 4, 8 and 16 (U29). The flat-quadrant samples show that nearest
-  neighbor alone is insufficient.
-- APNG over-composition rounding: RGBA patches over each of several opaque and
-  translucent backdrops at several alpha values, with exact provider bytes and
-  both access orders (U26).
+## Follow-up probes awaiting oracle observations
+
+- U24: `jpeg_ycbcr_rounding` uses a quality-100, 4:4:4 JPEG with
+  constant 8 × 8 YCbCr blocks. The input values straddle fractional RGB
+  rounding boundaries, combine positive and negative chroma offsets, and
+  approach clipping at low and high luma. The probe records full visible
+  provider rows without drawing.
+- U26: `apng_over_rounding_rows` uses two successive over blends with full
+  frame rectangles, several opaque and translucent backdrop colors and
+  alpha values from zero through 255. Independent sources request the
+  frames in forward and reverse order, recording full visible provider
+  rows for each frame.
+- U29: `subsample_{png,jpeg}_{impulse,gradient,alternating}_{even,odd}_rows`
+  record complete visible provider rows and layout at factors 1, 2, 3, 4,
+  8 and 16. Factor 1 supplies the unscaled reference, including JPEG
+  compression effects. The separate gradient channels vary horizontally and
+  vertically. Impulses away from and at the center expose filter support,
+  and alternating colors expose averaging and aliasing. Padding at the end
+  of a provider row is excluded because it is not image content.
+- Each ordinary PNG and JPEG decode fixture also has a separate
+  `decode_*_provider` probe for layout, color space and the original
+  provider sample coordinates, using Foundation Data. The original decode
+  probes retain their drawn checks and now read the provider through Data.
+  The additional numerical probes have no drawing dependency. Alternate
+  fixtures cover conversion rounding, over composition and subsampling in
+  the holdout set, whose coverage is recorded under `conformance/holdout/`.
 
 ## Probe coverage
 
@@ -485,8 +500,8 @@ U1 establishes UIKit import visibility. The target re-exports ImageIO from
 UIKit. Source identity and default image caching follow U6 and U31; the status
 and orientation raw representations follow U2 and U4.
 
-The target has no CoreFoundation module for the probes' CFData and CFBoolean
-accessors, although CoreGraphics represents CFData with Data. Image drawing
+The target has no CoreFoundation module for the remaining probes' CFData and
+CFBoolean accessors, although CoreGraphics represents CFData with Data. Image drawing
 is a separate CoreGraphics area. These dependencies and the remaining image
 source behaviors are recorded in the area's known-gaps file.
 

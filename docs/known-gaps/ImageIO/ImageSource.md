@@ -18,13 +18,12 @@ The target lacks the CoreFoundation module imported by the following public
 probes. For pixel readback, CoreGraphics already exposes provider data as
 Foundation Data, so the probe author can measure the provider bytes directly.
 The drawn samples also depend on `CGContext.draw(_:in:byTiling:)` from
-CoreGraphics/ImageDrawing. The existing probes are retained.
+CoreGraphics/ImageDrawing. The existing probes are retained. The PNG and JPEG
+decode probes now use Foundation Data and remain dependent on image drawing.
+Their independent provider probes await oracle goldens. The following list
+identifies the remaining CoreFoundation-import dependencies.
 
-  `apng_default_excluded`, `decode_gif`, `decode_jpeg`, `decode_jpeg_cmyk`,
-  `decode_jpeg_gray`, `decode_jpeg_orientation_6`, `decode_jpeg_progressive`, `decode_png`,
-  `decode_png_gray`, `decode_png_gray_alpha`, `decode_png_gray_trns`, `decode_png_interlaced`,
-  `decode_png_mono`, `decode_png_palette`, `decode_png_palette_transparency`, `decode_png_rgb16`,
-  `decode_png_rgb_trns`, `decode_png_rgba`, `decode_png_sixteen_gray`, `decode_png_translucent`,
+  `apng_default_excluded`, `decode_gif`,
   `decode_webp`, `decode_webp_lossy`, `decode_webp_translucent`, `float_rgb16_false`,
   `float_rgb16_true`, `float_sixteen_false`, `float_sixteen_true`, `frame_composition_gif_0`,
   `frame_composition_gif_1`, `frame_composition_gif_2`, `frame_composition_gif_background`, `frame_composition_gif_previous`,
@@ -109,14 +108,23 @@ CoreGraphics/ImageDrawing. The existing probes are retained.
   `thumbnail_webp_disabled`, `thumbnail_webp_none`, `webp_extra`, `webp_header`,
   `webp_middle`, `webp_short`, `webp_signature`.
 
+The following decode probes retain their drawn checks and await
+CoreGraphics/ImageDrawing if drawing fails on the target.
+
+  `decode_jpeg`, `decode_jpeg_cmyk`, `decode_jpeg_gray`, `decode_jpeg_orientation_6`,
+  `decode_jpeg_progressive`, `decode_png`, `decode_png_gray`, `decode_png_gray_alpha`,
+  `decode_png_gray_trns`, `decode_png_interlaced`, `decode_png_mono`, `decode_png_palette`,
+  `decode_png_palette_transparency`, `decode_png_rgb16`, `decode_png_rgb_trns`, `decode_png_rgba`,
+  `decode_png_sixteen_gray`, `decode_png_translucent`.
+
 The supported-identifier inventory is declared; GIF and WebP image and frame
 decoding remain outstanding. Thumbnail creation, detailed image properties and
 the remaining incremental transitions also remain outstanding. The full public-area judge exited 2 after its limit of 200 build retries.
 It reported 200 of 642 probes excluded by compiler diagnostics, with the first
 failure at `apng_default_excluded.swift:4:13` (`no such module 'CoreFoundation'`).
 It did not run the remaining probes or print a final pass count. The list
-above names the 351 public probes with this import dependency, from their
-source imports. `source_identity` additionally requires CFGetTypeID, and
+above names the public probes that still have this import dependency
+after the PNG and JPEG decode probe repair. `source_identity` additionally requires CFGetTypeID, and
 `mutable_data_ownership` requires the mutable CFData bridge. `class_reflection`
 awaits the foreign Swift class names of CGImageSourceRef and CFArrayRef.
 

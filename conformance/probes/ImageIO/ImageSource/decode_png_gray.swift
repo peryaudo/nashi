@@ -1,10 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Pillow on Linux, 48 x 32, flat quadrants RGB (210,35,70), (40,180,90), (25,80,220), (230,170,35).
 import Foundation
-import func CoreFoundation.CFGetTypeID
-import func CoreFoundation.CFBooleanGetTypeID
-import func CoreFoundation.CFDataGetLength
-import func CoreFoundation.CFDataGetBytePtr
 import CoreGraphics
 import ImageIO
 import ProbeKit
@@ -24,19 +20,17 @@ func probe_ImageIO_ImageSource_decode_png_gray(_ r: Recorder) {
         r.record(label + "_space", image.colorSpace.flatMap { $0.name }.map { String(describing: $0) })
         r.record(label + "_model", image.colorSpace?.model.rawValue)
         let points = [(w/4, h/4), (3*w/4, h/4), (w/4, 3*h/4), (3*w/4, 3*h/4)]
-        if let bytes = image.dataProvider?.data {
-            let length = CFDataGetLength(bytes)
-            if let base = CFDataGetBytePtr(bytes) {
-                var samples: [[UInt8]] = []
-                for (x, y) in points {
-                    let first = y * image.bytesPerRow + x * image.bitsPerPixel / 8
-                    let count = max(1, (image.bitsPerPixel + 7) / 8)
-                    if first >= 0 && first + count <= length {
-                        samples.append(Array(UnsafeBufferPointer(start: base + first, count: count)))
-                    }
+        if let data = image.dataProvider?.data {
+            let bytes = Array(data as Data)
+            var samples: [[UInt8]] = []
+            for (x, y) in points {
+                let first = y * image.bytesPerRow + x * image.bitsPerPixel / 8
+                let count = max(1, (image.bitsPerPixel + 7) / 8)
+                if first >= 0 && first + count <= bytes.count {
+                    samples.append(Array(bytes[first..<(first + count)]))
                 }
-                r.record(label + "_provider", samples)
             }
+            r.record(label + "_provider", samples)
         }
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
               let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w*4, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
