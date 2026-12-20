@@ -7,7 +7,7 @@ internal import NashiRuntime
 
 @MainActor
 @objc(UIViewController)
-open class UIViewController: UIResponder, @preconcurrency NSCoding {
+open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionRequestHandling {
     private let configuredNibName: String?
     private let configuredNibBundle: Bundle?
     private var loadedView: UIView?
@@ -67,7 +67,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding {
 
     // Declarations of docs/spec/UIKit/UIViewController.md.
     open var nibName: String? { configuredNibName }
-    open var nibBundle: Bundle? { configuredNibBundle }
+    open var nibBundle: Bundle? { configuredNibBundle ?? .main }
     open var title: String?
     open var preferredContentSize: CGSize {
         get { nashiUnimplemented("UIViewController.preferredContentSize") }

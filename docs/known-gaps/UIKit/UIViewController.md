@@ -45,7 +45,8 @@ An entry named here has no specified behavior: it is inventory.
 - The status bar, the home indicator, system gestures, pointer lock, focus, key commands, memory warnings, missing content,
   extensions, scene accessories, interaction tracking, `ViewLoading`.
 - The responder chain: `UIResponder` has no members in the module yet.
-- The conformances to UIKit's protocols and to `NSExtensionRequestHandling`.
+- The conformances to UIKit's protocols. The existing Foundation declaration of
+  `NSExtensionRequestHandling` is adopted.
 - `UIEdgeInsetsEqualToEdgeInsets(_:_:)` (deprecated), `CGRect.inset(by:)`, and the two string conversions of `NSCoder`, which the page
   https://developer.apple.com/documentation/uikit/uiedgeinsets names and which belong to other types.
 
@@ -57,6 +58,40 @@ transitioning protocols, the presentation controllers, `UISplitViewController`, 
 `UITabBarController`, `UITab`, `UITabBarItem`, `UIBarButtonItem`, `UIScrollView`, `UIContentConfiguration`,
 `UIContentUnavailableConfigurationState`, `UIUserInterfaceStyle`, `UITraitOverrides`, the status bar types, `UIKeyCommand`,
 `UIViewControllerRestoration`. The nested types `Transition`, `ViewLoading` and `ShowDetailTargetDidChangeMessage` are not declared either.
+
+The compile probes waiting for these types are named below (the
+`compile_UIViewController_` prefix is shared):
+
+- Presentation types: `activePresentationController`, `presentationController`,
+  `sheetPresentationController`, `popoverPresentationController`,
+  `modalTransitionStyle`, `transitioningDelegate`, `transitionCoordinator`,
+  `preferredTransition`.
+- Container types: `navigationController`, `navigationItem`,
+  `splitViewController`, `collapseSecondaryViewController_for`,
+  `separateSecondaryViewController_for`, `tabBarController`, `tabBarItem`, `tab`,
+  `toolbarItems`, `setToolbarItems_animated`, `editButtonItem`.
+- Layout, traits and orientation types: `edgesForExtendedLayout`,
+  `systemMinimumLayoutMargins`, `preferredInterfaceOrientationForPresentation`,
+  `supportedInterfaceOrientations`, `traitOverrides`,
+  `overrideUserInterfaceStyle`, `preferredScreenEdgesDeferringSystemGestures`,
+  `preferredStatusBarStyle`, `preferredStatusBarUpdateAnimation`,
+  `contentScrollView_for`, `setContentScrollView`, `setContentScrollView_for`.
+- Storyboard, restoration and configuration types: `storyboard`,
+  `prepare_for_sender`, `unwind_for_towards`,
+  `allowedChildrenForUnwinding_from`, `childContaining`,
+  `restorationClass`, `contentUnavailableConfiguration`,
+  `contentUnavailableConfigurationState`,
+  `updateContentUnavailableConfiguration_using`, `addKeyCommand`,
+  `removeKeyCommand`.
+- Protocols: `conforms_UIActivityItemsConfigurationProviding`,
+  `conforms_UIAppearanceContainer`, `conforms_UIContentContainer`,
+  `conforms_UIFocusEnvironment`, `conforms_UIPasteConfigurationSupporting`,
+  `conforms_UIResponderStandardEditActions`, `conforms_UIStateRestoring`,
+  `conforms_UITraitChangeObservable`, `conforms_UITraitEnvironment`,
+  `conforms_UIUserActivityRestoring`.
+- All member probes of the absent nested types `Transition`, `ViewLoading`
+  and `ShowDetailTargetDidChangeMessage`, and their type and conformance
+  probes (including the nested zoom option and provider context types).
 
 ## Entries without a compile probe
 

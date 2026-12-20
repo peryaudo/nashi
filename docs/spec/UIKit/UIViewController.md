@@ -20,7 +20,8 @@ observations below refer to the public probes of this area.
   order and successful round trips at -3 and 8. `style_assignment` records
   formSheet (2) as the initial value and the readback of automatic.
 - P3: `stored_controller_properties` records title and nib name nil,
-  both flags false, and successful flag and title assignment.
+  nib bundle nonnil, both flags false, and successful flag and title
+  assignment. The identity of the default nib bundle is not recorded.
 - P4/P6/P9: `present_fullScreen`, `present_overFullScreen` and
   `dismiss_fullScreen_a` record the return before appearance callbacks,
   reference changes before completion, and disappearance of the underlying
