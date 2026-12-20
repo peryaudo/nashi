@@ -177,8 +177,9 @@ The probes use explicit type annotations on API references to check signatures.
 
 ## Unspecified: confirm with a probe
 
-- U1. The pinned SDK accepts each reference as typed above. The compile-probe table expects `compiles: true`; the revised witnesses and independent
-  conformance witness await a fresh oracle run.
+- U1. The pinned SDK accepts each reference as typed above. All 49 public compile witnesses have
+  oracle goldens recording `compiles: true`, including the revised witnesses and the independent
+  `compile_conformances_ModelConfiguration` witness.
 
 ## Not probed
 
@@ -201,7 +202,7 @@ bodies trap through `nashiUnimplemented`. Macro declarations reference the futur
 The `Query` type, macro, initializer and conformance belong to `SwiftData/QueryDeclarations`,
 which depends on the SwiftUI declarations of `Transaction` and `DynamicProperty`.
 
-The filtered target run before the declaration-witness revisions reported 26 PASS and 22 FAIL. The remaining compile
+The filtered target run after the declaration-witness revisions and oracle refresh reported 37 PASS and 12 FAIL. The remaining compile
 witnesses and the prerequisites they need are listed in
 [Known gaps](../../known-gaps/SwiftData/FirstAppInventory.md).
 
@@ -214,6 +215,6 @@ and ModelActor member witnesses use generic parameters constrained to `Persisten
 `ModelActor`. The ModelActor context reference uses an isolated actor parameter; its container
 reference uses an ordinary actor parameter. These functions are type-checked without being invoked.
 The two ModelConfiguration conformance entries point to the independent compile witness, which
-imports SwiftData and ProbeKit. The original combined witness retains its Query check. Fresh oracle
-goldens and a filtered target run will verify the revised witnesses. The filtered
-target judge after these changes reported public 26/49 PASS (12 FAIL, 11 NO_GOLDEN).
+imports SwiftData and ProbeKit. The original combined witness retains its Query check. The refreshed oracle
+goldens and the filtered target run confirm that all eleven revised and new witnesses pass. The remaining
+seven macro witnesses require the compiler plugin and the five Query witnesses wait for `SwiftData/QueryDeclarations`.
