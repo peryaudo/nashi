@@ -331,10 +331,12 @@ public struct EnvironmentValues: CustomStringConvertible {
 }
 
 @frozen public struct FillStyle: BitwiseCopyable, Equatable, Sendable {
-    public init(eoFill: Bool = false, antialiased: Bool = true) { nashiUnimplemented("FillStyle.init(eoFill:antialiased:)") }
-    public var isEOFilled: Bool { get { nashiUnimplemented("FillStyle.isEOFilled") } set { nashiUnimplemented("FillStyle.isEOFilled") } }
-    public var isAntialiased: Bool { get { nashiUnimplemented("FillStyle.isAntialiased") } set { nashiUnimplemented("FillStyle.isAntialiased") } }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("FillStyle.==") }
+    public init(eoFill: Bool = false, antialiased: Bool = true) {
+        isEOFilled = eoFill
+        isAntialiased = antialiased
+    }
+    public var isEOFilled: Bool
+    public var isAntialiased: Bool
 }
 
 @frozen public struct Font: Equatable, Hashable, Sendable {
@@ -592,21 +594,35 @@ public nonisolated struct NavigationStack<Data, Root>: View where Root : View {
 public protocol NavigationViewStyle {}
 
 @frozen public nonisolated struct Path: CustomStringConvertible, Equatable, LosslessStringConvertible, Shape, Sendable {
-    public init() { nashiUnimplemented("Path.init()") }
-    public init(_ callback: (inout Path) -> ()) { nashiUnimplemented("Path.init(_:)") }
+    @usableFromInline internal var elements: [Element] = []
+    @usableFromInline internal var representation: Representation = .empty
+    @usableFromInline internal var rectangleBounds: CGRect? = nil
+    @usableFromInline internal var roundedBounds: CGRect? = nil
+    @usableFromInline internal enum Representation: Equatable, Sendable {
+        case empty, rectangle, rounded, degenerateRounded, elements
+    }
+
+    public init() {}
+    public init(_ callback: (inout Path) -> ()) { callback(&self) }
     public init(_ path: CGPath) { nashiUnimplemented("Path.init(_:)") }
-    public init(_ rect: CGRect) { nashiUnimplemented("Path.init(_:)") }
-    public mutating func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) { nashiUnimplemented("Path.addRect(_:transform:)") }
-    public mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous, transform: CGAffineTransform = .identity) { nashiUnimplemented("Path.addRoundedRect(in:cornerSize:style:transform:)") }
-    public nonisolated var body: EmptyView { return nashiUnimplemented("Path.body", returning: EmptyView.self) }
-    public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("Path.path(in:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Path.==") }
-    public nonisolated var description: String { nashiUnimplemented("Path.description") }
-    public init?(_ description: String) { nashiUnimplemented("Path.init(_:)") }
-    public var boundingRect: CGRect { nashiUnimplemented("Path.boundingRect") }
-    public var currentPoint: CGPoint? { nashiUnimplemented("Path.currentPoint") }
-    public var isEmpty: Bool { nashiUnimplemented("Path.isEmpty") }
-    public func forEach(_ body: (Path.Element) -> Void) { nashiUnimplemented("Path.forEach(_:)") }
+    public init(_ rect: CGRect) {
+        addRect(rect)
+        rectangleBounds = CGRect(origin: rect.origin, size: CGSize(width: rect.width, height: rect.height))
+    }
+    public mutating func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
+        let points = [
+            CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
+            CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY)
+        ].map { $0.applying(transform) }
+        representation = elements.isEmpty && transform == .identity ? .rectangle : .elements
+        rectangleBounds = representation == .rectangle ? rect.standardized : nil
+        roundedBounds = nil
+        elements += [.move(to: points[0]), .line(to: points[1]), .line(to: points[2]), .line(to: points[3]), .closeSubpath]
+    }
+    public nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    public nonisolated func path(in rect: CGRect) -> Path { self }
+    public var isEmpty: Bool { elements.isEmpty }
+    public func forEach(_ body: (Path.Element) -> Void) { elements.forEach(body) }
 
     @frozen public enum Element: BitwiseCopyable, Equatable, Sendable {
         case move(to: CGPoint)
@@ -649,9 +665,9 @@ extension ProgressViewStyle where Self == CircularProgressViewStyle {
 
 @frozen public nonisolated struct Rectangle: BitwiseCopyable, InsettableShape, Sendable {
     public init() {  }
-    public nonisolated var body: EmptyView { return nashiUnimplemented("Rectangle.body", returning: EmptyView.self) }
-    public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("Rectangle.path(in:)") }
-    public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { return nashiUnimplemented("Rectangle.inset(by:)", returning: RoundedRectangle.self) }
+    public nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    public nonisolated func path(in rect: CGRect) -> Path { Path(rect) }
+    public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { InsetRectangle(amount: amount) }
 }
 
 public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
@@ -660,13 +676,20 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
 }
 
 @frozen public nonisolated struct RoundedRectangle: InsettableShape, Sendable {
-    public init(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) { nashiUnimplemented("RoundedRectangle.init(cornerRadius:style:)") }
-    public init(cornerSize: CGSize, style: RoundedCornerStyle = .continuous) { nashiUnimplemented("RoundedRectangle.init(cornerSize:style:)") }
-    public var cornerSize: CGSize { get { nashiUnimplemented("RoundedRectangle.cornerSize") } set { nashiUnimplemented("RoundedRectangle.cornerSize") } }
-    public var style: RoundedCornerStyle { get { nashiUnimplemented("RoundedRectangle.style") } set { nashiUnimplemented("RoundedRectangle.style") } }
-    public nonisolated var body: EmptyView { return nashiUnimplemented("RoundedRectangle.body", returning: EmptyView.self) }
-    public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("RoundedRectangle.path(in:)") }
-    public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { return nashiUnimplemented("RoundedRectangle.inset(by:)", returning: Rectangle.self) }
+    public init(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) {
+        self.init(cornerSize: CGSize(width: cornerRadius, height: cornerRadius), style: style)
+    }
+    public init(cornerSize: CGSize, style: RoundedCornerStyle = .continuous) {
+        self.cornerSize = cornerSize
+        self.style = style
+    }
+    public var cornerSize: CGSize
+    public var style: RoundedCornerStyle
+    public nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    public nonisolated func path(in rect: CGRect) -> Path {
+        Path { $0.addRoundedRect(in: rect, cornerSize: cornerSize, style: style) }
+    }
+    public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { InsetRoundedRectangle(shape: self, amount: amount) }
 }
 
 @frozen public struct SafeAreaRegions: BitwiseCopyable, Equatable, Sendable, OptionSet {
@@ -739,14 +762,20 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 }
 
 @frozen public struct StrokeStyle: Animatable, Equatable, Sendable {
-    public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) { nashiUnimplemented("StrokeStyle.init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)") }
-    public var lineWidth: CGFloat { get { nashiUnimplemented("StrokeStyle.lineWidth") } set { nashiUnimplemented("StrokeStyle.lineWidth") } }
-    public var lineCap: CGLineCap { get { nashiUnimplemented("StrokeStyle.lineCap") } set { nashiUnimplemented("StrokeStyle.lineCap") } }
-    public var lineJoin: CGLineJoin { get { nashiUnimplemented("StrokeStyle.lineJoin") } set { nashiUnimplemented("StrokeStyle.lineJoin") } }
-    public var miterLimit: CGFloat { get { nashiUnimplemented("StrokeStyle.miterLimit") } set { nashiUnimplemented("StrokeStyle.miterLimit") } }
-    public var dash: [CGFloat] { get { nashiUnimplemented("StrokeStyle.dash") } set { nashiUnimplemented("StrokeStyle.dash") } }
-    public var dashPhase: CGFloat { get { nashiUnimplemented("StrokeStyle.dashPhase") } set { nashiUnimplemented("StrokeStyle.dashPhase") } }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("StrokeStyle.==") }
+    public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) {
+        self.lineWidth = lineWidth
+        self.lineCap = lineCap
+        self.lineJoin = lineJoin
+        self.miterLimit = miterLimit
+        self.dash = dash
+        self.dashPhase = dashPhase
+    }
+    public var lineWidth: CGFloat
+    public var lineCap: CGLineCap
+    public var lineJoin: CGLineJoin
+    public var miterLimit: CGFloat
+    public var dash: [CGFloat]
+    public var dashPhase: CGFloat
 }
 
 @frozen public nonisolated struct Text: Equatable, @unchecked Sendable {
@@ -934,7 +963,7 @@ public extension View {
     nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment) }
     nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { BlurLayoutView(content: self, radius: radius, opaque: opaque) }
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { nashiUnimplemented("View.colorScheme(_:)") }
-    nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:eoFill:)") }
+    nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { ContentShapeLayoutView(content: self, shape: shape, eoFill: eoFill) }
     nonisolated func disabled(_ disabled: Bool) -> some View { AppearanceEffectView(content: self, effect: .disabled(disabled)) }
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { EquatableView(content: self) }
@@ -987,9 +1016,9 @@ public extension DynamicProperty {
 }
 
 public extension Shape {
-    nonisolated var body: some View { return nashiUnimplemented("Shape.body", returning: EmptyView.self) }
-    nonisolated func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle { nashiUnimplemented("Shape.fill(_:style:)") }
-    nonisolated func stroke<S>(_ content: S, style: StrokeStyle) -> some View where S : ShapeStyle { nashiUnimplemented("Shape.stroke(_:style:)") }
+    nonisolated var body: some View { DefaultShapeBody(shape: self) }
+    nonisolated func fill<S>(_ content: S, style: FillStyle = FillStyle()) -> some View where S : ShapeStyle { PaintedShape(shape: self, paint: content, fill: style, stroke: nil) }
+    nonisolated func stroke<S>(_ content: S, style: StrokeStyle) -> some View where S : ShapeStyle { PaintedShape(shape: self, paint: content, fill: nil, stroke: style) }
 }
 
 // WitnessInventory body_kind_* public observations establish these Never bodies.

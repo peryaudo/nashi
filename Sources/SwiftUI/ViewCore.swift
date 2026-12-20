@@ -4,7 +4,7 @@
 import Foundation
 import Observation
 import UIKit
-import CoreGraphics
+@_spi(NashiImplementation) import CoreGraphics
 import QuartzCore
 import Combine
 internal import NashiRuntime
@@ -165,6 +165,11 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompar
     if let lhs = lhs as? WeakNode, let rhs = rhs as? WeakNode { return lhs.value === rhs.value }
     if firstComparison == .input, let assignment = lhs as? any InitialInputRefresh,
        assignment.requiresInitialRefresh { return false }
+    // Rectangle-backed paths compare their compact value on the first update as well.
+    if let lhs = lhs as? Path, let rhs = rhs as? Path,
+       lhs.representation == .rectangle, rhs.representation == .rectangle {
+        return lhs == rhs
+    }
     if let lhs = lhs as? Color, let rhs = rhs as? Color {
         if let left = lhs.color, let right = rhs.color { return left.isEqual(right) }
         return lhs.color == nil && rhs.color == nil
@@ -786,6 +791,8 @@ private struct TextSpacing {
     var spacer = false
     var zeroSpacingEdges: Edge.Set = []
     var textSpacing: TextSpacing? = nil
+    var hitShape: ((CGRect) -> Path)? = nil
+    var hitEvenOdd = false
     func size(_ offer: CGSize) -> CGSize {
         if let sizing { return sizing(offer) }
         if count == 0 { return .zero }
@@ -1031,11 +1038,25 @@ extension GeometryReader: LayoutView {
     fileprivate var isDiscoveringListRows = false
     fileprivate var isMeasuringListRow = false
     fileprivate var drawingView: UIView?
+    fileprivate struct HitMask {
+        let rect: CGRect
+        let path: Path
+        let evenOdd: Bool
+        func contains(_ point: CGPoint) -> Bool {
+            rect.contains(point) && path.core.finiteContours.contains(
+                CGPoint(x: point.x - rect.minX, y: point.y - rect.minY),
+                rule: evenOdd ? .evenOdd : .winding)
+        }
+    }
     fileprivate struct TapRegion {
         let node: ObjectIdentifier
         let rect: CGRect
         let count: Int
         let action: TapAction
+        var masks: [HitMask] = []
+        func contains(_ point: CGPoint) -> Bool {
+            rect.contains(point) && masks.allSatisfy { $0.contains(point) }
+        }
     }
     fileprivate var tapRegions: [TapRegion] = []
     var rootRevision = 0
@@ -1269,11 +1290,10 @@ extension GeometryReader: LayoutView {
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
             }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale))
         }
-        if view is Rectangle {
-            return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect in
-                self.drawColor(.black, in: rect)
-                return [:]
-            })
+        if let shape = view as? any Shape {
+            var layout = shapeLayout(shape, engine: self)
+            layout.rowIdentity = isBuildingList ? ObjectIdentifier(node) : nil
+            return layout
         }
         if let color = view as? Color {
             return ViewLayout(count: 1, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, draw: { rect in
@@ -1479,14 +1499,14 @@ private final class UnresolvedBlurLayer: CALayer {
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
         let point = touch.location(in: window)
-        pressed = engine.tapRegions.first { $0.rect.contains(point) }
+        pressed = engine.tapRegions.first { $0.contains(point) }
     }
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { pressed = nil }
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         let previous = pressed
         pressed = nil
         guard let touch = touches.first, let previous,
-              let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.rect.contains(touch.location(in: window)) }) else { return }
+              let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.contains(touch.location(in: window)) }) else { return }
         let count: Int
         if let lastTap, lastTap.0 == region.node, touch.timestamp - lastTap.1 <= 0.3 {
             count = lastTap.2 + 1
@@ -2033,7 +2053,10 @@ internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
             result.draw = { rect in
                 let preferences = layout.draw(rect)
                 if environment.isEnabled && count > 0 && !rect.isEmpty && !HiddenLayout.active {
-                    engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: rect, count: count, action: action))
+                    let masks = layout.hitShape.map {
+                        [ViewEngine.HitMask(rect: rect, path: $0(rect), evenOdd: layout.hitEvenOdd)]
+                    } ?? []
+                    engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: rect, count: count, action: action, masks: masks))
                 }
                 return preferences
             }
@@ -2563,5 +2586,67 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             indicator.addSubview(thumb)
             return preferences
         })
+    }
+}
+
+@MainActor private func shapeLayout(_ shape: any Shape, engine: ViewEngine, rectangleColor: UIColor? = .black) -> ViewLayout {
+    ViewLayout(count: 1, draw: { rect in
+        let scale = UIScreen.main.scale
+        let width = (rect.width * scale).rounded(.toNearestOrEven) / scale
+        let height = (rect.height * scale).rounded(.toNearestOrEven) / scale
+        _ = shape.path(in: CGRect(x: 0, y: 0, width: width, height: height))
+        if shape is Rectangle, let rectangleColor { engine.drawColor(rectangleColor, in: rect) }
+        return [:]
+    })
+}
+
+internal nonisolated struct DefaultShapeBody<S: Shape>: View, LayoutView {
+    let shape: S
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        shapeLayout(shape, engine: engine)
+    }
+}
+
+internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, LayoutView, InitialInputRefresh {
+    let shape: S
+    let paint: Paint
+    let fill: FillStyle?
+    let stroke: StrokeStyle?
+    fileprivate var requiresInitialRefresh: Bool {
+        stroke != nil || shape is RoundedRectangle
+    }
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        shapeLayout(shape, engine: engine, rectangleColor: fill == nil ? nil : (paint as? Color)?.color)
+    }
+}
+
+internal nonisolated struct ContentShapeLayoutView<Content: View, S: Shape>: View, LayoutView {
+    let content: Content
+    let shape: S
+    let eoFill: Bool
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        func wrap(_ layout: ViewLayout) -> ViewLayout {
+            var result = layout
+            result.hitShape = { rect in shape.path(in: CGRect(origin: .zero, size: rect.size)) }
+            result.hitEvenOdd = eoFill
+            result.draw = { rect in
+                let start = engine.tapRegions.count
+                let preferences = layout.draw(rect)
+                guard start < engine.tapRegions.count else { return preferences }
+                let path = shape.path(in: CGRect(origin: .zero, size: rect.size))
+                for index in start..<engine.tapRegions.count {
+                    engine.tapRegions[index].masks.append(.init(rect: rect, path: path, evenOdd: eoFill))
+                }
+                return preferences
+            }
+            return result
+        }
+        var result = wrap(child)
+        result.members = child.members?.map(wrap)
+        return result
     }
 }

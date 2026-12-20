@@ -36,6 +36,17 @@ would tell.
 - Feedback that does not come to rest: a path or a corner radius that follows its own measured size.
 - Non-finite and degenerate input: coordinates or corner sizes that are NaN or infinite, the null and the infinite rectangle, a transform without an inverse, a negative line width.
 
-## Open until the oracle has run
+## Target hit region choices
 
-All questions E1 to T2 of the memo.
+The target intersects the shape with the gesture frame, uses local coordinates, and evaluates closed contours with the selected fill rule. Group modifiers apply to the individual laid-out members. The oracle has no touch observation for these choices.
+
+## Public probe setup limitations
+
+The target does not declare `Color.blue`. These probes stop at compilation,
+so their recorded oracle frames, snapshots and update counts cannot yet be
+compared: `content_shape_group`, `custom_shape_stroke`,
+`fill_spacing_horizontal`, `fill_spacing_vertical`, `path_view_sizes`,
+`shape_hidden`, `shape_layers`, `stroke_spacing_horizontal`,
+`stroke_spacing_vertical`, and `update_fill`. The probe setup can use the
+declared `Color(UIColor.blue)` initializer since these probes do not measure
+the color's pixels.

@@ -162,3 +162,4 @@ SwiftUI/Appearance
 SwiftData/StoreOnDisk
 UIKit/KeyboardNotifications
 SwiftUI/List
+SwiftUI/Shapes

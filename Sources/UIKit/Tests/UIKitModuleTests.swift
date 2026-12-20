@@ -1754,6 +1754,57 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testContentShapeFiltersHostedTaps() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            @MainActor func verify() {
+                var rounded = 0
+                var evenOdd = 0
+                let ring = Path {
+                    $0.addRect(CGRect(x: -10, y: -10, width: 80, height: 80))
+                    $0.addRect(CGRect(x: 20, y: 20, width: 20, height: 20))
+                }
+                let host = UIHostingController(rootView: HStack(spacing: 0) {
+                    Color.red.frame(width: 60, height: 60)
+                        .contentShape(RoundedRectangle(cornerRadius: 30, style: .circular))
+                        .onTapGesture { rounded += 1 }
+                    Color.red.frame(width: 60, height: 60)
+                        .onTapGesture { evenOdd += 1 }
+                        .contentShape(ring, eoFill: true)
+                })
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                let center = CGPoint(x: host.view.bounds.midX, y: host.view.bounds.midY + (host.view.safeAreaInsets.top - host.view.safeAreaInsets.bottom) / 2)
+                func tap(_ x: CGFloat, _ y: CGFloat, _ timestamp: TimeInterval) {
+                    UIApplication.shared.injectTap(at: host.view.convert(CGPoint(x: center.x + x, y: center.y + y), to: window), in: window, timestamp: timestamp)
+                }
+                tap(-58, -28, 1)
+                precondition(rounded == 0 && evenOdd == 0)
+                tap(-30, 0, 2)
+                precondition(rounded == 1 && evenOdd == 0)
+                tap(30, 0, 3)
+                precondition(rounded == 1 && evenOdd == 0)
+                tap(10, 0, 4)
+                precondition(rounded == 1 && evenOdd == 1)
+                tap(65, 0, 5)
+                precondition(rounded == 1 && evenOdd == 1)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-content-shape-taps", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testCustomSceneStateWritesUpdateTheHostedContent() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

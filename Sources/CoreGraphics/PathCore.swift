@@ -4,8 +4,8 @@ import Glibc
 
 // Drawing-independent geometry. Angles and winding are in the path's own
 // coordinate system. The public API layer can choose its own element ordering.
-struct PathCore {
-    enum Element: Hashable {
+@_spi(NashiImplementation) public struct PathCore {
+    public enum Element: Hashable {
         case move(CGPoint)
         case line(CGPoint)
         case quad(control: CGPoint, end: CGPoint)
@@ -24,7 +24,7 @@ struct PathCore {
         }
     }
 
-    enum FillRule { case winding, evenOdd }
+    public enum FillRule { case winding, evenOdd }
 
     struct Polyline {
         var points: [CGPoint]
@@ -33,13 +33,15 @@ struct PathCore {
 
     var elements: [Element] = []
 
+    public init(elements: [Element] = []) { self.elements = elements }
+
     func applying(_ transform: CGAffineTransform) -> PathCore {
         PathCore(elements: elements.map { $0.applying(transform) })
     }
 
     // Invalid coordinates are retained in path values, but cannot contribute
     // coverage. Keep independent finite contours available for drawing.
-    var finiteContours: PathCore {
+    public var finiteContours: PathCore {
         var result = PathCore()
         var contour: [Element] = []
         var valid = true
@@ -191,7 +193,7 @@ struct PathCore {
     }
 
     var controlBounds: CGRect { bounds(tight: false) }
-    var curveBounds: CGRect { bounds(tight: true) }
+    public var curveBounds: CGRect { bounds(tight: true) }
 
     private func bounds(tight: Bool) -> CGRect {
         var result = CGRect.null
@@ -214,7 +216,7 @@ struct PathCore {
         }
     }
 
-    func contains(_ point: CGPoint, rule: FillRule) -> Bool {
+    public func contains(_ point: CGPoint, rule: FillRule) -> Bool {
         guard point.x.isFinite && point.y.isFinite else { return false }
         var winding = 0
         for subpath in subpaths {

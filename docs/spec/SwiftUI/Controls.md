@@ -84,7 +84,7 @@ No page gives the size of the indicator.
 
 - D20. `onTapGesture(count:perform:)` calls its action when the view is tapped `count` times, 1 by default [tap]. It applies to a view or a container [tap].
 - D21. A gesture belongs to the view it is added to [gestures].
-- D22. The shape for hit testing can be set with `contentShape` [shape]; what it is without that is not said. The modifier traps on the target and is in the gaps file.
+- D22. The shape for hit testing can be set with `contentShape` [shape]; what it is without that is not said. The modifier is implemented in the Shapes area. The hit region is not verified against the oracle.
 - D23. The action of `onTapGesture` is not marked as isolated [tap], unlike that of a button.
 
 ### Blur

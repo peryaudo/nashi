@@ -5,7 +5,7 @@ Spec memo for `Path` built with `addRect` and `addRoundedRect` and read back, `S
 `RoundedRectangle` and `contentShape(_:)`. Evaluation is in [ViewCore](ViewCore.md), the general rules of size and place in [Layout](Layout.md), and Core Graphics'
 own paths in [CGPath](../CoreGraphics/CGPath.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Shapes.md).
 
-The oracle has not run for this area. Apart from "Recorded by earlier areas", nothing below is an oracle answer.
+The oracle records for this area are summarized below.
 
 ## Scope
 
@@ -110,10 +110,10 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2).
 
 ## Declarations
 
-- Added with entries, all trapping, for reading back: `Path.boundingRect`, `currentPoint`, `isEmpty`, `forEach(_:)`, the type `Path.Element` with its five cases; the six properties of
+- Added with entries for reading back: `Path.boundingRect`, `currentPoint`, `isEmpty`, `forEach(_:)`, the type `Path.Element` with its five cases; the six properties of
   `StrokeStyle`; the two of `FillStyle`; `RoundedRectangle.init(cornerSize:style:)`, `cornerSize` and `style`.
 - `Path.init?(_:)` for a text was declared before as the witness of `LosslessStringConvertible`, without an entry. It has one now. It has no page of its own; the page is that of the requirement.
-- The compile probes these entries name are to be written in this area: `compile_path_members`, `compile_path_element`, `compile_stroke_style_members`, `compile_fill_style_members`,
+- The compile probes these entries name are in this area: `compile_path_members`, `compile_path_element`, `compile_stroke_style_members`, `compile_fill_style_members`,
   `compile_rounded_rectangle_members`.
 
 ### Which area the entries are under
@@ -139,80 +139,19 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2).
 - A shape of the probe's own, whose `path(in:)` notes the rectangle it gets, tells what the framework hands it. Record the set of distinct rectangles after the view came to rest, not the number or the order of the calls.
 - No pixels are recorded. No private view or layer is looked at beyond the snapshot.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-### Values of a path
-
-- E1. The elements of `addRect` and of `Path(rect)`: which corner comes first, and whether the second point differs from it in x or in y. Whether the two give equal paths. The number of elements: a
-  move, three lines and a close, or four lines.
-- E2. `addRect` for a rectangle with negative width or height: corners of the standardized rectangle or of the one given. For an empty one at (5, 7) of width 0 and at height 0: five elements, or none.
-- E3. A transform, for both methods: a translation, a scale with different factors, and a rotation by `.pi/6`. Whether each point of the untransformed shape is mapped, with the same first corner. The alternative, the
-  bounding box of the mapped rectangle, shows with the rotation. For a rounded rectangle, whether the corner size is mapped too: the scale shows it.
-- E4. `addRoundedRect` with `.circular`, corner sizes (10, 10) and (20, 10) in a rectangle of 100 by 60: the first point, the sense, the kind and number of elements, the handle length. Candidates: the elements
-  Core Graphics has (above), or others, such as a quadratic or an arc cut in two.
-- E5. The same with `.continuous`, and without a style, which must equal it (D4). The number of curves for each corner, and where the curve begins on the side, as a multiple of the corner size. No page gives
-  a rule for these points, so a table of cases is needed from which it can be read:
-  - equal corners of 1, 5, 10 and 20 in a rectangle of 200 by 160, where no corner reaches the next: do all coordinates scale with the corner size;
-  - in 100 by 60, corners of 15, 18, 20, 22, 25, 28, 30 and 40: the short side runs out of room first. Does the curve change step by step, at one threshold, or turn into the circular one at half of the side;
-  - the same with the sides swapped, and in a square of 60, where both run out at once;
-  - corner sizes (20, 10) and (10, 20): is each axis scaled on its own, or is one of the two used for both, or the circular form taken.
-- E6. `currentPoint` of an empty path, after `addRect`, and after `addRoundedRect`: nil after the close (D10), the start of the subpath, or the last point before the close.
-- E7. Corner sizes at the limits: zero in both, zero in one, negative, exactly half the side, more than half in one dimension and in both, for both styles. Candidates for zero: five elements of a plain rectangle, or the long form
-  with curves of no length. For more than half: each dimension limited on its own, or both reduced by one factor.
-- E8. `boundingRect`: of an empty path (the null rectangle or zero), of one rectangle, of two that do not touch, and of a rounded rectangle for both styles, where it must be the rectangle itself if D7 holds. Whether
-  it is exact or off by rounding. After a rotation, where the corner curves make the true box smaller than that of the control points.
-- E9. `isEmpty` and the element count of `Path()`, of `Path { _ in }`, and after an empty rectangle was added.
-- E10. Two additions to one path: the elements are those of the first followed by those of the second, for rectangle then rounded rectangle and the reverse. A mutated copy leaves the original as it was.
-- E11. `==`: for the same rectangle built by `Path(rect)`, by a closure and by `addRect`; for a rounded rectangle with corners of zero against a rectangle with the same elements; for different styles; for the same rectangles added in
-  a different order. It may compare elements, or also how the path was built.
-- E12. `description`: the empty path, one rectangle with whole and one with fractional coordinates, one rounded rectangle. Record the text as it is, with the separators, the order of the points of a curve, and the number of digits. Then
-  `Path(description)`: whether it is non-nil, and equal in elements, also for coordinates such as 1/3, where the text may hold fewer digits.
-- E13. `Path("")`, a text with an unknown letter, with too few numbers, and with more blanks than needed: nil, an empty path, or the part that could be read.
-- E14. `path(in:)` and the size of a `Path` used as a `Shape`: `path(in:)` gives the path unchanged, or moved or scaled to the rectangle.
-
-### Shapes
-
-- S1. `Rectangle().path(in:)`: the elements of `Path(rect)`, for a rectangle with an origin other than zero, an empty and a negative one.
-- S2. `RoundedRectangle.path(in:)`, for both styles and both initializers: the elements of `addRoundedRect` with the same corners, or not. Corners larger than half of the shorter side with `cornerRadius:`
-  (radius 40 in 100 by 60), which may be limited as in E7 or otherwise.
-- S3. `RoundedRectangle(cornerRadius: r).cornerSize`: (r, r) expected. Setting `cornerSize` and `style` afterwards changes the path.
-- S4. `inset(by:)` on `Rectangle`, for 5, 0, -5, and for more than half of a side: the path in a rectangle, as that of the inset rectangle; for too much, an empty path, a path of a null or an inverted rectangle.
-- S5. `inset(by:)` on `RoundedRectangle`: the same for the rectangle, and the corner radius. Candidates: unchanged; less the amount, but not below zero; scaled. Radius 10 with insets 4, 10, 15 and -4 tells them apart, for both styles.
-  Insets twice in a row, 2 and 3, against 5 at once. These are the probes that the first app's filled inset needs.
-- S6. The rectangle that `path(in:)` gets when the shape is mounted: origin zero and the view's size, or the place in a parent. For the plain shape, filled, stroked, as a content shape, and with a fractional size.
-- S7. The default `sizeThatFits(_:)` as layout shows it: a proposal of 120 by 70, a small one, zero, and no bound in one and in both dimensions. Candidates for no bound: 10 points as a color has, or zero. For `Rectangle`, `RoundedRectangle`, a `Path`, and a shape of the
-  probe's own. A `Path` may take its `boundingRect` as ideal size.
-
-### Views made of shapes
-
-- V1. `fill(_:)`: the frame of the filled shape against the plain one, at a given proposal, in a fixed frame, without a bound, and in both stacks with default spacing beside a fixed view (distance 8 or another). With a `FillStyle` given.
-- V2. `stroke(_:style:)` with line widths 1, 4 and 20: the same frames. Candidates: the frame stays; or it grows by half of the line width on each side, or by all of it.
-- V3. `Path` with absolute coordinates, as a view, filled, and stroked, in a frame of fixed size smaller and larger than its points (the form the app uses): the size is that of the proposal, or of the path.
-- V4. A shape of the probe's own, plain, filled and stroked: frames as `Rectangle` has.
-- V5. `RoundedRectangle(cornerRadius:).inset(by:).fill(_:)`: the frame of the view is the proposal, or less the inset.
-- V6. Two shapes that share a stack: equal shares. A shape as `background` and `overlay` of a fixed view: its frame is that of the view.
-- V7. The structural snapshot: plain, filled, stroked, rounded, and with a content shape. `Rectangle` alone has no child view (above).
-- V8. `hidden()` on a shape, filled and not: frame and snapshot.
-- V9. A shape in a right-to-left environment: frame, and the rectangle given to `path(in:)`. The mirroring itself (D16) is drawing and cannot be seen without pixels.
-
-### Content shape
-
-- C1. `contentShape(Rectangle())`, with a `RoundedRectangle`, with a `Path` larger than the view, and with `eoFill: true`: the frame of the view, its neighbors, and the proposal its content gets. Expected: no change.
-- C2. On a `Group` of two views in a stack: whether they stay separate children of the stack.
-- C3. The snapshot with and without it.
-
-### Updates
-
-- U1. A change of state that alters the corner radius, the fill color, the line width, the rectangle of a `Path`, or the inset: `body` counts of the owner and of a child, frames and snapshot after each step.
-- U2. A child view that stores a shape as its input, when its owner is evaluated with an equal shape and with another one: whether the child's `body` runs. For `Rectangle`, `RoundedRectangle`, and a `Path`, which is
-  `Equatable` but may be compared otherwise.
-- U3. A child inside a content shape whose shape changes: whether the child is evaluated, and whether its state is kept.
-- U4. A change of the frame around a shape: the rectangles its `path(in:)` gets, and no evaluation of `body` beyond the owner's.
-
-### Values of the styles
-
-- T1. The six properties of `StrokeStyle()` (D20) and of one with all arguments, and after each was set. `==` when one of them differs.
-- T2. The two properties of `FillStyle()` (D21), after each was set, and `==`.
+- E1–E3: `rect_construction`, `rect_degenerate`, and `rect_transforms` record a move to (minX,minY), three lines through the standardized corners, then close. The direct and callback constructors compare equal. Degenerate rectangles retain their elements. Transforms map the points.
+- E4–E5: `rounded_circular` records a move at the middle of the right edge, four lines and four cubics with quarter-circle handles. `continuous_small` records three cubics per corner, with the tangent extent approximately 1.528665 times the radius. `continuous_unequal` records independent scales on each axis. `continuous_wide`, `continuous_tall` and `continuous_square` record shortened tangent portions when they meet the middle of a side. `rounded_default` records equality with the continuous style.
+- E6–E9: `empty_path` records null bounds, no current point and no elements for an empty path, but five elements for an added zero rectangle. `rect_construction` and `rounded_circular` record the start point after closing. `rounded_limits_circular` and `rounded_limits_continuous` record the degenerate rounded cases, including a different current point when the radius is zero. `rounded_transforms` records the bounds of the transformed rectangle rather than the tight bounds of its curves, contrary to D7. For the recorded nonuniform positive scale the elements correspond to scaling the radius before limiting each corner by half the shorter transformed side.
+- E10–E11: `path_append_copy` records independent values after copying and appending. `path_equality` records inequality between the two corner styles and between a zero rounded rectangle and a rectangle. `path_description` records inequality after parsing even the integral rectangle's text.
+- E12–E14: `path_description` records coordinates with six significant digits preceding the operation letters m, l, c and h. An empty path describes the null rectangle and cannot parse its own description. `path_parse_variants` records an empty string as an empty path, unknown letters and incomplete coordinates as nil and whitespace-separated valid operations as a path. `path_in_rect` records the unchanged absolute path and equality.
+- S1–S5: `rectangle_path`, `rounded_rectangle_path`, `rounded_rectangle_mutation`, `rectangle_inset`, `rounded_inset_circular` and `rounded_inset_continuous` record the shape paths, mutable corner properties and cumulative insets. Insets reduce the radius and the rectangle; excessive insets return an empty path. For a negative-width rectangle, `rectangle_path` records standardized corner elements but the original origin for bounds and current point.
+- S6–S7: `custom_shape_plain` records a zero-origin, pixel-rounded path rectangle, while its measured frame retains fractional dimensions. `proposal_custom` and `unbounded_custom` record the proposed size and an ideal dimension of ten when unbounded. The corresponding rectangle, rounded and path probes record the same layout behavior.
+- V1–V9: `fill_fixed`, `stroke_fixed`, `fill_spacing_horizontal`, `fill_spacing_vertical`, `stroke_spacing_horizontal`, `stroke_spacing_vertical`, `path_view_sizes`, `custom_shape_fill`, `custom_shape_stroke`, `rounded_inset_fill`, `shape_stack_shares`, `shape_layers`, `shape_hidden` and `shape_right_to_left` record measured frames and host snapshots. Fill, stroke, and inset fill take the available layout size. The host has no child view for these shapes.
+- C1–C3: `content_shape_frames` records unchanged frames and no custom shape path calls. `content_shape_group` records separate group members.
+- U1–U4: `update_radius`, `update_fill`, `update_stroke`, `update_path`, `update_inset`, `update_rectangle`, `update_content_shape` and `update_custom_frame` record the counts and frames after state changes. In `update_path` an equal rectangle-backed path skips the child evaluation, whereas a different path evaluates it. In `update_stroke` and `update_fill` a directly painted rounded rectangle refreshes its child on the first update even with an equal style, and again when the width or color changes. In `update_inset` a filled inset rounded rectangle instead skips the child evaluation when its input is equal.
+- T1–T2: `stroke_style_values`, `stroke_style_mutation`, `stroke_style_equality`, `fill_style_values`, `fill_style_mutation` and `fill_style_equality` record the documented defaults, field mutations and equality.
 
 ## Probe coverage
 
@@ -227,7 +166,26 @@ corners, inset paths, absolute paths, path composition and style values, along
 with mounted fill, stroke, inset fill, custom shapes, content shapes, and
 updates to the shape or its frame. These are also observed by the public set.
 
-The oracle has yet to establish the recorded values.
+The public goldens record the answers above.
+
+## Not probed: further path values
+
+The string probes use m, l and c and a terminal h. They do not record whether
+the parser accepts a quadratic (for example `0 0 m 5 10 10 0 q`), a line
+before a move (`10 20 l`), or a move after a close (`0 0 m h 4 5 m`).
+The target reads finite coordinates and operation tokens in control-point-first
+order.
+
+The transform probes do not combine nonuniform scaling with rotation or use a reflection. A rounded path with corners of (20, 10) in a 100 by 60 rectangle under those transforms would distinguish limiting radii in the transformed space from limiting them before mapping the elements.
+
+The equality probes do not compare two separately parsed identical paths,
+or a rectangle and a translated rectangle whose final elements match. The
+target compares its stored representation and elements.
+
+The update probes do not record the first equal update of other filled
+shapes or of an inset stroked shape. The target uses the initial refresh of
+a directly filled rounded rectangle or a stroke, and compares other filled
+shapes by their inputs.
 
 ## Not probed: hit testing
 
