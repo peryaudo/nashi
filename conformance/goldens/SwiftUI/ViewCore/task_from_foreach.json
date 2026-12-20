@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftUI/ViewCore/task_from_foreach",
+  "records": [
+    {
+      "key": "layoutCounts",
+      "kind": "value",
+      "value": {
+        "body": 1,
+        "element": 2
+      }
+    },
+    {
+      "key": "layoutValues",
+      "kind": "value",
+      "value": {
+        "body": 0,
+        "element": 2
+      }
+    },
+    {
+      "key": "layoutFrames",
+      "kind": "value",
+      "value": {
+        "2": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "layoutTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "taskValues",
+      "kind": "value",
+      "value": [2, 2, 7, 7, 19, 19]
+    },
+    {
+      "key": "updatedCounts",
+      "kind": "value",
+      "value": {
+        "body": 2,
+        "element": 3
+      }
+    },
+    {
+      "key": "updatedValues",
+      "kind": "value",
+      "value": {
+        "body": 0,
+        "element": 19
+      }
+    },
+    {
+      "key": "updatedFrames",
+      "kind": "value",
+      "value": {
+        "19": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "updatedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateCounts",
+      "kind": "value",
+      "value": {
+        "body": 2,
+        "element": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "840d80ece75f3be0c94fe45745a81f64327c1e2dfaab2af12e28d2403edabe4d"
+}
