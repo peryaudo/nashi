@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_emergencyCall",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d3ed6397e2a5f8dfc0b97433a0e0cde069436dff57093302fd75eccc3217320"
+}

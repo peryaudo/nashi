@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_emailAddress",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "702023326e726aeb9be9e3d4169f86dea702c442da0f51b4506af77a3a8bb499"
+}

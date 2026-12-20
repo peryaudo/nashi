@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextAutocapitalizationType_sentences",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9214529ec2a28c7470cce044bfd9305318a5f119294b1de732696b453bf2357e"
+}

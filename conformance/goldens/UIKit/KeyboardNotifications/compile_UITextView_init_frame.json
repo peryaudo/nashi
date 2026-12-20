@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextView_init_frame",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "204e64a491c592d7220d4278a61cd3429fa05bca5229994873b563b4b0e681bd"
+}

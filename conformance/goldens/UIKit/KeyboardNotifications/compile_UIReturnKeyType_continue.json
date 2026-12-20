@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_continue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80eac124bd90b9b4f1ec41947a30005fa5dd9a8dd761d4eedbad11d8c7524abf"
+}

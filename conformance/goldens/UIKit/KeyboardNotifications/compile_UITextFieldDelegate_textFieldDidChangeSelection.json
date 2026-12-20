@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldDidChangeSelection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61cee7ce3fabae15164b40d6fe15d8d8af24f58869888d73d761e9a4b53efcb0"
+}

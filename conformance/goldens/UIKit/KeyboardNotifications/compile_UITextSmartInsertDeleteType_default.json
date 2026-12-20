@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextSmartInsertDeleteType_default",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "999e7fdbcb58fb8e04b740c6f1e9f5e1a409eb71ac24e60450d3595f4aaaf2b8"
+}

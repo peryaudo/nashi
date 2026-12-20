@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartQuotesType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91d44faecc99959d4599c0ec672d79084cd55143128f0999f18161b200f64802"
+}

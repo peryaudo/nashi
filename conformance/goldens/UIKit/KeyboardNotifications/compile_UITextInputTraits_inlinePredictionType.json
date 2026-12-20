@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_inlinePredictionType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d95b7236edd439ff3bb9fa8e054993a8d85ada5481b6757e5c12279807122b26"
+}

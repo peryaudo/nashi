@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_conformances_UITextMathExpressionCompletionType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdea6754ecb468fac3eae3076f1830ddac9a926e011c9b980fee8fa9cdebd41c"
+}

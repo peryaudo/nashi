@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_returnKeyType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "508db7601adcad98ae49f2842a99acc3d2dc7a6f6b0d4a0f2b7352f04c5a01bb"
+}

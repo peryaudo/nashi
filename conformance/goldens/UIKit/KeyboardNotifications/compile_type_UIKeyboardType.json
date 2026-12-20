@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_type_UIKeyboardType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eb71f62f9f61a8e7666cba57ea37d1b93e75ecbd05bae3754bbd59dd65c1af7"
+}

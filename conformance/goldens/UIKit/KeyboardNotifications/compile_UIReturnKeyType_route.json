@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_route",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10b5b400d178bb25544cbb2863e75acb0b91b7cd5d7c914f2a8f6de544e5c54a"
+}

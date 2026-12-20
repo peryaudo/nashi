@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIKeyboardAppearance_alert",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9b93acfab9ded79247d62dd5a5819373c41ee68a2126aa4c7ccd64d4d27c392"
+}

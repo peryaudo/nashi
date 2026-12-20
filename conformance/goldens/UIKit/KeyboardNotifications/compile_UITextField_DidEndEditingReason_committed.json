@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextField_DidEndEditingReason_committed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "586d4134ba276839319a135cd4df9cf5c3dc61f7e182737de03b60548dd32a2d"
+}

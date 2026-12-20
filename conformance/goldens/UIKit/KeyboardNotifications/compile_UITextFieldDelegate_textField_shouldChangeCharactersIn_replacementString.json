@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textField_shouldChangeCharactersIn_replacementString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc409c249d7abd4a58cd79c0c6874813cba480f7fe5105bed021a4936737ec33"
+}

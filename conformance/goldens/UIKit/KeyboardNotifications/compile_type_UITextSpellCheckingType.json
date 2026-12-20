@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_type_UITextSpellCheckingType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be6516dcf42ede40b72cd55850916313cb4d5b8724e62c045ee80a6f8c1a7f73"
+}

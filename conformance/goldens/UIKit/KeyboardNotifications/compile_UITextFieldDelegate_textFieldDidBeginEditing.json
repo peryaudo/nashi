@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldDidBeginEditing",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "795bfb1415a14107bcd6110ebce22994c66d1644ca2abd2015210522a978c84a"
+}

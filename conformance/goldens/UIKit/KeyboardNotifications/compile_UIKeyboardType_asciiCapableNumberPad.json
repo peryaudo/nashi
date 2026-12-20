@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_asciiCapableNumberPad",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "532237c3f60709225a6228f493767e819bb1069121d764694675a5dd6c74556d"
+}

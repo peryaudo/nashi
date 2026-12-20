@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_limited",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b967a7578ff14b6fecf9a89ee46dc0e230d167c9a5e5f407a1e13c4add59afaa"
+}

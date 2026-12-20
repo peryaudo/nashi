@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_asciiCapable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bbae8d0f75d7f14ab7272fc36ef01a5b31db75a798b1f9f1c2be1dc9d91dd0f"
+}

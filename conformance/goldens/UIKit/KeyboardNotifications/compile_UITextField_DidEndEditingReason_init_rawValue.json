@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextField_DidEndEditingReason_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8679c7b6c3760f67c9b4ddd90df8e639aa3091c23174dce6cd46b5a6385f62b0"
+}

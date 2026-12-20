@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldDidEndEditing_reason",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2d00aa91a6cd80ba6b287fd2dac7ba0ad836aa3a27d2d3b1ff4d9ff63a027d9"
+}

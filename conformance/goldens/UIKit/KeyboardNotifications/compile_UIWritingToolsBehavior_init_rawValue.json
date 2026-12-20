@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23b2b9ab0879dfdf5cf2c3bb97b48e7705b1b40d5c7b755e7c6e42937f338c2c"
+}

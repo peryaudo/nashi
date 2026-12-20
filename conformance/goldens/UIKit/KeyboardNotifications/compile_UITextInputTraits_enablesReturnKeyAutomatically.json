@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_enablesReturnKeyAutomatically",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e60b08a1a12b113d5706e592f0bb5deb2f431b28c36e56bcf3524aa9e41bf4d4"
+}
