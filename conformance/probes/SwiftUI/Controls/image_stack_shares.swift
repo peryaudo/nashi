@@ -110,6 +110,6 @@ func probe_SwiftUI_Controls_image_stack_shares(_ r: Recorder) {
     observe(r, HStack {
         Image(uiImage: bitmap()).resizable().measured("image")
         Color.red.measured("flexible")
-        Color.blue.frame(width: 24, height: 18).measured("fixed")
+        Color(UIColor.blue).frame(width: 24, height: 18).measured("fixed")
     }.frame(width: 180, height: 80).measured("stack"))
 }

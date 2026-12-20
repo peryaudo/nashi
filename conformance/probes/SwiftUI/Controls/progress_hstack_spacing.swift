@@ -92,6 +92,6 @@ func probe_SwiftUI_Controls_progress_hstack_spacing(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 19, height: 16).measured("before")
         ProgressView().progressViewStyle(.circular).measured("indicator")
-        Color.blue.frame(width: 19, height: 16).measured("after")
+        Color(UIColor.blue).frame(width: 19, height: 16).measured("after")
     }.measured("stack"))
 }

@@ -110,6 +110,6 @@ func probe_SwiftUI_Controls_image_plain_spacing(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 20, height: 18).measured("before")
         Image(uiImage: bitmap()).measured("image")
-        Color.blue.frame(width: 20, height: 18).measured("after")
+        Color(UIColor.blue).frame(width: 20, height: 18).measured("after")
     }.measured("stack"))
 }

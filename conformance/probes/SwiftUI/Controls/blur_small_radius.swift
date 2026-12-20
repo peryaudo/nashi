@@ -92,6 +92,6 @@ func probe_SwiftUI_Controls_blur_small_radius(_ r: Recorder) {
         Color.red.frame(width: 30, height: 20).measured("plain")
         Color.red.frame(width: 30, height: 20).measured("child")
             .blur(radius: 2, opaque: false).measured("modified")
-        Color.blue.frame(width: 20, height: 15).measured("neighbor")
+        Color(UIColor.blue).frame(width: 20, height: 15).measured("neighbor")
     }.measured("stack"))
 }

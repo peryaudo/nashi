@@ -91,6 +91,6 @@ func probe_SwiftUI_Controls_tap_flexible_view(_ r: Recorder) {
     observe(r, HStack {
         Color.red.measured("plain")
         Color.red.measured("child").onTapGesture(count: 1) {}.measured("modified")
-        Color.blue.frame(width: 20, height: 14).measured("neighbor")
+        Color(UIColor.blue).frame(width: 20, height: 14).measured("neighbor")
     }.frame(width: 180, height: 80).measured("offer"))
 }

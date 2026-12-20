@@ -92,6 +92,6 @@ func probe_SwiftUI_Controls_button_empty_label(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 20, height: 10).measured("before")
         Button(action: {}) { EmptyView() }.measured("button")
-        Color.blue.frame(width: 20, height: 10).measured("after")
+        Color(UIColor.blue).frame(width: 20, height: 10).measured("after")
     }.measured("stack"))
 }

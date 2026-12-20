@@ -99,7 +99,7 @@ private struct Root: View {
             } else {
                 Color.red.frame(width: 26, height: 16).measured("replacement")
             }
-            Counted(journal: journal, name: "sibling", content: Color.blue.frame(width: 12, height: 9))
+            Counted(journal: journal, name: "sibling", content: Color(UIColor.blue).frame(width: 12, height: 9))
                 .measured("sibling")
         }
     }

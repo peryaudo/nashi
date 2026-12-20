@@ -92,6 +92,6 @@ func probe_SwiftUI_Controls_button_vstack_spacing(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 20, height: 12).measured("plain")
         Button(action: {}) { Color.red.frame(width: 20, height: 12).measured("label") }.measured("button")
-        Color.blue.frame(width: 20, height: 12).measured("neighbor")
+        Color(UIColor.blue).frame(width: 20, height: 12).measured("neighbor")
     }.measured("stack"))
 }

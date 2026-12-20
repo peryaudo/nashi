@@ -91,8 +91,8 @@ func probe_SwiftUI_Controls_tap_group_children(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 15, height: 12).measured("before")
         Group {
-            Color.green.frame(width: 30, height: 16).measured("first")
-            Color.blue.frame(width: 25, height: 19).measured("second")
+            Color(UIColor.green).frame(width: 30, height: 16).measured("first")
+            Color(UIColor.blue).frame(width: 25, height: 19).measured("second")
         }.onTapGesture {}
         Color.red.frame(width: 15, height: 12).measured("after")
     }.measured("stack"))

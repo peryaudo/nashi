@@ -91,6 +91,6 @@ func probe_SwiftUI_Controls_tap_double_view(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 42, height: 23).measured("plain")
         Color.red.frame(width: 42, height: 23).measured("child").onTapGesture(count: 2) {}.measured("modified")
-        Color.blue.frame(width: 20, height: 14).measured("neighbor")
+        Color(UIColor.blue).frame(width: 20, height: 14).measured("neighbor")
     }.frame(width: 180, height: 80).measured("offer"))
 }

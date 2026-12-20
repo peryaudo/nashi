@@ -91,6 +91,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Controls_button_multiple_label_children(_ r: Recorder) {
     observe(r, Button(action: {}) {
         Color.red.frame(width: 31, height: 12).measured("first")
-        Color.blue.frame(width: 16, height: 28).measured("second")
+        Color(UIColor.blue).frame(width: 16, height: 28).measured("second")
     }.measured("button"))
 }

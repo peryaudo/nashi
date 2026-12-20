@@ -91,11 +91,11 @@ func probe_SwiftUI_Controls_tap_stack(_ r: Recorder) {
     observe(r, VStack {
         HStack(spacing: 3) {
             Color.red.frame(width: 20, height: 16).measured("plainFirst")
-            Color.blue.frame(width: 35, height: 24).measured("plainSecond")
+            Color(UIColor.blue).frame(width: 35, height: 24).measured("plainSecond")
         }.measured("plain")
         HStack(spacing: 3) {
             Color.red.frame(width: 20, height: 16).measured("first")
-            Color.blue.frame(width: 35, height: 24).measured("second")
+            Color(UIColor.blue).frame(width: 35, height: 24).measured("second")
         }.onTapGesture {}.measured("modified")
     })
 }

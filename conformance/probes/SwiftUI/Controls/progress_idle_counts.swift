@@ -93,7 +93,7 @@ func probe_SwiftUI_Controls_progress_idle_counts(_ r: Recorder) {
     journal.advance = {}
     observe(r, VStack {
         ProgressView().progressViewStyle(.circular).measured("indicator")
-        Counted(journal: journal, name: "sibling", content: Color.blue.frame(width: 12, height: 9))
+        Counted(journal: journal, name: "sibling", content: Color(UIColor.blue).frame(width: 12, height: 9))
             .measured("sibling")
     }, journal: journal, advance: true)
 }

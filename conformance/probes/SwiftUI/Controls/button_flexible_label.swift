@@ -91,6 +91,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Controls_button_flexible_label(_ r: Recorder) {
     observe(r, HStack(spacing: 0) {
         Button(action: {}) { Color.red.measured("label") }.measured("button")
-        Color.blue.measured("plain")
+        Color(UIColor.blue).measured("plain")
     }.frame(width: 160, height: 86).measured("offer"))
 }

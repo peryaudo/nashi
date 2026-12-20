@@ -92,6 +92,6 @@ func probe_SwiftUI_Controls_button_small_label(_ r: Recorder) {
     observe(r, VStack(spacing: 0) {
         Color.red.frame(width: 18, height: 12).measured("plain")
         Button(action: {}) { Color.red.frame(width: 18, height: 12).measured("label") }.measured("button")
-        Color.blue.frame(width: 13, height: 9).measured("neighbor")
+        Color(UIColor.blue).frame(width: 13, height: 9).measured("neighbor")
     })
 }
