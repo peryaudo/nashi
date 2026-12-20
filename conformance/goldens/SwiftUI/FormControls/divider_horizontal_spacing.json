@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormControls/divider_horizontal_spacing",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [205.666667, 441.5, 23.0, 19.0, 23.0, 19.0],
+        "before": [173.333333, 445.0, 16.0, 12.0, 16.0, 12.0],
+        "control": [197.333333, 401.0, 0.333333, 100.0, 0.333333, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf9e5eccb7cb9e1dab39450a03deb7df6ce8f548d6ebb7282fd861fc1579b2fc"
+}

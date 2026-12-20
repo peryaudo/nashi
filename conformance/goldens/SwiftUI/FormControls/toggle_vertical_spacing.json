@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_vertical_spacing",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [189.5, 469.5, 23.0, 19.0, 23.0, 19.0],
+        "before": [193.0, 413.5, 16.0, 12.0, 16.0, 12.0],
+        "control": [81.0, 433.5, 240.0, 28.0, 240.0, 28.0],
+        "label": [81.0, 441.5, 18.0, 12.0, 18.0, 12.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e2c7794c923d7138265cc647caf993047594ade546a2a7eebf69c76efe8a2a"
+}

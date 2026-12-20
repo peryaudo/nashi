@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/FormControls/picker_group_tags",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 435.5, 240.0, 31.0, 240.0, 31.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 4,
+          "index": 1,
+          "titles": ["A", "B", "C", "D"]
+        }
+      ]
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab40cdef098d23df1aeb8d8d0a2e6c075e7aa42c030c0867da5944197476f00"
+}

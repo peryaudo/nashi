@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormControls/picker_label_extent",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "empty": [81.0, 474.5, 240.0, 31.0, 240.0, 31.0],
+        "long": [81.0, 435.5, 240.0, 31.0, 240.0, 31.0],
+        "short": [81.0, 396.5, 240.0, 31.0, 240.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccc4f6cf355a92155e2b15d4b9bd6dabf1a66890ca2eb70a3ac5a59f0bb60210"
+}

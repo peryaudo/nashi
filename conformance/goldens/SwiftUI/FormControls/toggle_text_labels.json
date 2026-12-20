@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_text_labels",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "long": [108.5, 385.0, 110.0, 120.0, 110.0, 120.0],
+        "longControl": [108.5, 385.0, 185.0, 120.0, 185.0, 120.0],
+        "short": [108.5, 353.0, 50.0, 20.0, 50.0, 20.0],
+        "shortControl": [108.5, 349.0, 185.0, 28.0, 185.0, 28.0],
+        "subtitle": [108.5, 533.0, 80.0, 20.0, 80.0, 20.0],
+        "title": [108.5, 513.0, 50.0, 20.0, 50.0, 20.0],
+        "twoTextControl": [108.5, 513.0, 185.0, 40.0, 185.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9da4f784ac5cb8f7353e2798dbd556e6548d54b365227fc5583388504d0e575e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_narrow_offer",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [166.5, 428.5, 69.0, 45.0, 69.0, 45.0],
+        "label": [166.5, 428.5, 0.0, 45.0, 0.0, 45.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a1be68a5fb551712ad073d9f508e7d2cc1da26f4ecbd16f87584de841cb0b29"
+}

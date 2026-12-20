@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/picker_style_scope",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [83.5, 416.0, 235.0, 31.0, 235.0, 31.0],
+        "second": [83.5, 455.0, 235.0, 31.0, 235.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2476d5d89f1a183576fc6b143fac05f1da77381ae4fc045e417f1044fbbc32a8"
+}

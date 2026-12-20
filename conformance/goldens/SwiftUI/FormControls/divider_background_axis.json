@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormControls/divider_background_axis",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "background": [196.666667, 421.0, 0.333333, 60.0, 0.333333, 60.0],
+        "child": [146.833333, 421.0, 100.0, 60.0, 100.0, 60.0],
+        "neighbor": [254.833333, 406.0, 0.333333, 90.0, 0.333333, 90.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58ed999e4fb134c35d0819fd55b7370ee45a6ab14840d686d0bd5978e7cd8fba"
+}

@@ -1,0 +1,278 @@
+{
+  "probe": "SwiftUI/FormControls/composition_live",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "firstDivider": [83.0, 411.666667, 236.0, 0.333333, 236.0, 0.333333],
+        "label": [83.0, 382.666667, 20.0, 14.0, 20.0, 14.0],
+        "picker": [83.0, 467.333333, 236.0, 31.0, 236.0, 31.0],
+        "progress": [191.0, 506.333333, 20.0, 20.0, 20.0, 20.0],
+        "secondDivider": [83.0, 459.0, 236.0, 0.333333, 236.0, 0.333333],
+        "slider": [83.0, 420.0, 236.0, 31.0, 236.0, 31.0],
+        "toggle": [83.0, 375.666667, 236.0, 28.0, 236.0, 28.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": [
+        [0.25, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 2,
+          "index": 0,
+          "titles": ["A", "B"]
+        }
+      ]
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": "false,0.25,10"
+    },
+    {
+      "key": "phase1Counts",
+      "kind": "value",
+      "value": {
+        "owner": 2,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase1Frames",
+      "kind": "geometry",
+      "value": {
+        "firstDivider": [83.0, 411.666667, 236.0, 0.333333, 236.0, 0.333333],
+        "label": [83.0, 382.666667, 20.0, 14.0, 20.0, 14.0],
+        "picker": [83.0, 467.333333, 236.0, 31.0, 236.0, 31.0],
+        "progress": [191.0, 506.333333, 20.0, 20.0, 20.0, 20.0],
+        "secondDivider": [83.0, 459.0, 236.0, 0.333333, 236.0, 0.333333],
+        "slider": [83.0, 420.0, 236.0, 31.0, 236.0, 31.0],
+        "toggle": [83.0, 375.666667, 236.0, 28.0, 236.0, 28.0]
+      }
+    },
+    {
+      "key": "phase1Switches",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "phase1Sliders",
+      "kind": "value",
+      "value": [
+        [0.25, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase1Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 2,
+          "index": 0,
+          "titles": ["A", "B"]
+        }
+      ]
+    },
+    {
+      "key": "phase1Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Model",
+      "kind": "value",
+      "value": "true,0.25,10"
+    },
+    {
+      "key": "phase2Counts",
+      "kind": "value",
+      "value": {
+        "owner": 3,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase2Frames",
+      "kind": "geometry",
+      "value": {
+        "firstDivider": [83.0, 411.666667, 236.0, 0.333333, 236.0, 0.333333],
+        "label": [83.0, 382.666667, 20.0, 14.0, 20.0, 14.0],
+        "picker": [83.0, 467.333333, 236.0, 31.0, 236.0, 31.0],
+        "progress": [191.0, 506.333333, 20.0, 20.0, 20.0, 20.0],
+        "secondDivider": [83.0, 459.0, 236.0, 0.333333, 236.0, 0.333333],
+        "slider": [83.0, 420.0, 236.0, 31.0, 236.0, 31.0],
+        "toggle": [83.0, 375.666667, 236.0, 28.0, 236.0, 28.0]
+      }
+    },
+    {
+      "key": "phase2Switches",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "phase2Sliders",
+      "kind": "value",
+      "value": [
+        [0.75, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase2Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 2,
+          "index": 0,
+          "titles": ["A", "B"]
+        }
+      ]
+    },
+    {
+      "key": "phase2Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase2Model",
+      "kind": "value",
+      "value": "true,0.75,10"
+    },
+    {
+      "key": "phase3Counts",
+      "kind": "value",
+      "value": {
+        "owner": 4,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase3Frames",
+      "kind": "geometry",
+      "value": {
+        "firstDivider": [83.0, 411.666667, 236.0, 0.333333, 236.0, 0.333333],
+        "label": [83.0, 382.666667, 20.0, 14.0, 20.0, 14.0],
+        "picker": [83.0, 467.333333, 236.0, 31.0, 236.0, 31.0],
+        "progress": [191.0, 506.333333, 20.0, 20.0, 20.0, 20.0],
+        "secondDivider": [83.0, 459.0, 236.0, 0.333333, 236.0, 0.333333],
+        "slider": [83.0, 420.0, 236.0, 31.0, 236.0, 31.0],
+        "toggle": [83.0, 375.666667, 236.0, 28.0, 236.0, 28.0]
+      }
+    },
+    {
+      "key": "phase3Switches",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "phase3Sliders",
+      "kind": "value",
+      "value": [
+        [0.75, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase3Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 2,
+          "index": 1,
+          "titles": ["A", "B"]
+        }
+      ]
+    },
+    {
+      "key": "phase3Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase3Model",
+      "kind": "value",
+      "value": "true,0.75,20"
+    },
+    {
+      "key": "phase4Counts",
+      "kind": "value",
+      "value": {
+        "owner": 5,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase4Frames",
+      "kind": "geometry",
+      "value": {
+        "firstDivider": [83.0, 411.666667, 236.0, 0.333333, 236.0, 0.333333],
+        "label": [83.0, 382.666667, 20.0, 14.0, 20.0, 14.0],
+        "picker": [83.0, 467.333333, 236.0, 31.0, 236.0, 31.0],
+        "progress": [191.0, 506.333333, 20.0, 20.0, 20.0, 20.0],
+        "secondDivider": [83.0, 459.0, 236.0, 0.333333, 236.0, 0.333333],
+        "slider": [83.0, 420.0, 236.0, 31.0, 236.0, 31.0],
+        "toggle": [83.0, 375.666667, 236.0, 28.0, 236.0, 28.0]
+      }
+    },
+    {
+      "key": "phase4Switches",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "phase4Sliders",
+      "kind": "value",
+      "value": [
+        [0.75, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase4Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 2,
+          "index": 1,
+          "titles": ["A", "B"]
+        }
+      ]
+    },
+    {
+      "key": "phase4Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase4Model",
+      "kind": "value",
+      "value": "false,0.75,20"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d461c4b865868c10d5d218d9868c477fa156e6903259c56a291bfcb910313e3"
+}

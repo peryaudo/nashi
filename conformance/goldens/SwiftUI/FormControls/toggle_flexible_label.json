@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_flexible_label",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [96.0, 427.0, 210.0, 48.0, 210.0, 48.0],
+        "label": [96.0, 427.0, 141.0, 48.0, 141.0, 48.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f72e9eced56bee4ba7d963cd2728cfc75a81d50e6276d7d3eab064c28a91660"
+}

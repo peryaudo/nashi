@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/slider_flexible_share",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 435.5, 116.0, 31.0, 116.0, 31.0],
+        "other": [205.0, 426.0, 116.0, 50.0, 116.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "087381073853e6968711c76caf85354364569a37184b7193de8d9f3e2e75c21b"
+}

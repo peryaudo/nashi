@@ -1,0 +1,152 @@
+{
+  "probe": "SwiftUI/FormControls/picker_implicit_ids",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "root": 1,
+        "sibling": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 420.0, 240.0, 31.0, 240.0, 31.0],
+        "neighbor": [191.0, 459.0, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 3,
+          "index": 1,
+          "titles": ["10", "20", "30"]
+        }
+      ]
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": "20"
+    },
+    {
+      "key": "phase1Counts",
+      "kind": "value",
+      "value": {
+        "owner": 2,
+        "root": 1,
+        "sibling": 2
+      }
+    },
+    {
+      "key": "phase1Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 420.0, 240.0, 31.0, 240.0, 31.0],
+        "neighbor": [191.0, 459.0, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase1Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 3,
+          "index": 2,
+          "titles": ["10", "20", "30"]
+        }
+      ]
+    },
+    {
+      "key": "phase1Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Model",
+      "kind": "value",
+      "value": "30"
+    },
+    {
+      "key": "phase2Counts",
+      "kind": "value",
+      "value": {
+        "owner": 3,
+        "root": 1,
+        "sibling": 2
+      }
+    },
+    {
+      "key": "phase2Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 420.0, 240.0, 31.0, 240.0, 31.0],
+        "neighbor": [191.0, 459.0, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase2Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase2Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase2Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 3,
+          "index": 0,
+          "titles": ["10", "20", "30"]
+        }
+      ]
+    },
+    {
+      "key": "phase2Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase2Model",
+      "kind": "value",
+      "value": "10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b01eb1844b2d8582ebd2fd4938e8673764e90f51ae501d9953b75233df6724e6"
+}

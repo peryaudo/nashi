@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/FormControls/slider_binding_routes",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "constant": [81.0, 396.5, 240.0, 31.0, 240.0, 31.0],
+        "reference": [81.0, 435.5, 240.0, 31.0, 240.0, 31.0],
+        "state": [81.0, 474.5, 240.0, 31.0, 240.0, 31.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": [
+        [0.75, 0.0, 1.0],
+        [0.75, 0.0, 1.0],
+        [0.75, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d45018e753e4b7ad6c5a06aec74fb88145868a0bc2903fe550fa1c051bb2dfd0"
+}

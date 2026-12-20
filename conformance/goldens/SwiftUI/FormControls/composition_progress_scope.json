@@ -1,0 +1,31 @@
+{
+  "probe": "SwiftUI/FormControls/composition_progress_scope",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "inheritedPicker": [71.0, 530.0, 260.0, 31.0, 260.0, 31.0],
+        "inheritedProgress": [191.0, 569.0, 20.0, 20.0, 20.0, 20.0],
+        "inheritedRow": [71.0, 455.0, 260.0, 134.0, 260.0, 134.0],
+        "inheritedSlider": [71.0, 491.0, 260.0, 31.0, 260.0, 31.0],
+        "inheritedToggle": [71.0, 455.0, 260.0, 28.0, 260.0, 28.0],
+        "localPicker": [71.0, 388.0, 260.0, 31.0, 260.0, 31.0],
+        "localProgress": [191.0, 427.0, 20.0, 20.0, 20.0, 20.0],
+        "localRow": [71.0, 313.0, 260.0, 134.0, 260.0, 134.0],
+        "localSlider": [71.0, 349.0, 260.0, 31.0, 260.0, 31.0],
+        "localToggle": [71.0, 313.0, 260.0, 28.0, 260.0, 28.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2688f60ba9948fcf2c6b174651d9f25c70e503671c40fb97b9971dc16f04de5"
+}

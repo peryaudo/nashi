@@ -1,0 +1,65 @@
+{
+  "probe": "SwiftUI/FormControls/picker_binding_routes",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "constant": [81.0, 396.5, 240.0, 31.0, 240.0, 31.0],
+        "reference": [81.0, 435.5, 240.0, 31.0, 240.0, 31.0],
+        "state": [81.0, 474.5, 240.0, 31.0, 240.0, 31.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 2,
+          "index": 1,
+          "titles": ["A", "B"]
+        },
+        {
+          "count": 2,
+          "index": 1,
+          "titles": ["A", "B"]
+        },
+        {
+          "count": 2,
+          "index": 1,
+          "titles": ["A", "B"]
+        }
+      ]
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c18c2e323c134dfd4af23650649eefa1dc94b51d0cc7b3e8877a91e7c89fa17"
+}

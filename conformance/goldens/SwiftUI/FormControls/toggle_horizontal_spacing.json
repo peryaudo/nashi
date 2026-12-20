@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_horizontal_spacing",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [298.0, 441.5, 23.0, 19.0, 23.0, 19.0],
+        "before": [81.0, 445.0, 16.0, 12.0, 16.0, 12.0],
+        "control": [105.0, 437.0, 185.0, 28.0, 185.0, 28.0],
+        "label": [105.0, 445.0, 18.0, 12.0, 18.0, 12.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fddb827cbb6aade5a5c129c739150bc5d4169d2d8d1bf0bf21b69690eb486d0"
+}

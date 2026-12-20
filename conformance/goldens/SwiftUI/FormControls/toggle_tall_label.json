@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_tall_label",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 416.0, 240.0, 70.0, 240.0, 70.0],
+        "label": [81.0, 416.0, 30.0, 70.0, 30.0, 70.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6035462aca4e4a7ccbbf3b650dd3837800ec3c72fd00d885ccc92c339c50f491"
+}

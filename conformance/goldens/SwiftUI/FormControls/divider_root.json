@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/FormControls/divider_root",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [0.0, 450.833333, 402.0, 0.333333, 402.0, 0.333333]
+      }
+    },
+    {
+      "key": "ideal",
+      "kind": "geometry",
+      "value": [10.0, 96.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af2b1e541d9a2cb29ccf307b4d36b9b17b2a5496fbd26259ad37fe59ede99bda"
+}

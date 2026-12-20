@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/FormControls/composition_progress_style",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [83.0, 379.833333, 236.0, 28.0, 236.0, 28.0],
+        "divider": [83.0, 415.833333, 236.0, 0.333333, 236.0, 0.333333],
+        "label": [83.0, 387.833333, 18.0, 12.0, 18.0, 12.0],
+        "picker": [83.0, 463.166667, 236.0, 31.0, 236.0, 31.0],
+        "progress": [191.0, 502.166667, 20.0, 20.0, 20.0, 20.0],
+        "slider": [83.0, 424.166667, 236.0, 31.0, 236.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39d8f68ba9ced4d8071e746c592151df456e464bdf52c2fe9d8890ac16686f44"
+}

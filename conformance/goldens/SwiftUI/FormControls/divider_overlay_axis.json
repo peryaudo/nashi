@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/divider_overlay_axis",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [111.0, 450.833333, 180.0, 0.333333, 180.0, 0.333333],
+        "other": [126.0, 411.0, 150.0, 80.0, 150.0, 80.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356582c54ac58ff8388facac5a94984c0aeeb8345ba732eb0320a4b91e7aa1d3"
+}

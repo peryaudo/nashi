@@ -1,0 +1,96 @@
+{
+  "probe": "SwiftUI/FormControls/slider_step_layout",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "continuous": [81.0, 416.0, 240.0, 31.0, 240.0, 31.0],
+        "stepped": [81.0, 455.0, 240.0, 31.0, 240.0, 31.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": [
+        [0.25, 0.0, 1.0],
+        [0.25, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": "0.25"
+    },
+    {
+      "key": "phase1Counts",
+      "kind": "value",
+      "value": {
+        "owner": 2,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase1Frames",
+      "kind": "geometry",
+      "value": {
+        "continuous": [81.0, 416.0, 240.0, 31.0, 240.0, 31.0],
+        "stepped": [81.0, 455.0, 240.0, 31.0, 240.0, 31.0]
+      }
+    },
+    {
+      "key": "phase1Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Sliders",
+      "kind": "value",
+      "value": [
+        [0.375, 0.0, 1.0],
+        [0.375, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "phase1Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Model",
+      "kind": "value",
+      "value": "0.375"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38a7f078b1e1a80b240595d3c1fabefcaa84b5a237c7c50bb0f1917a0ab47fb1"
+}

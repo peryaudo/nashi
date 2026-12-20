@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_ideal_size",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [0.0, 437.0, 402.0, 28.0, 402.0, 28.0],
+        "label": [0.0, 445.0, 18.0, 12.0, 18.0, 12.0]
+      }
+    },
+    {
+      "key": "ideal",
+      "kind": "geometry",
+      "value": [87.0, 124.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c140a8f5e96e18d6e66167aad8bf325e93a2178b5c9ff48eec0f5cf7ef250f43"
+}

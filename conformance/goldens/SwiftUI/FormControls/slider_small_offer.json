@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/FormControls/slider_small_offer",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [173.5, 435.5, 55.0, 31.0, 55.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14aee8dad04866b191fe71c4d5f490df4595e888da5175fd32d4354829c3e63d"
+}

@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/FormControls/picker_option_content",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "option": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 435.5, 240.0, 31.0, 240.0, 31.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 3,
+          "index": 1,
+          "titles": ["Literal", "Runtime", "Styled"]
+        }
+      ]
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fa935cebd35774e76c1937e026958d763950c09da74d00cf9084a136e46c3b6"
+}

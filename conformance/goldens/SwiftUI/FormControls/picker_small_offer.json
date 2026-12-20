@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/FormControls/picker_small_offer",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [156.0, 435.5, 90.0, 31.0, 90.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a91110dfba19aa8e17863b6ad700e8e7ddc706301bc6c51308ccf7ff27daa1d"
+}

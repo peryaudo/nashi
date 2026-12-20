@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_empty_label",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 437.0, 240.0, 28.0, 240.0, 28.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fbb37b8425a210692792112849c406b69760632a98e6335c95cf08f9f315f18"
+}

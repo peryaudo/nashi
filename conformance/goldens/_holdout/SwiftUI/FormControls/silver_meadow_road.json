@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormControls/silver_meadow_road",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [189.5, 471.0, 23.0, 19.0, 23.0, 19.0],
+        "before": [193.0, 412.0, 16.0, 12.0, 16.0, 12.0],
+        "control": [68.5, 432.0, 265.0, 31.0, 265.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f02073d1f36ae6d36cd25cc28d8bc2e45f853c3a97c6f3f04530940b9f9893cb"
+}

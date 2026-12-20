@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/slider_large_offer",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [58.5, 435.5, 285.0, 31.0, 285.0, 31.0],
+        "outer": [58.5, 406.0, 285.0, 90.0, 285.0, 90.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0c8bdd0c626f4d38229ba3fdf6381f08b48ee73351593f7ba1cf7477480057b"
+}

@@ -1,0 +1,228 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_state_changes",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "label": 1,
+        "owner": 1,
+        "root": 1,
+        "sibling": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 421.5, 240.0, 28.0, 240.0, 28.0],
+        "label": [81.0, 428.5, 20.0, 14.0, 20.0, 14.0],
+        "neighbor": [191.0, 457.5, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "phase1Counts",
+      "kind": "value",
+      "value": {
+        "label": 2,
+        "owner": 2,
+        "root": 1,
+        "sibling": 2
+      }
+    },
+    {
+      "key": "phase1Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 421.5, 240.0, 28.0, 240.0, 28.0],
+        "label": [81.0, 428.5, 20.0, 14.0, 20.0, 14.0],
+        "neighbor": [191.0, 457.5, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase1Switches",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "phase1Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Model",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "phase2Counts",
+      "kind": "value",
+      "value": {
+        "label": 2,
+        "owner": 2,
+        "root": 1,
+        "sibling": 2
+      }
+    },
+    {
+      "key": "phase2Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 421.5, 240.0, 28.0, 240.0, 28.0],
+        "label": [81.0, 428.5, 20.0, 14.0, 20.0, 14.0],
+        "neighbor": [191.0, 457.5, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase2Switches",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "phase2Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase2Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase2Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase2Model",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "phase3Counts",
+      "kind": "value",
+      "value": {
+        "label": 2,
+        "owner": 3,
+        "root": 1,
+        "sibling": 2
+      }
+    },
+    {
+      "key": "phase3Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 421.5, 240.0, 28.0, 240.0, 28.0],
+        "label": [81.0, 428.5, 20.0, 14.0, 20.0, 14.0],
+        "neighbor": [191.0, 457.5, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase3Switches",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "phase3Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase3Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase3Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase3Model",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "phase4Counts",
+      "kind": "value",
+      "value": {
+        "label": 2,
+        "owner": 4,
+        "root": 1,
+        "sibling": 2
+      }
+    },
+    {
+      "key": "phase4Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 421.5, 240.0, 28.0, 240.0, 28.0],
+        "label": [81.0, 428.5, 20.0, 14.0, 20.0, 14.0],
+        "neighbor": [191.0, 457.5, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase4Switches",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "phase4Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase4Segments",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase4Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase4Model",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cfdb1f3d999c7e41fde5c2b4f3cbc3b976c70d3d960fdfac3cff939b36c1f24"
+}

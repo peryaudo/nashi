@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormControls/winter_orchard_path",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "after": [308.0, 441.5, 23.0, 19.0, 23.0, 19.0],
+        "before": [71.0, 445.0, 16.0, 12.0, 16.0, 12.0],
+        "control": [95.0, 435.5, 205.0, 31.0, 205.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c93cb6787781cbff32620c05c601617baac3d402cb3f758f5d5228c6ddce0eb"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/FormControls/distant_mountain_ridge",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [163.5, 435.5, 75.0, 31.0, 75.0, 31.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f528818d6b023b955ff0109d7349033a307a0e1ea1c9828f24ba21a7b1e693"
+}

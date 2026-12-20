@@ -1,0 +1,22 @@
+{
+  "probe": "SwiftUI/FormControls/divider_nested_axis",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [214.833333, 401.0, 0.333333, 100.0, 0.333333, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec1739506120feeb23982064f5eaea32e0222324a9626869847224ee728173c8"
+}

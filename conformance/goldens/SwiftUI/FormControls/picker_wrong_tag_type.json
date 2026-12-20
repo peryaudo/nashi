@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftUI/FormControls/picker_wrong_tag_type",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "root": 1,
+        "sibling": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 420.0, 240.0, 31.0, 240.0, 31.0],
+        "neighbor": [191.0, 459.0, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase0Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 3,
+          "index": -1,
+          "titles": ["A", "B", "C"]
+        }
+      ]
+    },
+    {
+      "key": "phase0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase0Model",
+      "kind": "value",
+      "value": "20"
+    },
+    {
+      "key": "phase1Counts",
+      "kind": "value",
+      "value": {
+        "owner": 2,
+        "root": 1,
+        "sibling": 2
+      }
+    },
+    {
+      "key": "phase1Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 420.0, 240.0, 31.0, 240.0, 31.0],
+        "neighbor": [191.0, 459.0, 20.0, 12.0, 20.0, 12.0]
+      }
+    },
+    {
+      "key": "phase1Switches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Sliders",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Segments",
+      "kind": "value",
+      "value": [
+        {
+          "count": 3,
+          "index": -1,
+          "titles": ["A", "B", "C"]
+        }
+      ]
+    },
+    {
+      "key": "phase1Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "phase1Model",
+      "kind": "value",
+      "value": "10"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e67caa33b58257b6051fc89528ed3ad2d468ca2eed295ddf9004fee594b8a2d2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FormControls/compile_uikit_controls",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "682ae6c502554c85f3fa2a703336482ff1550459ed77670960f42f9516fec838"
+}

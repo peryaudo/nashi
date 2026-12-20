@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/quiet_river_bend",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [123.5, 425.0, 155.0, 52.0, 155.0, 52.0],
+        "label": [123.5, 425.0, 86.0, 52.0, 86.0, 52.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a07cab1bf813132c674e7da6385f47387324d660a51f064ac9afbf6d70c098af"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormControls/divider_padding",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [93.0, 450.833333, 216.0, 0.333333, 216.0, 0.333333],
+        "outer": [86.0, 431.0, 230.0, 40.0, 230.0, 40.0],
+        "padded": [86.0, 443.833333, 230.0, 14.333333, 230.0, 14.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b51980c9e58de31b819fa5ffc174613fd9a8b9cfe5245bb3e011037fc2c34ac8"
+}

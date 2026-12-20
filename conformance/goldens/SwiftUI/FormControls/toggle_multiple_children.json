@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/FormControls/toggle_multiple_children",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [81.0, 430.0, 240.0, 42.0, 240.0, 42.0],
+        "first": [81.0, 430.0, 18.0, 12.0, 18.0, 12.0],
+        "second": [81.0, 450.0, 33.0, 22.0, 33.0, 22.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f8628b4a59adb498e751f6c74e861c575a8ec2c9dcfd5f9f8d44845d6a28c0e"
+}

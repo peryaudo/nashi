@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FormControls/compile_form_control_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6a351dc1f376cd77f4609d5e1556905661f51172fb205d6494d70807d0c03a9"
+}

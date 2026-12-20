@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/FormControls/morning_willow_shade",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [113.5, 450.833333, 175.0, 0.333333, 175.0, 0.333333],
+        "other": [138.5, 418.5, 125.0, 65.0, 125.0, 65.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed05d351f7e5cf7d932ad668809fb53ad1c2f00026070e5bad075f21df70e376"
+}
