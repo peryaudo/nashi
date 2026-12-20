@@ -2,10 +2,12 @@
 # SPDX-License-Identifier: Apache-2.0
 """Scenario format and live contract (oracle/README.md)."""
 import json
+import os
 import io
 from contextlib import redirect_stdout, redirect_stderr
 import plistlib
 import runpy
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -164,6 +166,25 @@ class ScenarioTests(unittest.TestCase):
                     patch.object(subprocess, "run") as compared, redirect_stdout(io.StringIO()):
                 self.assertEqual(compare_live_minimal(diagnostic), 6)
                 compared.assert_not_called()
+
+    def test_the_app_runs_with_the_test_fonts_as_the_system_font(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory() as scratch:
+            app = Path(scratch, "app")
+            (app / "src").mkdir(parents=True)
+            shutil.copytree(ROOT / "apps/clean-architecture-swiftui/fixtures", app / "fixtures")
+            for name in ("scenario.json", "recorded-trees.json"):
+                shutil.copy2(ROOT / "apps/clean-architecture-swiftui" / name, app)
+            nashi, seen = Path(scratch, "nashi"), Path(scratch, "seen")
+            nashi.write_text(f"#!/bin/sh\nif [ $1 = run ]; then env | grep ^NASHI_SYSTEM_FONT_ | sort > '{seen}'; exit 1; fi\n")
+            nashi.chmod(0o755)
+            with patch.dict(os.environ, NASHI_SYSTEM_FONT_REGULAR="/other.ttf", NASHI_SYSTEM_FONT_ITALIC="/other.ttf"), \
+                    self.assertRaisesRegex(ValueError, "nashi run failed"):
+                runner["replay"](app, 0, nashi=nashi)
+            fonts = [ROOT / "conformance/fonts" / f"LiberationSans-{face}.ttf" for face in ("Bold", "Regular")]
+            self.assertTrue(all(font.is_file() for font in fonts))
+            self.assertEqual(seen.read_text().splitlines(), [f"NASHI_SYSTEM_FONT_BOLD={fonts[0]}",
+                                                             f"NASHI_SYSTEM_FONT_REGULAR={fonts[1]}"])
 
     def test_committed_recording_is_accepted_for_launch_replay(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))

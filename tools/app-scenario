@@ -212,6 +212,15 @@ def replay_steps(command, steps, recordings):
     return 0 if passed else 1
 
 
+def run_environment(pin):
+    """The caller's environment with the pinned time zone and the test fonts as the system font."""
+    env = {key: value for key, value in os.environ.items() if not key.startswith("NASHI_SYSTEM_FONT_")}
+    fonts = ROOT / "conformance/fonts"
+    env.update(TZ=pin["timezone"], NASHI_SYSTEM_FONT_REGULAR=str(fonts / "LiberationSans-Regular.ttf"),
+               NASHI_SYSTEM_FONT_BOLD=str(fonts / "LiberationSans-Bold.ttf"))
+    return env
+
+
 def replay(app, limit, *, nashi=ROOT / "nashi"):
     manifest, data = app_scenario.manifest(directory(app))
     count = len(manifest["steps"]) if limit is None else limit + 1
@@ -227,7 +236,7 @@ def replay(app, limit, *, nashi=ROOT / "nashi"):
                    "--arg=-AppleLanguages", f"--arg=({language})"]
     with tempfile.TemporaryDirectory(prefix="nashi-scenario-") as scratch:
         def command(*args):
-            env = dict(os.environ, TZ=pin["timezone"]) if args[0] == "run" else None
+            env = run_environment(pin) if args[0] == "run" else None
             result = subprocess.run([str(nashi), *map(str, args)], cwd=scratch, env=env,
                                     stdout=subprocess.PIPE, text=True, timeout=180)
             if result.returncode:
