@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_hashable_before_mismatch",
+  "records": [
+    {
+      "key": "current",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "candidateMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "candidateCanBeAssigned",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "749f9309593e8ebeb72d8dc643b5c390c4173943a3820f5fc63f1dd2f84a79e9"
+}

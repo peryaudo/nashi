@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_hashable_same_type_write",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": "other"
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "readBack",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d8aa0f1399998932ad76970ac5e9ea8f06356bba6cc491380c5b3e70cc4b878"
+}
