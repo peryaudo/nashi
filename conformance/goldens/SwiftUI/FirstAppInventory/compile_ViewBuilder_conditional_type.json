@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_conditional_type",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67d0a635484b95f724c3f872a2b8867de6e46a8b4d95f7fdab5a3b93e9c98ab7"
+}

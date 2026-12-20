@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_Binding_collection_witnesses",
+  "records": [
+    {
+      "key": "index",
+      "kind": "value",
+      "value": "Int"
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": "Binding<Int>"
+    },
+    {
+      "key": "iterator",
+      "kind": "value",
+      "value": "IndexingIterator<Binding<Array<Int>>>"
+    },
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": "Range<Int>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f04fe7ead2bbb8b3906c46d0f8628ad41dbc5a33b8c3e6cd4c4424161cc9488a"
+}

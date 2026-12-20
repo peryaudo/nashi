@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_PreviewTrait_fixedLayout_constraint",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57a574e13f2169dcd1927006f57d7215281507d6f078a8c34653fb965913f5dc"
+}

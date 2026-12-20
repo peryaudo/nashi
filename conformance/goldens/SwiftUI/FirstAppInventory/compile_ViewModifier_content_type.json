@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ViewModifier_content_type",
+  "records": [
+    {
+      "key": "contentType",
+      "kind": "value",
+      "value": "_ViewModifier_Content<InventoryContentModifier>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21c302b4af644376cacf2c567c7e956d158cd860469b4d1e355d4c4ead3820bf"
+}

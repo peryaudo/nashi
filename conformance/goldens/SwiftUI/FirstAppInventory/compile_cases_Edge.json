@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_cases_Edge",
+  "records": [
+    {
+      "key": "allCasesType",
+      "kind": "value",
+      "value": "Array<Edge>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cacf41561342c186b2bf607c184078c808e68de4093cbfdfe9d0022f9db493d"
+}

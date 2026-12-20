@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_SafeAreaRegions_raw_witness",
+  "records": [
+    {
+      "key": "rawType",
+      "kind": "value",
+      "value": "UInt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0be5b5f291e3d96534b1ed92f9e4d8eb9762a025feae1486c34a3389f28b4d70"
+}

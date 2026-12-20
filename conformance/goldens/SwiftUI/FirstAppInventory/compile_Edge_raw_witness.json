@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_Edge_raw_witness",
+  "records": [
+    {
+      "key": "rawType",
+      "kind": "value",
+      "value": "Int8"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "747b2adc65bb27e99e55101ad39a347ea49510e83d775aa0b92df2b693196f7d"
+}
