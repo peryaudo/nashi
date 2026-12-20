@@ -67,16 +67,16 @@ type-checks its reference and records that it compiled. Closures are never calle
 - Initializers: called in a closure whose parameter and result are annotated; `init(rawValue:)` returns an
   optional. `init(_:)` takes a `ColorScheme?`, whose name needs `SwiftUI` imported beside `UIKit`.
 
-## Unspecified: confirm with a probe
+## Oracle answers to unspecified compile behavior
 
-- U1. Whether the pinned SDK accepts each reference as declared here: the probe compiles, or the compiler
-  rejects it.
-- U2. Whether `init(userInterfaceStyle:)` and `userInterfaceStyle` can be used outside the main actor, as the
-  declarations suggest: a closure that is not isolated compiles, or the compiler rejects it.
+- U1. All ten public compile probes in `UIKit/TraitStyleInventory/` record `compiled: true` in their oracle
+  goldens. The pinned SDK accepts the references described above.
+- U2. Both `compile_UITraitCollection_init_userInterfaceStyle` and `compile_UITraitCollection_userInterfaceStyle`
+  record `compiled: true`. Their annotated closures in nonisolated functions compile on the oracle.
 
 ## Not probed
 
-No behavior is probed here, and no golden of this item has been recorded yet.
+The oracle goldens record compilation only. Runtime behavior awaits the owning areas.
 
 - B1 to B3. For B1: the style read back from a collection made with each of the three cases, and the other
   traits of that collection.
