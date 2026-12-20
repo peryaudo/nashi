@@ -1,0 +1,85 @@
+{
+  "probe": "SwiftUI/Shapes/cedar_beneath_lantern",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [12.0, -8.0, 90.0, 54.0],
+        "current": [102.0, 19.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [102.0, 19.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [102.0, 37.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [88.0, 46.0],
+              [102.0, 41.970563],
+              [95.731986, 46.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [26.0, 46.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [12.0, 37.0],
+              [18.268014, 46.0],
+              [12.0, 41.970563]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [12.0, 1.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [26.0, -8.0],
+              [12.0, -3.970563],
+              [18.268014, -8.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [88.0, -8.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [102.0, 1.0],
+              [95.731986, -8.0],
+              [102.0, -3.970563]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "646c63b530b1ed6455af7fb20ab77d1311ce6eab358aa817155f90d0b999748c"
+}

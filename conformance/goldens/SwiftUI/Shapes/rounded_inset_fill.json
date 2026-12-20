@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Shapes/rounded_inset_fill",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialPathRects",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "inset": [151.0, 421.0, 100.0, 60.0, 100.0, 60.0],
+        "outset": [151.0, 489.0, 100.0, 60.0, 100.0, 60.0],
+        "plain": [151.0, 353.0, 100.0, 60.0, 100.0, 60.0],
+        "stack": [151.0, 353.0, 100.0, 196.0, 100.0, 196.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c457ac5e42f64b6e92aaab6891c94ed86568358bd62dc65bd55690d699703301"
+}

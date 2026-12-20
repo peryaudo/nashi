@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Shapes/compile_stroke_style_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d40fa59abd833c75d5af2df17fb7ec097d302811acc88281a05355ce5f2dadb"
+}

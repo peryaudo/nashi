@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Shapes/panda_among_bamboo",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "963c96dac22666b0e4f9b97674835a7135332afad0ac3ed50ffd0216b5438b8c"
+}

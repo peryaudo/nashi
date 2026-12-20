@@ -1,0 +1,146 @@
+{
+  "probe": "SwiftUI/Shapes/update_custom_frame",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialPathRects",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 45.0]
+      ]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [171.0, 428.5, 60.0, 45.0, 60.0, 45.0],
+        "shape": [171.0, 428.5, 60.0, 45.0, 60.0, 45.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialChangedCounts",
+      "kind": "value",
+      "value": {
+        "owner": 2,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialChangedPathRects",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 80.0, 45.0]
+      ]
+    },
+    {
+      "key": "initialChangedFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [161.0, 428.5, 80.0, 45.0, 80.0, 45.0],
+        "shape": [161.0, 428.5, 80.0, 45.0, 80.0, 45.0]
+      }
+    },
+    {
+      "key": "initialChangedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialAgainCounts",
+      "kind": "value",
+      "value": {
+        "owner": 3,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialAgainPathRects",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 100.0, 45.0]
+      ]
+    },
+    {
+      "key": "initialAgainFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [151.0, 428.5, 100.0, 45.0, 100.0, 45.0],
+        "shape": [151.0, 428.5, 100.0, 45.0, 100.0, 45.0]
+      }
+    },
+    {
+      "key": "initialAgainTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a840ced2ae1cbb61b78c9562b4fd7e8608e19164fb144a955c285faa442236d2"
+}

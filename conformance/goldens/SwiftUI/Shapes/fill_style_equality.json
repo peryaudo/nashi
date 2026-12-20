@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Shapes/fill_style_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8edd8466f97b449192b8f90edb7f1f8e0f2db9575f9fb4063dccc33b140454"
+}

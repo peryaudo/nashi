@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Shapes/path_parse_variants",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": {
+        "bounds": [1.0, 2.0, 2.0, 2.0],
+        "current": [3.0, 4.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [1.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [3.0, 4.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f1b1fd6a7724f33f58a860999fc4d95e67f7e220d2ad9068c318566d9cbe878"
+}

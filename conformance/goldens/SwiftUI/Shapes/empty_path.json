@@ -1,0 +1,69 @@
+{
+  "probe": "SwiftUI/Shapes/empty_path",
+  "records": [
+    {
+      "key": "new",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "closure",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    },
+    {
+      "key": "added",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, 0.0, 0.0],
+        "current": [5.0, 7.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c1e115609d52b542ca5e5bc6e74b845ae12d951be6ce0727247554a2ef050b5"
+}

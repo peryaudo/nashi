@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/Shapes/rabbit_below_hedge",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialPathRects",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "outer": [186.0, 441.5, 30.0, 19.0, 30.0, 19.0],
+        "shape": [186.0, 441.5, 30.0, 19.0, 30.0, 19.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b10e21acfa95bde3e0f70a21cd78c2015d24ebe8ac75af2f2c394a51d394bc36"
+}

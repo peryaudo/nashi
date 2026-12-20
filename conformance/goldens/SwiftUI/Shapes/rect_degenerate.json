@@ -1,0 +1,164 @@
+{
+  "probe": "SwiftUI/Shapes/rect_degenerate",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "bounds": [-15.0, 7.0, 20.0, 30.0],
+        "current": [-15.0, 7.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [-15.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 37.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-15.0, 37.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, -23.0, 20.0, 30.0],
+        "current": [5.0, -23.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, -23.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [25.0, -23.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [25.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, 0.0, 30.0],
+        "current": [5.0, 7.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 37.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 37.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case3",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, 20.0, 0.0],
+        "current": [5.0, 7.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [25.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [25.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27f80b1f69417b58b33cce3f2a953bb1848cd5f72bb96c796180c6a53d190d50"
+}

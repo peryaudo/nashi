@@ -1,0 +1,85 @@
+{
+  "probe": "SwiftUI/Shapes/otter_beside_creek",
+  "records": [
+    {
+      "key": "inset",
+      "kind": "value",
+      "value": {
+        "bounds": [14.0, 17.0, 80.0, 54.0],
+        "current": [94.0, 44.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [94.0, 44.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [94.0, 65.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [88.0, 71.0],
+              [94.0, 68.313708],
+              [91.313708, 71.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [20.0, 71.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [14.0, 65.0],
+              [16.686292, 71.0],
+              [14.0, 68.313708]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [14.0, 23.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [20.0, 17.0],
+              [14.0, 19.686292],
+              [16.686292, 17.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [88.0, 17.0]
+            ]
+          },
+          {
+            "kind": "curve",
+            "points": [
+              [94.0, 23.0],
+              [91.313708, 17.0],
+              [94.0, 19.686292]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec494eb8219787cf4e49e27440dbe4aee2f0f068b869cc86e37d16fd75e56112"
+}

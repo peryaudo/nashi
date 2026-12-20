@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/Shapes/sparrow_near_cabin",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "bounds": [-4.0, 11.0, 53.0, 27.0],
+        "current": [-4.0, 11.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [-4.0, 11.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [49.0, 11.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [49.0, 38.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-4.0, 38.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bc104381f0b539548dfd5d5d8ae1694d867e6197f5dc6b43b1f8fa9e1afb7ba"
+}

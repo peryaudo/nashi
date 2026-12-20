@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Shapes/stroke_style_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6612ba3b4329e1f5e739d431bb649d21c4da44522c14d485d213626f90d2a21"
+}

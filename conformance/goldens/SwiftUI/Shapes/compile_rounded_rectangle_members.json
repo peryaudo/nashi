@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Shapes/compile_rounded_rectangle_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e18c97da86ea82aa5b456a44fe1e2f8f75c5a43a5626b4e08702dc2eab7b4932"
+}

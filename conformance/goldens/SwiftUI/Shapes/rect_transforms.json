@@ -1,0 +1,125 @@
+{
+  "probe": "SwiftUI/Shapes/rect_transforms",
+  "records": [
+    {
+      "key": "case0",
+      "kind": "value",
+      "value": {
+        "bounds": [18.0, -1.0, 100.0, 60.0],
+        "current": [18.0, -1.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [18.0, -1.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [118.0, -1.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [118.0, 59.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [18.0, 59.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case1",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 3.5, 200.0, 30.0],
+        "current": [10.0, 3.5],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 3.5]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [210.0, 3.5]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [210.0, 33.5]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 33.5]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "case2",
+      "kind": "value",
+      "value": {
+        "bounds": [-29.169872, 8.562178, 116.602539, 101.961525],
+        "current": [0.830127, 8.562178],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.830127, 8.562178]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [87.432666, 58.562178]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [57.432666, 110.523701]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-29.169873, 60.523701]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a21a2f3b135eff9da9ac338b25d20863bde9a2f44419dad2602dd303db831e62"
+}

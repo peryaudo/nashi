@@ -1,0 +1,136 @@
+{
+  "probe": "SwiftUI/Shapes/rectangle_inset",
+  "records": [
+    {
+      "key": "amount5",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 12.0, 90.0, 50.0],
+        "current": [10.0, 12.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [10.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 12.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [100.0, 62.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 62.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "amount0",
+      "kind": "value",
+      "value": {
+        "bounds": [5.0, 7.0, 100.0, 60.0],
+        "current": [5.0, 7.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [5.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 7.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 67.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [5.0, 67.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "amount-5",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 2.0, 110.0, 70.0],
+        "current": [0.0, 2.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [110.0, 2.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [110.0, 72.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [0.0, 72.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "amount35",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e043ae037b74b6cf4a53f90cda3bbce40c467f1beba0ead1486667687f37d3c"
+}

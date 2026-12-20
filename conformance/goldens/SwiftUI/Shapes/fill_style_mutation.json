@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Shapes/fill_style_mutation",
+  "records": [
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "antialias",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9444d6848a24a76e7d77029f87efe9e88989cffb8de45dc95ab677323053be9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Shapes/compile_fill_style_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f487e22866fb1475a3ffeb0261202350e995fdc7f013e2492ae9957140efb814"
+}

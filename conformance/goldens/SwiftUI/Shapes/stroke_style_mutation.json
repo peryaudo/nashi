@@ -1,0 +1,92 @@
+{
+  "probe": "SwiftUI/Shapes/stroke_style_mutation",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": {
+        "cap": 0,
+        "dash": [],
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 4.0
+      }
+    },
+    {
+      "key": "cap",
+      "kind": "value",
+      "value": {
+        "cap": 2,
+        "dash": [],
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 4.0
+      }
+    },
+    {
+      "key": "join",
+      "kind": "value",
+      "value": {
+        "cap": 2,
+        "dash": [],
+        "join": 1,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 4.0
+      }
+    },
+    {
+      "key": "miter",
+      "kind": "value",
+      "value": {
+        "cap": 2,
+        "dash": [],
+        "join": 1,
+        "miter": 6.0,
+        "phase": 0.0,
+        "width": 4.0
+      }
+    },
+    {
+      "key": "dash",
+      "kind": "value",
+      "value": {
+        "cap": 2,
+        "dash": [1.0, 4.0],
+        "join": 1,
+        "miter": 6.0,
+        "phase": 0.0,
+        "width": 4.0
+      }
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": {
+        "cap": 2,
+        "dash": [1.0, 4.0],
+        "join": 1,
+        "miter": 6.0,
+        "phase": 2.0,
+        "width": 4.0
+      }
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": {
+        "cap": 0,
+        "dash": [],
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 1.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfa73a4a3e7480b80e56dd7aea7e9676b77c68973fd4204c5ee170704ddeacfc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Shapes/compile_path_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af92052d0694b96dedcfe7bf3d770e095d027c2349ca3de789b05a23a8ce2b65"
+}

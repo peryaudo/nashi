@@ -1,0 +1,91 @@
+{
+  "probe": "SwiftUI/Shapes/orchard_beyond_harbor",
+  "records": [
+    {
+      "key": "added",
+      "kind": "value",
+      "value": {
+        "bounds": [-9.0, 13.0, 84.0, 46.0],
+        "current": [-9.0, 13.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [-9.0, 13.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 13.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 59.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-9.0, 59.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "bounds": [-9.0, 13.0, 84.0, 46.0],
+        "current": [-9.0, 13.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [-9.0, 13.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 13.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [75.0, 59.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [-9.0, 59.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efd975e9510a7d27e88a7c69e8d5cc9b8e5867628cff41e4a824705b20d66609"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Shapes/fill_style_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b720d108645daeea110bed073664d231fc31ead36d9c3bcdd6cbc9e9377e483d"
+}

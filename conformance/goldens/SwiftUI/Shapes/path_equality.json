@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Shapes/path_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "224f5a568cb1733554fc247398ec0a88f6bc91237e9596f45bc43219afccf034"
+}

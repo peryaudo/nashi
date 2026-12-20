@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftUI/Shapes/stroke_style_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": {
+        "cap": 0,
+        "dash": [],
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 1.0
+      }
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": {
+        "cap": 1,
+        "dash": [2.0, 6.0],
+        "join": 2,
+        "miter": 3.0,
+        "phase": 1.5,
+        "width": 4.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb1eec5b45d0d0dff3684c7c23c29ec0d697b347a7f60a7b7545d98d5865b601"
+}
