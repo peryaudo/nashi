@@ -4,6 +4,8 @@
 Spec memo for the delivery of one touch: finding the view under a point, the touch and event objects, the responder
 chain, and the tap recognizer with its action. "Documented behavior" holds own-words summaries of the cited pages.
 No oracle observation exists yet for this area; every question below is open until a golden is cited for it.
+The area has two halves (ADR-0261, amendment of 2026-12-19): what a probe in the host app
+can observe, judged by probes; and the delivery of an injected tap, built after the documentation and shown by unit tests only.
 
 ## Sources
 
@@ -159,27 +161,47 @@ Tap recognizer
   general rule for discrete recognizers of D36, speak of one. See Q13.)
 - D45. `location(in:)` is the place of the first tap, for several fingers their middle [Tap]. nil means the window's coordinates [Rec].
 
-## Injecting a tap
+## Delivery of an injected tap (target only)
 
 No public API makes a `UITouch` with a place and a phase inside the app, and a probe must not use any other (PROMPT.md
-§2.3a). What is needed:
+§2.3a). On the oracle a real tap comes only from outside the app, from a UI test with `XCUICoordinate.tap()` [coord]. So no probe
+of this area delivers a touch, and none may claim to. `UIKit/TouchDeliveryOnOracle` makes the comparison later, with an app of our own.
 
-- On the oracle: a UI test that runs beside the host app and taps at a coordinate with `XCUICoordinate.tap()`, the public
-  call for this [coord]. The host app has to tell it the point, in the window's coordinates, and to wait for it.
-- On the target: the host's event injection (PROMPT.md §8 L7), entering at the place where a real event would: one touch
-  with `began` and one with `ended` at the point, through `UIApplication.sendEvent(_:)`. It then passes through hit-testing,
-  recognizers and the chain like any other, and no probe name or expected receiver is known to it.
+On the target the host's event injection (PROMPT.md §8 L7) makes one touch, `began` and then `ended` at one point in the
+window's coordinates, and enters where a real event would, at `UIApplication.sendEvent(_:)`. From there it passes through hit-testing,
+recognizers and the chain. The injection knows nothing of the expected receiver, and it is not public API of UIKit.
 
-Neither is there on 2026-12-19: `oracle/OracleHost` starts no UI test, and ProbeKit has no call for a tap. The questions are
-split accordingly. "Without injection" can be probed at once; "with an injected tap" needs one ProbeKit call with the same
-meaning on both sides.
+Unit tests written after the documentation show the following, and say in their text that they are not oracle results:
+
+- T1. The event reaches the application's `sendEvent(_:)`, then the window's, then the view of `hitTest(_:with:)` (D19, D20). The window is asked
+  with the event. Where no subview can be hit at the point, the view is the window itself.
+- T2. That view gets `touchesBegan` and then `touchesEnded`, with a set of the one touch. Both callbacks see the same touch and
+  the same event (D9), the phases `began` and `ended` (D10), `view` and `window` (D11, D12), the type `direct` (D16), `tapCount` 1, locations
+  converted to the view asked for (D13), and an event of type `touches` that finds the touch by view, window and all (D18).
+- T3. Views that do not override the methods pass them up `next`; an override that does not call super ends it (D21, D28).
+- T4. A nested subview is hit before its superview, the front sibling before the one behind; hidden, disabled and transparent views are
+  passed over for what lies behind (D2 to D5).
+- T5. A tap recognizer on the hit view or on a superview of it sends each of its target and action pairs one message, with the
+  recognizer as the argument if the selector takes one, at the next turn of the run loop, and is `possible` again afterwards (D30, D36,
+  D37, D43). In the action `location(in:)` is the point of the tap (D45).
+- T6. With `cancelsTouchesInView` the view gets `touchesCancelled` and no `touchesEnded`; without it, or with a recognizer that is
+  disabled or was refused by its delegate, it gets `touchesEnded` (D34, D38, D40). `delaysTouchesBegan` keeps `touchesBegan` from the view (D35).
+
+Where the pages are silent or disagree, a unit test asserts nothing, and the implementation's choice is named in the gaps file.
+These points are: the order of the action and `touchesCancelled`, `touch.view` after recognition (D11), the order in which delegate and
+view are asked, which of several recognizers wins, and the number of hit tests for one tap.
+
+A tap recognizer that requires more than one tap or more than one finger needs limits that no page gives (D14, D44). Its
+properties work; a touch delivered to such a recognizer ends in `nashiUnimplemented("UITapGestureRecognizer.numberOfTapsRequired")` or
+`nashiUnimplemented("UITapGestureRecognizer.numberOfTouchesRequired")`, not in an invented time limit. A recognizer that is disabled or
+refused by its delegate gets no touch and does not trap.
 
 ## Unspecified: confirm with a probe
 
 Each question names the answers a probe must tell apart. "Log" is an array of names appended by overrides in subclasses
 written in the probe, with the values read inside each callback.
 
-Without injection: values and types
+Without a delivered touch: values and types
 
 - Q1. The raw value of every case of `UITouch.Phase`, `UITouch.TouchType`, `UIEvent.EventType`, `UIEvent.EventSubtype` and
   `UIGestureRecognizer.State`, and of `recognized` and `stylus`. No rule on the pages generates them; record each
@@ -194,7 +216,7 @@ Without injection: values and types
 - Q4. `UITouch()` and `UIEvent()`: `phase`, `type`, `tapCount`, `timestamp`, `view`, `window`, `gestureRecognizers` (nil or empty),
   both locations; `type`, `subtype`, `timestamp`, `allTouches` (nil or empty), `touches(for:)`.
 
-Without injection: hit-testing and chain
+Without a delivered touch: hit-testing and chain
 
 - Q5. The chain of `next` from a subview of a controller's view to the end, in a shown window without a scene: each public class by
   name and the others counted. In particular whether the controller's `next` is the window or the view between; whether the window's `next`
@@ -223,7 +245,9 @@ Without injection: hit-testing and chain
   `sendAction(_:to:from:for:)`: a target with each of the three selector forms, with the arguments it got; a target that does not
   implement the selector (false, or the process ended: independent dangerous probe); nil with no first responder.
 
-With an injected tap
+Delivered touches: not for a probe of this area
+
+Q12 to Q18 can be answered only under a real tap. They are kept here for `UIKit/TouchDeliveryOnOracle`; write no probe for them.
 
 - Q12. The log of a tap on a plain view without recognizers, over the application's and window's `sendEvent(_:)` where the host allows a
   subclass, hit-testing with the event given or nil, `touchesBegan` and `touchesEnded`, then the forwarded calls. In each callback: `phase`, `tapCount`,
@@ -252,9 +276,11 @@ With an injected tap
 
 ## Not probed
 
-Nothing has been asked of the oracle for this area, so there is no answer to state. The limits of D44 (greatest duration, greatest
-movement, time between two taps) also need an injection with a chosen duration, distance and pause; a single `tap()` cannot
-settle them. They stay open in the gaps file.
+Nothing has been asked of the oracle for this area, so there is no answer to state.
+
+- Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
+- The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
+  stepped across the limit; a single `tap()` cannot settle them.
 
 ## Advice to the probe author
 
@@ -262,8 +288,8 @@ settle them. They stay open in the gaps file.
   into the next probe.
 - Points and frames in whole numbers, so that no rounding is needed; put views clear of the edges of the screen.
 - Intermediate views of the system between root view and window are counted, not named.
-- Keep "without injection" probes free of any injected tap, so they can be recorded and judged before the injection exists.
-- Do not work around the missing injection by calling `touchesBegan` and reporting it as a tap; Q10 is about forwarding only.
+- Write no probe that needs a delivered touch or waits for one (Q12 to Q18).
+- Do not call `touchesBegan` and report it as a tap; Q10 is about forwarding only.
 
 ## Probe coverage
 
@@ -273,9 +299,8 @@ button masks, detached touch and event objects, recognizer defaults and property
 storage, hit-testing boundaries and traversal, responder links and direct touch
 forwarding, recognizer attachment and ownership, and action dispatch.
 
-Q12–Q18 still require the public tap-injection facility described above. The direct
-forwarding probes exercise Q10 only and provide no evidence about physical touch
-delivery. No oracle results have been recorded yet.
+Q12–Q18 have no probes, by the bounds of the area. The direct forwarding probes
+exercise Q10 only and provide no evidence about the delivery of a touch. No oracle results have been recorded yet.
 
 ## Holdout coverage
 

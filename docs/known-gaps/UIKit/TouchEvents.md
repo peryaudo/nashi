@@ -37,9 +37,27 @@ These have `membersTranscribed` false in `api-docs/UIKit.json`; the area of the 
 
 - `UITouch()` and `UIEvent()` are `NSObject`'s initializer and have no entry.
 
-## Unspecified: waiting for something this area does not have
+## Not verified against the oracle
 
-- No probe can deliver a tap yet. `oracle/OracleHost` starts no UI test and ProbeKit has no call to inject a tap, so Q12 to Q18 of
-  the memo have no oracle record. No result about a delivered tap may be reported as matching until one exists.
+The delivery of a touch is built after the documentation and shown on the target by unit tests only. It is **not verified against the
+oracle** and may never be reported as matching: no public API delivers a touch inside the host app, so no probe of the area can.
+`UIKit/TouchDeliveryOnOracle` compares it later and removes these entries. They are Q12 to Q18 of the memo:
+
+- the way of the event through `UIApplication.sendEvent(_:)` and `UIWindow.sendEvent(_:)`, and the view a tap goes to, also with two windows;
+- `touchesBegan(_:with:)`, `touchesMoved(_:with:)`, `touchesEnded(_:with:)` and `touchesCancelled(_:with:)` under a tap: which are called,
+  their order along the responder chain, and the values of `UITouch` and `UIEvent` in them;
+- the tap recognizer under a tap: its states, the number, order and moment of its action messages, and its locations;
+- `cancelsTouchesInView`, `delaysTouchesBegan`, `delaysTouchesEnded`, `isEnabled` and the delegate's methods in their effect on a tap;
+- several recognizers on one view or along the superviews, and `require(toFail:)`;
+- changes made within a callback: a view that leaves its window, a recognizer or a target that is removed.
+
+The documentation is silent or disagrees on these; whatever the target does is a choice and no unit test asserts it:
+the order of the action and `touchesCancelled`; `UITouch.view` after recognition; whether the delegate or the view is asked first
+by `gestureRecognizerShouldBegin(_:)`; which of several recognizers wins; how often the window hit-tests for one tap.
+
+## Unimplemented for want of a source
+
+- A touch delivered to a tap recognizer with `numberOfTapsRequired` or `numberOfTouchesRequired` above 1 ends in
+  `nashiUnimplemented`. The properties themselves work.
 - The limits of a tap: greatest duration, greatest movement, and the longest pause between two taps. The documentation gives no
   numbers. They need an injection with a chosen duration, distance and pause.
