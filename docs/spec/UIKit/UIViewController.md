@@ -587,7 +587,8 @@ Answered, and kept as the description of the existing probes. Further questions 
 - The target ends an animated presentation or dismissal at once on the virtual clock. The order of the callbacks with
   `animated: true` (P5, P9), the arguments, the completion and the point at which `present` returns have to match; the intermediate
   frames and the time do not exist on the target.
-- Insets of the pinned device are a property of the screen (I1), not of a probe's window. A window elsewhere follows whatever rule I2 shows.
+- The root view of a window filling the pinned device's screen must have the insets recorded in I1. Windows smaller than the screen
+  or extending beyond it are covered by the retained I2 probes and the gaps file.
 - During dismissal the target clears each old presentation relationship once before its completion callbacks, preserving any new
   presentation established by a callback (P23). During root replacement it invalidates the old appearance generation before sending
   the old root disappearance callbacks. The root property retains the old controller until the new assignment is installed. A nested
