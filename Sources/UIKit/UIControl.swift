@@ -16,7 +16,6 @@ open class UIControl: UIView {
         }
     }
     internal func enabledDidChange() {}
-    internal override var preliminaryFocusEligibilityChecks: Int { self is UIKeyInput ? 4 : 0 }
 
     public override init(frame: CGRect) { super.init(frame: frame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIControl.init(coder:)") }

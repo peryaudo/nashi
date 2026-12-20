@@ -169,8 +169,7 @@ open class UITextField: UIControl, UIKeyInput {
         isEnabled && (delegate?.textFieldShouldBeginEditing?(self) ?? true)
     }
     internal override var additionalFocusEligibilityChecks: Int { 0 }
-    internal override var preliminaryFocusEligibilityChecks: Int { 0 }
-    internal override var permitsFocusResignation: Bool {
+    internal override var focusResignationEligibility: Bool {
         delegate?.textFieldShouldEndEditing?(self) ?? true
     }
     internal override func enabledDidChange() {

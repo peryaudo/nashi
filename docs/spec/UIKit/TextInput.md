@@ -104,7 +104,7 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
 - `canBecomeFirstResponder` on a plain `UIView` (or a `UIResponder` that does not override it) is `false`;
   `canResignFirstResponder` is `true`; `isFirstResponder` is `false` until a successful acquisition.
 - A field's `canBecomeFirstResponder` is `true` whether or not it is in a window, while it is enabled and its delegate
-  (if any) does not refuse (R5). Its `canResignFirstResponder` is `true`.
+  (if any) does not refuse (R5). Its `canResignFirstResponder` returns the end-editing delegate's decision, defaulting to true.
 - `becomeFirstResponder()` on an ineligible receiver answers `false` and changes no responder's state.
 - `resignFirstResponder()` on a receiver that is **not** first responder answers `false` (in both a plain view and a
   custom view that was first responder and has already resigned).
@@ -115,7 +115,7 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
 
 ### R2 Where acquisition can succeed
 
-- An eligible receiver acquires only if it is a view whose `window` is non-nil and that window is not hidden. The key
+- An eligible receiver acquires when it has an attached view (including a view controller's view) in a shown window. The key
   status of the window does not matter, and neither does the view's own `isHidden`.
 - Fails (answers `false`, nothing focused): a custom view with no window; a plain `UIResponder` subclass that is eligible
   (it has no window); a custom view in a window whose `isHidden` is `true`.
@@ -126,6 +126,7 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
   `focus_hidden_view`, `focus_non_view_responder`, `focus_field_eligibility`.
 - `focus_hidden_ancestor` and `focus_zero_alpha` confirm successful acquisition and focus in both cases.
   `focus_detached_field_acquisition` confirms eligibility true, acquisition and focus false.
+- `focus_attached_controller` confirms an eligible controller whose view is attached acquires focus and reports itself focused.
 
 ### R3 One first responder per window, and repeat acquisition
 
@@ -144,23 +145,26 @@ When a candidate asks while another responder of the same window is first respon
 
 1. The candidate's `canBecomeFirstResponder` is read first. If `false`, the call answers `false` and the incumbent is not
    asked at all (no `resignFirstResponder()`, no `canResignFirstResponder` read); the incumbent stays focused.
-2. Otherwise eligibility checks specific to the candidate kind may precede the incumbent's `resignFirstResponder()`.
-   That method is called once; the base implementation reads its
+2. Otherwise the incumbent's `resignFirstResponder()` is called once; the base implementation reads its
    `canResignFirstResponder` once. If the incumbent refuses, the candidate's call answers `false`, the incumbent stays
    focused, and the candidate's eligibility is not read again after the refusal.
 3. If the incumbent gives way, it is no longer focused and the candidate is; the call answers `true`.
 
 - The base `resignFirstResponder()` on the first responder answers what `canResignFirstResponder` answers: `true` gives
   the role up, `false` keeps it.
-- Reads of the candidate's `canBecomeFirstResponder` during one call: for a non-control custom view, 1 when the candidate refuses
-  or the incumbent refuses, and 5 when the acquisition succeeds (with or without an incumbent). For a field subclass
+- Reads of the candidate's `canBecomeFirstResponder` during an isolated call: for a non-control custom view, 1 when the candidate refuses
+  or the incumbent refuses, and 5 when the acquisition succeeds (with or without an incumbent). `focus_control_candidate_refusal`
+  confirms 5 for an acquisition without an incumbent and 1 when the incumbent refuses, before its resignation call. For a field subclass
   whose override returns `super.canBecomeFirstResponder`, 1 for a successful acquisition and 1 for a refused one, with one
   delegate begin-editing call each time. A direct read of a field's `canBecomeFirstResponder` makes one delegate call.
 - Evidence: TouchEvents `focus_transfer`, `focus_transfer_blocked`, `focus_transfer_candidate_refuses`,
   `focus_resignation_refused`; TextInput `focus_transfer_queries`, `focus_field_delegate_queries`,
   `focus_field_override_queries`.
 - `focus_plain_candidate_order` records one eligibility read before resignation for a non-key-input view.
-  `focus_control_candidate_order` records five before resignation and four after for a key-input control.
+  `focus_control_candidate_order` and `focus_view_candidate_order` record five before resignation and four after, but both
+  accumulate the candidate's log across the incumbent's initial acquisition and the subsequent transfer. The isolated
+  transfer's count and order cannot be inferred from those combined logs; `focus_transfer_queries` records five total
+  reads in an isolated successful transfer. Pending isolation, the target makes four further reads after successful resignation.
   `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
   permission transferring it, and one should-begin-editing call on transfer back.
 
@@ -177,6 +181,9 @@ When a candidate asks while another responder of the same window is first respon
   `focus_detached_delegate_queries` records one begin query per eligibility read, with the delegate's answer returned.
   `focus_disable_incumbent` records loss of focus upon disabling a focused field, with one resignation eligibility
   read, a resignation call, and another resignation eligibility read in that order.
+- `focus_disable_refusing_field` confirms that reading `canResignFirstResponder` asks the end-editing delegate once and
+  returns its refusal even when disabled. Disabling a focused refusing field reads eligibility once, makes no resignation
+  call, and retains focus.
 
 ### R6 Leaving a window, and moving between windows
 
@@ -238,6 +245,8 @@ When a candidate asks while another responder of the same window is first respon
   point. `key_input_cursor_after_resignation` confirms insertion at the former end after resignation.
   `key_input_joining_scalar` confirms an inserted combining accent joins the preceding cluster, deleted together;
   `key_input_zwj_empty_insert` confirms empty insertion preserves text and deletion removes a whole ZWJ cluster.
+- `key_input_leading_combining_mark` confirms that inserting a base before an initial combining mark advances the
+  insertion point past the joined cluster. Deletion removes both scalars, and the next insertion is at the start.
 
 ## Unspecified (outside the rules)
 
@@ -280,7 +289,7 @@ eligibility, removal and reattachment with willing resignation, separator normal
 cursor operations with other inputs. These cases await oracle observation along with the public cases.
 
 
-Further public cases awaiting oracle observation:
+Further public cases with oracle goldens:
 
 - R2: `focus_attached_controller` records whether an eligible view controller whose view is attached to a shown window can acquire focus.
 - R4: `focus_control_candidate_refusal` counts eligibility reads by a key-input control when no incumbent exists and when an incumbent refuses. `focus_view_candidate_order` records eligibility reads of a key-input view relative to entry into and return from the incumbent's successful resignation.
