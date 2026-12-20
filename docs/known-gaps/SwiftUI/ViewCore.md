@@ -95,7 +95,8 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target run reported 234/235 PASS for SwiftUI/ViewCore, including `child_reordered_padded_payloads` and `state_reordered_padded_payloads`.
+The target run after the API documentation ownership change reported 234/235 PASS for SwiftUI/ViewCore, including
+`child_reordered_padded_payloads` and `state_reordered_padded_payloads`. The build and `tools/api-docs-check --check` also passed.
 The only public probe that failed,
 `environment_default_locale_and_traits`, has a build error for the missing UIKit properties `UIWindow.overrideUserInterfaceStyle`
 and `UIView.semanticContentAttribute`. It awaits the corresponding UIKit trait APIs and lies outside this item's goal.
