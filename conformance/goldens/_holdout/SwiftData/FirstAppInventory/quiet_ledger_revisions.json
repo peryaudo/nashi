@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/FirstAppInventory/quiet_ledger_revisions",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "transient",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "580582d6dd711df2ddc4d45e38a1f6218644c96cca27ccbd3fe67335c1cf8fba"
+}

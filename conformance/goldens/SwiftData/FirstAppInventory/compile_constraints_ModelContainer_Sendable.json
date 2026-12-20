@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_constraints_ModelContainer_Sendable",
+  "records": [
+    {
+      "key": "sendable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96c8e66cf708244f08cc1317d0407ec3d39df2a248b27e2c6a02f2a9ef8e8e0c"
+}

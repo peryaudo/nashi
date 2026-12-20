@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_constraints_Model",
+  "records": [
+    {
+      "key": "persistentModel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "observable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identifiable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sendable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd2b77205d9c341167ac6653d1baf6efc67eae74cdc9f7579c79e98e75ec76c5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/FirstAppInventory/model_observation_notifications",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "transient",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca6355dcd4e0aa359014db603924fb7ae695b8234787cd4a2c8f45e51a633719"
+}
