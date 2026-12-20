@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftUI/Shapes/path_parse_leading_line",
+  "records": [
+    {
+      "key": "success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [],
+        "current": [],
+        "elements": [],
+        "empty": true,
+        "nullBounds": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67188db59817c63eddefdd778b46f37adab597f9d46aa990a722d1dfc48a2330"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/Shapes/path_parse_move_after_close",
+  "records": [
+    {
+      "key": "success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 10.0, 12.0],
+        "current": [8.0, 12.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 0.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [10.0, 10.0]
+            ]
+          },
+          {
+            "kind": "close"
+          },
+          {
+            "kind": "move",
+            "points": [
+              [4.0, 5.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [8.0, 12.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2afb4f9b38cf7eda0ef01e60b773f564111adcf07a3b686b7a775e1a1479e2"
+}

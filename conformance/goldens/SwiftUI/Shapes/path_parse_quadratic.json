@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/Shapes/path_parse_quadratic",
+  "records": [
+    {
+      "key": "success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 10.0, 5.0],
+        "current": [10.0, 0.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [0.0, 0.0]
+            ]
+          },
+          {
+            "kind": "quad",
+            "points": [
+              [10.0, 0.0],
+              [5.0, 10.0]
+            ]
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98d782b2e873d7b1d0482d48cece84843106f137dc62af87306832e461a47868"
+}

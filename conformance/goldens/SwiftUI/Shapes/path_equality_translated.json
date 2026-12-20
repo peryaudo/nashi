@@ -1,0 +1,91 @@
+{
+  "probe": "SwiftUI/Shapes/path_equality_translated",
+  "records": [
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": {
+        "bounds": [15.0, 17.0, 90.0, 53.0],
+        "current": [15.0, 17.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [15.0, 17.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 17.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 70.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "translated",
+      "kind": "value",
+      "value": {
+        "bounds": [15.0, 17.0, 90.0, 53.0],
+        "current": [15.0, 17.0],
+        "elements": [
+          {
+            "kind": "move",
+            "points": [
+              [15.0, 17.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 17.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [105.0, 70.0]
+            ]
+          },
+          {
+            "kind": "line",
+            "points": [
+              [15.0, 70.0]
+            ]
+          },
+          {
+            "kind": "close"
+          }
+        ],
+        "empty": false,
+        "nullBounds": false
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afdc6afdcefeb39106a12cf608b704c55871ad4ab57e04430aa17b392cfd38e5"
+}
