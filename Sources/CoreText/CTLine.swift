@@ -3,6 +3,7 @@
 import CoreGraphics
 import Foundation
 internal import NashiRuntime
+internal import NashiFontBackend
 
 internal extension Character {
     var isLineSeparator: Bool { isNewline }

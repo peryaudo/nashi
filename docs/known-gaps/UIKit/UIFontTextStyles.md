@@ -47,38 +47,52 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 
 ## Public judge results
 
-The Nashi-target judge reports 170/194 PASS, 4 FAIL and 20 TRAP.
+The Nashi-target judge reports 207/269 PASS and 62 FAIL. The two
+missing-type compile probes above remain the known gaps. Every named-font
+metric, lookup, descriptor, equality, resize, measurement and factory
+boundary probe passes. The system and bold factory boundary probes and
+unknown-style fallback probes pass.
 
-The two missing-type compile probes above are the two compile failures.
-The following probes trap because UIKit is built before CoreText in
-`tools/build`; UIKit cannot use the existing CoreText registered-font
-registry and HarfBuzz shaper. A build-order and shared-font-backend item
-is required before implementing named fonts and string measurement:
+The width distinctions in these six probes cannot be reproduced by the
+two physical faces of Liberation Sans. A planner decision is needed
+about the replacement-family constraint or the exact width observations.
 
 - `body_weight_comparison`, `bold_weight_comparison`, `headline_weight_comparison`
 - `descriptor_bold_body`, `descriptor_bold_headline`, `descriptor_bold_title1`
-- `named_descriptor_bold`, `named_equality`, `named_face_bold`, `named_face_regular`, `named_lookup`
-- `named_measure_bold_plain`, `named_measure_bold_spaces`, `named_measure_regular_plain`, `named_measure_regular_spaces`
-- `named_metrics_bold_fractional`, `named_metrics_bold_larger`, `named_metrics_regular_fractional`, `named_metrics_regular_larger`
-- `named_resize`
 
-`system_metrics_fractional` and `system_metrics_large` fail at x-height.
-The regular-weight factor at 17 does not predict the optical-size changes
-at 19, 20, 28, 34 and 100. The optical-size rule needs more observation.
+The three descriptor probes also fail optical x-height observations, as
+do `descriptor_metrics_body`, `descriptor_metrics_headline`,
+`descriptor_metrics_title1`, `system_metrics_fractional` and
+`system_metrics_large`.
 
-See [SystemFont](SystemFont.md) for the 42 measurement traps.
+All 49 expanded optical-size probes fail. The ratios observed at 17
+do not establish the actual size and custom-weight mapping. The groups
+below name the complete failing set (each row lists the three or two
+suffixes for the stated prefix):
 
+| Prefix | Suffixes |
+|---|---|
+| `system_xheight_black_` | `lower`, `transition`, `upper` |
+| `system_xheight_bold_` | `lower`, `transition`, `upper` |
+| `system_xheight_heavy_` | `lower`, `transition`, `upper` |
+| `system_xheight_light_` | `lower`, `transition`, `upper` |
+| `system_xheight_medium_` | `lower`, `transition`, `upper` |
+| `system_xheight_regular_` | `lower`, `transition`, `upper` |
+| `system_xheight_semibold_` | `lower`, `transition`, `upper` |
+| `system_xheight_thin_` | `lower`, `transition`, `upper` |
+| `system_xheight_ultraLight_` | `lower`, `transition`, `upper` |
+| `system_xheight_custom_` | `large`, `small`, `transition` |
+| `system_xheight_resize_black_from_` | `large`, `small` |
+| `system_xheight_resize_bold_from_` | `large`, `small` |
+| `system_xheight_resize_heavy_from_` | `large`, `small` |
+| `system_xheight_resize_light_from_` | `large`, `small` |
+| `system_xheight_resize_medium_from_` | `large`, `small` |
+| `system_xheight_resize_regular_from_` | `large`, `small` |
+| `system_xheight_resize_semibold_from_` | `large`, `small` |
+| `system_xheight_resize_thin_from_` | `large`, `small` |
+| `system_xheight_resize_ultraLight_from_` | `large`, `small` |
 
-## Exact system width comparisons
+The remaining optical probe is `system_xheight_resize_custom`.
 
-Even with the shaping backend available, the selected regular and bold
-Liberation Sans faces cannot reproduce the distinct width equality arrays
-in `body_weight_comparison`, `bold_weight_comparison`,
-`headline_weight_comparison`, `descriptor_bold_body`,
-`descriptor_bold_headline` and `descriptor_bold_title1`.
-The oracle distinguishes weights which share a replacement face and, at
-20 points, distinguishes a resized headline descriptor from both
-semibold and bold system factories. The memo's replacement-family
-constraint and the existing probes are retained. A planner decision is
-needed for this residual difference. Independent descriptor metric and
-bold object-equality probes allow the remaining observations to be judged.
+See [SystemFont](SystemFont.md) for the 12 shaped measurements outside
+the system-font allowance.

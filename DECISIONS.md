@@ -1567,3 +1567,9 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
   The current UserNotifications build accepts Swift sources only (`tools/build`).
 - Rejected: omitting the async requirements (async conforming classes silently miss the requirement);
   declaring both forms with the same selector (the compiler rejects them).
+
+## ADR-0267 — Shared font implementation below UIKit and CoreText
+
+- Purpose: both frameworks need the one process registry and the same HarfBuzz shaping implementation for UIFont and CTFont.
+- Decision: compile the existing font-face and registry implementation into the internal NashiFontBackend module after Foundation, using the private pinned HarfBuzz flags of ADR-0264. UIKit and CoreText import this implementation internally. The Apple-shaped API declarations stay in their respective modules. The build keeps the C library flags private.
+- The installed Liberation Sans regular and bold faces are found in the distribution's font directories, as chosen in the system-font trial. The runtime does not use the test assets. Missing faces trap. No new code dependency is introduced.

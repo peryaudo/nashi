@@ -55,7 +55,7 @@ The other member pages of `UIFont` were read for their declarations only. Each i
 - The pages show the constants as `static let`. The trapping declarations are computed; the implementation may store them.
 - `preferredFont(forTextStyle:)` and the other factories are class functions [pref]. `UIFont` is not isolated to an actor, and
   a font may be used from several threads [font].
-- `compileProbe` is null on every new entry: the probe author writes the compile probes and names them there.
+- The area has compile probes for its API entries, including the two whose signature types are still missing on the target.
 
 ## Documented behavior
 
@@ -124,9 +124,9 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - T5. By the trial's counts this choice puts 30 of the 42 recorded strings within the allowance: title1 5 of 6, headline 5, callout 6,
   caption1 2, caption2 2, footnote 4, body 6. The trial has no shaping, so the numbers of the target may differ. No correction of the
   widths may be fitted to single strings or goldens (PROMPT.md §2.3.1). A probe that the choice cannot meet goes to the gaps
-  file with its numbers.
-- T6. The face is part of what Nashi needs at run time. It must be found without a test path such as `conformance/fonts/` and without
-  a registration by the app, and a face that cannot be found must trap, not be replaced by another font in silence.
+  file with its numbers. The target judge records 30/42 PASS and 12 FAIL with shaping; see the SystemFont gaps file.
+- T6. The implementation loads the system-installed Liberation Sans regular and bold faces from the distribution font directories.
+  It shares the process font registry and HarfBuzz shaper with CoreText through the private backend of ADR-0267. Missing faces trap.
 - T7. `fontName` and `familyName` of a system font are not matched: the target has another font. They trap until an area
   needs them.
 
@@ -193,6 +193,12 @@ for other system sizes. This does not establish the optical-sizing rule.
 
 ## Not probed
 
+- The exact optical-size mapping between the observed design-unit steps,
+  and weight mapping between named weights. An authoritative rule, or
+  complete data for the actual discrete design domain, is needed.
+- The identity and characteristics of the unknown-style fallback at
+  other sizes after descriptor conversion or resizing.
+
 - A value under `.font` that is not a `UIFont`, for example a `String`.
 - Text without `.font`: it needs Helvetica, which is no test font. `("ab" as NSString).size(withAttributes: nil)` would settle it.
 - Other content size categories and a preferred language of D3, which change the device or need `UITraitCollection`'s initializers.
@@ -214,28 +220,29 @@ and resizing across the optical-size transition. Its full sources are under
 `conformance/holdout/`.
 
 
-## Additional unspecified behavior
+## Additional oracle observations
 
-- S16. Does the normalized x-height change continuously, in design-unit
-  steps, or at discrete optical-size boundaries? The `system_xheight_*`
-  probes sample every named weight across 8–100 points, with denser
-  sampling near 19–28 points. Custom raw weights between named values and
-  beyond the named range distinguish interpolation from nearest-weight
-  selection. Resizing from both sides of the transition to the same
-  destination compares the result's x-height with that of a direct factory
-  call. The oracle must establish the rule before the metric can be
-  generalized to unmeasured sizes and weights.
-- S17. The system, weighted system, bold system and registered-name
-  factories each get independent calls with zero, negative, NaN,
-  positive infinity and negative infinity. The probes record availability
-  for the failable named factory and all seven metrics if a font is
-  returned. Finite values are numbers and nonfinite metrics are classified
-  as strings, so the recorder can distinguish defaulting, clamping and
-  propagation. If a call ends the oracle process, the result will need
-  the R64 follow-up before a precondition can be inferred.
-- S18. An unknown raw text style is passed to each preferred-font factory
-  in isolation. The seven metrics and equality with body distinguish
-  fallback to the known default from another returned font.
+- S16. The `system_xheight_*_lower`, `*_transition`, and `*_upper`
+  public records show design-unit steps. For regular, 8 through 17 have
+  1078 units, 19 has 1075, 20 has 1069, 24 has 1047, and 28 through 100
+  have 1040 at the recorded sizes. The custom-weight records show that
+  the nearest named weight alone does not explain the intermediate results.
+  The `system_xheight_resize_*` pairs have matching resized and direct
+  x-heights at their recorded destinations. These samples do not establish
+  the continuous optical-size and custom-weight mapping.
+- S17. The `system_factory_*` and `bold_factory_*` records show zero
+  gives zero metrics, negative sizes (including negative infinity) and
+  NaN give 12-point metrics. The weighted factory instead gives 12 points
+  for zero and propagates NaN. Positive infinity is retained; ascent,
+  descent, line height and cap height are infinite and leading and x-height
+  are NaN. The named factory returns a font for each boundary input; zero
+  gives zero metrics, negative sizes give 12 points, and NaN and positive
+  infinity propagate in the same manner as the weighted factory. This
+  qualifies D4's documented size restriction.
+- S18. `preferred_unknown_default` and `preferred_unknown_nil_traits`
+  return a 12-point fallback with metrics distinct from body. The records
+  do not name its face. The fallback metric values are used for an unknown
+  style and the target uses the replacement regular face.
 
 ## Width distinctions and replacement-family coverage
 

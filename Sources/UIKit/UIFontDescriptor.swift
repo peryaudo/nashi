@@ -21,8 +21,8 @@ open class UIFontDescriptor: NSObject, @unchecked Sendable {
     open func withSymbolicTraits(_ symbolicTraits: UIFontDescriptor.SymbolicTraits) -> UIFontDescriptor? {
         guard symbolicTraits.subtracting(.traitBold).isEmpty else { return nil }
         let bold = symbolicTraits.contains(.traitBold)
-        if bold == (font.weight >= .semibold) { return self }
-        return UIFontDescriptor(font: UIFont.system(size: font.pointSize, weight: bold ? .semibold : .regular, style: font.style))
+        guard let variant = font.withBoldTrait(bold) else { return nil }
+        return UIFontDescriptor(font: variant)
     }
 }
 

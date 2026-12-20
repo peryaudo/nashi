@@ -1,0 +1,159 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import CoreGraphics
+import Foundation
+internal import NashiRuntime
+internal import CNashiHarfBuzz
+
+// HarfBuzz owns the font data and performs shaping in unscaled font units.
+public final class FontFace: @unchecked Sendable {
+    let face: OpaquePointer
+    let font: OpaquePointer
+    public let postScript: String
+    public let family: String
+    public let fullName: String
+    public let subfamily: String
+    public let units: UInt32
+
+    public init?(path: String) {
+        guard let blob = hb_blob_create_from_file_or_fail(path) else { return nil }
+        defer { hb_blob_destroy(blob) }
+        let face = hb_face_create(blob, 0)!
+        guard hb_face_get_glyph_count(face) > 0 else {
+            hb_face_destroy(face)
+            return nil
+        }
+        self.face = face
+        units = hb_face_get_upem(face)
+        font = hb_font_create(face)!
+        hb_ot_font_set_funcs(font)
+        hb_font_set_scale(font, Int32(units), Int32(units))
+        hb_font_make_immutable(font)
+        func name(_ id: hb_ot_name_id_predefined_t) -> String {
+            var length: UInt32 = 0
+            let needed = hb_ot_name_get_utf8(face, id.rawValue, nil, &length, nil)
+            var bytes = [CChar](repeating: 0, count: Int(needed) + 1)
+            length = needed + 1
+            hb_ot_name_get_utf8(face, id.rawValue, nil, &length, &bytes)
+            return String(decoding: bytes.prefix(while: { $0 != 0 }).map { UInt8(bitPattern: $0) }, as: UTF8.self)
+        }
+        postScript = name(HB_OT_NAME_ID_POSTSCRIPT_NAME)
+        family = name(HB_OT_NAME_ID_FONT_FAMILY)
+        fullName = name(HB_OT_NAME_ID_FULL_NAME)
+        subfamily = name(HB_OT_NAME_ID_FONT_SUBFAMILY)
+    }
+
+    deinit {
+        hb_font_destroy(font)
+        hb_face_destroy(face)
+    }
+
+    private func metric(_ tag: hb_ot_metrics_tag_t) -> CGFloat {
+        var value: hb_position_t = 0
+        hb_ot_metrics_get_position_with_fallback(font, tag, &value)
+        return CGFloat(value)
+    }
+
+    public var ascender: CGFloat { metric(HB_OT_METRICS_TAG_HORIZONTAL_ASCENDER) }
+    public var descender: CGFloat { metric(HB_OT_METRICS_TAG_HORIZONTAL_DESCENDER) }
+    public var leading: CGFloat { metric(HB_OT_METRICS_TAG_HORIZONTAL_LINE_GAP) }
+    public var capHeight: CGFloat { metric(HB_OT_METRICS_TAG_CAP_HEIGHT) }
+    public var xHeight: CGFloat { metric(HB_OT_METRICS_TAG_X_HEIGHT) }
+
+    private func hasGlyph(_ scalar: UInt32) -> Bool {
+        var glyph: hb_codepoint_t = 0
+        return hb_font_get_nominal_glyph(font, scalar, &glyph) != 0 && glyph != 0
+    }
+
+    private func supportsScalar(_ scalar: Unicode.Scalar) -> Bool {
+        // Tabs and other control characters need layout beyond glyph shaping.
+        guard scalar.properties.generalCategory != .control else { return false }
+        if scalar.properties.isDefaultIgnorableCodePoint || hasGlyph(scalar.value) { return true }
+        // U45 records BIZ metrics for U+2011, which HarfBuzz can substitute from U+2010.
+        return scalar.value == 0x2011 && hasGlyph(0x2010)
+    }
+
+    public func supports(_ text: String) -> Bool {
+        text.allSatisfy { character in
+            if character.isNewline || character.unicodeScalars.allSatisfy(supportsScalar) { return true }
+            // HarfBuzz can compose or decompose canonically equivalent glyphs.
+            let cluster = String(character)
+            return cluster.precomposedStringWithCanonicalMapping.unicodeScalars.allSatisfy(supportsScalar)
+                || cluster.decomposedStringWithCanonicalMapping.unicodeScalars.allSatisfy(supportsScalar)
+        }
+    }
+
+    public func measure(_ text: String, member: String) -> (CGFloat, Int) {
+        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
+        let buffer = hb_buffer_create()!
+        defer { hb_buffer_destroy(buffer) }
+        hb_buffer_add_utf8(buffer, text, length, 0, length)
+        hb_buffer_guess_segment_properties(buffer)
+        hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
+        hb_shape(font, buffer, nil, 0)
+        var count: UInt32 = 0
+        let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
+        guard count > 0 else { return (0, 0) }
+        guard let glyphs, let positions = hb_buffer_get_glyph_positions(buffer, nil) else {
+            nashiUnimplemented(member)
+        }
+        var advance: CGFloat = 0
+        for index in 0..<Int(count) {
+            guard glyphs[index].codepoint != 0 else { nashiUnimplemented(member) }
+            advance += CGFloat(positions[index].x_advance)
+        }
+        return (advance, Int(count))
+    }
+}
+
+// Domain and codes observed by registration_error_details (spec memo U4).
+public enum FontRegistrationFailure: Int {
+    case fileNotFound = 101
+    case invalidFontData = 104
+    case alreadyRegistered = 105
+}
+
+public final class FontRegistry: @unchecked Sendable {
+    public static let shared = FontRegistry()
+    private let lock = NSLock()
+    private var faces: [String: FontFace] = [:]
+
+    public func register(_ path: String) -> FontRegistrationFailure? {
+        guard let face = FontFace(path: path) else {
+            return FileManager.default.fileExists(atPath: path) ? .invalidFontData : .fileNotFound
+        }
+        lock.lock()
+        defer { lock.unlock() }
+        guard faces[face.postScript.lowercased()] == nil else { return .alreadyRegistered }
+        faces[face.postScript.lowercased()] = face
+        return nil
+    }
+
+    public func lookup(_ name: String) -> FontFace? {
+        lock.lock()
+        defer { lock.unlock() }
+        let key = name.lowercased()
+        if let exact = faces[key] { return exact }
+        if let full = faces.values.first(where: { $0.fullName.lowercased() == key }) { return full }
+        let family = faces.values.filter { $0.family.lowercased() == key }
+        if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
+        if let first = family.sorted(by: { $0.postScript < $1.postScript }).first { return first }
+        return nil
+    }
+
+    public func variant(of face: FontFace, bold: Bool) -> FontFace? {
+        lock.lock()
+        defer { lock.unlock() }
+        return faces.values.first {
+            $0.family == face.family && ($0.subfamily.lowercased() == "bold") == bold
+        }
+    }
+
+    public func match(_ name: String) -> FontFace {
+        if let face = lookup(name) { return face }
+        // Use the installed Linux sans-serif fallback for unavailable names.
+        if let fallback = FontFace(path: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") { return fallback }
+        nashiUnimplemented("CTFontCreateWithName(_:_:_:)")
+    }
+}
+

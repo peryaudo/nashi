@@ -1,18 +1,25 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/SystemFont
 
-The Nashi-target judge reports 0/42 PASS and 42 TRAP. Every probe reaches
-`nashiUnimplemented("NSString.size(withAttributes:)")` because UIKit is
-built before CoreText and cannot use its registered-font registry or
-HarfBuzz shaper. Liberation Sans runtime resolution and shaped width
-measurement remain to be implemented after the dependency is resolved.
+The Nashi-target judge reports 30/42 PASS and 12 FAIL. The selected
+Liberation Sans faces are resolved at runtime, and shaping uses the
+shared HarfBuzz backend. These measurements exceed the SystemFont width
+allowance. The height records matched. The values below are points as
+printed by the judge.
 
-The public probes affected are:
+| Probe | Oracle width | Target width |
+|---|---:|---:|
+| caption1_country | 54.714844 | 51.357422 |
+| caption1_digits | 137.490234 | 130.113281 |
+| caption1_kerning | 67.992188 | 62.707031 |
+| caption1_nation | 76.722656 | 72.041016 |
+| caption2_country | 50.735352 | 47.077637 |
+| caption2_digits | 127.515137 | 119.270508 |
+| caption2_kerning | 63.099609 | 57.481445 |
+| caption2_nation | 71.166992 | 66.037598 |
+| footnote_country | 58.588867 | 55.637207 |
+| footnote_kerning | 72.744141 | 67.932617 |
+| headline_accent | 78.109790 | 82.186035 |
+| title1_accent | 119.041016 | 129.212891 |
 
-- `body_accent`, `body_country`, `body_digits`, `body_kerning`, `body_nation`, `body_wide`
-- `callout_accent`, `callout_country`, `callout_digits`, `callout_kerning`, `callout_nation`, `callout_wide`
-- `caption1_accent`, `caption1_country`, `caption1_digits`, `caption1_kerning`, `caption1_nation`, `caption1_wide`
-- `caption2_accent`, `caption2_country`, `caption2_digits`, `caption2_kerning`, `caption2_nation`, `caption2_wide`
-- `footnote_accent`, `footnote_country`, `footnote_digits`, `footnote_kerning`, `footnote_nation`, `footnote_wide`
-- `headline_accent`, `headline_country`, `headline_digits`, `headline_kerning`, `headline_nation`, `headline_wide`
-- `title1_accent`, `title1_country`, `title1_digits`, `title1_kerning`, `title1_nation`, `title1_wide`
+These are replacement-face differences under T1–T5 of the spec memo.
