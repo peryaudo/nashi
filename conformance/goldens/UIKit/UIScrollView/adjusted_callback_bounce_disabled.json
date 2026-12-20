@@ -1,0 +1,72 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_callback_bounce_disabled",
+  "records": [
+    {
+      "key": "beforeSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "beforeCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "disabledSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "disabledAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "disabledOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "disabledCallbacks",
+      "kind": "value",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "disabledLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "disabledLayoutAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "disabledLayoutOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "disabledLayoutCallbacks",
+      "kind": "value",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75aff5f44f1cfc3b54dbbc67ff285661f07283feb2500876a8e3dd2f6dd5d509"
+}
