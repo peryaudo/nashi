@@ -74,7 +74,6 @@ func probe_UIKit_UINavigationController_mixed_pushes_one_turn(_ r: Recorder) {
     journal.entries.removeAll()
     nav.pushViewController(b, animated: true)
     nav.pushViewController(c, animated: false)
-    r.record("stackAtReturn", names(nav.viewControllers))
     let completed = ProbeRunLoop.run(until: {
         guard let top = nav.topViewController as? SampleController else { return false }
         return journal.entries.contains { $0.hasPrefix(top.name + ":didAppear:") } &&

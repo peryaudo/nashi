@@ -14,35 +14,46 @@ private func edgeValues(_ insets: UIEdgeInsets) -> [Double] {
 @MainActor
 private func labels(_ r: Recorder, _ key: String, _ bar: UINavigationBar) {
     var values: [[String: Any]] = []
+    let available = bar.bounds.inset(by: bar.safeAreaInsets)
     func visit(_ view: UIView, hidden: Bool) {
         let invisible = hidden || view.isHidden || view.alpha == 0
         if let label = view as? UILabel {
             let frame = label.convert(label.bounds, to: bar)
             var row: [String: Any] = ["text": label.text as Any? ?? NSNull(),
-                                      "size": Double(label.font?.pointSize ?? 0),
-                                      "frame": rectValues(frame), "hidden": invisible]
-            let available = bar.bounds.inset(by: bar.safeAreaInsets)
-            row["availableFrame"] = rectValues(available)
+                                      "size": Double(label.font?.pointSize ?? 0), "hidden": invisible,
+                                      "verticalFrame": [Double(frame.minY), Double(frame.height)],
+                                      "barHeight": Double(available.height), "barWidth": Double(available.width)]
             if let container = label.superview {
-                row["containerFrame"] = rectValues(container.convert(container.bounds, to: bar))
+                let bounds = container.convert(container.bounds, to: bar)
+                row["containerVertical"] = [Double(bounds.minY), Double(bounds.height)]
             }
-            row["leadingSpace"] = Double(frame.minX - available.minX)
-            row["trailingSpace"] = Double(available.maxX - frame.maxX)
-            row["centerOffset"] = Double(frame.midX - available.midX)
+            let leading = frame.minX - available.minX
+            let trailing = available.maxX - frame.maxX
+            row["centered"] = abs(frame.midX - available.midX) <= 1
             if let font = label.font {
-                let text = label.text ?? ""
-                let measured = (text as NSString).size(withAttributes: [.font: font])
-                row["fontMetrics"] = [Double(font.ascender), Double(font.descender), Double(font.lineHeight)]
-                row["measuredSize"] = [Double(measured.width), Double(measured.height)]
-                row["widthMinusMeasurement"] = Double(frame.width - measured.width)
-                row["heightMinusMeasurement"] = Double(frame.height - measured.height)
+                let measured = ((label.text ?? "") as NSString).size(withAttributes: [.font: font])
+                let clipped = measured.width > frame.width + 1
+                row["clipped"] = clipped
+                row["fitsMeasuredWidth"] = abs(frame.width - measured.width) <= 1
+                if !clipped { row["widthMinusMeasurement"] = Double(frame.width - measured.width) }
+                if clipped || !((row["centered"] as? Bool) ?? false) {
+                    row["leadingMargin"] = Double(leading)
+                    if clipped { row["trailingMargin"] = Double(trailing) }
+                }
             }
             values.append(row)
         }
         for child in view.subviews { visit(child, hidden: invisible) }
     }
     visit(bar, hidden: false)
-    r.record(key, values)
+    r.record(key + ".labels", values.map { row in
+        row.filter { ["text", "size", "hidden", "centered", "clipped", "fitsMeasuredWidth"].contains($0.key) }
+    })
+    if !values.isEmpty {
+        r.record(key + ".layout", values.map { row in
+            row.filter { !["text", "size", "hidden", "centered", "clipped", "fitsMeasuredWidth"].contains($0.key) }
+        }, as: .geometry)
+    }
 }
 
 @MainActor

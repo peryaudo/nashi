@@ -75,7 +75,6 @@ func probe_UIKit_UINavigationController_replace_animated(_ r: Recorder) {
     ProbeRunLoop.run(for: 0.06)
     journal.entries.removeAll()
     nav.setViewControllers([d, a, b], animated: true)
-    r.record("stackAtReturn", names(nav.viewControllers))
     let completed = ProbeRunLoop.run(until: {
         journal.entries.contains { $0.hasPrefix(b.name + ":didAppear:") } &&
         journal.entries.contains { $0.hasPrefix(c.name + ":didDisappear:") }

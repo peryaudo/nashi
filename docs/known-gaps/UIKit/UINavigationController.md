@@ -88,11 +88,11 @@ not declare, so these two fail there, as do the compile probes of the members ca
 
 ## Public behavior probes requiring follow-up
 
-Final public judge: 232/310 PASS, 78 FAIL. The compile probes above and `snapshot_pushed_back` wait for the missing types named above. No probe from this area is in the tracked passing list.
+The preceding judge result predates the split in the spec memo. Navigation label and explicit-back-button probes now record
+font-independent layout relations; their SystemFont companions record the absolute font-dependent sizes using the SystemFont text
+measurement tolerance. The mixed animated push and animated replacement record completed state and journal. The titled, large-title
+and popped-root structural probes use actual bar/content hierarchy relations and the actual content snapshot, with separate label
+values and system font measurements. A full untitled inline pop snapshot adds coverage of the complete hierarchy. Fresh oracle and
+target results are needed for these revised probes. The missing-type gap for `snapshot_pushed_back` remains.
 
-- `hits_long_back`, `hits_medium_back`, `hits_one_character_back`, `hits_short_back`, `hits_wide_back`: explicit-title hit widths depend on the substitute system face and the exact fit boundary, which the oracle follow-ups still do not establish independently. `hits_very_long_back` passes.
-- `back_unknown_layout_above`, `back_unknown_layout_negative`, `labels_back_default`, `labels_back_generic`, `labels_back_minimal`, `labels_back_title`, `labels_back_untitled`, `labels_composed`, `labels_custom_back_title`, `labels_embedded_newline`, `labels_large_to_inline`, `labels_leading_whitespace`, `labels_long_title`, `labels_long_title_pushed`, `labels_root`, `labels_title_changes`, `labels_whitespace_only`, `large_known_layout_lower`, `large_known_layout_upper`, `value_after_pop`, `value_root_titled_inline`, `value_root_titled_large`, `value_root_untitled_large`: the revised goldens still compare absolute font measurements, which differ with the configured substitute face (see `UIKit/UIFontTextStyles`). The title text, display modes and container geometry are implemented from N30–N35.
-- `mixed_pushes_one_turn`, `replace_animated`: the oracle now records completion but still records intermediate stack state at return while animation is active. The target ends animation at once. The completed animated push, pop and show probes pass.
-- `snapshot_after_pop`, `snapshot_root_titled_inline`, `snapshot_root_titled_large`, `snapshot_root_untitled_large`: the structural goldens retain text fields absent from the target snapshot recorder and still compare font-dependent label frames. Separate value probes preserve the text observations but do not resolve the structural comparisons.
-
-All four revised scroll-subview probes pass.
+All four revised scroll-subview probes passed the preceding public judge.

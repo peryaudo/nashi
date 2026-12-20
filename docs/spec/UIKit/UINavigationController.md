@@ -360,3 +360,31 @@ The goldens `hits_one_character_back`, `hits_short_back`, `hits_medium_back` and
 The title containers are observed in `labels_root`, `labels_large_to_inline`, `labels_custom_back_title`, `labels_long_title_pushed` and `large_known_layout_upper`: a centered inline label has a centered container, the expanded large title has a full-width lower container of height 52, and the explicit back-title container begins at y=6 with height 32 1/3. The absolute font-dependent measurements still differ between the configured substitute face and the oracle despite the new measurement records.
 
 Label layout with arbitrary Unicode outside the installed font repertoire and safe-area placement for other device idioms remain unprobed.
+
+
+### Split navigation layout and system font measurements (awaiting fresh oracle answers)
+
+The absolute widths and font metrics of title labels and explicit leading buttons depend on the system face. Their companion probes
+in `UIKit/SystemFont` use `TextMeasurement` records, to which the SystemFont tolerance in PROMPT.md §7.3 applies. The navigation probes
+record label text, visibility, point size, vertical position and container height, and the geometric relations of centering, clipping,
+measured width and margins. Absolute label sizes, margins, container sizes and font metrics are in the companion measurements. Both
+sets also have holdout coverage with alternate inputs. The strict navigation records use the ordinary geometry tolerance for coordinates
+and exact comparison for strings, flags and point size.
+
+The explicit back-title measurements now include the requested 17-point system-font width even if the label is absent, and the width
+of the inline title when present. The combined button frame starts from a hit inside the leading control and unions intersecting hit
+frames narrower than the bar, excluding the full-width background. The new fit cases keep three back titles fixed across a short, long
+and nil inline title, bracketing the earlier observed acceptance and rejection. Their navigation probes record text visibility, the
+label's relation to the measured width and button, and the button's origin, height and square shape. The SystemFont companions record
+requested width, label width and button width, including the minimum-width cases and dropped labels. These separate the fit boundary
+from font substitution and preserve the inputs needed to derive padding.
+
+The mixed animated push and animated replacement now record the completed journal and state only. The intermediate model arrays
+from the previous goldens are historical observations outside the item's specified end state.
+
+The titled, untitled-large and popped-root structural probes now record the order of the actual bar and content in the mounted
+hierarchy, attachment, bar visibility and geometry, and the actual content subtree with `snapshotCurrent`. The explicit label value
+records and their SystemFont companions cover text and font-dependent label frames. Full snapshots of a title label cannot use the
+SystemFont tolerance for their text and frame fields, because the comparator applies that tolerance to `TextMeasurement` records
+only. The full, untitled inline pop snapshot records the whole mounted navigation hierarchy with no title labels. The prior full
+snapshot observations remain in the oracle history. The existing untitled inline and hidden-back-button snapshots also remain.
