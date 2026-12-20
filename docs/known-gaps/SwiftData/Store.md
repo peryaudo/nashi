@@ -104,7 +104,8 @@ The set of probes of this area is closed. These points are open for
 `SwiftData/StoreConcurrentContexts`; the memo gives their inputs under "Not probed".
 
 - After `context_sequential_required_child_parent_fetch` the held parent's array no longer shows the
-  pending child. The target restores pending required inverse additions for save validation and storage.
+  pending child. The target restores pending required inverse additions for save validation and storage,
+  including after further membership edits. An explicitly removed required inverse still fails validation.
   No probe saves from that state, so the oracle's held membership after the save remains open.
 - `context_sequential_required_child_insert_delete` stores the parent name the saving context held,
   overwriting the one another context saved before, whereas `context_sequential_required_child_parent_name`

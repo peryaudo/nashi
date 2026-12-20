@@ -268,16 +268,17 @@ public class ModelContext: Equatable {
         for child in insertedModelsArray where !child.memory.deleted {
             for (key, value) in child.memory.values {
                 guard Swift.type(of: key).valueType is any PersistentModel.Type,
+                      !child.memory.unresolvedRequiredInverses.contains(key),
                       let parent = value as? any PersistentModel,
                       parent.memory.context === self, !parent.memory.deleted,
                       let inverse = inverseProperty(for: key, owner: Swift.type(of: child), target: Swift.type(of: parent)),
-                      parent.memory.implicitMemberships.contains(inverse.keypath),
                       let reference = Swift.type(of: inverse.keypath).valueType as? any ModelReference.Type,
                       reference.multiple,
                       let membership = parent.memory.values[inverse.keypath] else { continue }
                 let members = referencedModels(membership)
                 if !members.contains(where: { $0 === child }) {
                     parent.memory.values[inverse.keypath] = reference.make(members + [child])
+                    parent.memory.changedKeys.insert(inverse.keypath)
                 }
             }
         }
