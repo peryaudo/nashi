@@ -59,6 +59,22 @@ The navigation title uses the target's substitute system font. Its large title w
 
 These are differences reported by the judge, which prints a bounded number of diagnostics per failed case. The material views have the resting frames and order supported by the public observations, while the actual glass drawing is still missing. The first-app long-list upper image visibility rule and the initial scroll indicator sizing with other list heights remain open as described in the [memo](../../spec/SwiftUI/SearchableField.md).
 
+### Where the differing widths belong
+
+The width that most public probes differ in, 74.333333 points on the oracle against 77.666667 on the
+target, is the width of the large navigation title, the text `"Root"` that each probe passes to
+`navigationTitle(_:)`, drawn by the system in its own large-title style (memo line on `unmodified_list`:
+frame (16, 119.666667, 74.333333, 40.666667)). The one probe whose difference is 20.666667 against 20.0,
+`searchable_prompt`, differs in the height of the inline title label of the same text in the bar
+(golden: a `UILabel` 37 by 20.666667, alpha 0 at rest under its 37.333333 by 20.666667 container).
+Both views size themselves to text in the system font, and the probes set no font for that text.
+Under PROMPT.md §7.3 a strict layout probe names a test font, and system-font text is probed under
+`SwiftUI/SystemFont`. This is therefore a probe finding for the probe author, not a target defect of
+this area: the title the probe places should take an explicitly named test font, and whatever must
+stay in the system font (the field's own prompt and placeholder, the bar's title style) should be
+probed under `SwiftUI/SystemFont`, with every golden re-recorded by the oracle. Until that is done,
+these differences are open here, with the oracle and target values given above.
+
 ### UIKit declaration probes outside the target areas
 
 The standalone filters `UIKit/UISearchBar`, `UIKit/UIRefreshControl`, `UIKit/UISearchTextField`, and `UIKit/UITextField` each reported `no such module 'UIKit'` at the probe's import. These areas are outside `TARGET_AREAS.txt` as required by the item. The six affected recorded probes are `UIKit/UISearchBar/Style_raw_values`, `UIKit/UISearchBar/compile_UISearchBar`, `UIKit/UISearchBar/compile_UISearchBar_Style`, `UIKit/UIRefreshControl/compile_UIRefreshControl`, `UIKit/UISearchTextField/compile_UISearchTextField`, and `UIKit/UITextField/compile_UITextField_placeholder`. The module itself builds, and the SwiftUI area builds and runs the UIKit walks. Verification of the six standalone probes against a judge build that includes UIKit is open.

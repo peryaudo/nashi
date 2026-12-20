@@ -21,3 +21,7 @@ recorded in `docs/known-gaps/nashi/Resources.md`.
 Dynamic color operations that depend on the current trait environment,
 and palette variations for accessibility contrast, interface level and a changed
 app tint, remain unobserved. See the UIColor spec memo.
+
+Equality where one or both colors are dynamic (`isEqual(_:)`, `==`, `hash`) has
+no oracle golden yet; the open points E1–E10 are listed under "Equality of
+dynamic colors" in the [UIColor spec memo](../../spec/UIKit/UIColor.md).

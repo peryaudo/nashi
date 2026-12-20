@@ -237,7 +237,8 @@ Compile probes
 
 ## Not probed
 
-- Dynamic color equality, descriptions, copying, alpha replacement and getters using current traits
+- Dynamic color equality is taken up in "Equality of dynamic colors" below (E1–E10).
+- Dynamic color descriptions, copying, alpha replacement and getters using current traits
   remain unobserved. The target traps for comparisons involving distinct UIColor instances where
   either color is dynamic, and for description and debugDescription of dynamic colors. Interface
   level and accessibility contrast may also vary adaptable colors.
@@ -335,6 +336,74 @@ The twelve earlier failures remain listed in `docs/known-gaps/UIKit/UIColor.md`.
   different returned colors and resolution order. Full coverage resides under
   `conformance/holdout/`.
 
+
+## Equality of dynamic colors
+
+Read 2026-12-20, one page at a time:
+
+| Tag | Page |
+|---|---|
+| [Dyn] | https://developer.apple.com/documentation/uikit/uicolor/init(dynamicprovider:) |
+| [C] | https://developer.apple.com/documentation/uikit/uicolor |
+| [Eq] | https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:) |
+| [Op] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/==(_:_:) (declaration only, no text) |
+| [OvO] | https://github.com/swiftlang/swift/blob/swift-5.0-RELEASE/stdlib/public/SDK/ObjectiveC/ObjectiveC.swift (Apple's official OSS, an old release) |
+
+Documented behavior
+- [Dyn] (iOS 13.0) says only that the color's components come from the block for the traits that
+  are active, and that the block makes a new color from the trait collection it receives. It says
+  nothing about comparing such a color, about whether the block runs during a comparison, or about
+  the hash.
+- [C] lists `Equatable` and `Hashable` among the conformances and has no topic on comparison.
+- [Eq]: each class defines what equality means for it; two objects that compare equal must report
+  the same hash. The receiver may be handed nil.
+- [OvO]: the Swift overlay defines `==` on two `NSObject`s as a call of `isEqual(_:)` on the left
+  operand, and `hashValue` as `hash`. [Op] carries the same declaration without text. So `==` and
+  `isEqual(_:)` agree whenever the left operand is the receiver; whether `isEqual(_:)` is symmetric
+  for colors is a property of `UIColor` and stays open (E5).
+
+What the item needs
+- The rule must hold in `UIColor` for every caller: a comparison where one or both colors are dynamic
+  answers a Boolean and ends no process. Nashi's present behavior ends the process for such pairs
+  (see "Not probed"); that is the defect to remove, not a property of the oracle.
+
+Unspecified: confirm with a probe. Each answer is recorded for `isEqual(_:)` in both orders, for `==`
+and `!=`, for `hash` equality, and for whether a `Set` of the pair holds one or two members. Each probe
+also counts the provider calls made by the comparison alone, and records the styles they receive,
+so that a rule that resolves the colors to compare them can be told from one that compares objects.
+- E1. One dynamic color against itself (the same reference): equal or not.
+- E2. Two colors made by `init(dynamicProvider:)` from one closure value stored in a variable:
+  equal, or unequal because they are two objects.
+- E3. Two colors from two distinct closures with identical bodies returning the same fixed colors
+  for light, dark and unspecified: equal or not.
+- E4. Two colors from closures that return different fixed colors in dark only, and in light only:
+  equal or not. Together with E3 this separates "compare resolved values in the current style",
+  "compare in every style" and "compare identity".
+- E5. A dynamic color whose provider returns a fixed color for every style against that fixed
+  color, each order: equal in neither, in one (asymmetric), or in both. Repeat with a provider that
+  returns the fixed color only for light and another color for dark, under the host's standing
+  style, which the probe records but does not change.
+- E6. Two reads of each semantic color (for example `label`, `systemBackground`, `systemBlue`,
+  `tintColor`): the same object or not, and equal or not.
+- E7. Each semantic color against every other one. No rule on the pages generates which pairs are
+  equal (`systemGray` has the same values in both styles by U33, and some backgrounds resolve alike
+  per style), so the matrix of the semantic palette listed for U33 is recorded whole: one Boolean
+  per ordered pair, plus `hash` equality per pair.
+- E8. A semantic color against the fixed color it resolves to in the host style (for example
+  `systemGray` against its resolved light color, `label` against `black` and against its own
+  `resolvedColor(with:)` result), each order.
+- E9. A dynamic color against `resolvedColor(with:)` of itself for light, and two results of
+  resolving one dynamic color twice with the same style, which U34 shows are fixed colors.
+- E10. A dynamic color against nil, a string and its own `cgColor` through `isEqual(_:)`.
+
+If any comparison ends the process on the oracle, the memo records only that it ended, the pair,
+and the probes on either side of it (R66).
+
+Not probed
+- Every point E1–E10; no golden on this branch records them. The probes go under `UIKit/UIColor`.
+  Until they are recorded, Nashi's rule is a candidate: its unit tests must at least cover the
+  cases E1–E10 above for not trapping, for `==` agreeing with `isEqual(_:)`, and for equal pairs
+  having equal hashes, which [Eq] and [OvO] require whatever the oracle answers.
 
 ## Probe coverage
 
