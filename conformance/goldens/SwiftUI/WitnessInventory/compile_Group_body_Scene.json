@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/compile_Group_body_Scene",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df8d8ad586f6d764803448b6ae46f34ff29b315ac29eb9c19e32e735d0974717"
+}
