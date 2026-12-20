@@ -1,0 +1,485 @@
+{
+  "probe": "SwiftUI/ViewCore/child_dictionary_set_custom_equality",
+  "records": [
+    {
+      "key": "initCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "dictionary": 1,
+        "root": 1,
+        "set": 1
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "dictionaryIgnored": 5,
+        "parentIgnored": 5,
+        "parentIncluded": 3,
+        "root": 0,
+        "set": 3,
+        "setIgnored": 5
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "dictionary:1:3:5,2:17:19": [0.0, 62.0, 402.0, 385.0],
+        "set:3:5,17:19": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialLateCounts",
+      "kind": "value",
+      "value": {
+        "dictionary": 1,
+        "root": 1,
+        "set": 1
+      }
+    },
+    {
+      "key": "immediate0",
+      "kind": "value",
+      "value": {
+        "dictionary": 1,
+        "root": 1,
+        "set": 1
+      }
+    },
+    {
+      "key": "layout0",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 2,
+        "set": 2
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 2,
+        "set": 2
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "dictionaryIgnored": 5,
+        "parentIgnored": 5,
+        "parentIncluded": 3,
+        "root": 1,
+        "set": 3,
+        "setIgnored": 5
+      }
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "dictionary:1:3:5,2:17:19": [0.0, 62.0, 402.0, 385.0],
+        "set:3:5,17:19": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0LateCounts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 2,
+        "set": 2
+      }
+    },
+    {
+      "key": "immediate1",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 2,
+        "set": 2
+      }
+    },
+    {
+      "key": "layout1",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 3,
+        "set": 2
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 3,
+        "set": 2
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "dictionaryIgnored": 5,
+        "parentIgnored": 5,
+        "parentIncluded": 3,
+        "root": 2,
+        "set": 3,
+        "setIgnored": 5
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "dictionary:1:3:5,2:17:19": [0.0, 62.0, 402.0, 385.0],
+        "set:3:5,17:19": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1LateCounts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 3,
+        "set": 2
+      }
+    },
+    {
+      "key": "immediate2",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 3,
+        "set": 2
+      }
+    },
+    {
+      "key": "layout2",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 4,
+        "set": 2
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 4,
+        "set": 2
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "dictionaryIgnored": 5,
+        "parentIgnored": 11,
+        "parentIncluded": 3,
+        "root": 2,
+        "set": 3,
+        "setIgnored": 5
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "dictionary:1:3:5,2:17:19": [0.0, 62.0, 402.0, 385.0],
+        "set:3:5,17:19": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step2Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step2LateCounts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 4,
+        "set": 2
+      }
+    },
+    {
+      "key": "immediate3",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 4,
+        "set": 2
+      }
+    },
+    {
+      "key": "layout3",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 5,
+        "set": 2
+      }
+    },
+    {
+      "key": "step3Counts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 5,
+        "set": 2
+      }
+    },
+    {
+      "key": "step3Values",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "dictionaryIgnored": 5,
+        "parentIgnored": 13,
+        "parentIncluded": 3,
+        "root": 2,
+        "set": 3,
+        "setIgnored": 5
+      }
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "dictionary:1:3:5,2:17:19": [0.0, 62.0, 402.0, 385.0],
+        "set:3:5,17:19": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step3Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step3LateCounts",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 5,
+        "set": 2
+      }
+    },
+    {
+      "key": "immediate4",
+      "kind": "value",
+      "value": {
+        "dictionary": 2,
+        "root": 5,
+        "set": 2
+      }
+    },
+    {
+      "key": "layout4",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "root": 6,
+        "set": 3
+      }
+    },
+    {
+      "key": "step4Counts",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "root": 6,
+        "set": 3
+      }
+    },
+    {
+      "key": "step4Values",
+      "kind": "value",
+      "value": {
+        "dictionary": 7,
+        "dictionaryIgnored": 13,
+        "parentIgnored": 13,
+        "parentIncluded": 7,
+        "root": 2,
+        "set": 7,
+        "setIgnored": 13
+      }
+    },
+    {
+      "key": "step4Frames",
+      "kind": "geometry",
+      "value": {
+        "dictionary:1:7:13,2:17:19": [0.0, 62.0, 402.0, 385.0],
+        "set:7:13,17:19": [0.0, 455.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step4Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step4LateCounts",
+      "kind": "value",
+      "value": {
+        "dictionary": 3,
+        "root": 6,
+        "set": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "255d155a26f4d57f317de25324c91eee760e626cf83c5ad712897a4974e558d7"
+}
