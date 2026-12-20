@@ -187,6 +187,14 @@ can inherit from `NSObject` with only `import UserNotifications`. A target type-
 that unmodified file in the app's Swift 5 language mode, alongside the app's
 `DeepLink` and `DeepLinksHandler` declarations, completed without diagnostics.
 
+The unmodified `Interactors/UserPermissionsInteractor.swift` also type-checked without
+diagnostics using the Nashi target compiler in Swift 5 language mode. Its supporting context
+contained the app's `AppState.permissions`, `Permissions` and `permissionKeyPath(for:)`
+declarations, plus the `Store` alias and writable key-path subscript from `Utilities/Store.swift`,
+with unrelated routing, system and SwiftUI declarations omitted. This checks the app's own
+`SystemNotificationsCenter` and `SystemNotificationsSettings` conformances, including the ordinary
+async throwing authorization requirement and the settings result returned as an existential.
+
 ## Compile observation limits
 
 The ordinary oracle probe builder (`oracle/OracleHost/run.py`, `swiftc`) specifies
