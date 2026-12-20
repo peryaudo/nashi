@@ -12,25 +12,30 @@ open class UINavigationBar: UIView {
     internal weak var owner: UINavigationController?
     private var stack: [UINavigationItem] = []
     private let content = NavigationBarContent(frame: .zero)
+    private let foreground = UIView(frame: .zero)
     private let backButton = NavigationBackButton(frame: .zero)
     private var labels: [UILabel] = []
     public override init(frame: CGRect) {
         super.init(frame: frame)
         addSubview(content)
         content.addSubview(backButton)
+        content.addSubview(foreground)
+        foreground.isUserInteractionEnabled = false
         backButton.bar = self
         backButton.isHidden = true
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UINavigationBar.init(coder:)") }
     open override func layoutSubviews() {
         content.frame = bounds
+        foreground.frame = CGRect(x: 0, y: 0, width: bounds.width, height: min(bounds.height, 54))
         backButton.frame = CGRect(x: 16, y: 0, width: 44, height: 44)
         backButton.isHidden = !showsBackButton
         for label in labels { label.removeFromSuperview() }
         labels.removeAll()
-        guard let title = topItem?.title, !title.isEmpty else { return }
-        if usesLargeTitle { addTitle(title, size: 34, large: true) }
-        addTitle(title, size: 17, large: false)
+        guard let item = topItem else { return }
+        let title = item.title ?? ""
+        if usesLargeTitle { addTitle(title.isEmpty ? " " : title, size: 34, large: true) }
+        if !title.isEmpty { addTitle(title, size: 17, large: false) }
     }
     private var showsBackButton: Bool { backItem != nil && topItem?.hidesBackButton == false }
     private func addTitle(_ title: String, size: CGFloat, large: Bool) {
@@ -47,7 +52,7 @@ open class UINavigationBar: UIView {
         label.font = font
         label.isHidden = !large && usesLargeTitle
         label.isUserInteractionEnabled = false
-        content.addSubview(label)
+        content.insertSubview(label, belowSubview: foreground)
         labels.append(label)
     }
     open func pushItem(_ item: UINavigationItem, animated: Bool) {
@@ -92,6 +97,7 @@ open class UINavigationBar: UIView {
             case .always: large = true
             case .never: large = false
             case .inline: large = index > 0
+            default: break
             }
         }
         return large
@@ -126,11 +132,13 @@ open class UINavigationBar: UIView {
         set { nashiUnimplemented("UINavigationBar.shadowImage") }
     }
 
-    public enum NSToolbarSection: Int, Hashable, Sendable {
-        case none
-        case sidebar
-        case supplementary
-        case content
+    @frozen public struct NSToolbarSection: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let none = Self(rawValue: 0)!
+        public static let sidebar = Self(rawValue: 1)!
+        public static let supplementary = Self(rawValue: 2)!
+        public static let content = Self(rawValue: 3)!
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 }
 

@@ -66,8 +66,7 @@ members declared. `init(frame:)` and `init(coder:)` trap, so an app cannot make 
 
 ## Structural snapshots
 
-The target's ProbeKit records no text and no accessibility of a node, and the target has no `UIImageView`. A snapshot that holds a label or
-the image of a back button can therefore differ in those fields; the memo's N30 to N35 compare titles and button as values.
+The target's ProbeKit records no text and no accessibility of a node. `snapshot_after_pop`, `snapshot_root_titled_inline`, `snapshot_root_titled_large` and `snapshot_root_untitled_large` include label text fields. The public `snapshot_pushed_back` waits for `UIImageView`, which the target does not declare. The memo's N30 to N35 compare titles and button as values.
 
 ## Entries without a compile probe
 

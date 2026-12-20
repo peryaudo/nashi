@@ -17,6 +17,7 @@ open class UINavigationController: UIViewController {
     private let bar = UINavigationBar(frame: .zero)
     private weak var displayed: UIViewController?
     private var preparing = false
+    internal private(set) var managingTopAppearance = false
     private var removedDisplayed: UIViewController?
 
     public init(rootViewController: UIViewController) {
@@ -62,7 +63,10 @@ open class UINavigationController: UIViewController {
                 child.removeFromParent()
             }
         }
-        for child in stack where child.parent !== self { addChild(child) }
+        for child in stack where child.parent !== self {
+            addChild(child)
+            if appeared && child !== stack.last { child.didMove(toParent: self) }
+        }
         reorderNavigationChildren(stack)
         bar.updateItems(stack.map(\.navigationItem))
         if viewIfLoaded?.window != nil {
@@ -104,18 +108,35 @@ open class UINavigationController: UIViewController {
         defer { preparing = false }
         if removedDisplayed === topViewController { removedDisplayed = nil }
         while displayed !== topViewController {
-            displayed?.viewIfLoaded?.removeFromSuperview()
-            if let removedDisplayed {
-                self.removedDisplayed = nil
-                removedDisplayed.didMove(toParent: nil)
+            let previous = displayed
+            let next = topViewController
+            let returning = next?.isViewLoaded == true
+            let content = next?.view
+            guard next === topViewController else { continue }
+            let removing = previous != nil && previous === removedDisplayed
+            let transition = appeared && viewIfLoaded?.window != nil
+            managingTopAppearance = transition
+            displayed = next
+            if transition {
+                previous?.navigationWillDisappear(from: self, removing: removing)
+                next?.navigationWillAppear()
             }
-            displayed = topViewController
-            if let child = displayed {
-                let content = child.view!
-                guard child === topViewController else { continue }
+            if let content {
                 content.frame = view.bounds
                 view.insertSubview(content, belowSubview: bar)
             }
+            previous?.viewIfLoaded?.removeFromSuperview()
+            if removing { removedDisplayed = nil }
+            layoutNavigation()
+            if transition {
+                if removing || returning { next?.navigationIsAppearing() }
+                previous?.navigationDidDisappear(removing: removing)
+                if !removing && !returning { next?.navigationIsAppearing() }
+                next?.navigationDidAppear()
+            } else if removing {
+                previous?.didMove(toParent: nil)
+            }
+            managingTopAppearance = false
         }
         layoutNavigation()
     }
@@ -124,10 +145,11 @@ open class UINavigationController: UIViewController {
         let height: CGFloat = root.window == nil ? 44 : 54
         let top = max(root.safeAreaInsets.top, 10)
         bar.frame = CGRect(x: 0, y: top, width: root.bounds.width, height: height + (bar.usesLargeTitle ? 52 : 0))
-        displayed?.viewIfLoaded?.frame = root.bounds
+        if let content = displayed?.viewIfLoaded, content.frame != root.bounds { content.frame = root.bounds }
         bar.setNeedsLayout()
         displayed?.viewIfLoaded?.refreshSafeArea()
     }
+    internal func containsDisplayedController(_ controller: UIViewController) -> Bool { displayed === controller }
     internal var navigationContentInset: CGFloat {
         guard viewIfLoaded?.window != nil else { return 0 }
         return bar.frame.maxY
@@ -164,10 +186,12 @@ open class UINavigationController: UIViewController {
     }
     open var barHideOnTapGestureRecognizer: UITapGestureRecognizer { nashiUnimplemented("UINavigationController.barHideOnTapGestureRecognizer") }
 
-    public enum Operation: Int, Hashable, Sendable {
-        case none
-        case push
-        case pop
+    @frozen public struct Operation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let none = Self(rawValue: 0)!
+        public static let push = Self(rawValue: 1)!
+        public static let pop = Self(rawValue: 2)!
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 }
 

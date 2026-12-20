@@ -307,7 +307,7 @@ All receivers were in a visible window with a navigation controller containing o
 
 ## Oracle observations used
 
-- N1: the six `*_raw_values` goldens record consecutive raw values beginning at zero in declaration order, except search placement: automatic 0, integrated (and inline) 1, stacked 2, integratedCentered 3, integratedButton 4.
+- N1: the six `*_raw_values` goldens record consecutive raw values beginning at zero in declaration order, except search placement: automatic 0, integrated (and inline) 1, stacked 2, integratedCentered 3, integratedButton 4. The initializers preserve both neighboring unknown raw values; the target uses the same open-raw-value representation as UIModalPresentationStyle.
 - N2, N3: `item_defaults`, `bar_defaults`, `item_mode_roundtrip`, and `item_hide_flags` show the default automatic large-title mode, default back display mode, nil back title, visible back button flag, and empty non-nil standalone bar items.
 - N4–N6: `title_after_item`, `title_before_item`, `ancestor_navigation` show independent item identity and propagation of controller title assignments, including nil; navigation ancestry is nil for the navigation controller itself.
 - N7–N9: `root_initialization`, `empty_initialization`, `push_before_show` show that a root or pushed controller is contained before its view loads. Only the top loads when shown.
@@ -315,8 +315,11 @@ All receivers were in a visible window with a navigation controller containing o
 - N19: `visible_presented_navigation` records the top of a presented navigation controller as visible.
 - N23: `bar_pop_last` and `bar_replace_items` show that a standalone bar can pop its last item and nil assignment becomes an empty array.
 - N24–N26: `geometry_inline`, `geometry_large_always`, `geometry_large_automatic`, `geometry_large_inline`, `geometry_never_to_inline`, `geometry_never_to_automatic` show 54-point inline and 106-point expanded bars. Inline mode is small at the root and large with a previous item. Content fills the root and its safe-area top is the bar's bottom. The offscreen fallback in `geometry_offscreen` is 44 points at y=10, without a content safe-area adjustment. `geometry_child_100` gives y=10 for a visible child with no top safe inset.
-- N30–N35: `labels_back_default`, `labels_back_generic`, `labels_back_minimal`, `labels_large_to_inline`, `labels_empty`, `labels_nil`, `hits_back` show no back-title label, 17-point inline title and 34-point large title with hidden inline title, no labels for nil or empty text, and a 44-by-44 back hit region at x=16. This contradicts the documentation's suggestion that the default mode displays back text. The oracle font widths are not established by the available system font substitute.
+- N30–N35: `labels_back_default`, `labels_back_generic`, `labels_back_minimal`, `labels_large_to_inline`, `labels_empty`, `labels_nil`, `hits_back` show no back-title label, 17-point inline title and 34-point large title with hidden inline title, no inline labels for nil or empty text (`snapshot_root_untitled_large` records a single space in the large label), and a 44-by-44 back hit region at x=16. This contradicts the documentation's suggestion that the default mode displays back text. The oracle font widths are not established by the available system font substitute.
 
 ### Not probed
 
-Label layout with arbitrary Unicode text outside the installed font repertoire and safe-area placement for other device idioms are not established by these probes.
+Behavior when an unknown LargeTitleDisplayMode raw value is assigned to an item, label layout with arbitrary Unicode text outside the installed font repertoire and safe-area placement for other device idioms are not established by these probes.
+
+- N10–N14: `push_shown`, `pop_shown`, `push_pop_one_turn`, `two_pushes_one_turn` observe a committed stack before attachment and appearance callbacks, with nonanimated attachment occurring on the next layout turn. The animated probes `push_animated`, `pop_animated`, `show_controller` and `replace_animated` still observe unfinished transitions at their final recorded point, unlike the item's end-at-once scope.
+- N28: `scroll_root_200_inline`, `scroll_root_200_large`, `scroll_root_1400_inline`, and `scroll_root_1400_large` confirm that the content scroll view adjusts vertically even when its content is shorter than the viewport.

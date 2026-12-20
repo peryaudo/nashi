@@ -90,31 +90,39 @@ open class UINavigationItem: NSObject, @preconcurrency NSCoding {
         set { nashiUnimplemented("UINavigationItem.searchBarPlacementAllowsToolbarIntegration") }
     }
 
-    public enum LargeTitleDisplayMode: Int, Hashable, Sendable {
-        case automatic
-        case always
-        case never
-        case inline
+    @frozen public struct LargeTitleDisplayMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let automatic = Self(rawValue: 0)!
+        public static let always = Self(rawValue: 1)!
+        public static let never = Self(rawValue: 2)!
+        public static let inline = Self(rawValue: 3)!
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 
-    public enum BackButtonDisplayMode: Int, Hashable, Sendable {
-        case `default`
-        case generic
-        case minimal
+    @frozen public struct BackButtonDisplayMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let `default` = Self(rawValue: 0)!
+        public static let generic = Self(rawValue: 1)!
+        public static let minimal = Self(rawValue: 2)!
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 
-    public enum ItemStyle: Int, Hashable, Sendable {
-        case navigator
-        case browser
-        case editor
+    @frozen public struct ItemStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let navigator = Self(rawValue: 0)!
+        public static let browser = Self(rawValue: 1)!
+        public static let editor = Self(rawValue: 2)!
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 
-    public enum SearchBarPlacement: Int, Hashable, Sendable {
-        case automatic
-        case integrated = 1
-        case stacked = 2
-        case integratedCentered = 3
-        case integratedButton = 4
+    @frozen public struct SearchBarPlacement: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public static let automatic = Self(rawValue: 0)!
+        public static let integrated = Self(rawValue: 1)!
+        public static let stacked = Self(rawValue: 2)!
+        public static let integratedCentered = Self(rawValue: 3)!
+        public static let integratedButton = Self(rawValue: 4)!
         public static var inline: UINavigationItem.SearchBarPlacement { .integrated }
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
     }
 }

@@ -104,8 +104,11 @@ open class UIScrollView: UIView {
     }
     internal var safeAreaContentInset: UIEdgeInsets {
         let safe = safeAreaInsets
+        let controller = enclosingController
+        let isNavigationContent = controller?.navigationController != nil &&
+            (controller?.viewIfLoaded === self || superview === controller?.viewIfLoaded)
         let vertical = contentInsetAdjustmentBehavior == .always ||
-            (contentInsetAdjustmentBehavior != .never && (contentSize.height > bounds.height || alwaysBounceVertical))
+            (contentInsetAdjustmentBehavior != .never && (contentSize.height > bounds.height || alwaysBounceVertical || isNavigationContent))
         let horizontal = contentInsetAdjustmentBehavior == .always ||
             (contentInsetAdjustmentBehavior != .never && (contentSize.width > bounds.width || alwaysBounceHorizontal))
         return UIEdgeInsets(top: vertical ? safe.top : 0,

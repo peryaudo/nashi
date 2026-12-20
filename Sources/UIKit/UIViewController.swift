@@ -28,6 +28,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     internal private(set) var appeared = false
     private var hasCompletedAppearance = false
     private var awaitingMove = false
+    private weak var navigationDuringRemoval: UINavigationController?
     private var awaitingRemoval = false
     private var pendingAttachmentAppearance: (moving: Bool, laidOut: Bool, forwarded: Bool)?
     private var attachmentAppearanceRoot = false
@@ -457,6 +458,26 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         childController.awaitingMove = true
         childController.willMove(toParent: self)
     }
+    internal func navigationWillDisappear(from navigation: UINavigationController, removing: Bool) {
+        navigationDuringRemoval = removing ? navigation : nil
+        movingOut = removing
+        forwardWillDisappear(false)
+        movingOut = false
+        navigationDuringRemoval = nil
+    }
+    internal func navigationDidDisappear(removing: Bool) {
+        movingOut = removing
+        viewDidDisappear(false)
+        movingOut = false
+        for child in appearanceChildren { child.forwardDidDisappear(false) }
+        if removing { didMove(toParent: nil) }
+    }
+    internal func navigationWillAppear() {
+        pendingAttachmentAppearance = (awaitingMove, false, true)
+        forwardWillAppear(false)
+    }
+    internal func navigationIsAppearing() { forwardIsAppearing(false) }
+    internal func navigationDidAppear() { forwardDidAppear(false) }
     internal func reorderNavigationChildren(_ controllers: [UIViewController]) {
         contained = controllers
     }
@@ -655,6 +676,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         guard let parent = parent ?? destination.enclosingController,
               parent.appeared || parent.appearanceStarting,
               let parentView = parent.viewIfLoaded, destination.isDescendant(of: parentView) else { return }
+        if (parent as? UINavigationController)?.managingTopAppearance == true { return }
         // A10: disabling automatic appearance forwarding leaves layout work intact.
         guard parent.shouldAutomaticallyForwardAppearanceMethods else {
             if parent.appeared { parent.scheduleContainerLayout() }
@@ -709,6 +731,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     }
     internal func childViewWillDetach(throughAncestor: Bool = false) {
         guard let host = viewIfLoaded?.superview?.enclosingController else { return }
+        if (host as? UINavigationController)?.managingTopAppearance == true { return }
         if appearance?.appearing == false {
             host.scheduleContainerLayout()
             return
@@ -786,7 +809,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var presentingViewController: UIViewController? { presenter ?? container?.presentingViewController }
     open var presentedViewController: UIViewController? { presented ?? container?.presentedViewController }
     open var parent: UIViewController? { container }
-    open var navigationController: UINavigationController? { (parent as? UINavigationController) ?? parent?.navigationController }
+    open var navigationController: UINavigationController? { navigationDuringRemoval ?? (parent as? UINavigationController) ?? parent?.navigationController }
     open var navigationItem: UINavigationItem {
         if let storedNavigationItem { return storedNavigationItem }
         let item = UINavigationItem(title: title ?? "")
