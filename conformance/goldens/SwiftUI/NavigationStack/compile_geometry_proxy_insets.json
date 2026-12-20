@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationStack/compile_geometry_proxy_insets",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31dacd900d82bcf3a5019525ab5b5be7e672c802478727c69bd100fe78d4a594"
+}
