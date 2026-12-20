@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/key_input_zwj_empty_insert",
+  "records": [
+    {
+      "key": "afterEmpty",
+      "kind": "value",
+      "value": "q👩‍💻"
+    },
+    {
+      "key": "afterDelete",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "hasText",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3bf261bf3b417719aea8049df95b8459be385dfdff97871bb886c34a4d912ed"
+}

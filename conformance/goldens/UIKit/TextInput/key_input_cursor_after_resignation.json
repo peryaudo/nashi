@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/key_input_cursor_after_resignation",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "abX"
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83cb72be44c1b711c1507240c380f762b5a15eb17d8f54e1ba175533bcefb676"
+}

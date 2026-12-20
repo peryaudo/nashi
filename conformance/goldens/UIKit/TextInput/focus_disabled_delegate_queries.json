@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/focus_disabled_delegate_queries",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eligibilityEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "acquisition",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acquisitionEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8514aae65b3bf473d6e9ff848f9796c9f4cc02f1ed6166c5cdf6f00b71a49c09"
+}

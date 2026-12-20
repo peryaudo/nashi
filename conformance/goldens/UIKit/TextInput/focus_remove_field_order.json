@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_remove_field_order",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["resign", "willing", "detach"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10a8b5c320c2cdda1f6f3fce0472f6b5d81c253cd3eb218351eb97097e49ffa7"
+}

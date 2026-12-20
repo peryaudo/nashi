@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_repeated_field_delegate_refusal",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e86b3b4c9b60162173d9a72faab80a4227b9456f5d119ad403446b8cec6393e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_independent_mixed_windows",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterOther",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "afterKey",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fb2f400d67facc625b0f6eb22403e2542162c0a466d34459e907c6c584f1131"
+}

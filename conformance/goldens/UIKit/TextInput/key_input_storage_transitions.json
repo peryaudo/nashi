@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TextInput/key_input_storage_transitions",
+  "records": [
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "has0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "has1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text2",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "has2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text3",
+      "kind": "value",
+      "value": " "
+    },
+    {
+      "key": "has3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text4",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "has4",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed8c8b8a1f982d009c87a26c2245317fe3e1b5b9cf2f2a7d3f0dda14f81ab887"
+}

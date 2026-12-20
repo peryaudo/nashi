@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/amber_meadow_route",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["resign", "willing", "detach"]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reattached",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce45f1a3e2f0be13532058250c3e4a1c51dd0498ac84846f32bc05766ed97757"
+}

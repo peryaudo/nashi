@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/focus_zero_alpha",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "103e9ee080050e4a5b339d5680a76e3b32513e39a477b22261b0917f2ada9ea0"
+}

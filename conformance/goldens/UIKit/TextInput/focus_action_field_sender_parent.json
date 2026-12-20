@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_action_field_sender_parent",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d634ccbc6318d998673dcac129b2bc4337945669083ac6e11d3d358ed074e33a"
+}

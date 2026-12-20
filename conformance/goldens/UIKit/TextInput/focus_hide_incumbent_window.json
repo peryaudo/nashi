@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_hide_incumbent_window",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d2281ee303d64eda6034f9e062e8ab2aa9ee0c83b334e58f4af1f9795a5cb6d"
+}

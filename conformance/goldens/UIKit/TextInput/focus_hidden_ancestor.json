@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/focus_hidden_ancestor",
+  "records": [
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80fda2b417225a02362758cc11c7a26bb128295725eafa9b5463508d501df1bf"
+}

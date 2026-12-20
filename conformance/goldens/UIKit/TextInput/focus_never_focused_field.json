@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/focus_never_focused_field",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6eb84115b54b5135c67bd811d9ed92c14e7a70214349161ac8e6334e78d6bd81"
+}

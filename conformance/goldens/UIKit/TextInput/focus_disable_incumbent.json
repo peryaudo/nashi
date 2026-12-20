@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_disable_incumbent",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["willing", "resign", "willing"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4e7f3c34b833edb2a7ccb46c5d54ff9436f0dc5eeaec07435446b41ca1ab09e"
+}

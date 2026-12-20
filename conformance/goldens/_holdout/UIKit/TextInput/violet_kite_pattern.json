@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/violet_kite_pattern",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [97, 8232, 98]
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": [97, 8232, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79f02615bd89e8dc817326b59b591351d7885de639555ea02b10c642c13237e5"
+}

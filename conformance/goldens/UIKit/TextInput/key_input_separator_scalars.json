@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/TextInput/key_input_separator_scalars",
+  "records": [
+    {
+      "key": "assigned0",
+      "kind": "value",
+      "value": [76, 32, 82]
+    },
+    {
+      "key": "inserted0",
+      "kind": "value",
+      "value": [76, 32, 82]
+    },
+    {
+      "key": "assigned1",
+      "kind": "value",
+      "value": [76, 8232, 82]
+    },
+    {
+      "key": "inserted1",
+      "kind": "value",
+      "value": [76, 8232, 82]
+    },
+    {
+      "key": "assigned2",
+      "kind": "value",
+      "value": [76, 8233, 82]
+    },
+    {
+      "key": "inserted2",
+      "kind": "value",
+      "value": [76, 8233, 82]
+    },
+    {
+      "key": "assigned3",
+      "kind": "value",
+      "value": [76, 133, 82]
+    },
+    {
+      "key": "inserted3",
+      "kind": "value",
+      "value": [76, 133, 82]
+    },
+    {
+      "key": "assigned4",
+      "kind": "value",
+      "value": [76, 11, 82]
+    },
+    {
+      "key": "inserted4",
+      "kind": "value",
+      "value": [76, 11, 82]
+    },
+    {
+      "key": "assigned5",
+      "kind": "value",
+      "value": [76, 12, 82]
+    },
+    {
+      "key": "inserted5",
+      "kind": "value",
+      "value": [76, 12, 82]
+    },
+    {
+      "key": "assigned6",
+      "kind": "value",
+      "value": [76, 9, 82]
+    },
+    {
+      "key": "inserted6",
+      "kind": "value",
+      "value": [76, 9, 82]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8809bec707aad4ddcc7f90be5548f78d885a811a28cb6957ea5ede4167391caa"
+}

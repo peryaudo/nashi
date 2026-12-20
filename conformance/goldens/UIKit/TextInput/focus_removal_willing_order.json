@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/focus_removal_willing_order",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["resign", "willing", "detach"]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterReattach",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reattachEvents",
+      "kind": "value",
+      "value": ["resign", "willing", "detach", "attach"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23db1d1eb797babcb18a9a7fe0f7d35f05cf7cbc24a8f509750a7b89e3b59366"
+}

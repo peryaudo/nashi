@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_detached_delegate_queries",
+  "records": [
+    {
+      "key": "allowed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allowedEvents",
+      "kind": "value",
+      "value": ["begin"]
+    },
+    {
+      "key": "refused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refusedEvents",
+      "kind": "value",
+      "value": ["begin"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34060c0ec96b99464b0857262348a2c0f2b985463638a07e42ec0564738791b7"
+}

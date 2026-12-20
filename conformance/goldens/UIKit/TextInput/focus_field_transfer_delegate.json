@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TextInput/focus_field_transfer_delegate",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blocked",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "blockedEvents",
+      "kind": "value",
+      "value": ["end"]
+    },
+    {
+      "key": "blockedFocus",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "transfer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transferEvents",
+      "kind": "value",
+      "value": ["end"]
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backEvents",
+      "kind": "value",
+      "value": ["begin"]
+    },
+    {
+      "key": "final",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31d368377cb7a7f184a19670a0029eb96b7a79140fdefbb5ffbd6845eaf5f701"
+}

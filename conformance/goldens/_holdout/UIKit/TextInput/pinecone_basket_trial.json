@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/pinecone_basket_trial",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["begin"]
+    },
+    {
+      "key": "eligibleAgain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "againEvents",
+      "kind": "value",
+      "value": ["begin"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d41ffae3194ddd95f9278654617121eb4747e6a26875baee773b137caf9590ad"
+}

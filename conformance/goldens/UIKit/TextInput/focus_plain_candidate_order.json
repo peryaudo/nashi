@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_plain_candidate_order",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transfer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["eligible", "resign"]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da5082a8a5a7491cdca8a346814ba92887330af0fa31961af5d09aac66a6164f"
+}

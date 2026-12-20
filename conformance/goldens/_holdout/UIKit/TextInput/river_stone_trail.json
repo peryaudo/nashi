@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/river_stone_trail",
+  "records": [
+    {
+      "key": "afterDelete",
+      "kind": "value",
+      "value": "yz"
+    },
+    {
+      "key": "afterInsert",
+      "kind": "value",
+      "value": "mnyz"
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1e655468925b5b7d93ab11ae8371079242eb1c3f842b879d41770429ee711f7"
+}

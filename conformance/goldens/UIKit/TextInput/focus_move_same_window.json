@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_move_same_window",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83588cff3ef2f4a70dd4530dc8c90c569d744ef8e10823c30838c7c110878567"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/key_input_unfocused_cursor",
+  "records": [
+    {
+      "key": "afterDelete",
+      "kind": "value",
+      "value": "ab"
+    },
+    {
+      "key": "afterFirst",
+      "kind": "value",
+      "value": "cab"
+    },
+    {
+      "key": "afterSecond",
+      "kind": "value",
+      "value": "cdab"
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3f5721e77cbef6bc9414f94b16dc708a5b21c2283613380c0e7fbdc2452997e"
+}

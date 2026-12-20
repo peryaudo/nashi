@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TextInput/focus_plain_kinds",
+  "records": [
+    {
+      "key": "defaults0",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "calls0",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "defaults1",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "calls1",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "defaults2",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "calls2",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "defaults3",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "calls3",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f334aa335de2b4bb8d2f82a255e5fc14e1d1b00583087f3615125172ba7162fa"
+}

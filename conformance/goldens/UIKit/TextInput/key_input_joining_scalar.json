@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/key_input_joining_scalar",
+  "records": [
+    {
+      "key": "joined",
+      "kind": "value",
+      "value": [101, 769]
+    },
+    {
+      "key": "afterDelete",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "hasText",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fe54c6e6c7730861b3a688c627545c6557d002e31276f6cedb6813dd224da38"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TextInput/focus_detached_field_acquisition",
+  "records": [
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "595464d173773c9afc8ec371f82ed714cb964d74aa7b5681510ea29fd680d298"
+}

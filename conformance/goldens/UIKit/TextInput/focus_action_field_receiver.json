@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TextInput/focus_action_field_receiver",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73db66c0084d89d789a2302271704ad52435dfdbf6e813b04ab7af40256f5f05"
+}

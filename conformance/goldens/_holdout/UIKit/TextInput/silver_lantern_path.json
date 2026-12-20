@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/silver_lantern_path",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24a631a201399b59da9f89109bbfafd21f4a982c1337ea9d0db65757b30071ad"
+}
