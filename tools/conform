@@ -419,8 +419,9 @@ def print_report(report, mode, verbose, holdout_report=None):
         if entry["set"] != judge.PUBLIC or entry["id"] in report.pending_moves or (entry["result"] == judge.PASS and not verbose):
             continue
         print("%s %s" % (entry["result"], entry["id"]))
-        for line in entry["details"][:None if verbose else 5]:
-            print("    " + line)
+        for detail in entry["details"][:None if verbose else 5]:
+            for line in detail.splitlines():
+                print("    " + one_line(line.expandtabs()))
     for area in sorted(report.areas):
         print("%s: %s" % (area, "; ".join("%s %s" % (kind, summary(counts)) for kind, counts in report.areas[area].items())))
     if getattr(report, "target_areas", ()):
@@ -428,8 +429,9 @@ def print_report(report, mode, verbose, holdout_report=None):
     for violation in report.ratchet:
         if violation["set"] == judge.PUBLIC and violation["id"] not in report.pending_moves:
             print("RATCHET %s is listed in PASSING.txt and is now %s" % (violation["id"], violation["result"]))
-            for line in violation["details"][:5]:
-                print("    " + line)
+            for detail in violation["details"][:5]:
+                for line in detail.splitlines():
+                    print("    " + one_line(line.expandtabs()))
     for area in sorted({judge.area_of(v["id"]) for v in report.ratchet if v["set"] == judge.HOLDOUT}):
         suffix = f"; report: {holdout_report}" if holdout_report else ""
         print(f"RATCHET a holdout probe of {area} that passed no longer passes{suffix}")

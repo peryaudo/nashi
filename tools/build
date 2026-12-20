@@ -31,6 +31,8 @@ Every compiler gets every CPU (or --cpus), and every command runs under the memo
 harness/limited. The answer of --json is {"build_ok", "target_ok", "probekit_ok", "probes_ok",
 "tests_ok", "ok", "diagnostics", "log", "tail"}, with "slot", "build" and "cpus" for a slot. The
 progress `swift build` prints is not in the log but beside it, in a file ending in `.progress`.
+When step 2 or 3 fails, the parallel package build keeps its separate `.package` log so that
+the failing target step's command and output remain together in the reported log.
 """
 import argparse
 import concurrent.futures
@@ -491,9 +493,12 @@ def main():
                         result[key] = True
                 finally:
                     status = building.result()
-                    with open(package_log) as part, open(log_path, "a") as log:
-                        log.write(part.read())
-                    os.remove(package_log)
+                    # Keep a failed target step's output contiguous with its diagnostic.
+                    # The parallel package build has its own log in that case.
+                    if result["probekit_ok"]:
+                        with open(package_log) as part, open(log_path, "a") as log:
+                            log.write(part.read())
+                        os.remove(package_log)
             if status == 0 and result["probekit_ok"]:
                 result["probes_ok"] = False
                 result["probes_ok"] = probe_stage(log_path, threads)

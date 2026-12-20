@@ -354,7 +354,7 @@ class Ended(LimitsCase):
         self.ended(kind="target")
         stop, printed, calls, cpus = self.run_once()
         self.assertEqual((stop.status, stop.message), (runner.FAILED, "the build failed without an error tools/build could place; its log is %s"
-                                                       % self.tree.path("ended.log")))
+                                                       % self.tree.path("ended.log") + "\n" + PROGRESS + TARGET_LINE))
         # The build of every probe, then the one without a probe of the tree, which fails as well: no search, and no fewer CPUs.
         self.assertEqual((calls, cpus), ([staged(*self.NAMES), []], [None, None]))
         self.assertNotIn("was ended", printed)
@@ -394,7 +394,8 @@ class Ended(LimitsCase):
         stop, printed, calls, cpus = self.run_once()
         self.assertIsNone(stop)
         self.assertEqual(self.statuses(self.ids), dict({identifier: "ok" for identifier in self.ids}, **{"Mod/Area/p2": "build_error", "Mod/Area/p5": "build_error"}))
-        self.assertEqual(self.tree.document("Mod/Area/p5")["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe")
+        self.assertEqual(self.tree.document("Mod/Area/p5")["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe\n"
+                         "error: link command failed with exit code 1\n/usr/bin/ld: undefined reference")
         # The search: the build without any probe of the tree, once for each, and builds of some of the probes.
         self.assertEqual(calls.count([]), 2)
         self.assertGreater(len(calls), 7)
@@ -629,7 +630,8 @@ class Parts(LimitsCase):
         self.tree.probe("Beta/One/f", extra="DOES_NOT_COMPILE")
         self.tree.mode("gateway", "first-error")
         stop, printed, calls = self.run_once({"max_builds": 3, "clock": lambda: 7.0})
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 3, 0, 1, 3, 3600)))
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 3, 0, 1, 3, 3600) +
+                          "\nFirst failing build:\nconformance/probes/Beta/One/e.swift:2:5: error: cannot find 'missingAPI' in scope"))
         self.assertEqual(len(calls), 3)
         self.assertNothingLeft(self.IDS)
         # The next run goes on from the probe found, and one build more is one probe more.
@@ -641,7 +643,8 @@ class Parts(LimitsCase):
         self.tree.probe("Alpha/Two/c", extra="DOES_NOT_COMPILE")
         stop, printed, calls = self.run_once({"max_builds": 3, "clock": lambda: 7.0})
         # The two builds of the second part succeed in the end: no build "still fails".
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("a part of the run is yet to be built", 3, 0, 1, 3, 3600)))
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("a part of the run is yet to be built", 3, 0, 1, 3, 3600) +
+                          "\nFirst failing build:\nconformance/probes/Alpha/Two/c.swift:2:5: error: cannot find 'missingAPI' in scope"))
         self.assertEqual(calls, [["Alpha_One_a", "Alpha_One_b"], ["Alpha_Two_c", "Alpha_Two_d"], ["Alpha_Two_d"]])
         self.assertNothingLeft(self.IDS)
 
@@ -675,7 +678,8 @@ class Parts(LimitsCase):
         os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))
         times = iter((0.0, 100000.0, 100100.0, 100251.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
-        self.assertEqual((stop.status, stop.message, len(calls)), (runner.FAILED, self.STILL % ("the build still fails", 3, 251, 2, 200, 250), 3))
+        self.assertEqual((stop.status, stop.message, len(calls)), (runner.FAILED, self.STILL % ("the build still fails", 3, 251, 2, 200, 250) +
+                          "\nFirst failing build:\nconformance/probes/Beta/One/e.swift:2:5: error: cannot find 'missingAPI' in scope", 3))
 
     def test_once_a_build_has_failed_the_seconds_run_on_through_the_parts_after_it(self):
         """They do not stand still while probes run or start again with a part: a probe of
@@ -687,7 +691,8 @@ class Parts(LimitsCase):
         self.tree.mode("gateway", "first-error")
         times = iter((0.0, 10.0, 20.0, 100000.0, 100010.0))
         stop, printed, calls = self.run_once({"max_build_seconds": 250, "clock": lambda: next(times)})
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 4, 100010, 2, 200, 250)))
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, self.STILL % ("the build still fails", 4, 100010, 2, 200, 250) +
+                          "\nFirst failing build:\nconformance/probes/Alpha/One/a.swift:2:5: error: cannot find 'missingAPI' in scope"))
         self.assertEqual((len(calls), list(times)), (4, []))
         # The first build of a part is asked for whatever the seconds, and when it succeeds the run goes on.
         os.unlink(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json"))

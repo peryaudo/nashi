@@ -257,10 +257,10 @@ def same(a, b):
     return a == b
 
 
-def shorten(text):
+def shorten(text, limit=MAX_DETAIL):
     text = text.strip("\n")
     mark = "[...]\n"
-    return text if len(text) <= MAX_DETAIL else mark + text[len(text) - MAX_DETAIL + len(mark):]
+    return text if len(text) <= limit else mark + text[len(text) - limit + len(mark):]
 
 
 def one_line(text):
@@ -445,13 +445,14 @@ class Cancelled(Stop):
 
 class Budget:
     """What the parts of a run count together: the builds asked for, the clock from which the
-    seconds of the budget run once a build has failed, the probes of all parts and those the
-    parts left out so far, and the launches of the host."""
+    seconds of the budget run once a build has failed, its first failure diagnostic, the probes
+    of all parts and those the parts left out so far, and the launches of the host."""
 
     def __init__(self):
         self.lock = threading.Lock()
         self.builds = 0
         self.build_started = None
+        self.first_failure = None
         self.parts_probes = None
         self.parts_left_out = 0
         self.launches = 0
@@ -792,6 +793,7 @@ class Runner:
         self.part_started = None
         self.part_builds = 0
         self.left_out = (0, 0)
+        self.diagnostic_names = {}
         # The CPUs asked of harness/limited for the builds of this run; None: as many as it gives.
         self.cpus = None
         self.environment = None
@@ -1152,7 +1154,7 @@ class Runner:
         every probe, and so is every target the generated files of the stage name."""
         tops = [os.path.join(self.root, *top.split("/")) for top in (
             PACKAGE_FILE, "Sources", "ThirdParty", "toolchain", "conformance/ProbeKit/Sources", "conformance/ProbeKit/Linux/Host",
-            "conformance/ProbeKit/Linux/Stage/Stage.swift")]
+            "conformance/ProbeKit/Linux/Stage/Stage.swift", "conformance/ProbeKit/Linux/runner.py", "tools/build")]
         targets = self.stage_targets()
         if targets is None:
             whole = self.with_sources(self.files_signature(tops), own)
@@ -1424,7 +1426,8 @@ class Runner:
                                        "compile; one run asks for at most %d builds and for none after %d seconds. The probes found are kept, so the "
                                        "next run goes on from them; when that many probes do not compile, look for a cause they share"
                                % ("a part of the run is yet to be built" if first and self.builds else "the build still fails",
-                                  self.builds, self.seconds(now), self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds))
+                                  self.builds, self.seconds(now), self.left_out[0], self.left_out[1], self.max_builds, self.max_build_seconds) +
+                               ("\nFirst failing build:\n" + self.budget.first_failure if self.budget.first_failure else ""))
                 # Taken here, under the lock, so that parts at once never ask for more than the budget.
                 self.builds += 1
                 self.part_builds += 1
@@ -1497,8 +1500,11 @@ class Runner:
             return answer, (killed, "killed")
         if not any(item["severity"] == "error" for item in answer["diagnostics"]):
             text = self.log_text(log)
+            if text is None:
+                raise Stop(FAILED, "tools/build failed without diagnostics or an absolute build log path")
             answer["diagnostics"] = self.log_diagnostics(text)
-            if text is not None and not SAYS_ERROR.search(COLOR.sub("", text)):
+            answer["failure_output"] = self.failure_output(text, log)
+            if not SAYS_ERROR.search(COLOR.sub("", text)) and not answer["failure_output"].startswith("compiler aborted:"):
                 refused = [line for line in text.splitlines() if line.startswith(LIMITER_SAYS) and line != LIMITER_FALLBACK and not LIMIT_REACHED.match(line)]
                 if refused:
                     # The command was not run: nothing was built, and nothing ended a build.
@@ -1597,6 +1603,42 @@ class Runner:
                     found.append(item)
         return found
 
+    def failure_output(self, text, log):
+        """Summarize a failed command whose error has no source location."""
+        lines = COLOR.sub("", text or "").splitlines()
+        abort = [line for line in lines if re.search(r"(?:signal 6\b|Assertion .* failed|Assertion failed:|LLVM ERROR:)", line)]
+        if abort:
+            context = [line for line in lines if re.match(r"\s*(?:\d+\.\s+)?While ", line)]
+            return "compiler aborted:\n" + "\n".join(abort + context)
+        # The command's output ends with the build driver's own failure explanation.
+        commands = [index for index, line in enumerate(lines) if line.startswith("$ ")]
+        output = lines[commands[-1]:] if commands else lines
+        # Leave room for the probe's explanation while retaining the command and its output.
+        limit = MAX_DETAIL - 256
+        if commands:
+            command = output[0]
+            command = command[:1000] + (" [...]" if len(command) > 1000 else "")
+            return command + "\n" + shorten("\n".join(output[1:]), limit - len(command) - 1)
+        return shorten("\n".join(output), limit) or "failed build; log: %s" % one_line(str(log))
+
+    def named_holdout(self, detail):
+        """The holdout identifiers a diagnostic may quote, from the discovered probe table."""
+        text = detail.casefold()
+        words = set(re.findall(r"[a-z0-9_]+", text))
+        words.update(re.findall(r"(?:conformance/holdout|goldens/_holdout)/([a-z0-9_]+/[a-z0-9_]+/[a-z0-9_]+)", text))
+        return [probe for word in words for probe in self.diagnostic_names.get(word, ())]
+
+    def protect_failure(self, detail, staged):
+        """A diagnostic that may quote a holdout source belongs in the sealed report."""
+        held = [probe for probe in staged if probe.holdout]
+        if not held:
+            return detail
+        parts = self.sealed_parts + ("build-failure-%s-%s.txt" % (self.slot or 0, sha256(detail.encode())[:24]),)
+        self.own(parts[:-1])
+        self.replace(os.path.join(self.root, *parts), detail.encode("utf-8", "replace"))
+        return "build diagnostic withheld for %s; report: %s" % (
+            ", ".join(sorted({"/".join(probe.id.split("/")[:2]) for probe in held})), "/".join(parts))
+
     def blame(self, answer, staged, table, rows):
         """The error diagnostics of a failed build by the probe they are about (the probe whose
         staged source or whose row of the table they are in), and the errors about no probe."""
@@ -1612,8 +1654,8 @@ class Runner:
                 owner = named[0] if len(named) == 1 else None
             if owner is None:
                 inside = path == self.stage or path.startswith(self.stage + os.sep)
-                stray.append("an error in the stage that is about no probe" if inside
-                             else "%s:%d:%d: error: %s" % (item["file"], item["line"], item["column"], item["message"]))
+                place = "an error in the stage that is about no probe" if inside else item["file"]
+                stray.append("%s:%d:%d: error: %s" % (place, item["line"], item["column"], item["message"]))
             else:
                 place = "/".join(owner.tree_parts()) if path != table else "the registration table"
                 blamed.setdefault(owner.id, []).append("%s:%d:%d: error: %s" % (place, item["line"], item["column"], item["message"]))
@@ -1652,6 +1694,17 @@ class Runner:
         token, table, rows = self.write_stage(sorted(staged, key=lambda probe: probe.id))
         answer = self.request_build()
         blamed, stray = self.blame(answer, staged, table, rows) if answer is not None else ({}, [])
+        if answer is not None:
+            if not blamed and stray and answer.get("tail"):
+                stray.append(answer.get("failure_output") or self.failure_output(self.log_text(answer.get("log")), answer.get("log")))
+            if not blamed and not stray:
+                stray = [answer.get("failure_output") or "failed build; log: %s" % one_line(str(answer.get("log")))]
+            # Keep the first failed build even if the subsequent search exhausts the budget.
+            with self.budget.lock:
+                if self.budget.first_failure is None:
+                    detail = "\n".join(list(blamed.values())[:20] + stray[:20])
+                    held = [probe for probe in staged if probe.holdout and (probe.id in blamed or stray)]
+                    self.budget.first_failure = self.protect_failure(detail, held + self.named_holdout(detail))
         self.blame_importers(staged, blamed)
         checked = None
         if check and blamed:
@@ -1665,6 +1718,10 @@ class Runner:
             if more:
                 # Counts only: a line of standard error names no probe (R56).
                 sys.stderr.write("conform: the type-check of the stage of build %d named %d more probes that do not compile\n" % (self.builds, len(more)))
+        for probe in staged:
+            if not probe.holdout and probe.id in blamed:
+                detail = blamed[probe.id]
+                blamed[probe.id] = self.protect_failure(detail, self.named_holdout(detail))
         return token, answer, blamed, stray, checked is not None
 
     def in_stage(self, path):
@@ -1789,8 +1846,21 @@ class Runner:
         mine = sorted(probe.id for probe in own if probe.id in blamed)
         if mine:
             return Stop(FAILED, "the runner's own probes do not build:\n%s" % "\n".join(blamed[identifier] for identifier in mine))
+        if answer.get("failure_output") and not any(item["severity"] == "error" for item in answer["diagnostics"]):
+            output = answer["failure_output"]
+            held = self.named_holdout(output)
+            if held:
+                return Stop(FAILED, self.protect_failure(output, held))
+            return Stop(FAILED, "the build failed without an error tools/build could place; its log is %s\n%s" %
+                        (one_line(str(answer.get("log"))), output))
         if stray:
-            return Stop(FAILED, "the build fails outside the probes, so no probe can be run:\n%s" % "\n".join(stray[:20]))
+            if answer.get("tail"):
+                output = answer.get("failure_output") or self.failure_output(self.log_text(answer.get("log")), answer.get("log"))
+                if output not in stray:
+                    stray.append(output)
+            output = "\n".join(stray[:20])
+            return Stop(FAILED, "the build fails outside the probes, so no probe can be run:\n%s" %
+                        self.protect_failure(output, self.named_holdout(output)))
         return Stop(FAILED, "the build failed without an error tools/build could place; its log is %s" % one_line(str(answer.get("log"))))
 
     def culprit(self, candidates, own, stray):
@@ -1816,7 +1886,10 @@ class Runner:
         # An error placed elsewhere may quote another probe of the build; a public result quotes no holdout probe.
         quotable = probe.holdout or not any(other.holdout for other in candidates[:fails])
         detail = "the build fails with this probe and builds without it, and the compiler places the error in no probe"
-        return probe, "\n".join([detail] + (stray[:20] if quotable else [])), False
+        output = "\n".join((list(blamed.values()) + stray)[:20])
+        if not probe.holdout:
+            output = self.protect_failure(output, self.named_holdout(output) + ([] if quotable else candidates[:fails]))
+        return probe, "\n".join([detail, output]), False
 
     def build(self, probes, own, others=(), scope=None):
         """Stages the probes and builds the host, leaving out the probes that do not compile.
@@ -1827,6 +1900,15 @@ class Runner:
         package, reached = self.package_signatures(own)
         among = self.with_sources(package, probes)
         everyone = sorted(probes + list(others), key=lambda probe: probe.id)
+        public_names = {probe.id.split("/")[-1].casefold() for probe in everyone if not probe.holdout}
+        self.diagnostic_names = {}
+        for probe in everyone:
+            if probe.holdout:
+                self.diagnostic_names.setdefault(probe.function.casefold(), []).append(probe)
+                self.diagnostic_names.setdefault(probe.id.casefold(), []).append(probe)
+                name = probe.id.split("/")[-1].casefold()
+                if name not in public_names:
+                    self.diagnostic_names.setdefault(name, []).append(probe)
         tree = self.with_sources(package, everyone)
         sources = self.with_sources("", everyone)
 

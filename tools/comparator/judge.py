@@ -578,6 +578,13 @@ def judge_probe(root, kind, probe_id, quarantine, results_dir):
     return examine(root, kind, probe_id, quarantine, results_dir)[:2]
 
 
+def build_error_detail(actual):
+    detail = actual.get("detail")
+    if not isinstance(detail, str) or not detail:
+        return "malformed Linux result: a build error must record its diagnostic in detail"
+    return 'the probe did not finish on Linux: status "build_error"\n' + detail
+
+
 def examine(root, kind, probe_id, quarantine, results_dir):
     """(result, details, observed) for one probe, decided as `judge_probe` says. `observed` is
     true when the verdict rests on a golden of this version of the probe source and on a Linux
@@ -588,6 +595,17 @@ def examine(root, kind, probe_id, quarantine, results_dir):
         return QUARANTINED, [], False
     golden, source_hash, refused = usable_golden(root, kind, probe_id)
     if refused:
+        # A missing golden cannot decide conformance, but a current public build error
+        # still explains why the probe could not run.
+        if kind == PUBLIC and refused[0] == NO_GOLDEN:
+            actual, unreadable = load_document(results_dir, (), RESULT_DIRS[kind] + document_of(probe_id), "Linux result")
+            if not unreadable and isinstance(actual, dict) and actual.get("status") == "build_error":
+                try:
+                    source = read_bytes(root, PROBE_DIRS[kind] + document_of(probe_id, SUFFIX))
+                except (OSError, ValueError):
+                    source = None
+                if source is not None and not check_document(actual, probe_id, hashlib.sha256(source).hexdigest(), "Linux result"):
+                    return refused[0], refused[1] + [build_error_detail(actual)], False
         return refused + (False,)
     actual, unreadable = load_document(results_dir, (), RESULT_DIRS[kind] + document_of(probe_id), "Linux result", secret=kind == HOLDOUT)
     if unreadable:
@@ -602,6 +620,9 @@ def examine(root, kind, probe_id, quarantine, results_dir):
         if type(actual.get("trap")) is not str or not actual["trap"]:
             return FAIL, ["malformed Linux result: a trap must name the unimplemented API in \"trap\""], False
         return TRAP, ["unimplemented: %s" % compare.show(actual["trap"])], True
+    if status == "build_error":
+        detail = actual.get("detail")
+        return FAIL, [build_error_detail(actual)], isinstance(detail, str) and bool(detail)
     if status != "ok":
         return FAIL, ["the probe did not finish on Linux: status %s %s" % (compare.show(status), compare.show(actual.get("detail", "")))], True
     differences = compare.compare_documents(golden, actual, system_font=probe_id.split("/")[1] == "SystemFont")

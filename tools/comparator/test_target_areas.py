@@ -726,6 +726,7 @@ class Runs(unittest.TestCase):
         self.assertEqual(self.tree.document("Tgt/Area/held_broken", held=True)["status"], "build_error")
         judged = self.tree.judged(held=True)
         self.assertEqual((judged["Tgt/Area/broken"][0], judged["Tgt/Area/held_broken"][0]), (judge.FAIL, judge.FAIL))
+        self.assertIn(document["detail"], judged["Tgt/Area/broken"][1][0])
         self.assertEqual(sorted(name for name in judged if name.startswith("Tgt/Area/")),
                          ["Tgt/Area/broken", "Tgt/Area/held_broken", "Tgt/Area/kept", "Tgt/Area/one", "Tgt/Area/two"])
         # The others of the area were built without it and ran; the toolchain's build never held it.
@@ -734,6 +735,23 @@ class Runs(unittest.TestCase):
         self.assertEqual(self.launched("target.launches"), ["Tgt/Area/kept", "Tgt/Area/one", "Tgt/Area/two"])
         self.assertEqual(len(self.lines("gateway.calls")), 1)
         self.assertNotIn("broken", json.dumps(self.lines("gateway.calls")))
+
+    def test_target_build_error_prints_the_complete_missing_member_diagnostic(self):
+        source = ("// MISSING_MEMBER\n"
+                  "struct AReallyLongTypeNameFromSomeFramework {}\n"
+                  "func useMissingMember() { _ = AReallyLongTypeNameFromSomeFramework().aReallyLongMemberThatTheTargetDoesNotDeclareYet }\n")
+        self.tree.probe("Tgt/Area/broken", extra=source)
+        self.tree.golden("Tgt/Area/broken")
+        self.tree.probe("Tgt/Area/held_broken", held=True, extra="// MISSING_MEMBER")
+        self.tree.golden("Tgt/Area/held_broken", held=True)
+        session = self.run_areas(prefix="Tgt/Area")
+        report = judge.run(self.tree.root, prefix="Tgt/Area", holdout=True, results_dir=session.results, write=False)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.command.print_report(report, "plain", False)
+        self.assertIn("FAIL Tgt/Area/broken", output.getvalue())
+        self.assertIn("value of type 'AReallyLongTypeNameFromSomeFramework' has no member 'aReallyLongMemberThatTheTargetDoesNotDeclareYet'", output.getvalue())
+        self.assertNotIn("held_broken", output.getvalue())
 
     def test_a_probe_that_does_not_compile_with_the_toolchain_keeps_no_listed_probe_from_the_target(self):
         self.tree.probe("Mod/Area/broken", extra="// DOES_NOT_COMPILE")

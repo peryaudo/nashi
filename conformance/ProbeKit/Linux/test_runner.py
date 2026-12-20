@@ -9,6 +9,8 @@ Run by `tools/conform --selftest`, and so by `make check`.
 import contextlib
 import fcntl
 import io
+import importlib.machinery
+import importlib.util
 import json
 import os
 import resource
@@ -79,6 +81,7 @@ if mode == "garbage":
 table = os.path.join(sealed, "RegisteredProbes.swift")
 rows = open(table).read().splitlines()
 diagnostics, behaviors, silent, sources = [], {}, mode == "silent-failure", {}
+aborts = False
 provided = any("PROVIDES_IT" in open(path).read() for path in files if path.endswith(".swift"))
 if mode == "terminate":
     import signal
@@ -99,10 +102,18 @@ for path in sorted(files):
     if "UNPLACED" in text:
         diagnostics.append({"file": "conformance/ProbeKit/Linux/Host/main.swift", "line": 23, "column": 8, "severity": "error",
                             "message": "invalid redeclaration of '%s'" % re.search(r"UNPLACED (\w+)", text).group(1)})
-    if "LINKS_BADLY" in text:
+    if "LINKS_BADLY" in text or "COMPILER_ABORT" in text:
         silent = True
+        aborts |= "COMPILER_ABORT" in text
     sources[relative] = True
-    if "DOES_NOT_COMPILE" in text or ("NEEDS_API" in text and not os.path.exists(os.path.join(root, "Sources", "Api.swift"))) \
+    if mode == "public-names-held" and "DOES_NOT_COMPILE" in text:
+        held_source = next(other for other in files if os.path.basename(other).startswith(("held_", "again_")))
+        held_function = re.search(r"func (probe_\w+)", open(held_source).read()).group(1)
+        held_id = next(re.search(r'id: "([^"]+)"', line).group(1) for line in rows if "run: %s)" % held_function in line)
+        diagnostics.append({"file": relative, "line": 2, "column": 5, "severity": "error", "message": "conflicts with " + held_id.split("/")[-1]})
+    elif "MISSING_MEMBER" in text:
+        diagnostics.append({"file": relative, "line": 2, "column": 5, "severity": "error", "message": "value of type 'AReallyLongTypeNameFromSomeFramework' has no member 'aReallyLongMemberThatTheTargetDoesNotDeclareYet'"})
+    elif "DOES_NOT_COMPILE" in text or ("NEEDS_API" in text and not os.path.exists(os.path.join(root, "Sources", "Api.swift"))) \
             or ("NEEDS_DECLARATION" in text and not provided) \
             or any(not os.path.exists(os.path.join(root, needed)) for needed in re.findall(r"NEEDS_FILE (\S+)", text)):
         diagnostics.append({"file": relative, "line": 2, "column": 5, "severity": "error", "message": "cannot find 'missingAPI' in scope"})
@@ -184,7 +195,8 @@ if mode in ("colored", "colored-fifo") and failed:
 if silent:
     answer["log"] = os.path.join(root, "link.log")
     with open(answer["log"], "w") as f:
-        f.write("error: link command failed with exit code 1\n/usr/bin/ld: undefined reference\n")
+        f.write(open(os.path.join(root, "compiler-abort.log")).read() if aborts else
+                "error: link command failed with exit code 1\n/usr/bin/ld: undefined reference\n")
 if mode == "bad-diagnostic":
     answer["diagnostics"] = [{"file": 3}]
 if not failed and mode not in ("no-host", "stale-host"):
@@ -723,6 +735,39 @@ class Launch(RunnerCase):
 
 
 class Build(RunnerCase):
+    def test_compiler_abort_reports_assertion_and_while_context(self):
+        # Compile a resilient module with the target compiler, then lower a client of it.
+        loader = importlib.machinery.SourceFileLoader("toolchain_for_abort_fixture", os.path.join(REPO, "toolchain", "build"))
+        spec = importlib.util.spec_from_loader(loader.name, loader)
+        tool = importlib.util.module_from_spec(spec)
+        loader.exec_module(tool)
+        compiler, triple = tool.good_stdlib(os.path.join(tool.toolchain_dir(), "build"))
+        base = [compiler, "-target", triple, "-swift-version", "6"]
+        fixture = self.tree.write("Fixture.swift", "public struct Payload: BitwiseCopyable { public let value: Int; public init() { value = 1 } }\n")
+        client = self.tree.write("Client.swift", "import Fixture\npublic func client() { let payload = Payload(); print(payload) }\n")
+        built = subprocess.run(base + ["-enable-library-evolution", "-emit-module", "-module-name", "Fixture", fixture,
+                                       "-emit-module-path", self.tree.path("Fixture.swiftmodule")], capture_output=True, text=True, timeout=60)
+        self.assertEqual(built.returncode, 0, built.stderr)
+        failed = subprocess.run(base + ["-I", self.tree.root, "-emit-object", "-parse-as-library", "-Onone", client,
+                                        "-o", self.tree.path("Client.o")], capture_output=True, text=True, timeout=60, preexec_fn=runner.no_core)
+        self.assertEqual(failed.returncode, -6, failed.stderr)
+        assertion = next(line for line in failed.stderr.splitlines() if "Assertion" in line and "failed" in line)
+        context = [line for line in failed.stderr.splitlines() if "While " in line]
+        self.assertGreaterEqual(len(context), 2)
+        self.tree.write("compiler-abort.log", failed.stderr)
+        self.tree.probe("Mod/Area/aborts", extra="COMPILER_ABORT")
+        self.tree.golden("Mod/Area/aborts")
+        self.tree.run()
+        detail = self.tree.document("Mod/Area/aborts")["detail"]
+        self.assertIn("compiler aborted:", detail)
+        self.assertIn(assertion, detail)
+        for line in context:
+            self.assertIn(line, detail)
+        result, details = self.tree.judged()["Mod/Area/aborts"]
+        self.assertEqual(result, judge.FAIL)
+        self.assertIn("compiler aborted:", details[0])
+        self.assertIn("While silgen emitFunction", details[0])
+
     def test_a_probe_that_does_not_compile_is_left_out_and_the_rest_run(self):
         self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
         self.tree.probe("Mod/Area/row", extra="ROW_ERROR")
@@ -913,7 +958,8 @@ class Build(RunnerCase):
         self.assertEqual((stop.status, stop.message), (runner.FAILED, (
             "the build still fails after 5 builds in 0 seconds, with 5 of the 12 probes left out so far because they do not "
             "compile; one run asks for at most 5 builds and for none after 3600 seconds. The probes found are kept, so the "
-            "next run goes on from them; when that many probes do not compile, look for a cause they share")))
+            "next run goes on from them; when that many probes do not compile, look for a cause they share\nFirst failing build:\n"
+            "conformance/probes/Mod/Area/broken00.swift:2:5: error: cannot find 'missingAPI' in scope")))
         self.assertEqual(len(self.tree.gateway_calls()), 5)
         self.assertEqual(printed, "".join("conform: build %d failed; %d of 12 probes are left out so far because they do not compile\n" % (n, n)
                                           for n in range(1, 6)))
@@ -932,6 +978,14 @@ class Build(RunnerCase):
         for identifier in broken:
             self.assertEqual(self.tree.document(identifier)["status"], "build_error", identifier)
 
+    def test_a_build_limit_reports_the_initial_shared_command_failure(self):
+        self.tree.probe("Mod/Area/link", extra="LINKS_BADLY")
+        stop, _ = self.budgeted(builds=1, clock=lambda: 40.0)
+        self.assertEqual(stop.status, runner.FAILED)
+        self.assertIn("one run asks for at most 1 builds", stop.message)
+        self.assertTrue(stop.message.endswith("First failing build:\nerror: link command failed with exit code 1\n/usr/bin/ld: undefined reference"))
+        self.assertEqual(len(self.tree.gateway_calls()), 1)
+
     def test_a_run_asks_for_no_build_after_the_time_its_builds_may_take(self):
         broken = self.broken_and_fine(6)
         self.tree.mode("gateway", "first-error")
@@ -941,7 +995,8 @@ class Build(RunnerCase):
         self.assertEqual((stop.status, stop.message), (runner.FAILED, (
             "the build still fails after 3 builds in 300 seconds, with 3 of the 8 probes left out so far because they do not "
             "compile; one run asks for at most 200 builds and for none after 250 seconds. The probes found are kept, so the "
-            "next run goes on from them; when that many probes do not compile, look for a cause they share")))
+            "next run goes on from them; when that many probes do not compile, look for a cause they share\nFirst failing build:\n"
+            "conformance/probes/Mod/Area/broken00.swift:2:5: error: cannot find 'missingAPI' in scope")))
         self.assertEqual(len(self.tree.gateway_calls()), 3)
         self.assertEqual(printed.count("\n"), 3)
         self.assertEqual(self.excluded(), broken[:3])
@@ -1129,7 +1184,8 @@ class Build(RunnerCase):
                          dict({name: "ok" for name in names}, p2="build_error", p5="build_error"))
         self.assertEqual(documents["p2"]["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe\n"
                          "conformance/ProbeKit/Linux/Host/main.swift:23:8: error: invalid redeclaration of 'HostError'")
-        self.assertEqual(documents["p5"]["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe")
+        self.assertEqual(documents["p5"]["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe\n"
+                         "error: link command failed with exit code 1\n/usr/bin/ld: undefined reference")
         # The build without any probe of the tree is tried once for each, and a build that succeeds is the last.
         staged = [sorted(path[len("probes/probe_Mod_Area_"):-len(".swift")] for path in call if "Mod_Area" in path) for call in self.tree.gateway_calls()]
         self.assertEqual(staged.count([]), 2)
@@ -1804,10 +1860,38 @@ class Holdout(RunnerCase):
         # the result of a public probe built together with a holdout probe does not repeat it.
         late = self.tree.document("Mod/Zone/late")
         self.assertEqual(late["status"], "build_error")
-        self.assertEqual(late["detail"], "the build fails with this probe and builds without it, and the compiler places the error in no probe")
+        self.assertRegex(late["detail"], r"^the build fails with this probe and builds without it, and the compiler places the error in no probe\n"
+                         r"build diagnostic withheld for Mod/Area; report: .*build-failure-.*\.txt$")
         self.assertNotIn("status", self.tree.document("Mod/Area/fine"))
         self.assertNotIn("status", self.tree.document("Mod/Area/%s_fine" % SECRET, held=True))
         self.assert_nothing_leaked()
+
+    def test_a_public_diagnostic_naming_a_holdout_probe_is_protected(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True)
+        self.tree.probe("Mod/Area/broken", extra="DOES_NOT_COMPILE")
+        self.tree.mode("gateway", "public-names-held")
+        self.tree.run(kinds=self.kinds)
+        detail = self.tree.document("Mod/Area/broken")["detail"]
+        self.assertRegex(detail, r"^build diagnostic withheld for Mod/Area; report: .*build-failure-.*\.txt$")
+        with open(self.tree.path(detail.split("report: ")[-1])) as f:
+            self.assertIn("conflicts with " + SECRET, f.read())
+        self.assert_nothing_leaked(detail)
+
+    def test_the_build_limit_withholds_the_first_holdout_diagnostic(self):
+        self.tree.probe("Mod/Area/" + SECRET, held=True, extra="DOES_NOT_COMPILE")
+        made = self.tree.new_runner()
+        made.max_builds = 1
+        printed = io.StringIO()
+        with contextlib.redirect_stderr(printed), self.assertRaises(runner.Stop) as caught:
+            made.run(kinds=self.kinds)
+        message = caught.exception.message
+        self.assertEqual(caught.exception.status, runner.FAILED)
+        self.assertIn("one run asks for at most 1 builds", message)
+        self.assertIn("First failing build:\nbuild diagnostic withheld for Mod/Area; report: ", message)
+        path = message.split("report: ")[-1]
+        with open(self.tree.path(path)) as f:
+            self.assertIn("cannot find 'missingAPI' in scope", f.read())
+        self.assert_nothing_leaked(message, printed.getvalue())
 
     def test_a_stop_about_a_holdout_probe_names_only_its_area(self):
         self.tree.probe("Mod/Area/" + SECRET, "bad-document", held=True, extra="// SECRET_SOURCE")

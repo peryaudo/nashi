@@ -210,6 +210,17 @@ class FiveResults(Case):
         self.tree.probe("M/A/p", golden=None)
         self.assertEqual(self.result("M/A/p"), ("NO_GOLDEN", []))
 
+    def test_no_golden_still_displays_a_current_build_diagnostic(self):
+        diagnostic = "conformance/probes/M/A/p.swift:42:17: error: value of type 'LongTypeName' has no member 'missingMember'"
+        self.tree.probe("M/A/p", golden=None, status="build_error", detail=diagnostic)
+        result, details = self.result("M/A/p")
+        self.assertEqual(result, "NO_GOLDEN")
+        self.assertEqual(details, ['the probe did not finish on Linux: status "build_error"\n' + diagnostic])
+
+    def test_a_build_error_without_a_diagnostic_is_malformed(self):
+        self.tree.probe("M/A/p", status="build_error")
+        self.assertEqual(self.result("M/A/p"), ("FAIL", ["malformed Linux result: a build error must record its diagnostic in detail"]))
+
     def test_no_golden_even_if_the_probe_traps_or_has_no_result(self):
         self.tree.probe("M/A/p", golden=None, status="trap")
         self.tree.probe("M/A/q", golden=None, actual=None)

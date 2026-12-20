@@ -71,6 +71,10 @@ reaches ("Modules"), and in a session a run that was already made is not made ag
    is `build_error`. The diagnostics are those tools/build lists; when it lists no error
    for a failed build, they are read from the log it names, without the colors the compiler
    gives them where the terminal type allows, which the daemon's list does not see through.
+   A failure with no source diagnostic carries the failing command's output, including an
+   assertion and the `While` stack-dump context when the compiler aborts. The budget stop
+   includes the first failed build's diagnostic. Diagnostics that may name a holdout probe
+   are kept in a sealed build-failure report and shown by area and report path.
    A build that a signal or the memory limit of its scope ended is none of these: it is asked
    for again, and nothing it said is taken for a diagnostic ("Builds that are ended"). A run of
    more probes than one build holds does steps 4 to 7 once for each of its parts ("Parts").
@@ -97,9 +101,10 @@ ones ("Filters"). The list also keeps one signature of the whole
 tree, the package and every probe of both sets, and one of the probes alone. A list that cannot
 be read or is of another format is ignored, said so, and written again.
 
-The package is `Package.swift`, `Sources/`, `ThirdParty/`, `toolchain/`, ProbeKit, the host, and
-the runner's own probes; files by path, size, and modification time, which is what the build
-goes by. What a probe reaches of it is told from the targets of the manifest as SwiftPM reads it
+The package is `Package.swift`, `Sources/`, `ThirdParty/`, `toolchain/`, ProbeKit, the host, the
+runner's own probes, `runner.py` and `tools/build`; files by path, size, and modification time,
+which is what the build goes by. A change to the tools that produce diagnostics also means
+that the earlier exclusions have to be found again. What a probe reaches of it is told from the targets of the manifest as SwiftPM reads it
 (`swift package dump-package`; the text of the manifest is not scanned): the targets the target
 at `Stage/` depends on, directly or not, are the modules a probe can be compiled against, each
 with the files below its directory. A source can use such a module only by naming it, or through
@@ -682,6 +687,7 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 |---|---|
 | `.build/conform/conformance/holdout/results/` | the results of both sets, laid out as the comparator reads a results directory (`<id>.json`, holdout `_holdout/<id>.json`); this is the directory judged |
 | `.build/conform/results/<id>.json` | the same documents of the public probes, for people to read |
+| `.build/conform/conformance/holdout/build-failure-*.txt` | protected build diagnostics, retained for the results and the exclusions that refer to them |
 | `.build/conform/conformance/holdout/launch/<n>/` | plan, output, and log of every launch of the last run |
 | `.build/conform/conformance/holdout/tree/` | the copy of the staged probes `tools/gen-registry` reads |
 | `.build/conform/conformance/holdout/excluded.json`, `table.json`, `gen-registry.txt` | the probes that do not build, of both sets; the table of the whole tree; what `tools/gen-registry` said when it refused |

@@ -156,6 +156,11 @@ The host that runs a probe may add:
   `nashiUnimplemented` stopped the probe on Linux, in which case no records are needed. Any other
   status (a crash, a timeout) is a failure, and so is a trap without the name. A golden has status
   `"ok"` or none.
+- The Linux runner records `"status": "build_error"` with a nonempty `"detail"` when the probe
+  could not compile. The report displays the diagnostic, including its line breaks, even if
+  the public probe has no current golden. The verdict in that case remains `NO_GOLDEN`.
+  The runner keeps any diagnostic that may name a holdout probe in its protected files and
+  records the area and report path in public results (ProbeKit/Linux/README.md).
 
 The host that runs a probe, on the Mac and on Linux, must add:
 
