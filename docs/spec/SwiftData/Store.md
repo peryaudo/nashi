@@ -446,3 +446,37 @@ The oracle answered these questions as follows.
   container setup and saving. It records the thrown NSError domain
   NSSQLiteErrorDomain and code 20 for a fetch of three saved rows with limit 2
   and offset -1.
+
+## Store interactions awaiting additional oracle observations
+
+The following public cases distinguish the remaining interaction choices
+raised during implementation review.
+
+- U9: `relationship_initializer_many` and `relationship_initializer_one`
+  assign a relationship inside the model initializer. They observe both ends
+  and context membership before insertion, after insertion and after save.
+- U8: `unique_replace_related` inserts a replacement parent with its own child
+  after saving the original parent with a different child. It observes both
+  inverses and memberships on the held objects and in a fresh context.
+  `unique_two_attribute_collision` inserts one row whose two unique values
+  match different stored records, then observes the outcome and stored state.
+- U13: `context_disjoint_changes` saves changes to different properties of
+  the same record from two contexts, while `context_update_deleted` attempts
+  a save after another context commits a deletion. Both observe the resulting
+  stored state and the held objects or context state.
+- U5: `schema_missing_model_setup`, `schema_missing_model_insert`, and
+  `schema_missing_model_save` isolate the setup, insertion and subsequent save
+  of a model excluded from the schema. `schema_included_model_save` includes
+  that same model type in the schema as a neighboring valid case. The isolated
+  insertion and save may end the process.
+- U7b: `fetch_excluding_pending_deletion` records whether the deleted object
+  appears in a fetch excluding pending changes, its identity and attachment,
+  and whether the deletion is still pending and takes effect on save.
+- Persistent identifier ordering: `identifier_order` compares identifiers
+  constructed from fixed store names, entity names and integer primary keys,
+  including equal keys and the distinction between lexical and numeric ordering.
+  `identifier_saved_order` compares identifiers of two models saved separately
+  and verifies order and equality after fetching from another context.
+- U3: `entity_attribute_defaults` reads the original names and defaults of
+  plain, optional, initialized and explicitly renamed attributes in a schema
+  built from model types, recording the values for the integer and string cases.
