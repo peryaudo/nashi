@@ -23,6 +23,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private var appearanceDepth = 0
     internal private(set) var appeared = false
     private var awaitingMove = false
+    private var pendingAttachmentAppearance: (moving: Bool, laidOut: Bool)?
 
     public init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
         configuredNibName = nibNameOrNil
@@ -94,9 +95,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                 RunLoop.main.perform { [weak self] in
                     MainActor.assumeIsolated {
                         guard let self, self.viewIfLoaded?.window != nil else { return }
-                        self.viewWillLayoutSubviews()
                         self.viewIfLoaded?.layoutIfNeeded()
-                        self.viewDidLayoutSubviews()
                     }
                 }
             }
@@ -319,12 +318,24 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         viewDidAppear(animated)
         for child in appearanceChildren { child.forwardDidAppear(animated) }
     }
+    internal var participatesInLayout: Bool {
+        appeared || pendingAttachmentAppearance?.laidOut == true
+    }
+    internal func beginAttachmentLayout() -> Bool {
+        guard let pending = pendingAttachmentAppearance, !pending.laidOut else { return false }
+        pendingAttachmentAppearance?.laidOut = true
+        movingIn = pending.moving
+        viewIsAppearing(false)
+        movingIn = false
+        return true
+    }
     internal func childViewWillAttach(to destination: UIView) {
         guard !presenting, !appeared,
               let parent = parent ?? destination.enclosingController,
               parent.appeared, parent.shouldAutomaticallyForwardAppearanceMethods,
               let parentView = parent.viewIfLoaded, destination.isDescendant(of: parentView) else { return }
         let moving = awaitingMove
+        pendingAttachmentAppearance = (moving, false)
         movingIn = moving
         forwardWillAppear(false)
         movingIn = false
@@ -332,14 +343,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             MainActor.assumeIsolated {
                 guard let self, let parent, self.viewIfLoaded?.window != nil,
                       self.viewIfLoaded?.isDescendant(of: parentView) == true else { return }
-                parent.viewWillLayoutSubviews()
-                parent.viewDidLayoutSubviews()
-                self.movingIn = moving
-                self.viewIsAppearing(false)
-                self.movingIn = false
-                self.viewWillLayoutSubviews()
-                self.viewIfLoaded?.layoutIfNeeded()
-                self.viewDidLayoutSubviews()
+                parentView.layoutIfNeeded()
+                guard self.pendingAttachmentAppearance != nil else { return }
+                self.pendingAttachmentAppearance = nil
                 self.movingIn = moving
                 self.forwardDidAppear(false)
                 self.movingIn = false
@@ -357,8 +363,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             RunLoop.main.perform { [weak self, weak host] in
                 MainActor.assumeIsolated {
                     guard let self, let host, self.viewIfLoaded?.window == nil else { return }
-                    host.viewWillLayoutSubviews()
-                    host.viewDidLayoutSubviews()
+                    host.viewIfLoaded?.layoutIfNeeded()
                     self.forwardDidDisappear(false)
                 }
             }

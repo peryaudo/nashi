@@ -14,8 +14,8 @@ An entry named here has no specified behavior: it is inventory.
 - `transition(from:to:duration:options:animations:completion:)` between children.
 - `providesPresentationContextTransitionStyle`, `restoresFocusAfterTransition`.
 - Interactive dismissal of a sheet.
-- `present_then_dismiss_animated`: its golden stops inside the animated dismissal, a state the target does not have, since it ends
-  the animation at once.
+- `present_then_dismiss_animated`: its refreshed golden still stops inside the animated dismissal, a state the target does not have,
+  since it ends the animation at once. The completion-driven probe reaches its 0.88-second bound on the oracle.
 
 ## Adaptivity
 
@@ -127,22 +127,11 @@ The compile probes waiting for these types are named below (the
 - After freezing `UIEdgeInsets` and `UIModalPresentationStyle`, `add_child_order`,
   `style_raw_domain`, `edge_codable`, `edge_values` and `compile_immutable_values`
   pass. The full area run builds in two attempts and reports 88 compile failures,
-  all in the groups of missing types listed above. The final public judge reported
-  176/285 passing, with 109 failures consisting of those compile failures and
-  the 21 behavioral diagnostics below.
-- These behavioral probes crashed in the recorder while passing CGFloat arrays:
-  `additional_after_show`, `additional_before_show`, `additional_negative`,
-  `child_resize`, `child_safe_area`, `edge_mutation`, `hidden_safe_area`,
-  `hierarchy_fullScreen`, `hierarchy_overFullScreen`, `presented_safe_area`,
-  `root_safe_area`, `safe_area_callback_order`, `sheet_structure`,
-  `subview_safe_area`, `transformed_safe_area`, `unattached_safe_area`,
-  `window_above_bottom`, `window_below_top`, and `window_middle`.
-  These probes now record the same components as Double, as in
-  `edge_values`. Oracle and target verification are pending.
-- `present_then_dismiss_animated` records a partially completed dismissal on the
-  oracle, while the target completes the transition at once on the virtual clock.
-  The probe now waits for dismissal completion within its run-loop bound and
-  records whether the completion ran. A fresh oracle answer is pending.
-- `window_horizontal_overlap` exposes an unsettled vertical rule for the root's
-  top inset. The new `window_vertical_overlap` probe awaits an oracle answer.
+  all in the groups of missing types listed above. The 19 recorder crashes are resolved,
+  and all twelve probes of nonfinite additional insets pass. After the layout fixes,
+  the judge reports 205/298 passing. The 93 failures consist of the 88 missing-type
+  compile probes, `present_then_dismiss_animated`, `sheet_structure`, and the three
+  window inset probes below.
+- `window_below_top`, `window_horizontal_overlap`, and `window_vertical_overlap` expose an unsettled vertical rule for the root's
+  top inset. The new oracle records a transition between heights 400 and 600 at y 100, and an unexpected window top inset at height 790.
   See the memo under Not probed.

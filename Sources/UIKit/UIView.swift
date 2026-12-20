@@ -404,9 +404,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func layoutIfNeeded() {
         ((self as? UIWindow) ?? window)?.hasEstablishedSafeArea = true
         retainSafeAreaInsets()
-        if layoutPending {
-            layoutPending = false
+        let needsLayout = layoutPending
+        layoutPending = false
+        let attachmentLayout = owningController?.beginAttachmentLayout() == true
+        if needsLayout || attachmentLayout {
+            let controller = owningController.flatMap { $0.participatesInLayout ? $0 : nil }
+            controller?.viewWillLayoutSubviews()
             layoutSubviews()
+            controller?.viewDidLayoutSubviews()
         }
         for child in subviews { child.layoutIfNeeded() }
     }
@@ -481,8 +486,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     internal func setSafeArea(_ insets: UIEdgeInsets) {
         guard insets != establishedSafeAreaInsets else { return }
         establishedSafeAreaInsets = insets
-        owningController?.viewSafeAreaInsetsDidChange()
+        if owningController?.participatesInLayout == true { setNeedsLayout() }
         safeAreaInsetsDidChange()
+        owningController?.viewSafeAreaInsetsDidChange()
     }
     private func applyControllerSafeAreaInsets() -> Bool {
         let previous = establishedSafeAreaInsets
@@ -813,6 +819,18 @@ open class UIWindow: UIView {
         }
     }
 
+    open override var frame: CGRect {
+        get { super.frame }
+        set {
+            let previousSize = bounds.size
+            super.frame = newValue
+            guard bounds.size != previousSize, presentedController != nil else { return }
+            RunLoop.main.perform { [weak self] in
+                MainActor.assumeIsolated { self?.layoutIfNeeded() }
+            }
+        }
+    }
+
     open var rootViewController: UIViewController? {
         get { controller }
         set {
@@ -1021,12 +1039,7 @@ open class UIWindow: UIView {
     }
     open override func layoutSubviews() {
         super.layoutSubviews()
-        let resizedController = presentedController.flatMap { controller in
-            controller.appeared && controller.viewIfLoaded?.frame.size != bounds.size ? controller : nil
-        }
-        resizedController?.viewWillLayoutSubviews()
         resizeRoot()
-        resizedController?.viewDidLayoutSubviews()
     }
 }
 

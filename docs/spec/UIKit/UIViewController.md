@@ -99,7 +99,8 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - P17. From a controller in no window nothing is presented and the completion does not run. The presenter's view is loaded, B's is not
   (`present_detached`).
 - P19. `dismiss` directly after `present`: the whole presentation with its completion, then the whole dismissal with its completion
-  (`present_then_dismiss_immediate`). The animated golden, `present_then_dismiss_animated`, ends in the middle of the dismissal.
+  (`present_then_dismiss_immediate`). The animated golden, `present_then_dismiss_animated`, ends in the middle of the dismissal even
+  after waiting for completion with a 0.88-second bound (`completed` is false).
 - P20. Dismissal with children M of B and K of A: B, M `viewWillDisappear` > A, K `viewWillAppear` > K, then A, `viewIsAppearing` > A, K
   `viewDidAppear` > B, M `viewDidDisappear` (`presentation_children`).
 - P22. Presented again, B keeps its view and gets no second loading, safe-area or layout callback (`representation`).
@@ -112,18 +113,26 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - I2. Window (0, 100, 300, 600): root top 62, window all 0 (`window_below_top`). Window (0, 0, 300, 500): top 62, bottom 0 for both
   (`window_above_bottom`). Window (30, 140, 150, 200): all 0 for both, and no safe-area callback (`window_middle`).
   Moving the first window to x 40, then narrowing it to 150, preserves root top 62 and zero window insets (`window_horizontal_overlap`).
+  `window_vertical_overlap` varies y from 0 to 274 at height 600, and the root top stays 62 while the window top falls from 62 to 42 to 0.
+  At y 100 the root top is zero at heights 200 and 400, and 62 at heights 600 through 790. At height 790 the window itself also reports top 62.
 - I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window they are zero, also with
   additional insets (`unattached_safe_area`).
 - I4. Additional insets are added edge by edge, at once in the setter, and the sum can be negative (`additional_before_show`,
   `additional_after_show`, `additional_negative`).
   The sum may also exceed the root's dimensions: `additional_exceeds_dimensions` records (946, 422, 938, 442) immediately and after layout.
-- I5. First appearance: one `viewSafeAreaInsetsDidChange()`, between `viewWillAppear` and `viewIsAppearing`, followed by the root
-  view's `safeAreaInsetsDidChange()`. A setter that changes the value gives the same pair (`safe_area_callback_order`).
+  Each of the twelve `additional_{top,left,bottom,right}_{nan,positive_infinity,negative_infinity}` probes records successful assignment,
+  the nonfinite edge stored unchanged, and the same nonfinite value in the corresponding safe-area edge immediately and after layout.
+- I5. First appearance: the root view's `safeAreaInsetsDidChange()`, followed by `viewSafeAreaInsetsDidChange()`, between
+  `viewWillAppear` and `viewIsAppearing`. A setter that changes the value gives the same pair (`safe_area_callback_order` records
+  `viewSafeArea` from the view subclass and `safeArea` from the controller subclass).
 - I6. A subview that fills the root has the root's insets. One wholly inside has 0. One from y 20 has top 42. One that begins 30 above the
   root has top 62, not 92: the superview's inset is the limit. A frame change shows at once (`subview_safe_area`).
   A zero-height controller view at the root's origin has top 62 (`uncontained_view`).
+  Laying out the root after adding ordinary subviews gives one controller layout callback pair (`subview_safe_area`, `transformed_safe_area`).
 - I7. A child over the lower half has bottom 34. Container's and child's additional insets both count: (10, 20, 30, 40) and
   (5, 6, 7, 8) give the child (5, 26, 71, 48) (`child_safe_area`).
+  An explicit layout after attaching the child's view gives the parent's layout pair, then the child's `viewIsAppearing` and layout pair.
+  No `viewDidAppear` is recorded before the subsequent additional-inset assignments and explicit layout, which gives a layout pair for each controller.
 - I8. The numbers for a rotated view and a shifted bounds origin are in `transformed_safe_area`.
 
 ### Edge insets values
@@ -440,23 +449,14 @@ The presenting controller A is the root of a visible key window of the screen's 
 - The root controller's top inset can differ from its window's inset
   (`window_below_top` records 62 and 0 respectively).
   Varying x and width at fixed y and height does not change this result (`window_horizontal_overlap`).
-  The new `window_vertical_overlap` probe varies y at fixed height and then
-  height at fixed y, holding x and width fixed throughout, including partial
-  overlap with the unsafe strips. It records every root and window inset.
-  The oracle answer is pending.
-- The new `additional_<edge>_<value>` probes assign NaN, positive infinity
-  and negative infinity separately to each edge while the other three edges
-  are finite. Each call has its own probe to isolate a possible process ending.
-  The probes record a successful return, the stored additional insets and
-  the root insets before, immediately after and after a run-loop turn. Oracle
-  answers are pending.
+  The vertical rule remains unsettled: `window_vertical_overlap` narrows the transition in root top to heights 400–600 at y 100.
+  A sweep near the transition and the actual frame and bounds of the window and root, especially when the requested window extends beyond the screen,
+  would establish the rule.
 
 - D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
   controller's view in a visible window, each as a dangerous probe.
-- The end of an animated `dismiss` called directly after an animated `present`: the fixed 0.7 seconds of
-  `present_then_dismiss_animated` end before A's `viewDidAppear`. The probe
-  now drives the run loop until dismissal completion or a 0.88-second bound,
-  recording whether completion was reached. The new oracle answer is pending.
+- The end of an animated `dismiss` called directly after an animated `present`: `present_then_dismiss_animated` still ends before
+  A's `viewDidAppear` with the 0.88-second completion-driven bound. A probe with completion reached is needed.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
