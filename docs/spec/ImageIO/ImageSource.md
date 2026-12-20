@@ -209,6 +209,11 @@ dictionaries, layouts and sample values.
   `{png,jpeg,gif,webp}_{signature,header,middle,short,extra}` goldens record
   each malformed input separately. Recognized truncated data can already
   have status 0, even with zero images (GIF and WebP middle cuts).
+  `jpeg_signature` (2 bytes) gives nil type, count 0, status -4 and index
+  status -5. `gif_signature` (6 bytes), `png_signature` (8 bytes) and
+  `webp_signature` (12 bytes) give nil type, count 0, status -4 and index
+  status -3. `jpeg_header` (20 bytes) gives public.mpo-image, count 0,
+  both statuses 0, FileSize 20 and no image.
   `png_wrong_header_crc` and `png_zero_width` give count 1, both statuses 0,
   an empty frame dictionary and no image. `png_wrong_pixel_crc` still gives
   the ordinary frame dictionary and an image.
@@ -222,7 +227,9 @@ dictionaries, layouts and sample values.
   the status page's claim that the result is NULL.
 - U10. The `hint_{png,jpeg,gif,webp}_0` through `_5` records show the
   type/count/status with correct, incorrect and unrecognized hints.
-  `short_hint_png` has nil type and count 0 despite the hint.
+  `short_hint_png`, `short_hint_jpeg`, `short_hint_gif` and `short_hint_webp`
+  each give nil type, count 0, status -4 and index status -5 for four bytes
+  despite the hint.
   `source_options_numeric_hint` still creates a complete PNG.
 - U11. `source_options_empty` and `source_options_unknown` record creation
   and the property dictionaries for those options.
@@ -399,6 +406,10 @@ dictionaries, layouts and sample values.
   growing transitions. In `incremental_jpeg_fresh` lengths 5 through
   23 report public.mpo-image, count 0 and both statuses -1. At length
   24 the type becomes public.jpeg and count becomes 1.
+  `incremental_jpeg_progressive_fresh` records the same type transition;
+  `incremental_gif_fresh`, `incremental_gif_two_frame_fresh` and
+  `incremental_webp_fresh` first recognize the type at 18 bytes.
+  Their unrecognized prefixes from five bytes onward have index status -3.
 - U40. All four `incremental_*_final` goldens change source status -1
   to 0 on finalizing the whole file.
 - U41. All four `incremental_*_cut_final` records have both statuses 0
@@ -434,6 +445,16 @@ dictionaries, layouts and sample values.
 
 - Memory use, decoding time, and when decoding happens: no public value shows it.
 - Images of thousands of pixels, and whether a decoder limits the size.
+- Five-byte unrecognized data in a nonincremental source. The target uses
+  statusUnknownType at five bytes, following the boundary in the fresh
+  incremental prefix observations in U39. An ordinary source made from
+  five zero bytes or five bytes of a PNG signature would settle type, count,
+  source status and index status at this length.
+- Recognition lengths for JPEG prefixes with different initial marker segments.
+  U39 records the transition for baseline and progressive JFIF inputs. The
+  target uses the observed lengths for JPEG signatures; prefix observations
+  for JPEGs with other first markers and segment lengths would settle whether
+  the type transition is determined by the marker layout.
 - Primary index for a source with no recognized type (empty or unknown data). U8 and the
   separate-default APNG observations record zero for recognized formats, and [primary]
   specifies zero for non-HEIF formats. The target reports unimplemented for an unrecognized type.

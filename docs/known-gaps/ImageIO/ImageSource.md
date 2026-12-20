@@ -75,6 +75,14 @@ again reported zero errors and warnings. `compile_CFArray_equal`,
 `compile_conformances_CFArray` and `supported_identifiers` each reported
 1/1 PASS.
 
+After correcting short-data recognition and index status, the build
+reported zero errors and warnings. `short_hint_png`, `short_hint_jpeg`,
+`short_hint_gif`, `short_hint_webp`, `decode_png` and `decode_jpeg` each
+reported 1/1 PASS. The signature probes `jpeg_signature`, `gif_signature`,
+`png_signature` and `webp_signature` remain in the CoreFoundation import
+list below. Their recognition and index-status observations now inform
+the implementation as recorded in memo U7 and U39.
+
 The non-finite thumbnail cases `thumbnail_limit_nan`,
 `thumbnail_limit_infinity` and `thumbnail_limit_negative_infinity` each
 record a 48 × 32 thumbnail on the oracle. The target thumbnail operation

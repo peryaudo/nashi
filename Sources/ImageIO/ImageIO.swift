@@ -127,10 +127,13 @@ public final class CGImageSource: Hashable {
     public static func == (lhs: CGImageSource, rhs: CGImageSource) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
     fileprivate var type: String? {
+        // U7, U10 and U39: recognition requires more than a format signature.
         if data.count >= 10 && data.starts(with: [137,80,78,71,13,10,26,10]) { return "public.png" }
-        if data.count >= 3 && data.starts(with: [255,216,255]) { return "public.jpeg" }
-        if data.count >= 6 && (data.starts(with: "GIF87a".utf8) || data.starts(with: "GIF89a".utf8)) { return "com.compuserve.gif" }
-        if data.count >= 12 && data.starts(with: "RIFF".utf8) && data.dropFirst(8).starts(with: "WEBP".utf8) { return "org.webmproject.webp" }
+        if data.count >= 5 && data.starts(with: [255,216,255]) {
+            return data.count >= 24 ? "public.jpeg" : "public.mpo-image"
+        }
+        if data.count >= 18 && (data.starts(with: "GIF87a".utf8) || data.starts(with: "GIF89a".utf8)) { return "com.compuserve.gif" }
+        if data.count >= 18 && data.starts(with: "RIFF".utf8) && data.dropFirst(8).starts(with: "WEBP".utf8) { return "org.webmproject.webp" }
         return nil
     }
 }
@@ -172,7 +175,11 @@ public func CGImageSourceGetStatus(_ source: CGImageSource) -> CGImageSourceStat
     return source.final ? .statusComplete : .statusIncomplete
 }
 public func CGImageSourceGetStatusAtIndex(_ source: CGImageSource, _ index: Int) -> CGImageSourceStatus {
-    guard source.type != nil else { return source.data.count < 2 ? .statusUnexpectedEOF : .statusUnknownType }
+    guard let type = source.type else {
+        return source.data.count < 5 ? .statusUnexpectedEOF : .statusUnknownType
+    }
+    // U7 and U39: the initially recognized JPEG prefix has no image yet.
+    if type == "public.mpo-image" && index == 0 { return CGImageSourceGetStatus(source) }
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return .statusInvalidData }
     return CGImageSourceGetStatus(source)
 }
@@ -204,7 +211,7 @@ public func CGImageSourceCopyTypeIdentifiers() -> CFArray {
 public func CGImageSourceCopyProperties(_ source: CGImageSource, _ options: CFDictionary?) -> CFDictionary? {
     guard let type = source.type else { return nil }
     // U21–U22: animated PNG has container metadata beyond FileSize.
-    guard type == "public.jpeg" || (type == "public.png" && PNGAnimation(source.data) == nil) else {
+    guard type == "public.jpeg" || type == "public.mpo-image" || (type == "public.png" && PNGAnimation(source.data) == nil) else {
         nashiUnimplemented("CGImageSourceCopyProperties")
     }
     return [kCGImagePropertyFileSize: source.data.count]
