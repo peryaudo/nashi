@@ -48,14 +48,6 @@ These get at most the probes that the first review round holds, and those may fa
 
 I10 is deferred within the degenerate-input bound. B5 (Gaussian pixel rendering) remains open outside this item’s size, frame and structure measurements. The target preserves the blur layout and currently renders the underlying content. The circular indicator animation appearance is not measured.
 
-## Public probe setup awaiting repair
+## Public conformance
 
-The public judge reports compile errors for uses of `Color.blue` and `Color.green`, which are not declared on the target or in `api-docs/SwiftUI.json`. The existing `Color(UIColor)` initializer can wrap the corresponding UIKit colors. The final public run reports 33/56 PASS and 23 FAIL. These probes record the requested frames, counts and structural snapshots on the oracle, while the target produces no records because compilation fails:
-
-- `blur_group_children`, `blur_opaque_layout`, `blur_radius_layout`, `blur_small_radius`, `blur_zero`
-- `button_empty_label`, `button_flexible_label`, `button_hstack_spacing`, `button_large_label`, `button_multiple_label_children`, `button_small_label`, `button_vstack_spacing`
-- `image_plain_spacing`, `image_stack_shares`
-- `progress_hstack_spacing`, `progress_idle_counts`, `progress_replacement`, `progress_vstack_spacing`
-- `tap_double_view`, `tap_fixed_view`, `tap_flexible_view`, `tap_group_children`, `tap_stack`
-
-The probes need their setup colors changed by the probe author and rerun on the oracle. No color declarations are added by this item.
+All 56 public Controls probes pass after the color setup was repaired and the oracle goldens regenerated. The target-only tap test remains outside oracle verification.

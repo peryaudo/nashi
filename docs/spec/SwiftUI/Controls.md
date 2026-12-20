@@ -194,7 +194,7 @@ The target decides these by the documentation, and where it is silent by the cho
 |---|---|---|
 | A tap on a button | its action runs (D2) | once, when the finger is lifted |
 | A tap on a view with `onTapGesture` | its action runs (D20) | once, when the tap is recognized |
-| `count: 2` | runs after two taps (D20) | the longest pause between taps follows `UITapGestureRecognizer` on the target |
+| `count: 2` | runs after two taps (D20) | the target groups taps whose timestamps differ by at most 0.3 seconds |
 | A tap outside | does not belong to the view (D21) | the region is the frame of the view or label; gaps between the children of a container are open |
 | A gesture inside a button's label, or a button inside a view with a gesture | nothing said | the innermost one runs alone |
 | A state written by the action | the view updates, as after any write ([ViewCore](ViewCore.md)) | |
@@ -219,7 +219,7 @@ and blur layout and radius updates. Its sources are under `conformance/holdout/`
 
 I10 (an empty image) is deferred as degenerate input within the item's bound.
 B5 (blur pixels) is deferred because this item observes size, frames and structure.
-The oracle measurements are recorded in the public goldens.
+The oracle measurements are recorded in the public goldens. After the setup colors were changed to use `Color(UIColor)` and the oracle goldens regenerated, the target judge reported all 56 public Controls probes passing. The target-only `SwiftUIAppSceneTests.testHostedControlTapActions` test passed independently.
 
 
 ## Recorded answers
