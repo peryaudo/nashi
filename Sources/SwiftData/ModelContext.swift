@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Declarations: docs/spec/SwiftData/Store.md and api-docs/SwiftData.json.
 import Foundation
-import Glibc
 internal import NashiRuntime
 
 public class ModelContext: Equatable {
@@ -66,8 +65,8 @@ public class ModelContext: Equatable {
             let offset = descriptor.fetchOffset ?? 0
             let limit = descriptor.fetchLimit ?? 0
             guard offset >= 0 else {
-                // The oracle establishes NSError; its domain and code are unprobed.
-                throw NSError(domain: NSPOSIXErrorDomain, code: Int(EINVAL))
+                // Store memo U7: a negative offset fails with a SQLite-domain error.
+                throw NSError(domain: "NSSQLiteErrorDomain", code: 20)
             }
             var matches: [(model: T, comparison: T)] = []
             for record in container.records {

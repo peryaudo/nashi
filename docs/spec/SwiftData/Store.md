@@ -283,9 +283,8 @@ only type-check them, within closures that are never called.
   instance is identical to the deleted original, its context, and whether the
   original remains deleted and listed afterward.
 - Negative fetchLimit and fetchOffset with pending changes, and with fetchCount:
-  observe each separately on a bounded data set. For a negative offset, record
-  NSError.domain and code. The implementation uses the generic invalid-argument
-  POSIX error until the oracle identifies the domain and code.
+  observe each separately on a bounded data set, including the error domain and
+  code if the request throws.
 
 - The variants listed under "Unspecified" beyond the observations below remain unprobed.
 - Whether two in-memory containers alive at once can disturb each other in a probe process; U5's pair of
@@ -443,8 +442,7 @@ The oracle answered these questions as follows.
   banana.
 - Both negative descriptor setters retain -1. `fetch_negative_limit` returns
   all three saved values in order, and `fetch_negative_offset` throws NSError.
-  Its domain and code are not recorded.
-
-`fetch_negative_offset_error` isolates the same negative-offset fetch from
-container setup and saving, and records the thrown NSError's domain and code.
-Its oracle answer is needed to identify the error precisely.
+  `fetch_negative_offset_error` isolates the same negative-offset fetch from
+  container setup and saving. It records the thrown NSError domain
+  NSSQLiteErrorDomain and code 20 for a fetch of three saved rows with limit 2
+  and offset -1.
