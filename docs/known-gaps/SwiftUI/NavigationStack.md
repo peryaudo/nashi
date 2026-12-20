@@ -19,7 +19,7 @@ No probe can deliver a touch in the oracle's host app ([TouchEvents](../../spec/
 - Split views: `NavigationSplitView` with its style, column, width and visibility modifiers and types; `NavigationLink.isDetailLink(_:)`; links that change the selection of a list in a leading column.
 - Toolbar placements beyond the default: every member of `ToolbarItemPlacement` except `automatic`, that is `principal`, `status`, the ones for actions, `navigation`, `topBarLeading`, `topBarTrailing`,
   `topBarPinnedTrailing`, `bottomBar`, `bottomOrnament`, `keyboard`, `accessoryBar(id:)`, the titles and subtitles, `navigationBarLeading`, `navigationBarTrailing` and `init(id:)`.
-- State restoration: `NavigationPath.codable`, `NavigationPath.CodableRepresentation` and the initializer from it. A path keeps no record of which elements are `Codable`.
+- State restoration: `NavigationPath.codable`, `NavigationPath.CodableRepresentation` and the initializer from it. The path records which append/initialization overload was used for equality, but does not yet serialize elements.
 
 ## Not named by the goal
 
@@ -49,3 +49,19 @@ These get at most the probes that the first review round holds, and those may fa
 
 - Feedback that does not come to rest: a binding that refuses or changes what the stack writes, a destination that changes the path whenever it appears, a title that follows a measured frame.
 - Non-finite and degenerate input: a stack in a frame of zero size or inside another stack, a toolbar item of zero, negative or infinite size, very long paths, and elements whose `Hashable` conformance is inconsistent.
+
+## Public checks blocked at compilation
+
+The target conformance run reported 9/80 PASS and 71 FAIL. The mounted-view probes use
+`GeometryProxy.safeAreaInsets`, which has no declaration in the target or its API inventory.
+The oracle goldens contain the measured insets, frames, snapshots and counts. The target
+produces a compiler diagnostic (`value of type 'GeometryProxy' has no member 'safeAreaInsets'`)
+for these mounted-view probes, so there is no target observation to compare yet.
+
+- `append_three_batch`, `array_bound_round_trip`, `bound_empty`, `bounded_stack`, `button_control`, `combined_titles`, `conditional_destination`, `destination_below_registration`, `destination_capture_revision`, `destination_environment`, `destination_inside_destination`, `destination_link`, `destination_outside_stack`, `disabled_link`, `duplicate_modifiers`, `empty_title`, `fixed_content`.
+- `initial_multiple`, `initial_single`, `interpolated_title`, `legacy_title`, `link_font_environment`, `link_list_row`, `missing_destination`, `missing_link`, `mixed_types`, `nested_titles`, `nil_link`, `optional_destination`, `outside_link`, `outside_title`, `owner_root_revision`, `pop_multiple`.
+- `push_pop_repeat`, `push_three_batch`, `push_three_turns`, `push_untitled`, `push_without_root_title`, `repeat_element`, `replace_equal`, `replace_last`, `replace_middle`, `replace_same_count`, `safe_area_ignored`, `sibling_destinations`, `sibling_titles`, `stack_below_sibling`, `state_after_round_trip`, `state_when_middle_changes`, `state_when_value_changes`.
+- `title_change`, `title_toggle`, `title_without_stack`, `titled_flexible`, `titled_list`, `toolbar_child_modifier`, `toolbar_destination`, `toolbar_environment`, `toolbar_flexible`, `toolbar_outside`, `toolbar_push_pop`, `toolbar_resize`, `toolbar_small`, `toolbar_tall`, `toolbar_titled`, `toolbar_two_modifiers`, `toolbar_untitled`, `toolbar_wide`, `untitled_flexible`, `value_link`, `vertical_content`.
+
+The target-only test `SwiftUIAppSceneTests.testHostedNavigationLinkAndBackTap` exercises the
+bound path and direct destinations via injected touches, including a back tap from each. The selected target test passed with zero failures. The other target-only tap cases remain unverified.

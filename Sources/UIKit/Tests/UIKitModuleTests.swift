@@ -1822,6 +1822,110 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    // NavigationStack memo D4, D11, D13 and D23. These injected taps are target-only.
+    func testHostedNavigationLinkAndBackTap() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            final class Journal: @unchecked Sendable {
+                var path = NavigationPath()
+                var writes = [Int]()
+                var frames = [String: CGRect]()
+            }
+            struct Marker: View {
+                let journal: Journal
+                let name: String
+                var body: some View {
+                    GeometryReader { proxy in
+                        let _ = journal.frames[name] = proxy.frame(in: .global)
+                        Color.clear
+                    }
+                }
+            }
+            @MainActor func verify() {
+                let journal = Journal()
+                let binding = Binding(get: { journal.path }, set: { value in
+                    journal.path = value
+                    journal.writes.append(value.count)
+                })
+                let host = UIHostingController(rootView: NavigationStack(path: binding) {
+                    VStack {
+                        NavigationLink(value: 7) {
+                            Color(UIColor.blue).frame(width: 60, height: 30)
+                                .background { Marker(journal: journal, name: "value") }
+                        }
+                        NavigationLink {
+                            Color(UIColor.green).frame(width: 80, height: 40)
+                                .background { Marker(journal: journal, name: "direct") }
+                                .navigationTitle("Direct")
+                        } label: {
+                            Color(UIColor.blue).frame(width: 60, height: 30)
+                                .background { Marker(journal: journal, name: "link") }
+                        }
+                    }
+                    .navigationTitle("Root")
+                    .navigationDestination(for: Int.self) { value in
+                        Color(UIColor.green).frame(width: 70, height: 40)
+                            .background { Marker(journal: journal, name: "number") }
+                            .navigationTitle(String(value))
+                    }
+                })
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                func settle() {
+                    window.layoutIfNeeded()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                    window.layoutIfNeeded()
+                }
+                func tap(_ frame: CGRect) {
+                    UIApplication.shared.injectTap(at: CGPoint(x: frame.midX, y: frame.midY), in: window)
+                    settle()
+                }
+                settle()
+                let navigation = host.children.compactMap { $0 as? UINavigationController }.first!
+                precondition(navigation.topViewController?.navigationItem.title == "Root")
+                let valueFrame = journal.frames["value"]!
+                precondition(valueFrame.size == CGSize(width: 60, height: 30))
+                tap(valueFrame)
+                precondition(journal.path == NavigationPath([7]) && journal.writes == [1])
+                precondition(navigation.topViewController?.navigationItem.title == "7")
+                precondition(journal.frames["number"]?.size == CGSize(width: 70, height: 40))
+                func back() {
+                    let frame = navigation.navigationBar.convert(navigation.navigationBar.bounds, to: window)
+                    tap(CGRect(x: frame.minX + 16, y: frame.minY, width: 44, height: 44))
+                }
+                back()
+                precondition(journal.path.isEmpty && journal.writes == [1, 0])
+                precondition(navigation.topViewController?.navigationItem.title == "Root")
+                tap(journal.frames["link"]!)
+                precondition(journal.path.isEmpty && journal.writes == [1, 0])
+                precondition(navigation.topViewController?.navigationItem.title == "Direct")
+                precondition(journal.frames["direct"]?.size == CGSize(width: 80, height: 40))
+                back()
+                precondition(journal.path.isEmpty && journal.writes == [1, 0])
+                precondition(navigation.topViewController?.navigationItem.title == "Root")
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-navigation-taps", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = program.deletingLastPathComponent().appendingPathComponent(".nashi-system-fonts")
+        try FileManager.default.createDirectory(at: fonts, withIntermediateDirectories: true)
+        for style in ["Regular", "Bold", "Italic", "BoldItalic"] {
+            let file = "LiberationSans-\(style).ttf"
+            try FileManager.default.copyItem(at: repository.appendingPathComponent("ThirdParty/liberation-fonts/" + file),
+                                             to: fonts.appendingPathComponent(file))
+        }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testDisabledHostedControlsSuppressTapActions() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

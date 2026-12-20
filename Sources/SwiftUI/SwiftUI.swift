@@ -568,39 +568,103 @@ extension ListStyle where Self == GroupedListStyle {
     public var modifier: Modifier
 }
 
-public nonisolated struct NavigationLink<Label, Destination>: View where Label : View, Destination : View {
-    public nonisolated init(destination: Destination, @ViewBuilder label: () -> Label) { nashiUnimplemented("NavigationLink.init(destination:label:)") }
-    public nonisolated init<P>(value: P?, @ViewBuilder label: () -> Label) where P : Decodable, P : Encodable, P : Hashable, Destination == Never { nashiUnimplemented("NavigationLink.init(value:label:)") }
-    public nonisolated init<P>(value: P?, @ViewBuilder label: () -> Label) where P : Hashable, Destination == Never { nashiUnimplemented("NavigationLink.init(value:label:)") }
-    public nonisolated init(@ViewBuilder destination: () -> Destination, @ViewBuilder label: () -> Label) { nashiUnimplemented("NavigationLink.init(destination:label:)") }
-    public nonisolated init(_ titleKey: LocalizedStringKey, @ViewBuilder destination: () -> Destination) where Label == Text { nashiUnimplemented("NavigationLink.init(_:destination:)") }
-    @_disfavoredOverload public nonisolated init<S>(_ title: S, @ViewBuilder destination: () -> Destination) where Label == Text, S : StringProtocol { nashiUnimplemented("NavigationLink.init(_:destination:)") }
-    public nonisolated init<P>(_ titleKey: LocalizedStringKey, value: P?) where Label == Text, Destination == Never, P : Hashable { nashiUnimplemented("NavigationLink.init(_:value:)") }
-    public nonisolated init<P>(_ titleKey: LocalizedStringKey, value: P?) where Label == Text, Destination == Never, P : Decodable, P : Encodable, P : Hashable { nashiUnimplemented("NavigationLink.init(_:value:)") }
-    @_disfavoredOverload public nonisolated init<S, P>(_ title: S, value: P?) where Label == Text, Destination == Never, S : StringProtocol, P : Hashable { nashiUnimplemented("NavigationLink.init(_:value:)") }
-    @_disfavoredOverload public nonisolated init<S, P>(_ title: S, value: P?) where Label == Text, Destination == Never, S : StringProtocol, P : Decodable, P : Encodable, P : Hashable { nashiUnimplemented("NavigationLink.init(_:value:)") }
-    public var body: some View { return nashiUnimplemented("NavigationLink.body", returning: EmptyView.self) }
+internal struct NavigationElement: Equatable, Hashable {
+    let value: Any
+    let hashable: AnyHashable
+    let type: ObjectIdentifier
+    let codable: Bool
+    init<V: Hashable>(_ value: V, codable: Bool) {
+        self.value = value
+        hashable = AnyHashable(value)
+        type = ObjectIdentifier(V.self)
+        self.codable = codable
+    }
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.type == rhs.type && lhs.hashable == rhs.hashable && lhs.codable == rhs.codable
+    }
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(type)
+        hasher.combine(hashable)
+        hasher.combine(codable)
+    }
+}
+
+public nonisolated struct NavigationLink<Label, Destination>: View where Label: View, Destination: View {
+    internal let label: Label
+    internal let target: NavigationTarget?
+    public nonisolated init(destination: Destination, @ViewBuilder label: () -> Label) {
+        self.label = label(); target = .destination(AnyView(destination))
+    }
+    public nonisolated init<P>(value: P?, @ViewBuilder label: () -> Label) where P : Decodable, P : Encodable, P : Hashable, Destination == Never {
+        self.label = label(); target = value.map { .value(NavigationElement($0, codable: true)) }
+    }
+    public nonisolated init<P>(value: P?, @ViewBuilder label: () -> Label) where P: Hashable, Destination == Never {
+        self.label = label(); target = value.map { .value(NavigationElement($0, codable: false)) }
+    }
+    public nonisolated init(@ViewBuilder destination: () -> Destination, @ViewBuilder label: () -> Label) {
+        self.init(destination: destination(), label: label)
+    }
+    public nonisolated init(_ titleKey: LocalizedStringKey, @ViewBuilder destination: () -> Destination) where Label == Text {
+        self.init(destination: destination(), label: { Text(titleKey) })
+    }
+    @_disfavoredOverload public nonisolated init<S>(_ title: S, @ViewBuilder destination: () -> Destination) where Label == Text, S: StringProtocol {
+        self.init(destination: destination(), label: { Text(title) })
+    }
+    public nonisolated init<P>(_ titleKey: LocalizedStringKey, value: P?) where Label == Text, Destination == Never, P: Hashable {
+        self.init(value: value, label: { Text(titleKey) })
+    }
+    public nonisolated init<P>(_ titleKey: LocalizedStringKey, value: P?) where Label == Text, Destination == Never, P : Decodable, P : Encodable, P : Hashable {
+        self.init(value: value, label: { Text(titleKey) })
+    }
+    @_disfavoredOverload public nonisolated init<S, P>(_ title: S, value: P?) where Label == Text, Destination == Never, S: StringProtocol, P: Hashable {
+        self.init(value: value, label: { Text(title) })
+    }
+    @_disfavoredOverload public nonisolated init<S, P>(_ title: S, value: P?) where Label == Text, Destination == Never, S: StringProtocol, P : Decodable, P : Encodable, P : Hashable {
+        self.init(value: value, label: { Text(title) })
+    }
+    public var body: some View { NavigationLinkView(label: label, target: target) }
 }
 
 public struct NavigationPath: Equatable {
-    private var elements: [AnyHashable]
-
+    internal var elements: [NavigationElement]
     public init() { elements = [] }
-    public init<S>(_ elements: S) where S : Sequence, S.Element : Decodable, S.Element : Encodable, S.Element : Hashable { nashiUnimplemented("NavigationPath.init(_:)") }
-    public init<S>(_ elements: S) where S : Sequence, S.Element : Hashable { nashiUnimplemented("NavigationPath.init(_:)") }
-    public var count: Int { nashiUnimplemented("NavigationPath.count") }
-    public mutating func removeLast(_ k: Int = 1) { nashiUnimplemented("NavigationPath.removeLast(_:)") }
+    public init<S>(_ elements: S) where S: Sequence, S.Element : Decodable, S.Element : Encodable, S.Element : Hashable {
+        self.elements = elements.map { NavigationElement($0, codable: true) }
+    }
+    public init<S>(_ elements: S) where S: Sequence, S.Element: Hashable {
+        self.elements = elements.map { NavigationElement($0, codable: false) }
+    }
+    public var count: Int { elements.count }
+    public mutating func removeLast(_ k: Int = 1) {
+        precondition(k <= count)
+        if k > 0 { elements.removeLast(k) }
+    }
     public var isEmpty: Bool { elements.isEmpty }
-    public mutating func append<V>(_ value: V) where V : Decodable, V : Encodable, V : Hashable { elements.append(AnyHashable(value)) }
-    public mutating func append<V>(_ value: V) where V : Hashable { elements.append(AnyHashable(value)) }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("NavigationPath.==") }
+    public mutating func append<V>(_ value: V) where V : Decodable, V : Encodable, V : Hashable { elements.append(NavigationElement(value, codable: true)) }
+    public mutating func append<V>(_ value: V) where V: Hashable { elements.append(NavigationElement(value, codable: false)) }
+    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { lhs.elements == rhs.elements }
 }
 
-public nonisolated struct NavigationStack<Data, Root>: View where Root : View {
-    public nonisolated init(@ViewBuilder root: () -> Root) where Data == NavigationPath { nashiUnimplemented("NavigationStack.init(root:)") }
-    public nonisolated init(path: Binding<NavigationPath>, @ViewBuilder root: () -> Root) where Data == NavigationPath { nashiUnimplemented("NavigationStack.init(path:root:)") }
-    public nonisolated init(path: Binding<Data>, @ViewBuilder root: () -> Root) where Data : MutableCollection, Data : RandomAccessCollection, Data : RangeReplaceableCollection, Data.Element : Hashable { nashiUnimplemented("NavigationStack.init(path:root:)") }
-    public var body: some View { return nashiUnimplemented("NavigationStack.body", returning: EmptyView.self) }
+public nonisolated struct NavigationStack<Data, Root>: View where Root: View {
+    internal let root: Root
+    internal let path: Binding<NavigationPath>?
+    internal let elementType: ObjectIdentifier?
+    public nonisolated init(@ViewBuilder root: () -> Root) where Data == NavigationPath {
+        self.root = root(); path = nil; elementType = nil
+    }
+    public nonisolated init(path: Binding<NavigationPath>, @ViewBuilder root: () -> Root) where Data == NavigationPath {
+        self.root = root(); self.path = path; elementType = nil
+    }
+    public nonisolated init(path: Binding<Data>, @ViewBuilder root: () -> Root) where Data: MutableCollection, Data: RandomAccessCollection, Data: RangeReplaceableCollection, Data.Element: Hashable {
+        self.root = root()
+        elementType = ObjectIdentifier(Data.Element.self)
+        self.path = Binding(read: { NavigationPath(path.read()) }, write: { newPath in
+            var data = Data()
+            data.append(contentsOf: newPath.elements.map { $0.value as! Data.Element })
+            path.write(data)
+        }, initial: NavigationPath(path.initial), location: path.location)
+    }
+    public var body: some View { NavigationStackView(root: root, path: path, elementType: elementType) }
 }
 
 public protocol NavigationViewStyle {}
@@ -879,16 +943,17 @@ public nonisolated struct Toggle<Label>: View where Label : View {
 }
 
 @resultBuilder public struct ToolbarContentBuilder {
-    public static func buildBlock<Content>(_ content: Content) -> some ToolbarContent where Content : ToolbarContent { nashiUnimplemented("ToolbarContentBuilder.buildBlock(_:)") }
-    public static func buildExpression<Content>(_ content: Content) -> Content where Content : ToolbarContent { nashiUnimplemented("ToolbarContentBuilder.buildExpression(_:)") }
+    public static func buildBlock<Content>(_ content: Content) -> some ToolbarContent where Content : ToolbarContent { content }
+    public static func buildExpression<Content>(_ content: Content) -> Content where Content : ToolbarContent { content }
 }
 
 public nonisolated struct ToolbarItem<ID, Content> where Content : View {
-    public nonisolated init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) where ID == Void { nashiUnimplemented("ToolbarItem.init(placement:content:)") }
+    internal let content: Content
+    public nonisolated init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) where ID == Void { self.content = content() }
 }
 
 public struct ToolbarItemPlacement {
-    public static var automatic: ToolbarItemPlacement { nashiUnimplemented("ToolbarItemPlacement.automatic") }
+    public static var automatic: ToolbarItemPlacement { ToolbarItemPlacement() }
 }
 
 @frozen public nonisolated struct TupleView<T> {
@@ -926,7 +991,10 @@ public struct ToolbarItemPlacement {
         engine.refreshRoot?()
         return engine.sizeThatFits(rootView, proposal: size)
     }
-    @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView, engine: engine) }
+    @MainActor @preconcurrency open override func loadView() {
+        engine.controller = self
+        view = HostingView(root: rootView, engine: engine)
+    }
     @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); view.setNeedsLayout() }
     @MainActor @preconcurrency open override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated) }
     @MainActor @preconcurrency open override func viewWillDisappear(_ animated: Bool) { super.viewWillDisappear(animated) }
@@ -1019,11 +1087,11 @@ public extension View {
     nonisolated func listStyle<S>(_ style: S) -> some View where S : ListStyle { ListStyleView(content: self, style: style) }
     nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> { ModifiedContent(content: self, modifier: modifier) }
     nonisolated func multilineTextAlignment(_ alignment: TextAlignment) -> some View { environment(\.multilineTextAlignment, alignment) }
-    nonisolated func navigationBarTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationBarTitle(_:)") }
-    @_disfavoredOverload nonisolated func navigationBarTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationBarTitle(_:)") }
-    nonisolated func navigationDestination<D, C>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> C) -> some View where D : Hashable, C : View { nashiUnimplemented("View.navigationDestination(for:destination:)") }
-    nonisolated func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationTitle(_:)") }
-    @_disfavoredOverload nonisolated func navigationTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationTitle(_:)") }
+    nonisolated func navigationBarTitle(_ titleKey: LocalizedStringKey) -> some View { NavigationTitleView(content: self, title: Text(titleKey)) }
+    @_disfavoredOverload nonisolated func navigationBarTitle<S>(_ title: S) -> some View where S : StringProtocol { NavigationTitleView(content: self, title: Text(title)) }
+    nonisolated func navigationDestination<D, C>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> C) -> some View where D : Hashable, C : View { NavigationDestinationView(content: self, destination: destination) }
+    nonisolated func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { NavigationTitleView(content: self, title: Text(titleKey)) }
+    @_disfavoredOverload nonisolated func navigationTitle<S>(_ title: S) -> some View where S : StringProtocol { NavigationTitleView(content: self, title: Text(title)) }
     nonisolated func navigationViewStyle<S>(_ style: S) -> some View where S : NavigationViewStyle { nashiUnimplemented("View.navigationViewStyle(_:)") }
     nonisolated func offset(_ offset: CGSize) -> some View { AppearanceEffectView(content: self, effect: .offset(offset)) }
     nonisolated func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { offset(CGSize(width: x, height: y)) }
@@ -1050,7 +1118,7 @@ public extension View {
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)") }
     nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, keyPath: keyPath, transform: transform, closureOwner: EvaluationContext.closureOwner) }
     nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable { TagLayoutView(content: self, tag: tag, includeOptional: includeOptional) }
-    nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { nashiUnimplemented("View.toolbar(content:)") }
+    nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { NavigationToolbarView(content: self, toolbar: content()) }
 }
 
 public extension DynamicProperty {

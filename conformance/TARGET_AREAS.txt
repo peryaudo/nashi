@@ -164,3 +164,4 @@ UIKit/KeyboardNotifications
 SwiftUI/List
 SwiftUI/Shapes
 SwiftUI/FormControls
+SwiftUI/NavigationStack
