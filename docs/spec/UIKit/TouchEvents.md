@@ -207,7 +207,7 @@ Without a delivered touch: values and types
   `UIGestureRecognizer.State`, and of `recognized` and `stylus`. No rule on the pages generates them; record each
   enumeration whole. `init(rawValue:)` for -1 and for the number after the largest: nil or a value without a name. The same for a
   number in a gap, if there is one. `ButtonMask`: the raw values of `primary`, `secondary`, `button(1)`, `button(2)` and
-  `button(3)`; `button(0)` and `button(-1)` as independent dangerous probes. The raw masks for `Int.min`, 63, 64, 65 and `Int.max` distinguish behavior at the integer and mask-width boundaries. Each of these inputs is probed separately.
+  `button(3)`; `button(0)` and `button(-1)` as independent dangerous probes. The raw masks for `Int.min`, 63, 64, 65 and `Int.max` distinguish behavior at the integer and mask-width boundaries. Each of these inputs is probed separately. Record each raw mask for buttons 4 through 62 to locate the upper button boundary.
 - Q2. Whether `recognizer.state = .failed` compiles with only `import UIKit`. A compile probe of the getter passes either way, so the
   setter needs a probe of its own; its diagnostic settles whether the public declaration keeps the setter.
 - Q3. A new `UITapGestureRecognizer()`, and one made with a target and an action: `state`, `view`, `isEnabled`, the three touch flags,
@@ -247,6 +247,8 @@ Without a delivered touch: hit-testing and chain
   `gestureRecognizerShouldBegin(_:)` called directly.
   `sendAction(_:to:from:for:)`: a target with each of the three selector forms, with the arguments it got; a target that does not
   implement the selector (false, or the process ended: independent dangerous probe); nil with no first responder.
+  Distinguish a search that reaches an application delegate implementing the selector from no such search, without
+  installing a first responder.
 
 Delivered touches: not for a probe of this area
 
@@ -300,15 +302,19 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q4. `touch_initial` and `event_initial` record zero timestamps, nil touch sets and recognizers, zero locations, zero tap count, began/direct and event type -1, subtype none.
 - Q5. `responder_next_detached`, `responder_next_window`, `responder_application_delegate` record the controller link without loading a view, two intermediate views between controller and window, one responder between window and application, and the responder delegate link.
 - Q6–Q9. `point_edges`, `point_shifted`, `point_empty`, `point_nan`, `point_eligibility_flags`, `hit_siblings`, `hit_nested_outside`, `hit_transformed`, `hit_shifted_bounds`, `hit_alpha_threshold`, `hit_alpha_ancestors`, `hit_visibility_interaction`, `hit_override_order`, `hit_override_inside`, `hit_override_redirect` record half-open containment independent of flags, traversal in reverse subview order regardless of zPosition, local alpha eligibility with 0.01 excluded (contrary to D4 at equality), and overridable containment and hit results.
-- Q10. `responder_forwarding_empty` and `responder_forwarding_chain` show no forwarding of empty sets, refining D21. `responder_forwarding_touch` records all four forwarded messages with the same touch and event.
-- Q11. `recognizer_attachment`, `recognizer_array_assignment`, `recognizer_retention`, `recognizer_target_lifetime`, `recognizer_delegate_lifetime`, `recognizer_view_should_begin` show strong view ownership, weak view, target and delegate links, transfer on add, assignment ignoring recognizers attached elsewhere, and true shouldBegin. `application_send_action`, `application_action_selector_availability` and `application_send_nil_target` show the three selector forms and false for the recorded nil-target case.
+- Q10. `responder_forwarding_empty` and `responder_forwarding_chain` show no forwarding of empty sets, refining D21. `responder_forwarding_touch` records all four forwarded messages with the same touch and event through an overridden `next`. The real chain with a nonempty set remains to be confirmed.
+- Q11. `recognizer_attachment`, `recognizer_array_assignment`, `recognizer_retention`, `recognizer_target_lifetime`, `recognizer_delegate_lifetime`, `recognizer_view_should_begin` show strong view ownership, weak view, target and delegate links, transfer on add, assignment ignoring recognizers attached elsewhere, and true shouldBegin. `application_send_action`, `application_action_selector_availability` and `application_send_nil_target` show the three selector forms and false for the recorded nil-target case with a selector absent from the chain. Whether a nil-target search reaches a delegate implementing the selector remains to be confirmed.
 
 - Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. The maximum supported button number is still unknown.
 - Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
 
-## Not probed
+## Awaiting oracle results
 
-- Q1. `UIEvent.ButtonMask.button(_:)` for button numbers 4 through 62 inclusive. Record each raw mask to locate the upper boundary and establish whether every intervening button has the corresponding bit; the existing zero results at 63 and 64 do not establish the boundary.
+- Q1. `button_mask_intermediate_values` records every button number 4 through 62 and its raw mask. These observations will locate the upper boundary and establish whether every intervening button has the corresponding bit.
+- Q10. `responder_forwarding_chain_touch` calls `touchesBegan(_:with:)` directly on the child of a controller's root view with one `UITouch()`, first with nil and then with a `UIEvent()`. It records each callback's position in the chain, set size, touch identity and event identity. This supplies the missing nonempty-set observations for the real chain.
+- Q11. `application_send_nil_target_delegate` temporarily installs a responder delegate implementing a distinct selector, records `app.next`, and sends the action with a nil target, sender and event. It creates no first responder and restores the application delegate before returning. The result and count distinguish dispatch to the delegate from no dispatch there under the host's standing responder state.
+
+## Not probed
 - Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
 - The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
   stepped across the limit; a single `tap()` cannot settle them.
