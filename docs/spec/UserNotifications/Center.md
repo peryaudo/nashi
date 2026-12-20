@@ -73,11 +73,12 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 - `current()` gives one object for the whole process, and `delegate` holds weakly what the app assigns (D1, D2).
 - The settings are those of a fresh app, with the values the oracle records for Q4.
-- A nonempty request for authorization without `provisional` stays without an answer: there is no person and no prompt. The `async` call
+- A request for authorization with exactly `[.alert, .sound]` stays without an answer: there is no person and no prompt. The `async` call
   stays suspended, the handler is not called, and the status remains as Q6 records. Answering at once with
   `false`, with `true` or with an error would be an arbitrary value (PROMPT.md §2.3.2), since D6 puts the answer after the person's.
 - Answers given through `nashi` (§8 L6) are not part of this item. So a request with `provisional`, which D7 answers without a
   person, traps. An empty request returns false without an error and leaves authorization undetermined (Q7).
+- All other option sets have unspecified outcomes and are outside this fake until observed. The known gaps file lists them.
 
 ## Oracle answers
 
@@ -97,6 +98,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   the fresh state and answered within the bounded wait with false and no error. Settings also answered,
   and authorization remained `notDetermined`. Thus the empty request is answered independently of a person's
   authorization decision, unlike the nonempty request in Q6. D6 does not describe this empty-options outcome.
+  Q7 also asks whether the empty-options completion runs before the call returns and whether it runs on the main thread,
+  with the caller on the main thread. The new timing probe distinguishes both possibilities for each observation.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
@@ -115,10 +118,10 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   that an unanswered request leaves nothing behind; when they differ, the probe is quarantined.
 - Each probe of Q4 to Q7 records `authorizationStatus` before it does anything else. The other values are those of a fresh app only
   where that is `notDetermined`.
-- Q7 is the riskier of the two: an empty request that is granted at once could be stored. The Q4 and Q6 goldens now exist.
-  The two new empty-option probes have the last ids of all. Their first oracle execution must reuse the existing Q4 and
-  Q6 answers without executing those requests again. Each checks for `notDetermined` before invoking authorization
-  and records whether it attempted the request, to avoid asking from an already answered state.
+- Q7 was first executed after the Q4 and Q6 goldens existed. The empty-option probes have the last ids of all.
+  Each checks for `notDetermined` before invoking authorization and records whether it attempted the request,
+  to avoid asking from an already answered state. The Q7 outcome goldens establish that an empty request leaves
+  authorization undetermined, so the timing probe can also ask it safely from that state.
 - A prompt may stay on the screen over the host, and may make the application inactive for the probes that follow in the same
   launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. No probe reads
   the application's state or takes a screenshot after a request. Whether a prompt is shown cannot be read through a public
@@ -130,7 +133,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 ### Probe coverage
 
-The public probes and goldens cover Q1–Q9. Q7 has goldens for both request forms. Both settings forms record the properties individually; a separate probe compares settings object identity,
+The public probes and goldens cover Q1–Q9. Q7 has goldens for both request forms, and its new timing probe awaits
+an oracle run. Both settings forms record the properties individually; a separate probe compares settings object identity,
 equality and hashes. The holdout covers shared-object identity, delegate replacement and clearing, callback order,
 settings equality, numeric raw-value initialization and option combinations.
 
@@ -165,5 +169,9 @@ that are never called and with annotated types, as in the inventory.
   oracle run that removes the app, requests, answers and removes it again would settle it; the harness has no such run.
 - Whether an unanswered request of one launch is still pending, shown again or forgotten in the next. Only the status seen by the later
   runs is recorded (Q6).
-- Several simultaneous nonempty unanswered requests, cancelling the task that waits for one, and timing or thread
-  of the empty-options completion relative to the call returning.
+- Requests with option sets other than `[]` and `[.alert, .sound]`, including `.alert`, `.sound`, `.badge`, `.carPlay`,
+  `.criticalAlert`, `.providesAppNotificationSettings`, `.announcement` and `.timeSensitive` individually, all other
+  combinations, and unrecognized bits. Whether each answers at once, remains pending, gives an error, or changes the
+  authorization state is unspecified. A future oracle run with disposable app authorization state is needed to explore
+  these sets safely: entitlement requirements and immediate grants may cause behavior unlike Q6 or Q7.
+- Several simultaneous nonempty unanswered requests and cancelling the task that waits for one.
