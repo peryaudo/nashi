@@ -61,16 +61,17 @@ further probe that needs another font file inside the simulator is written.
 
 ## Probe setup outside the single-font scope
 
-`break_nonbreaking_variants` includes U+202F, which neither bundled BIZ face contains (the file character maps).
-The oracle reports a different ascent, descent and advance for that line in `break_nonbreaking_variants`.
-It needs a probe setup that measures an available glyph in the pinned fonts; matching the simulator's fallback
-font is outside this item. The U+2011 measurements use the BIZ line metrics.
+The earlier `break_nonbreaking_variants` included U+202F, which neither bundled BIZ face contains (the file character maps).
+The oracle reported a different ascent, descent and advance for that line. Matching the simulator's fallback font is
+outside this item. The probe now uses U+00A0 between digits, a character present in both bundled faces, with the U+2011
+case retained because its recorded line metrics agree with BIZ. The revised probe awaits fresh oracle values.
 
 ## Public conformance
 
 After the probe font lookup repair and oracle refresh, the target judge reported 133/133 PASS. With the
 review changes and the five additional public probes, it reported 137/138 PASS, with only
-`break_nonbreaking_variants` failing for the fallback-dependent U+202F case described above. The new
+the earlier `break_nonbreaking_variants` failing for the fallback-dependent U+202F case described above. The revised
+probe awaits a new judge run. The new
 registration error, numeric punctuation, dash and zero-width probes pass. The `scope_values` probe passes
 after freezing the stored layout of `CTFontManagerScope` for cross-module `BitwiseCopyable` lowering.
 The target test `test_coretext_liberation_sans_measurement` also passes, including the P-space fitting-width

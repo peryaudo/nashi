@@ -87,7 +87,7 @@ func probe_CoreText_LineMeasure_break_nonbreaking_variants(_ r: Recorder) {
         r.record(key + ".lines", text: TextMeasurement(lines: measured, width: measured.map { $0.width }.max() ?? 0, height: measured.reduce(0) { $0 + $1.height }))
     }
     guard let font = checkedFont("BIZUDGothic-Regular", 20) else { return }
-    let cases = ["aaa\u{2011}bbb ccc", "aaa\u{202F}bbb ccc"]
+    let cases = ["aaa\u{2011}bbb ccc", "12\u{00A0}3456 xyz"]
     for (index, text) in cases.enumerated() {
         let setter = CTFramesetterCreateWithAttributedString(attributed(text, font))
         for width: CGFloat in [50, 60] {

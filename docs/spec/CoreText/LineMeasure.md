@@ -268,10 +268,11 @@ Left open by the first goldens, all with BIZ UDGothic
 - U45. Latin breaks around punctuation in numeric and alphabetic contexts. `break_numeric_punctuation` checks whether the
   hyphen-minus or slash between digits is a break opportunity, including `2026-12-19`, `10-20`, `1/2`, and longer
   fractions at widths where a break at the punctuation and a forced break within the following digits differ.
-  `break_dash_variants` checks U+2010, en dash (U+2013) and em dash (U+2014), and `break_nonbreaking_variants` checks
-  the no-break hyphen (U+2011) and narrow no-break space (U+202F), each between three-letter words at widths 50 and 60
-  in BIZ at 20. The first-line length and width distinguish an opportunity before or after the character from a forced
-  break within the following word.
+  `break_dash_variants` checks U+2010, en dash (U+2013) and em dash (U+2014). `break_nonbreaking_variants` checks
+  the no-break hyphen (U+2011) between three-letter words and no-break space (U+00A0) between digits at widths
+  50 and 60 in BIZ at 20. The first-line length and width distinguish an opportunity before or after the character from
+  a forced break within the following word. Both bundled faces contain U+00A0 in their character maps. The earlier
+  U+202F input was replaced because neither face contains it.
 - U46. `suggest_zero_width`: for "aaa bbb ccc" at size 20, is a zero width constraint equivalent to an unlimited width,
   an empty result, or an overwide line per character? Record size and fit range at unlimited height and heights 0, 10, 21,
   41 and 61, alongside the same heights with an unlimited width.
@@ -393,10 +394,11 @@ Additional observations
   fractions at 30 and 40 break after three and four characters. These distinguish forced character breaks from break
   opportunities at the internal hyphen-minus and slash. `break_dash_variants`: U+2010, U+2013 and U+2014 end the
   first line at length four at both widths. `break_nonbreaking_variants`: U+2011 gives first line lengths four and five
-  at widths 50 and 60, consistent with forced breaks. U+202F produces different line metrics (ascent 18.564453, descent
+  at widths 50 and 60, consistent with forced breaks. In the earlier version of that probe U+202F produced different line metrics (ascent 18.564453, descent
   4.716797, versus BIZ 17.597656 and 2.402344) and width 12.041016 for the trailing character. The BIZ regular file's
   character map lacks U+202F, so these measurements require font fallback beyond this area's scope. They cannot establish
-  a BIZ-only typographic measurement for the narrow no-break space.
+  a BIZ-only typographic measurement for the narrow no-break space. The revised input with U+00A0 between digits awaits
+  a fresh oracle answer.
 - U46. `suggest_zero_width`: zero width and the largest finite width give identical fit ranges and sizes at each tested
   height; zero width means unlimited width for suggested-size measurement.
 
@@ -431,8 +433,8 @@ reach `nashiUnimplemented`, as does a non-nil frame attributes argument to sugge
 ## Target verification
 
 After the BIZ lookup repair and oracle refresh, `make conform FILTER=CoreText/LineMeasure` reported 133/133 PASS.
-After the review changes and five additional probes, it reported 137/138 PASS; `break_nonbreaking_variants` remains
-open because U+202F requires font fallback. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
+After the review changes and five additional probes, it reported 137/138 PASS; the earlier `break_nonbreaking_variants`
+failed on U+202F, which requires font fallback. The revised U+00A0 input awaits an oracle refresh and a new target judge run. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
 `test_coretext_liberation_sans_measurement`, passed with explicit registration of the Liberation Sans regular face,
 including the P-space fitting-width regression and the unsupported layout diagnostics. The unchanged proportional-font public probes
 still record unavailability, so their passing results do not verify proportional measurement against the oracle.
