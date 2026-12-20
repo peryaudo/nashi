@@ -805,3 +805,17 @@ Not probed: replacing an optional one-to-one partner whose inverse is
 required, with both partners saved, including whether reassignment to another
 owner before save repairs the invalid relationship. Record held references,
 change flags, save error and stored identities.
+
+`relationship_required_one_to_one_replace` tests the remaining one-to-one
+case with an optional Owner.partner and an explicit required Partner.owner
+inverse. Two saved owners initially have different saved partners. Assigning
+the second partner to the first owner displaces the first partner. The case
+records both held directions by value and identity, change flags and changed
+array membership before and after assignment and save, and any save error
+(type, domain, code and comparison with modelValidationFailure). A fresh
+context reads both sets of stored rows and their relationship identifiers.
+`relationship_required_one_to_one_reassign_inverse` and
+`relationship_required_one_to_one_reassign_optional` repeat the replacement
+but reassign the displaced partner to the second owner before the save,
+from the required and optional ends respectively. All three await oracle
+observations.
