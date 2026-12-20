@@ -254,12 +254,9 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 
 ## Not probed
 
-- A non-Equatable CustomReflectable value whose custom mirror omits a field. Change the hidden field in State, an environment value or a view input and record the stored value and body counts.
-- AnyView switching between different view types with the same unqualified name and the same state storage type. Record whether the new type starts with fresh state and whether switching back restores the old state.
+- A non-Equatable CustomReflectable value whose custom mirror omits a field when used as an environment value or a view input. The State case has a public probe.
 - An optional preference key with a non-nil default: record first delivery when no preference is supplied, then an explicit nil override.
-- An optional environment key read by a default sibling and a scoped override sibling. Vary the initial override (nil or non-nil), change it repeatedly between nil and non-nil, and compare with a non-optional key. Record when the unchanged default reader re-evaluates.
-- Composed DynamicProperty with a single nested State or Environment field, or further nesting: record each actual update mutation and the first body read to distinguish the initial installation and evaluation updates.
-- Test more finite sizing proposals with fractional dimensions, including multi-child roots with differing counts and nested groups, to determine pixel alignment and intermediate precision. Also record custom root body counts when measuring before loading.
+- Composed DynamicProperty with another custom DynamicProperty nested inside it: record each actual update mutation and the first body read to distinguish the initial installation and evaluation updates.
 
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
@@ -305,6 +302,22 @@ The probes record initial and late counts and use bounded run-loop turns for mou
 - D9. `same_view_value_two_positions` passes the very same stateful view value into two places
   with distinct environment position keys. Independent writes through the mounted closures
   distinguish separate state storage from shared storage, with counts and frames after each step.
+- E3. The public golden for `environment_optional_default` records default-reader counts of 1, 2 and 2
+  across the initial nil override, a non-nil override and the return to nil. The new repeated-transition
+  and initially non-nil probes compare the first and subsequent nil-to-value transitions, and the
+  non-optional scoped probe controls for changes of a sibling's override without optional storage.
+- V9. The single nested State and Environment probes and the two-State probe record each update's
+  input values and mutation of a stored counter, the values read by body, and counts after each write.
+- V4. `state_custom_reflection_hidden_field` changes a field excluded from a non-Equatable value's
+  custom mirror, repeats the assignment, then changes the visible field as a control. It records the
+  stored values after writes as well as body values, counts and frames.
+- S7. `erased_same_unqualified_name` switches an AnyView between two different enclosing types' Child
+  views with identical state types and initial values. Writes on both sides and a return to the
+  original type distinguish preservation from reinitialization of the state storage.
+- H2. Fractional proposals at eighths of a point and a third of a point are measured for different
+  counts of ForEach children and nested Group children. The results use ordinary value comparison
+  at ProbeKit's six-decimal recording precision to distinguish intermediate rounding of sizes.
+  The nested Group custom root also records body counts and whether the controller loads while measuring.
 
 The target prepares dynamic properties on a copy of the input view using writable field key paths from the official Swift standard library reflection SPI ([ReflectionMirror.swift](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/ReflectionMirror.swift)). Each node owns its mounted state location. This preserves value semantics when a view input is reused.
 
