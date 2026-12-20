@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/duplicate_configuration_same_schema",
+  "records": [
+    {
+      "key": "sameURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "matchingConstants",
+      "kind": "value",
+      "value": ["duplicateConfiguration"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40ed9295923c203fe25e6f4a01aee66ad581712e6d05cbf48e28745b07979183"
+}

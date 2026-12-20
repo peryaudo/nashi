@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/duplicate_configuration_name",
+  "records": [
+    {
+      "key": "sameURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurationCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "files",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7b19137f78d0a0f8b4fc08eed4dcbcdcef23cfba6d57c1fc619b267182d8367"
+}
