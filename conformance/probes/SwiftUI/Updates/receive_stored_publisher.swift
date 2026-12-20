@@ -129,11 +129,12 @@ private struct Root: View {
         journal.writes["other"] = { other = $0 }
         journal.writes["first"] = { source.send($0) }
         journal.writes["second"] = { alternate.send($0) }
+        let captured = other
         return Group {
             if value != 0 {
                 Leaf(journal: journal, value: value)
                     .onReceive(publisher) { incoming in
-                        journal.event("receive:" + String(incoming) + ":capture:" + String(other))
+                        journal.event("receive:" + String(incoming) + ":capture:" + String(captured))
                     }
             }
         }

@@ -124,10 +124,11 @@ private struct Root: View {
         journal.body("root", value)
         journal.writes["value"] = { value = $0 }
         journal.writes["other"] = { other = $0 }
+        let captured = other
         return Leaf(journal: journal, value: value)
-            .onChange(of: value) { _, new in journal.event("two:" + String(new) + ":" + String(other)) }
-            .onChange(of: value) { journal.event("zero:" + String(other)) }
-            .onChange(of: value) { new in journal.event("one:" + String(new) + ":" + String(other)) }
+            .onChange(of: value) { _, new in journal.event("two:" + String(new) + ":" + String(captured)) }
+            .onChange(of: value) { journal.event("zero:" + String(captured)) }
+            .onChange(of: value) { new in journal.event("one:" + String(new) + ":" + String(captured)) }
     }
 }
 

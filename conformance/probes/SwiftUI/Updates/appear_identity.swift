@@ -125,7 +125,7 @@ private struct Root: View {
         journal.writes["value"] = { value = $0 }
         journal.writes["other"] = { other = $0 }
         return Leaf(journal: journal, value: other)
-            .id(value).onAppear { journal.event("appear:" + String(value)) }
+            .onAppear { journal.event("appear:" + String(value)) }.id(value)
     }
 }
 
