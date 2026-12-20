@@ -923,3 +923,19 @@ is tracked independently of the parent's changed flag. On a concurrent
 save the implementation combines that addition with the committed membership
 and refreshes the saving context's held array. An ordinary relationship
 assignment marks the parent changed and uses the snapshot replacement path.
+
+## Cross-context competing to-one edits
+
+`context_concurrent_move_optional` and `context_concurrent_move_required`
+start with three saved parents and a saved child pointing to the first.
+Both contexts fetch and hold all three parents and the child before editing.
+The first context moves the child to the second parent and saves; without
+refetching, the second context moves its held child to the third parent and
+saves. `context_concurrent_move_then_clear` uses the optional reference and
+instead clears it in the second context. All three probes observe both held
+sets of parent arrays, the child's held reference values and object identity,
+context and model change flags and membership in changedModelsArray after
+assignments and saves. They record the second save's outcome, NSError domain
+and code and comparison with modelValidationFailure, and fetch all stored
+parents and their memberships and the child's parent and identifier in a
+third context. These cases await oracle goldens.
