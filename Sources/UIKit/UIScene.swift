@@ -45,6 +45,7 @@ open class UIWindowScene: UIScene {
         init(_ value: UIWindow) { self.value = value }
     }
     private var members: [WindowReference] = []
+    private var keyHistory: [WindowReference] = []
     open var windows: [UIWindow] { members.compactMap(\.value) }
     open var keyWindow: UIWindow? { windows.first(where: \.isKeyWindow) }
     open var screen: UIScreen { .main }
@@ -57,6 +58,19 @@ open class UIWindowScene: UIScene {
 
     internal func removeWindow(_ window: UIWindow) {
         members.removeAll { $0.value == nil || $0.value === window }
+        keyHistory.removeAll { $0.value == nil || $0.value === window }
+    }
+
+    internal func rememberKeyWindow(_ window: UIWindow) {
+        keyHistory.removeAll { $0.value == nil || $0.value === window }
+        keyHistory.append(WindowReference(window))
+    }
+
+    internal func restoreKeyWindow() {
+        // SceneLifecycle Q12: fallback can disagree with membership order.
+        let history = keyHistory.reversed().compactMap(\.value)
+        let remaining = windows.reversed().filter { window in !history.contains { $0 === window } }
+        (history + remaining).first { !$0.isHidden && $0.canBecomeKey }?.makeKey()
     }
 }
 

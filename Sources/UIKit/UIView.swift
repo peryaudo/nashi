@@ -791,7 +791,7 @@ open class UIWindow: UIView {
                     Self.keyWindow = nil
                     resignKey()
                     if Self.keyWindow == nil {
-                        windowScene?.windows.reversed().first { !$0.isHidden && $0.canBecomeKey }?.makeKey()
+                        windowScene?.restoreKeyWindow()
                     }
                 }
             } else {
@@ -893,6 +893,7 @@ open class UIWindow: UIView {
         guard canBecomeKey, !isKeyWindow else { return }
         let previous = Self.keyWindow
         Self.keyWindow = self
+        windowScene?.rememberKeyWindow(self)
         previous?.resignKey()
         guard isKeyWindow else { return }
         becomeKey()
