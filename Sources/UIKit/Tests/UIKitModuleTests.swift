@@ -859,11 +859,13 @@ final class UIKitAppLaunchTests: XCTestCase {
                     let moved = readScroll.safeAreaInsets
                     precondition(moved != original)
                     parent.frame.origin.y = 0
+                    precondition(readScroll.safeAreaInsets == moved)
+                    precondition(unreadScroll.safeAreaInsets == moved)
 
                     readScroll.removeFromSuperview()
                     unreadScroll.removeFromSuperview()
-                    precondition(readScroll.safeAreaInsets == original)
-                    precondition(unreadScroll.safeAreaInsets == original)
+                    precondition(readScroll.safeAreaInsets == moved)
+                    precondition(unreadScroll.safeAreaInsets == moved)
                     precondition(readScroll.adjustedContentInset == unreadScroll.adjustedContentInset)
                 }
             }

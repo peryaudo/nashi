@@ -307,9 +307,10 @@ remain separate.
   retention rules contradict D15's general statement about a view without
   a visible hierarchy for the scroll views tested. The subsequent plain-view
   probes establish the same retention behavior. The model establishes the
-  cached inset on attachment, the view's own geometry changes and layout,
-  and captures the current geometry before removing a subtree from its old
-  window. Reading the getter does not change the cached value.
+  cached inset on attachment, the view's own geometry changes and layout.
+  Removal retains the last established value even if ancestor geometry
+  has changed without layout, as shown by the later pending-hierarchy
+  probes. Reading the getter does not change the cached value.
 - S23: `snapshot_indicator_second_layout` shows identical leading/trailing
   geometry after the second layout. For fitting content the model uses
   trailing alignment and a minimum thumb length of 7 points, which is
@@ -434,27 +435,46 @@ remain separate.
   the oracle probes above establish their timing for center, parent movement,
   reparenting and first show.
 
-## Nested safe-area and pending hierarchy probes awaiting oracle answers
+## Nested safe-area and pending hierarchy oracle answers
 
-- S18–S19 and D15: `safe_area_nested_plain_automatic`,
-  `safe_area_nested_plain_never`, `safe_area_nested_scroll_automatic` and
-  `safe_area_nested_scroll_never` observe a child at the outer scroll view's
-  content origin. The outer view fills a shown window and has tall content.
-  Each records the outer offset and the child's safe-area insets at entry,
-  at offset zero, at offset (0, 100), and at the bottom of the outer content
-  including any adjusted bottom inset, both immediately and after layout.
-  The nested scroll variants also record the inner adjusted insets, offset,
-  and callback log, with each callback recording the three inner values.
-  These distinguish clipping or inset coverage by the outer scroll view
-  from computing the child's insets from its screen rectangle.
-- D15 and S18–S19: The `safe_area_pending_*` probes start with a laid-out
-  plain or scroll child at the origin of a parent either overlapping the
-  top excluded region or wholly inside it. The parent moves from one
-  position to the other without layout. The child is then removed, or
-  attached to a parent in a second shown window whose geometry matches
-  the original established position. The probes record the child safe
-  area before the move, immediately afterward, after removal or transfer,
-  and after layout. Scroll variants also record adjusted insets and offset
-  and log the corresponding callback values throughout the transition.
-  They distinguish retention of the last laid-out inset from recomputation
-  at detachment and reveal any intermediate callbacks on window transfer.
+- S18–S19 and D15: `safe_area_nested_plain_automatic` and
+  `safe_area_nested_scroll_automatic` record zero inner safe insets at
+  entry, after layout, at zero outer offset, at (0, 100), and at the
+  outer end (0, 634). The inner scroll also retains zero adjusted insets
+  and offset, with no callbacks.
+- `safe_area_nested_plain_never` and `safe_area_nested_scroll_never`
+  initially record zero inner safe insets on attaching the outer view.
+  Layout establishes a top inset of 62, retained at every later outer
+  offset including the end (0, 600). The inner scroll records adjusted
+  top 62, offset (0, -62), and one callback at the first layout, with
+  no callbacks on subsequent outer scrolling.
+- These observations establish that the outer scroll view's adjustment
+  consumes the safe-area contribution for its content descendants, that
+  unconsumed insets apply in content coordinates independent of the
+  outer bounds origin, and that nested insets are established on layout
+  rather than on entry. The model applies the remaining exclusion
+  regions to the descendant's content-space rectangle and uses the
+  content extent, at least the available viewport, for its region.
+- All `safe_area_pending_*` probes retain the previous established inset
+  immediately after the parent's move without layout. Removal retains
+  that value even after detached layout. Transfer to the second shown
+  window whose geometry matches the original position also retains the
+  inset, with no intermediate callback in either direction. The scroll
+  variants retain their original adjusted inset and offset and have
+  empty callback logs. This supersedes the earlier assumption that
+  detachment should recompute the pending geometry. The model captures
+  no new geometry in the old hierarchy before removal or transfer;
+  attachment establishes the new hierarchy's viewport insets.
+
+## Not probed
+
+- For a full-screen outer scroll view of content size (402, 1474), with
+  adjustment disabled, place a 180-point child at y = 1294 and record its
+  bottom safe inset before and after scrolling to the end. The origin
+  probes do not establish the lower boundary of the content coordinate
+  exclusion region.
+- With the child at the content origin and adjustment disabled, assign
+  the outer scroll view positive content insets (top 10, bottom 20).
+  Record the child's safe and adjusted insets after layout, including
+  after switching the outer adjustment to automatic. The observations
+  above use zero explicit content insets.

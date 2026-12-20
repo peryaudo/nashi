@@ -55,14 +55,16 @@ open class UIScrollView: UIView {
         }
     }
     private var indicatorViews: [ScrollIndicatorView] = []
-    private var indicatorBottomPadding: CGFloat = 0
+    internal private(set) var indicatorBottomPadding: CGFloat = 0
 
-    internal override func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) -> Bool {
-        let safeAreaChanged = super.establishScreenInsets(for: rect, in: screenFrame)
+    internal override func establishInsets(for rect: CGRect, in region: CGRect, excluded: UIEdgeInsets,
+                                           indicatorBottomExclusion: CGFloat) -> Bool {
+        let safeAreaChanged = super.establishInsets(for: rect, in: region, excluded: excluded,
+                                                    indicatorBottomExclusion: indicatorBottomExclusion)
         let oldPadding = indicatorBottomPadding
-        // S23: the lower indicator exclusion extends 62 points into
-        // the pinned screen, independently of the content safe area.
-        indicatorBottomPadding = min(62, max(0, rect.maxY - screenFrame.maxY + 62))
+        // S23: the lower indicator exclusion is independent of the content safe area.
+        indicatorBottomPadding = min(indicatorBottomExclusion,
+                                     max(0, rect.maxY - region.maxY + indicatorBottomExclusion))
         return safeAreaChanged || oldPadding != indicatorBottomPadding
     }
 

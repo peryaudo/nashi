@@ -69,10 +69,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             willRemoveSubview(child)
             child.willMove(toSuperview: nil)
             let hadWindow = child.hasAttachedWindow
-            if hadWindow {
-                child.willChangeWindow(nil)
-                child.refreshRetainedSafeAreaInsets()
-            }
+            if hadWindow { child.willChangeWindow(nil) }
             child.layer.removeFromSuperlayer()
             cachedSubviews = nil
             child.updateWindow(nil)
@@ -193,28 +190,63 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         willMove(toWindow: newWindow)
         for child in subviews { child.willChangeWindow(newWindow) }
     }
+    private var enclosingScrollView: UIScrollView? {
+        var ancestor = superview
+        while let view = ancestor {
+            if let scroll = view as? UIScrollView { return scroll }
+            ancestor = view.superview
+        }
+        return nil
+    }
     internal func retainSafeAreaInsets(viewportSizeChanged: Bool = false) {
         var changed = false
         if let host = (self as? UIWindow) ?? window, host.hasEstablishedSafeArea {
-            // The pinned screen's inset, limited by the host's excluded regions.
-            let screenFrame = host.screen.bounds
-            let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
-            changed = establishScreenInsets(for: rect, in: screenFrame)
+            if let scroll = enclosingScrollView {
+                let adjusted = scroll.adjustedContentInset
+                let safe = scroll.safeAreaInsets
+                // A scroll view's children use its content coordinates and
+                // the safe-area contribution its adjusted inset has not consumed.
+                let width = max(scroll.contentSize.width, scroll.bounds.width - adjusted.left - adjusted.right)
+                let height = max(scroll.contentSize.height, scroll.bounds.height - adjusted.top - adjusted.bottom)
+                if width.isFinite, height.isFinite {
+                    func remaining(_ excluded: CGFloat, _ inset: CGFloat) -> CGFloat {
+                        max(0, excluded - max(0, inset))
+                    }
+                    let excluded = UIEdgeInsets(
+                        top: remaining(safe.top, adjusted.top), left: remaining(safe.left, adjusted.left),
+                        bottom: remaining(safe.bottom, adjusted.bottom), right: remaining(safe.right, adjusted.right))
+                    let region = CGRect(x: 0, y: 0, width: width, height: height)
+                    changed = establishInsets(for: convert(bounds, to: scroll), in: region, excluded: excluded,
+                        indicatorBottomExclusion: remaining(scroll.indicatorBottomPadding, adjusted.bottom))
+                }
+            } else {
+                // The pinned screen's inset, limited by the host's excluded regions.
+                let screenFrame = host.screen.bounds
+                let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+                changed = establishInsets(for: rect, in: screenFrame,
+                    excluded: UIEdgeInsets(top: 62, left: 0, bottom: 34, right: 0), indicatorBottomExclusion: 62)
+            }
         }
         if changed || viewportSizeChanged {
             layoutPending = true
             screenGeometryDidChange(viewportSizeChanged: viewportSizeChanged)
         }
     }
-    internal func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) -> Bool {
+    internal func establishInsets(for rect: CGRect, in region: CGRect, excluded: UIEdgeInsets,
+                                  indicatorBottomExclusion: CGFloat) -> Bool {
         let previous = establishedSafeAreaInsets
         establishedSafeAreaInsets = UIEdgeInsets(
-            top: min(62, max(0, screenFrame.minY + 62 - rect.minY)),
-            left: 0, bottom: min(34, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
+            top: min(excluded.top, max(0, region.minY + excluded.top - rect.minY)),
+            left: min(excluded.left, max(0, region.minX + excluded.left - rect.minX)),
+            bottom: min(excluded.bottom, max(0, rect.maxY - region.maxY + excluded.bottom)),
+            right: min(excluded.right, max(0, rect.maxX - region.maxX + excluded.right)))
         return establishedSafeAreaInsets != previous
     }
     internal func screenGeometryDidChange(viewportSizeChanged: Bool) {}
     fileprivate func refreshRetainedSafeAreaInsets() {
+        // Scroll content establishes its own safe area during layout, after
+        // its scroll ancestor has established the adjusted insets.
+        guard enclosingScrollView == nil else { return }
         retainSafeAreaInsets()
         for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
     }
@@ -234,7 +266,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             oldParent?.willRemoveSubview(view)
             view.willMove(toSuperview: self)
         }
-        if windowChanged { view.refreshRetainedSafeAreaInsets() }
         var layers = layer.sublayers ?? []
         layers.removeAll { $0 === view.layer }
         let index = position(layers)
@@ -299,10 +330,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let hadWindow = window != nil
         parent.willRemoveSubview(self)
         willMove(toSuperview: nil)
-        if hadWindow {
-            willChangeWindow(nil)
-            refreshRetainedSafeAreaInsets()
-        }
+        if hadWindow { willChangeWindow(nil) }
         layer.removeFromSuperlayer()
         updateWindow(nil)
         parent.cachedSubviews = nil
