@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftData/Store/unique_reversed_both",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedCodes",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "storedNames",
+      "kind": "value",
+      "value": ["two"]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["incoming"]
+    },
+    {
+      "key": "storedIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f523111ff686dd0384f1402229bec7ef3f1395973137879205774e0ca1d5b2c8"
+}

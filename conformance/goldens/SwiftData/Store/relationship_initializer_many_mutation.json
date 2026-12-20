@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftData/Store/relationship_initializer_many_mutation",
+  "records": [
+    {
+      "key": "beforeMutation.members",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "beforeMutation.inverse",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "beforeMutation.attached",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "afterMutation.members",
+      "kind": "value",
+      "value": [7, 12]
+    },
+    {
+      "key": "afterMutation.inverse",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "afterMutation.attached",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "inserted.members",
+      "kind": "value",
+      "value": [7, 12]
+    },
+    {
+      "key": "inserted.inverse",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "inserted.attached",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "saved.members",
+      "kind": "value",
+      "value": [7, 12]
+    },
+    {
+      "key": "saved.inverse",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c611e0eb2201c7afbd0462a11a33db8a65744055f60a38e5e2a02cfbd308f602"
+}

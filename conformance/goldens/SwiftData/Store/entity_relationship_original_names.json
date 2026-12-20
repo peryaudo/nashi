@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/entity_relationship_original_names",
+  "records": [
+    {
+      "key": "Child.parent.originalName",
+      "kind": "value",
+      "value": "parent"
+    },
+    {
+      "key": "Child.parent.inverseName",
+      "kind": "value",
+      "value": "children"
+    },
+    {
+      "key": "Parent.children.originalName",
+      "kind": "value",
+      "value": "oldChildren"
+    },
+    {
+      "key": "Parent.children.inverseName",
+      "kind": "value",
+      "value": "parent"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4471a817ad1f7c9b148c66f6ac05a6b6f04d88e87b61ba80b957e8d8e8fa5589"
+}

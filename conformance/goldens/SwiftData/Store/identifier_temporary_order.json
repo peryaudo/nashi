@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/identifier_temporary_order",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strictOrder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatedOrder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "temporaryVersusSaved",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d06ad97ac5c9e1a85c4155f9c0353c5f4b1998397cfa02e24fc9d01ff134df4"
+}

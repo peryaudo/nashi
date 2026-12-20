@@ -1,0 +1,25 @@
+{
+  "probe": "SwiftData/Store/identifier_coding_temporary",
+  "records": [
+    {
+      "key": "shape",
+      "kind": "value",
+      "value": {
+        "implementation": {
+          "entityName": "string",
+          "isTemporary": "scalar",
+          "primaryKey": "string",
+          "uriRepresentation": "string"
+        }
+      }
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9d76bb7916fb7c6e85a98802ac9e7a8406664345b1bacaea9214f3ce760eba6"
+}

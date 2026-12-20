@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/configuration_missing_model_insert",
+  "records": [
+    {
+      "key": "containerIncludes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurationIncludes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0537fda3c3025c0f80f1df29d1e3cea7f025bd72b28d670cdbf79262e168aac"
+}

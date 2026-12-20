@@ -1,0 +1,32 @@
+{
+  "probe": "SwiftData/Store/identifier_coding_factory",
+  "records": [
+    {
+      "key": "shape",
+      "kind": "value",
+      "value": {
+        "implementation": {
+          "entityName": "string",
+          "isTemporary": "scalar",
+          "primaryKey": "string",
+          "storeIdentifier": "string",
+          "typedPrimaryKey": "scalar",
+          "uriRepresentation": "string"
+        }
+      }
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "stringKeyComparison",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d26ada65d95c9baf0978d5b2e0562ba51875a9fc912c1cfd5921e9eb813b8cfc"
+}

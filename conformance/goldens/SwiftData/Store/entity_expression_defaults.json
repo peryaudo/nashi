@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftData/Store/entity_expression_defaults",
+  "records": [
+    {
+      "key": "absent.hasDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "numbers.hasDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numbers.numbers",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "optional.hasDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "optional.integer",
+      "kind": "value",
+      "value": 23
+    },
+    {
+      "key": "produced.hasDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "produced.integer",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "strings.hasDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "strings.strings",
+      "kind": "value",
+      "value": ["inside", "outside"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2795dfad266ce166ff843cf531a27f7a7cebbc2d1efb1282ba5517423d9f5113"
+}

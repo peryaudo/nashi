@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/configuration_missing_model_setup",
+  "records": [
+    {
+      "key": "containerIncludes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurationIncludes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "configurationCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0d84c344aad799b829c6a13ab4edd51af2773d90fda4f82cbcbba2df514de0c"
+}

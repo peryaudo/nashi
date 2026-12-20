@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftData/Store/context_relationship_attribute_changes",
+  "records": [
+    {
+      "key": "initialMembers",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldNames",
+      "kind": "value",
+      "value": ["updated", "original"]
+    },
+    {
+      "key": "heldMembers",
+      "kind": "value",
+      "value": [
+        [1],
+        [1, 2]
+      ]
+    },
+    {
+      "key": "storedNames",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "storedMembers",
+      "kind": "value",
+      "value": [
+        [1, 2]
+      ]
+    },
+    {
+      "key": "storedChildren",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "parentOf1",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "parentOf2",
+      "kind": "value",
+      "value": "original"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a98c1c67a9f84828e352b178b41409b724de67ab6c29b0c71649f629e122f8d"
+}
