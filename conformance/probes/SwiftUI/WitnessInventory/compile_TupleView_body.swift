@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import SwiftUI
+import ProbeKit
+
+@MainActor
+func probe_SwiftUI_WitnessInventory_compile_TupleView_body(_ r: Recorder) {
+    func check<T>(_ type: TupleView<T>.Type) {
+        let reference: @MainActor (TupleView<T>) -> TupleView<T>.Body = { $0.body }
+        _ = reference
+    }
+    check(TupleView<(Text, Text)>.self)
+    r.record("compiles", true)
+}

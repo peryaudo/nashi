@@ -112,6 +112,15 @@ declares the member itself or takes a default implementation, as `OptionSet` typ
 
 No probe reads `body` at run time.
 
+The public probes use separate metatype observations for U1, including each conditional `Group`
+conformance, and for U3. U4 records the reflected body type names together for the three supplied
+shapes and a probe-defined shape. U2 has separate compile-only probes so that an isolation diagnostic
+does not obscure whether the witness itself has the expected signature on the main actor. A compiler
+warning or error about isolation in U2 must be interpreted separately from the witness inventory.
+
+The holdout samples U1 for generic view, scene, toolbar content and shape types with different concrete
+specializations from the public probes. The remaining observations use the public probes.
+
 ## Unspecified: confirm with a probe
 
 - U1. The type of `Body` for each type of the three `body` rows. The comparison `T.Body.self == Never.self`
