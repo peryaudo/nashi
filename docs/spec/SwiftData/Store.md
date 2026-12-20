@@ -894,3 +894,29 @@ membership snapshots, including when the target record no longer exists.
 Reassigning or restoring the required relationship in the local context
 resolves that change; pending one-to-one inverse restorations are also
 considered before validation. Failed saves retain the unresolved changes.
+
+## Cross-context insertions through the to-one side
+
+The following U13 cases keep the to-many arrays exclusively as observations.
+They distinguish changes propagated by assignment of a child's parent from
+explicit membership edits to the parent's array.
+
+- `context_concurrent_to_one_required` initializes new children with their
+  required parent in each of two contexts holding the same saved parent,
+  and explicitly inserts those children without mutating the array.
+  `context_concurrent_to_one_optional` assigns each new child's optional
+  parent property and inserts it. Both observe the parent arrays and change
+  flags immediately after relationship assignment or initialization, after
+  insertion and after each save. They record membership in changedModelsArray,
+  pending array counts, the second save's result or NSError domain and code,
+  and the new children's held relationships. A third context reads the
+  stored membership and each child's parent.
+- `context_stale_to_one_after_move` has the first context set a saved child's
+  optional parent to a different parent and save. The second context, still
+  holding both original parent instances without refetching, assigns the
+  original parent to a new child and inserts it using only the to-one side.
+  The case records the held arrays, pending flags and array counts at each
+  operation, both the second save's outcome and the stored memberships and
+  each child's parent in a fresh context.
+
+All three cases await oracle goldens.
