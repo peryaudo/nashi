@@ -122,7 +122,7 @@ The following answers refer to the public goldens in `SwiftData/Query` by probe 
 - Q21: `rebuild_membership` evaluates once per subsequent insert, even when the rebuilt filter excludes it. Its pending matching insertion precedes the saved model with an equal sort key.
 - Q22: `remount` records no evaluation while removed and one with the latest results on remount.
 - Q23: `on_change_parent_state` records three initial query-view evaluations and two parent-output evaluations, then two and one more respectively after insertion.
-- Q24: `without_container` records an empty result in one evaluation.
+- Q24: `without_container` records an empty result in one evaluation. `default_context_facts` records one evaluation with identical environment and query contexts, stable identities on repeated reads, empty schemas, autosave enabled on both, and nil fetch error.
 - Q25: `replace_container` records two evaluations with the replacement container's data.
 
 ### Compile probes
@@ -154,8 +154,8 @@ The first public set observes Q1–Q25. The hosting-controller probes record the
 
 The holdout set samples the same behaviors with different data: initial populated results, reverse ordering, filter-only results, matching insertion, visible deletion, entry into a filter after a property change, rollback of insertion, a saved insertion from another context, a rebuilt sort order, and simultaneous updates to two queries in one view. See `conformance/holdout/` for that set. The public results above are drawn from the recorded goldens.
 
-## First review observations awaiting oracle
+## First review observations
 
-- `string_key_path_order` extends Q6 with mixed case, embedded numbers, an accented letter and an optional nil. It records the forward and reverse orders from each string key path and the corresponding default `SortDescriptor` fetch, distinguishing natural collation from Swift string ordering. These initializers offer no locale parameter. The probe observes their default behavior under the oracle process's standing locale, without changing process settings.
-- `saved_pending_ties` extends Q6 and Q21 with one saved row and one pending row sharing a sort key. It records each forward and reverse key-path query (including optional keys), each descriptor-array query and the equivalent fetch before and after saving. It does not assume a tie-breaking rule.
-- `default_context_facts` extends Q24 with the identity of the environment and query contexts, repeated reads of both, their container schema entity names and autosave settings, and whether the query reports a fetch error. It observes the process's default context without modifying it.
+- `string_key_path_order` extends Q6. Key-path queries use Swift string ordering for the recorded mixed-case, accented and embedded-number keys, in both directions. The nil optional key precedes all others forward and follows them in reverse. The corresponding default `SortDescriptor` fetch instead records natural collation (for example, `item 2` precedes `item 10` forward). Query key-path sorting therefore differs from the corresponding fetch sort descriptor.
+- `saved_pending_ties` extends Q6 and Q21 with one saved and one pending equal sort key in both directions and optional and descriptor-array forms, before and after saving. Three oracle runs disagreed, so it is quarantined and establishes no tie-breaking rule beyond Q21's existing observation.
+- `default_context_facts` settles the default-context facts in Q24. The oracle did not record identity with the fallback container's main context or its save timing.

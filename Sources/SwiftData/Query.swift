@@ -129,7 +129,12 @@ extension Query: DynamicProperty {}
 
 private enum QueryContextKey: EnvironmentKey {
     static var defaultValue: ModelContext? { nil }
-    nonisolated(unsafe) static let fallback = ModelContext(try! ModelContainer(for: Schema(), configurations: [ModelConfiguration(isStoredInMemoryOnly: true)]))
+    nonisolated(unsafe) static let fallback: ModelContext = {
+        let container = try! ModelContainer(for: Schema(), configurations: [ModelConfiguration(isStoredInMemoryOnly: true)])
+        let context = ModelContext(container)
+        context.autosaveEnabled = true
+        return context
+    }()
 }
 
 internal enum QueryChange {
