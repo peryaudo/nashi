@@ -105,6 +105,8 @@ Making an image
 - D2. `init(data:)` and `init(data:scale:)` accept data in a format the system supports and answer
   nil when no image can be made from it. [data]
 - D3. `init(cgImage:)` and `init(cgImage:scale:orientation:)` are not failable in Swift. [cg]
+  Both CGImage initializers and both data initializers are designated, as declared in
+  [cg] and [data]. Subclasses can call them as superclass initializers.
 - D4. The scale divides the pixel size to give `size`. It is 1 unless it is given or comes from a
   file name. [data] [cg] [scale]
 - D5. `size` is in points and takes the orientation into account. Size times scale is the size in

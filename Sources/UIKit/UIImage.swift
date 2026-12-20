@@ -104,8 +104,13 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         super.init()
     }
 
-    public convenience init(cgImage: CGImage) {
-        self.init(cgImage: cgImage, scale: 1, orientation: .up)
+    public init(cgImage: CGImage) {
+        backing = cgImage
+        storedScale = 1
+        orientation = .up
+        mode = .automatic
+        alignment = .zero
+        super.init()
     }
 
     public init(cgImage: CGImage, scale: CGFloat, orientation: Orientation) {
@@ -126,11 +131,27 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         super.init()
     }
 
-    public convenience init?(data: Data) {
-        self.init(data: data, scale: 1)
+    public init?(data: Data) {
+        guard let decoded = UIImage.decode(data) else { return nil }
+        backing = decoded.image
+        storedScale = 1
+        orientation = decoded.orientation
+        mode = .automatic
+        alignment = .zero
+        super.init()
     }
 
-    public convenience init?(data: Data, scale: CGFloat) {
+    public init?(data: Data, scale: CGFloat) {
+        guard let decoded = UIImage.decode(data) else { return nil }
+        backing = decoded.image
+        storedScale = scale <= 0 ? 1 : scale
+        orientation = decoded.orientation
+        mode = .automatic
+        alignment = .zero
+        super.init()
+    }
+
+    private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {
         guard let source = CGImageSourceCreateWithData(data as CFData, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0, nil) ?? nashiImageSourceCreatePartialJPEG(source) else { return nil }
         let orientation: Orientation
@@ -144,7 +165,7 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         case 8: orientation = .left
         default: orientation = .up
         }
-        self.init(cgImage: image, scale: scale, orientation: orientation)
+        return (image, orientation)
     }
 
     open var cgImage: CGImage? { backing }
