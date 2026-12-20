@@ -1,0 +1,48 @@
+{
+  "probe": "UserNotifications/Center/zz_request_z_empty_async",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attempted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "granted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "settingsAnswered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6112ccaa2702e96a303a22fe47d0bc0d8a83950311ee4c34d39a9960ec682f50"
+}
