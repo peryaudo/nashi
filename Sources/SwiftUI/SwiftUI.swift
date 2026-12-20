@@ -614,8 +614,9 @@ public protocol NavigationViewStyle {}
             CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
             CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY)
         ].map { $0.applying(transform) }
-        representation = elements.isEmpty && transform == .identity ? .rectangle : .elements
-        rectangleBounds = representation == .rectangle ? rect.standardized : nil
+        representation = elements.isEmpty && transform.b == 0 && transform.c == 0 &&
+            transform.a > 0 && transform.d > 0 ? .rectangle : .elements
+        rectangleBounds = representation == .rectangle ? rect.applying(transform) : nil
         roundedBounds = nil
         elements += [.move(to: points[0]), .line(to: points[1]), .line(to: points[2]), .line(to: points[3]), .closeSubpath]
     }

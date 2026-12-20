@@ -63,10 +63,14 @@ extension Path {
             }
             switch (token, numbers.count) {
             case ("m", 2): elements.append(.move(to: point(0)))
-            case ("l", 2): elements.append(.line(to: point(0)))
-            case ("q", 4): elements.append(.quadCurve(to: point(2), control: point(0)))
-            case ("c", 6): elements.append(.curve(to: point(4), control1: point(0), control2: point(2)))
-            case ("h", 0): elements.append(.closeSubpath)
+            case ("l", 2):
+                if !elements.isEmpty { elements.append(.line(to: point(0))) }
+            case ("q", 4):
+                if !elements.isEmpty { elements.append(.quadCurve(to: point(2), control: point(0))) }
+            case ("c", 6):
+                if !elements.isEmpty { elements.append(.curve(to: point(4), control1: point(0), control2: point(2))) }
+            case ("h", 0):
+                if !elements.isEmpty { elements.append(.closeSubpath) }
             default: return nil
             }
             numbers.removeAll()
@@ -80,11 +84,11 @@ extension Path {
                                         transform: CGAffineTransform = .identity) {
         guard !rect.isNull else { return }
         // Axis-aligned scaling limits the scaled corners in the transformed rectangle.
-        if transform.b == 0 && transform.c == 0 && transform.a > 0 && transform.d > 0 &&
+        if transform.b == 0 && transform.c == 0 && transform.a != 0 && transform.d != 0 &&
             transform != .identity {
             addRoundedRect(in: rect.applying(transform),
-                           cornerSize: CGSize(width: cornerSize.width * transform.a,
-                                              height: cornerSize.height * transform.d),
+                           cornerSize: CGSize(width: cornerSize.width * abs(transform.a),
+                                              height: cornerSize.height * abs(transform.d)),
                            style: style)
             return
         }

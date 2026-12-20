@@ -168,21 +168,27 @@ updates to the shape or its frame. These are also observed by the public set.
 
 The public goldens record the answers above.
 
-## Review probes awaiting oracle results
+## Review oracle observations
 
-- E13: `path_parse_quadratic`, `path_parse_leading_line` and
-  `path_parse_move_after_close` record parsing success and the resulting elements,
-  including the current point and bounds. The quadratic has distinct control and end points.
-- E3: `rounded_combined_transforms` applies unequal scaling and rotation in both
-  orders. `rounded_reflection` reflects each axis separately. Both record the
-  elements, bounds and current point for both corner styles.
-- E11: `path_equality_parsed` compares separately parsed identical paths and a
-  distinct path. `path_equality_translated` compares a directly constructed rectangle
-  with a translated rectangle whose final coordinates agree.
-- U1–U2: `update_filled_rectangle`, `update_filled_path`, `update_filled_custom`
-  and `update_stroked_inset` record the owner and child body evaluation counts,
-  global frames and snapshots at mount, an equal-input owner update, and a style change.
-  The custom shape also records the distinct path rectangles at each step.
+- E13: `path_parse_quadratic` accepts control-first quadratic coordinates and
+  returns the tight curve bounds, with a height of 5 for the control at y=10.
+  `path_parse_leading_line` accepts the line command but returns an empty
+  path. `path_parse_move_after_close` retains the first closed subpath and
+  the second move and line, with current point at the latter line's endpoint.
+- E3: `rounded_combined_transforms` records the original corner geometry
+  mapped by each of the two combined transforms, and bounds of the
+  transformed rectangle. `rounded_reflection` records a standardized
+  reflected rectangle with its initial move still at the middle of the right
+  edge and the usual corner order.
+- E11: `path_equality_parsed` records equality of separately parsed identical
+  paths and inequality for different elements. `path_equality_translated`
+  records equality of a directly constructed and a translated rectangle
+  with matching final coordinates.
+- U1–U2: `update_filled_rectangle` and `update_filled_custom` record child
+  counts 1, 1, 2 across the initial, equal, and changed style inputs.
+  `update_filled_path` and `update_stroked_inset` record 1, 2, 3.
+  The custom shape records its local path rectangle at mount and on the
+  changed style, and no new path rectangle on the equal-input update.
 
 ## Not probed: hit testing
 

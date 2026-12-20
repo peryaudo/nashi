@@ -555,6 +555,7 @@ extension Environment: MountProperty {
     fileprivate var listRowVisible = false
     fileprivate var isAppearanceNode = false
     fileprivate var keepsListConditionalSection = false
+    var shapePathInput: (revision: Int, rect: CGRect)?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
     var modifierContent: (any View)?
@@ -1291,7 +1292,7 @@ extension GeometryReader: LayoutView {
             }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale))
         }
         if let shape = view as? any Shape {
-            var layout = shapeLayout(shape, engine: self)
+            var layout = shapeLayout(shape, engine: self, node: node, revision: revision)
             layout.rowIdentity = isBuildingList ? ObjectIdentifier(node) : nil
             return layout
         }
@@ -2589,12 +2590,16 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     }
 }
 
-@MainActor private func shapeLayout(_ shape: any Shape, engine: ViewEngine, rectangleColor: UIColor? = .black) -> ViewLayout {
+@MainActor private func shapeLayout(_ shape: any Shape, engine: ViewEngine, node: ViewNode, revision: Int, rectangleColor: UIColor? = .black) -> ViewLayout {
     ViewLayout(count: 1, draw: { rect in
         let scale = UIScreen.main.scale
         let width = (rect.width * scale).rounded(.toNearestOrEven) / scale
         let height = (rect.height * scale).rounded(.toNearestOrEven) / scale
-        _ = shape.path(in: CGRect(x: 0, y: 0, width: width, height: height))
+        let pathRect = CGRect(x: 0, y: 0, width: width, height: height)
+        if node.shapePathInput?.revision != revision || node.shapePathInput?.rect != pathRect {
+            node.shapePathInput = (revision, pathRect)
+            _ = shape.path(in: pathRect)
+        }
         if shape is Rectangle, let rectangleColor { engine.drawColor(rectangleColor, in: rect) }
         return [:]
     })
@@ -2604,7 +2609,7 @@ internal nonisolated struct DefaultShapeBody<S: Shape>: View, LayoutView {
     let shape: S
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        shapeLayout(shape, engine: engine)
+        shapeLayout(shape, engine: engine, node: node, revision: revision)
     }
 }
 
@@ -2614,11 +2619,11 @@ internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, Lay
     let fill: FillStyle?
     let stroke: StrokeStyle?
     fileprivate var requiresInitialRefresh: Bool {
-        stroke != nil || shape is RoundedRectangle
+        stroke != nil || shape is RoundedRectangle || shape is Path
     }
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        shapeLayout(shape, engine: engine, rectangleColor: fill == nil ? nil : (paint as? Color)?.color)
+        shapeLayout(shape, engine: engine, node: node, revision: revision, rectangleColor: fill == nil ? nil : (paint as? Color)?.color)
     }
 }
 

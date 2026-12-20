@@ -42,11 +42,11 @@ The target intersects the shape with the gesture frame, uses local coordinates, 
 
 ## Public probe setup limitations
 
-The target does not declare `Color.blue`. These probes stop at compilation,
-so their recorded oracle frames, snapshots and update counts cannot yet be
-compared: `content_shape_group`, `custom_shape_stroke`,
-`fill_spacing_horizontal`, `fill_spacing_vertical`, `path_view_sizes`,
-`shape_hidden`, `shape_layers`, `stroke_spacing_horizontal`,
-`stroke_spacing_vertical`, and `update_fill`. The probe setup can use the
-declared `Color(UIColor.blue)` initializer since these probes do not measure
-the color's pixels.
+- `content_shape_group` records separate group children and the neighboring
+  view's frame. On the target it fails to compile at the undeclared
+  `Color.green`. The setup can use `Color(UIColor.green)`.
+- `shape_layers` records the base, background, overlay and outer frames as
+  90 by 53 at (156, 424.5), and the host snapshot. The target fails to
+  compile the closure form of `overlay`. The declared view-argument
+  `overlay(_:alignment:)` now shares the background layout machinery and
+  can be used with the same measured stroke as its argument.
