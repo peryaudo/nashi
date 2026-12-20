@@ -56,10 +56,14 @@ public class ModelContext: Equatable {
         model.memory.deleted = false
     }
 
-    private func materialize(_ record: MemoryRecord) -> any PersistentModel {
+    private func materialize(_ record: MemoryRecord, refreshingImplicitChanges: Bool = false) -> any PersistentModel {
         let model: any PersistentModel
         if let existing = heldModel(for: record.identifier) {
-            if existing.memory.dirty || existing.memory.deleted || !existing.memory.changedKeys.isEmpty { return existing }
+            let state = existing.memory
+            if state.dirty || state.deleted ||
+                (!state.changedKeys.isEmpty && !(refreshingImplicitChanges && state.changedKeys.isSubset(of: state.implicitMemberships))) {
+                return existing
+            }
             model = existing
         } else {
             model = record.instantiate()
@@ -137,7 +141,7 @@ public class ModelContext: Equatable {
             }
             var models: [T] = []
             for record in container.records where record.type == T.self {
-                guard let model = materialize(record) as? T else { continue }
+                guard let model = materialize(record, refreshingImplicitChanges: true) as? T else { continue }
                 if descriptor.includePendingChanges && model.isDeleted { continue }
                 models.append(model)
             }
@@ -672,6 +676,22 @@ public class ModelContext: Equatable {
             for model in changes + inserts {
                 try stage(model)
             }
+            // Bring inverse-only additions up to date before unique merging,
+            // so the merge operates on the complete parent's membership.
+            for (token, keys) in membershipChanges.refreshMemberships {
+                guard var record = container.record(token: token) else { continue }
+                for key in keys {
+                    guard let members = membershipChanges.relationships[token]?[key] else { continue }
+                    record = record.replacingRelationship(key, with: members)
+                    if let held = heldModel(for: record.identifier),
+                       let reference = Swift.type(of: key).valueType as? any ModelReference.Type {
+                        held.memory.values[key] = reference.make(members.compactMap { token in
+                            container.record(token: token).map { materialize($0) }
+                        })
+                    }
+                }
+                container.storeRecord(record)
+            }
             var eligible = Set(container.records.filter { $0.identifier.storeIdentifier != nil }.map(\.identifier))
             for model in changes {
                 try mergeConflicts(for: model, among: eligible)
@@ -688,6 +708,7 @@ public class ModelContext: Equatable {
             for (token, relationships) in membershipChanges.relationships {
                 guard var record = container.record(token: token) else { continue }
                 for (key, members) in relationships {
+                    if membershipChanges.refreshMemberships[token]?.contains(key) == true { continue }
                     record = record.replacingRelationship(key, with: members)
                     // A deleted member cannot survive in the saving context's
                     // held array; other concurrent changes stay in the store.
@@ -695,15 +716,9 @@ public class ModelContext: Equatable {
                        let value = held.memory.values[key],
                        let reference = Swift.type(of: key).valueType as? any ModelReference.Type,
                        reference.multiple {
-                        if membershipChanges.refreshMemberships[token]?.contains(key) == true {
-                            held.memory.values[key] = reference.make(members.compactMap {
-                                container.record(token: $0).map(materialize)
-                            })
-                        } else {
-                            let old = referencedModels(value)
-                            let retained = old.filter { container.deletedRecords[$0.persistentModelID.token] == nil }
-                            if retained.count != old.count { held.memory.values[key] = reference.make(retained) }
-                        }
+                        let old = referencedModels(value)
+                        let retained = old.filter { container.deletedRecords[$0.persistentModelID.token] == nil }
+                        if retained.count != old.count { held.memory.values[key] = reference.make(retained) }
                     }
                 }
                 container.storeRecord(record)
@@ -794,11 +809,22 @@ public class ModelContext: Equatable {
     }
 
     internal func lookup(_ id: PersistentIdentifier) -> (any PersistentModel)? {
-        if let model = heldModel(for: id) { return model }
         return container.lock.withLock {
             visited.removeAll()
             defer { visited.removeAll() }
-            return container.record(for: id).map(materialize)
+            if let record = container.record(for: id) { return materialize(record) }
+            if let record = container.deletedRecords[id.token], record.identifier == id {
+                if let held = heldModel(for: id) {
+                    held.memory.invalidated = true
+                    return held
+                }
+                let model = record.instantiate()
+                model.memory.invalidated = true
+                model.memory.context = self
+                register(model)
+                return model
+            }
+            return heldModel(for: id)
         }
     }
 

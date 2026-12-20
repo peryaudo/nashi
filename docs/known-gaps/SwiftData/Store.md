@@ -80,7 +80,7 @@ memo gives the answers in more detail under its headings on cross-context change
 | `concurrent_move_optional`, `concurrent_move_required` | the later save succeeds; the child is stored under its parent of the later save only |
 | `concurrent_move_then_clear` | the later save succeeds; the child is stored without a parent, and no parent lists it |
 
-`make conform FILTER=SwiftData/Store` judged the target: 211/214 public probes
+`make conform FILTER=SwiftData/Store` judged the target: 221/224 public probes
 passed and three failed. All the judged one-writer probes
 and all competing-edit probes in the table except the following three passed.
 The judge reported these differences in the fresh reader's `storedMembership`:
@@ -111,15 +111,13 @@ The set of probes of this area is closed. These points are open for
 
 ## Probe status
 
-The six surviving `actor_subscript_*` probes have goldens newer than the judged
-run above. The target has yet to be judged on them. The two deleted-model value
+All six surviving `actor_subscript_*` probes passed on the target. The two deleted-model value
 reads were discarded after the oracle terminated when accessing the persisted
 label of an invalidated model. The memo records this under "Ended the process"
 in the model actor section.
 
 `context_sequential_required_child_parent_fetch`, `context_sequential_required_child_insert_delete`,
-`unique_sequential_required_parent_membership` and `context_model_known_identifier` have goldens newer
-than the judged run above; the target has not been judged on them.
+`unique_sequential_required_parent_membership` and `context_model_known_identifier` passed on the target.
 
 `relationship_required_one_to_one_reassign_optional` was discarded after
 three oracle runs disagreed. Its behavior awaits a stable oracle observation.
