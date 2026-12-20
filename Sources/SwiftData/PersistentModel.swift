@@ -394,6 +394,7 @@ internal class MemoryState {
     var inserted = false
     var changedKeys = Set<AnyKeyPath>()
     var originalMemberships: [AnyKeyPath: [UUID]] = [:]
+    var unresolvedRequiredInverses = Set<AnyKeyPath>()
     var deferredInverseRepairs: [AnyKeyPath: any PersistentModel] = [:]
     var deleted = false
     var invalidated = false
@@ -455,6 +456,7 @@ internal class MemoryState {
             value = incoming
         }
         deferredInverseRepairs.removeValue(forKey: key)
+        unresolvedRequiredInverses.remove(key)
         let previous = values.updateValue(value, forKey: key)
         if context != nil, !inserted, originalMemberships[key] == nil,
            let reference = Swift.type(of: key).valueType as? any ModelReference.Type,
@@ -498,7 +500,10 @@ internal class MemoryState {
         let existing = state.values[inverse.keypath].map(referencedModels) ?? []
         var next = existing.filter { $0 !== owner }
         if adding {
-            if existing.contains(where: { $0 === owner }) { return }
+            if existing.contains(where: { $0 === owner }) {
+                state.unresolvedRequiredInverses.remove(inverse.keypath)
+                return
+            }
             if (type(of: inverse.keypath).valueType as? any ModelReference.Type)?.multiple != true { next = [] }
             next.append(owner)
         } else if next.count == existing.count {
@@ -521,6 +526,7 @@ internal class MemoryState {
             // A required inverse keeps its held value until validation at save.
             state.dirty = true
             state.changedKeys.insert(inverse.keypath)
+            state.unresolvedRequiredInverses.insert(inverse.keypath)
         }
     }
 }

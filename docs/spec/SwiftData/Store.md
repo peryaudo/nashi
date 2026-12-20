@@ -862,29 +862,35 @@ changed snapshot, and rejects an omitted concurrent required reference
 before modifying the store. The same reconciliation is committed after
 staging, preserving the held arrays except for removed deleted records.
 
-Not probed: a local removal from a required-inverse array while another
-context commits a membership edit. The current validation distinguishes a
-locally removed required child from a concurrent saved child absent from
-the held snapshot. A save with a local removal and a concurrent addition
-or removal would settle which validation error is reported and which
-pending and committed values are retained.
-
 ## Required inverse validation during concurrent membership changes
 
-`context_required_remove_after_append` holds the same saved parent and two
-children with required inverses in two contexts. One context removes an
-existing child from the array while the other appends a third child. The
-append commits first and the removing context then attempts to save its
-pending removal. `context_required_remove_before_append` reverses the first
-two save attempts and retries the removal after the append. Both cases record
-each save outcome, NSError domain and code, comparison with the model
-validation failure constant, held membership and pending flags, and stored
-membership and required references from a fresh context.
+The following U13 probes establish the precedence of local required
+relationship validation over a conflicting committed snapshot.
 
-`context_required_remove_after_remote_move` and
-`context_required_remove_after_remote_delete` instead commit a legal move
-or deletion of the same child from the second context before attempting to
-save the first context's pending removal. They compare the same error and
-pending state observations with the committed memberships and relationships.
-Membership is recorded by identifier equality to avoid reading a deleted
-child's attributes. These additional cases await oracle goldens.
+- `context_required_remove_after_append`: the local context removes a
+  saved child from a parent's array while the other context appends a
+  different child. The append saves successfully. The removal save throws
+  SwiftDataError.modelValidationFailure. A concurrent append alone
+  records the Cocoa error. The local parent and removed
+  child remain changed, and the store retains all three child records
+  with their required parent intact.
+- `context_required_remove_before_append`: the same local removal fails
+  before the other context saves, and retrying it after the successful
+  append fails with the same SwiftDataError constant. Pending flags and
+  committed membership remain consistent with the preceding case.
+- `context_required_remove_after_remote_move`: when the other context
+  moves the locally removed child to a different parent and saves, the
+  local removal still fails with modelValidationFailure. The held local
+  edits and change flags remain pending, and the store retains the remote
+  move and required references.
+- `context_required_remove_after_remote_delete`: the local removal also
+  fails with modelValidationFailure after the other context deletes that
+  child and saves. Pending local flags remain unchanged, and the deleted
+  child does not reappear in the store.
+
+A local attempt to remove a required inverse records an unresolved change
+on the child. Save checks those changes before reconciling committed
+membership snapshots, including when the target record no longer exists.
+Reassigning or restoring the required relationship in the local context
+resolves that change; pending one-to-one inverse restorations are also
+considered before validation. Failed saves retain the unresolved changes.

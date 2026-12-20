@@ -47,6 +47,7 @@ public class ModelContext: Equatable {
         model.memory.inserted = false
         model.memory.changedKeys.removeAll()
         model.memory.originalMemberships.removeAll()
+        model.memory.unresolvedRequiredInverses.removeAll()
         model.memory.deferredInverseRepairs.removeAll()
         model.memory.deleted = false
     }
@@ -303,6 +304,18 @@ public class ModelContext: Equatable {
     }
 
     private func validateRequiredRelationships(_ deleted: [any PersistentModel], repairs: [InverseRepair]) throws -> MembershipChanges {
+        // Local required-inverse removals fail before checking conflicting
+        // committed snapshots, even if the remote context deleted the child.
+        for model in registered where !model.memory.deleted {
+            for key in model.memory.unresolvedRequiredInverses {
+                let repaired = repairs.contains { repair in
+                    repair.partner === model &&
+                        inverseProperty(for: repair.key, owner: Swift.type(of: repair.owner),
+                                        target: Swift.type(of: model))?.keypath == key
+                }
+                guard repaired else { throw SwiftDataError.modelValidationFailure }
+            }
+        }
         let removed = Set(deleted.filter {
             !$0.memory.inserted || $0.persistentModelID.storeIdentifier == nil
         }.map { $0.persistentModelID.token })
@@ -407,6 +420,7 @@ public class ModelContext: Equatable {
             state.dirty = false
             state.changedKeys.removeAll()
             state.originalMemberships.removeAll()
+            state.unresolvedRequiredInverses.removeAll()
             state.deferredInverseRepairs.removeAll()
         }
     }
@@ -440,6 +454,7 @@ public class ModelContext: Equatable {
         model.memory.dirty = false
         model.memory.changedKeys.removeAll()
         model.memory.originalMemberships.removeAll()
+        model.memory.unresolvedRequiredInverses.removeAll()
         model.memory.deferredInverseRepairs.removeAll()
     }
 
@@ -550,6 +565,7 @@ public class ModelContext: Equatable {
                 state.dirty = false
                 state.changedKeys.removeAll()
                 state.originalMemberships.removeAll()
+                state.unresolvedRequiredInverses.removeAll()
                 state.deferredInverseRepairs.removeAll()
             }
         }
@@ -656,6 +672,7 @@ public class ModelContext: Equatable {
                     model.memory.inserted = false
                     model.memory.changedKeys.removeAll()
                     model.memory.originalMemberships.removeAll()
+                    model.memory.unresolvedRequiredInverses.removeAll()
                     model.memory.deferredInverseRepairs.removeAll()
                     model.memory.deleted = false
                 } else { detach(model) }
