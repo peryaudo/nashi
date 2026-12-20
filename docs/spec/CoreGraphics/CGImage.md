@@ -708,6 +708,9 @@ Data providers
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
+- `CGDataProvider(data:)` with a nonzero-start-index slice of Foundation `Data`:
+  record the returned data's start index, count and bytes, and the bytes of an
+  image crop made from the provider.
 - CMYK, indexed and Lab images: their spaces have no entries yet (`docs/known-gaps.md`,
   CoreGraphics/CGColor). One image per layout once they do.
 - U17, `copy(colorSpace:)` when the source's actual alphaInfo is alphaOnly. The raw initializer

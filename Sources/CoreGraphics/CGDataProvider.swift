@@ -38,7 +38,9 @@ public final class CGDataProvider: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
     public convenience init?(data: CFData) {
         guard !data.isEmpty else { return nil }
-        self.init(length: data.count, info: nil, internalInfo: true, read: { data })
+        // Data slices can retain their original indices, while provider bytes start at zero.
+        let bytes = data.startIndex == 0 ? data : data.withUnsafeBytes { Data($0) }
+        self.init(length: bytes.count, info: nil, internalInfo: true, read: { bytes })
     }
     public convenience init?(dataInfo: UnsafeMutableRawPointer?, data: UnsafeRawPointer, size: Int, releaseData: @escaping CGDataProviderReleaseDataCallback) {
         guard size > 0 else { return nil }
