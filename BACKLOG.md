@@ -21,7 +21,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 First app first: images (ADR-0261)
 
-- [ ] fix CoreGraphics/ImageSamplingConversion -- Drawing an image into a bitmap context does no generic numeric conversion for a colour component: either the conversion of the standard integer types to `CGFloat` is concrete where Nashi defines `CGFloat`, so that all of `CoreGraphics` has it, or the sampling in `Sources/CoreGraphics/BitmapContext.swift` converts through `Double` or a table of the 256 byte values, and the source pixels are converted once for each picture or row where that saves work, while every byte drawn stays the same: the unit tests of the sampling and every public probe of `CoreGraphics`, `QuartzCore`, `UIKit/UIImage` and `UIKit/UIImageView` give what they gave before, and no probe or golden is added or changed. A unit test bounds the work and not the time (the count of component conversions for a reduced image is at most the components of its source). The commit message records, measured on this machine with the libraries built for release, the time before and after of drawing a 1080 by 600 opaque image reduced into 423 by 282 pixels; the aim is under one second, and if it is not reached the commit names where a profile shows the rest.
 
 ## M10 First app first: UIKit (ADR-0261)
 
