@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SearchableField/compile_toolbar_empty",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f98dc37376d203ff7f036d31cd0bc05a71de5c3c0cf8b3984f39fec8f2c7dd7f"
+}

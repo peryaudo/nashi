@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SearchableField/compile_refreshable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04549286fb75e46839ec70c1ce2b43d55333c96fc65ed8c2d198c7ffc0ad5cdd"
+}
