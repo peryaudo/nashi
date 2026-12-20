@@ -290,14 +290,8 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var layoutDirection: LayoutDirection = .leftToRight
     public var locale: Locale = Locale(identifier: "")
     public var sizeCategory: ContentSizeCategory = .large
-    public var font: Font? {
-        get { nashiUnimplemented("EnvironmentValues.font") }
-        set { nashiUnimplemented("EnvironmentValues.font") }
-    }
-    public var multilineTextAlignment: TextAlignment {
-        get { nashiUnimplemented("EnvironmentValues.multilineTextAlignment") }
-        set { nashiUnimplemented("EnvironmentValues.multilineTextAlignment") }
-    }
+    public var font: Font? = nil
+    public var multilineTextAlignment: TextAlignment = .leading
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
         get {
             guard let stored = values[ObjectIdentifier(key)] else {
@@ -311,6 +305,7 @@ public struct EnvironmentValues: CustomStringConvertible {
     internal func sameAssignments(as other: Self, structural: Bool) -> Bool {
         guard accessibilityEnabled == other.accessibilityEnabled, colorScheme == other.colorScheme,
               layoutDirection == other.layoutDirection, locale == other.locale, sizeCategory == other.sizeCategory,
+              font == other.font, multilineTextAlignment == other.multilineTextAlignment,
               values.count == other.values.count else { return false }
         return values.allSatisfy { key, value in
             guard let otherValue = other.values[key] else { return false }
@@ -334,29 +329,40 @@ public struct EnvironmentValues: CustomStringConvertible {
 
 @frozen public struct Font: Equatable, Hashable, Sendable {
     @frozen public struct Weight: BitwiseCopyable, Equatable, Hashable, Sendable {
-        public static var light: Font.Weight { nashiUnimplemented("Font.Weight.light") }
-        public static var regular: Font.Weight { nashiUnimplemented("Font.Weight.regular") }
-        public static var semibold: Font.Weight { nashiUnimplemented("Font.Weight.semibold") }
-        public static var bold: Font.Weight { nashiUnimplemented("Font.Weight.bold") }
-        public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Font.Weight.==") }
-        public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Font.Weight.hash(into:)") }
+        @usableFromInline internal let value: Int
+        public static var light: Weight { Weight(value: -1) }
+        public static var regular: Weight { Weight(value: 0) }
+        public static var semibold: Weight { Weight(value: 1) }
+        public static var bold: Weight { Weight(value: 2) }
     }
-    public static var largeTitle: Font { nashiUnimplemented("Font.largeTitle") }
-    public static var title: Font { nashiUnimplemented("Font.title") }
-    public static var title2: Font { nashiUnimplemented("Font.title2") }
-    public static var title3: Font { nashiUnimplemented("Font.title3") }
-    public static var headline: Font { nashiUnimplemented("Font.headline") }
-    public static var body: Font { nashiUnimplemented("Font.body") }
-    public static var subheadline: Font { nashiUnimplemented("Font.subheadline") }
-    public static var callout: Font { nashiUnimplemented("Font.callout") }
-    public static var footnote: Font { nashiUnimplemented("Font.footnote") }
-    public static var caption: Font { nashiUnimplemented("Font.caption") }
-    public static var caption2: Font { nashiUnimplemented("Font.caption2") }
-    public static func custom(_ name: String, fixedSize: CGFloat) -> Font { nashiUnimplemented("Font.custom(_:fixedSize:)") }
-    public func bold() -> Font { nashiUnimplemented("Font.bold()") }
-    public func weight(_ weight: Font.Weight) -> Font { nashiUnimplemented("Font.weight(_:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Font.==") }
-    public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Font.hash(into:)") }
+    @usableFromInline internal var name: String
+    @usableFromInline internal var fixedSize: CGFloat?
+    @usableFromInline internal var emphasis = false
+    @usableFromInline internal var explicitWeight: Weight?
+    public static var largeTitle: Font { Font(name: "largeTitle") }
+    public static var title: Font { Font(name: "title") }
+    public static var title2: Font { Font(name: "title2") }
+    public static var title3: Font { Font(name: "title3") }
+    public static var headline: Font { Font(name: "headline") }
+    public static var body: Font { Font(name: "body") }
+    public static var subheadline: Font { Font(name: "subheadline") }
+    public static var callout: Font { Font(name: "callout") }
+    public static var footnote: Font { Font(name: "footnote") }
+    public static var caption: Font { Font(name: "caption") }
+    public static var caption2: Font { Font(name: "caption2") }
+    public static func custom(_ name: String, fixedSize: CGFloat) -> Font { Font(name: name, fixedSize: fixedSize) }
+    public func bold() -> Font {
+        var result = self
+        result.emphasis = true
+        result.explicitWeight = nil
+        return result
+    }
+    public func weight(_ weight: Weight) -> Font {
+        var result = self
+        result.explicitWeight = weight
+        result.emphasis = false
+        return result
+    }
 }
 
 public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable {
@@ -456,16 +462,69 @@ public protocol ListStyle {}
 
 @frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringInterpolation {
     public struct StringInterpolation: StringInterpolationProtocol {
-        public init(literalCapacity: Int, interpolationCount: Int) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.init(literalCapacity:interpolationCount:)") }
-        public mutating func appendInterpolation<T>(_ value: T) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)") }
-        public mutating func appendInterpolation<T>(_ value: T, specifier: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:specifier:)") }
-        public mutating func appendLiteral(_ literal: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendLiteral(_:)") }
-        public mutating func appendInterpolation(_ string: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)") }
+        internal var parts: [String] = []
+        internal var arguments: [any CVarArg] = []
+        public init(literalCapacity: Int, interpolationCount: Int) {}
+        public mutating func appendInterpolation<T>(_ value: T) {
+            let specifier: String
+            switch value {
+            case is Int, is Int64: specifier = "%lld"
+            case is UInt, is UInt64: specifier = "%llu"
+            case is Int8, is Int16, is Int32: specifier = "%d"
+            case is UInt8, is UInt16, is UInt32: specifier = "%u"
+            case is Float: specifier = "%f"
+            case is Double: specifier = "%lf"
+            case let number as CGFloat:
+                appendInterpolation(Double(number), specifier: "%lf")
+                return
+            case let string as Substring:
+                appendInterpolation(String(string))
+                return
+            case let string as String:
+                appendInterpolation(string)
+                return
+            default: nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)")
+            }
+            appendInterpolation(value, specifier: specifier)
+        }
+        public mutating func appendInterpolation<T>(_ value: T, specifier: String) {
+            if T.self == CGFloat.self, let number = value as? CGFloat {
+                parts.append(specifier)
+                arguments.append(Double(number))
+                return
+            }
+            guard let argument = value as? any CVarArg else {
+                nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:specifier:)")
+            }
+            parts.append(specifier)
+            arguments.append(argument)
+        }
+        public mutating func appendLiteral(_ literal: String) {
+            parts.append(literal.replacingOccurrences(of: "%", with: "%%"))
+        }
+        public mutating func appendInterpolation(_ string: String) {
+            parts.append("%@")
+            arguments.append(string)
+        }
     }
-    public init(_ value: String) { nashiUnimplemented("LocalizedStringKey.init(_:)") }
-    public init(stringLiteral value: String) { nashiUnimplemented("LocalizedStringKey.init(stringLiteral:)") }
-    public init(stringInterpolation: LocalizedStringKey.StringInterpolation) { nashiUnimplemented("LocalizedStringKey.init(stringInterpolation:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("LocalizedStringKey.==") }
+    @usableFromInline internal final class InterpolationIdentity {}
+    @usableFromInline internal let key: String
+    @usableFromInline internal let arguments: [any CVarArg]
+    @usableFromInline internal let identity: InterpolationIdentity?
+    public init(_ value: String) {
+        key = value
+        arguments = []
+        identity = nil
+    }
+    public init(stringLiteral value: String) { self.init(value) }
+    public init(stringInterpolation: StringInterpolation) {
+        key = stringInterpolation.parts.joined()
+        arguments = stringInterpolation.arguments
+        identity = arguments.isEmpty ? nil : InterpolationIdentity()
+    }
+    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.key == rhs.key && lhs.identity === rhs.identity
+    }
 }
 
 @frozen public struct ModifiedContent<Content, Modifier> {
@@ -626,18 +685,49 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("StrokeStyle.==") }
 }
 
-@frozen public nonisolated struct Text: Equatable, Sendable {
-    public init<S>(_ content: S) where S : StringProtocol { nashiUnimplemented("Text.init(_:)") }
-    public init(verbatim content: String) { nashiUnimplemented("Text.init(verbatim:)") }
-    public init(_ key: LocalizedStringKey, tableName: String? = nil, bundle: Bundle? = nil, comment: StaticString? = nil) { nashiUnimplemented("Text.init(_:tableName:bundle:comment:)") }
-    public nonisolated func bold() -> Text { nashiUnimplemented("Text.bold()") }
-    public nonisolated func font(_ font: Font?) -> Text { nashiUnimplemented("Text.font(_:)") }
-    public nonisolated func fontWeight(_ weight: Font.Weight?) -> Text { nashiUnimplemented("Text.fontWeight(_:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Text.==") }
+@frozen public nonisolated struct Text: Equatable, @unchecked Sendable {
+    @usableFromInline internal let content: String
+    @usableFromInline internal let localized: LocalizedStringKey?
+    @usableFromInline internal let table: String?
+    @usableFromInline internal let bundle: Bundle?
+    @usableFromInline internal var selectedFont: Font?? = nil
+    @usableFromInline internal var emphasis = false
+    @usableFromInline internal var weight: Font.Weight? = nil
+    @_disfavoredOverload public init<S>(_ content: S) where S: StringProtocol { self.init(verbatim: String(content)) }
+    public init(verbatim content: String) {
+        self.content = content
+        localized = nil
+        table = nil
+        bundle = nil
+    }
+    public init(_ key: LocalizedStringKey, tableName: String? = nil, bundle: Bundle? = nil, comment: StaticString? = nil) {
+        content = key.key
+        localized = key
+        table = tableName
+        self.bundle = bundle
+    }
+    public nonisolated func bold() -> Text {
+        guard !emphasis, weight == nil else { return self }
+        var result = self
+        result.emphasis = true
+        return result
+    }
+    public nonisolated func font(_ font: Font?) -> Text {
+        guard selectedFont == nil else { return self }
+        var result = self
+        result.selectedFont = .some(font)
+        return result
+    }
+    public nonisolated func fontWeight(_ weight: Font.Weight?) -> Text {
+        guard !emphasis, self.weight == nil else { return self }
+        var result = self
+        result.weight = weight
+        return result
+    }
 }
 
 @frozen public enum TextAlignment: BitwiseCopyable, CaseIterable, Equatable, Hashable, Sendable {
-    public static var allCases: [TextAlignment] { nashiUnimplemented("TextAlignment.allCases") }
+    public static var allCases: [TextAlignment] { [.leading, .center, .trailing] }
     case center
     case leading
     case trailing
@@ -785,7 +875,7 @@ public extension View {
     nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentValueView(content: self, keyPath: keyPath, value: value) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { EquatableView(content: self) }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { nashiUnimplemented("View.flipsForRightToLeftLayoutDirection(_:)") }
-    nonisolated func font(_ font: Font?) -> some View { nashiUnimplemented("View.font(_:)") }
+    nonisolated func font(_ font: Font?) -> some View { environment(\.font, font) }
     nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(fixed: width), AxisConstraint(fixed: height), alignment)) }
     nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { LayoutModifierView(content: self, operation: .frame(AxisConstraint(minimum: minWidth, ideal: idealWidth, maximum: maxWidth), AxisConstraint(minimum: minHeight, ideal: idealHeight, maximum: maxHeight), alignment)) }
     nonisolated func hidden() -> some View { LayoutModifierView(content: self, operation: .hidden) }
@@ -793,7 +883,7 @@ public extension View {
     nonisolated func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View { LayoutModifierView(content: self, operation: .safe(regions, edges)) }
     nonisolated func listStyle<S>(_ style: S) -> some View where S : ListStyle { nashiUnimplemented("View.listStyle(_:)") }
     nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> { ModifiedContent(content: self, modifier: modifier) }
-    nonisolated func multilineTextAlignment(_ alignment: TextAlignment) -> some View { nashiUnimplemented("View.multilineTextAlignment(_:)") }
+    nonisolated func multilineTextAlignment(_ alignment: TextAlignment) -> some View { environment(\.multilineTextAlignment, alignment) }
     nonisolated func navigationBarTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationBarTitle(_:)") }
     nonisolated func navigationBarTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationBarTitle(_:)") }
     nonisolated func navigationDestination<D, C>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> C) -> some View where D : Hashable, C : View { nashiUnimplemented("View.navigationDestination(for:destination:)") }

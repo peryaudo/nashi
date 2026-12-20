@@ -1025,9 +1025,11 @@ print("5")
             catalog = target / "Localizable.xcstrings"
             strings = {"version": "1.0", "sourceLanguage": "en", "strings": {
                 "Hello": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Hallo"}}}},
-                "Hello %@": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Hallo %@"}}}}}}
+                "Hello %@": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Hallo %@"}}}},
+                "User %@": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Angemeldete Person %@"}}}}}}
             write_json(catalog, strings)
             (target / "main.swift").write_text('''import UIKit
+import SwiftUI
 let color = UIColor(named: "Accent")!
 precondition(UIColor(named: "") == nil && UIColor(named: "Missing") == nil)
 precondition(color.cgColor.colorSpace?.name == CGColorSpace.sRGB)
@@ -1041,6 +1043,17 @@ for language in ["en", "de"] {
     print(greeting)
     print(String.localizedStringWithFormat(format, "Ada"))
 }
+let proposed = CGSize(width: 500, height: 500)
+let name = "Ada"
+let german = UIHostingController(rootView: Text("User \\(name)").environment(\\.locale, Locale(identifier: "de")))
+let english = UIHostingController(rootView: Text("User \\(name)").environment(\\.locale, Locale(identifier: "en")))
+let translated = UIHostingController(rootView: Text(verbatim: "Angemeldete Person Ada"))
+let untranslated = UIHostingController(rootView: Text(verbatim: "User Ada"))
+let germanSize = german.sizeThatFits(in: proposed)
+let englishSize = english.sizeThatFits(in: proposed)
+precondition(germanSize == translated.sizeThatFits(in: proposed))
+precondition(englishSize == untranslated.sizeThatFits(in: proposed))
+precondition(germanSize.width > englishSize.width)
 ''')
             command = [REPOSITORY / "nashi", "build", package, "--json"]
             built = subprocess.run(command, capture_output=True, text=True, timeout=120)

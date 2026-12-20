@@ -6,7 +6,7 @@ Spec memo for `Text`: verbatim and localized strings, `LocalizedStringKey` with 
 sizes and metrics of the fonts in [UIFontTextStyles](../UIKit/UIFontTextStyles.md), and string tables in [LocalizedStrings](../Foundation/LocalizedStrings.md). What is left out
 is in [the gaps file](../../known-gaps/SwiftUI/Text.md).
 
-The oracle has not run for this area. "Documented behavior" summarizes the cited pages and talks; everything else is a question.
+The oracle has run for this area. "Documented behavior" summarizes the cited pages and talks; the observations below identify the public probes.
 
 ## Scope
 
@@ -94,7 +94,7 @@ Fetched 2026-12-20, one page at a time, in their JSON form under `https://develo
 ## Declarations
 
 - Added with entries: `Text.init(verbatim:)`; `Font.largeTitle`, `title2`, `title3`, `body`, `bold()`, `weight(_:)` and `custom(_:fixedSize:)`; `Font.Weight.regular`,
-  `semibold` and `bold`; `View.font(_:)`; `EnvironmentValues.font` and `multilineTextAlignment`. They have no compile probe yet.
+  `semibold` and `bold`; `View.font(_:)`; `EnvironmentValues.font` and `multilineTextAlignment`. The compile probe is `compile_text_members`.
 - `Font.custom(_:fixedSize:)` is here as the means of observation: wrapping can be judged exactly only with the test fonts (PROMPT.md §7.1).
 - The pages show the fonts and weights as `static let`. The trapping declarations are computed; the implementation may store them.
 - `extraLargeTitle` and `extraLargeTitle2` are for visionOS alone by their pages (S/font/extralargetitle, S/font/extralargetitle2).
@@ -210,6 +210,37 @@ Use a test font at sizes whose line height is no whole number of pixels, such as
 
 ## Not probed
 
-No golden exists yet. The public probes cover the key and text equalities, primitive format-key candidates, locale and table selection, missing and empty content, percent and positional interpolation, explicit specifiers, the registered face, whitespace and line breaks, wrapping at widths, alignment, container placement, fitting, font styles and modifiers, and settled updates to content, locale, font, weight and alignment. The additional system-font area covers style and modifier measurements. The holdout set samples wrapping, whitespace, explicit lines, alignment, locale lookup, empty content, container frames, line rounding, content updates, horizontal competition, font defaults and font precedence with other inputs.
+The public goldens cover the key and text equalities, primitive format-key candidates, locale and table selection, missing and empty content, percent and positional interpolation, explicit specifiers, the registered face, whitespace and line breaks, wrapping at widths, alignment, container placement, fitting, font styles and modifiers, and settled updates to content, locale, font, weight and alignment. The additional system-font area covers style and modifier measurements. The holdout set samples wrapping, whitespace, explicit lines, alignment, locale lookup, empty content, container frames, line rounding, content updates, horizontal competition, font defaults and font precedence with other inputs.
 
-Remaining observations include the compile acceptance of Bool and Character interpolation and localized Markdown styling, which the gaps file leaves outside this item. The oracle must verify all observations.
+Remaining observations include the compile acceptance of Bool and Character interpolation and localized Markdown styling, which the gaps file leaves outside this item. The observations below summarize the goldens used in the implementation.
+
+## Oracle observations used in implementation
+
+- A1: `primitive_integer_keys` selects `%lld` for Int and Int64, `%d` for Int8/16/32, `%llu` for UInt and UInt64, and `%u` for UInt8/16/32. `primitive_other_keys` selects `%f` for Float, `%lf` for Double and CGFloat, and `%@` for String and Substring.
+- A2/A4: `alignment_cases` records leading, center, trailing. `environment_defaults` records nil font and leading alignment both fresh and mounted.
+- A3: `SystemFont/style_heights` records all eleven height comparisons against UIFont as true.
+- K1: `lookup_locales` distinguishes en, fr, fr_CA and de by widths of 10, 160, 160 and 10 points. French Canadian selects French and German falls back to the development language.
+- K2/K3: `lookup_interpolated_locale` matches the English and French verbatim controls, and `lookup_tables` distinguishes named, missing and default tables. `update_locale` records the changed frames and settled body counts.
+- K4/K6/K7/K8: `lookup_percent` distinguishes literal percent keys from interpolated percent keys. `lookup_specifiers` records widths 130, 130 and 60 for the decimal, padded and hexadecimal translations. `lookup_positional` matches the reordered verbatim control, and records 70-point widths for repetition and omission. `interpolated_percent_string` records an 80-point width for the interpolated percent-containing string, matching its verbatim control.
+- K5: `number_locale` records widths 240, 240 and 246.333333 for the English, German and French formatted numbers. These are consistent with grouping and a six-decimal-place floating-point default, with the different French grouping glyph width.
+- K9: `lookup_empty` records widths 30 for the translated empty key and 50 for the key whose translation is empty, consistent with fallback to the key in the latter case.
+- K10: `key_equality` records plain equality true and all comparisons involving independently interpolated keys false. `text_equality` distinguishes literal from verbatim, equates stored and verbatim, and distinguishes fonts, emphasis and table. `text_bundle_equality` distinguishes bundles.
+- F1/F5: `SystemFont/font_nil_inheritance` records nil font as body inside an inherited title environment. `SystemFont/font_precedence` records the first font modifier's size when two are applied.
+- F4: `SystemFont/weight_order` records the first weight or emphasis modifier's width when both are applied.
+- F6: `custom_face` confirms the 70-point width matches UIFont. `custom_bold` records testFontAvailable false and does not establish the bold-face rule.
+- F8: `font_equality` records equal body fonts and hashes, unequal styles and emphasis, and headline unequal to weighted body.
+- L1/L2: `line_rounding` records 17-point heights and `explicit_lines` records 20 points per line at size 20. `empty_content` records 14-point height and width zero for empty text. `whitespace` records trailing spaces and a trailing newline as contributing to size.
+- L3/L4: `wrap_threshold` records wrapping below the ideal 70-point width and single line at 70. `wrap_words` records widths 110, 80 and 40 for progressively narrower proposals, consistent with the inclusion of the breaking space on a wrapped line. `wrapped_alignment` contradicts D22 in one case: the leading and center results have width 50 and trailing width 60. These widths are consistent with aligning the visible line widths while including trailing breaking space in the resulting bounds. Further observations would settle the general rule.
+- L13: the mounted text probes record the private hosting view with no UIKit children.
+
+- L9: `SystemFont/vertical_style_spacing` records gaps consistent with the following font's leading rounded up to the pixel, clamped at zero in all eleven styles. The title/body pairs of `SystemFont/mixed_neighbor_spacing` follow the same pattern. `SystemFont/horizontal_style_spacing` records eight points for all styles. The general rule for gaps between text and a non-text view remains open.
+
+### Remaining unprobed inputs
+
+- Equality of a copied interpolated key with its original. The implementation retains identity across copies, with independently created interpolations distinct.
+- Tabs at other font sizes and after other starting columns. The single `whitespace` observation is consistent with 28-point tab stops.
+- Default vertical spacing adjacent to non-text views of varying sizes and styles (`mixed_neighbor_spacing` observes body and one color size).
+- Empty text at other face sizes, including system styles. `empty_content` records 14 points with the custom size-20 face; the implementation uses the observed empty-content height pending observations at other sizes.
+
+- U1/U2/U3: the `update_*` goldens record settled counts and frames after each change. `update_environment_font` records child counts 1, 2, 2 while owner counts progress 1, 2, 3, with widths increasing at each step.
+- Short final words: `lookup_positional` and `wrapped_alignment` have a narrower final word than the preceding word, while `wrap_words` has equal-width words. The target moves a preceding word onto a strictly narrower single-word last line when both fit; further mixed word sizes would settle the general rule and the alignment-dependent width.
