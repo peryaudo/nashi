@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/hazelnut_forest_clearing",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [26.0, 24.755859, -6.271484, 31.027344, 0.0, 18.319336, 13.241211]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75dad7946fb13f56644491f4980311c43306d339e2289e703308aaf8c0ea7412"
+}

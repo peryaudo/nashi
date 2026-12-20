@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/paprika_clay_pottery",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [30.0, 28.564453, -7.236328, 35.800781, 0.0, 21.137695, 15.234375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80ad03d809710ba7bf8a6984005c720c0ccddf7c41ffc0de10c51bbfb2d4d99b"
+}

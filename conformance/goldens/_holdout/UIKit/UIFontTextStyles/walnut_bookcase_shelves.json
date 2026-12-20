@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/walnut_bookcase_shelves",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [31.0, 29.516602, -7.477539, 36.994141, 0.0, 21.842285, 15.923828]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b304c29b8e80519718d18ccd373c5db09a15e1085cac2922fe3e237a0b48b2f1"
+}

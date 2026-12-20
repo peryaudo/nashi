@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_system_factory_traits_bold",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 9.072754]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb6b11345ffa6669ce8040f0c06fd023c9a564c1150aecd56a16cdb18ea2176a"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_traits_caption1_remove_bold",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313, 1.679687, 8.455078, 6.316406]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00604d8450a9c038144921330729aad620c990f1ba9ebe2770134a8ab8364f4c"
+}

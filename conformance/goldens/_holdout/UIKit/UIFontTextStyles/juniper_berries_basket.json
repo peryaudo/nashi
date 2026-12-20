@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/juniper_berries_basket",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.5, 11.901855, -3.015137, 14.916992, 0.0, 8.807373, 6.57959]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "914644b05b4d6823de0ff3110ff6dcb302533c2e0a56b4ebe427ef6f8d96add3"
+}

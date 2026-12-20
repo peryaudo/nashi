@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_traits_largeTitle_remove_bold",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [34.0, 32.373047, -8.201172, 40.574219, 0.425781, 23.956055, 17.265625]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9452093613fab41bc3315e23c250b5a8328a4f0f6814e4b67bc16ab407cfe42d"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_traits_largeTitle_italic",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [34.0, 32.373047, -8.201172, 40.574219, 0.425781, 23.956055, 17.265625]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe7a391a52a1a9bc0d32c6548e070033bf7c2a6b2241923d995aa30cf626791c"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/cobalt_porcelain_vase",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [19.0, 18.09082, -4.583008, 22.673828, 0.0, 13.387207, 10.112305]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6926c63371c46c6c09fcc9a57ad0924a668b97d7df5f03f66aed22262e54904a"
+}

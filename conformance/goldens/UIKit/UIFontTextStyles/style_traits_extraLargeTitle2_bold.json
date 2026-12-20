@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_traits_extraLargeTitle2_bold",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [28.0, 26.660156, -6.753906, 33.414063, 0.585937, 19.728516, 15.09375]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f3cf5ee7a27c52bc4d1b0094e038a5ca31bd0314747f576753fe40d9ee8fe5c"
+}

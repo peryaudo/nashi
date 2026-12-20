@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_traits_subheadline_italic",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.0, 14.282227, -3.618164, 17.900391, 2.099609, 10.568848, 7.895508]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4942300b1ed3d0014c275af026ff3e37583f55a38fe6bf7b0fa04e8cacc4525c"
+}

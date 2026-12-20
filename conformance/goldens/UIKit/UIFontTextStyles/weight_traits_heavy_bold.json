@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weight_traits_heavy_bold",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 9.23877]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e744648735eca179d9b1105d26f33972f06713acabd8aea02cde905e9e60c0e"
+}

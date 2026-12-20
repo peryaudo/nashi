@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/garnet_necklace_clasp",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [24.0, 22.851563, -5.789063, 28.640625, 0.0, 16.910156, 12.621094]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f30949c205e3bc59a1c086208874e8d6ef95502ab57873a5e48e1003547190a"
+}

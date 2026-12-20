@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/lavender_scented_candle",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [14.0, 13.330078, -3.376953, 16.707031, 0.0, 9.864258, 7.369141]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76ef9aa11c59e2554440209ba6a5ad7af67a8df4575abce6893c33fc57a88e05"
+}

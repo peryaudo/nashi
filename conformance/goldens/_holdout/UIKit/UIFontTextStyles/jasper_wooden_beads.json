@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/jasper_wooden_beads",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672, 0.0, 9.159668, 6.830078]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6cadbfe1ce84dbc3f1676060e397279062a6a7d7aefdc9e62bca35cc9ea11d4"
+}

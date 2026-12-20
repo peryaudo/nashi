@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/marble_fountain_courtyard",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [21.0, 19.995117, -5.06543, 25.060547, 0.0, 14.796387, 11.074219]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "519ff17900e7fab0a166ea3452d62760d24b4424a9371fce2ebbebadf32d6114"
+}

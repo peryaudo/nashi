@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIFontTextStyles/cherry_blossom_canopy",
+  "records": [
+    {
+      "key": "originalTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "originalItalic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descriptorTraits",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "resultTraits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "resultBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "resultItalic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [23.0, 21.899414, -5.547852, 27.447266, 0.0, 16.205566, 11.814453]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa0171964f5ce5f1180395ff52cb7ab78bb8ca31cef3a69335c578b2c994284b"
+}
