@@ -322,6 +322,25 @@ All receivers were in a visible window with a navigation controller containing o
 
 - N32: `labels_long_title` records the text without its trailing space and caps the rendered label to the bar's margins. `labels_long_title_pushed` leaves 72 points on the leading side for the back button.
 
-### Not probed
+### Follow-up probes awaiting oracle verification
 
-Behavior when an unknown LargeTitleDisplayMode raw value is assigned to an item, label layout with arbitrary Unicode text outside the installed font repertoire, leading whitespace, embedded newlines, whitespace-only titles, and safe-area placement for other device idioms are not established by these probes. The exact padding, maximum width, and font metrics for explicit back titles are also unmeasured independently of the two total hit widths.
+- N30–N33: each label record now retains its text, visibility and frame and adds the font's ascender, descender and line height, the
+  text size measured with `NSString.size(withAttributes:)`, the bar's safe rectangle and the label container's frame. The leading,
+  trailing and center offsets and the differences between measured size and label size distinguish alignment and clipping from font-dependent
+  widths. The measurement API and metrics are documented in `docs/spec/UIKit/UIFontTextStyles.md` (D10, D11, D17). These are observations
+  of the system font selected by the bar, so absolute widths may still differ with the target's substitute face.
+- N35: the explicit back-title probes use a one-character title, short and medium titles, and successively longer titles. They record
+  the matching label's font metrics, measured width and frame, and the union of descendant hit frames sampled in the leading half of the bar.
+  The measured title widths and combined hit widths distinguish fixed padding from a maximum width or loss of the textual label.
+- N13–N18: the animated push, pop, replacement, mixed push and show probes retain the returned model stack and record the full state and
+  callback journal after the destination appears and the outgoing controller disappears, with a bounded run-loop wait. In a mixed push the
+  destination is the actual top controller, since the earlier oracle result had only B on the stack. The completion flag exposes any timeout.
+  The intermediate attachment and appearance observations remain covered by the nonanimated probes. The prior oracle results above predate this repair.
+- N28: the subview scroll cases explicitly set the scroll view's frame to the controller's bounds. They no longer assign an autoresizing mask.
+- N36: separate public value probes repeat the snapshot setups for titled, untitled-large and popped roots and record the label values. The original
+  structural snapshots remain intact, including their label nodes and text fields. The target snapshot recorder's missing text support is a known gap.
+- N32 and N1: leading whitespace, an embedded newline and whitespace-only titles have distinct label probes. For both title and back-button
+  display modes, unknown raw values immediately outside the domain and 42 are tested for construction and assignment; neighboring unknown raw values
+  also have individual shown-layout probes when construction succeeds. No assumption is made about whether the assignment or layout is accepted.
+
+Label layout with arbitrary Unicode outside the installed font repertoire and safe-area placement for other device idioms remain unprobed.

@@ -27,6 +27,36 @@ private func hits(_ r: Recorder, _ key: String, _ bar: UINavigationBar) {
 }
 
 @MainActor
+private func backLayout(_ r: Recorder, _ bar: UINavigationBar, title: String) {
+    var matchingLabels: [[String: Any]] = []
+    func visit(_ view: UIView, hidden: Bool) {
+        let invisible = hidden || view.isHidden || view.alpha == 0
+        if let label = view as? UILabel, label.text == title, let font = label.font {
+            let frame = label.convert(label.bounds, to: bar)
+            let width = (title as NSString).size(withAttributes: [.font: font]).width
+            matchingLabels.append(["text": title, "fontPointSize": Double(font.pointSize),
+                                   "ascender": Double(font.ascender), "descender": Double(font.descender),
+                                   "lineHeight": Double(font.lineHeight), "measuredWidth": Double(width),
+                                   "frame": rectValues(frame), "hidden": invisible])
+        }
+        for child in view.subviews { visit(child, hidden: invisible) }
+    }
+    visit(bar, hidden: false)
+    r.record("backLabels", matchingLabels)
+    r.record("barWidth", Double(bar.bounds.width))
+    // Union the public hit frames from the leading half of the bar, excluding the bar itself.
+    var combined: CGRect?
+    for y in [CGFloat(8), 20, 32, 44] {
+        for x in stride(from: CGFloat(4), through: bar.bounds.midX, by: 4) {
+            guard let hit = bar.hitTest(CGPoint(x: x, y: y), with: nil), hit !== bar else { continue }
+            let frame = hit.convert(hit.bounds, to: bar)
+            combined = combined.map { $0.union(frame) } ?? frame
+        }
+    }
+    r.record("combinedLeadingHitFrame", combined.map(rectValues))
+}
+
+@MainActor
 func probe_UIKit_UINavigationController_ivory_wheat_ridge(_ r: Recorder) {
     let a = UIViewController()
     a.view.backgroundColor = .white
@@ -44,4 +74,5 @@ func probe_UIKit_UINavigationController_ivory_wheat_ridge(_ r: Recorder) {
     nav.pushViewController(b, animated: false)
     ProbeRunLoop.run(for: 0.06)
     hits(r, "pushed", nav.navigationBar)
+    if let title = a.navigationItem.backButtonTitle { backLayout(r, nav.navigationBar, title: title) }
 }

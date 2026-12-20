@@ -26,7 +26,6 @@ func probe_UIKit_UINavigationController_scroll_subview_1400_inline(_ r: Recorder
     scroll.contentSize = CGSize(width: 300, height: 1400)
     a.view.addSubview(scroll)
     scroll.frame = a.view.bounds
-    scroll.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     let nav = UINavigationController(rootViewController: a)
     nav.navigationBar.prefersLargeTitles = false
     let window = UIWindow(frame: UIScreen.main.bounds)

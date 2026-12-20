@@ -75,10 +75,15 @@ func probe_UIKit_UINavigationController_pop_animated(_ r: Recorder) {
     ProbeRunLoop.run(for: 0.06)
     journal.entries.removeAll()
     r.record("removed", nav.popViewController(animated: true) === b)
-    state(r, "return", nav, [a, b, c, d])
-    r.record("returnLog", journal.entries)
+    r.record("stackAtReturn", names(nav.viewControllers))
     nav.view.layoutIfNeeded()
-    ProbeRunLoop.run(for: 0.4)
+    let completed = ProbeRunLoop.run(until: {
+        journal.entries.contains { $0.hasPrefix(a.name + ":didAppear:") } &&
+        journal.entries.contains { $0.hasPrefix(b.name + ":didDisappear:") }
+    }, timeout: 0.78)
+    r.record("appearanceCompleted", completed)
+    nav.view.layoutIfNeeded()
+    ProbeRunLoop.turn(2)
     state(r, "settled", nav, [a, b, c, d])
     r.record("events", journal.entries)
 }

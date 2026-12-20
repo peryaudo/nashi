@@ -17,8 +17,27 @@ private func labels(_ r: Recorder, _ key: String, _ bar: UINavigationBar) {
     func visit(_ view: UIView, hidden: Bool) {
         let invisible = hidden || view.isHidden || view.alpha == 0
         if let label = view as? UILabel {
-            values.append(["text": label.text as Any? ?? NSNull(), "size": Double(label.font?.pointSize ?? 0),
-                           "frame": rectValues(label.convert(label.bounds, to: bar)), "hidden": invisible])
+            let frame = label.convert(label.bounds, to: bar)
+            var row: [String: Any] = ["text": label.text as Any? ?? NSNull(),
+                                      "size": Double(label.font?.pointSize ?? 0),
+                                      "frame": rectValues(frame), "hidden": invisible]
+            let available = bar.bounds.inset(by: bar.safeAreaInsets)
+            row["availableFrame"] = rectValues(available)
+            if let container = label.superview {
+                row["containerFrame"] = rectValues(container.convert(container.bounds, to: bar))
+            }
+            row["leadingSpace"] = Double(frame.minX - available.minX)
+            row["trailingSpace"] = Double(available.maxX - frame.maxX)
+            row["centerOffset"] = Double(frame.midX - available.midX)
+            if let font = label.font {
+                let text = label.text ?? ""
+                let measured = (text as NSString).size(withAttributes: [.font: font])
+                row["fontMetrics"] = [Double(font.ascender), Double(font.descender), Double(font.lineHeight)]
+                row["measuredSize"] = [Double(measured.width), Double(measured.height)]
+                row["widthMinusMeasurement"] = Double(frame.width - measured.width)
+                row["heightMinusMeasurement"] = Double(frame.height - measured.height)
+            }
+            values.append(row)
         }
         for child in view.subviews { visit(child, hidden: invisible) }
     }

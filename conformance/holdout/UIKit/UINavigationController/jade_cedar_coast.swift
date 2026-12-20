@@ -26,7 +26,6 @@ func probe_UIKit_UINavigationController_jade_cedar_coast(_ r: Recorder) {
     scroll.contentSize = CGSize(width: 180, height: 100)
     a.view.addSubview(scroll)
     scroll.frame = a.view.bounds
-    scroll.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     let nav = UINavigationController(rootViewController: a)
     nav.navigationBar.prefersLargeTitles = false
     let window = UIWindow(frame: UIScreen.main.bounds)
