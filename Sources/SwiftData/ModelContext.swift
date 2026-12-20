@@ -7,6 +7,8 @@ public class ModelContext: Equatable {
     private var registered: [any PersistentModel] = []
     private var registeredByToken: [UUID: any PersistentModel] = [:]
     private var visited = Set<UUID>()
+    private var failedInsertions: [any PersistentModel] = []
+    private var rolledBackInsertions: [any PersistentModel] = []
 
     private func register(_ model: any PersistentModel) {
         registered.append(model)
@@ -105,6 +107,23 @@ public class ModelContext: Equatable {
         return model
     }
 
+    private func pendingComparisonRecords(saved: [UUID: MemoryRecord]) -> [UUID: MemoryRecord] {
+        var records: [UUID: MemoryRecord] = [:]
+        var visited = Set<UUID>()
+        func collect(_ model: any PersistentModel) {
+            let token = model.persistentModelID.token
+            guard visited.insert(token).inserted else { return }
+            if saved[token] == nil && container.deletedRecords[token] == nil {
+                records[token] = MemoryRecord(model)
+            }
+            for value in model.memory.values.values {
+                for related in referencedModels(value) { collect(related) }
+            }
+        }
+        for model in registered { collect(model) }
+        return records
+    }
+
     private func fetchModels<T>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
         try container.lock.withLock {
             visited.removeAll()
@@ -123,7 +142,8 @@ public class ModelContext: Equatable {
             }
             if descriptor.includePendingChanges {
                 let present = Set(models.map(ObjectIdentifier.init))
-                let additional: [T] = insertedModelsArray.compactMap { model in
+                let local = insertedModelsArray + rolledBackInsertions.filter { !$0.memory.inserted }
+                let additional: [T] = local.compactMap { model in
                     guard let typed = model as? T, !typed.isDeleted,
                           !present.contains(ObjectIdentifier(typed)) else { return nil }
                     return typed
@@ -131,9 +151,8 @@ public class ModelContext: Equatable {
                 models.append(contentsOf: additional)
             }
             let saved = Dictionary(uniqueKeysWithValues: container.records.map { ($0.identifier.token, $0) })
-            let pending = descriptor.includePendingChanges
-                ? Dictionary(uniqueKeysWithValues: insertedModelsArray.map { ($0.memory.identifier.token, MemoryRecord($0)) })
-                : [:]
+            let needsComparison = descriptor.predicate != nil || (!descriptor.includePendingChanges && !descriptor.sortBy.isEmpty)
+            let pending = descriptor.includePendingChanges && needsComparison ? pendingComparisonRecords(saved: saved) : [:]
             var cache: [UUID: any PersistentModel] = [:]
             var roots: [any PersistentModel] = []
             defer {
@@ -142,7 +161,6 @@ public class ModelContext: Equatable {
                 for snapshot in roots { snapshot.memory.values.removeAll() }
                 for snapshot in cache.values { snapshot.memory.values.removeAll() }
             }
-            let needsComparison = descriptor.predicate != nil || !descriptor.sortBy.isEmpty
             var matches: [(model: T, comparison: T)] = models.compactMap { model in
                 guard needsComparison else { return (model, model) }
                 if descriptor.includePendingChanges {
@@ -428,6 +446,11 @@ public class ModelContext: Equatable {
             }
             guard retained.count != references.count else { continue }
             guard let reference = Swift.type(of: key).valueType as? any ModelReference.Type else {
+                if state.inserted && state.identifier.storeIdentifier == nil {
+                    let snapshot = MemoryRecord(model).instantiate()
+                    snapshot.memory.values = state.values
+                    failedInsertions.append(snapshot)
+                }
                 throw NSError(domain: "NSCocoaErrorDomain", code: 1570)
             }
             // The held inverse on a merged instance can outlive its stored row.
@@ -601,6 +624,7 @@ public class ModelContext: Equatable {
 
     private func commit() throws {
         try container.lock.withLock {
+            failedInsertions.removeAll()
             visited.removeAll()
             defer { visited.removeAll() }
             for model in insertedModelsArray + modelsToUpdate + deletedModelsArray {
@@ -693,6 +717,10 @@ public class ModelContext: Equatable {
                 state.deferredInverseRepairs.removeAll()
             }
             committed = true
+            for snapshot in rolledBackInsertions where container.record(for: snapshot.persistentModelID) == nil {
+                detach(snapshot)
+            }
+            rolledBackInsertions.removeAll()
         }
     }
 
@@ -802,6 +830,14 @@ public class ModelContext: Equatable {
                     model.memory.deferredInverseRepairs.removeAll()
                     model.memory.deleted = false
                 } else { detach(model) }
+            }
+            // A failed insertion can leave a fetchable snapshot in the saving
+            // context after rollback detaches the original pending instance.
+            rolledBackInsertions = failedInsertions
+            failedInsertions.removeAll()
+            for snapshot in rolledBackInsertions {
+                snapshot.memory.context = self
+                register(snapshot)
             }
         }
     }

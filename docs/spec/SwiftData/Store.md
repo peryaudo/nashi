@@ -1110,7 +1110,9 @@ can be isolated.
 The sorted and own-code predicate goldens before save both return the pending
 owner (code 10) with its reference to the duplicate intact. The optional
 nil-predicate goldens return an empty result and the held owner still refers
-to the duplicate; the reference is not nil before save.
+to the duplicate; the reference is not nil before save. Comparison models
+therefore resolve references to retained instances without committed rows
+when pending changes are included.
 
 ### Ended the process
 
@@ -1126,10 +1128,21 @@ requires a valid backing reference. The sorted fetch without reference reads
 was independently quarantined because three runs differed, and was discarded;
 no stable answer for that fetch follows from either result.
 
-The repaired reference case now stops one step short of the fetch, recording
-pending owner state after the save attempt without accessing the relationship.
-The new `unique_duplicate_pending_required_surviving_target` case points the
-owner at the surviving target and performs the sorted fetch and reference
-reads. `unique_duplicate_pending_required_after_rollback` retains the failed
-save setup but rolls back before the sorted fetch. These bounding cases await
-oracle results.
+The repaired `unique_duplicate_pending_required_sorted_after_failure_reference`
+records NSCocoaErrorDomain 1570, a pending and attached owner with code 10,
+and a context with changes. It does not fetch after the error.
+`unique_duplicate_pending_required_surviving_target` points the owner at the
+surviving target. Save succeeds, pending status becomes false, and the sorted
+fetch returns the held owner with its surviving reference intact.
+
+`unique_duplicate_pending_required_after_rollback` records error 1570 and
+pending status before rollback. After rollback the original owner is detached,
+but the sorted fetch returns a different instance with code 10. The
+implementation retains the failed insertion's snapshot locally in the saving
+context for this fetch, without adding a row to the committed store.
+
+Not probed: the fetched replacement instance's context, identifier and
+relationship after rollback, a second fetch or save after rollback, or a
+fresh context reading the same container after rollback. The pending changes
+to a previously saved owner, and predicate traversal through a pending owner
+from another model to the retained duplicate, are also unprobed.
