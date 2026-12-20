@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ForEach_content_constraint",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33eebffa9f3bae516faa01dc74a1bd674f90aa43682b05fed49386ed14121255"
+}

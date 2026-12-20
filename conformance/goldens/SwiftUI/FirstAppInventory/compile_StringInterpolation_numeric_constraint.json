@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_numeric_constraint",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9b4415ef718bcabf55f8cd759837345a1897dd8f93c45f93559dcb46c18bef5"
+}
