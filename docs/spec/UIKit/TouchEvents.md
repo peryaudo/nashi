@@ -252,7 +252,10 @@ Without a delivered touch: hit-testing and chain
   Distinguish a search that reaches an application delegate implementing the selector from no such search, without
   installing a first responder. Also distinguish a search beginning at a responder sender from one
   that ignores the sender: send with nil target from a view whose superview implements the selector, and from a view
-  that implements the same selector itself, with no first responder installed.
+  that implements the same selector itself, with no first responder installed. With a first responder installed, distinguish
+  priority of its chain from priority of a responder sender’s chain, and whether the sender’s chain is tried when
+  the focused chain cannot handle the selector. `application_send_nil_target_focused` uses sibling branches
+  and records the focus state, dispatch result and handler call counts for a shared selector and a sender-only selector.
 
 Delivered touches: not for a probe of this area
 
@@ -313,7 +316,7 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. `button_mask_intermediate_values` records each mask from 4 through 62, all equal to 2 raised to the button number minus one. The target gives these recorded masks. The records cover -1, 0 to 65, `Int.min` and `Int.max` only. What the numbers between the observed values give (66 to `Int.max` - 1, and `Int.min` + 1 to -2), and so the supported range as a rule, is not established; the gaps file names it and `UIKit/ButtonMaskRange` takes it.
 - Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
 
-- Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. First-responder selection remains outside the current implementation.
+- Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus, with no first responder installed, the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. The target currently tries the focused responder of the key window before the responder sender. The new `application_send_nil_target_focused` probe has two independent responder branches and will establish whether this precedence and any fallback to the sender branch match the oracle.
 
 ## Not probed
 
@@ -378,11 +381,16 @@ focus and hides its window before returning.
 - `focus_transfer`: an eligible new responder acquires focus and the incumbent loses it. `focus_transfer_blocked` and `focus_transfer_candidate_refuses` record false for replacement when the incumbent refuses resignation or the candidate refuses acquisition, with the incumbent retaining focus in each case.
 
 The target holds a weak focused responder per window, removes the association when its owning view leaves
-that window, and uses the key window's responder for host typing. Focus in a hidden or non-key window,
-focus when a responder leaves its window, and reentrant eligibility overrides have no public observation
-here. Probes could acquire in one window, change the key window, remove a focused view or perform a nested
-acquisition during a resignation override, and record both responders' focus flags and return values.
-The target's least-assuming choices are recorded here as pending observation.
+that window, and uses the key window's responder for host typing. The removal currently clears the association
+without calling `resignFirstResponder()` or querying `canResignFirstResponder`. The new public probes
+`focus_remove_from_window` and `focus_remove_ancestor` acquire focus before detaching the focused view
+itself or its parent. Each repeats the removal with a willing and a refusing incumbent, recording the
+window association, focus flag and counts of resignation queries and calls immediately after removal and
+after reattachment. Their oracle answers will distinguish unconditional clearing, a resignation attempt
+that consults eligibility, and retention or restoration of focus. Focus in a hidden or non-key window
+and reentrant eligibility overrides remain unobserved. Probes could acquire in one window, change the key
+window or perform a nested acquisition during a resignation override, and record both responders' focus
+flags and return values.
 
 The nominal `UITextInputTraits` and `UIControl` declarations support the recorded API shapes
 `UIKeyInput : UITextInputTraits` and `UITextField : UIControl` in `api-docs/UIKit.json`.
@@ -415,9 +423,12 @@ records `café` and true for `hasText` after insertion into an explicitly empty 
 records an unchanged empty string and false both after deletion and after inserting an empty string.
 `key_input_unicode_delete` records `a👩‍💻`, then `a` after one deletion and an empty string after the second;
 `hasText` is true after the first and false after the second. The implementation appends text and removes
-one extended grapheme cluster. Initial nil text, editing a nil value, selection and cursor-relative edits
-are not established by these probes. A probe could set nil, insert an empty and a nonempty value, delete
-until empty and record the optional text after each call. The target leaves nil unchanged on empty edits.
+one extended grapheme cluster. The new public `key_input_nil_text` probe records the optional text and
+`hasText` of a new field, after replacing a nonempty string with nil, and after inserting an empty string,
+deleting backward and inserting nonempty Unicode text. It resets the field to nil before the separate
+deletion and nonempty insertion cases so that a change in the empty insertion cannot determine their
+inputs. The target currently starts with nil and leaves nil unchanged on empty edits. The oracle answer
+will establish those choices. Selection and cursor-relative edits remain unobserved.
 These direct calls do not establish external keyboard delivery; the live scenario addresses that question.
 
 The target comparison passed all 208 public `UIKit/TouchEvents` probes after this implementation.
