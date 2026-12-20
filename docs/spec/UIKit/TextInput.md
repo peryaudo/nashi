@@ -3,9 +3,10 @@
 
 Spec memo for first-responder focus on `UIResponder` and for direct text entry through `UIKeyInput` on `UITextField`,
 as far as the `focus_*`, `key_input_*` and `application_send_nil_target_focused` probes of `UIKit/TouchEvents` and typing
-into a focused field need it. "Documented behavior" summarizes the cited pages in my own words. "Oracle answers" states
-only what a cited public golden under `conformance/goldens/UIKit/TouchEvents/` records. What neither settles is listed
-under "Unspecified" or "Not probed" with the inputs that would settle it. Left-out parts are in
+into a focused field need it. "Documented behavior" summarizes the cited pages in my own words. The numbered rules R1–R9
+state as oracle answers only what the goldens cited in each rule's evidence line record (under
+`conformance/goldens/UIKit/TouchEvents/` and `conformance/goldens/UIKit/TextInput/`). What neither settles is listed
+under each rule as "Unspecified: confirm with a probe", or under "Not probed", with the inputs that would settle it. Left-out parts are in
 `docs/known-gaps/UIKit/TextInput.md`.
 
 ## Sources
@@ -26,6 +27,8 @@ Read 2026-12-20, one page at a time, in their JSON form under `https://developer
 | [delete] | U/uikeyinput/deletebackward() |
 | [field] | U/uitextfield |
 | [text] | U/uitextfield/text |
+| [enabled] | U/uicontrol/isenabled |
+| [shouldBegin] | U/uitextfielddelegate/textfieldshouldbeginediting(_:) |
 
 The responder chain and nil-target actions are in `docs/spec/UIKit/TouchEvents.md` ([chain] there); the declarations of
 `UIKeyInput`, `UITextInputTraits`, `UITextField` and its delegate come from `docs/spec/UIKit/KeyboardNotifications.md`.
@@ -50,145 +53,207 @@ The probes override the three properties and `resignFirstResponder()` in app sub
 field that way, so that initializer must work for them. The `UIKeyInput` pages give the platforms but no version, so their
 entries keep an empty availability.
 
-`UIControl.isEnabled` is also needed for U11. The public oracle golden
+`UIControl.isEnabled` is also needed for R5. The public oracle golden
 `conformance/goldens/UIKit/TextInput/focus_field_eligibility.json` confirms the field accepts assignment of a
 Boolean and distinguishes disabled from enabled eligibility. The inventory lists the inherited read-write Boolean
-property ([isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/isenabled)) with availability left
-empty pending documentation confirmation. The member compile probe checks both accessors on `UIControl` itself.
+property ([isEnabled](https://developer.apple.com/documentation/uikit/uicontrol/isenabled)) with the availability that
+page gives (iOS 2.0, iPadOS 2.0, Mac Catalyst 13.1, visionOS 1.0). The member compile probe checks both accessors on `UIControl` itself.
 `control_enabled_default` records true on a fresh `UIControl(frame:)`. `control_enabled_assignment` records false after assigning false and true after assigning true. `compile_UIControl_isEnabled` records successful compilation.
 
 ## Documented behavior
 
-- D1 [become]. The call asks the system to make the receiver its window's first responder and answers whether it now is.
-  It is a request: the current first responder is first asked to give up the role and may refuse. Only after it gives way
-  is the receiver's `canBecomeFirstResponder` consulted. A responder that succeeds gets the events aimed at the first
-  responder, and the system tries to show its input view. Overrides must call `super`.
-- D2 [become]. Call it only on views in the active hierarchy, that is with a non-nil `window`. Since iOS 13 the root of
-  the responder chain is the window scene's key window. For a text field, a text view or any `UIKeyInput` view the software
-  keyboard appears only when its window is key; with a hardware keyboard, only the key window's first responder gets keys.
-- D3 [canBecome]. `false` unless a subclass overrides it. Asking it of a view outside the active hierarchy has an undefined
-  result (see O3 and O11 for what the oracle answered).
-- D4 [canResign]. `true` unless overridden; a responder may return `false` to keep the role (the page's example: a field
+- D1 [become]. The call asks to make the receiver its window's first responder and answers whether it now is. The
+  current first responder is asked to give the role up first and may refuse; the receiver's own eligibility decides too.
+  A responder that succeeds gets the events aimed at the first responder and the system tries to show its input view.
+  Overrides must call `super`.
+- D2 [become]. Only views in the active hierarchy (non-nil `window`) should be asked. Since iOS 13 the key window of the
+  window scene roots the chain; the software keyboard appears for a text field or `UIKeyInput` view only in a key window.
+- D3 [canBecome]. `false` unless a subclass overrides it; asking a view outside the active hierarchy is left undefined.
+- D4 [canResign]. `true` unless overridden; a responder answers `false` to keep the role (the page's example is a field
   with invalid content).
-- D5 [resign]. Tells the receiver it is asked to give up the role. The page says the base implementation answers `true`
-  and gives the role up; an override may answer `false` to keep it and must call `super`. O2 and O5 disagree for a
-  receiver that is not first responder; the oracle wins.
-- D6 [isFirst]. Whether the receiver is the first responder; some events, motion among them, go there first.
-- D7 [keyInput]. A `UIResponder` subclass adopts `UIKeyInput` for simple text entry; while such an object is first
-  responder the system keyboard shows, with only part of the keyboards and languages available.
+- D5 [resign]. Asks the receiver to give up the role; an override may answer `false` to keep it and must call `super`.
+- D6 [isFirst]. Whether the receiver is the first responder.
+- D7 [keyInput]. A `UIResponder` subclass adopts `UIKeyInput` for simple text entry; while first responder the system
+  keyboard shows.
 - D8 [hasText]. Whether the backing store holds any text.
-- D9 [insert]. Adds the given text to the backing store at the cursor's index and redisplays.
-- D10 [delete]. Removes the character before the cursor from the backing store and redisplays.
-- D11 [text]. The field's string; `nil` is its documented default. Setting it also replaces `attributedText` with the
-  same characters styled from the field's font, colour and style properties. O13 records that the getter answers `""`,
-  not `nil`, on a fresh field and after `nil` is assigned; the oracle wins.
-- D12 [field]. A field becomes first responder by itself when tapped, or by `becomeFirstResponder()`; becoming first
-  responder shows the keyboard and enters the editing state with delegate messages, resigning leaves it. Tapping a control
-  without keyboard input dismisses the keyboard. None of this is probed (see the gaps file).
+- D9 [insert]. Adds the given text to the backing store at the cursor and redisplays.
+- D10 [delete]. Removes the character before the cursor and redisplays.
+- D11 [text]. The field's string; the page names `nil` as its default. Setting it also replaces `attributedText`.
+- D12 [field]. A field becomes first responder when tapped or by `becomeFirstResponder()`, which shows the keyboard and
+  enters editing with delegate messages; resigning ends editing.
+- D13 [enabled]. Controls start enabled; a disabled control ignores touches and its `state` gains `.disabled`.
+- D14 [shouldBegin]. The field's delegate decides whether editing may begin; without an implementation the answer is
+  `true`. The page does not say when, relative to acquisition, it is asked.
 
-## Oracle answers
+Where the documentation and a golden below disagree (D5 for a receiver that is not first responder, D11 for the getter's
+value after `nil`), the golden is right.
 
-The probe views are app subclasses of `UIView` adopting `UIKeyInput` whose `canBecomeFirstResponder` and
-`canResignFirstResponder` are set per probe, placed in a fresh window made key and visible. Each golden is
-`conformance/goldens/UIKit/TouchEvents/<probe>.json`.
+## Rules
 
-- O1 `focus_acquisition`. Before: eligible, not focused, `canResignFirstResponder` true. `becomeFirstResponder()` answers
-  true; the view is focused and a second view in the window is not. A repeated call on the focused view answers true and
-  it stays focused.
-- O2 `focus_default_responder`. A plain view, unfocused: `canBecomeFirstResponder` false, `canResignFirstResponder` true,
-  `becomeFirstResponder()` false, `isFirstResponder` false, `resignFirstResponder()` **false**.
-- O3 `focus_detached`. A willing view not in a window: `canBecomeFirstResponder` true (its override), acquisition false,
-  not focused.
-- O4 `focus_refusal`. A view whose `canBecomeFirstResponder` is false: acquisition false, neither view focused.
-- O5 `focus_resignation`. Acquire true, resign true, then unfocused; a second `resignFirstResponder()` answers false.
-- O6 `focus_resignation_refused`. A focused view whose `canResignFirstResponder` is false: `resignFirstResponder()`
-  answers false and the view stays focused. So the base `resignFirstResponder()` consults `canResignFirstResponder`.
-- O7 `focus_transfer`. A focused view, then a second willing view acquires: true; the first loses focus, the second has it.
-- O8 `focus_transfer_blocked`. The incumbent refuses resignation: the candidate's acquisition answers false; the incumbent
-  stays focused and the candidate is not.
-- O9 `focus_transfer_candidate_refuses`. The candidate's `canBecomeFirstResponder` is false: false; the incumbent keeps
-  focus. With D1's order the incumbent would have resigned before the candidate is asked; the golden shows it keeps focus.
-- O10 `focus_remove_from_window`, `focus_remove_ancestor`. A focused view whose `canResignFirstResponder` and
-  `resignFirstResponder()` count their calls, removed from its superview (or its superview removed from the controller's
-  view). Willing: after removal the view has no window and is unfocused, with exactly one `canResignFirstResponder` query
-  and one `resignFirstResponder()` call; after it is added back it is in the same window, still unfocused, with no further
-  query or call. Refusing: after removal it has no window and **is still focused**, with two queries and two calls; after
-  reattachment it is still focused with no further query or call. Both probes give the same values.
-- O11 `focus_text_field`. A `UITextField(frame:)` with no window: eligible, not focused. In a shown key window: eligible,
-  unfocused, `becomeFirstResponder()` true, focused, `canResignFirstResponder` true, `resignFirstResponder()` true,
-  unfocused. After `removeFromSuperview()`: eligible, not focused.
-- O12 `application_send_nil_target_focused`. With a focused view, a nil-target `sendAction` of a selector the focused view
-  implements answers true and reaches it once, not the sender's branch; a selector only the sender's parent implements
-  answers false with no call; the view stays focused through both (TouchEvents memo, Q11).
-- O13 `key_input_nil_text`. A detached field: `text` is `""` and `hasText` false at first; after `"previous"` then `nil`
-  is assigned, `""` and false; after `insertText("")`, `""` and false; after `nil` and `deleteBackward()`, `""` and false;
-  after `nil` and `insertText("é")`, `"é"` and true.
-- O14 `key_input_insert`. A detached field with `text = ""`: `hasText` false; after `insertText("café")`, text `"café"`,
-  `hasText` true.
-- O15 `key_input_empty_delete`. A detached field with `text = ""`: after `deleteBackward()` text `""`, `hasText` false;
-  after `insertText("")`, `hasText` false.
-- O16 `key_input_unicode_delete`. A detached field with `text = ""`: after `insertText("a👩‍💻")` text `"a👩‍💻"`; one
-  `deleteBackward()` leaves `"a"` (`hasText` true), a second leaves `""` (`hasText` false). The ZWJ sequence of
-  several scalars went in one deletion, as one extended grapheme cluster.
+Each rule is stated for every responder and view kind it names, every order of calls it names, empty and non-empty
+text, and a view in and out of a window. The evidence line cites the goldens (TouchEvents goldens are under
+`conformance/goldens/UIKit/TouchEvents/`, TextInput goldens under `conformance/goldens/UIKit/TextInput/`). What a rule
+does not settle is listed under it as "Unspecified: confirm with a probe", phrased so that a probe can tell the answers
+apart.
 
-The `key_input_*` probes never put the field in a window or focus it: on the oracle, the `UIKeyInput` methods of a
-`UITextField` edit `text` without focus.
+"Custom view" below means an app subclass of `UIView` that adopts `UIKeyInput` and overrides `canBecomeFirstResponder`
+and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app subclass of it.
 
-## Follow-up oracle answers
+### R1 Defaults of the responder members
 
-The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the earlier unspecified questions.
+- `canBecomeFirstResponder` on a plain `UIView` (or a `UIResponder` that does not override it) is `false`;
+  `canResignFirstResponder` is `true`; `isFirstResponder` is `false` until a successful acquisition.
+- A field's `canBecomeFirstResponder` is `true` whether or not it is in a window, while it is enabled and its delegate
+  (if any) does not refuse (R5). Its `canResignFirstResponder` is `true`.
+- `becomeFirstResponder()` on an ineligible receiver answers `false` and changes no responder's state.
+- `resignFirstResponder()` on a receiver that is **not** first responder answers `false` (in both a plain view and a
+  custom view that was first responder and has already resigned).
+- Evidence: TouchEvents `focus_default_responder`, `focus_resignation`, `focus_text_field`, `focus_refusal`; TextInput
+  `focus_field_eligibility`.
+- Unspecified: confirm with a probe — the base `canBecomeFirstResponder` of a plain `UIControl`, a `UILabel` and a
+  `UIImageView` (each `true` or `false`); `resignFirstResponder()` on a never-focused field (`true` or `false`).
 
-- U1 `focus_transfer_queries`: initial acquisition and successful transfer each query the candidate five times. Candidate refusal queries it once and does not ask the incumbent. Incumbent refusal queries the candidate once, calls resignation once and queries resignation eligibility once. Successful transfer also calls resignation and queries its eligibility once each.
-- U2 `focus_repeat_queries`: repeat acquisition returns true with no eligibility queries or resignation calls, even after eligibility becomes false.
-- U3 `focus_removal_callback_order`: refusing removal logs resign, canResign, resign, canResign, willDetach, didDetach in order.
-- U4 `focus_after_refusing_removal`: acquisition by another view succeeds, the detached incumbent loses focus without further resignation calls or eligibility queries.
-- U5 `focus_across_windows`: both windows retain independent focus across key-window changes. `focus_move_between_windows`: a focused view moved to a shown second window retains focus.
-- U6 `focus_window_visibility`: acquisition fails in a hidden window and succeeds in a shown non-key window. `focus_hidden_view`: a hidden view in a shown window acquires. `focus_non_view_responder`: a plain eligible responder without a window fails to acquire.
-- U7 `key_input_insertion_position`: assigning `ab` to a detached field and inserting `c` gives `cab`. `key_input_focused_field`: inserting `ab` then `c` into a focused empty field gives `abc`; deleting gives `ab` and focus remains.
-- U8 `key_input_cluster_deletion`: deleting the last cluster of a string beginning with `a` followed by precomposed or decomposed é, a flag, CRLF or skin-tone emoji leaves `a` with one scalar in each case.
-- U9 `key_input_line_breaks`: both assignment and insertion of LF in `a\nb` give `a b`; CR alone gives one space.
-- U11 `focus_field_eligibility`: a disabled field and a field whose delegate refuses beginning editing each report false eligibility and acquisition. A hidden enabled field reports true for both and becomes focused.
+### R2 Where acquisition can succeed
 
-- U5 follow-up `focus_move_to_occupied_window`: when both windows have focus, moving the first focused view into the second window preserves the mover's focus and clears the incumbent's focus. Neither responder receives a resignation call or eligibility query.
-- U7 follow-up `key_input_assigned_before_focus` and `key_input_assigned_during_focus`: in both cases the assigned text `abcd` becomes `abcdXY` after insertion, then `abcdX`, `abcd`, and `abc` after successive deletions. Focus stays acquired. Acquisition and focused assignment place the insertion position at the end.
-- U11 follow-up `focus_field_delegate_queries`: direct eligibility, successful acquisition and refused acquisition each consult the begin-editing delegate once. Repeated acquisition returns true without calling it. The five eligibility queries seen for the custom input view in U1 therefore do not imply five delegate calls for a text field.
+- An eligible receiver acquires only if it is a view whose `window` is non-nil and that window is not hidden. The key
+  status of the window does not matter, and neither does the view's own `isHidden`.
+- Fails (answers `false`, nothing focused): a custom view with no window; a plain `UIResponder` subclass that is eligible
+  (it has no window); a custom view in a window whose `isHidden` is `true`.
+- Succeeds: a custom view in a shown key window; in a shown non-key window; a custom view with `isHidden == true` in a
+  shown window; a hidden enabled field in a shown key window.
+- A detached field stays eligible (R1) but is not focused.
+- Evidence: TouchEvents `focus_detached`, `focus_acquisition`, `focus_text_field`; TextInput `focus_window_visibility`,
+  `focus_hidden_view`, `focus_non_view_responder`, `focus_field_eligibility`.
+- Unspecified: confirm with a probe — acquisition by a view whose ancestor (not itself) is hidden; by a view with
+  `alpha == 0`; by a field with no window (answer and `isFirstResponder`, expected by the rule `false`/`false`).
 
-- U11 follow-up `focus_field_override_queries`: a subclass override returning `super.canBecomeFirstResponder` records one eligibility getter query and one delegate call for a direct eligibility query, a successful acquisition and a refused acquisition. Repeat acquisition returns true with zero queries and zero delegate calls. Resignation succeeds, and refused acquisition leaves the field unfocused.
+### R3 One first responder per window, and repeat acquisition
 
-## Unspecified
+- Each window holds at most one first responder; first responders of different windows are independent. Making another
+  window key, acquiring in another window, or making the first window key again changes neither window's focus.
+- A receiver that already is first responder of its window answers `true` to `becomeFirstResponder()` again, stays
+  focused, and its `canBecomeFirstResponder`, `canResignFirstResponder` and `resignFirstResponder()` are not called — even
+  when its eligibility has become `false` meanwhile. For a field, its delegate's begin-editing method is not called either.
+- Evidence: TouchEvents `focus_acquisition`; TextInput `focus_across_windows`, `focus_repeat_queries`,
+  `focus_field_delegate_queries`, `focus_field_override_queries`.
 
-- U10: editing events, notifications and change delegate calls during insertion and deletion. Count each for a focused and detached field. Editing interaction remains in the gaps file.
-- U12: automatic focus on a real tap and its callback phase requires injected oracle touch delivery.
+### R4 Transfer within a window: order and refusal
+
+When a candidate asks while another responder of the same window is first responder:
+
+1. The candidate's `canBecomeFirstResponder` is read first. If `false`, the call answers `false` and the incumbent is not
+   asked at all (no `resignFirstResponder()`, no `canResignFirstResponder` read); the incumbent stays focused.
+2. Otherwise the incumbent's `resignFirstResponder()` is called once; the base implementation reads its
+   `canResignFirstResponder` once. If the incumbent refuses, the candidate's call answers `false`, the incumbent stays
+   focused, and the candidate's eligibility is not read again.
+3. If the incumbent gives way, it is no longer focused and the candidate is; the call answers `true`.
+
+- The base `resignFirstResponder()` on the first responder answers what `canResignFirstResponder` answers: `true` gives
+  the role up, `false` keeps it.
+- Reads of the candidate's `canBecomeFirstResponder` during one call: for a custom view, 1 when the candidate refuses
+  or the incumbent refuses, and 5 when the acquisition succeeds (with or without an incumbent). For a field subclass
+  whose override returns `super.canBecomeFirstResponder`, 1 for a successful acquisition and 1 for a refused one, with one
+  delegate begin-editing call each time. A direct read of a field's `canBecomeFirstResponder` makes one delegate call.
+- Evidence: TouchEvents `focus_transfer`, `focus_transfer_blocked`, `focus_transfer_candidate_refuses`,
+  `focus_resignation_refused`; TextInput `focus_transfer_queries`, `focus_field_delegate_queries`,
+  `focus_field_override_queries`.
+- Unspecified: confirm with a probe — the read count for a successful acquisition by a `UIView` subclass that overrides
+  `canBecomeFirstResponder` but does not adopt `UIKeyInput` (5, 1 or other), and by a `UIControl` subclass that does
+  (same question); whether these reads happen before or after the incumbent's `resignFirstResponder()` (log order);
+  transfer from a field incumbent to a custom view and back (calls of the field delegate's should-end-editing method).
+
+### R5 Field eligibility
+
+- A field is eligible exactly when it is enabled (`isEnabled`, default `true`) and its delegate, if set and implementing
+  the begin-editing method, answers `true`. A disabled field and a field whose delegate refuses answer `false` to
+  `canBecomeFirstResponder` and `false` to `becomeFirstResponder()` and stay unfocused. Its own `isHidden` does not
+  matter.
+- `UIControl.isEnabled` starts `true` on `UIControl(frame:)` and reads back what was last assigned.
+- Evidence: TextInput `focus_field_eligibility`, `focus_field_delegate_queries`, `control_enabled_default`,
+  `control_enabled_assignment`.
+- Unspecified: confirm with a probe — whether a disabled field's delegate is still asked (delegate call count 0 or 1);
+  whether a detached field asks its delegate when `canBecomeFirstResponder` is read; disabling a focused field
+  (`isFirstResponder` afterwards, resignation calls made).
+
+### R6 Leaving a window, and moving between windows
+
+- When the first responder leaves its window because it or an ancestor is removed from the hierarchy (window becomes
+  nil), its `resignFirstResponder()` is called before its `willMove(toWindow: nil)`.
+  - If it gives way: one call, one `canResignFirstResponder` read, and it is no longer focused.
+  - If it refuses: the call is repeated once (two calls, two reads, in the order resign, read, resign, read), then the
+    window callbacks run, and the view stays `isFirstResponder == true` though it has no window.
+  - Adding the view back to its window afterwards restores no focus that was lost, keeps a focus that was kept, and
+    makes no further call or read.
+- A view that kept its focus that way loses it, with no call or read made on it, when another view of its former window
+  acquires focus; that acquisition answers `true`.
+- Moving the first responder directly into another window (adding it to a view of that window) keeps its focus, with no
+  resignation call or read. If that window already has a first responder, the moved view keeps focus and the other one
+  loses it, again with no resignation call or read on either.
+- Evidence: TouchEvents `focus_remove_from_window`, `focus_remove_ancestor`, `focus_text_field`; TextInput
+  `focus_removal_callback_order`, `focus_after_refusing_removal`, `focus_move_between_windows`,
+  `focus_move_to_occupied_window`.
+- Unspecified: confirm with a probe — the call order for a view that gives way on removal (resign before or after
+  `willMove(toWindow:)`); hiding the window of the first responder (`isFirstResponder` afterwards and calls made);
+  removing a focused view from one superview to another in the same window (calls made, focus kept); removing a focused
+  field (expected by the rule: one resignation, unfocused).
+
+### R7 Nil-target actions reach the first responder
+
+- With a focused view, a nil-target `sendAction` whose selector the focused view implements answers `true` and calls it
+  once; a selector only the sender's parent implements answers `false` with no call. Focus is unchanged.
+- Evidence: TouchEvents `application_send_nil_target_focused` (TouchEvents memo, Q11).
+
+### R8 Field text storage
+
+- The `text` getter answers `""`, not `nil`, on a fresh field and after `nil` is assigned. `hasText` is `true` exactly
+  when `text` is non-empty.
+- Assigning a string or inserting it replaces every line feed (U+000A) and every lone carriage return (U+000D) with one
+  space (U+0020); other characters are kept as given.
+- Evidence: TouchEvents `key_input_nil_text`, `key_input_insert`, `key_input_empty_delete`; TextInput
+  `key_input_line_breaks`, `key_input_insertion_position`.
+- Unspecified: confirm with a probe — a CR LF pair, U+2028, U+2029, U+0085, U+000B and U+000C each, assigned and inserted
+  (scalars of `text`: one space, two spaces, or kept); a tab (kept or replaced).
+
+### R9 Insertion and deletion through `UIKeyInput` on a field
+
+- `insertText(_:)` and `deleteBackward()` change `text` whether or not the field is in a window or focused, and leave
+  focus unchanged.
+- An insertion point is kept in grapheme clusters. Inserting places the string at the insertion point and moves the
+  point to the end of the inserted string. `deleteBackward()` removes the one extended grapheme cluster before the point
+  (a precomposed or decomposed accented letter, a flag, CR LF, an emoji with a skin-tone modifier or a ZWJ sequence goes as
+  a whole); at the start of the text, or on empty text, it does nothing. Inserting `""` changes nothing.
+- Where the insertion point lies:
+  - After `text` is assigned to a field that is not first responder: at the start (`"ab"` then insert `"c"` gives
+    `"cab"`).
+  - After a successful acquisition, and after `text` is assigned to the first responder: at the end (`"abcd"` then
+    insert `"XY"` gives `"abcdXY"`, and three deletions give `"abcdX"`, `"abcd"`, `"abc"`).
+  - On empty text: at the start, which is also the end.
+- Evidence: TouchEvents `key_input_nil_text`, `key_input_insert`, `key_input_empty_delete`, `key_input_unicode_delete`;
+  TextInput `key_input_insertion_position`, `key_input_focused_field`, `key_input_cluster_deletion`,
+  `key_input_assigned_before_focus`, `key_input_assigned_during_focus`.
+- Unspecified: confirm with a probe — on an unfocused field after `text = "ab"`, `deleteBackward()` (text stays `"ab"`
+  or becomes `"a"`) and two insertions `"c"`, `"d"` (`"cdab"` or `"dcab"`); after the field resigns, where the point is
+  (insert into `"ab"` gives `"abX"` or `"Xab"`); an insertion whose first scalar joins the cluster before the point
+  (`"e"` then insert U+0301: one cluster deleted or two).
+
+## Unspecified (outside the rules)
+
+- U10: editing events, notifications and change delegate calls during insertion and deletion; count each for a focused
+  and a detached field. Editing interaction is in the gaps file.
+- U12: automatic focus on a real tap and its callback phase; needs injected touch delivery on the oracle.
 
 ## Not probed
 
-- Disabling a focused field, or changing the enabled state of a control during a touch. Record focus, resignation calls and control events. The target stores the enabled state and consults it during field acquisition.
-
-- A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query for custom responders and checks window ownership before installing focus.
-- Inserting strings that join grapheme clusters at the insertion boundary. Record the resulting strings and cursor-relative edits. The target tracks the insertion position in grapheme clusters.
-- Assignment and insertion of other Unicode newline characters and CRLF as text. Record scalar values; the target replaces each newline cluster with a space.
-
-- Typing through the system keyboard or a hardware keyboard into a focused field; the own-source scenario of
-  `harness/tests/minimal_scenario.py` (TouchEvents memo) is the only route, through XCUITest. It would settle which text
-  reaches `insertText(_:)` per typed key (whole string or per character) by logging each call's argument.
+- A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder
+  reentrantly: record the call log, the answers and both responders' `isFirstResponder`.
+- Typing through the system or a hardware keyboard into a focused field (only via the XCUITest route of
+  `harness/tests/minimal_scenario.py`, see the TouchEvents memo): log each `insertText(_:)` argument per typed key.
 - `attributedText` after `text` is set (D11), and the field's display of the text.
 - `inputView`, `inputAccessoryView`, `reloadInputViews()`, and the keyboard showing on acquisition (D1, D2).
 
 ## Probe coverage
 
-The existing member and type compile probes in TouchEvents and KeyboardNotifications remain the compile probes
-referenced by `api-docs/UIKit.json`. TextInput additionally checks subclass override signatures for the five responder
-members and construction of a field with the inherited frame initializer.
-
-Public TextInput probes exercise U1–U9 and U11: transfer and repeat query counts, removal callback order, acquisition
-after refusing removal, key-window changes and movement between windows, acquisition in hidden or non-key windows,
-hidden views and non-view responders, insertion position, grapheme deletion, line breaks and field eligibility.
-Direct key input into a focused field also records the resulting text and whether focus survives editing.
-The existing TouchEvents probes cover ordinary acquisition, resignation, refusal, transfer and removal and direct
-key input on detached fields. U10 is outside the editing interaction scope of this item. U12 requires injected touch
-delivery and remains in the gaps file. The follow-up goldens record the answers above. The target judge reported 24/24 PASS for TextInput and 213/213 PASS for TouchEvents.
-
-## Holdout coverage
-
-The protected sources under `conformance/holdout/` sample candidate refusal during focus transfer, insertion into
-non-empty text and deletion of extended grapheme clusters, each with a public counterpart using different inputs.
+The member and type compile probes in TouchEvents and KeyboardNotifications stay the compile probes that
+`api-docs/UIKit.json` names; TextInput adds compile probes for subclass overrides of the five responder members, for the
+inherited frame initializer of the field, and for `UIControl.isEnabled`. The public behavior probes listed in each rule's
+evidence line cover R1–R9; each "Unspecified" item under a rule is a case a further probe should vary.

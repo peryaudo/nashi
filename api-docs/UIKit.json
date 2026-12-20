@@ -36447,7 +36447,12 @@
       "name": "UIControl.isEnabled",
       "kind": "property",
       "declaration": "var isEnabled: Bool { get set }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uicontrol/isenabled",
       "area": "UIKit/UIControl",

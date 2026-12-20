@@ -15,7 +15,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 ## Selection
 
 - `UITextInput`, `UITextPosition`, `UITextRange`, `selectedTextRange`, marked text and the cursor. `insertText(_:)` and
-  `deleteBackward()` act on a field without a settable selection; the insertion position follows memo U7.
+  `deleteBackward()` act on a field without a settable selection; the insertion position follows memo R9.
 
 ## Keyboards
 
@@ -35,6 +35,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## Not established
 
-The memo's Not probed section records remaining focus, control eligibility and cursor edge cases.
+The memo's per-rule "Unspecified" items and its Not probed section record the remaining focus, control eligibility,
+line-break and insertion-point cases.
 
 All 24 public TextInput probes and all 213 public TouchEvents probes pass on the target.
