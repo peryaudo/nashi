@@ -131,7 +131,8 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
   zero eligibility reads on the custom view and field, and zero field delegate calls. In the hidden-window setup the
   probes record that both views are detached.
 - Unspecified: confirm with a probe — eligibility reads when a previously shown window is hidden with its views
-  still attached. Record window membership, acquisition result, custom-view and field eligibility reads and delegate calls.
+  still attached. `focus_previously_shown_window_queries` records membership before and after hiding, acquisition
+  results, custom-view and field eligibility reads and delegate calls.
 
 ### R3 One first responder per window, and repeat acquisition
 
@@ -176,6 +177,9 @@ When a candidate asks while another responder of the same window is first respon
   `focus_transfer_plain_bystanders` records the initial candidate read and incumbent resignation only, with no
   post-resignation eligibility reads. These observations explain the combined logs together with
   `focus_transfer_queries`, which records five total candidate reads in an isolated successful transfer.
+- Unspecified: confirm with a probe — traversal order within each pass, including nested key-input views,
+  hidden views (including descendants of hidden containers), and ineligible views. `focus_nested_eligibility_traversal`
+  records a single acquisition's eligibility sequence before and after reordering siblings at two hierarchy levels.
 - `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
   permission transferring it, and one should-begin-editing call on transfer back.
 
