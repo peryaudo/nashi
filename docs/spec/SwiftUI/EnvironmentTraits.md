@@ -134,3 +134,21 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2); th
 ## Oracle answers used in the implementation
 
 None yet: the oracle has not run for this area.
+
+## Probe coverage
+
+The compile witness checks case collections and both modifier signatures, including the
+default opacity argument. C1–C3 have order, endpoint and membership observations for
+each enum. C4 records the default traits in a mounted view. The mounted scheme probes
+cover both values, sibling and descendant scope, nested scope, explicit environment
+ordering, fixed-size layout and state updates. Semantic colour probes draw the three
+swatches on an explicit background (the separator can have alpha), at both fixed
+schemes and across a state change. They record the composited sRGB bytes.
+
+Blur probes draw a red square on a blue canvas, with an unmodified comparison and
+positive radii 1, 2, 4 and 10 for both opacity choices. The edge profile and centre
+pixel are exact byte records, alongside the layout and body observations. A changing
+positive radius also records the owner's and the leaf's evaluations. The holdout
+samples scheme scope, environment ordering, state changes, semantic colour resolution
+and blur profiles with alternate ordinary inputs. Its source coverage is under
+`conformance/holdout/`.
