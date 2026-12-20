@@ -45,3 +45,33 @@ fonts and a fresh oracle run are needed to compare the values.
 - `break_paragraph_regular`, `break_paragraph_bold`
 - `suggest_line_heights_proportional`, `suggest_line_heights_proportional_fractional`
 - `frame_origins_proportional`, `suggested_frame_fit_proportional`
+
+## Public conformance blockers
+
+The first target run reported 78/125 PASS, 47 FAIL. The following 46
+behavior probes fail to compile because their cleanup calls
+`CTFontManagerUnregisterFontsForURL` under `#if os(iOS)`, which also
+selects the Nashi target. Unregistration is outside the declared API in
+this item. The probe setup needs a target-compatible cleanup strategy.
+
+- `break_below_glyph_width`, `break_exact_widths`, `break_forced`,
+  `break_fractional`, `break_long_words`, `break_multiple_spaces`,
+  `break_paragraph_bold`, `break_paragraph_regular`, `break_punctuation`
+- `font_identity_matrix`, `font_metrics_bold`, `font_metrics_default_fractional`,
+  `font_metrics_proportional`, `font_metrics_regular`, `font_name_matching`,
+  `font_name_proportional`
+- `frame_cast_lines`, `frame_empty`, `frame_height_limits`, `frame_origin_buffer`,
+  `frame_origins`, `frame_origins_proportional`, `frame_requested_ranges`
+- `line_empty`, `line_fixed_width`, `line_fractional_width`, `line_ligatures`,
+  `line_metrics_glyphs`, `line_newlines`, `line_optional_metric_pointers`,
+  `line_pair_kerning`, `line_space_kerning`, `line_trailing_spaces`,
+  `line_unicode_composition`
+- `object_equality`, `registration_results`, `suggest_empty`,
+  `suggest_forced_breaks`, `suggest_height_limit`, `suggest_line_heights_fractional`,
+  `suggest_line_heights_proportional`, `suggest_line_heights_proportional_fractional`,
+  `suggest_ranges`, `suggest_widths`, `suggested_frame_fit`,
+  `suggested_frame_fit_proportional`
+
+The remaining probe, `scope_values`, is reported as a build failure with
+no compiler diagnostic placed in a probe. The declaration compile probes
+and other public probes were judged in the same run.
