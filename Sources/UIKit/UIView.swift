@@ -202,7 +202,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     internal func backgroundColorDidChange() {}
-    @_spi(NashiImplementation) public var reportsNilTint = false
+    internal var reportsNilTint = false
     open var tintColor: UIColor! {
         get {
             if reportsNilTint { return nil }

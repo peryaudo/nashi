@@ -36,10 +36,25 @@ open class UISlider: UIControl {
 @objc(UISegmentedControl)
 open class UISegmentedControl: UIControl {
     open var selectedSegmentIndex = -1
-    @_spi(NashiImplementation) public var segmentTitles: [String] = []
+    fileprivate var segmentTitles: [String] = []
     open var numberOfSegments: Int { segmentTitles.count }
     open func titleForSegment(at segment: Int) -> String? {
         guard segment >= 0, !segmentTitles.isEmpty else { return nil }
         return segmentTitles[min(segment, segmentTitles.count - 1)]
     }
+}
+
+// Nashi-owned Swift ABI entry points for the hosted controls in SwiftUI.
+@_silgen_name("_NashiConfigureHostedSwitch")
+@usableFromInline
+@MainActor
+internal func nashiConfigureHostedSwitch(_ control: UISwitch) {
+    control.reportsNilTint = true
+}
+
+@_silgen_name("_NashiSetSegmentTitles")
+@usableFromInline
+@MainActor
+internal func nashiSetSegmentTitles(_ control: UISegmentedControl, _ titles: [String]) {
+    control.segmentTitles = titles
 }

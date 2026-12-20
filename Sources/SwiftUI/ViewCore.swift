@@ -3,7 +3,7 @@
 @_spi(Reflection) import Swift
 import Foundation
 import Observation
-@_spi(NashiImplementation) import UIKit
+import UIKit
 import CoreGraphics
 import QuartzCore
 import Combine
@@ -2753,6 +2753,15 @@ private func formWidth(_ offer: CGFloat, ideal: CGFloat) -> CGFloat {
     offer.isNaN || offer == .greatestFiniteMagnitude ? ideal : max(0, offer)
 }
 
+// Internal Swift ABI entry points defined in UIKit/UIControl.swift.
+@_silgen_name("_NashiConfigureHostedSwitch")
+@MainActor
+private func nashiConfigureHostedSwitch(_ control: UISwitch)
+
+@_silgen_name("_NashiSetSegmentTitles")
+@MainActor
+private func nashiSetSegmentTitles(_ control: UISegmentedControl, _ titles: [String])
+
 @MainActor private func formPart(in parent: UIView, frame: CGRect, color: UIColor? = nil, radius: CGFloat = 0) -> UIView {
     let part = UIView(frame: frame)
     part.backgroundColor = color
@@ -2802,7 +2811,7 @@ extension Toggle: LayoutView {
             let controlRect = CGRect(origin: slot.origin, size: CGSize(width: 63, height: 28))
             let control = UISwitch(frame: .zero)
             control.isOn = value
-            control.reportsNilTint = true
+            nashiConfigureHostedSwitch(control)
             node.switchHasBeenOn = node.switchHasBeenOn || value
             let bounds = CGRect(origin: .zero, size: controlRect.size)
             let gray = UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)
@@ -2889,7 +2898,7 @@ extension Picker: LayoutView {
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect in
             guard !HiddenLayout.active else { return [:] }
             let control = UISegmentedControl(frame: .zero)
-            control.segmentTitles = options.map(\.title)
+            nashiSetSegmentTitles(control, options.map(\.title))
             control.selectedSegmentIndex = selected
             control.layer.cornerRadius = 16
             // The native control is one point taller than the SwiftUI layout slot.
