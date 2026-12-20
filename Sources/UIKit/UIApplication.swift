@@ -80,9 +80,26 @@ open class UIApplication: UIResponder {
         sendEvent(event)
     }
     open func sendAction(_ action: Selector, to target: Any?, from sender: Any?, for event: UIEvent?) -> Bool {
-        guard let target else { return false }
-        guard let object = target as? NSObject, object.responds(to: action) else {
-            preconditionFailure("Unrecognized action selector")
+        let object: NSObject
+        if let target {
+            guard let explicitTarget = target as? NSObject, explicitTarget.responds(to: action) else {
+                preconditionFailure("Unrecognized action selector")
+            }
+            object = explicitTarget
+        } else {
+            // TouchEvents Q11: a responder sender is the first candidate, followed by next.
+            var candidate = sender as? UIResponder
+            var visited = Set<ObjectIdentifier>()
+            var receiver: UIResponder?
+            while let current = candidate, visited.insert(ObjectIdentifier(current)).inserted {
+                if current.responds(to: action) {
+                    receiver = current
+                    break
+                }
+                candidate = current.next
+            }
+            guard let receiver else { return false }
+            object = receiver
         }
         let count = NSStringFromSelector(action).filter { $0 == ":" }.count
         switch count {
@@ -92,7 +109,7 @@ open class UIApplication: UIResponder {
         default: preconditionFailure("Invalid action selector")
         }
         return true
-     }
+    }
     open var applicationState: UIApplication.State { state }
 
     nonisolated open class var didFinishLaunchingNotification: NSNotification.Name {

@@ -310,9 +310,7 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. `button_mask_intermediate_values` records each mask from 4 through 62, all equal to 2 raised to the button number minus one. Together the records establish a contiguous supported range from zero through 62 (zero and one share bit zero), with the recorded outside values returning zero.
 - Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
 
-## Awaiting oracle results
-
-- Q11. `application_send_nil_target_sender` compares two responder senders in one shown window, a plain view whose superview handles the selector and a view that also handles it itself. The separate call counts and handled results distinguish searching from the sender, starting above it, or ignoring its chain. The probe installs no first responder, uses the host's standing responder state, and hides the window before returning.
+- Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. First-responder selection remains outside the current implementation.
 
 ## Not probed
 - Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.

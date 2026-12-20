@@ -66,4 +66,4 @@ Target choices for the unresolved delivery questions: one hit test at began, can
 
 The package-only tap injection accepts a caller-supplied timestamp (zero by default). The host clock and real interaction transport still need integration. The target test uses a single window and instantaneous taps; interruption or removal during delivery and recognition of multiple-tap gestures are outside its assertions. The test exercises both delegate failure-requirement methods afresh per attempt and independent completed taps before a run loop turn. Dependency cycles are resolved by failing the unresolved recognizers, a target-only choice.
 
-The target judge passed all 180 public TouchEvents probes. The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` also passed on the target. Its assertions are documentation-based and do not compare with an oracle.
+The target judge passed all 181 public TouchEvents probes. The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` also passed on the target. Its assertions are documentation-based and do not compare with an oracle.
