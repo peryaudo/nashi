@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIWindow_frame",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "697f575a19e588a5592061983f5fb399b572b0b28a04f3c6ce698acf2532d693"
+}
