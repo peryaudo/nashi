@@ -1,0 +1,76 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreText
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreText_LineMeasure_break_exact_widths(_ r: Recorder) {
+    func fontURL(_ filename: String) -> URL {
+        if let bundled = Bundle.main.url(forResource: filename, withExtension: "ttf") {
+            return bundled
+        }
+        var source = URL(fileURLWithPath: #filePath)
+        for _ in 0..<4 { source.deleteLastPathComponent() }
+        let fromSource = source.appendingPathComponent("fonts/" + filename + ".ttf")
+        if FileManager.default.fileExists(atPath: fromSource.path) { return fromSource }
+        return URL(fileURLWithPath: "conformance/fonts/" + filename + ".ttf")
+    }
+    let files = ["BIZUDGothic-Regular"]
+    var registered: [URL] = []
+    for file in files {
+        let url = fontURL(file)
+        if CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) {
+            registered.append(url)
+        }
+    }
+    defer {
+        #if os(iOS)
+        for url in registered {
+            _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
+        }
+        #endif
+    }
+    func checkedFont(_ name: String, _ size: CGFloat) -> CTFont? {
+        let font = CTFontCreateWithName(name as CFString, size, nil)
+        let matches = CTFontCopyPostScriptName(font) as String == name
+        if !matches { r.record("testFontAvailable", false) }
+        return matches ? font : nil
+    }
+    func attributed(_ text: String, _ font: CTFont) -> CFAttributedString {
+        NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font]) as CFAttributedString
+    }
+    func rangeValues(_ range: CFRange) -> [Int] { [range.location, range.length] }
+    func frame(_ setter: CTFramesetter, _ range: CFRange, _ width: CGFloat, _ height: CGFloat, _ x: CGFloat = 0, _ y: CGFloat = 0) -> CTFrame {
+        CTFramesetterCreateFrame(setter, range, CGPath(rect: CGRect(x: x, y: y, width: width, height: height), transform: nil), nil)
+    }
+    func inspect(_ frame: CTFrame, _ key: String) {
+        let array = CTFrameGetLines(frame)
+        guard let lines = array as? [CTLine] else { r.record(key + ".cast", false); return }
+        r.record(key + ".range", rangeValues(CTFrameGetStringRange(frame)))
+        r.record(key + ".visible", rangeValues(CTFrameGetVisibleStringRange(frame)))
+        var origins = Array(repeating: CGPoint.zero, count: max(1, lines.count))
+        if !lines.isEmpty {
+            origins.withUnsafeMutableBufferPointer {
+                CTFrameGetLineOrigins(frame, CFRangeMake(0, 0), $0.baseAddress!)
+            }
+        }
+        r.record(key + ".origins", origins.prefix(lines.count).map { [Double($0.x), Double($0.y)] })
+        var measured: [TextMeasurement.Line] = []
+        for (index, line) in lines.enumerated() {
+            var ascent: CGFloat = 0, descent: CGFloat = 0, leading: CGFloat = 0
+            let width = CTLineGetTypographicBounds(line, &ascent, &descent, &leading)
+            let range = CTLineGetStringRange(line)
+            measured.append(.init(location: range.location, length: range.length, width: width, height: Double(ascent + descent + leading)))
+            r.record(key + ".metrics" + String(index), [Double(ascent), Double(descent), Double(leading)])
+            r.record(key + ".trailing" + String(index), CTLineGetTrailingWhitespaceWidth(line))
+            r.record(key + ".glyphs" + String(index), CTLineGetGlyphCount(line))
+        }
+        r.record(key + ".lines", text: TextMeasurement(lines: measured, width: measured.map { $0.width }.max() ?? 0, height: measured.reduce(0) { $0 + $1.height }))
+    }
+    guard let font = checkedFont("BIZUDGothic-Regular", 20) else { return }
+    let cases: [(String, CGFloat)] = [("aaa bbb ccc", 110), ("aaa bbb ccc", 109.5), ("aaa bbb ccc", 80), ("aaa bbb ccc", 70), ("aaa bbb ccc", 69.5), ("aaa bbb ccc", 40), ("aaa bbb ccc", 30), ("aaa bbb ccc", 29.5)]
+    for (index, item) in cases.enumerated() {
+        let setter = CTFramesetterCreateWithAttributedString(attributed(item.0, font))
+        inspect(frame(setter, CFRangeMake(0, 0), item.1, 1000), String(index))
+    }
+}

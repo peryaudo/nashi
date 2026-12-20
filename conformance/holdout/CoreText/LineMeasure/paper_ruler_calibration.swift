@@ -1,0 +1,50 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreText
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreText_LineMeasure_paper_ruler_calibration(_ r: Recorder) {
+    func fontURL(_ filename: String) -> URL {
+        if let bundled = Bundle.main.url(forResource: filename, withExtension: "ttf") {
+            return bundled
+        }
+        var source = URL(fileURLWithPath: #filePath)
+        for _ in 0..<4 { source.deleteLastPathComponent() }
+        let fromSource = source.appendingPathComponent("fonts/" + filename + ".ttf")
+        if FileManager.default.fileExists(atPath: fromSource.path) { return fromSource }
+        return URL(fileURLWithPath: "conformance/fonts/" + filename + ".ttf")
+    }
+    let files = ["BIZUDGothic-Regular", "BIZUDGothic-Bold"]
+    var registered: [URL] = []
+    for file in files {
+        let url = fontURL(file)
+        if CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) {
+            registered.append(url)
+        }
+    }
+    defer {
+        #if os(iOS)
+        for url in registered {
+            _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil)
+        }
+        #endif
+    }
+    func checkedFont(_ name: String, _ size: CGFloat) -> CTFont? {
+        let font = CTFontCreateWithName(name as CFString, size, nil)
+        let matches = CTFontCopyPostScriptName(font) as String == name
+        if !matches { r.record("testFontAvailable", false) }
+        return matches ? font : nil
+    }
+    for name in ["BIZUDGothic-Regular", "BIZUDGothic-Bold"] {
+        for size: CGFloat in [9, 19, 31] {
+            guard let font = checkedFont(name, size) else { return }
+            let key = name + "." + String(Double(size))
+            r.record(key + ".size", Double(CTFontGetSize(font)))
+            r.record(key + ".metrics", [Double(CTFontGetAscent(font)), Double(CTFontGetDescent(font)), Double(CTFontGetLeading(font)), Double(CTFontGetCapHeight(font)), Double(CTFontGetXHeight(font))])
+            r.record(key + ".em", CTFontGetUnitsPerEm(font))
+            r.record(key + ".family", CTFontCopyFamilyName(font) as String)
+            r.record(key + ".postscript", CTFontCopyPostScriptName(font) as String)
+        }
+    }
+}

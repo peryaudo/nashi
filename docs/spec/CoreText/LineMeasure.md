@@ -252,3 +252,24 @@ Declarations
   `CTFont`: no page allows them, and each may end the process. Inputs that would settle them: the range (12, 0)
   and (0, 12) in an 11-character string; a `String` under the font key.
 - The persistent and user scopes, which change the device beyond the process.
+
+## Probe coverage before the oracle
+
+The public behavior probes separate font metrics and name lookup, registration and scope values, line
+measurements, the break opportunities and fractional width thresholds, constrained suggested sizes, and
+frame ranges and origins. They exercise the bridged types and compare equality and hash consistency without
+recording a hash value. The protected sample varies font sizes, words, whitespace, composed characters,
+width thresholds, explicit breaks, height constraints, requested ranges, origins and equality inputs from
+these same public behaviors.
+
+The file lookup tries the app bundle, a location relative to the probe source and the checkout-relative
+font directory. The probes check the returned PostScript name before recording metrics. If the simulator
+cannot locate a font, the probe records its unavailability instead of measuring a fallback. Liberation
+measurements and first registration therefore depend on the oracle having access to the files (U1, U4,
+U10–U12, U25, U28, U33). The oracle must settle this before those measurements can be used.
+
+On the simulator, a successful explicit process registration is undone at the end of a probe using
+`CTFontManagerUnregisterFontsForURL` (https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)).
+A registration that was already present is left in place. On the target, per-probe registration establishes
+the test-font state described above, pending the separate unregistration API in the gaps file. The registration
+error probe removes its temporary non-font fixture before returning. No probe records a filesystem path.
