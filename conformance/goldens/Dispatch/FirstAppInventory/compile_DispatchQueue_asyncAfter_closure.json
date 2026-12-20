@@ -1,0 +1,13 @@
+{
+  "probe": "Dispatch/FirstAppInventory/compile_DispatchQueue_asyncAfter_closure",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52f8f23806432acbd23777f554783fa395060690edb1de7a31ec128fb1f37a20"
+}

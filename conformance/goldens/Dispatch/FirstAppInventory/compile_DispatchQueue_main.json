@@ -1,0 +1,13 @@
+{
+  "probe": "Dispatch/FirstAppInventory/compile_DispatchQueue_main",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fc90fb8c3636cd3485b91d3b113ab69e6d8b41d4c0c5ec895946785134be19a"
+}

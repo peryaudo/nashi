@@ -1,0 +1,13 @@
+{
+  "probe": "Dispatch/FirstAppInventory/compile_DispatchTime_now",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6be9ed4acd2437ee9b9c0a0365ffd340af1791548591ce5b293ebe544d710dd0"
+}
