@@ -257,3 +257,21 @@ The member and type compile probes in TouchEvents and KeyboardNotifications stay
 `api-docs/UIKit.json` names; TextInput adds compile probes for subclass overrides of the five responder members, for the
 inherited frame initializer of the field, and for `UIControl.isEnabled`. The public behavior probes listed in each rule's
 evidence line cover R1–R9; each "Unspecified" item under a rule is a case a further probe should vary.
+
+Further public cases awaiting oracle observation:
+
+| Rule | Public cases |
+|---|---|
+| R1 | `focus_plain_kinds` checks additional responder subclasses, and `focus_never_focused_field` checks resignation before acquisition both attached and detached. |
+| R2 | `focus_hidden_ancestor`, `focus_zero_alpha`, and `focus_detached_field_acquisition` vary hierarchy visibility, transparency and window membership. |
+| R3 | `focus_repeated_field_delegate_refusal` changes the delegate's decision after acquisition, and `focus_independent_mixed_windows` mixes field and custom-view focus across windows. |
+| R4 | `focus_plain_candidate_order` and `focus_control_candidate_order` record candidate eligibility reads relative to incumbent resignation. `focus_field_transfer_delegate` records transfer refusal, permission and return to a field with a delegate. |
+| R5 | `focus_disabled_delegate_queries`, `focus_detached_delegate_queries`, and `focus_disable_incumbent` distinguish eligibility, delegate calls and loss of existing focus. |
+| R6 | `focus_removal_willing_order`, `focus_hide_incumbent_window`, `focus_move_same_window`, and `focus_remove_field_order` record resignation and window callback order or focus after each hierarchy change. |
+| R7 | `focus_action_field_receiver` and `focus_action_field_sender_parent` distinguish a focused field's selector from one implemented only by the sender's parent. |
+| R8 | `key_input_separator_scalars` records the exact scalars after assignment and insertion of each separator, and `key_input_storage_transitions` checks the getter and presence of text across successive assignments. |
+| R9 | `key_input_unfocused_cursor`, `key_input_cursor_after_resignation`, `key_input_joining_scalar`, and `key_input_zwj_empty_insert` vary the insertion point, separate combining-scalar insertion, empty insertion and cluster deletion. |
+
+The additional holdout coverage in this area samples transparent-view acquisition, detached field delegate
+eligibility, removal and reattachment with willing resignation, separator normalization, and unfocused
+cursor operations with other inputs. These cases await oracle observation along with the public cases.
