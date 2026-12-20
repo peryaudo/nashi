@@ -68,8 +68,7 @@ func probe_SwiftData_StoreOnDisk_mixed_configurations(_ r: Recorder) {
     r.record("sameURL", first.url == second.url)
     do {
         try removeStore(first.url)
-        try removeStore(second.url)
-        defer { try? removeStore(first.url); try? removeStore(second.url) }
+        defer { try? removeStore(first.url) }
         do {
             let container = try ModelContainer(for: schema, configurations: [first, second])
             let context = ModelContext(container)
@@ -77,8 +76,10 @@ func probe_SwiftData_StoreOnDisk_mixed_configurations(_ r: Recorder) {
             context.insert(Row(1, "row"))
             context.insert(Other(7))
             try context.save()
+            r.record("savedRows", try context.fetch(FetchDescriptor<Row>()).map { $0.label })
+            r.record("savedOthers", try context.fetch(FetchDescriptor<Other>()).map { $0.value })
         }
-        r.record("files", [first, second].map { FileManager.default.fileExists(atPath: $0.url.path) })
+        r.record("diskFileExists", FileManager.default.fileExists(atPath: first.url.path))
         let container = try ModelContainer(for: schema, configurations: [first, second])
         let context = ModelContext(container)
         context.autosaveEnabled = false
