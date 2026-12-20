@@ -1,0 +1,437 @@
+{
+  "probe": "SwiftUI/Updates/appearance_empty_group_transitions",
+  "records": [
+    {
+      "key": "constructedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "constructedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "loadedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "loadedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLayoutCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "firstLayoutLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling"]
+    },
+    {
+      "key": "firstLayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "sibling": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "firstLayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared"]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "sibling": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0WrittenCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "step0WrittenLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared"]
+    },
+    {
+      "key": "step0WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "sibling": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0LayoutCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 2
+      }
+    },
+    {
+      "key": "step0LayoutLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in"]
+    },
+    {
+      "key": "step0LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:7": [0.0, 455.0, 402.0, 385.0],
+        "sibling": [0.0, 62.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step0LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0SettledCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 2
+      }
+    },
+    {
+      "key": "step0SettledLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in"]
+    },
+    {
+      "key": "step0SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:7": [0.0, 455.0, 402.0, 385.0],
+        "sibling": [0.0, 62.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step0SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1WrittenCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 2
+      }
+    },
+    {
+      "key": "step1WrittenLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in"]
+    },
+    {
+      "key": "step1WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:7": [0.0, 455.0, 402.0, 385.0],
+        "sibling": [0.0, 62.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step1WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1LayoutCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 3
+      }
+    },
+    {
+      "key": "step1LayoutLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in", "root:0", "preference:sibling", "group out"]
+    },
+    {
+      "key": "step1LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "sibling": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1SettledCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 3
+      }
+    },
+    {
+      "key": "step1SettledLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in", "root:0", "preference:sibling", "group out"]
+    },
+    {
+      "key": "step1SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "sibling": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step2WrittenCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 3
+      }
+    },
+    {
+      "key": "step2WrittenLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in", "root:0", "preference:sibling", "group out"]
+    },
+    {
+      "key": "step2WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "sibling": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step2WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step2LayoutCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 2,
+        "root": 4
+      }
+    },
+    {
+      "key": "step2LayoutLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in", "root:0", "preference:sibling", "group out", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in"]
+    },
+    {
+      "key": "step2LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:7": [0.0, 455.0, 402.0, 385.0],
+        "sibling": [0.0, 62.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step2LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step2SettledCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 2,
+        "root": 4
+      }
+    },
+    {
+      "key": "step2SettledLog",
+      "kind": "value",
+      "value": ["root:0", "preference:sibling", "controller appeared", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in", "root:0", "preference:sibling", "group out", "root:1", "leaf:7", "preference:leaf:7,sibling", "group in"]
+    },
+    {
+      "key": "step2SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:7": [0.0, 455.0, 402.0, 385.0],
+        "sibling": [0.0, 62.0, 402.0, 385.0]
+      }
+    },
+    {
+      "key": "step2SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step2Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4c803de6d015843ab6c592dd20d9e73f5875b6bcf8459c0023901caf7f75437"
+}

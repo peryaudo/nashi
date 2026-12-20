@@ -1,0 +1,337 @@
+{
+  "probe": "SwiftUI/Updates/receive_from_update_actions",
+  "records": [
+    {
+      "key": "constructedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "constructedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "loadedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "loadedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLayoutCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 2,
+        "root": 2
+      }
+    },
+    {
+      "key": "firstLayoutLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11"]
+    },
+    {
+      "key": "firstLayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:11": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "firstLayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 2,
+        "root": 2
+      }
+    },
+    {
+      "key": "initialLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11", "controller appeared"]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:11": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0WrittenCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 2,
+        "root": 2
+      }
+    },
+    {
+      "key": "step0WrittenLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11", "controller appeared"]
+    },
+    {
+      "key": "step0WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:11": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0LayoutCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 3,
+        "root": 4
+      }
+    },
+    {
+      "key": "step0LayoutLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11", "controller appeared", "root:11", "change before send:23", "change after send:23", "receive:23", "root:23", "leaf:23", "preference:leaf:23"]
+    },
+    {
+      "key": "step0LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:23": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0SettledCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 3,
+        "root": 4
+      }
+    },
+    {
+      "key": "step0SettledLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11", "controller appeared", "root:11", "change before send:23", "change after send:23", "receive:23", "root:23", "leaf:23", "preference:leaf:23"]
+    },
+    {
+      "key": "step0SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:23": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1WrittenCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 3,
+        "root": 4
+      }
+    },
+    {
+      "key": "step1WrittenLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11", "controller appeared", "root:11", "change before send:23", "change after send:23", "receive:23", "root:23", "leaf:23", "preference:leaf:23"]
+    },
+    {
+      "key": "step1WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:23": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1LayoutCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 4,
+        "root": 6
+      }
+    },
+    {
+      "key": "step1LayoutLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11", "controller appeared", "root:11", "change before send:23", "change after send:23", "receive:23", "root:23", "leaf:23", "preference:leaf:23", "root:23", "change before send:37", "change after send:37", "receive:37", "root:37", "leaf:37", "preference:leaf:37"]
+    },
+    {
+      "key": "step1LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:37": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1SettledCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 4,
+        "root": 6
+      }
+    },
+    {
+      "key": "step1SettledLog",
+      "kind": "value",
+      "value": ["root:0", "leaf:0", "preference:leaf:0", "appear before send", "appear after send", "receive:11", "root:11", "leaf:11", "preference:leaf:11", "controller appeared", "root:11", "change before send:23", "change after send:23", "receive:23", "root:23", "leaf:23", "preference:leaf:23", "root:23", "change before send:37", "change after send:37", "receive:37", "root:37", "leaf:37", "preference:leaf:37"]
+    },
+    {
+      "key": "step1SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:37": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce22f271c225bae7b25477d09475756e77476e16638ee4628c72a3f5c609c33d"
+}
