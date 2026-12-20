@@ -290,23 +290,20 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 ## Probe coverage
 
-Public probes exercise S1–S27, including the entire listed enum case domains, standalone nonfinite inputs,
+Public probes exercise S1–S28, including the entire listed enum case domains, standalone nonfinite inputs,
 layout and inset callbacks, window and detached adjustment, and structural snapshots. Compile probes
-cover the entries with a `compileProbe` in this area, including `==(_:_:)` and the three functions of D22 and D23.
+cover the entries with a `compileProbe` in this area, including the four overrides, `==(_:_:)` and the three functions of D22 and D23.
 For S25, the probes record stored rectangle components as bits and their null, infinite and empty classifications.
 For S26–S27, the probes record exact strings and parsed fields as bits, including malformed text and formatted-value round trips.
 The holdout samples size and offset storage,
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
-programmatic movement, hierarchy snapshots, rectangle insetting, numeric formatting and text parsing with alternate inputs.
+programmatic movement, hierarchy snapshots, rectangle insetting, numeric formatting, text parsing and opacity after background changes with alternate inputs.
 Public goldens have been collected for S1–S27.
 Animated end-state probes bound run-loop driving to less than one second as required by R19.
 
-### Not probed
-
-- S28: `defaults_init` and `defaults_frame` record `isOpaque` as true on a new view. No golden records the layer's value or any
-  of the assignments; the inputs listed in S28 settle them.
-- The compile probes `compile_UIScrollView_init_frame`, `compile_UIScrollView_init_coder`, `compile_UIScrollView_isOpaque` and
-  `compile_UIScrollView_layoutSubviews`, named by the entries of the four overrides, are still to be written and recorded.
+S28 is covered by `opaque_default`, `opaque_assignment`, `opaque_background_default` and
+`opaque_background_false`, which record both the view and layer opacity. The S28 answers and the compile
+probe answers for the four overrides await the oracle.
 
 ## Ended the process
 
