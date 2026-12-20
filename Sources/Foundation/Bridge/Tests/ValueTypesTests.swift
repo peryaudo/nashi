@@ -433,6 +433,55 @@ private func clientAnswer(of out: URL, printing expression: String, in top: URL)
 /// what they declare themselves, and an output directory of its own.
 private final class StandIn {
     static let imports = "import _FoundationCShims\nimport _FoundationCollections\n"
+    // CoreGraphics also consumes Data and URL from FoundationEssentials. Provide
+    // the shapes it builds against without bringing the full dependency into this fixture.
+    static let other = """
+        public func other() -> Int { essential() }
+
+        public struct Data: RandomAccessCollection, MutableCollection {
+            private var bytes: [UInt8]
+            public init() { bytes = [] }
+            public init(count: Int) { bytes = Array(repeating: 0, count: count) }
+            public init(_ buffer: UnsafeRawBufferPointer) { bytes = Array(buffer) }
+            public init(bytes: UnsafeRawPointer, count: Int) {
+                self.init(UnsafeRawBufferPointer(start: bytes, count: count))
+            }
+            public var startIndex: Int { bytes.startIndex }
+            public var endIndex: Int { bytes.endIndex }
+            public var count: Int {
+                get { bytes.count }
+                set {
+                    if newValue < bytes.count { bytes.removeLast(bytes.count - newValue) }
+                    else { bytes.append(contentsOf: repeatElement(0, count: newValue - bytes.count)) }
+                }
+            }
+            public subscript(index: Int) -> UInt8 {
+                get { bytes[index] }
+                set { bytes[index] = newValue }
+            }
+            public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R {
+                try bytes.withUnsafeBytes(body)
+            }
+            public mutating func withUnsafeMutableBytes<R>(_ body: (UnsafeMutableRawBufferPointer) throws -> R) rethrows -> R {
+                try bytes.withUnsafeMutableBytes(body)
+            }
+            public mutating func append(_ byte: UInt8) { bytes.append(byte) }
+            public mutating func append(_ pointer: UnsafePointer<UInt8>, count: Int) {
+                bytes.append(contentsOf: UnsafeBufferPointer(start: pointer, count: count))
+            }
+            public func subdata(in range: Range<Int>) -> Data {
+                var result = Data()
+                result.bytes = Array(bytes[range])
+                return result
+            }
+        }
+
+        public struct URL {
+            public let path: String
+            public let isFileURL: Bool
+        }
+
+        """
     let top: URL
     var thirdParty: URL { top.appendingPathComponent("third-party") }
     var foundation: URL { top.appendingPathComponent("foundation") }
@@ -453,7 +502,7 @@ private final class StandIn {
             (shimHeader, "static inline int shim_three(void) { return 3; }\n"),
             (sources.appendingPathComponent("_FoundationCShims/include/module.modulemap"), "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\n"),
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
-            (sources.appendingPathComponent("FoundationEssentials/Other.swift"), "public func other() -> Int { essential() }\n"),
+            (sources.appendingPathComponent("FoundationEssentials/Other.swift"), StandIn.other),
             (sources.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\npublic func international() -> Int { essential() * 2 }\n"),
             (derivedInternational, "let derivedRuleCount = 1\n"),
