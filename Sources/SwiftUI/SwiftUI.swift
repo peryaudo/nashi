@@ -667,7 +667,16 @@ public nonisolated struct NavigationStack<Data, Root>: View where Root: View {
     public var body: some View { NavigationStackView(root: root, path: path, elementType: elementType) }
 }
 
+public nonisolated struct NavigationView<Content>: View where Content: View {
+    public nonisolated init(@ViewBuilder content: () -> Content) { nashiUnimplemented("NavigationView.init(content:)") }
+    public var body: some View { return nashiUnimplemented("NavigationView.body", returning: EmptyView.self) }
+}
+
 public protocol NavigationViewStyle {}
+
+extension NavigationViewStyle where Self == StackNavigationViewStyle {
+    public static var stack: StackNavigationViewStyle { nashiUnimplemented("NavigationViewStyle.stack") }
+}
 
 @frozen public nonisolated struct Path: CustomStringConvertible, Equatable, LosslessStringConvertible, Shape, Sendable {
     @usableFromInline internal var elements: [Element] = []

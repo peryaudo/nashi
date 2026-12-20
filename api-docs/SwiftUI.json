@@ -5433,6 +5433,31 @@
       "membersTranscribed": false
     },
     {
+      "name": "NavigationViewStyle.stack",
+      "kind": "property",
+      "declaration": "static var stack: StackNavigationViewStyle { get }",
+      "where": "Self == StackNavigationViewStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/navigationviewstyle/stack",
+      "area": "SwiftUI/NavigationViewStyle"
+    },
+    {
       "name": "Path",
       "kind": "struct",
       "declaration": "@frozen struct Path",
@@ -14536,6 +14561,113 @@
       "area": "SwiftUI/NavigationStack",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder.",
       "compileProbe": "SwiftUI/NavigationStack/compile_stack_collection"
+    },
+    {
+      "name": "NavigationView",
+      "kind": "struct",
+      "declaration": "nonisolated struct NavigationView<Content> where Content : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/navigationview",
+      "area": "SwiftUI/NavigationView",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NavigationView:View",
+      "kind": "conformance",
+      "declaration": "extension NavigationView : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/navigationview",
+      "area": "SwiftUI/NavigationView"
+    },
+    {
+      "name": "NavigationView.init(content:)",
+      "kind": "init",
+      "declaration": "nonisolated init(@ViewBuilder content: () -> Content)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/navigationview/init(content:)",
+      "area": "SwiftUI/NavigationView"
+    },
+    {
+      "name": "NavigationView.body",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var body: NavigationView<Content>.Body { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/NavigationView",
+      "note": "The member has no page under NavigationView; the page is that of the View requirement. Availability and deprecation are those of the entry NavigationView:View."
     },
     {
       "name": "NavigationLink.init(destination:label:)",

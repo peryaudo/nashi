@@ -26,7 +26,7 @@ No probe can deliver a touch in the oracle's host app ([TouchEvents](../../spec/
 - Other ways to push: `navigationDestination(isPresented:destination:)`, `navigationDestination(item:destination:)`, and the deprecated initializers of `NavigationLink` with `isActive:`, or with `tag:` and `selection:`, and those for WatchKit.
 - `NavigationLink` with a `LocalizedStringResource` as title, and the deprecated `init(_:destination:)` with a view in place of a closure.
 - `EnvironmentValues.dismiss` with `DismissAction`, and `isPresented`.
-- `NavigationView`, `navigationViewStyle(_:)` (declared), `StackNavigationViewStyle` (declared), `NavigationViewStyle` and its other styles. The backlog item `SwiftUI/NavigationView` has them.
+- `NavigationView`, `navigationViewStyle(_:)`, `StackNavigationViewStyle`, `NavigationViewStyle` and its other styles: [the area SwiftUI/NavigationView](NavigationView.md).
 - The bar: `navigationBarTitleDisplayMode(_:)`, `navigationBarBackButtonHidden(_:)`, `navigationBarHidden(_:)`, `navigationBarItems`, `navigationBarTitle(_:displayMode:)`, `NavigationBarItem`, `toolbarTitleDisplayMode(_:)`, `navigationSubtitle(_:)`,
   `navigationDocument(_:)`, the title menu, `toolbarRole(_:)`, and the visibility, background and color scheme of a toolbar.
 - `navigationTitle(_:)` and `navigationBarTitle(_:)` with a `Text`, a `LocalizedStringResource` or a binding.
