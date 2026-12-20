@@ -6,8 +6,8 @@ images that `CGImage.masking(_:)` and `CGImage.copy(maskingColorComponents:)` re
 step 2, a baseline area: nothing under `Sources/`). Documentation statements are own-words summaries
 of the cited pages.
 
-State of this memo (2026-12-19): Public and holdout probe sources are prepared. No oracle answer for the questions
-below exists yet; goldens of other areas are cited where they bear on them.
+State of this memo (2026-12-19): Public oracle goldens for the area are recorded.
+The numbered answers below qualify the documented behavior and derived hypotheses.
 
 ## Sources
 
@@ -79,7 +79,7 @@ The sense of a sample [clip] [masking] [mask] [Qimg]
 
 ### Expected values
 
-Derived here, not stated by a page; the probes are to confirm or refute them.
+Derived here from the cited documentation; confirmed or qualified by the oracle answers below.
 
 - N1. Under `normal`, with premultiplied source P and source alpha Pa after the global alpha, and
   backdrop D, a coverage m gives `R = m P + D (1 - m Pa)`. It does not matter for `normal` whether m
@@ -112,7 +112,10 @@ Derived here, not stated by a page; the probes are to confirm or refute them.
 - A call with an argument the pages rule out may end the process: one probe each for those marked
   **(alone)**.
 
-## Unspecified: confirm with a probe
+## Probe inputs and original hypotheses
+
+The candidate alternatives in this section describe the probe design. The oracle
+answers that follow resolve them for the recorded inputs.
 
 ### `clip(to:mask:)`: values and placement
 
@@ -269,12 +272,274 @@ Image **K**: RGB, 8 bits, `noneSkipLast`, one row of cells, each 8 by 8 when dra
 - U52. Reduced under `none` by 2, with one left-out pixel in each 2 by 2 cell, at each of the four places: the pixel
   that drawing picks (`ImageDrawing/reduce_2_2_false`) decides alone, or the cell is mixed.
 
-No question here has a domain without a rule: the values of 1, 2 and 4 bits in U3, U32 and U41 are few and recorded whole.
+The values of 1, 2 and 4 bits in U3, U32 and U41 are recorded for the whole sample domain in the tested layouts.
+
+## Oracle answers
+
+Each short probe name below denotes the public golden under
+`conformance/goldens/CoreGraphics/ClipMasks/<name>.json`. Sample values in this
+section are expressed in destination byte units (divide by 255). For white
+fills, a single number denotes all four channels.
+
+### Clipping: values and placement
+
+- U1. `clip_gray_cells` gives 10, 30, ..., 230; `clip_image_cells` gives
+  245, 225, ..., 25. The first memory row is at highest y. D1 and D2 hold for
+  these undecoded 8-bit inputs.
+- U2. Both cell probes give zero at all three exterior points. The 16-bit
+  gray exception is recorded in U3.
+- U3. `clip_gray_depth_1` gives [0, 255]; `clip_gray_depth_2` gives
+  [0, 85, 119, 255]; `clip_gray_depth_4` gives 17 times each sample 0...15.
+  `clip_image_depth_1` gives [255, 0]; `clip_image_depth_2` gives
+  [255, 170, 136, 0]; `clip_image_depth_4` gives
+  [255, 238, 238, 204, 187, 170, 153, 136, 119, 102, 85, 68, 51, 34, 17, 0].
+  D2 and D3 therefore disagree with the simulator at the indicated middle
+  samples. All six probes give zero outside. `clip_gray_depth_16` gives 255
+  at every point including outside, consistent with the clip having had no
+  effect. These are observed domains for these layouts.
+- U4. Both `clip_gray_decode` and `clip_image_decode` give
+  [0, 64, 192, 255] for the reversed decode. Gray decode is ignored here,
+  while image-mask decode reverses the usual inverse coverage.
+- U5. The twenty-four `clip_gray_alpha_*` and `clip_image_alpha_*` recordings
+  agree with N1 to byte rounding. For example on transparent, opaque source
+  and global alpha 1 give (25,76,128,128) for gray and (25,76,127,127) for
+  image mask; source and global alpha both 0.5 give alpha 32 for either kind.
+  On the half-alpha backdrop, opaque fill with global alpha 1 gives
+  (76,89,153,191) and (76,89,152,191), respectively.
+- U6. `clip_scaled`, `clip_flip_x`, `clip_flip_y`,
+  `clip_quarter_turn` and `clip_oblique` show that cells follow the CTM,
+  including both reflections and both rotations.
+- U7. `clip_then_translate` gives the original twelve values in the original
+  bitmap positions. The clip stays fixed after translation.
+- U8. `clip_rect_negative_width`, `clip_rect_negative_height` and
+  `clip_rect_negative_both` all give the standardized rectangle and the
+  original cell order.
+- U9. `clip_rect_zero_width` and `clip_rect_zero_height` paint nothing,
+  with empty but non-null bounds (8,8,0,24) and (8,8,32,0). `clip_rect_zero`
+  paints nothing and returns null/empty bounds. `clip_rect_null` preserves
+  prior clipping and bounds (8,8,48,48). `clip_rect_infinite` paints
+  nothing but reports those same prior bounds, neither null nor empty.
+- U10. `clip_offscreen` yields [110,130,150,30,50,70,0] at the sampled
+  visible cells and exterior point. The visible samples retain their
+  placement.
+- U11. `clip_bounds_full` and `clip_bounds_zero_half` both report
+  (8,8,32,24), even when half the mask is zero. `clip_bounds_prior`
+  reports (16,16,24,16), the intersection. Degenerate cases are in U9.
+
+### Clipping: state and drawing
+
+- U12. The six `clip_blend_*` goldens agree with candidate I. At half
+  coverage the RGBA bytes for clear, copy, sourceIn, sourceOut, destinationIn
+  and destinationAtop are respectively (51,13,25,64), (76,89,153,191),
+  (64,51,89,128), (64,51,89,128), (102,26,51,128), (115,64,115,192).
+  Zero coverage and exterior points preserve the backdrop.
+  `clip_draw_blend_copy` and `clip_draw_blend_sourceIn` give the same
+  interpolation for drawn images within byte rounding.
+- U13. `clip_clear_rect` leaves (102,25,51,127) at Half and the original
+  opaque backdrop outside the clip.
+- U14. `clip_multiple_gray_gray` and `clip_multiple_reverse` both give
+  [3,15,38,70,23,55,98,150,43,95,158,230] in cell order.
+  `clip_multiple_gray_image` gives [7,15,12,0,67,55,32,0,127,95,52,0].
+  This confirms the product in N2 with byte rounding.
+- U15. Both orders in `clip_path_ellipse_first` / `clip_path_ellipse_second`
+  give [128,0,0,0]; the rectangle pair
+  `clip_path_rectangle_first` / `clip_path_rectangle_second` gives
+  [110,0,0,0]; the hole pair `clip_path_hole_first` /
+  `clip_path_hole_second` gives [170,0,150,0]. N2 holds at these interior
+  points, including zero coverage inside the hole.
+- U16. `clip_state_restore` paints everywhere, `clip_state_nested_restore`
+  restores the first mask's twelve values, and `clip_state_prior_path`
+  preserves the earlier path clip.
+- U17. `clip_state_reset` and `clip_state_reset_saved` paint everywhere;
+  `clip_state_reset_restore` restores the original twelve cells.
+- U18. `clip_current_path` reports pathEmpty true.
+- U19. `clip_operation_stroke`, `clip_operation_gradient`,
+  `clip_operation_image`, `clip_operation_image_mask` and
+  `clip_operation_tile` all have alpha 128 at the interior point and zero
+  outside. `clip_operation_repeated_fill` has alpha 191, consistent with
+  two applications of N1.
+- U20. `clip_layer_outside` gives alpha 128 at all three fill points,
+  including their overlap; the mask covers the group once and still applies
+  after the layer (alpha 128). `clip_layer_inside` gives [128,191,128]
+  in the layer and alpha 255 at the later fill. The mask applies to each
+  fill in the layer and ends with it.
+- U21. `clip_interpolation_none_false` and `clip_interpolation_none_true`
+  give [0,0,255,255,0]; `clip_interpolation_default_false` and
+  `clip_interpolation_default_true` give [0,63,192,255,0]. The flag makes
+  no difference in these cases. `clip_interpolation_changed` sets none
+  when clipping and default before filling and gives the default sequence,
+  showing the later quality can determine the result.
+- U22. `clip_reduced` gives [240,240,0]. The sample selected in the
+  repeating 2 by 2 cell is the last column of the second memory row.
+
+### Clipping: restricted inputs
+
+- U23. `clip_restricted_rgb` gives [0,255,130,220,70,128,0] for black,
+  white, red, green, blue, mid-gray and exterior, respectively. All three
+  color components can affect coverage; these samples do not uniquely
+  determine the conversion rule.
+- U24. `clip_restricted_gray_alpha` gives [200,200,200,0,0];
+  `clip_restricted_rgb_alpha` gives 200 at every interior point and zero
+  outside. The tested alpha values determine the coverage.
+- U25. `clip_restricted_gamma` and `clip_restricted_linear` each give
+  [64,64,128,128,192,192,0]. The recorded coverage follows the samples.
+- U26. `clip_restricted_masked` gives 128 at all interior points;
+  `clip_restricted_keyed` gives [0,0,0,0,255,255,0]. The inner masking
+  alpha determines the observed coverage. U23–U26 demonstrate that D5's
+  documented restrictions do not imply rejection by clipping.
+
+### Masked images
+
+- U27. `masking_gray_transparent` and `masking_image_transparent` retain
+  the source cell placement with alpha [10,30,...,230] and
+  [245,225,...,25], respectively. `masking_gray_backdrop` and
+  `masking_image_backdrop` agree with the normal composite N1 within byte
+  rounding. These confirm D7 and equal-size placement in N3.
+- U28. `masking_metadata` returns dimensions [4,3,8,32,16], alphaInfo
+  raw value 5, isMask false, same non-nil color space and unchanged provider
+  bytes. `masking_original` draws the original with alpha 255.
+- U29. `masking_size_single` and `masking_size_wide` paint only the top
+  sampled third of the rectangle, with alpha [128,128,128,128] and
+  [64,64,192,192] respectively; the other eight cells are zero.
+  `masking_size_single_source` gives [10,30,50,70] at the top and zero in
+  the other two rows. `masking_size_column` gives full rows of 32, 128, 224.
+  `masking_size_larger` retains all 48 mask samples (10 through 245 in
+  steps of 5) and repeats source colors in 2 by 2 blocks. This refutes
+  D8 and N3 as general full-rectangle scaling claims.
+- U30. All four `masking_alpha_last_*` and
+  `masking_alpha_premultipliedLast_*` return images. Alpha is
+  [128,76,0,0] for gray and [127,76,0,0] for image masks: source alpha
+  multiplies the mask.
+- U31. `masking_source_gray`, `masking_source_srgb`,
+  `masking_source_rgb16` and `masking_source_float` all return an image
+  with alpha [0,128,255,0]; the RGB channels follow the respective drawn
+  source colors at those coverages.
+- U32. `masking_mask_depth_1`, `masking_mask_depth_2` and
+  `masking_mask_depth_4` give alpha 255 minus the uniformly scaled
+  sample at every tested sample (unlike the clip anomalies of U3).
+  `masking_mask_depth_16` gives [0,64,128,255,0].
+  `masking_decode_gray` gives [255,191,63,0] at the first four cells;
+  `masking_decode_image` gives [0,64,192,255]. Both reverse their
+  usual polarity with decode [1,0]. The remaining sampled rows are zero.
+- U33. All four `masking_restricted_source_*` return nil (image mask
+  with either kind, previously masked and keyed source). The
+  `masking_restricted_mask_rgb`, `masking_restricted_mask_rgb_alpha`,
+  `masking_restricted_mask_gray_alpha`, `masking_restricted_mask_masked`
+  and `masking_restricted_mask_keyed` return nil as well.
+  `masking_restricted_mask_gamma` and `masking_restricted_mask_linear`
+  return images with alpha [64,128,192,0], contrary to D9's device-space
+  restriction. The other tested restrictions in D9 are confirmed.
+- U34. `masking_derived_copy` and `masking_derived_space` draw the
+  same cells and coverages as the original masked image.
+  `masking_derived_crop` gives alpha [30,50,110,130,0]; the mask is
+  cropped with the image.
+- U35. `masking_global_alpha` halves the twelve alpha values.
+  `masking_blend_copy`, `masking_blend_sourceIn` and
+  `masking_blend_destinationIn` each give transparent at zero
+  coverage; their intermediate alpha values are respectively 128,64,64.
+  The mask acts as source alpha (candidate A), consistent with D7.
+- U36. `masking_tiled` repeats the two sampled colors and alpha
+  values 170 and 110 in two tiles, with a zero exterior sample.
+- U37. `masking_under_clip` gives alpha
+  [3,15,38,70,23,55,98,150,43,95,158,230,0,0,0], confirming the product.
+- U38. `masking_interpolation_none` gives alpha [0,0,255,255,0]
+  and `masking_interpolation_default` gives [0,63,192,255,0].
+  Drawing quality reaches the mask.
+
+### Color-keyed images
+
+- U39. `key_ranges` omits the in-range cell and all six endpoints;
+  each of the five representable one-component misses is drawn.
+  `key_all_outside` draws the cell outside all three ranges and omits
+  its in-range neighbor. This confirms D11 for those 8-bit components.
+- U40. `key_equal` omits exactly the named color while drawing all six
+  one-unit neighbors.
+- U41. All probes in this group return images. `key_fractional_units`
+  omits none of the source cells. `key_gray_depth_1`,
+  `key_gray_depth_2`, `key_gray_depth_4`, `key_gray_depth_8` omit
+  the selected inclusive sample ranges; the 4-bit case omits 5...10.
+  `key_rgb555` omits the two red endpoints, and `key_float` omits
+  red 0.25 and 0.5 while retaining 0.125 and 0.75. These confirm D12
+  and inclusive ranges for those inputs. `key_gray_depth_16` contradicts
+  D12/D11 for its range [16384,32768]: all four source samples draw
+  including both endpoints.
+- U42. `key_noninteger` omits red 100, 101 and 150 and draws 151
+  for [100.5,150.5]. This is consistent with truncation of the endpoints;
+  it excludes a direct fractional comparison of the lower bound.
+- U43. `key_out_of_range` returns an image and omits every sampled
+  source cell; `key_reversed_range` returns an image and omits none.
+  These observations do not distinguish clamping from comparison in
+  wider numeric units for the out-of-range case.
+- U44. All six `key_alpha_last_*`, `key_alpha_premultipliedLast_*`
+  and `key_alpha_premultipliedFirst_*` return nil; no component comparison
+  with source alpha is observed.
+- U45. `key_skip_first` omits the first cell and draws the second;
+  `key_little_endian` draws the first and omits the second. The skip-first
+  result follows logical red; the little-endian result
+  instead omits logical red 200 (blue 100), contrary to the expected
+  component order.
+- U46. `key_decode` draws white and gray 205 for stored 0 and 50;
+  stored 205 and 255 are omitted. The decoded values are compared.
+- U47. `key_restricted_image_mask`, `key_restricted_masked`,
+  `key_restricted_keyed` all return nil, confirming D13.
+- U48. `key_extra_numbers` returns an image and duplicates the
+  `key_ranges` drawing; trailing numbers are ignored in this case.
+- U49. `key_metadata` returns [4,3,8,32,16], alphaInfo raw value 5,
+  isMask false, same non-nil color space and original provider bytes.
+- U50. `key_state_alpha` blends the retained colors at half alpha
+  and leaves the omitted cells at backdrop color. `key_state_copy`
+  and `key_state_sourceIn` make omitted cells transparent while
+  preserving the backdrop outside the image.
+- U51. `key_derived_copy` and `key_derived_space` give the original
+  keyed drawing. `key_derived_crop` returns an image and leaves the
+  backdrop visible in all four cropped cells, which are all in range.
+- U52. `key_reduce_0`, `key_reduce_1`, `key_reduce_2` retain
+  the color (200,100,50,255) at both interior sample points.
+  `key_reduce_3` omits both. Under this reduction the last column of
+  the second memory row determines the result.
+
+### Documentation and derived expectations
+
+D1–D3 are confirmed for the ordinary matching-depth cases of U1, U3 and
+U32, with the clip depth and decode exceptions given in U3–U4. D4 is
+confirmed for ordinary rectangles by U1, U2, U6–U11, U14–U15, with the
+16-bit and degenerate cases described there. D5 is a documented restriction,
+but U23–U26 show useful drawing even for the tested restricted inputs.
+D6 is confirmed by U19. D7 is confirmed by U27, U30 and U35. D8 is
+refuted by the one-row sizing cases in U29. D9 is partially confirmed
+and partially refuted by U33.
+
+D10 is confirmed for the tested gray and RGB layouts by U39, U41,
+U44–U45 and U48: pairs per color component, with the little-endian order
+exception in U45. Additional numbers are accepted, and the tested
+alpha-bearing images are rejected. D11 is confirmed by U39–U40 and U41 except the tested 16-bit
+gray case. D12 is confirmed and qualified by U41–U42, and D13 is
+confirmed by U47.
+
+N1 is confirmed within byte rounding by U5 and U27 for normal compositing.
+N2 is confirmed at sampled interior points by U14–U15 and U37.
+N3 is confirmed for matching-size images (U27) and for the larger
+mask case (U29), but refuted as a general scaling rule by the other
+one-row cases in U29.
 
 ## Not probed
 
 Each point names inputs that would settle it.
 
+- **RGB clip conversion (U23)**: additional mixed RGB triplets, including (128, 0, 0),
+  (0, 128, 0), (0, 0, 128), and (255, 128, 64), to distinguish component conversion rules.
+- **Packed clip samples (U3)**: repeat the 2-bit and 4-bit domains in reversed
+  and shuffled order, with padded rows, to determine whether the anomalous
+  coverage follows the sample value or its location in the packed row.
+- **Unequal mask heights (U29)**: draw a 4 by 3 source with a 2 by 2 mask of
+  four distinct samples, then a 2 by 2 source with a 4 by 3 mask. Sample
+  each cell of both grids to establish the vertical placement and coverage.
+- **16-bit gray color key (U41)**: compare the same four stored samples with
+  ranges [64,128] and [0.25,0.5], to distinguish unsupported masking from alternative units.
+- **Little-endian key ordering (U45)**: narrow each component separately with
+  distinct red, green and blue values, to distinguish component order for byteOrder32Little.
+- **Non-finite color-key ranges**: NaN and both infinities separately as a minimum
+  and maximum, recording nil or painted samples.
 - **Edges**: the outer edge of the mask's rectangle at fractional positions and under rotation, and the
   boundaries between mask cells. `MG` at x offsets of 1/8, recorded as whole rows.
 - **The filters** that scale a mask when it is interpolated: the row 0, 255 enlarged by 16 under each
@@ -313,5 +578,5 @@ blend-mode cases use matching source and mask dimensions so each sampled
 cell tests its intended coverage. The restricted gray-mask cases use
 cell-center samples.
 
-The revised probe recordings await the oracle. The existing inventory declarations
-and their compile goldens remain the source of the public API signatures.
+The three area-local compile goldens record successful compilation. The existing
+inventory declarations and compile goldens also establish the public API signatures.
