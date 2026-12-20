@@ -61,7 +61,7 @@ the simulator takes, are not reproduced.
 
 ## Public probe results
 
-The two target judges each reported 123/186 passing. The following compile probes wait for types
+The final target judge reported 133/186 passing. The following compile probes wait for types
 outside this area: `compile_UIScrollView_bottomEdgeEffect`, `compile_UIScrollView_contentLayoutGuide`,
 `compile_UIScrollView_directionalPressGestureRecognizer`, `compile_UIScrollView_frameLayoutGuide`,
 `compile_UIScrollView_leftEdgeEffect`, `compile_UIScrollView_panGestureRecognizer`,
@@ -93,10 +93,4 @@ cannot determine the value comparison from these runs:
   `offset_property_negative`
 - `size_precision`, `size_shrink`, `size_shrink_layout`, `size_storage`
 
-The second run also reported compiler failures without a source diagnostic for
-`ContentInsetAdjustmentBehavior_raw_values`, `IndexDisplayMode_raw_values`,
-`IndicatorStyle_raw_values`, `KeyboardDismissMode_raw_values`,
-`compile_UIScrollView_IndexDisplayMode_alwaysHidden`, `compile_UIScrollView_IndexDisplayMode_automatic`,
-`compile_UIScrollView_IndicatorStyle_black`, `compile_UIScrollView_IndicatorStyle_default`,
-`edge_insets_coding`, `edge_insets_description`, and `edge_insets_equality`.
-The fixed-layout representations are now explicitly frozen, consistent with their bitwise-copyable value semantics.
+The fixed-layout representations are explicitly frozen. Their raw-value and conformance probes, and edge-inset coding and equality, pass the final run.
