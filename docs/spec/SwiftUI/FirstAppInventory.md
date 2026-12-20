@@ -155,26 +155,25 @@ its `Sendable` conformance to sendable wrapped values. Its reference for
 [`id`](https://developer.apple.com/documentation/swiftui/binding/id) requires `Value : Identifiable`.
 The page lists the collection conformances without their conditions. The inventory records
 `Value : MutableCollection` for `Sequence` and `Collection`, with `BidirectionalCollection` or
-`RandomAccessCollection` additionally required for those traversal conformances. These are proposed
-minimum conditions awaiting U12, since a binding to an array exercises all four at once.
+`RandomAccessCollection` additionally required for those traversal conformances. The generic oracle witnesses confirm these conditions (U12 below).
 
 The [State](https://developer.apple.com/documentation/swiftui/state) and
 [Environment](https://developer.apple.com/documentation/swiftui/environment) pages list `Sendable`
-without a condition. The inventory provisionally restricts both to `Value : Sendable` (U13).
+without a condition. The generic oracle witnesses confirm `Value : Sendable` for both (U13).
 `SendableMetatype` is separate from value sendability. The
 [ToolbarItem page](https://developer.apple.com/documentation/swiftui/toolbaritem) constrains the
 unidentified initializer to `ID == ()` and the identified initializer to `ID == String`.
-Its `Identifiable` relationship has no stated condition. The inventory provisionally requires
+Its `Identifiable` relationship has no stated condition. The generic oracle witness confirms
 `ID : Hashable` (U14). The type declaration already requires `Content : View`.
 
 The goldens `compile_conformances_Binding`, `compile_conformances_State`,
 `compile_conformances_Environment` and `compile_conformances_ToolbarItem` each record `compiles: true`.
 They establish the conformances only for the concrete arguments in those probes. The memo and
-entry notes distinguish the documented conditions from the proposed ones.
+entry notes distinguish documented conditions from those confirmed by the generic oracle witnesses below.
 
 ## Compile probes
 
-Each type-checks a reference, runs none of it and records `compiles`. 180 were on main with goldens
+The original compile probes type-check a reference, run none of it and record `compiles`. 180 were on main with goldens
 (`compile_ownership_*`); 166 of these are named by an entry, and the other 14 show a further call shape of
 an entry that names another. They are not changed. The new ones, by family:
 
@@ -209,10 +208,9 @@ an entry that names another. They are not changed. The new ones, by family:
   while `modifier(_:)` returns it for any view. The golden `compile_conformances_ModifiedContent`
   records that `ModifiedContent<Text, M>` compiles as a `View`, so the page's `DynamicViewContent`
   restriction is contradicted for that input. The inventory uses `Content : View`.
-- U7. `Optional : View` has no constraint on [Optional]. The golden `compile_conformances_Optional`
-  records that `Optional<Text>` compiles as a `View`. The new `compile_constraints_Optional_View`
-  records acceptance for an unconstrained generic wrapped type, a generic `Wrapped : View`,
-  `Optional<Int>` and `Optional<Text>`.
+- U7. Settled by `compile_constraints_Optional_View`: the constrained overload is selected for
+  generic `Wrapped : View` and `Text`, but not unconstrained `Wrapped` or `Int`. The page omits the
+  condition, which the inventory records as `Wrapped : View`.
 - U8. The type of `ContentSizeCategory.allCases`: [CI] gives the associated type only. The existing golden shows
   that the member exists, not its type.
 - U9. The result builder methods with a parameter pack in `SceneBuilder`, and whether a `ToolbarContentBuilder`
@@ -221,17 +219,23 @@ an entry that names another. They are not changed. The new ones, by family:
   typed `@Sendable () -> Int` and `@Sendable (Int) -> Void`, which every spelling accepts.
 - U11. Whether the conformances the pages give without a version (an entry then has that of its type) are all
   in the pinned SDK; the type's conformance probe names the missing one in its diagnostic.
-- U12. For each of `Binding : Sequence`, `Collection`, `BidirectionalCollection` and
-  `RandomAccessCollection`, type-check a generic helper using only the proposed minimum conditions
-  above. Also test conformance for a read-only collection (such as `Range<Int>`), a sequence without
-  collection conformance, and `Int`. Record the conformance results or the compiler's missing constraints.
-- U13. Check `State`, `Environment` and `Binding` against `Sendable` with a generic unconstrained
-  `Value`, with `Value : Sendable`, and with a non-sendable reference type, using strict Swift
-  concurrency diagnostics. Check `SendableMetatype` separately with an unconstrained `Value`.
-- U14. Check `ToolbarItem<ID, Text> : Identifiable` in a generic helper with `ID : Hashable`,
-  including `Int`, and check `ID == ()`. Check `ToolbarItem<Void, Text> : ToolbarContent` separately.
-- U15. Check unconstrained `T` in `TupleView<T> : View` and unconstrained `Data` in
-  `NavigationStack<Data, Text> : View`, and record any additional constraints the compiler requires.
+- U12. Settled by the four `compile_constraints_Binding_Sequence`,
+  `compile_constraints_Binding_Collection`, `compile_constraints_Binding_BidirectionalCollection`
+  and `compile_constraints_Binding_RandomAccessCollection` goldens. Sequence and Collection accept
+  mutable generic collections; BidirectionalCollection requires both mutable and bidirectional;
+  RandomAccessCollection requires both mutable and random-access. All four accept arrays and reject
+  ranges, sets, sequence-only values and integers. The entries already record these constraints.
+- U13. Settled by `compile_constraints_State_Sendable`, `compile_constraints_Environment_Sendable`
+  and `compile_constraints_Binding_Sendable`: `Value : Sendable` and `Int` select the constrained
+  overload, and unconstrained Value, Value constrained only to SendableMetatype, and a non-sendable
+  reference type do not. The corresponding `_SendableMetatype` witnesses select the constrained
+  overload for every tested argument, including unconstrained Value.
+- U14. Settled by `compile_constraints_ToolbarItem_Identifiable` and
+  `compile_constraints_ToolbarItem_ToolbarContent`: generic `ID : Hashable` and `Int` select
+  Identifiable, whereas unconstrained ID and Void do not. All four select ToolbarContent.
+- U15. Settled by `compile_constraints_TupleView_View` and `compile_constraints_NavigationStack_View`:
+  the View overload is selected for the unconstrained generic argument T or Data respectively, as
+  well as each concrete argument tested. No additional constraint is needed.
 
 ## Generic constraint witnesses
 
@@ -265,9 +269,9 @@ addition to the earlier positive `compiles` witnesses.
 - U7: `compile_constraints_Optional_View` compares unconstrained and View-constrained generic
   Wrapped as well as Int and Text.
 
-The goldens for these witnesses must establish the conditions before the provisional entries
-can be treated as verified. A false result means the compiler did not select the constrained
-overload for that static type; it is not the text of a diagnostic from an ill-formed program.
+All 15 witnesses now have oracle goldens, which confirm the inventory constraints as stated in
+U7 and U12–U15. A false result means the compiler did not select the constrained overload for
+that static type.
 
 ## Pinned compiler observations
 

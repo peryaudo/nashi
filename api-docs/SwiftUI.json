@@ -797,7 +797,7 @@
       "kind": "conformance",
       "declaration": "extension Binding : BidirectionalCollection",
       "where": "Value : MutableCollection, Value : BidirectionalCollection",
-      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
+      "note": "The type page omits the constraint; the pinned oracle confirms it in compile_constraints_Binding_BidirectionalCollection.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -817,7 +817,7 @@
       "kind": "conformance",
       "declaration": "extension Binding : Collection",
       "where": "Value : MutableCollection",
-      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
+      "note": "The type page omits the constraint; the pinned oracle confirms it in compile_constraints_Binding_Collection.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -875,7 +875,7 @@
       "kind": "conformance",
       "declaration": "extension Binding : RandomAccessCollection",
       "where": "Value : MutableCollection, Value : RandomAccessCollection",
-      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
+      "note": "The type page omits the constraint; the pinned oracle confirms it in compile_constraints_Binding_RandomAccessCollection.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -933,7 +933,7 @@
       "kind": "conformance",
       "declaration": "extension Binding : Sequence",
       "where": "Value : MutableCollection",
-      "note": "The type page lists the conformance but omits its constraint. The proposed minimum still needs a generic oracle check.",
+      "note": "The type page omits the constraint; the pinned oracle confirms it in compile_constraints_Binding_Sequence.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -2935,7 +2935,7 @@
       "kind": "conformance",
       "declaration": "extension Environment : Sendable",
       "where": "Value : Sendable",
-      "note": "The type page omits the constraint. This proposed condition still needs a generic oracle check.",
+      "note": "The type page omits the constraint; the pinned oracle confirms it in compile_constraints_Environment_Sendable.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -7306,7 +7306,7 @@
       "kind": "conformance",
       "declaration": "extension State : Sendable",
       "where": "Value : Sendable",
-      "note": "The type page omits the constraint. This proposed condition still needs a generic oracle check.",
+      "note": "The type page omits the constraint; the pinned oracle confirms it in compile_constraints_State_Sendable.",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -8071,7 +8071,7 @@
       "kind": "conformance",
       "declaration": "extension ToolbarItem : Identifiable",
       "where": "ID : Hashable",
-      "note": "The type page omits the constraint. This proposed condition still needs a generic oracle check with a non-String Hashable ID.",
+      "note": "The type page omits the constraint; the pinned oracle confirms it in compile_constraints_ToolbarItem_Identifiable.",
       "availability": {
         "iOS": "14.0",
         "iPadOS": "14.0",
@@ -10033,7 +10033,7 @@
       "url": "https://developer.apple.com/documentation/swift/optional",
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Optional",
-      "note": "The page lists the conformance without a constraint; the constraint is the one the probe states."
+      "note": "The page lists the conformance without a constraint; the pinned oracle confirms it in compile_constraints_Optional_View."
     }
   ]
 }

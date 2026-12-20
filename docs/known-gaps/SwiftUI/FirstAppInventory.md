@@ -2,8 +2,8 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. This area is currently judged
-on the Linux host, where the filtered build reports `no such module 'SwiftUI'`. These 180 probes wait for
-harness/first-app-modules and SwiftUI/FirstAppDeclarations.
+on the Linux host, where the filtered build reports `no such module 'SwiftUI'`. All 393 probes wait for
+harness/first-app-modules and SwiftUI/FirstAppDeclarations. The first 180 are the ownership witnesses.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
 
@@ -204,7 +204,7 @@ entry and nothing is specified of them.
 
 The inventory has 198 further compile probes. They wait on Linux for SwiftUI/FirstAppDeclarations,
 like the ones above. Oracle request `001797744654796-f1a3c6fb` supplied goldens for 192 of them.
-The six repaired probes described in the spec memo await a fresh oracle result.
+The subsequent oracle commit `2629f8b0e6` supplied goldens for the six repaired probes.
 
 - `compile_Alignment_center`
 - `compile_Animation_default`
@@ -404,3 +404,25 @@ The six repaired probes described in the spec memo await a fresh oracle result.
 - `compile_type_ToolbarItemPlacement`
 - `compile_type_TupleView`
 - `compile_type_VerticalAlignment`
+
+## Generic constraint witnesses
+
+The 15 further compile witnesses below have oracle goldens and wait on Linux for
+`harness/first-app-modules` and `SwiftUI/FirstAppDeclarations`, like the preceding probes.
+Together with the 180 ownership and 198 inventory witnesses, they bring the area to 393 probes.
+
+- `compile_constraints_Binding_BidirectionalCollection`
+- `compile_constraints_Binding_Collection`
+- `compile_constraints_Binding_RandomAccessCollection`
+- `compile_constraints_Binding_Sendable`
+- `compile_constraints_Binding_SendableMetatype`
+- `compile_constraints_Binding_Sequence`
+- `compile_constraints_Environment_Sendable`
+- `compile_constraints_Environment_SendableMetatype`
+- `compile_constraints_NavigationStack_View`
+- `compile_constraints_Optional_View`
+- `compile_constraints_State_Sendable`
+- `compile_constraints_State_SendableMetatype`
+- `compile_constraints_ToolbarItem_Identifiable`
+- `compile_constraints_ToolbarItem_ToolbarContent`
+- `compile_constraints_TupleView_View`
