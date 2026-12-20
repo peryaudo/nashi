@@ -1,0 +1,764 @@
+{
+  "probe": "SwiftUI/ViewCore/child_reordered_padded_payloads",
+  "records": [
+    {
+      "key": "layouts",
+      "kind": "value",
+      "value": {
+        "flagCodeText": [24, 24, 8, 0, 8],
+        "flagFirst": [24, 24, 8, 0, 8],
+        "textCodeFlag": [19, 24, 8, 18, 0],
+        "textFirst": [17, 24, 8, 16, 0]
+      }
+    },
+    {
+      "key": "codeOffsets",
+      "kind": "value",
+      "value": [2, 16]
+    },
+    {
+      "key": "initCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 1,
+        "flagCodeTextStored": 1,
+        "flagFirstRebuilt": 1,
+        "flagFirstStored": 1,
+        "owner": 1,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 0,
+        "flagCodeTextStored": 0,
+        "flagFirstRebuilt": 0,
+        "flagFirstStored": 0,
+        "owner": 0,
+        "textCodeFlagRebuilt": 0,
+        "textCodeFlagStored": 0,
+        "textFirstRebuilt": 0,
+        "textFirstStored": 0
+      }
+    },
+    {
+      "key": "initialDisplays",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": "false:red",
+        "flagCodeTextStored": "false:red",
+        "flagFirstRebuilt": "false:red",
+        "flagFirstStored": "false:red",
+        "textCodeFlagRebuilt": "false:red",
+        "textCodeFlagStored": "false:red",
+        "textFirstRebuilt": "false:red",
+        "textFirstStored": "false:red"
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "flagCodeTextRebuilt:false:red": [0.0, 553.25, 402.0, 90.25],
+        "flagCodeTextStored:false:red": [0.0, 455.0, 402.0, 90.25],
+        "flagFirstRebuilt:false:red": [0.0, 160.25, 402.0, 90.25],
+        "flagFirstStored:false:red": [0.0, 62.0, 402.0, 90.25],
+        "textCodeFlagRebuilt:false:red": [0.0, 749.75, 402.0, 90.25],
+        "textCodeFlagStored:false:red": [0.0, 651.5, 402.0, 90.25],
+        "textFirstRebuilt:false:red": [0.0, 356.75, 402.0, 90.25],
+        "textFirstStored:false:red": [0.0, 258.5, 402.0, 90.25]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialLateCounts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 1,
+        "flagCodeTextStored": 1,
+        "flagFirstRebuilt": 1,
+        "flagFirstStored": 1,
+        "owner": 1,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "immediate0",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 1,
+        "flagCodeTextStored": 1,
+        "flagFirstRebuilt": 1,
+        "flagFirstStored": 1,
+        "owner": 1,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "layout0",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 2,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 2,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 0,
+        "flagCodeTextStored": 0,
+        "flagFirstRebuilt": 0,
+        "flagFirstStored": 0,
+        "owner": 1,
+        "textCodeFlagRebuilt": 0,
+        "textCodeFlagStored": 0,
+        "textFirstRebuilt": 0,
+        "textFirstStored": 0
+      }
+    },
+    {
+      "key": "step0Displays",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": "false:red",
+        "flagCodeTextStored": "false:red",
+        "flagFirstRebuilt": "false:red",
+        "flagFirstStored": "false:red",
+        "textCodeFlagRebuilt": "false:red",
+        "textCodeFlagStored": "false:red",
+        "textFirstRebuilt": "false:red",
+        "textFirstStored": "false:red"
+      }
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "flagCodeTextRebuilt:false:red": [0.0, 553.25, 402.0, 90.25],
+        "flagCodeTextStored:false:red": [0.0, 455.0, 402.0, 90.25],
+        "flagFirstRebuilt:false:red": [0.0, 160.25, 402.0, 90.25],
+        "flagFirstStored:false:red": [0.0, 62.0, 402.0, 90.25],
+        "textCodeFlagRebuilt:false:red": [0.0, 749.75, 402.0, 90.25],
+        "textCodeFlagStored:false:red": [0.0, 651.5, 402.0, 90.25],
+        "textFirstRebuilt:false:red": [0.0, 356.75, 402.0, 90.25],
+        "textFirstStored:false:red": [0.0, 258.5, 402.0, 90.25]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0LateCounts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 2,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "immediate1",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 2,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "layout1",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 3,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 3,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 0,
+        "flagCodeTextStored": 0,
+        "flagFirstRebuilt": 0,
+        "flagFirstStored": 0,
+        "owner": 2,
+        "textCodeFlagRebuilt": 0,
+        "textCodeFlagStored": 0,
+        "textFirstRebuilt": 0,
+        "textFirstStored": 0
+      }
+    },
+    {
+      "key": "step1Displays",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": "false:red",
+        "flagCodeTextStored": "false:red",
+        "flagFirstRebuilt": "false:red",
+        "flagFirstStored": "false:red",
+        "textCodeFlagRebuilt": "false:red",
+        "textCodeFlagStored": "false:red",
+        "textFirstRebuilt": "false:red",
+        "textFirstStored": "false:red"
+      }
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "flagCodeTextRebuilt:false:red": [0.0, 553.25, 402.0, 90.25],
+        "flagCodeTextStored:false:red": [0.0, 455.0, 402.0, 90.25],
+        "flagFirstRebuilt:false:red": [0.0, 160.25, 402.0, 90.25],
+        "flagFirstStored:false:red": [0.0, 62.0, 402.0, 90.25],
+        "textCodeFlagRebuilt:false:red": [0.0, 749.75, 402.0, 90.25],
+        "textCodeFlagStored:false:red": [0.0, 651.5, 402.0, 90.25],
+        "textFirstRebuilt:false:red": [0.0, 356.75, 402.0, 90.25],
+        "textFirstStored:false:red": [0.0, 258.5, 402.0, 90.25]
+      }
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1LateCounts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 3,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "immediate2",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 3,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "layout2",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 4,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 4,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 0,
+        "flagCodeTextStored": 0,
+        "flagFirstRebuilt": 0,
+        "flagFirstStored": 0,
+        "owner": 3,
+        "textCodeFlagRebuilt": 0,
+        "textCodeFlagStored": 0,
+        "textFirstRebuilt": 0,
+        "textFirstStored": 0
+      }
+    },
+    {
+      "key": "step2Displays",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": "false:red",
+        "flagCodeTextStored": "false:red",
+        "flagFirstRebuilt": "false:red",
+        "flagFirstStored": "false:red",
+        "textCodeFlagRebuilt": "false:red",
+        "textCodeFlagStored": "false:red",
+        "textFirstRebuilt": "false:red",
+        "textFirstStored": "false:red"
+      }
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "flagCodeTextRebuilt:false:red": [0.0, 553.25, 402.0, 90.25],
+        "flagCodeTextStored:false:red": [0.0, 455.0, 402.0, 90.25],
+        "flagFirstRebuilt:false:red": [0.0, 160.25, 402.0, 90.25],
+        "flagFirstStored:false:red": [0.0, 62.0, 402.0, 90.25],
+        "textCodeFlagRebuilt:false:red": [0.0, 749.75, 402.0, 90.25],
+        "textCodeFlagStored:false:red": [0.0, 651.5, 402.0, 90.25],
+        "textFirstRebuilt:false:red": [0.0, 356.75, 402.0, 90.25],
+        "textFirstStored:false:red": [0.0, 258.5, 402.0, 90.25]
+      }
+    },
+    {
+      "key": "step2Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step2LateCounts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 4,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "immediate3",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 2,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 2,
+        "flagFirstStored": 2,
+        "owner": 4,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "layout3",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 3,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 3,
+        "flagFirstStored": 2,
+        "owner": 5,
+        "textCodeFlagRebuilt": 2,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 2,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step3Counts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 3,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 3,
+        "flagFirstStored": 2,
+        "owner": 5,
+        "textCodeFlagRebuilt": 2,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 2,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step3Values",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 1,
+        "flagCodeTextStored": 0,
+        "flagFirstRebuilt": 1,
+        "flagFirstStored": 0,
+        "owner": 3,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 0,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 0
+      }
+    },
+    {
+      "key": "step3Displays",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": "true:red",
+        "flagCodeTextStored": "false:red",
+        "flagFirstRebuilt": "true:red",
+        "flagFirstStored": "false:red",
+        "textCodeFlagRebuilt": "true:red",
+        "textCodeFlagStored": "false:red",
+        "textFirstRebuilt": "true:red",
+        "textFirstStored": "false:red"
+      }
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "flagCodeTextRebuilt:true:red": [0.0, 553.25, 402.0, 90.25],
+        "flagCodeTextStored:false:red": [0.0, 455.0, 402.0, 90.25],
+        "flagFirstRebuilt:true:red": [0.0, 160.25, 402.0, 90.25],
+        "flagFirstStored:false:red": [0.0, 62.0, 402.0, 90.25],
+        "textCodeFlagRebuilt:true:red": [0.0, 749.75, 402.0, 90.25],
+        "textCodeFlagStored:false:red": [0.0, 651.5, 402.0, 90.25],
+        "textFirstRebuilt:true:red": [0.0, 356.75, 402.0, 90.25],
+        "textFirstStored:false:red": [0.0, 258.5, 402.0, 90.25]
+      }
+    },
+    {
+      "key": "step3Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step3LateCounts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 3,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 3,
+        "flagFirstStored": 2,
+        "owner": 5,
+        "textCodeFlagRebuilt": 2,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 2,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "immediate4",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 3,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 3,
+        "flagFirstStored": 2,
+        "owner": 5,
+        "textCodeFlagRebuilt": 2,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 2,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "layout4",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 4,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 4,
+        "flagFirstStored": 2,
+        "owner": 6,
+        "textCodeFlagRebuilt": 3,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 3,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step4Counts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 4,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 4,
+        "flagFirstStored": 2,
+        "owner": 6,
+        "textCodeFlagRebuilt": 3,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 3,
+        "textFirstStored": 1
+      }
+    },
+    {
+      "key": "step4Values",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 1,
+        "flagCodeTextStored": 0,
+        "flagFirstRebuilt": 1,
+        "flagFirstStored": 0,
+        "owner": 3,
+        "textCodeFlagRebuilt": 1,
+        "textCodeFlagStored": 0,
+        "textFirstRebuilt": 1,
+        "textFirstStored": 0
+      }
+    },
+    {
+      "key": "step4Displays",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": "true:blue",
+        "flagCodeTextStored": "false:red",
+        "flagFirstRebuilt": "true:blue",
+        "flagFirstStored": "false:red",
+        "textCodeFlagRebuilt": "true:blue",
+        "textCodeFlagStored": "false:red",
+        "textFirstRebuilt": "true:blue",
+        "textFirstStored": "false:red"
+      }
+    },
+    {
+      "key": "step4Frames",
+      "kind": "geometry",
+      "value": {
+        "flagCodeTextRebuilt:true:blue": [0.0, 553.25, 402.0, 90.25],
+        "flagCodeTextStored:false:red": [0.0, 455.0, 402.0, 90.25],
+        "flagFirstRebuilt:true:blue": [0.0, 160.25, 402.0, 90.25],
+        "flagFirstStored:false:red": [0.0, 62.0, 402.0, 90.25],
+        "textCodeFlagRebuilt:true:blue": [0.0, 749.75, 402.0, 90.25],
+        "textCodeFlagStored:false:red": [0.0, 651.5, 402.0, 90.25],
+        "textFirstRebuilt:true:blue": [0.0, 356.75, 402.0, 90.25],
+        "textFirstStored:false:red": [0.0, 258.5, 402.0, 90.25]
+      }
+    },
+    {
+      "key": "step4Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step4LateCounts",
+      "kind": "value",
+      "value": {
+        "flagCodeTextRebuilt": 4,
+        "flagCodeTextStored": 2,
+        "flagFirstRebuilt": 4,
+        "flagFirstStored": 2,
+        "owner": 6,
+        "textCodeFlagRebuilt": 3,
+        "textCodeFlagStored": 1,
+        "textFirstRebuilt": 3,
+        "textFirstStored": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4991721e1b314a1d05d8e56ef899ba3ff844d3c1a5bd6826e1c6b35af8d69e1e"
+}
