@@ -567,3 +567,33 @@ The factory representation is now established for the fixed input by
 `identifier_factory_uri_components`; URI escaping for keys or entity names
 that contain URI delimiters is not recorded. The implementation percent-encodes
 each path component independently.
+
+## Further lifecycle and pending relationship review
+
+The following additional public probes await oracle observations.
+
+- U6/U10: `reinsert_saved_deletion` and `reinsert_pending_deletion` reinsert
+  the same model after a committed or pending deletion, respectively. They
+  read attachment, deletion and change flags, the three context arrays and
+  identifier equality at each step, and read the resulting stored rows from
+  a second context.
+- U8: `unique_incoming_change` and `unique_incoming_delete` independently
+  change or delete the incoming object after a unique replacement save.
+  They record context and object changes, attachment, deletion flags and
+  pending arrays, and the resulting stored row and identifier.
+  `unique_replacement_nil_attribute` and `unique_replacement_nil_to_one`
+  compare the held and stored values when a nil incoming attribute or
+  relationship replaces a non-nil stored value. The relationship case
+  also records the inverse. `unique_optional_nil` separately inserts and
+  saves two models whose optional unique attribute is nil, then records
+  whether both persist and which identifiers are retained.
+- U9: `relationship_optional_many_nil` compares a nil optional to-many
+  relationship with an explicitly empty array. It records nil and count
+  before insertion, after insertion, after saving, after refetching and in
+  a second context.
+- U7b: `predicate_to_one_excluding_pending` and
+  `predicate_to_many_excluding_pending` follow a relationship in a fetch
+  predicate while related models have unsaved attribute changes that cause
+  one match to enter and another to leave. They compare both settings of
+  includePendingChanges, values and identities of fetched and related
+  objects, and the related originals' pending state after each fetch.
