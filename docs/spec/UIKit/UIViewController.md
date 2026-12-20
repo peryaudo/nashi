@@ -457,6 +457,12 @@ The presenting controller A is the root of a visible key window of the screen's 
 - I7. A child controller's view that covers the lower half of the container: its insets; and with the container's and its own
   `additionalSafeAreaInsets` both set, which of the two count.
 - I8. A subview that crosses an edge under a transform, and one inside a view with a bounds origin that is not 0.
+  After attachment, start with a child controller view crossing the top unsafe strip and a nested subview.
+  In separate probes change only the child's `center`, `bounds` (origin and size), `transform`, `transform3D` or `anchorPoint`
+  (`safe_area_after_center`, `safe_area_after_bounds`, `safe_area_after_transform`, `safe_area_after_transform3d`,
+  `safe_area_after_anchor_point`). Record both views' insets before the change, immediately after it and after layout.
+  Record the child view, controller and nested view safe-area callbacks at the setter and layout boundaries, including any
+  callbacks caused by reading the insets themselves. This distinguishes recomputation in the setter from recomputation on read or layout.
 - I9. `safeAreaInsets` of the view of a controller presented `fullScreen`, not animated, at the end.
 
 ### Edge insets values
@@ -512,9 +518,6 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
-- I8 for geometry changes after attachment: start with a child controller view crossing the top unsafe strip and a nested subview.
-  Move its center, change its bounds origin and size, rotate its affine and 3D transforms, and change its anchor point in separate
-  cases. Read both views' insets and the view and controller safe-area callbacks immediately after each setter and after layout.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
