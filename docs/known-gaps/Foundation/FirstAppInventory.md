@@ -8,5 +8,8 @@
 The target declares `Foundation.ObservableObject` as an alias of Combine's protocol
 in `Sources/Foundation/CombineAliases/CombineAliases.swift`; the public target probe
 `Foundation/CombineAliases/compile_typealias_ObservableObject` is listed in
-`PASSING.txt`. The new qualified probe waits for a target-area placement decision
-by the probe author. This is a probe routing finding, not a missing target declaration.
+`PASSING.txt`. The follow-up qualified probe
+`Foundation/CombineAliases/compile_ownership_type_ObservableObject` has a successful
+oracle golden and the filtered target judge reported `1/1 PASS`. The original
+host probe was retained and still waits for a routing decision. This is a probe
+routing finding, not a missing target declaration.

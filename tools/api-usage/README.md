@@ -206,7 +206,8 @@ rows separately in the module summary. `aliases` entries identify a documented t
 When both are inventory candidates for an unqualified type reference, the defining type gets
 the row and the alias evidence is retained. A qualified alias reference keeps its module.
 `no` describes the absence of target declaration evidence; a host-only pass without source
-or target proof yields `unknown`.
+or target proof yields `unknown`. A failed current target witness leaves the declaration
+unestablished even if a host witness passes. Mixed compile verdicts list each probe's result.
 `docs/first-app-compile-probes.json` (version 2, `entries` array) maps each public compile
 witness to its `probe` ID, syntactic `reference` spelling and `symbol` spelling on the
 observed receiver. An optional `targetProbe` names a current public target witness whose

@@ -258,7 +258,7 @@ def current_verdicts(root, paths, public, configured_targets):
     def on_target(probe):
         return probe in observed_target if probe in observed else probe.rsplit("/", 1)[0] in configured_targets
 
-    return why, label, on_target
+    return why, label, on_target, set(observed)
 
 
 def render(root, files, external, descriptions, ownership, oracle_probes, verdict_paths):
@@ -282,7 +282,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 suffixes[module][stem.rpartition(".")[2]].append((labels, symbol))
     public = set(coverage.public_probes(root))
     target_areas = target_probe_areas(root)
-    why, verdicts, on_target = current_verdicts(root, verdict_paths, public, target_areas)
+    why, verdicts, on_target, observed = current_verdicts(root, verdict_paths, public, target_areas)
     counts = Counter()
     scopes = defaultdict(set)
     own = defaultdict(list)
@@ -406,13 +406,18 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                                 and why(entry["targetProbe"]) is None}
             found.update(names & target_witnesses.keys())
             target_passed = {probe for probe in passed if on_target(probe)}
+            has_target_witness = any(on_target(probe) for probe in probes & observed)
             status = ("yes" if found == names or target_passed == probes else
-                      "some" if found or target_passed else "unknown" if passed else "no")
+                      "some" if found or target_passed else
+                      "unknown" if passed and not has_target_witness else "no")
             detail = ", ".join(sorted(names))
             if exact:
                 detail += " (oracle compiles: " + ", ".join(entry["probe"] for entry in exact) + ")"
                 if name.startswith("."):
                     detail += " (receiver candidate)"
+            if checked == "some":
+                outcomes = [f"{probe} {'PASS' if probe in passed else why(probe)}" for probe in sorted(probes - {None})]
+                detail += " (Linux: " + ", ".join(outcomes) + ")"
             if target_witnesses:
                 detail += " (target evidence: " + ", ".join(sorted(set(target_witnesses.values()))) + ")"
             if fallback:

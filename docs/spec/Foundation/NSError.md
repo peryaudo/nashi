@@ -2032,3 +2032,19 @@ keys of the public probe of the same name that reads the codes without it; the r
 probe, which observes the same subsystems and numbers, and against `p11_mach_single_text` and
 `_facts`, which observe that a Mach code past 32 bits answers as its low word does (R60). No
 probe of (h5) or of Q5 is added to the holdout.
+
+
+## First app inventory follow-up
+
+The public golden `Foundation/NSError/compile_ownership_constant_NSUserCancelledError`
+records `compiles = true` for assigning the qualified Foundation global to an `Int`.
+`Foundation/FirstAppInventory/compile_ownership_constant_NSUserCancelledError`
+records the same observation in the host inventory area. Neither golden records
+the value. The filtered target judge reported `0/1 PASS` with a build error for
+the new NSError probe. The global is still missing from `api-docs/Foundation.json`.
+
+Unspecified: the value of `Foundation.NSUserCancelledError`, and whether it equals
+`CocoaError.Code.userCancelled.rawValue`, need a public value probe. Apple's vendored
+Swift Foundation OSS `ThirdParty/swift-foundation/Sources/FoundationEssentials/Error/ErrorCodes.swift`
+states the latter raw value as 3072; that file does not declare the global constant.
+Record both integer values and their equality before implementing the global.

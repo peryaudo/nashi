@@ -154,11 +154,14 @@ let multiple = PlannedType.multiple()
         host_probe = "HostKit/FirstAppInventory/compile_ownership_type_HostType"
         targeted_host_probe = "HostKit/FirstAppInventory/compile_ownership_type_TargetedType"
         targeted_target_probe = "Kit/Main/compile_HostKit_TargetedType"
-        self.put("app/Sources/Fixture/Host.swift", "import HostKit\nlet host: HostKit.HostType\nlet targeted: HostKit.TargetedType\n")
-        self.put(TARGETS, "Kit/Main\nNewKit/FirstAppInventory\n")
+        mixed_host_probe = "HostKit/FirstAppInventory/compile_ownership_type_MixedType"
+        mixed_target_probe = "HostKit/Target/compile_ownership_type_MixedType"
+        self.put("app/Sources/Fixture/Host.swift", "import HostKit\nlet host: HostKit.HostType\nlet targeted: HostKit.TargetedType\nlet mixed: HostKit.MixedType\n")
+        self.put(TARGETS, "Kit/Main\nNewKit/FirstAppInventory\nHostKit/Target\n")
         golden_paths = {}
         golden_documents = {}
-        for probe in (type_probe, member_probe, multiple_one, multiple_two, host_probe, targeted_host_probe, targeted_target_probe):
+        for probe in (type_probe, member_probe, multiple_one, multiple_two, host_probe, targeted_host_probe, targeted_target_probe,
+                      mixed_host_probe, mixed_target_probe):
             source = "// Fixture compile witness " + probe + "\n"
             if probe == targeted_target_probe:
                 source += "import HostKit\nlet _: HostKit.TargetedType.Type = HostKit.TargetedType.self\n"
@@ -174,6 +177,8 @@ let multiple = PlannedType.multiple()
             {"probe": multiple_one, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"},
             {"probe": host_probe, "reference": "HostType", "symbol": "HostType"},
             {"probe": targeted_host_probe, "reference": "TargetedType", "symbol": "TargetedType", "targetProbe": targeted_target_probe},
+            {"probe": mixed_host_probe, "reference": "MixedType", "symbol": "MixedType"},
+            {"probe": mixed_target_probe, "reference": "MixedType", "symbol": "MixedType"},
             {"probe": multiple_two, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"}]}
         map_path = self.put("docs/first-app-compile-probes.json", json.dumps(compile_map))
         self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
@@ -198,7 +203,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
-        self.assertIn(f"| PlannedType.multiple() | members | 1 | some | some | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
+        self.assertIn(f"| PlannedType.multiple() | members | 1 | some | some | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) (Linux: {multiple_one} PASS, {multiple_two} is not listed in conformance/PASSING.txt) |\n", report)
         self.assertIn("| Other | 2 | 2 | 0 | 0 | 0 |\n", report)
         self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
         self.assertIn("| AliasValue | types | 1 | no | no entry | AliasValue; Kit.AliasValue aliases Other.AliasValue (fixture alias memo) |\n", report)
@@ -221,7 +226,9 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertNotIn("old report", report)
         verdict_path = self.put("current.json", json.dumps({"probes": [
             {"id": host_probe, "result": "PASS"}, {"id": targeted_host_probe, "result": "PASS"},
-            {"id": type_probe, "result": "PASS"}, {"id": multiple_one, "result": "FAIL"}], "target_areas": []}))
+            {"id": type_probe, "result": "PASS"}, {"id": multiple_one, "result": "FAIL"},
+            {"id": mixed_host_probe, "result": "PASS"}, {"id": mixed_target_probe, "result": "FAIL"}],
+            "target_areas": ["HostKit/Target"]}))
         result = run(command + ["--verdicts", verdict_path])
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
@@ -229,6 +236,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | yes | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | no | no | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
         self.assertIn(f"| PlannedType | types | 3 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| HostKit.MixedType | types | 1 | no | some | MixedType (oracle compiles: {mixed_host_probe}, {mixed_target_probe}) (Linux: {mixed_host_probe} PASS, {mixed_target_probe} is FAIL) |\n", report)
         result = run(command + ["--verdicts", verdict_path, "--verdicts", verdict_path])
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn("duplicate current verdicts", result.stderr)

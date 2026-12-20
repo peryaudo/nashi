@@ -10,7 +10,8 @@ references, including the explicit receiver spelling used in a member witness.
 ## Oracle answers
 
 The 184 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
-UserNotifications, Dispatch, Foundation and Combine each have a current
+UserNotifications, Dispatch, Foundation and Combine, plus two target-area Foundation
+witnesses (186 total), each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
 
@@ -48,6 +49,9 @@ report checks the golden against the source hash before using it.
   `Foundation/FirstAppInventory/compile_ownership_constant_NSUserCancelledError`
   compiles an `Int` reference to that constant. Both the Foundation and Combine
   `compile_ownership_type_ObservableObject` goldens record `compiles = true`.
+  The follow-up `Foundation/CombineAliases/compile_ownership_type_ObservableObject`
+  and `Foundation/NSError/compile_ownership_constant_NSUserCancelledError` also
+  record `compiles = true` for those same qualified public references.
   [FOO] and U1 of `docs/spec/Foundation/CombineAliases.md` establish that these
   spellings refer to the same underlying Combine protocol, based on the documentation
   and the `Foundation/CombineAliases/observable_object_same_type_as_combine` and
@@ -86,10 +90,15 @@ public target witnesses `Combine/FoundationIntegration/compile_dispatch_with_com
 (qualified module import and `DispatchQueue.main`) and `Combine/FoundationIntegration/dispatch_now`
 (`DispatchTime.now()` and the queue time) are listed in `PASSING.txt` and have current
 oracle goldens. They establish the corresponding Dispatch declarations on the target,
-independently of the four new host compile passes. `NSUserCancelledError` has only a
-host compile pass here, so the report leaves its target declaration status unknown. The
-Foundation failure is `Foundation/FirstAppInventory/compile_ownership_type_ObservableObject`
+independently of the four new host compile passes. `NSUserCancelledError` has a host compile pass and the new target-listed
+`Foundation/NSError/compile_ownership_constant_NSUserCancelledError` records a Linux
+build error, so the report distinguishes the mixed compile verdict from the absent
+target declaration. The original Foundation host failure is `Foundation/FirstAppInventory/compile_ownership_type_ObservableObject`
 on the host-only build. The target source already declares the alias and the
 `Foundation/CombineAliases/compile_typealias_ObservableObject` target probe is in
-`PASSING.txt`. The new qualified witness needs appropriate target placement (see
-`docs/known-gaps/Foundation/FirstAppInventory.md`).
+`PASSING.txt`. The new qualified witness in `Foundation/CombineAliases` reports
+`1/1 PASS` on the target, while the original host-only witness remains a failing
+public probe (see `docs/known-gaps/Foundation/FirstAppInventory.md`). The new
+`Foundation/NSError` target judge reports `0/1 PASS` with a build error. The constant
+is absent from the target API inventory; neither compile golden records its numeric
+value (see `docs/known-gaps/Foundation/NSError.md`).
