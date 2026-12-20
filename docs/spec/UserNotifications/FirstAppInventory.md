@@ -182,6 +182,11 @@ The target's optional delegate requirement for presentation uses a trapping inte
 bridge for the Swift-defined option set. The notification delivery area must implement the
 callback's representation and conversion before it delivers notifications.
 
+The target re-exports Foundation so that the first app's `PushNotificationsHandler.swift`
+can inherit from `NSObject` with only `import UserNotifications`. A target type-check of
+that unmodified file in the app's Swift 5 language mode, alongside the app's
+`DeepLink` and `DeepLinksHandler` declarations, completed without diagnostics.
+
 ## Compile observation limits
 
 The ordinary oracle probe builder (`oracle/OracleHost/run.py`, `swiftc`) specifies

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Declarations from docs/spec/UserNotifications/FirstAppInventory.md.
-import Foundation
+@_exported import Foundation
 internal import NashiRuntime
 
 @objc(UNUserNotificationCenter)
