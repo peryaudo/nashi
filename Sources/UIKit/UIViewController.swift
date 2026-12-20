@@ -458,8 +458,20 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         childController.awaitingMove = true
         childController.willMove(toParent: self)
     }
+    internal var hasCompletedNavigationAppearance: Bool { hasCompletedAppearance }
+    internal var hasStartedNavigationAppearance: Bool { appearanceStarting }
+    internal func interruptInitialNavigationAppearance() {
+        if awaitingMove { didMove(toParent: parent) }
+        forwardIsAppearing(false)
+        movingOut = true
+        forwardWillDisappear(false)
+        viewDidDisappear(false)
+        movingOut = false
+        for child in appearanceChildren { child.forwardDidDisappear(false) }
+        didMove(toParent: parent)
+    }
     internal func navigationWillDisappear(from navigation: UINavigationController, removing: Bool) {
-        navigationDuringRemoval = removing ? navigation : nil
+        navigationDuringRemoval = removing && navigation.topViewController != nil ? navigation : nil
         movingOut = removing
         forwardWillDisappear(false)
         movingOut = false
@@ -472,7 +484,8 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         for child in appearanceChildren { child.forwardDidDisappear(false) }
         if removing { didMove(toParent: nil) }
     }
-    internal func navigationWillAppear() {
+    internal func navigationWillAppear(moving: Bool) {
+        if !moving { awaitingMove = false }
         pendingAttachmentAppearance = (awaitingMove, false, true)
         forwardWillAppear(false)
     }
@@ -530,6 +543,15 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             }
             if child.pendingAttachmentAppearance?.forwarded != true || !child.appearanceStarting {
                 child.forwardWillAppear(animated, whileCurrent: whileCurrent)
+            }
+        }
+        if let navigation = self as? UINavigationController {
+            while whileCurrent() {
+                navigation.prepareTopView()
+                guard let top = navigation.topViewController,
+                      forwardingAppearanceChildren.contains(where: { $0 === top }),
+                      !top.appearanceStarting else { break }
+                top.forwardWillAppear(animated, whileCurrent: whileCurrent)
             }
         }
     }

@@ -15,6 +15,7 @@ open class UINavigationBar: UIView {
     private let foreground = UIView(frame: .zero)
     private let backButton = NavigationBackButton(frame: .zero)
     private var labels: [UILabel] = []
+    private var backTitleLabel: UILabel?
     public override init(frame: CGRect) {
         super.init(frame: frame)
         addSubview(content)
@@ -28,20 +29,43 @@ open class UINavigationBar: UIView {
     open override func layoutSubviews() {
         content.frame = bounds
         foreground.frame = CGRect(x: 0, y: 0, width: bounds.width, height: min(bounds.height, 54))
-        backButton.frame = CGRect(x: 16, y: 0, width: 44, height: 44)
         backButton.isHidden = !showsBackButton
+        backTitleLabel?.removeFromSuperview()
+        backTitleLabel = nil
+        let backWidth = layoutBackTitle()
+        backButton.frame = CGRect(x: 16, y: 0, width: backWidth, height: 44)
         for label in labels { label.removeFromSuperview() }
         labels.removeAll()
         guard let item = topItem else { return }
-        let title = item.title ?? ""
+        var title = item.title ?? ""
+        while let last = title.last, last.isWhitespace { title.removeLast() }
         if usesLargeTitle { addTitle(title.isEmpty ? " " : title, size: 34, large: true) }
         if !title.isEmpty { addTitle(title, size: 17, large: false) }
+        content.insertSubview(backButton, belowSubview: foreground)
+    }
+    private func layoutBackTitle() -> CGFloat {
+        guard showsBackButton, let item = backItem,
+              item.backButtonDisplayMode == .default,
+              let title = item.backButtonTitle, !title.isEmpty else { return 44 }
+        let font = UIFont.systemFont(ofSize: 17)
+        let measured = (title as NSString).size(withAttributes: [.font: font])
+        // The explicit title occupies space beside the indicator. N35 records
+        // the combined hit frame, while the label's leading offset is N30.
+        let width = max(0, min(bounds.width - 92, ceil(measured.width * 3) / 3))
+        let label = UILabel(navigationFrame: CGRect(x: 103 / 3, y: 12, width: width, height: 61 / 3))
+        label.backgroundColor = .clear
+        label.text = title
+        label.font = font
+        label.isUserInteractionEnabled = false
+        backButton.addSubview(label)
+        backTitleLabel = label
+        return width + 44 + 16
     }
     private var showsBackButton: Bool { backItem != nil && topItem?.hidesBackButton == false }
     private func addTitle(_ title: String, size: CGFloat, large: Bool) {
         let font = UIFont.systemFont(ofSize: size, weight: large ? .bold : .semibold)
         let measured = (title as NSString).size(withAttributes: [.font: font])
-        let left: CGFloat = large || !showsBackButton ? 16 : 72
+        let left: CGFloat = large || !showsBackButton ? 16 : backButton.frame.maxX + 12
         let width = max(0, min(bounds.width - left - 16, ceil(measured.width * 3) / 3))
         let height: CGFloat = large ? 122 / 3 : 62 / 3
         let x = large ? left : max(left, min(bounds.width - 16 - width, ((bounds.width - width) * 1.5).rounded() / 3))
@@ -84,6 +108,7 @@ open class UINavigationBar: UIView {
         setNeedsLayout()
         owner?.layoutNavigation()
         owner?.viewIfLoaded?.refreshSafeArea()
+        if owner?.viewIfLoaded?.window != nil { owner?.scheduleContainerLayout() }
     }
     open var topItem: UINavigationItem? { stack.last }
     open var backItem: UINavigationItem? { stack.dropLast().last }
@@ -148,9 +173,6 @@ private final class NavigationBarContent: UIView {}
 @MainActor
 private final class NavigationBackButton: UIView {
     weak var bar: UINavigationBar?
-    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
-        point.x >= bounds.minX && point.x <= bounds.maxX && point.y >= bounds.minY && point.y <= bounds.maxY
-    }
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard touches.contains(where: { bounds.contains($0.location(in: self)) }) else { return }
         bar?.owner?.popViewController(animated: true)

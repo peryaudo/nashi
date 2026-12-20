@@ -604,7 +604,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         } else {
             rootSafeArea = nil
         }
-        if let child = owningController, let navigation = child.parent as? UINavigationController, navigation.containsDisplayedController(child) {
+        if let child = owningController,
+           let navigation = (child.parent as? UINavigationController) ?? (superview?.enclosingController as? UINavigationController),
+           navigation.containsDisplayedController(child) {
             insets.top = max(insets.top, navigation.navigationContentInset)
         }
         if let extra = owningController?.additionalSafeAreaInsets {
