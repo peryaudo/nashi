@@ -1,0 +1,163 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# UserNotifications/FirstAppInventory
+
+Spec memo for the symbols of `UserNotifications` that the first app uses
+([first-app.md](../../first-app.md)). It is a baseline item (PROMPT.md §7.6): it records declarations and
+compile probes, and nothing under `Sources/`. `UserNotifications/FirstAppDeclarations` declares what is
+recorded here; `UserNotifications/Center` gives the notification center its behavior.
+
+## Sources
+
+Fetched 2026-12-19 from developer.apple.com (the JSON form of each reference page), more than one second
+apart. Every entry of `api-docs/UserNotifications.json` carries the URL of its own page; the pages below
+are the types, and the methods this memo cites.
+
+| Tag | Page |
+|---|---|
+| [center] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenter |
+| [current] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/current() |
+| [delegate] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/delegate |
+| [settings-call] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/getnotificationsettings(completionhandler:) |
+| [request-call] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/requestauthorization(options:completionhandler:) |
+| [delegate-type] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate |
+| [respond] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:didreceive:withcompletionhandler:) |
+| [present] | https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:willpresent:withcompletionhandler:) |
+| [settings] | https://developer.apple.com/documentation/usernotifications/unnotificationsettings |
+| [status-prop] | https://developer.apple.com/documentation/usernotifications/unnotificationsettings/authorizationstatus |
+| [status] | https://developer.apple.com/documentation/usernotifications/unauthorizationstatus |
+| [options] | https://developer.apple.com/documentation/usernotifications/unauthorizationoptions |
+| [presentation] | https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions |
+| [notification] | https://developer.apple.com/documentation/usernotifications/unnotification |
+| [response] | https://developer.apple.com/documentation/usernotifications/unnotificationresponse |
+| [request] | https://developer.apple.com/documentation/usernotifications/unnotificationrequest |
+| [content] | https://developer.apple.com/documentation/usernotifications/unnotificationcontent |
+| [userInfo] | https://developer.apple.com/documentation/usernotifications/unnotificationcontent/userinfo |
+
+## Scope and owners
+
+Sixty entries, each under the area that owns its type (ADR-0186). The compile probes are all in
+`UserNotifications/FirstAppInventory`, which owns no type.
+
+| Owner | Types |
+|---|---|
+| `UserNotifications/Center` | `UNUserNotificationCenter`, `UNUserNotificationCenterDelegate`, `UNNotificationSettings`, `UNAuthorizationStatus`, `UNAuthorizationOptions` |
+| `UserNotifications/Notification` | `UNNotification`, `UNNotificationRequest`, `UNNotificationContent`, `UNNotificationResponse`, `UNNotificationPresentationOptions` |
+
+`UserNotifications/Center` is queued. `UserNotifications/Notification` is a name given here for the types
+of a delivered notification, which the goal of `Center` leaves out; no item is queued for it.
+
+Besides the rows of the report, entries exist for what those rows cannot be declared or used without:
+
+- the two delegate methods the app implements, [respond] and [present];
+- `UNNotificationSettings.authorizationStatus` and `UNUserNotificationCenter.requestAuthorization(options:)`,
+  which the app reaches through protocols of its own;
+- the types `UNNotificationRequest` and `UNNotificationContent`, whose members the app reads in a chain;
+- of the enumeration and the two option sets, the documented conformances, `init(rawValue:)` and `rawValue`;
+- `getNotificationSettings(completionHandler:)`, which shares its page with `notificationSettings()`.
+
+Only `UNAuthorizationStatus` is transcribed whole. Every other type has `membersTranscribed` false, and
+the owner's item transcribes the rest before its area is listed for the target. Left out so far:
+
+- of the six classes' conformances, all: [center] and the others list those that come with `NSObject`,
+  and every class but the center also has `NSCoding`, `NSSecureCoding` and `NSCopying`, with
+  `init(coder:)`; `UNNotificationContent` has `NSMutableCopying` too;
+- the other members of the classes, and `userNotificationCenter(_:openSettingsFor:)` of the delegate;
+- the other static members of the option sets: `badge`, `carPlay`, `criticalAlert`,
+  `providesAppNotificationSettings`, `provisional` and the deprecated `announcement` and `timeSensitive` of
+  [options]; `badge` and the deprecated `alert` of [presentation];
+- the completion form of [request-call] and the `async` forms of [respond] and [present].
+
+## What the declarations say
+
+- The classes among the ten types (`UNUserNotificationCenter`, `UNNotificationSettings`, `UNNotification`,
+  `UNNotificationRequest`, `UNNotificationContent`, `UNNotificationResponse`) inherit directly from
+  `NSObject`. Their entries give `class <Name>` as the pages do; the superclass stands in the relations of
+  each page.
+- `UNUserNotificationCenterDelegate` refines `NSObjectProtocol`, and both methods recorded are optional
+  requirements [delegate-type] [respond] [present].
+- `delegate` is weak, optional and settable [delegate].
+- `notificationSettings()` and the `async` `requestAuthorization(options:)` have no page of their own: the
+  addresses formed from their names answer 404. The page of the completion form prints each as its second
+  declaration, and the entry carries that page's URL [settings-call] [request-call]. The first does not
+  throw; the second throws and returns a `Bool`. `options` defaults to the empty set.
+- The handler of `getNotificationSettings(completionHandler:)` and the handlers given to the two delegate
+  methods are escaping and `@Sendable` [settings-call] [respond] [present].
+- `UNNotificationResponse.notification`, `UNNotification.request` and `UNNotificationRequest.content` are
+  read-only and marked `@NSCopying`; `userInfo` is a read-only `[AnyHashable : Any]` without that mark.
+- The raw type of `UNAuthorizationStatus` is `Int`, that of both option sets `UInt`, from the page of each
+  `init(rawValue:)`. `rawValue` has no page under these types; its entries name the requirement of
+  `RawRepresentable` (https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property)
+  with that type.
+
+Availability is in each entry as its page gives it. On iOS the types begin with 10.0; `provisional` with
+12.0; `ephemeral`, `banner` and `list` with 14.0. Where a page does not name a platform (tvOS for
+`UNNotificationResponse`, its member, `userInfo` and [respond]; macOS, tvOS and watchOS for `ephemeral`),
+the entry leaves it out. No entry is deprecated.
+
+## Documented behavior, for the areas that will test it
+
+- `current()` is the only way to get the center; an app does not create one [current].
+- The delegate is to be set before the app finishes launching [delegate] [delegate-type].
+- The status is `notDetermined` in an app that has never asked for authorization [status-prop].
+- The system prompts at the first request only; the person's answer is stored, and later requests do not
+  prompt [request-call]. The handlers of both calls may run on a background thread [settings-call]
+  [request-call].
+- [present] is called when a notification arrives while the app is in the foreground. Without the method
+  nothing is presented; without any delegate the notification's own options apply.
+- [respond] is called for the person's response to a notification. Both handlers must be called.
+- For a remote notification `userInfo` is the whole payload [userInfo].
+
+## Compile probes
+
+Each only type-checks its reference, in closures that are never called, and records `compiles`. None may
+call the center when the probe runs: `current()` and a request for authorization are behavior, and a
+request would raise the system's prompt. The typed form is what confirms an entry, so a probe annotates
+the parameter and the result, and does not let the compiler infer them.
+
+Ten entries name a probe already on `main` with its golden: the eight `compile_ownership_type_` probes and
+`compile_ownership_member_UNNotification_request` and `compile_ownership_member_UNNotificationResponse_notification`,
+which are typed. The other ten witnesses on `main` infer the result type or join two entries; they stay,
+named by no entry. Thirty-one probes are new:
+
+| Probe | Reference |
+|---|---|
+| `compile_UNUserNotificationCenter_current` | `() -> UNUserNotificationCenter` |
+| `compile_UNUserNotificationCenter_delegate` | read as `(any UNUserNotificationCenterDelegate)?`; assignment of a value of that type |
+| `compile_UNUserNotificationCenter_getNotificationSettings` | call with a handler typed `@Sendable (UNNotificationSettings) -> Void` |
+| `compile_UNUserNotificationCenter_notificationSettings` | `async` closure returning `UNNotificationSettings`, without `try` |
+| `compile_UNUserNotificationCenter_requestAuthorization_options` | `async throws` closures returning `Bool`: one with a `UNAuthorizationOptions`, one without the argument |
+| `compile_UNUserNotificationCenterDelegate_didReceive` | an `NSObject` subclass implementing the method as declared, and the optional method read from an `any UNUserNotificationCenterDelegate` |
+| `compile_UNUserNotificationCenterDelegate_willPresent` | the same for the other method |
+| `compile_UNNotificationSettings_authorizationStatus` | read as `UNAuthorizationStatus` |
+| `compile_conformances_UNAuthorizationStatus` | a generic constraint for each of the six conformances |
+| `compile_UNAuthorizationStatus_notDetermined`, `_denied`, `_authorized`, `_provisional`, `_ephemeral` | the case as a value and as a pattern of a `switch` |
+| `compile_UNAuthorizationStatus_init_rawValue` | `(Int) -> UNAuthorizationStatus?` |
+| `compile_UNAuthorizationStatus_rawValue` | `(UNAuthorizationStatus) -> Int` |
+| `compile_conformances_UNAuthorizationOptions` | a generic constraint for each of the eight conformances |
+| `compile_UNAuthorizationOptions_sound`, `_alert` | read as `UNAuthorizationOptions` |
+| `compile_UNAuthorizationOptions_init_rawValue` | `(UInt) -> UNAuthorizationOptions` |
+| `compile_UNAuthorizationOptions_rawValue` | `(UNAuthorizationOptions) -> UInt` |
+| `compile_conformances_UNNotificationPresentationOptions` | a generic constraint for each of the eight conformances |
+| `compile_UNNotificationPresentationOptions_banner`, `_list`, `_sound` | read as `UNNotificationPresentationOptions` |
+| `compile_UNNotificationPresentationOptions_init_rawValue` | `(UInt) -> UNNotificationPresentationOptions` |
+| `compile_UNNotificationPresentationOptions_rawValue` | `(UNNotificationPresentationOptions) -> UInt` |
+| `compile_type_UNNotificationRequest`, `compile_type_UNNotificationContent` | the metatype |
+| `compile_UNNotificationRequest_content` | read as `UNNotificationContent` |
+| `compile_UNNotificationContent_userInfo` | read as `[AnyHashable : Any]` |
+
+## Unspecified: confirm with a probe
+
+- U1. The pinned SDK accepts each entry as typed above. The golden of the probe the entry names settles
+  it: `compiles: true`, or a diagnostic that shows the entry to be wrong.
+- U2. `rawValue` of the three value types, for which no page gives a type, is `Int` or `UInt` as the
+  initializer takes. The three `_rawValue` probes settle it.
+
+## Not probed
+
+- Whether a class whose delegate methods take handlers without `@Sendable`, as the first app writes them,
+  meets the optional requirements, and with what diagnostics: a class with the app's two signatures, built
+  in Swift 5 and in Swift 6 language mode, would settle it.
+- The raw value of each case and option, and what `UNAuthorizationStatus(rawValue:)` gives for a value no
+  case has (the app's unit tests pass 10). The pages give no numbers; reading `rawValue` of every case and
+  option whole, and the initializer at -1, 0 to 5 and 10, would settle it.
+- All behavior listed above. The values of a freshly installed app belong to `UserNotifications/Center`.

@@ -1,4 +1,1091 @@
 {
   "module": "UserNotifications",
-  "symbols": []
+  "symbols": [
+    {
+      "name": "UNUserNotificationCenter",
+      "kind": "class",
+      "declaration": "class UNUserNotificationCenter",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenter",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNUserNotificationCenter",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNUserNotificationCenter.current()",
+      "kind": "method",
+      "declaration": "class func current() -> UNUserNotificationCenter",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/current()",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenter_current"
+    },
+    {
+      "name": "UNUserNotificationCenter.delegate",
+      "kind": "property",
+      "declaration": "weak var delegate: (any UNUserNotificationCenterDelegate)? { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/delegate",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenter_delegate"
+    },
+    {
+      "name": "UNUserNotificationCenter.getNotificationSettings(completionHandler:)",
+      "kind": "method",
+      "declaration": "func getNotificationSettings(completionHandler: @escaping @Sendable (UNNotificationSettings) -> Void)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/getnotificationsettings(completionhandler:)",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenter_getNotificationSettings"
+    },
+    {
+      "name": "UNUserNotificationCenter.notificationSettings()",
+      "kind": "method",
+      "declaration": "func notificationSettings() async -> UNNotificationSettings",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/getnotificationsettings(completionhandler:)",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenter_notificationSettings"
+    },
+    {
+      "name": "UNUserNotificationCenter.requestAuthorization(options:)",
+      "kind": "method",
+      "declaration": "func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenter/requestauthorization(options:completionhandler:)",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenter_requestAuthorization_options"
+    },
+    {
+      "name": "UNUserNotificationCenterDelegate",
+      "kind": "protocol",
+      "declaration": "protocol UNUserNotificationCenterDelegate : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNUserNotificationCenterDelegate",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNUserNotificationCenterDelegate.userNotificationCenter(_:didReceive:withCompletionHandler:)",
+      "kind": "method",
+      "declaration": "optional func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping @Sendable () -> Void)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:didreceive:withcompletionhandler:)",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenterDelegate_didReceive"
+    },
+    {
+      "name": "UNUserNotificationCenterDelegate.userNotificationCenter(_:willPresent:withCompletionHandler:)",
+      "kind": "method",
+      "declaration": "optional func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification, withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unusernotificationcenterdelegate/usernotificationcenter(_:willpresent:withcompletionhandler:)",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenterDelegate_willPresent"
+    },
+    {
+      "name": "UNNotificationSettings",
+      "kind": "class",
+      "declaration": "class UNNotificationSettings",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationsettings",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNNotificationSettings",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNNotificationSettings.authorizationStatus",
+      "kind": "property",
+      "declaration": "var authorizationStatus: UNAuthorizationStatus { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationsettings/authorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationSettings_authorizationStatus"
+    },
+    {
+      "name": "UNAuthorizationStatus",
+      "kind": "enum",
+      "declaration": "enum UNAuthorizationStatus",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNAuthorizationStatus",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UNAuthorizationStatus:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationStatus : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationStatus"
+    },
+    {
+      "name": "UNAuthorizationStatus:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationStatus : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationStatus"
+    },
+    {
+      "name": "UNAuthorizationStatus:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationStatus : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationStatus"
+    },
+    {
+      "name": "UNAuthorizationStatus:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationStatus : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationStatus"
+    },
+    {
+      "name": "UNAuthorizationStatus:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationStatus : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationStatus"
+    },
+    {
+      "name": "UNAuthorizationStatus:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationStatus : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationStatus"
+    },
+    {
+      "name": "UNAuthorizationStatus.notDetermined",
+      "kind": "case",
+      "declaration": "case notDetermined",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus/notdetermined",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_notDetermined"
+    },
+    {
+      "name": "UNAuthorizationStatus.denied",
+      "kind": "case",
+      "declaration": "case denied",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus/denied",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_denied"
+    },
+    {
+      "name": "UNAuthorizationStatus.authorized",
+      "kind": "case",
+      "declaration": "case authorized",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus/authorized",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_authorized"
+    },
+    {
+      "name": "UNAuthorizationStatus.provisional",
+      "kind": "case",
+      "declaration": "case provisional",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus/provisional",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_provisional"
+    },
+    {
+      "name": "UNAuthorizationStatus.ephemeral",
+      "kind": "case",
+      "declaration": "case ephemeral",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus/ephemeral",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_ephemeral"
+    },
+    {
+      "name": "UNAuthorizationStatus.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationstatus/init(rawvalue:)",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_init_rawValue"
+    },
+    {
+      "name": "UNAuthorizationStatus.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_rawValue"
+    },
+    {
+      "name": "UNAuthorizationOptions",
+      "kind": "struct",
+      "declaration": "struct UNAuthorizationOptions",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNAuthorizationOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNAuthorizationOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : OptionSet",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension UNAuthorizationOptions : SetAlgebra",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationOptions"
+    },
+    {
+      "name": "UNAuthorizationOptions.sound",
+      "kind": "property",
+      "declaration": "static var sound: UNAuthorizationOptions { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/sound",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationOptions_sound"
+    },
+    {
+      "name": "UNAuthorizationOptions.alert",
+      "kind": "property",
+      "declaration": "static var alert: UNAuthorizationOptions { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/alert",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationOptions_alert"
+    },
+    {
+      "name": "UNAuthorizationOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unauthorizationoptions/init(rawvalue:)",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationOptions_init_rawValue"
+    },
+    {
+      "name": "UNAuthorizationOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UserNotifications/Center",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationOptions_rawValue"
+    },
+    {
+      "name": "UNNotificationPresentationOptions",
+      "kind": "struct",
+      "declaration": "struct UNNotificationPresentationOptions",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNNotificationPresentationOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNNotificationPresentationOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : OptionSet",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension UNNotificationPresentationOptions : SetAlgebra",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_conformances_UNNotificationPresentationOptions"
+    },
+    {
+      "name": "UNNotificationPresentationOptions.banner",
+      "kind": "property",
+      "declaration": "static var banner: UNNotificationPresentationOptions { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions/banner",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationPresentationOptions_banner"
+    },
+    {
+      "name": "UNNotificationPresentationOptions.list",
+      "kind": "property",
+      "declaration": "static var list: UNNotificationPresentationOptions { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions/list",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationPresentationOptions_list"
+    },
+    {
+      "name": "UNNotificationPresentationOptions.sound",
+      "kind": "property",
+      "declaration": "static var sound: UNNotificationPresentationOptions { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions/sound",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationPresentationOptions_sound"
+    },
+    {
+      "name": "UNNotificationPresentationOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationpresentationoptions/init(rawvalue:)",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationPresentationOptions_init_rawValue"
+    },
+    {
+      "name": "UNNotificationPresentationOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationPresentationOptions_rawValue"
+    },
+    {
+      "name": "UNNotification",
+      "kind": "class",
+      "declaration": "class UNNotification",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotification",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNNotification",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNNotification.request",
+      "kind": "property",
+      "declaration": "@NSCopying var request: UNNotificationRequest { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotification/request",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_member_UNNotification_request"
+    },
+    {
+      "name": "UNNotificationResponse",
+      "kind": "class",
+      "declaration": "class UNNotificationResponse",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationresponse",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNNotificationResponse",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNNotificationResponse.notification",
+      "kind": "property",
+      "declaration": "@NSCopying var notification: UNNotification { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationresponse/notification",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_ownership_member_UNNotificationResponse_notification"
+    },
+    {
+      "name": "UNNotificationRequest",
+      "kind": "class",
+      "declaration": "class UNNotificationRequest",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationrequest",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_type_UNNotificationRequest",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNNotificationRequest.content",
+      "kind": "property",
+      "declaration": "@NSCopying var content: UNNotificationContent { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationrequest/content",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationRequest_content"
+    },
+    {
+      "name": "UNNotificationContent",
+      "kind": "class",
+      "declaration": "class UNNotificationContent",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationcontent",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_type_UNNotificationContent",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UNNotificationContent.userInfo",
+      "kind": "property",
+      "declaration": "var userInfo: [AnyHashable : Any] { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/usernotifications/unnotificationcontent/userinfo",
+      "area": "UserNotifications/Notification",
+      "compileProbe": "UserNotifications/FirstAppInventory/compile_UNNotificationContent_userInfo"
+    }
+  ]
 }
