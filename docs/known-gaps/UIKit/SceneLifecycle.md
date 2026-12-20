@@ -36,8 +36,10 @@ These have `membersTranscribed` false in `api-docs/UIKit.json`; the area of the 
 
 ## Not verified against the oracle: the order of the callbacks
 
-A probe runs in a host without scenes that has already launched, so none sees UIKit ask for a configuration, make a scene
-delegate or call it. These have no oracle record and must not be reported as matching:
+The callback-order probe requirement in the item goal remains unresolved. The probe host runs in a sceneless app
+that has already launched, so its probes cannot observe UIKit asking for a configuration, making a scene delegate
+or calling it. `UIKitSceneLifecycleTests.testSceneLaunchAndInterruption` exercises the documented order on the target.
+The following observations still require an independent oracle record:
 
 - The order from the application delegate's `init()` to `sceneDidBecomeActive(_:)`, with the notifications and the root
   controller's callbacks among them, and the states of the application and the scene at each entry. The memo gives the
@@ -48,4 +50,4 @@ delegate or call it. These have no oracle record and must not be reported as mat
   own: only a request of the host process or a unit test can cause it.
 
 They wait for an app of Nashi's own whose launch the oracle logs (`harness/oracle-app-launch-log` in the backlog).
-`UIKit/AppLaunchStandalone`, the item behind it, has the sceneless launch only, so the scene-based log needs a line of its own.
+`UIKit/AppLaunchStandalone`, the item behind it, has the sceneless launch only, so the scene-based launch and interruption log needs a backlog item of its own, or the planner must revise this item’s goal.
