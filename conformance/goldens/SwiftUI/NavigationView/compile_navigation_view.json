@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationView/compile_navigation_view",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "676ec25d3c72220ee86d4d4e327ac5cd7cc838da944969f7a062f9aa952a73fb"
+}
