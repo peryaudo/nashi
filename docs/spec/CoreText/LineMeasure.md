@@ -261,6 +261,21 @@ Left open by the first goldens, all with BIZ UDGothic
 - U44. A height for the suggested size near the thresholds: "aaa bbb ccc" at 30 wide, size 20, heights 20.4, 20.5, 21, 40.4, 40.5, 41,
   60.4, 60.5 and 61. The fit range grows at the unrounded extent (20.40234375 and so on) or at the rounded one. The same for a frame.
 
+## Additional probes awaiting oracle answers
+
+The existing declaration compile probes cover the area API. The new behavior probes use only the pinned
+BIZ UDGothic files and check the returned PostScript name before measuring.
+
+- U40: `frame_fractional_baselines` and `suggest_fractional_baselines` record the origins and suggested sizes at all three fractional sizes.
+- U41: `break_special_spaces` records the line ranges and widths at the narrower constraint.
+- U42: `break_comma_context` records the ranges with an earlier space available.
+- U43: `break_bundled_paragraph` measures a paragraph in each bundled face at the four widths.
+- U44: `suggest_height_thresholds` and `frame_height_thresholds` record fit ranges and actual frame lines near the candidate thresholds.
+- `line_bold_fractional` measures single-style bold Latin lines, including pairs and trailing spaces, at fractional and integral sizes.
+
+The additional holdout coverage in this area samples paragraph wrapping in both faces and suggested height at fractional sizes,
+using different strings and dimensions from the public probes.
+
 ## Not probed
 
 - Out-of-bounds string ranges, line indexes beyond the count and attribute values of another type than
