@@ -801,21 +801,27 @@ previous store. For deleted targets without inverses, a referenced identifier
 can be materialized as an attached invalidated model, whose attribute read
 terminates the process.
 
-Not probed: replacing an optional one-to-one partner whose inverse is
-required, with both partners saved, including whether reassignment to another
-owner before save repairs the invalid relationship. Record held references,
-change flags, save error and stored identities.
+The one-to-one probes extend U9 to saved owners with optional partners
+and an explicit required inverse on the partner.
 
-`relationship_required_one_to_one_replace` tests the remaining one-to-one
-case with an optional Owner.partner and an explicit required Partner.owner
-inverse. Two saved owners initially have different saved partners. Assigning
-the second partner to the first owner displaces the first partner. The case
-records both held directions by value and identity, change flags and changed
-array membership before and after assignment and save, and any save error
-(type, domain, code and comparison with modelValidationFailure). A fresh
-context reads both sets of stored rows and their relationship identifiers.
-`relationship_required_one_to_one_reassign_inverse` and
-`relationship_required_one_to_one_reassign_optional` repeat the replacement
-but reassign the displaced partner to the second owner before the save,
-from the required and optional ends respectively. All three await oracle
-observations.
+- `relationship_required_one_to_one_replace`: moving a second owner's
+  partner to the first owner clears the second owner's optional reference.
+  The displaced partner retains its required reference to the first owner.
+  All four models are changed. Save throws modelValidationFailure and
+  preserves the pending values and flags; a fresh context reads the original
+  two pairs and their original identifiers.
+- `relationship_required_one_to_one_reassign_inverse`: assigning the
+  displaced partner's required reference to the second owner before save
+  temporarily clears the first owner's optional reference while the incoming
+  partner still references it. The second owner and displaced partner are
+  paired, and all four models remain changed. Save succeeds, restores the
+  first owner's optional reference to its incoming partner, clears change
+  flags, and persists the two swapped pairs with their original identifiers.
+
+The implementation defers restoration of the optional slot cleared by the
+required partner reassignment until save, and validates the projected graph
+with that restoration before modifying stored values.
+
+`relationship_required_one_to_one_reassign_optional` records the alternate
+reassignment via the optional relationship. The oracle quarantined the
+probe because three runs disagreed, so its results do not establish behavior.

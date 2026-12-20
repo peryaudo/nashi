@@ -57,4 +57,6 @@ None of the types named here as missing has an `api-docs` entry yet, unless its 
 Autosave scheduling, unknown-identifier materialization, and relationship count
 constraints remain outside the implemented runtime behavior.
 
-All public Store probes passed on the target after implementation.
+All judged public Store probes passed on the target after implementation.
+`relationship_required_one_to_one_reassign_optional` is quarantined because
+three oracle runs disagreed. It awaits repair and a stable oracle result.

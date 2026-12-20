@@ -46,6 +46,7 @@ public class ModelContext: Equatable {
         model.memory.dirty = false
         model.memory.inserted = false
         model.memory.changedKeys.removeAll()
+        model.memory.deferredInverseRepairs.removeAll()
         model.memory.deleted = false
     }
 
@@ -213,7 +214,26 @@ public class ModelContext: Equatable {
         }
     }
 
-    private func validateRequiredRelationships(_ deleted: [any PersistentModel]) throws {
+    private struct InverseRepair {
+        let owner: any PersistentModel
+        let key: AnyKeyPath
+        let partner: any PersistentModel
+    }
+
+    private func pendingInverseRepairs() -> [InverseRepair] {
+        registered.flatMap { owner -> [InverseRepair] in
+            guard !owner.memory.deleted else { return [] }
+            return owner.memory.deferredInverseRepairs.compactMap { key, partner in
+                guard !partner.memory.deleted, partner.memory.context === self,
+                      let inverse = inverseProperty(for: key, owner: Swift.type(of: owner), target: Swift.type(of: partner)),
+                      let value = partner.memory.values[inverse.keypath],
+                      referencedModels(value).contains(where: { $0 === owner }) else { return nil }
+                return InverseRepair(owner: owner, key: key, partner: partner)
+            }
+        }
+    }
+
+    private func validateRequiredRelationships(_ deleted: [any PersistentModel], repairs: [InverseRepair]) throws {
         let removed = Set(deleted.filter {
             !$0.memory.inserted || $0.persistentModelID.storeIdentifier == nil
         }.map { $0.persistentModelID.token })
@@ -231,6 +251,12 @@ public class ModelContext: Equatable {
             }
         }
         for token in removed { projected.removeValue(forKey: token) }
+        for repair in repairs {
+            let token = repair.owner.persistentModelID.token
+            if let record = projected[token] {
+                projected[token] = record.replacingRelationship(repair.key, with: [repair.partner.persistentModelID.token])
+            }
+        }
         for record in projected.values {
             for (key, tokens) in record.relationshipTokens where Swift.type(of: key).valueType is any PersistentModel.Type {
                 guard let targetType = destination(Swift.type(of: key).valueType),
@@ -309,6 +335,7 @@ public class ModelContext: Equatable {
             state.inserted = false
             state.dirty = false
             state.changedKeys.removeAll()
+            state.deferredInverseRepairs.removeAll()
         }
     }
 
@@ -340,6 +367,7 @@ public class ModelContext: Equatable {
         model.memory.inserted = false
         model.memory.dirty = false
         model.memory.changedKeys.removeAll()
+        model.memory.deferredInverseRepairs.removeAll()
     }
 
     private func mergeConflicts(for model: any PersistentModel, among eligible: Set<PersistentIdentifier>) {
@@ -390,7 +418,13 @@ public class ModelContext: Equatable {
                 validateConfiguration(for: model)
             }
             let deletions = deletedModelsArray
-            try validateRequiredRelationships(deletions)
+            let repairs = pendingInverseRepairs()
+            try validateRequiredRelationships(deletions, repairs: repairs)
+            for repair in repairs {
+                if let reference = Swift.type(of: repair.key).valueType as? any ModelReference.Type {
+                    repair.owner.memory.write(repair.key, reference.make([repair.partner]), owner: repair.owner)
+                }
+            }
             applyDeletions(deletions)
 
             let changes = modelsToUpdate
@@ -425,6 +459,7 @@ public class ModelContext: Equatable {
                 state.inserted = false
                 state.dirty = false
                 state.changedKeys.removeAll()
+                state.deferredInverseRepairs.removeAll()
             }
         }
     }
@@ -529,6 +564,7 @@ public class ModelContext: Equatable {
                     model.memory.dirty = false
                     model.memory.inserted = false
                     model.memory.changedKeys.removeAll()
+                    model.memory.deferredInverseRepairs.removeAll()
                     model.memory.deleted = false
                 } else { detach(model) }
             }
@@ -671,6 +707,12 @@ internal struct MemoryRecord {
 
     func replacingIdentifier(_ identifier: PersistentIdentifier) -> MemoryRecord {
         MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: relationshipTokens)
+    }
+
+    func replacingRelationship(_ key: AnyKeyPath, with tokens: [UUID]) -> MemoryRecord {
+        var relationships = relationshipTokens
+        relationships[key] = tokens
+        return MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: relationships)
     }
 
     func retainingRelationships(from saved: MemoryRecord, except changedKeys: Set<AnyKeyPath>) -> MemoryRecord {

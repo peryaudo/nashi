@@ -393,6 +393,7 @@ internal class MemoryState {
     var dirty = false
     var inserted = false
     var changedKeys = Set<AnyKeyPath>()
+    var deferredInverseRepairs: [AnyKeyPath: any PersistentModel] = [:]
     var deleted = false
     var invalidated = false
     private var initializedRelationships = false
@@ -452,6 +453,7 @@ internal class MemoryState {
         } else {
             value = incoming
         }
+        deferredInverseRepairs.removeValue(forKey: key)
         let previous = values.updateValue(value, forKey: key)
         let pending = pendingInitialReferences[key] ?? []
         if context != nil {
@@ -469,7 +471,8 @@ internal class MemoryState {
         let remaining = pending.intersection(distinct.map(ObjectIdentifier.init))
         pendingInitialReferences[key] = remaining.isEmpty ? nil : remaining
         for target in old where !distinct.contains(where: { $0 === target }) && !pending.contains(ObjectIdentifier(target)) {
-            updateInverse(target, owner: owner, key: key, adding: false, markDirty: markDirty)
+            updateInverse(target, owner: owner, key: key, adding: false, markDirty: markDirty,
+                          reassigning: Swift.type(of: key).valueType is any PersistentModel.Type && !distinct.isEmpty)
         }
         for target in distinct where !old.contains(where: { $0 === target }) {
             updateInverse(target, owner: owner, key: key, adding: true, markDirty: markDirty)
@@ -483,7 +486,7 @@ internal class MemoryState {
     }
 
     private func updateInverse(_ target: any PersistentModel, owner: any PersistentModel, key: AnyKeyPath,
-                               adding: Bool, markDirty: Bool = true) {
+                               adding: Bool, markDirty: Bool = true, reassigning: Bool = false) {
         guard let inverse = inverseProperty(for: key, owner: type(of: owner), target: type(of: target)) else { return }
         let state = target.memory
         let existing = state.values[inverse.keypath].map(referencedModels) ?? []
@@ -492,7 +495,18 @@ internal class MemoryState {
             if existing.contains(where: { $0 === owner }) { return }
             if (type(of: inverse.keypath).valueType as? any ModelReference.Type)?.multiple != true { next = [] }
             next.append(owner)
-        } else if next.count == existing.count { return }
+        } else if next.count == existing.count {
+            // Reassigning a displaced required partner clears its former owner's
+            // optional to-one slot. The current partner's required link survives
+            // and restores that slot on save (Store memo U9).
+            if reassigning, let partner = existing.first,
+               let reference = Swift.type(of: inverse.keypath).valueType as? any ModelReference.Type,
+               !reference.multiple, state.context != nil, state.context === context {
+                state.write(inverse.keypath, reference.make([]), owner: target, markDirty: markDirty)
+                state.deferredInverseRepairs[inverse.keypath] = partner
+            }
+            return
+        }
         if let reference = type(of: inverse.keypath).valueType as? any ModelReference.Type {
             state.write(inverse.keypath, reference.make(next), owner: target, markDirty: markDirty)
         } else if let first = next.first {
