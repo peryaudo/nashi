@@ -552,3 +552,50 @@ The following review variants remain unprobed:
   to-many relationship change to the same parent from different contexts, in
   both save orders. They record the held and stored parent state, children and
   stored inverse references.
+
+### Ended the process
+
+`configuration_missing_model_save` called `ModelContext.save()` with autosave
+disabled and one pending insertion of a model present in the container's
+schema but absent from the only configuration's schema. The oracle terminated
+the process, reporting that it could not identify a store capable of holding
+that model. Saving an inserted model requires a configuration whose schema
+includes its type. The crash case was discarded. The existing setup and
+insert-only cases have goldens establishing that the container is created and
+insertion attaches the instance and marks the context changed. The new
+`configuration_matching_model_save` adds a configuration covering the inserted
+model and observes saving at this neighboring input.
+
+The oracle quarantined `identifier_coding_saved` because its three observations
+differed. It was discarded. Two replacement cases independently observe selected
+structural properties of saved identifier coding and the identity and ordering
+after a round trip, avoiding a record of the complete encoded shape or context
+registration. They await the oracle.
+
+The remaining review cases have oracle goldens:
+
+- `identifier_temporary_order` records a strict, repeatable comparison between
+  distinct temporary identifiers, and the temporary identifier precedes its
+  saved successor. `identifier_order_twelve_saves` orders the rows by save
+  order, including rows ten through twelve. `identifier_coding_temporary`
+  and `identifier_coding_factory` round-trip equal identifiers. Both encode
+  an implementation object with entityName, isTemporary, primaryKey and
+  uriRepresentation fields. The factory case additionally records
+  storeIdentifier and typedPrimaryKey fields, and its integer and string
+  keys for 12 compare equal.
+- `entity_expression_defaults` records the function result 19, optional
+  integer 23, nil for the absent optional and both collection defaults,
+  including an empty array. `entity_relationship_original_names` records
+  the implicit originalName of the child relationship as its property name
+  and the explicit originalName of the parent relationship as oldChildren.
+- All three reversed uniqueness cases record the second original record as
+  survivor with its existing unique values and the incoming label.
+- `relationship_initializer_one_early` records the child's parent immediately
+  but the parent's array is empty until insertion. In
+  `relationship_initializer_many_mutation`, the appended child has an inverse
+  before insertion while the remaining initially supplied child gains its
+  inverse at insertion. The removed child stays detached.
+- In the two context relationship cases both children remain related after
+  either save order. When the relationship change saves last, the stored
+  name reverts to the stale original. When the attribute change saves last,
+  the updated name remains and the relationship change persists.
