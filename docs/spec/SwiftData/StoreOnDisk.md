@@ -1,0 +1,225 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftData/StoreOnDisk
+
+The store of SwiftData in a file: a `ModelContainer` whose `ModelConfiguration` is not in memory only and
+that has no migration plan. [SwiftData/Store](Store.md) specifies the schema, the context, fetching,
+uniqueness, relationships and rollback; this memo adds what depends on the file. No oracle observation of
+this area exists yet.
+
+## Sources
+
+Read 2026-12-20 from developer.apple.com (the JSON form of the reference pages, one page a second):
+
+| Tag | Page |
+|---|---|
+| [MC] | https://developer.apple.com/documentation/swiftdata/modelconfiguration |
+| [MCi] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/init(_:schema:isstoredinmemoryonly:allowssave:groupcontainer:cloudkitdatabase:) |
+| [MCu] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/init(_:schema:url:allowssave:cloudkitdatabase:) |
+| [MCb] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/init(isstoredinmemoryonly:) |
+| [url] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/url |
+| [mem] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/isstoredinmemoryonly |
+| [ro] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/allowssave |
+| [G] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/groupcontainer-swift.struct (and its members `automatic` and `none`) |
+| [CK] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/cloudkitdatabase-swift.struct/automatic |
+| [C] | https://developer.apple.com/documentation/swiftdata/modelcontainer |
+| [Ci] | https://developer.apple.com/documentation/swiftdata/modelcontainer/init(for:migrationplan:configurations:)-1czix |
+| [Cs] | https://developer.apple.com/documentation/swiftdata/modelcontainer/init(for:configurations:)-93ifi (no text beyond the signature) |
+| [del] | https://developer.apple.com/documentation/swiftdata/modelcontainer/deletealldata() and https://developer.apple.com/documentation/swiftdata/modelcontainer/erase() (the latter has no text) |
+| [Pre] | https://developer.apple.com/documentation/swiftdata/preserving-your-apps-model-data-across-launches |
+| [Err] | https://developer.apple.com/documentation/swiftdata/swiftdataerror (the pages of `configurationFileNameContainsInvalidCharacters`, `configurationFileNameTooLong`, `duplicateConfiguration`, `loadIssueModelContainer`, `unknownSchema` and `backwardMigration` give names only) |
+| [DS] | https://developer.apple.com/documentation/swiftdata/defaultstore |
+| [AS] | https://developer.apple.com/documentation/foundation/url/applicationsupportdirectory |
+| [W2] | https://developer.apple.com/videos/play/wwdc2023/10196/ (Dive deeper into SwiftData; transcript and code) |
+
+## Scope and declarations
+
+In scope, for a configuration that is not in memory: the six-argument initializer,
+`init(isStoredInMemoryOnly:)`, `init(for:isStoredInMemoryOnly:)` and the initializer with a `url`;
+`ModelConfiguration.url` and `id`; every `ModelContainer` initializer with a nil migration plan; and
+everything `SwiftData/Store` implements, over such a container. One writer at a time, data of ordinary size.
+
+The area adds no public symbol. Everything it uses is declared already and has its entry, with a compile
+probe, under `SwiftData/Store` in `api-docs/SwiftData.json`, the area that owns `ModelConfiguration`,
+`ModelContainer`, `ModelContext` and `SwiftDataError` and transcribes them whole. The area therefore has no
+entries of its own. If an implementation or a probe comes to need a member that has no entry, the entry goes
+to the area that owns its type; for a type that is not transcribed whole this is `SwiftData/<Type>`, which
+the item does not add to `conformance/TARGET_AREAS.txt`.
+
+Out of scope, and trapping: see [the gaps file](../../known-gaps/SwiftData/StoreOnDisk.md).
+
+## Documented behavior
+
+- A configuration is on disk unless it is told otherwise: `isStoredInMemoryOnly` is false by default in
+  [MCi] and [MCb]. Storage in memory only is ephemeral [mem].
+- `url` is where the storage lies on disk [url]. The app either gives the file's URL or lets the
+  configuration make one from the app's entitlements, such as its group container [MCu] [W2]. No page gives
+  the directory, the file name or the extension of a URL made that way (S1).
+- Group container `automatic`, the default, roots the storage in the app's primary group container; `none`
+  keeps it out of any group container [G]. What `automatic` gives an app without that entitlement is not
+  said (S1).
+- CloudKit `automatic`, the default, syncs through the primary container of the entitlements [CK]. [C] makes
+  syncing depend on the entitlements including CloudKit.
+- `allowsSave` false makes the storage read-only [ro]; [W2] gives template data as a use.
+- The container carries out the reads of a fetch and the writes of a save on the storage, and keeps that
+  storage consistent [C]. Model data saved this way is there in later launches of the app [Pre].
+- With an empty array of configurations the container makes one from the entitlements and the default values
+  [Ci], hence one on disk. The default name, recorded for configurations in memory, is "default"
+  (golden of `SwiftData/Store/configuration_values`).
+- Several configurations each describe part of the schema; [W2] gives two of them a file each, and one
+  container covers both.
+- When the app's schema has changed since the file was written, the container migrates the data by itself as
+  far as it can, and takes a migration plan for the rest [C]. Which changes it can handle is not said there
+  (S13).
+- `deleteAllData()` removes the stored data at once and for good; `erase()` has no description [del].
+- The default store is built on Core Data [DS]. That says nothing about the format of the file, and this
+  memo specifies none.
+- On iOS the application support directory is inside the app's sandbox [AS]. It is a candidate for the place
+  of the file that S1 tests, not a documented answer.
+
+## Required of the target by the item
+
+These are Nashi's own requirements and not statements about Apple's software.
+
+- **D1. The format is Nashi's own.** Neither direction of exchange with Apple's software is claimed. The
+  implementer states the format, and any dependency it takes, in an ADR. The file identifies its format and
+  format version, and its schema.
+- **D2. Never from memory alone.** A configuration that is not in memory reads and writes its file. When the
+  directory or the file cannot be created, read or written, the operation throws or traps; it does not fall
+  back to memory.
+- **D3. A save is whole.** When `save()` returns, the file holds the new state. When it throws, the file holds
+  the state before the save and the changes stay pending. An interruption during a save leaves the old state
+  or the new one, and nothing between them.
+- **D4. Damage and other schemas are noticed.** A file that exists but is empty, truncated, altered, of an
+  unknown format version or written for another schema ends in a thrown error or a trap. "No file" is the only
+  state that means an empty store. Opening does not rewrite or remove a file it refuses.
+- **D5. What identifies a schema** is its contents: entities, properties with their types, optionality,
+  uniqueness and relationships. It must not depend on the order in which the types were passed or on
+  hashes that vary between processes.
+- **D6. Identity outlives the process.** The store's identifier and the models' permanent identifiers are kept
+  in the file, and the identifier of a deleted model is not given out again after reopening. S5 decides what
+  equality the target must show.
+- **D7. Two containers on one file** in one process must not overwrite each other's saved data when they write
+  in turn. S8 decides what each sees of the other's saves.
+- **D8. Every stored value kind** that `SwiftData/Store` accepts is read back equal, and -0.0, the infinities,
+  NaN, empty text and data, and nil are kept as such. A kind the file cannot hold traps or throws at the save.
+- **D9. The place** comes from the same lookup as Foundation's directories, so that the file lies in the data
+  container of `NASHI_DATA_CONTAINER` when it is set
+  ([SandboxDirectories](../Foundation/SandboxDirectories.md#notes-for-the-target)). The container creates the
+  directory of a URL that the configuration made, if it is missing. S11 decides this for a given URL.
+
+## Unspecified: confirm with a probe
+
+Rules for all of these:
+
+- A probe uses a store name of its own, unique to it, with file-private model types and autosave off.
+- It removes the files of that name before it starts, since a run that ended early may have left some, and at
+  its end, after it has let go of its containers. The files are those in the directory of
+  `configuration.url` whose name begins with the URL's last component. It removes nothing else, and never the
+  directory, unless the probe made it.
+- It does not open a store under the default name: S1 reads `url` of such a configuration without a container.
+- Paths are recorded relative to the home directory, or as booleans. Identifiers and store identifiers are
+  recorded only as results of comparisons.
+- Other files beside the store are part of Apple's format. Their names, number and sizes, and the size and
+  contents of the store file, are not recorded.
+- Errors are recorded as type and, for `SwiftDataError`, as the list of the constants that equal them (the
+  method of `SwiftData/Store/read_only_container_error`); for an `NSError`, as domain and code.
+- A case that may end the process is a probe by itself, beside a near one that does not.
+
+The questions:
+
+- **S1. The URL made by the configuration.** For the names nil, "", "stub", "two words", "dotted.name",
+  "name.store" and "naïve", not in memory, record `name`, `url.isFileURL`, `url.hasDirectoryPath`, the last
+  path component, and the parent directory relative to the home. Is the parent that of
+  `URL.applicationSupportDirectory`, `Documents` or another? Is an extension added always, only when the
+  name has none, or never? Does nil give the name "default" here also? Is the result the same with group
+  container `.none` and `.automatic`, with and without a schema, and from each of the three initializers? Is
+  `id == url`?
+- **S2. The URL given.** For a URL in the temporary directory with the extension "data" and for one without an
+  extension: is `url` the one given, unchanged? What is `name` when none is given: "default", or derived from
+  the URL? `isStoredInMemoryOnly`, `allowsSave`.
+- **S3. Equality.** Of two on-disk configurations: equal arguments; another name; the same name with two given
+  URLs; the same given URL with two names; the same name on disk and in memory. Do equality and hash
+  agree? This tells whether the URL takes part.
+- **S4. When the file exists.** `fileExists` at `url` after the configuration is made, after the container is
+  made, after an insert, and after the save. Does `container.configurations` hold the configuration with the
+  same `url`? `fetchCount` in the new container: zero.
+- **S5. Reading again.** Save three models, let go of the container and the context, make a new container of an
+  equal schema and configuration: values in a sorted fetch; a fetch with a predicate, with a limit and offset,
+  and `fetchCount`. `persistentModelID` equal to the one held from the first container; `storeIdentifier`
+  equal; `registeredModel(for:)` with the old identifier before and after the fetch. The identifier
+  encoded as JSON before and decoded after: does it equal the fetched one? A further insert and save, then
+  a third container: four models with four different identifiers.
+- **S6. What is not saved.** Over saved data: an insert, a property change and a delete, each left unsaved when
+  the container goes away, then the state in a new one. The same after `rollback()`, and after
+  `transaction(block:)` with a closure that throws. A saved change and a saved delete, as the contrast. A
+  save that fails validation, then a new container: is the state that of the last good save?
+- **S7. Relationships and uniqueness after reopening.** A parent with children and an inverse: membership as a
+  set, the inverse of each child, and object identity between the two ways to reach it. A child moved, removed
+  and nil; a deleted parent with the default rule; many-to-many; a relationship without an inverse. Then, in
+  the new container: append a child and save, and read in a third. With a unique attribute: insert a model
+  whose value is already in the file, save, and record the count, the surviving values and whether the
+  identifier is the stored one; change a property into a collision.
+- **S8. Two containers at once on one file,** one writer at a time. Both open; the first saves; does a new
+  fetch in the second find it? Does a model the second held show the new value before and after a fetch? Then
+  the second saves and the first fetches. Two containers in memory are separate
+  (golden of `SwiftData/Store/container_isolation`), so the
+  answer cannot be carried over.
+- **S9. Read-only.** `allowsSave` false with no file: an error (which?), or an empty store, and is a file
+  made? With a file saved before: does the container open, does a fetch read, what does `save()` after an
+  insert throw, is the insert still pending, and is the file's data unchanged for a writable container
+  afterwards? In memory the initializer throws `loadIssueModelContainer`
+  (golden of `SwiftData/Store/read_only_container_error`).
+- **S10. Several configurations.** Two names with a model type each: two files, and each type read back after
+  reopening with both. One on disk and one in memory: what of each is there afterwards? Two configurations of
+  one name, with different schemas: do they have one URL, and does the container accept them or throw, and is
+  the error `duplicateConfiguration`? In memory two of one name are accepted
+  (golden of `SwiftData/Store/container_duplicate_name`).
+- **S11. Places and names that may be refused.** A given URL whose parent directory is missing: made, or an
+  error? A URL that names a directory. A name with "/" in it, and one of 300 letters: what `url` is, and
+  whether making the container throws `configurationFileNameContainsInvalidCharacters`,
+  `configurationFileNameTooLong` or something else. A process may end at the configuration or at the
+  container; each input is a probe of its own.
+- **S12. A file that is not a store.** At the URL of the configuration the probe writes 4096 bytes of the
+  letter "x", or a file of no bytes, before the container is made: an error (which constant, or which domain
+  and code), or an empty store? Are the bytes of the first file still there afterwards? If the oracle opens
+  the file of no bytes as an empty store, D4 stands all the same, and the difference goes into the gaps file.
+- **S13. Another schema.** Save one model under a schema, then open the file with: (a) the same types in the
+  other order; (b) the same types and another schema version; (c) one more model type; (d) only an unrelated
+  type; (e) a type of the same entity name with one more optional property (two types of one name in two
+  enclosing enums; record first that `Schema.entityName(for:)` agrees for them). For each: opened or an
+  error, which, and the data found. By [C] some of these are migrated. (a) has to work on the target by D5.
+  For the rest the target may end in an error or a trap where the oracle migrates, and the gaps file then
+  names them.
+- **S14. After removal.** Containers let go, the files removed as by the rule above, a new container of the same
+  configuration: empty, and is the `storeIdentifier` after a save another than before?
+- **S15. Value kinds.** The kinds of `SwiftData/Store` U15, saved and read in a new container: the same answer
+  as from a second context of one container?
+- **S16. Model actor.** An actor made from an on-disk container saves; does a new container read it?
+
+Ended processes are recorded only as such, with the precondition and the probe pair that bounds it.
+
+## Order of work for the probes
+
+S1, S4, S5, S6 and S7 carry the first app and the item's goal. S8, S9, S10, S2, S3, S14, S15 and S16 follow.
+S12, S13 and S11 come last: they tell which error the oracle gives, and the target must not stay silent
+whatever they show. The set closes after the second review round of the item.
+
+## For unit tests on the target, not for probes
+
+- A later process reads what an earlier one saved, with identifiers and relationships, over one
+  `NASHI_DATA_CONTAINER`; another data container starts empty. No oracle probe shows this, since a probe runs
+  within one process: the gaps file names it as not verified against the oracle.
+- The form of the first app: `ModelConfiguration(nil, schema: schema, isStoredInMemoryOnly: false)`, then
+  `ModelContainer(for:configurations:)`; and an empty array of configurations, which uses the default name too.
+- D3 with a directory that cannot be written; D4 with the target's own file truncated, with a changed byte,
+  with another format version, and with another schema.
+
+## Not probed
+
+- All of S1 to S16: no golden exists yet. The inputs that would settle each are given above.
+- Opening a store under the default name on the oracle, and an empty array of configurations there. A probe that
+  makes such a container, records the configuration's name and last path component, and removes the files at
+  its end would settle both; the item gives every probe a name of its own instead.
+- The moment of autosave of `mainContext` on an on-disk store. An insert with autosave on, then a second
+  container's count after a fixed number of run loop turns, would show it; the timing may vary.
+- Two processes that hold one file at the same time, and the data after a process is killed during a save.
