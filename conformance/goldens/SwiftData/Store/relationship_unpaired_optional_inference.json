@@ -1,0 +1,353 @@
+{
+  "probe": "SwiftData/Store/relationship_unpaired_optional_inference",
+  "records": [
+    {
+      "key": "schema.Owner.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "schema.Owner.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "schema.Target.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "containerSchema.Owner.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "containerSchema.Owner.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "containerSchema.Target.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.initial.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.initial.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.initial.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.primaryAssigned.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "detached.primaryAssigned.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.primaryAssigned.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.primaryCleared.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.primaryCleared.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.primaryCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.secondaryAssigned.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.secondaryAssigned.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "detached.secondaryAssigned.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.secondaryCleared.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.secondaryCleared.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.secondaryCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.ownerAssigned.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.ownerAssigned.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.ownerAssigned.owner",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "detached.ownerCleared.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.ownerCleared.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.ownerCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.bothAssigned.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "detached.bothAssigned.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "detached.bothAssigned.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached.bothThenOwnerCleared.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "detached.bothThenOwnerCleared.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "detached.bothThenOwnerCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.initial.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.initial.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.initial.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.primaryAssigned.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attached.primaryAssigned.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.primaryAssigned.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.primaryCleared.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.primaryCleared.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.primaryCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.secondaryAssigned.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.secondaryAssigned.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attached.secondaryAssigned.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.secondaryCleared.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.secondaryCleared.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.secondaryCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.ownerAssigned.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.ownerAssigned.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.ownerAssigned.owner",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "attached.ownerCleared.primary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.ownerCleared.secondary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.ownerCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.bothAssigned.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attached.bothAssigned.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attached.bothAssigned.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "attached.bothThenOwnerCleared.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attached.bothThenOwnerCleared.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attached.bothThenOwnerCleared.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeSave.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "beforeSave.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "beforeSave.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterSave.primary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "afterSave.secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "afterSave.owner",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stored.primary",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "stored.secondary",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "stored.owner",
+      "kind": "value",
+      "value": [null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39768a54ce55939bfb219f9650b6d54f687fafbe11de40c9bff16587167c1723"
+}
