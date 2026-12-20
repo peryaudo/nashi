@@ -9,7 +9,8 @@ conformance/SMOKE.txt when a foundational path changed. The self-tests of a tool
 change touches the tools (TOOL_PATHS) and with FULL=1; the similarity work-budget test also
 runs when Sources/ or ThirdParty/ changes; the unit tests run when the change touches
 what the package's tests build or read (UNIT_PATHS) and with FULL=1. Fuzz self-checks run after
-the build for changes under fuzz/ or to tools/conform, and with FULL=1. Any number of
+the build for changes under fuzz/ or to tools/conform, and with FULL=1. The live app scenario
+runs in its own phase after the other checks, including API usage. Any number of
 runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
 utilization of each phase, and writes them to .build/check-phases.json, which harness/land reads.
 
@@ -126,7 +127,7 @@ def affected_modules(changed, with_probes):
 
 def tool_tests(changed, full):
     live = [APP_TREE_LIVE] if any(APP_TREE_PATHS.match(path) for path in changed) else []
-    if any(APP_SCENARIO_PATHS.match(path) for path in changed):
+    if full or any(APP_SCENARIO_PATHS.match(path) for path in changed):
         live.append(APP_SCENARIO_LIVE)
     if full or any(TOOL_PATHS.match(path) for path in changed):
         return TOOL_TESTS + live
@@ -218,10 +219,9 @@ def main():
     lint = LINT + tool_tests(changed, full) \
         + (TOOLCHAIN_TESTS if full or any(path.startswith("toolchain/") for path in changed) else [])
     after_build = [SUITES] if full or any(UNIT_PATHS.match(path) for path in changed) else []
-    if APP_SCENARIO_LIVE in lint:
-        # The live scenario also replays the oracle recording on the just-built target.
+    scenario_live = APP_SCENARIO_LIVE in lint
+    if scenario_live:
         lint.remove(APP_SCENARIO_LIVE)
-        after_build.append(APP_SCENARIO_LIVE)
     if full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed):
         after_build.append(API_USAGE)
     try:
@@ -243,7 +243,7 @@ def main():
     began = time.monotonic()
     # The scenario judge restores its target clone. The API usage judge accepts
     # either all pinned clones or none, so prepare all before either can run.
-    if APP_SCENARIO_LIVE in after_build and API_USAGE in after_build:
+    if scenario_live and API_USAGE in after_build:
         results += phase("app-clones", [CLONE_APPS], phases)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         linting = pool.submit(phase, "lint", lint, phases)
@@ -255,6 +255,10 @@ def main():
                 results += phase("probes", [probes], phases)
             results += unit.result()
         results += linting.result()
+    # The live scenario restores a clone and replays on the built target. Finish
+    # the other checks, including API usage, before it changes the app workspace.
+    if built[0][1] == 0 and scenario_live:
+        results += phase("app-scenario", [APP_SCENARIO_LIVE], phases)
     for directory in ("tools", "harness", ".claude/hooks", "harness/git-hooks"):
         for name in sorted(os.listdir(os.path.join(WT, directory))):
             path = os.path.join(directory, name)

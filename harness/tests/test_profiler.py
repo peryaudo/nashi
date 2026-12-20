@@ -557,7 +557,7 @@ class Sources(unittest.TestCase):
             "%s shell start [.worktrees/Foundation_Demo] harness/oracle-request --area %s" % (stamp(200), ITEM),
             "%s shell end 50s exit 0 [.worktrees/Foundation_Demo] harness/oracle-request --area %s" % (stamp(250), ITEM),
             "%s shell start [.] %s" % (stamp(300), land),
-            "%s land %s" % (stamp(700), json.dumps({"build_s": 100, "unit_s": 200, "lint_s": 50, "probes_s": 50})),
+            "%s land %s" % (stamp(700), json.dumps({"build_s": 100, "unit_s": 100, "lint_s": 50, "probes_s": 50, "app-scenario_s": 100})),
             "%s shell end 400s exit 0 [.] %s" % (stamp(700), land),
             "%s result {\"status\": \"landed\"}" % stamp(700),
         ])

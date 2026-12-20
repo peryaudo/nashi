@@ -341,6 +341,11 @@ The daemon sends the app directory's scenario,
 fixtures and source tree (excluding hidden files), the pinned environment,
 ProbeKit and its public class lists, and the scenario runner. The source must
 already exist at `apps/<name>/src` (use `tools/clone-apps <name>`).
+For generated test apps, `--fixture` adds the optional boolean `fixture` field
+to the job. When true, the request, daemon, and Mac runner use
+`.build/app-scenarios/<name>` in place of `apps/<name>`. The same manifest
+and source layout apply. This keeps generated inputs outside the pinned app
+inventory, including when an interrupted judge leaves its fixture behind.
 The checkout-daemon option uses the same shared lock as app-tree verification.
 
 The scenario at `apps/<name>/scenario.json` is an object with integer
@@ -455,8 +460,9 @@ No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live` to validate the
 launch snapshot (one step). After the Linux build succeeds, the same live judge
 also creates an own-source minimal UIKit app, records its launch through XCUITest,
-and gives the exact response to `tools/app-scenario --steps 0`. The temporary app and
-recording are removed when the judge ends. The ordinary test mode checks the fixture
+and gives the exact response to `tools/app-scenario --steps 0 --fixture`. The live
+scenario runs in its own phase after the other build-dependent checks. Its temporary
+app and recording are removed when the judge ends. The ordinary test mode checks the fixture
 and scenario format without a Mac. The text-input fixture is retained for UIKit/TextInput.
 
 The live judge retains its successful response at
@@ -482,7 +488,9 @@ inventory was generated.
 `tools/app-scenario <name> [--steps <n>]` consumes a successful version 1
 app-scenario response saved verbatim as `apps/<name>/recorded-trees.json`.
 For the first app, this is the committed response described above. The recording
-may cover a prefix of the manifest.
+may cover a prefix of the manifest. With `--fixture`, the replay instead uses
+`.build/app-scenarios/<name>/recorded-trees.json` and the source and fixtures in
+that directory.
 Replay validates the manifest and pinned environment digests and requires the
 selected step IDs in order. The replay count excludes launch, so `--steps 0`
 requires a recording of launch (oracle `--steps 1`), and omitting the option

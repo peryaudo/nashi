@@ -1103,7 +1103,10 @@ def job_app_scenario(job):
         limit = job.get("steps")
         if "steps" in job and (type(limit) is not int or not 1 <= limit <= 30):
             raise Refused(EXIT_UNUSABLE, "invalid app-scenario step count")
-        relative = "apps/" + name
+        fixture = job.get("fixture", False)
+        if type(fixture) is not bool:
+            raise Refused(EXIT_UNUSABLE, "invalid app-scenario fixture flag")
+        relative = (".build/app-scenarios/" if fixture else "apps/") + name
         scenario_path = relative + "/scenario.json"
         synced = APP_TREE_SYNCED + ("oracle/OracleHost/app_scenario.py",
                                      "oracle/OracleHost/Sources/AppScenario",
@@ -1120,6 +1123,7 @@ def job_app_scenario(job):
                 raise Refused(EXIT_UNUSABLE, "step count exceeds scenario length")
             selected = manifest["steps"][:limit]
             step_option = "" if limit is None else " --steps %d" % limit
+            fixture_option = " --fixture" if fixture else ""
             status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
             reached()
             if status == BUSY_STATUS:
@@ -1132,7 +1136,7 @@ def job_app_scenario(job):
                 raise Refused(EXIT_FAILED, "sending the scenario inputs failed: %s" % err)
             status, out, err = remote_raw(
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
-                "--root tree --work work/app-scenario --app " + name + step_option, timeout=1800, timeout_fails=True)
+                "--root tree --work work/app-scenario --app " + name + step_option + fixture_option, timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-scenario report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
                     or type(report.get("exit")) is not int or report["exit"] != status or status not in (0, 2, 3, 4)

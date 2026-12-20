@@ -326,8 +326,8 @@ def failure_diagnostics(exchange, crashes, target, message):
             + diagnostic(lambda: failed_wait_snapshot(exchange)) + message)
 
 
-def execute(root, work, app_name, pin, limit=None):
-    directory = root / "apps" / app_name
+def execute(root, work, app_name, pin, limit=None, *, fixture=False):
+    directory = root / (".build/app-scenarios" if fixture else "apps") / app_name
     doc, data = manifest(directory)
     if limit is not None and (type(limit) is not int or not 1 <= limit <= len(doc["steps"])):
         raise ValueError("invalid scenario step count")
@@ -394,6 +394,7 @@ def main(argv):
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path)
     parser.add_argument("--app", required=True)
+    parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--steps", type=int, choices=range(1, 31))
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
@@ -405,7 +406,7 @@ def main(argv):
         differences = run.environment_differences(str(root), pin)
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
-        steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps)
+        steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:

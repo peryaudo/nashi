@@ -3,7 +3,7 @@
 
 `harness/land <id>` writes one JSON object on one line. It contains the
 `item` ID, `status`, `commit` (short hash on success, otherwise null) and
-`phases` (timings when available). Only `merged` exits 0. A reported
+`phases` (timings when available, including `app-scenario_s` when the live scenario runs). Only `merged` exits 0. A reported
 failure exits 1. A command failure without a result stops the flow.
 
 For `dirty`, `paths` is a nonempty array of distinct worktree-relative

@@ -285,7 +285,7 @@ class Agent:
             if "harness/land" in command:
                 p = self.phases or {}
                 build = float(p.get("build_s") or 0)
-                rest = sum(float(p.get(k) or 0) for k in ("unit_s", "probes_s", "lint_s"))
+                rest = sum(float(p.get(k) or 0) for k in ("unit_s", "probes_s", "lint_s", "app-scenario_s"))
                 cut = self.first + (end - self.first) * (build / (build + rest) if build + rest else 0)
                 marks += [(self.first, cut, "build"), (cut, end, "test")]
             else:
@@ -404,7 +404,7 @@ class FlowLog(Agent):
                 began, command = self.running[end.group(2)].pop(0), end.group(2)
                 p = self.phases if "harness/land" in command and isinstance(self.phases, dict) else None
                 build = float(p.get("build_s") or 0) if p else 0
-                rest = sum(float(p.get(k) or 0) for k in ("unit_s", "probes_s", "lint_s")) if p else 0
+                rest = sum(float(p.get(k) or 0) for k in ("unit_s", "probes_s", "lint_s", "app-scenario_s")) if p else 0
                 if build + rest:
                     cut = began + (stamp - began) * build / (build + rest)
                     self.tools += [(began, cut, "build"), (cut, stamp, "test")]

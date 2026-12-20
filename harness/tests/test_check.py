@@ -92,27 +92,40 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(check_owner(judge), "implementer")
         validate({judge: []}, CHECK)
 
-    def test_scenario_and_api_usage_prepare_all_clones_before_parallel_checks(self):
+    def test_scenario_and_api_usage_run_in_separate_phases_after_cloning(self):
         main = CHECK["main"]
-        commands = []
-
-        def git(*args, **options):
-            return {"merge-base": "base\n", "diff": "apps/clean-architecture-swiftui/scenario.json\0",
-                    "ls-files": ""}[args[0]]
-
-        def phase(name, checks, timings):
-            commands.extend(checks)
-            return [(check, 0, "") for check in checks]
-
-        with tempfile.TemporaryDirectory() as root, \
-                patch.dict(main.__globals__, WT=root, git=git, phase=phase, flaky_entries=lambda: {}), \
-                patch("os.listdir", return_value=[]), patch.dict(os.environ, FULL=""), redirect_stdout(io.StringIO()):
-            self.assertEqual(main(), 0)
         clone = CHECK["CLONE_APPS"]
-        self.assertEqual(commands.count(clone), 1)
-        self.assertLess(commands.index(clone), commands.index(CHECK["API_USAGE"]))
-        self.assertLess(commands.index(clone), commands.index(CHECK["APP_SCENARIO_LIVE"]))
-        self.assertLess(commands.index(CHECK["BUILD"]), commands.index(CHECK["APP_SCENARIO_LIVE"]))
+        usage = CHECK["API_USAGE"]
+        scenario = CHECK["APP_SCENARIO_LIVE"]
+        for full in ("", "1"):
+            with self.subTest(full=full), tempfile.TemporaryDirectory() as root:
+                phases = []
+                finished = []
+
+                def git(*args, **options):
+                    changed = "docs/README.md" if full else "apps/clean-architecture-swiftui/scenario.json"
+                    return {"merge-base": "base\n", "diff": changed + "\0", "ls-files": "",
+                            "symbolic-ref": "item/harness_app-scenario-run"}[args[0]]
+
+                def phase(name, checks, timings):
+                    phases.append((name, list(checks)))
+                    if scenario in checks:
+                        self.assertIn(usage, finished)
+                        self.assertIn(CHECK["BUILD"], finished)
+                        self.assertIn(clone, finished)
+                    finished.extend(checks)
+                    return [(check, 0, "") for check in checks]
+
+                with patch.dict(main.__globals__, WT=root, git=git, phase=phase, flaky_entries=lambda: {},
+                                fuzz_checks=lambda *args: []), \
+                        patch("os.listdir", return_value=[]), patch.dict(os.environ, FULL=full), redirect_stdout(io.StringIO()):
+                    self.assertEqual(main(), 0)
+                self.assertEqual(finished.count(clone), 1)
+                self.assertEqual(finished.count(usage), 1)
+                self.assertEqual(finished.count(scenario), 1)
+                self.assertLess(finished.index(clone), finished.index(usage))
+                self.assertEqual([checks for _, checks in phases if scenario in checks], [[scenario]])
+                self.assertTrue(all(not ({usage, scenario} <= set(checks)) for _, checks in phases))
         self.assertEqual(check_owner(clone), "implementer")
         validate({clone: []}, CHECK)
 

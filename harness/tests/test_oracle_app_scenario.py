@@ -12,7 +12,7 @@ import sys
 import tempfile
 import tarfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
@@ -128,24 +128,28 @@ class ScenarioTests(unittest.TestCase):
             root = Path(tmp)
             (root / "apps").mkdir()
             diagnostic = root / "diagnostic.txt"
+            leftover = root / ".build/app-scenarios/minimal-scenario-interrupted"
+            leftover.mkdir(parents=True)
             recording = json.dumps({"ok": True, "steps": [
                 {"id": "launch", "tree": snapshot_node("UIWindow", [])}]}) + "\n"
             captured = subprocess.CompletedProcess([], 0, recording, "")
 
             def replay(argv, **kwargs):
                 self.assertEqual(argv[0], str(root / "tools/app-scenario"))
-                self.assertEqual(argv[2:], ["--steps", "0"])
-                app = root / "apps" / argv[1]
+                self.assertEqual(argv[2:], ["--steps", "0", "--fixture"])
+                app = root / ".build/app-scenarios" / argv[1]
+                self.assertEqual(list((root / "apps").iterdir()), [])
                 self.assertEqual((app / "recorded-trees.json").read_text(), recording)
                 return subprocess.CompletedProcess(argv, 1, "launch: FAIL\n", "")
 
             with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=captured) as request, \
                     patch.object(subprocess, "run", side_effect=replay) as compared, redirect_stdout(io.StringIO()):
                 self.assertEqual(compare_live_minimal(diagnostic), 1)
-                self.assertEqual(request.call_args.kwargs, {"steps": 1})
+                self.assertEqual(request.call_args.kwargs, {"steps": 1, "fixture": True})
                 compared.assert_called_once()
             self.assertEqual(diagnostic.read_text(), recording + "\nlaunch: FAIL\n")
             self.assertEqual(list((root / "apps").iterdir()), [])
+            self.assertEqual(list((root / ".build/app-scenarios").iterdir()), [leftover])
 
             for invalid in ([], [{"id": "tap", "tree": {}}]):
                 failed = subprocess.CompletedProcess([], 0, json.dumps({"ok": True, "steps": invalid}), "")
@@ -180,6 +184,52 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual(error.getvalue(), "app-scenario: nashi build failed (exit 37)\n")
             build.assert_called_once()
             self.assertEqual(build.call_args.args[0], [str(ROOT / "nashi"), "build", str(source)])
+
+    def test_fixture_replay_uses_ignored_directory(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        replay = Mock(return_value=0)
+        with patch.dict(runner["main"].__globals__, {"replay": replay}), \
+                patch.object(sys, "argv", ["app-scenario", "example", "--fixture", "--steps", "0"]):
+            self.assertEqual(runner["main"](), 0)
+        replay.assert_called_once_with(ROOT / ".build/app-scenarios/example", 0)
+
+    def test_fixture_request_and_daemon_use_ignored_directory(self):
+        request = load("fixture_request", ROOT / "harness/oracle-request")
+        daemon = load("fixture_daemon", ROOT / "harness/oracle-daemon")
+        args = request.arguments(["--kind", "app-scenario", "--app", "example", "--fixture", "--steps", "1"])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / ".build/app-scenarios/example"
+            directory.mkdir(parents=True)
+            minimal_scenario.create(directory, launch_only=True)
+            queue = root / "jobs"
+            queue.mkdir()
+            request.publish(queue, "test", str(root), args)
+            job = json.loads((queue / "test.json").read_text())
+            self.assertIs(job["fixture"], True)
+            scenario_path = ".build/app-scenarios/example/scenario.json"
+            digest = app_scenario.run.sha256((root / scenario_path).read_bytes())
+            report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
+                      "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [],
+                      "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
+
+            def snapshot(run, worktree, archive_path, synced):
+                self.assertEqual(synced[-3:], (".build/app-scenarios/example/src", scenario_path,
+                                               ".build/app-scenarios/example/fixtures"))
+                with tarfile.open(archive_path, "w") as archive:
+                    archive.add(root / scenario_path, arcname=scenario_path)
+                return {scenario_path: digest, "oracle/ORACLE_ENV.json": "env"}
+
+            with patch.object(daemon, "asking_worktree", return_value=str(root)), \
+                    patch.object(daemon, "snapshot", side_effect=snapshot), patch.object(daemon, "reached"), \
+                    patch.object(daemon, "remote_raw") as remote:
+                remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
+                self.assertEqual(daemon.job_app_scenario(job), report)
+                self.assertTrue(remote.call_args.args[0].endswith("--app example --steps 1 --fixture"))
+                remote.reset_mock()
+                for invalid in (None, 1, "true", []):
+                    self.assertEqual(daemon.job_app_scenario(dict(job, fixture=invalid))["exit"], 2)
+                remote.assert_not_called()
 
     def test_manifest_and_fixtures(self):
         doc, _ = app_scenario.manifest(ROOT / "apps/clean-architecture-swiftui")
@@ -562,26 +612,39 @@ class ScenarioTests(unittest.TestCase):
                 steps, digest, unmatched = app_scenario.execute(root, work, "example", pin)
                 self.assertEqual(steps, [{"id": "launch", "tree": {}}, {"id": "tap", "tree": {}}])
                 self.assertEqual(unmatched, [])
-            self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 3)
+                self.assertEqual(project_file.read_bytes(), original)
+                fixture = root / ".build/app-scenarios/example"
+                fixture.parent.mkdir(parents=True)
+                app.rename(fixture)
+                expected_count = 1
+                steps, digest, unmatched = app_scenario.execute(root, work, "example", pin, limit=1, fixture=True)
+                self.assertEqual(steps, [{"id": "launch", "tree": {}}])
+                self.assertEqual(digest, app_scenario.run.sha256((fixture / "scenario.json").read_bytes()))
+                self.assertEqual(unmatched, [])
+            self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 4)
             self.assertEqual(swiftc.call_args.args[0], pin)
-            self.assertEqual(project_file.read_bytes(), original)
+            self.assertEqual((fixture / "src/Example.xcodeproj/project.pbxproj").read_bytes(), original)
 
 
-def request_live(app, *, steps=None):
+def request_live(app, *, steps=None, fixture=False):
     args = [str(ROOT / "harness/oracle-request"), "--kind", "app-scenario", "--app", app,
             "--checkout-daemon", "--timeout", "21600"]
     if steps is not None:
         args += ["--steps", str(steps)]
+    if fixture:
+        args.append("--fixture")
     return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=21660)
 
 
 def compare_live_minimal(diagnostic):
     # The landing flow owns this invocation. The directory and recording are temporary,
     # and the recording is written only from the successful oracle response.
-    with tempfile.TemporaryDirectory(prefix="minimal-scenario-", dir=ROOT / "apps") as scratch:
+    fixtures = ROOT / ".build/app-scenarios"
+    fixtures.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="minimal-scenario-", dir=fixtures) as scratch:
         app = Path(scratch)
         minimal_scenario.create(app, launch_only=True)
-        captured = request_live(app.name, steps=1)
+        captured = request_live(app.name, steps=1, fixture=True)
         if captured.returncode:
             return failed_live(captured, diagnostic)
         try:
@@ -594,7 +657,7 @@ def compare_live_minimal(diagnostic):
             print(f"Oracle launch: {error}")
             return 1
         (app / "recorded-trees.json").write_text(captured.stdout, encoding="utf-8")
-        result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name, "--steps", "0"], cwd=ROOT,
+        result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name, "--steps", "0", "--fixture"], cwd=ROOT,
                                 capture_output=True, text=True, timeout=300)
         print(result.stdout, end="")
         if result.stderr:
