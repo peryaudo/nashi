@@ -97,7 +97,10 @@ def inputs(app, packages):
             raise coverage.Unusable(f"invalid package name {package!r}")
         if not packages.is_dir() or packages.is_symlink():
             raise coverage.Unusable(f"{packages} is not a real dependency directory")
-        checkout = packages / package
+        # clone-apps uses lowercase repository basenames for checkout directories.
+        checkout = packages / package.lower()
+        if not checkout.exists() and not checkout.is_symlink():
+            checkout = packages / package
         dependency = manifest(checkout)
         matches = [item for item in dependency["products"] if item["name"] == product]
         if len(matches) != 1:

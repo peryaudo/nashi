@@ -178,7 +178,9 @@ Writes `docs/first-app.md` atomically. The default app is
 of their direct package dependencies are selected from `swift package dump-package`.
 `swift package describe --type json` supplies the selected source files.
 The dependency checkout directory defaults to `apps/clean-architecture-swiftui/packages`,
-with one subdirectory per dependency name. Run against the desired pinned checkouts;
+with one subdirectory per dependency name, using the lowercase checkout names
+from `tools/clone-apps`. Explicitly supplied checkouts may also use the manifest's
+package spelling. Run against the desired pinned checkouts;
 the tool records their current Git revisions, and does not fetch or resolve packages.
 Test targets are outside this report. The executable `swift-decls` must already be built.
 

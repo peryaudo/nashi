@@ -422,12 +422,12 @@ let documentedChain = Value.shared.other.receiverMember()
         map_path = self.put("docs/first-app-compile-probes.json", json.dumps(compile_map))
         self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
         self.put("app/Tests/FixtureTests/Tests.swift", "import Kit\nlet x = Excluded()\n")
-        self.put("packages/Dependency/Package.swift", """// swift-tools-version: 6.1
+        self.put("packages/dependency/Package.swift", """// swift-tools-version: 6.1
 import PackageDescription
 let package = Package(name: "Dependency", products: [.library(name: "Dependency", targets: ["Dependency"])],
     targets: [.target(name: "Dependency")])
 """)
-        self.put("packages/Dependency/Sources/Dependency/Dependency.swift", "import Kit\nlet v: OtherValue\nextension Value { struct LocalNested {} }\n")
+        self.put("packages/dependency/Sources/Dependency/Dependency.swift", "import Kit\nlet v: OtherValue\nextension Value { struct LocalNested {} }\n")
         output = self.put("docs/first-app.md", "old report\n")
         command = [TOOL.with_name("first-app"), "--root", self.root,
                    "--app", self.root / "app", "--packages", self.root / "packages"]
@@ -550,7 +550,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertEqual(output.read_text(), report)
         ownership["groups"][0]["roots"].pop()
         self.put("docs/first-app-ownership.json", json.dumps(ownership))
-        self.put("packages/Dependency/Sources/Dependency/Dependency.swift", "let = {\n")
+        self.put("packages/dependency/Sources/Dependency/Dependency.swift", "let = {\n")
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn("untallied sources", result.stderr)
