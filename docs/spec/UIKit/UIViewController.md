@@ -107,7 +107,7 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   disappear, A first (`present_from_child`). Dismissal requested by K or by M, a child of B, clears the same presentation references
   and sends the same disappearance and appearance sequence as dismissal by their containers (`dismiss_from_presenter_child`,
   `dismiss_from_presented_child`).
-- P14. `dismiss` on A with the stack A, B, C: C and B `viewWillDisappear` > A `viewWillAppear`, `viewIsAppearing` > C `viewDidDisappear` > A
+- P14. `dismiss` on A with the stack A, B, C (`fullScreen` B, `overFullScreen` C): C and B `viewWillDisappear` > A `viewWillAppear`, `viewIsAppearing` > C `viewDidDisappear` > A
   `viewDidAppear` > B `viewDidDisappear` > completion, and all references are cleared (`dismiss_stack_a`). On B only C goes
   (`dismiss_stack_b`).
 - P15. A second controller presented on A is ignored: not loaded, not referenced, no completion (`present_second`). Presenting B again
@@ -409,7 +409,10 @@ The presenting controller A is the root of a visible key window of the screen's 
 - P13. Presenting from a child: A contains K, and K presents B with `fullScreen`. Which of A and K is B's
   `presentingViewController`, and what `presentedViewController` of both reads (D13, D14).
 - P14. A stack A, B, C: `dismiss` on A, and in another probe on B; the logs of all three, which of B and C hear
-  `viewWillDisappear(_:)`, the completion, and the state of the references after it (D19). With B `fullScreen` and C `overFullScreen`.
+  `viewWillDisappear(_:)`, the completion, and the state of the references after it (D19). With B `fullScreen` and C `overFullScreen`,
+  then with both B and C `fullScreen` (`dismiss_stack_fullscreen_a`, `dismiss_stack_fullscreen_b`). The second pair records whether
+  B, already offscreen before dismissal, receives disappearance callbacks on dismissal of the whole stack or appearance callbacks
+  when only C is dismissed. Record view attachment before and after to distinguish these cases.
 - P15. Presenting a second controller on A while B is presented: is it ignored, does its completion run, is its view loaded.
 - P16. `dismiss` on a controller that neither presents nor is presented: does the completion run, and does any callback come.
 - P17. Presenting from a controller whose view is in no window: the log, the references, the completion.
