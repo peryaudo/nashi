@@ -605,3 +605,23 @@ each path component independently.
 The effects of reinsertion after editing other properties, changes to an
 incoming replacement's unique key, unsaved relationship membership changes
 in predicates, and sorting by a related model's property remain unprobed.
+
+## Pending membership and sorting review
+
+- U7: `sort_related_pending` and `sort_optional_related_pending` sort by a
+  required or optional to-one relationship's integer property. After a saved
+  baseline they change only the two related values, reversing the sort keys,
+  and observe order, related values, object identity and pending flags with
+  includePendingChanges enabled and disabled.
+- U7b: `predicate_many_pending_membership` moves a matching child from one
+  saved parent's array to another without changing its score.
+  `predicate_one_pending_membership` removes a saved to-one link and adds the
+  same parent to a different child, also without modifying related attributes.
+  Both record the saved baseline and compare the two pending-change settings,
+  including the returned values, held relationships and remaining pending work.
+- U6: `reinsert_saved_deletion_fetch` fetches and counts while a model is
+  reinserted following its committed deletion, before saving again. It
+  observes both pending-change settings, object and identifier identity,
+  insertion membership and flags, and reads the eventual stored row.
+
+These additional observations await oracle goldens.
