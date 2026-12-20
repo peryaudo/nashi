@@ -455,3 +455,21 @@ No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live` to validate the
 launch snapshot (one step). The ordinary
 test mode checks the fixture and scenario format without a Mac.
+
+The live judge retains its successful response at
+`.build/oracle-app-scenario-recorded-trees.json` in the item worktree.
+The first app's recorded successful scenario response is kept at
+`apps/clean-architecture-swiftui/recorded-trees.json`. To regenerate the
+inventory after recording a new prefix or the full scenario, run
+
+```
+python3 harness/first_app_trees.py apps/clean-architecture-swiftui/recorded-trees.json > docs/first-app-trees.md
+```
+
+The renderer uses the recorded class markers and child order directly, per
+the view snapshot contract in `conformance/ProbeKit/README.md`. It reports
+counts and root-relative frames for each recorded step, including private
+nodes and their descendants. The judge checks the committed inventory
+against its recorded input. A fresh live run establishes that launch still
+succeeds; the committed recording describes the observation from which the
+inventory was generated.

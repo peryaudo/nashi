@@ -20,9 +20,80 @@ import app_tree
 sys.path.insert(0, str(ROOT / "harness"))
 from check_details import APP_SCENARIO_LIVE, failed_output
 from test_oracle_app_tree import load, snapshot_node
+import first_app_trees
 
 
 class ScenarioTests(unittest.TestCase):
+    def test_tree_inventory(self):
+        manifest = (ROOT / first_app_trees.APP / 'scenario.json').read_bytes()
+        report = {"result": 1, "exit": 0, "ok": True, "schema": 1,
+                  "scenario_sha256": app_scenario.run.sha256(manifest),
+                  "oracle_env_sha256": "a" * 64,
+                  "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [
+                      snapshot_node("<private>", [snapshot_node("UILabel", [])]),
+                      snapshot_node("UILabel", [])])},
+                      {"id": "search", "tree": snapshot_node("UIWindow", [])}]}
+        output = first_app_trees.render(report, manifest)
+        self.assertIn('Steps without a recorded tree: country, flag, close, back.', output)
+        self.assertIn('## launch\n\n| Recorded class | Count |\n| --- | ---: |\n'
+                      '| `<private>` | 1 |\n| `UILabel` | 2 |\n| `UIWindow` | 1 |', output)
+        self.assertIn('```text\nUIWindow [0, 0, 100, 40]\n'
+                      '  <private> [0, 0, 100, 40]\n'
+                      '    UILabel [0, 0, 100, 40]\n'
+                      '  UILabel [0, 0, 100, 40]\n```', output)
+        self.assertIn('## search\n\n| Recorded class | Count |\n| --- | ---: |\n'
+                      '| `UIWindow` | 1 |\n\n```text\nUIWindow [0, 0, 100, 40]\n```', output)
+        report['steps'][1]['id'] = 'launch'
+        with self.assertRaisesRegex(ValueError, 'prefix'):
+            first_app_trees.render(report, manifest)
+        report['steps'].pop()
+        del report['steps'][0]['tree']['children']
+        with self.assertRaisesRegex(ValueError, 'invalid node'):
+            first_app_trees.render(report, manifest)
+
+    def test_live_retains_result_and_checks_inventory(self):
+        manifest = (ROOT / first_app_trees.APP / 'scenario.json').read_bytes()
+        report = {"result": 1, "exit": 0, "ok": True, "schema": 1,
+                  "scenario_sha256": app_scenario.run.sha256(manifest),
+                  "oracle_env_sha256": "a" * 64, "unmatched_requests": [],
+                  "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
+        raw = json.dumps(report)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / first_app_trees.APP).mkdir(parents=True)
+            (root / first_app_trees.APP / 'scenario.json').write_bytes(manifest)
+            with patch(__name__ + '.ROOT', root), patch.object(subprocess, 'run') as command, \
+                    redirect_stdout(io.StringIO()):
+                command.side_effect = [subprocess.CompletedProcess([], 0),
+                                       subprocess.CompletedProcess([], 0, raw, '')] * 3
+                self.assertEqual(live(), 1)
+                retained = root / '.build/oracle-app-scenario-recorded-trees.json'
+                self.assertEqual(retained.read_text(), raw)
+                (root / first_app_trees.RECORD).write_text(raw)
+                document = root / first_app_trees.DOCUMENT
+                document.parent.mkdir()
+                document.write_text('stale inventory')
+                self.assertEqual(live(), 1)
+                document.write_text(first_app_trees.render(report, manifest))
+                self.assertEqual(live(), 0)
+
+    def test_tree_inventory_rejects_invalid_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            missing = root / 'missing.json'
+            with self.assertRaises(FileNotFoundError):
+                first_app_trees.render_file(missing, ROOT)
+            duplicate = root / 'duplicate.json'
+            duplicate.write_text('{"ok": true, "ok": false}')
+            with self.assertRaisesRegex(ValueError, 'twice'):
+                first_app_trees.render_file(duplicate, ROOT)
+            link = root / 'link.json'
+            link.symlink_to(duplicate)
+            with self.assertRaisesRegex(ValueError, 'regular file'):
+                first_app_trees.render_file(link, ROOT)
+            with self.assertRaisesRegex(ValueError, 'regular file'):
+                first_app_trees.render_file(root, ROOT)
+
     def test_manifest_and_fixtures(self):
         doc, _ = app_scenario.manifest(ROOT / "apps/clean-architecture-swiftui")
         self.assertEqual([step["id"] for step in doc["steps"]],
@@ -412,6 +483,8 @@ class ScenarioTests(unittest.TestCase):
 def live():
     diagnostic = ROOT / ".build/oracle-app-scenario-live-failure.txt"
     diagnostic.unlink(missing_ok=True)
+    recorded = ROOT / ".build/oracle-app-scenario-recorded-trees.json"
+    recorded.unlink(missing_ok=True)
     clone = subprocess.run([str(ROOT / "tools/clone-apps"), "clean-architecture-swiftui"], cwd=ROOT)
     if clone.returncode:
         return clone.returncode
@@ -441,6 +514,22 @@ def live():
     test.assertIsInstance(result["unmatched_requests"], list)
     test.assertEqual([step["id"] for step in result["steps"]],
                      ["launch"])
+    recorded.parent.mkdir(parents=True, exist_ok=True)
+    recorded.write_text(done.stdout, encoding="utf-8")
+    try:
+        live_inventory = first_app_trees.render_file(recorded, ROOT)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f'Invalid live first-app trees at {recorded}: {error}')
+        return 1
+    try:
+        rendered = first_app_trees.render_file(ROOT / first_app_trees.RECORD, ROOT)
+        if first_app_trees.read_regular(ROOT / first_app_trees.DOCUMENT).decode('utf-8') != rendered:
+            raise ValueError('the committed tree inventory differs from its recorded trees')
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        print(f'first-app-trees: {error}')
+        print(f'Live oracle result retained at {recorded}.')
+        print(live_inventory)
+        return 1
     print("oracle app-scenario: launch snapshot validated")
     return 0
 
