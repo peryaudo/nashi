@@ -2,79 +2,34 @@
   "probe": "UIKit/UINavigationController/mixed_pushes_one_turn",
   "records": [
     {
-      "key": "return.stack",
+      "key": "stackAtReturn",
       "kind": "value",
       "value": ["A", "B"]
     },
     {
-      "key": "return.children",
-      "kind": "value",
-      "value": ["A", "B"]
-    },
-    {
-      "key": "return.top",
-      "kind": "value",
-      "value": "B"
-    },
-    {
-      "key": "return.visible",
-      "kind": "value",
-      "value": "B"
-    },
-    {
-      "key": "return.navLoaded",
+      "key": "appearanceCompleted",
       "kind": "value",
       "value": true
     },
     {
-      "key": "return.loaded",
-      "kind": "value",
-      "value": [true, false, false, false]
-    },
-    {
-      "key": "return.parent",
-      "kind": "value",
-      "value": [true, true, false, false]
-    },
-    {
-      "key": "return.attached",
-      "kind": "value",
-      "value": [true, false, false, false]
-    },
-    {
-      "key": "return.nav",
-      "kind": "value",
-      "value": [true, true, false, false]
-    },
-    {
-      "key": "return.items",
-      "kind": "value",
-      "value": ["A"]
-    },
-    {
-      "key": "return.itemIdentity",
-      "kind": "value",
-      "value": false
-    },
-    {
       "key": "settled.stack",
       "kind": "value",
-      "value": ["A", "B"]
+      "value": ["A", "B", "C"]
     },
     {
       "key": "settled.children",
       "kind": "value",
-      "value": ["A", "B"]
+      "value": ["A", "B", "C"]
     },
     {
       "key": "settled.top",
       "kind": "value",
-      "value": "B"
+      "value": "C"
     },
     {
       "key": "settled.visible",
       "kind": "value",
-      "value": "B"
+      "value": "C"
     },
     {
       "key": "settled.navLoaded",
@@ -84,27 +39,27 @@
     {
       "key": "settled.loaded",
       "kind": "value",
-      "value": [true, true, false, false]
+      "value": [true, true, true, false]
     },
     {
       "key": "settled.parent",
       "kind": "value",
-      "value": [true, true, false, false]
+      "value": [true, true, true, false]
     },
     {
       "key": "settled.attached",
       "kind": "value",
-      "value": [true, true, false, false]
+      "value": [false, false, true, false]
     },
     {
       "key": "settled.nav",
       "kind": "value",
-      "value": [true, true, false, false]
+      "value": [true, true, true, false]
     },
     {
       "key": "settled.items",
       "kind": "value",
-      "value": ["A", "B"]
+      "value": ["A", "B", "C"]
     },
     {
       "key": "settled.itemIdentity",
@@ -114,10 +69,10 @@
     {
       "key": "events",
       "kind": "value",
-      "value": ["B:willMove:true:in=false:out=false:nav=true", "B:load:in=false:out=false:nav=true", "B:didLoad:in=false:out=false:nav=true", "A:willDisappear:true:in=false:out=false:nav=true", "B:willAppear:true:in=true:out=false:nav=true", "B:safeArea:in=false:out=false:nav=true", "B:isAppearing:true:in=true:out=false:nav=true", "B:willLayout:in=false:out=false:nav=true", "B:didLayout:in=false:out=false:nav=true"]
+      "value": ["B:willMove:true:in=false:out=false:nav=true", "B:load:in=false:out=false:nav=true", "B:didLoad:in=false:out=false:nav=true", "A:willDisappear:true:in=false:out=false:nav=true", "B:willAppear:true:in=true:out=false:nav=true", "B:safeArea:in=false:out=false:nav=true", "B:isAppearing:true:in=true:out=false:nav=true", "B:willLayout:in=false:out=false:nav=true", "B:didLayout:in=false:out=false:nav=true", "A:didDisappear:true:in=false:out=false:nav=true", "B:didAppear:true:in=true:out=false:nav=true", "B:didMove:true:in=false:out=false:nav=true", "C:willMove:true:in=false:out=false:nav=true", "C:load:in=false:out=false:nav=true", "C:didLoad:in=false:out=false:nav=true", "B:willDisappear:false:in=false:out=false:nav=true", "C:willAppear:false:in=true:out=false:nav=true", "C:safeArea:in=false:out=false:nav=true", "B:didDisappear:false:in=false:out=false:nav=true", "C:isAppearing:false:in=true:out=false:nav=true", "C:didAppear:false:in=true:out=false:nav=true", "C:didMove:true:in=false:out=false:nav=true", "C:willLayout:in=false:out=false:nav=true", "C:didLayout:in=false:out=false:nav=true"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "657e2306460046b6b765d271d33bf202abb15bb441d582677ed0529f23d8a760"
+  "source_sha256": "fbe9df84dc3421606b22745b9e45a7edd847eba0729c412cb61fca1faeafb4f3"
 }

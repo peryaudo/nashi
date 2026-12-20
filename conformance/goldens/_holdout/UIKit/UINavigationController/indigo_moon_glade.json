@@ -6,21 +6,39 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [168.666667, 11.666667, 64.666667, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 168.666667,
+          "measuredSize": [64.16101, 20.287109],
           "size": 17.0,
-          "text": "Chapter"
+          "text": "Chapter",
+          "trailingSpace": 169.0,
+          "widthMinusMeasurement": 0.172323
         },
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -116.833333,
+          "containerFrame": [50.333333, 6.0, 67.666667, 32.333333],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [50.333333, 12.0, 67.666667, 20.333333],
+          "heightMinusMeasurement": 0.046224,
           "hidden": false,
+          "leadingSpace": 50.333333,
+          "measuredSize": [67.362952, 20.287109],
           "size": 17.0,
-          "text": "Previous"
+          "text": "Previous",
+          "trailingSpace": 284.0,
+          "widthMinusMeasurement": 0.303715
         }
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "90433182c7aca33c7f13dbb7280a9227519836d8efa48ae7b1f35da3a026b22f"
+  "source_sha256": "f6fec076a736963a996c23dd993c3eb40f4ff2029f996395821b5683c521cd0a"
 }

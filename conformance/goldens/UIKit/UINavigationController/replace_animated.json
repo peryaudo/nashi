@@ -2,59 +2,14 @@
   "probe": "UIKit/UINavigationController/replace_animated",
   "records": [
     {
-      "key": "return.stack",
+      "key": "stackAtReturn",
       "kind": "value",
       "value": ["C", "D", "A", "B"]
     },
     {
-      "key": "return.children",
-      "kind": "value",
-      "value": ["C", "D", "A", "B"]
-    },
-    {
-      "key": "return.top",
-      "kind": "value",
-      "value": "B"
-    },
-    {
-      "key": "return.visible",
-      "kind": "value",
-      "value": "B"
-    },
-    {
-      "key": "return.navLoaded",
+      "key": "appearanceCompleted",
       "kind": "value",
       "value": true
-    },
-    {
-      "key": "return.loaded",
-      "kind": "value",
-      "value": [true, false, true, false]
-    },
-    {
-      "key": "return.parent",
-      "kind": "value",
-      "value": [true, true, true, true]
-    },
-    {
-      "key": "return.attached",
-      "kind": "value",
-      "value": [false, false, true, false]
-    },
-    {
-      "key": "return.nav",
-      "kind": "value",
-      "value": [true, true, true, true]
-    },
-    {
-      "key": "return.items",
-      "kind": "value",
-      "value": ["A", "B", "C"]
-    },
-    {
-      "key": "return.itemIdentity",
-      "kind": "value",
-      "value": false
     },
     {
       "key": "settled.stack",
@@ -94,7 +49,7 @@
     {
       "key": "settled.attached",
       "kind": "value",
-      "value": [false, true, true, false]
+      "value": [false, true, false, false]
     },
     {
       "key": "settled.nav",
@@ -114,10 +69,10 @@
     {
       "key": "events",
       "kind": "value",
-      "value": ["C:willMove:false:in=false:out=false:nav=true", "D:willMove:true:in=false:out=false:nav=true", "D:didMove:true:in=false:out=false:nav=true", "B:load:in=false:out=false:nav=true", "B:didLoad:in=false:out=false:nav=true", "C:didMove:true:in=false:out=false:nav=true", "C:willDisappear:true:in=false:out=false:nav=true", "B:willAppear:true:in=false:out=false:nav=true", "B:safeArea:in=false:out=false:nav=true", "B:isAppearing:true:in=false:out=false:nav=true", "B:willLayout:in=false:out=false:nav=true", "B:didLayout:in=false:out=false:nav=true"]
+      "value": ["C:willMove:false:in=false:out=false:nav=true", "D:willMove:true:in=false:out=false:nav=true", "D:didMove:true:in=false:out=false:nav=true", "B:load:in=false:out=false:nav=true", "B:didLoad:in=false:out=false:nav=true", "C:didMove:true:in=false:out=false:nav=true", "C:willDisappear:true:in=false:out=false:nav=true", "B:willAppear:true:in=false:out=false:nav=true", "B:safeArea:in=false:out=false:nav=true", "B:isAppearing:true:in=false:out=false:nav=true", "B:willLayout:in=false:out=false:nav=true", "B:didLayout:in=false:out=false:nav=true", "C:didDisappear:true:in=false:out=false:nav=false", "C:didMove:false:in=false:out=false:nav=false", "B:didAppear:true:in=false:out=false:nav=true"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "523c8ee77b54f656243f50e180052b758974cfd49ae1b88324e12117e4d2c10d"
+  "source_sha256": "06feba0e7e2fffc3cda3ecea26c902d32697b77b6cedb0f9ca73f2826fdc86db"
 }

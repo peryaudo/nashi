@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/large_title_unknown_raw",
+  "records": [
+    {
+      "key": "constructed-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "assigned-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "constructed4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "assigned4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "constructed42",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "assigned42",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70d10c88de8861654d2eb41a907dc58448c72f8a2ca525535e0b911587314b3e"
+}

@@ -406,9 +406,35 @@
           "relation": "descendant"
         }
       ]
+    },
+    {
+      "key": "backLabels",
+      "kind": "value",
+      "value": [
+        {
+          "ascender": 16.186523,
+          "descender": -4.100586,
+          "fontPointSize": 17.0,
+          "frame": [54.333333, 12.0, 22.333333, 20.333333],
+          "hidden": false,
+          "lineHeight": 20.287109,
+          "measuredWidth": 22.137377,
+          "text": "Go"
+        }
+      ]
+    },
+    {
+      "key": "barWidth",
+      "kind": "value",
+      "value": 402.0
+    },
+    {
+      "key": "combinedLeadingHitFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "045213234e0d09b9ee64f50dff013cd9306d77d3e368d9566f50509aeaabed01"
+  "source_sha256": "708112170535518f6f5aff7d7f5259233aa8905543d15252d3a8f0f722c3ba60"
 }

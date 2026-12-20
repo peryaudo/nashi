@@ -6,15 +6,24 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": 0.0,
+          "containerFrame": [16.0, 11.666667, 370.0, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [16.0, 11.666667, 370.0, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 16.0,
+          "measuredSize": [886.808501, 20.287109],
           "size": 17.0,
-          "text": "Long heading Long heading Long heading Long heading Long heading Long heading Long heading Long heading"
+          "text": "Long heading Long heading Long heading Long heading Long heading Long heading Long heading Long heading",
+          "trailingSpace": 16.0,
+          "widthMinusMeasurement": -516.808501
         }
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2838f2dad6d645a20624c09766e92f44cac92d85b4236d6216b24b0a9181066c"
+  "source_sha256": "1c9eda23ff8ff9f64e27f3dcedbbaa1dd7c6bba33cc500d2efcbdb066b639836"
 }

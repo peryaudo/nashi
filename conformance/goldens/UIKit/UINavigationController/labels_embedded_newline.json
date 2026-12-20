@@ -1,0 +1,29 @@
+{
+  "probe": "UIKit/UINavigationController/labels_embedded_newline",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [183.0, 11.666667, 36.0, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
+          "frame": [183.0, 11.666667, 35.666667, 20.666667],
+          "heightMinusMeasurement": -21.620443,
+          "hidden": false,
+          "leadingSpace": 183.0,
+          "measuredSize": [60.078313, 42.287109],
+          "size": 17.0,
+          "text": "First\nSecond",
+          "trailingSpace": 183.333333,
+          "widthMinusMeasurement": -24.411646
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2a64eef4595cd12a8005efff0d42ed7b050032a7514516e943ef81086a68c56"
+}

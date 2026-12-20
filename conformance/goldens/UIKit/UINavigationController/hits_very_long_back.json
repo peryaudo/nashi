@@ -1,0 +1,429 @@
+{
+  "probe": "UIKit/UINavigationController/hits_very_long_back",
+  "records": [
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": [
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [8.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [16.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [24.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [32.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [40.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [48.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [56.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [64.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [72.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [80.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [88.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [96.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [104.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [112.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [120.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [128.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [136.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [144.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [152.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [160.0, 8.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [8.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [16.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [24.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [32.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [40.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [48.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [56.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [64.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [72.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [80.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [88.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [96.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [104.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [112.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [120.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [128.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [136.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [144.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [152.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [160.0, 20.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [8.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [16.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [24.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [32.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [40.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [48.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [16.0, 0.0, 44.0, 44.0],
+          "point": [56.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [64.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [72.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [80.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [88.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [96.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [104.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [112.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [120.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [128.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [136.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [144.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [152.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [160.0, 32.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [8.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [16.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [24.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [32.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [40.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [48.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [56.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [64.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [72.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [80.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [88.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [96.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [104.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [112.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [120.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [128.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [136.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [144.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [152.0, 44.0],
+          "relation": "descendant"
+        },
+        {
+          "frame": [0.0, 0.0, 402.0, 54.0],
+          "point": [160.0, 44.0],
+          "relation": "descendant"
+        }
+      ]
+    },
+    {
+      "key": "backLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "barWidth",
+      "kind": "value",
+      "value": 402.0
+    },
+    {
+      "key": "combinedLeadingHitFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50fc26071afe8b45e5a916eb5bb1e35db1c60c738a369c02eeda8290da200730"
+}

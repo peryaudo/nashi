@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/UINavigationController/back_unknown_layout_negative",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [168.666667, 11.666667, 64.666667, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
+          "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "heightMinusMeasurement": 0.379557,
+          "hidden": false,
+          "leadingSpace": 168.666667,
+          "measuredSize": [64.16101, 20.287109],
+          "size": 17.0,
+          "text": "Chapter",
+          "trailingSpace": 169.0,
+          "widthMinusMeasurement": 0.172323
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a84f080e6d541ddea3e5d96053869fb9c9e2b2a85c307069924282b8ce00c06d"
+}

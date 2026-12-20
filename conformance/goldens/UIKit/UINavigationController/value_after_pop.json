@@ -1,0 +1,29 @@
+{
+  "probe": "UIKit/UINavigationController/value_after_pop",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [172.666667, 11.666667, 56.666667, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
+          "frame": [172.666667, 11.666667, 56.333333, 20.666667],
+          "heightMinusMeasurement": 0.379557,
+          "hidden": false,
+          "leadingSpace": 172.666667,
+          "measuredSize": [56.142583, 20.287109],
+          "size": 17.0,
+          "text": "Library",
+          "trailingSpace": 173.0,
+          "widthMinusMeasurement": 0.19075
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b4f35ed35b4ba290822f5b158c9943e002fabf2d68e19a8ce48a50973c5852c"
+}

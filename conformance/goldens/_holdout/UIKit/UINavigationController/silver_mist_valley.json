@@ -6,15 +6,24 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [168.666667, 11.666667, 64.666667, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [168.666667, 11.666667, 64.333333, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 168.666667,
+          "measuredSize": [64.16101, 20.287109],
           "size": 17.0,
-          "text": "Chapter"
+          "text": "Chapter",
+          "trailingSpace": 169.0,
+          "widthMinusMeasurement": 0.172323
         }
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "935c77111693bae9a8734718586eaade775da61574a7590334cced7537ce3917"
+  "source_sha256": "35e67e37e8b2be215d4a7d4da49a167272755da3288f387708ffa09f9bfb1136"
 }

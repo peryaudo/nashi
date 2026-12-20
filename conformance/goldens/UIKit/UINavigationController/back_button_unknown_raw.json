@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UINavigationController/back_button_unknown_raw",
+  "records": [
+    {
+      "key": "constructed-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "assigned-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "constructed3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "assigned3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "constructed42",
+      "kind": "value",
+      "value": 42
+    },
+    {
+      "key": "assigned42",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46ead7ef11aae2aad4ef48b1690d7c86b5cd868e23e7620937ea5afb7c32ac8b"
+}

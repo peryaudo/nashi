@@ -406,9 +406,35 @@
           "relation": "descendant"
         }
       ]
+    },
+    {
+      "key": "backLabels",
+      "kind": "value",
+      "value": [
+        {
+          "ascender": 16.186523,
+          "descender": -4.100586,
+          "fontPointSize": 17.0,
+          "frame": [50.333333, 12.0, 101.333333, 20.333333],
+          "hidden": false,
+          "lineHeight": 20.287109,
+          "measuredWidth": 101.327329,
+          "text": "Earlier pages"
+        }
+      ]
+    },
+    {
+      "key": "barWidth",
+      "kind": "value",
+      "value": 402.0
+    },
+    {
+      "key": "combinedLeadingHitFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b2d2f620171685a8a09b503b845ebfea445d9e991863d6411e0661f146a3104b"
+  "source_sha256": "151c5bc00d2b17d09ad9fc16e30e56ef02eeb1c34f8d6fe0638617b59f2a28e5"
 }

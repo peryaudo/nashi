@@ -1,0 +1,29 @@
+{
+  "probe": "UIKit/UINavigationController/labels_whitespace_only",
+  "records": [
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": [
+        {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": 0.0,
+          "containerFrame": [186.333333, 11.666667, 29.333333, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
+          "frame": [186.333333, 11.666667, 29.333333, 20.666667],
+          "heightMinusMeasurement": 0.379557,
+          "hidden": false,
+          "leadingSpace": 186.333333,
+          "measuredSize": [29.063183, 20.287109],
+          "size": 17.0,
+          "text": "“   ”",
+          "trailingSpace": 186.333333,
+          "widthMinusMeasurement": 0.27015
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "027b106fdb7ed507ed430cc5bc49b86d6bdd5fdb638a07bf49cc70c969d33176"
+}

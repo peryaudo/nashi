@@ -406,9 +406,35 @@
           "relation": "descendant"
         }
       ]
+    },
+    {
+      "key": "backLabels",
+      "kind": "value",
+      "value": [
+        {
+          "ascender": 16.186523,
+          "descender": -4.100586,
+          "fontPointSize": 17.0,
+          "frame": [50.333333, 12.0, 154.333333, 20.333333],
+          "hidden": false,
+          "lineHeight": 20.287109,
+          "measuredWidth": 154.280997,
+          "text": "A very long heading"
+        }
+      ]
+    },
+    {
+      "key": "barWidth",
+      "kind": "value",
+      "value": 402.0
+    },
+    {
+      "key": "combinedLeadingHitFrame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 54.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d8c2a54103205f73c244b70267ed882f8eeb8384a9c4b2f0a27ea1c395f26715"
+  "source_sha256": "20a86f3deb6dfcd3605bdd70c4776c042c6a70f67f6403f28715f33660be8d26"
 }

@@ -6,15 +6,24 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [182.333333, 11.666667, 37.333333, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [182.333333, 11.666667, 37.0, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 182.333333,
+          "measuredSize": [36.846536, 20.287109],
           "size": 17.0,
-          "text": "Café"
+          "text": "Café",
+          "trailingSpace": 182.666667,
+          "widthMinusMeasurement": 0.153464
         }
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "de75e557e86015259d7e6becd3c5cf629703dbdd99291f8926149317008aca6c"
+  "source_sha256": "e58c77dfbd382c00bb9ff313637e834f35e0f7aca69a6c137f856e4896453831"
 }

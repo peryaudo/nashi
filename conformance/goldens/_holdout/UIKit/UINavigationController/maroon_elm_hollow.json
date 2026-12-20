@@ -7,64 +7,14 @@
       "value": true
     },
     {
-      "key": "return.stack",
+      "key": "stackAtReturn",
       "kind": "value",
       "value": ["Home"]
     },
     {
-      "key": "return.children",
-      "kind": "value",
-      "value": ["Home"]
-    },
-    {
-      "key": "return.top",
-      "kind": "value",
-      "value": "Home"
-    },
-    {
-      "key": "return.visible",
-      "kind": "value",
-      "value": "Home"
-    },
-    {
-      "key": "return.navLoaded",
+      "key": "appearanceCompleted",
       "kind": "value",
       "value": true
-    },
-    {
-      "key": "return.loaded",
-      "kind": "value",
-      "value": [true, true, false, false]
-    },
-    {
-      "key": "return.parent",
-      "kind": "value",
-      "value": [true, true, false, false]
-    },
-    {
-      "key": "return.attached",
-      "kind": "value",
-      "value": [false, true, false, false]
-    },
-    {
-      "key": "return.nav",
-      "kind": "value",
-      "value": [true, true, false, false]
-    },
-    {
-      "key": "return.items",
-      "kind": "value",
-      "value": ["Home", "Detail"]
-    },
-    {
-      "key": "return.itemIdentity",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "returnLog",
-      "kind": "value",
-      "value": ["Detail:willMove:false:in=false:out=false:nav=true"]
     },
     {
       "key": "settled.stack",
@@ -104,7 +54,7 @@
     {
       "key": "settled.attached",
       "kind": "value",
-      "value": [true, true, false, false]
+      "value": [true, false, false, false]
     },
     {
       "key": "settled.nav",
@@ -124,10 +74,10 @@
     {
       "key": "events",
       "kind": "value",
-      "value": ["Detail:willMove:false:in=false:out=false:nav=true", "Detail:willDisappear:true:in=false:out=true:nav=true", "Home:willAppear:true:in=false:out=false:nav=true", "Home:isAppearing:true:in=false:out=false:nav=true"]
+      "value": ["Detail:willMove:false:in=false:out=false:nav=true", "Detail:willDisappear:true:in=false:out=true:nav=true", "Home:willAppear:true:in=false:out=false:nav=true", "Home:isAppearing:true:in=false:out=false:nav=true", "Detail:didDisappear:true:in=false:out=true:nav=false", "Detail:didMove:false:in=false:out=false:nav=false", "Home:didAppear:true:in=false:out=false:nav=true"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "31889a87713129d39739b41c726c84b86ecbd05fc25671738b8537e408c109b9"
+  "source_sha256": "ed7a5e1212c75bbe5fb881a4ce9aacbe90947f396b3a76bc8cec470a81bee9f2"
 }

@@ -6,10 +6,19 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [180.333333, 11.666667, 41.333333, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [180.333333, 11.666667, 41.0, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 180.333333,
+          "measuredSize": [40.984167, 20.287109],
           "size": 17.0,
-          "text": "Shelf"
+          "text": "Shelf",
+          "trailingSpace": 180.666667,
+          "widthMinusMeasurement": 0.015833
         }
       ]
     },
@@ -18,10 +27,19 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [180.333333, 11.666667, 41.333333, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [180.333333, 11.666667, 41.0, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 180.333333,
+          "measuredSize": [40.984167, 20.287109],
           "size": 17.0,
-          "text": "Shelf"
+          "text": "Shelf",
+          "trailingSpace": 180.666667,
+          "widthMinusMeasurement": 0.015833
         }
       ]
     },
@@ -30,10 +48,19 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": 0.0,
+          "containerFrame": [166.333333, 11.666667, 69.333333, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [166.333333, 11.666667, 69.333333, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 166.333333,
+          "measuredSize": [69.185603, 20.287109],
           "size": 17.0,
-          "text": "Sections"
+          "text": "Sections",
+          "trailingSpace": 166.333333,
+          "widthMinusMeasurement": 0.14773
         }
       ]
     },
@@ -42,10 +69,19 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": 0.0,
+          "containerFrame": [166.333333, 11.666667, 69.333333, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [166.333333, 11.666667, 69.333333, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 166.333333,
+          "measuredSize": [69.185603, 20.287109],
           "size": 17.0,
-          "text": "Sections"
+          "text": "Sections",
+          "trailingSpace": 166.333333,
+          "widthMinusMeasurement": 0.14773
         }
       ]
     },
@@ -54,15 +90,24 @@
       "kind": "value",
       "value": [
         {
+          "availableFrame": [0.0, 0.0, 402.0, 54.0],
+          "centerOffset": -0.166667,
+          "containerFrame": [152.0, 11.666667, 98.0, 20.666667],
+          "fontMetrics": [16.186523, -4.100586, 20.287109],
           "frame": [152.0, 11.666667, 97.666667, 20.666667],
+          "heightMinusMeasurement": 0.379557,
           "hidden": false,
+          "leadingSpace": 152.0,
+          "measuredSize": [97.441629, 20.287109],
           "size": 17.0,
-          "text": "Introduction"
+          "text": "Introduction",
+          "trailingSpace": 152.333333,
+          "widthMinusMeasurement": 0.225038
         }
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b195aca9d17823f50fc9bcd1d1ec96f69f076dba594ee29f1185e1a027b8d21c"
+  "source_sha256": "5f59e258f5ab38fad7dff1e5107828250fb1877f441c4a0e2a69363841a0000b"
 }
