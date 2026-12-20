@@ -261,12 +261,15 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 ## Probe coverage
 
-S25–S27 have no probes yet. The compile probes named by the entries of `==(_:_:)` and of the three functions of D22 and D23
-are still to be written; `edge_insets_equality` records the behavior of `==`. Public probes exercise S1–S24, including the entire listed enum case domains, standalone nonfinite inputs,
+Public probes exercise S1–S27, including the entire listed enum case domains, standalone nonfinite inputs,
 layout and inset callbacks, window and detached adjustment, and structural snapshots. Compile probes
-cover the entries with a `compileProbe` in this area. The holdout samples size and offset storage,
+cover the entries with a `compileProbe` in this area, including `==(_:_:)` and the three functions of D22 and D23.
+For S25, the probes record stored rectangle components as bits and their null, infinite and empty classifications.
+For S26–S27, the probes record exact strings and parsed fields as bits, including malformed text and formatted-value round trips.
+The holdout samples size and offset storage,
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
-programmatic movement, and hierarchy snapshots with alternate inputs. Public goldens have been collected.
+programmatic movement, hierarchy snapshots, rectangle insetting, numeric formatting and text parsing with alternate inputs.
+Public goldens have been collected for S1–S24.
 Animated end-state probes bound run-loop driving to less than one second as required by R19.
 
 ## Ended the process
@@ -296,10 +299,9 @@ remain separate.
 - S23: The snapshots show unmodified child frames. The offset snapshots include two transparent indicator subtrees, absent in the zero, inset and small-content snapshots without offset changes. The additional results are below.
 - S24: `size_nan`, `size_infinity`, `inset_nan` and `inset_infinity` retain the assigned nonfinite values. Nonfinite offsets terminate the process as described above.
 
-## Not probed
+## Awaiting oracle
 
-- S25–S27, with the inputs given there. No golden covers `CGRect.inset(by:)`, `NSCoder.string(for:)` or
-  `NSCoder.uiEdgeInsets(for:)`.
+- S25–S27 and the new compile probes await oracle goldens.
 
 ## Follow-up oracle answers
 
