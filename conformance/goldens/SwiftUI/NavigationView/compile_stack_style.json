@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationView/compile_stack_style",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "536321ed9cbf8187e81c594b7f1c3af7d8ec511ecb69a07b227e57760c123436"
+}

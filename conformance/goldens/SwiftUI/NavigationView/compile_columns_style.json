@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationView/compile_columns_style",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcb6f661c50d591d3ca316c75e8227b6a945821744b3f7a009ac27c5b6effec0"
+}

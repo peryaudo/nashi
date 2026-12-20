@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/NavigationView/body_kind",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96ca1071307e490c0e3a3c630c0cc8f14df7df5ce60e4da791843c15da32f89b"
+}
