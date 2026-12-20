@@ -120,8 +120,14 @@ final class ScenarioTests: XCTestCase {
             Thread.sleep(forTimeInterval: 1)
             let captured = try requestSnapshot(timeout: 20)
             try captureState()
-            guard captured, app.state == .runningForeground else {
-                XCTFail("\(step.id): missing snapshot or app is no longer foreground")
+            guard captured else {
+                // The snapshot wait itself can fail if there is no key window.
+                // Retry in diagnostic mode, which also accepts other scene windows.
+                try failedWait()
+                return
+            }
+            guard app.state == .runningForeground else {
+                XCTFail("\(step.id): app is no longer foreground")
                 return
             }
         }

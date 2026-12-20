@@ -228,7 +228,7 @@ def failed_wait_snapshot(exchange):
     if not re.fullmatch(r"[0-9]|[12][0-9]", index):
         raise ValueError("invalid failed wait step index")
     lines = ["In-process snapshot, step " + index + ":",
-             diagnostic_file(exchange / "scene-state.txt")]
+             diagnostic_file(exchange / ("scene-state-" + index + ".txt"))]
     path = exchange / ("tree-" + index + ".json")
     if not path.exists() and not path.is_symlink():
         return "\n".join(lines + ["(no window snapshot recorded)"]) + "\n"

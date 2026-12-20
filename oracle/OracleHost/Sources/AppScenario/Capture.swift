@@ -23,19 +23,17 @@ private func captureRequests(_ directory: URL, next: Int) {
         do {
             let failedWait = directory.appendingPathComponent("failed-wait.txt")
             let diagnostic = FileManager.default.fileExists(atPath: failedWait.path)
-            if diagnostic {
-                let states = scenes.map { scene -> String in
-                    switch scene.activationState {
-                    case .foregroundActive: return "foregroundActive"
-                    case .foregroundInactive: return "foregroundInactive"
-                    case .background: return "background"
-                    case .unattached: return "unattached"
-                    @unknown default: return "unknown"
-                    }
-                }.sorted()
-                let status = "Scene states: \(states); windows: \(windows.count); key window: \(windows.contains(where: \.isKeyWindow))"
-                try Data(status.utf8).write(to: directory.appendingPathComponent("scene-state.txt"), options: .atomic)
-            }
+            let states = scenes.map { scene -> String in
+                switch scene.activationState {
+                case .foregroundActive: return "foregroundActive"
+                case .foregroundInactive: return "foregroundInactive"
+                case .background: return "background"
+                case .unattached: return "unattached"
+                @unknown default: return "unknown"
+                }
+            }.sorted()
+            let status = "Scene states: \(states); windows: \(windows.count); key window: \(windows.contains(where: \.isKeyWindow))"
+            try Data(status.utf8).write(to: directory.appendingPathComponent("scene-state-\(next).txt"), options: .atomic)
             if let window = windows.first(where: \.isKeyWindow) ?? (diagnostic ? windows.first : nil) {
                 let names = try String(contentsOf: Bundle.main.bundleURL.appendingPathComponent("public-classes.txt"),
                                        encoding: .utf8).split(separator: "\n").map(String.init)

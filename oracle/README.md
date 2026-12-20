@@ -395,6 +395,9 @@ requests, app standard error and newly created app or test crash reports,
 followed by the failed wait's in-process snapshot, if any, and Xcode's diagnostic.
 A failed action-element or post-action wait requests the same ProbeKit
 capture as a successful step, without requiring an accessibility element.
+If the snapshot wait itself expires, the test retries in diagnostic mode.
+Scene state is recorded separately for each step before writing its snapshot,
+so a capture that completes at the timeout boundary also has its scene state.
 The diagnostic records scene activation states and whether a key window
 exists, then lists the snapshot's views in tree order with class, frame,
 hidden flag, alpha and recorded text. If no key window exists, the failure

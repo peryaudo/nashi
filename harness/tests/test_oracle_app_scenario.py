@@ -114,7 +114,9 @@ class ScenarioTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             exchange = Path(tmp)
             (exchange / "failed-wait.txt").write_text("1")
-            (exchange / "scene-state.txt").write_text("Scene states: foregroundActive")
+            (exchange / "scene-state-0.txt").write_text("Scene states: background")
+            self.assertIn("(not recorded)", app_scenario.failed_wait_snapshot(exchange))
+            (exchange / "scene-state-1.txt").write_text("Scene states: foregroundActive")
             (exchange / "tree-0.json").write_text("{}")
             self.assertIn("(no window snapshot recorded)", app_scenario.failed_wait_snapshot(exchange))
             child = {"class": "UILabel", "frame": [1, 2, 3, 4], "alpha": 0.5,
@@ -144,7 +146,7 @@ class ScenarioTests(unittest.TestCase):
             (exchange / "app-state.txt").write_text("launch: runningForeground (4)\n")
             (exchange / "app-stderr.txt").write_text("App loading countries\n" * 250)
             (exchange / "failed-wait.txt").write_text("0")
-            (exchange / "scene-state.txt").write_text("Scene states: foregroundActive")
+            (exchange / "scene-state-0.txt").write_text("Scene states: foregroundActive")
             request = {"method": "GET", "url": "https://example.invalid/missing"}
             (exchange / "unmatched-a.json").write_text(json.dumps(request))
             labels = [{"class": "UILabel", "frame": [10, index * 40, 300, 40],
