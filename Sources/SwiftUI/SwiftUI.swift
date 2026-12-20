@@ -668,14 +668,15 @@ public nonisolated struct NavigationStack<Data, Root>: View where Root: View {
 }
 
 public nonisolated struct NavigationView<Content>: View where Content: View {
-    public nonisolated init(@ViewBuilder content: () -> Content) { nashiUnimplemented("NavigationView.init(content:)") }
-    public var body: some View { return nashiUnimplemented("NavigationView.body", returning: EmptyView.self) }
+    internal let content: Content
+    public nonisolated init(@ViewBuilder content: () -> Content) { self.content = content() }
+    public var body: Never { nashiUnimplemented("NavigationView.body") }
 }
 
 public protocol NavigationViewStyle {}
 
 extension NavigationViewStyle where Self == StackNavigationViewStyle {
-    public static var stack: StackNavigationViewStyle { nashiUnimplemented("NavigationViewStyle.stack") }
+    public static var stack: StackNavigationViewStyle { StackNavigationViewStyle() }
 }
 
 @frozen public nonisolated struct Path: CustomStringConvertible, Equatable, LosslessStringConvertible, Shape, Sendable {
@@ -861,7 +862,7 @@ public nonisolated struct Slider<Label, ValueLabel>: View where Label : View, Va
 }
 
 public struct StackNavigationViewStyle: NavigationViewStyle {
-    public init() { nashiUnimplemented("StackNavigationViewStyle.init()") }
+    public init() {}
 }
 
 @frozen @propertyWrapper public struct State<Value>: DynamicProperty {
@@ -1101,7 +1102,7 @@ public extension View {
     nonisolated func navigationDestination<D, C>(for data: D.Type, @ViewBuilder destination: @escaping (D) -> C) -> some View where D : Hashable, C : View { NavigationDestinationView(content: self, destination: destination) }
     nonisolated func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { NavigationTitleView(content: self, title: Text(titleKey)) }
     @_disfavoredOverload nonisolated func navigationTitle<S>(_ title: S) -> some View where S : StringProtocol { NavigationTitleView(content: self, title: Text(title)) }
-    nonisolated func navigationViewStyle<S>(_ style: S) -> some View where S : NavigationViewStyle { nashiUnimplemented("View.navigationViewStyle(_:)") }
+    nonisolated func navigationViewStyle<S>(_ style: S) -> some View where S : NavigationViewStyle { NavigationViewStyleView(content: self, style: style) }
     nonisolated func offset(_ offset: CGSize) -> some View { AppearanceEffectView(content: self, effect: .offset(offset)) }
     nonisolated func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { offset(CGSize(width: x, height: y)) }
     nonisolated func onAppear(perform action: (() -> Void)? = nil) -> some View { AppearanceView(content: self, appear: action, disappear: nil) }

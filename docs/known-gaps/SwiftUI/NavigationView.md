@@ -31,3 +31,18 @@ The oracle compiled both public probes for documented styles outside the item's 
 
 - `compile_automatic_style.swift` checks `NavigationViewStyle.automatic`, which is absent on the target.
 - `compile_columns_style.swift` checks `NavigationViewStyle.columns`, which is absent on the target.
+
+## Probe setup awaiting repair
+
+The target judge reports a compile error for `Color.blue`, an undeclared
+member outside this area. The mounted probes can use the existing
+`Color.init(_:)` with a UIKit color instead. Until they compile, their
+oracle geometry, title, snapshot and evaluation records cannot be compared
+with target values:
+
+- `fixed_flag_content`, `fixed_flag_default`, `inner_style`
+- `item_resize`, `title_change_default`, `title_change_styled`
+- `stack_flag_default`, `stack_flag_explicit_style`
+- `titled_default`, `titled_explicit_style`, `titled_stack_style`
+- `two_builder_children`
+- `untitled_default`, `untitled_fixed`, `untitled_stack_style`, `untitled_toolbar`

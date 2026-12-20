@@ -166,3 +166,4 @@ SwiftUI/Shapes
 SwiftUI/FormControls
 SwiftUI/NavigationStack
 SwiftUI/EnvironmentTraits
+SwiftUI/NavigationView

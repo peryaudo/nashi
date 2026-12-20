@@ -3064,6 +3064,8 @@ internal nonisolated enum NavigationTarget {
 
 @MainActor private final class NavigationScreen {
     var title: String?
+    var defersRootBar = false
+    var legacy = false
     var isVisible = true
     var hasLink = false
     var registrations: [ObjectIdentifier: NavigationRegistration] = [:]
@@ -3152,6 +3154,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     var controllers: [AnyHashable: UIViewController] = [:]
     var preferences: [AnyHashable: Preferences] = [:]
     var didInstall = false
+    var initialRevision: Int?
     var screenRevisions: [AnyHashable: Int] = [:]
     var screenGeometry: [AnyHashable: NavigationScreenGeometry] = [:]
     var presentedScreens: Set<AnyHashable> = []
@@ -3192,12 +3195,12 @@ internal nonisolated struct NavigationTitleView<Content: View>: View, LayoutView
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let title = title.resolvedContent(in: environment)
         let contentNode = node.child(0)
-        if engine.navigationScreen != nil, let previous = node.updateValue as? String, previous != title {
+        if let screen = engine.navigationScreen, !screen.legacy, let previous = node.updateValue as? String, previous != title {
             contentNode.refreshNavigationContent()
         }
         node.updateValue = title
         let child = engine.build(content, node: contentNode, environment: environment, revision: revision)
-        if engine.navigationScreen?.title == nil { engine.navigationScreen?.title = title }
+        if engine.navigationScreen?.defersRootBar == false, engine.navigationScreen?.title == nil { engine.navigationScreen?.title = title }
         return child
     }
 }
@@ -3240,13 +3243,13 @@ internal nonisolated struct NavigationToolbarView<Content: View, Items: ToolbarC
         let contentNode = node.child(0)
         node.retiresToolbarLast = engine.navigationScreen != nil
         let item = toolbar as? any NavigationToolbarItem
-        if engine.navigationScreen != nil, let previous = node.updateValue as? any View, let item, !equal(previous, item.itemView) {
+        if let screen = engine.navigationScreen, !screen.legacy, let previous = node.updateValue as? any View, let item, !equal(previous, item.itemView) {
             contentNode.refreshNavigationContent()
         }
         node.updateValue = item?.itemView
         let removalStart = engine.removalPosition
         let child = engine.build(content, node: contentNode, environment: environment, revision: revision)
-        guard let item else { return child }
+        guard let item, engine.navigationScreen?.defersRootBar != true else { return child }
         let contentRemovals = engine.navigationScreen?.isVisible == false ? engine.takeRemovals(from: removalStart) : []
         let itemNode = node.child(1)
         let itemLayout = engine.build(item.itemView, node: itemNode, environment: environment, revision: revision)
@@ -3307,11 +3310,14 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
     let root: Root
     let path: Binding<NavigationPath>?
     let elementType: ObjectIdentifier?
+    var legacy = false
+    var automaticStyle = false
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let mount = (node.updateValue as? NavigationMount) ?? NavigationMount()
         node.updateValue = mount
         mount.node = node
+        if mount.initialRevision == nil { mount.initialRevision = revision }
         mount.binding = path
         mount.elementType = elementType
         let navigation = mount.controller
@@ -3343,6 +3349,8 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         var resolvingScreen: ViewNode?
         func build(_ view: any View, key: AnyHashable) -> ViewLayout {
             let screen = NavigationScreen()
+            screen.legacy = legacy
+            screen.defersRootBar = automaticStyle && screens.isEmpty && mount.initialRevision == revision
             screens.append(screen)
             screenKeys.append(key)
             screen.isVisible = screens.count == 1 + mount.path.count + mount.pushed.count || (!mount.didInstall && screens.count == 1)
@@ -3409,7 +3417,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         let screen = screens.last!
         let hasBack = screens.count > 1
         let hasTitle = !(screen.title ?? "").isEmpty
-        let largeTitle = hasTitle && !(screens[0].title ?? "").isEmpty
+        let largeTitle = screen.defersRootBar || (hasTitle && !(screens[0].title ?? "").isEmpty)
         let barHeight: CGFloat = largeTitle ? 106 : (hasTitle || hasBack || !screen.toolbar.isEmpty ? 54 : 0)
         let refreshRoot = !mount.didInstall && path != nil && (!screens[0].registrations.isEmpty || screens[0].hasLink || !mount.path.isEmpty)
         let layout = visible
@@ -3443,7 +3451,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     let controller = mount.controllers[key] ?? NavigationHostingController(nibName: nil, bundle: nil)
                     mount.controllers[key] = controller
                     if controller.navigationItem.title != screen.title { controller.navigationItem.title = screen.title }
-                    controller.navigationItem.largeTitleDisplayMode = largeTitle && screen.title?.isEmpty == false ? .always : .never
+                    controller.navigationItem.largeTitleDisplayMode = largeTitle && (screen.defersRootBar || screen.title?.isEmpty == false) ? .always : .never
                     return controller
                 }
                 mount.controllers = mount.controllers.filter { screenKeys.contains($0.key) }
@@ -3561,7 +3569,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 mount.didInstall = true
                 // The initial root toolbar moves from its initial appearance into
                 // its navigation-bar host. Later destinations mount directly there.
-                if !hasBack && !screen.toolbar.isEmpty {
+                if !legacy && !hasBack && !screen.toolbar.isEmpty {
                     let items = screen.toolbar.map(\.node)
                     engine.enqueueDelivery {
                         let removals = items.reversed().flatMap { $0.transferNavigationAppearance() }
@@ -3589,5 +3597,39 @@ extension NavigationStack: LayoutView {
 extension NavigationLink: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         NavigationLinkView(label: label, target: target).layout(engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+private enum NavigationStackStyleKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
+internal nonisolated struct NavigationViewStyleView<Content: View, Style: NavigationViewStyle>: View, LayoutView {
+    let content: Content
+    let style: Style
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        guard style is StackNavigationViewStyle else { nashiUnimplemented("View.navigationViewStyle(_:)") }
+        var environment = environment
+        environment[NavigationStackStyleKey.self] = true
+        return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+    }
+}
+
+@MainActor private protocol NavigationColumns {
+    var firstColumn: (any View)? { get }
+}
+
+extension TupleView: NavigationColumns {
+    @MainActor fileprivate var firstColumn: (any View)? { children().first?.view }
+}
+
+extension NavigationView: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let root = (content as? any NavigationColumns)?.firstColumn ?? content
+        return NavigationStackView(root: AnyView(root), path: nil, elementType: nil, legacy: true,
+                                   automaticStyle: !environment[NavigationStackStyleKey.self])
+            .layout(engine: engine, node: node, environment: environment, revision: revision)
     }
 }

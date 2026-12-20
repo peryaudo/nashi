@@ -60,48 +60,39 @@ background of the root's content, written into a `PreferenceKey` keyed by name a
 into the probe's object; count the bodies of the owner, the root's content and the item's content. Wait until updates come to rest before each recording. Give titles short texts; their widths are under the
 tolerance of `SystemFont`.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-None of these is recorded yet. Each names the inputs and the answers a probe has to tell apart.
+The public goldens record the following observations at 402 by 874 points.
 
 ### Compilation
 
-- C1. `NavigationView { … }` with one view and with two, `navigationViewStyle(StackNavigationViewStyle())` and `navigationViewStyle(.stack)` on a `NavigationView` and on a `NavigationStack`, and the type of
-  `NavigationViewStyle.stack`: all compile on the oracle, as the pages declare them.
-- C2. `navigationViewStyle(.automatic)` and `.columns` compile on the oracle; on the target they are not declared (gaps file), so a probe that uses them fails to compile there by design.
+- C1, C2. All four compile probes record true. `body_kind` records that the associated body type is Never. The automatic and columns members remain outside the target scope.
 
-### Layout
+### Layout and structure
 
-- V1. `NavigationView { Color.navigationTitle("T").toolbar { ToolbarItem { fixed color } } }`, with and without `.navigationViewStyle(.stack)`: the frames of the bar, the root's content and the item's content. Candidates: the
-  same as `titled_flexible` and `toolbar_titled` of NavigationStack (bar 0, 62, 402, 106; content from 168), or other. Likewise with a content of fixed size (300 by 200 in an `HStack` with spacers, as in [app]):
-  centered in the region below the bar, or elsewhere.
-- V2. The same without a title: a bar or none, and where the content begins (62 or other), to compare with `untitled_flexible` of NavigationStack.
-- V3. A `NavigationStack` built as in [app], with and without `.navigationViewStyle(StackNavigationViewStyle())`: whether any frame, snapshot node or body count differs. Answers: no difference, or a named difference.
-- V4. `NavigationView { A; B }` with two views in the compact width: only A shown, both, or B; whether B's `body` is evaluated at all; and the bar's title when only B sets one.
-- V5. The style modifier placed on the root's content inside the view rather than on the view: the same result as outside, or not.
-- V6. `StackNavigationViewStyle()` and `.stack`: equal results in V1.
-
-### Structure
-
-- S1. The structural snapshot of V1 and V2: the public classes and their frames, and how many `UINavigationController` children and `UINavigationBar` views the walk finds (zero, one), compared with the same
-  root in a `NavigationStack`.
-- S2. `navigationItem.title` of the top controller, when one is found.
+- V1, V6. `titled_stack_style` and `titled_explicit_style` record a bar at (0,62,402,106), content at (0,168,402,672), and toolbar item at (342,69,40,30). Both record title A and two A labels. In contrast, `titled_default` records the same bar and content, but an empty controller title, one space label and no item preference or item body evaluation.
+- `fixed_flag_content` records centered 300 by 200 content at (51,404), with the toolbar button content at (336,69,40,30). `fixed_flag_default` has the same content frame but the blank bar.
+- V2. `untitled_default` and `untitled_fixed` retain the blank large bar. `untitled_stack_style` has no bar and content begins at y=62. `untitled_toolbar` records a 54-point bar and content starting at y=116, with no title labels.
+- V3. `stack_flag_default` and `stack_flag_explicit_style` have identical recorded frames, title, label text and counts; the stack's item body runs twice.
+- V4. `two_builder_children` records only the first child's frame and body, no title and no bar.
+- V5. `inner_style` records the same initial blank bar and root frame as the default container.
+- S1, S2. The mounted cases record one navigation controller with one controller on its stack. The snapshots record the view hierarchy and the title and label values above.
 
 ### Evaluation
 
-- E1. Body counts at mounting for the owner, the root's content and the item's content, with and without the style modifier: candidates one each, or more for the content.
-- E2. After a change of the owner's state that the title reads (title "A" then "B"): which bodies run again, and the bar's label text after rest.
-- E3. After a change of state that only the item's content reads: whether the root's content runs again.
+- E1. Styled NavigationView cases evaluate owner, root and item once each. Default cases initially evaluate owner and root once with no item evaluation.
+- E2. `title_change_styled` changes the title from A to B, owner count from one to two, and leaves root and item at one. `title_change_default` changes from the initial blank bar to B with two B labels and the first item evaluation; root remains at one and owner becomes two.
+- E3. `item_resize` changes the item width from 40 to 50 and x from 342 to 332, with item count two and owner and root still one.
 
 ## Not probed
 
-No golden of this area exists yet; nothing above is an oracle answer. Pushing inside a `NavigationView` needs a tap, which no public call on the oracle's host delivers
-([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here.
+Pushing inside a `NavigationView` needs a tap, which no public call on the oracle's host delivers
+([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here. The default container’s initial blank bar is observed until an owner update changes the title; whether an unrelated owner update or an independently updating child title causes the same transition is unprobed.
 
 ## Declarations
 
 - Declared before: `NavigationViewStyle`, `StackNavigationViewStyle` with `init()` and the conformance, and `View.navigationViewStyle(_:)`.
-- Added with entries and trapping bodies: `NavigationView` with `init(content:)`, its conformance to `View` and `body`; `NavigationViewStyle.stack` where `Self` is `StackNavigationViewStyle`. The attribute that [stack]
+- Added with entries: `NavigationView` with `init(content:)`, its conformance to `View` and `body`; `NavigationViewStyle.stack` where `Self` is `StackNavigationViewStyle`. The attribute that [stack]
   shows on the declaration of `stack` belongs to a later compiler and is left out.
 - The oracle `body_kind` golden records `NavigationView<Text>.Body == Never.self`. The first compile probe was rejected because direct access to `NavigationView<Text>.body` is unavailable. The body entry is a witness of the `View` requirement and the repaired compile probe accesses it through a generic `View` constraint.
 
@@ -116,7 +107,7 @@ No golden of this area exists yet; nothing above is an oracle answer. Pushing in
 
 The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, which checks the type, one- and two-view builders, conformance and body. `compile_stack_style` checks the style type and static member and both spellings of the modifier on both containers. `body_kind` records whether the associated body type is `Never` without evaluating it.
 
-## Probe coverage before oracle recording
+## Probe coverage
 
 - C1 and body kind: the compile probes and `body_kind`. C2: `compile_automatic_style` and `compile_columns_style` record successful compilation on the oracle; their absent target declarations are listed in the gaps file.
 - V1, V6, S1, S2, E1: `titled_default`, `titled_stack_style`, `titled_explicit_style`, `fixed_flag_default`, and `fixed_flag_content`. The fixed cases use an optional 300 by 200 colored view in a spacer-separated row and a toolbar button, as in the app's root structure.
@@ -127,4 +118,4 @@ The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, 
 - E2 and E3: `title_change_default`, `title_change_styled`, and `item_resize` record mounting and one state change, including all three body counts and the geometry and title after each step.
 - The holdout covers titled mounting with the explicit stack style and a differently sized toolbar item, untitled fixed content, a title change with the shorthand style, and state-driven resizing of a toolbar item. Its public counterparts vary the inputs and record the same observations.
 
-The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. The first oracle run recorded the body kind and rejected direct access to the body witness. The two probes that encountered an empty bar-frame array stopped inside ProbeKit because a geometry record requires a number. Their repaired record uses exact comparison for empty arrays and geometry comparison for nonempty arrays.
+The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. The repaired probes record empty arrays with exact comparison and nonempty arrays with geometry comparison.
