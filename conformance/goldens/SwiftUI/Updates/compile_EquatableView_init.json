@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Updates/compile_EquatableView_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b732ac952db656c679cb0db0d888299ed3166782f7badbb6ac4bffc0b93729e"
+}

@@ -1,0 +1,369 @@
+{
+  "probe": "SwiftUI/Updates/modifier_state_separate_instances",
+  "records": [
+    {
+      "key": "constructedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "constructedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "loadedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "loadedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLayoutCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 6,
+        "root": 1
+      }
+    },
+    {
+      "key": "firstLayoutLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6"]
+    },
+    {
+      "key": "firstLayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:2": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:4": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "firstLayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 6,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6", "controller appeared"]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:2": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:4": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "initialDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0WrittenCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 6,
+        "root": 1
+      }
+    },
+    {
+      "key": "step0WrittenLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6", "controller appeared"]
+    },
+    {
+      "key": "step0WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:2": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:4": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step0WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0LayoutCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 7,
+        "root": 1
+      }
+    },
+    {
+      "key": "step0LayoutLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6", "controller appeared", "modifier:8", "environment:2", "preference:a,b,modifier:2:8,modifier:4:4,modifier:6:6"]
+    },
+    {
+      "key": "step0LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:8": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:4": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step0LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0SettledCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 7,
+        "root": 1
+      }
+    },
+    {
+      "key": "step0SettledLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6", "controller appeared", "modifier:8", "environment:2", "preference:a,b,modifier:2:8,modifier:4:4,modifier:6:6"]
+    },
+    {
+      "key": "step0SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:8": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:4": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step0SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1WrittenCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 7,
+        "root": 1
+      }
+    },
+    {
+      "key": "step1WrittenLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6", "controller appeared", "modifier:8", "environment:2", "preference:a,b,modifier:2:8,modifier:4:4,modifier:6:6"]
+    },
+    {
+      "key": "step1WrittenFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:8": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:4": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step1WrittenDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1LayoutCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 8,
+        "root": 1
+      }
+    },
+    {
+      "key": "step1LayoutLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6", "controller appeared", "modifier:8", "environment:2", "preference:a,b,modifier:2:8,modifier:4:4,modifier:6:6", "modifier:9", "environment:4", "preference:a,b,modifier:2:8,modifier:4:9,modifier:6:6"]
+    },
+    {
+      "key": "step1LayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:8": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:9": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step1LayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1SettledCounts",
+      "kind": "value",
+      "value": {
+        "modifier": 8,
+        "root": 1
+      }
+    },
+    {
+      "key": "step1SettledLog",
+      "kind": "value",
+      "value": ["root:1", "modifier:0", "environment:2", "modifier:0", "environment:6", "modifier:0", "environment:4", "preference:a,b,modifier:2:0,modifier:4:0,modifier:6:0", "appear:6", "appear:4", "appear:2", "modifier:2", "environment:2", "modifier:6", "environment:6", "modifier:4", "environment:4", "preference:a,b,modifier:2:2,modifier:4:4,modifier:6:6", "controller appeared", "modifier:8", "environment:2", "preference:a,b,modifier:2:8,modifier:4:4,modifier:6:6", "modifier:9", "environment:4", "preference:a,b,modifier:2:8,modifier:4:9,modifier:6:6"]
+    },
+    {
+      "key": "step1SettledFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [0.0, 62.0, 402.0, 149.2],
+        "b": [0.0, 376.4, 402.0, 149.2],
+        "modifier:2:8": [0.0, 219.2, 402.0, 149.2],
+        "modifier:4:9": [0.0, 533.6, 402.0, 149.2],
+        "modifier:6:6": [0.0, 690.8, 402.0, 149.2]
+      }
+    },
+    {
+      "key": "step1SettledDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ced11e5215bee26542a4a60a2c7e854184fdb7db2e281964c77e17fd4c65d508"
+}

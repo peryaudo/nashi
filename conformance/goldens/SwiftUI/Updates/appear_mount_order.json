@@ -1,0 +1,141 @@
+{
+  "probe": "SwiftUI/Updates/appear_mount_order",
+  "records": [
+    {
+      "key": "constructedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "constructedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "constructedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "loadedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "loadedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attachedCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachedFrames",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachedDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstLayoutCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "firstLayoutLog",
+      "kind": "value",
+      "value": ["root:1", "leaf:1", "preference:leaf:1", "appear"]
+    },
+    {
+      "key": "firstLayoutFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:1": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "firstLayoutDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialLog",
+      "kind": "value",
+      "value": ["root:1", "leaf:1", "preference:leaf:1", "appear", "controller appeared"]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "leaf:1": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialDone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e3ba83fdb6b9b66ab3ded74bf7ca45396574cc3818e1aa5c26db3b5a8a6b726"
+}

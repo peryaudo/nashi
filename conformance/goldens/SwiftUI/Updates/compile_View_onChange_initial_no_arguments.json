@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Updates/compile_View_onChange_initial_no_arguments",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fdcd8ddbaa22f31d952e85f2ee545de321561f67ba2d6a7f9a64770bef21f26"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Updates/equatable_content_replacement",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60e1192919a05172cd17b13a2de1c193459053429cc8167c6ff0314f79174a6"
+}
