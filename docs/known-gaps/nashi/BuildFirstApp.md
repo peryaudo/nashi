@@ -13,3 +13,8 @@ overload in its iOS coverage aggregation, producing a partial declaration row
 for `CGFloat.init(_:)`. The required report-generator correction is documented in
 [CGFloat](../../spec/Foundation/CGFloat.md#first-app-report-coverage). Workers
 may change `tools/` only in a harness item.
+
+Both Debug and Release builds now succeed, and their generated Info.plist files
+contain the scene manifest. The launch-screen generation, indirect input and
+iPad/iPhone orientation build settings emit unsupported-setting warnings. Their
+metadata generation is outside the currently supported Xcode setting subset.

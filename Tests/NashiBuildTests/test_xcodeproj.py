@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 import json
 import os
+import plistlib
 from pathlib import Path
 import subprocess
 import tempfile
@@ -63,20 +64,30 @@ class XcodeProjectTests(unittest.TestCase):
         return json.loads(result.stdout)
 
     def test_directory_build_selects_application_target(self):
+        generated = ('PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; '
+                     'PRODUCT_BUNDLE_IDENTIFIER = org.example.demo; MARKETING_VERSION = 1.0; '
+                     'CURRENT_PROJECT_VERSION = 1; '
+                     'INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; '
+                     'INFOPLIST_KEY_UILaunchScreen_Generation = YES;')
         self.file.write_text(PROJECT.replace('packageProductDependencies = (product,);', '')
                              .replace('buildPhases = (sources, resources);', 'buildPhases = (sources);')
                              .replace('settings = { COMPILER_FLAGS = "-D FEATURE"; };', '')
-                             .replace('OTHER = target; CUSTOM = (one, "two words");',
-                                      'PRODUCT_NAME = "$(TARGET_NAME)"; GENERATE_INFOPLIST_FILE = YES; '
-                                      'PRODUCT_BUNDLE_IDENTIFIER = org.example.demo; MARKETING_VERSION = 1.0; '
-                                      'CURRENT_PROJECT_VERSION = 1; SWIFT_OPTIMIZATION_LEVEL = "-Onone";'))
+                             .replace('OTHER = target; CUSTOM = (one, "two words");', generated)
+                             .replace('SWIFT_VERSION = 6.0;', 'SWIFT_VERSION = 6.0; ' + generated))
         (self.root / "Source Files/main.swift").write_text('print("application target")\n')
-        result = subprocess.run([REPOSITORY / "nashi", "build", self.root, "--json"],
-                                capture_output=True, text=True, timeout=120)
-        self.assertEqual(result.returncode, 0, result.stderr)
-        executable = Path(json.loads(result.stdout)["executable"])
-        self.assertEqual(executable, self.root / ".build/nashi/debug/Demo.app/Demo")
-        self.assertEqual(subprocess.check_output([executable], text=True), "application target\n")
+        for configuration in ("debug", "release"):
+            with self.subTest(configuration=configuration):
+                result = subprocess.run([REPOSITORY / "nashi", "build", self.root, "--json",
+                                         "--configuration", configuration],
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                executable = Path(json.loads(result.stdout)["executable"])
+                self.assertEqual(executable, self.root / f".build/nashi/{configuration}/Demo.app/Demo")
+                self.assertEqual(subprocess.check_output([executable], text=True), "application target\n")
+                info = plistlib.loads((executable.parent / "Info.plist").read_bytes())
+                self.assertEqual(info["UIApplicationSceneManifest"], {})
+                self.assertIn("unsupported generated Info.plist setting INFOPLIST_KEY_UILaunchScreen_Generation",
+                              result.stderr)
 
     def test_explicit_phases_and_configurations(self):
         debug = self.build(self.project, "--plan")

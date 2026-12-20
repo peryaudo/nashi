@@ -60,3 +60,12 @@ target without further dependencies, settings, plugins or resources is supported
 The package's manifest determines its sources and language mode. Compilation and
 linking occur in a staging directory, and publication uses the same bundle
 layout as SwiftPM app builds. Direct `.xcodeproj` arguments retain plan output.
+
+The application compiler uses `-Onone` and `-O` as the Debug and Release defaults
+when `SWIFT_OPTIMIZATION_LEVEL` is omitted. An explicit setting takes precedence.
+For generated Info.plist files, `INFOPLIST_KEY_UIApplicationSceneManifest_Generation`
+selects an empty scene manifest dictionary for `YES` and omits it for `NO`.
+The presence of the dictionary opts into the scene lifecycle as described in
+[SceneLifecycle](../UIKit/SceneLifecycle.md), D1. Remaining `INFOPLIST_KEY_*`
+settings generate individual unsupported-setting diagnostics. This includes the
+first app's launch screen, indirect input and device-specific orientation settings.

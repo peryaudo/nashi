@@ -750,6 +750,20 @@ def compile_package(source_root, dependency, scratch, flags, configuration):
     return obj
 
 
+def generated_info_settings(settings, info):
+    for key, value in sorted(settings.items()):
+        if not key.startswith("INFOPLIST_KEY_"):
+            continue
+        if key == "INFOPLIST_KEY_UIApplicationSceneManifest_Generation":
+            # SceneLifecycle.md D1: the presence of this dictionary selects scene launch.
+            if value == "YES":
+                info["UIApplicationSceneManifest"] = {}
+            elif value != "NO":
+                raise ValueError(f"{key} must be YES or NO")
+        else:
+            print(f"nashi: warning: unsupported generated Info.plist setting {key}", file=sys.stderr)
+
+
 def build_xcode_app(args, project, *, quiet=False):
     plan = XcodeProject(project).plan(args.configuration)
     package = Path(plan["source_root"])
@@ -773,6 +787,7 @@ def build_xcode_app(args, project, *, quiet=False):
             "CFBundleName": name, "CFBundlePackageType": "APPL",
             "CFBundleShortVersionString": settings["MARKETING_VERSION"],
             "CFBundleVersion": settings["CURRENT_PROJECT_VERSION"]}
+    generated_info_settings(settings, info)
     flags = target_flags()
     directory = package / ".build" / "nashi" / args.configuration
     directory.mkdir(parents=True, exist_ok=True)
@@ -787,7 +802,8 @@ def build_xcode_app(args, project, *, quiet=False):
         mode = {"5.0": "5", "6.0": "6"}.get(settings["SWIFT_VERSION"], settings["SWIFT_VERSION"])
         command = [flags["swiftc"], "-target", flags["triple"], *flags["swiftc_flags"],
                    "-I", str(scratch), "-module-name", name, "-swift-version", mode,
-                   settings["SWIFT_OPTIMIZATION_LEVEL"]]
+                   settings.get("SWIFT_OPTIMIZATION_LEVEL",
+                                "-O" if args.configuration == "release" else "-Onone")]
         for condition in settings.get("SWIFT_ACTIVE_COMPILATION_CONDITIONS", "").split():
             if condition != "$(inherited)":
                 command += ["-D", condition]
