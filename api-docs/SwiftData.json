@@ -131,7 +131,7 @@
     {
       "name": "Query:DynamicProperty",
       "kind": "conformance",
-      "declaration": "extension Query : SwiftUI.DynamicProperty",
+      "declaration": "extension Query : DynamicProperty",
       "availability": {
         "iOS": "17.0",
         "iPadOS": "17.0",
@@ -523,13 +523,13 @@
       "kind": "conformance",
       "declaration": "extension ModelConfiguration : DataStoreConfiguration",
       "availability": {
-        "iOS": "17.0",
-        "iPadOS": "17.0",
-        "macCatalyst": "17.0",
-        "macOS": "14.0",
-        "tvOS": "17.0",
-        "visionOS": "1.0",
-        "watchOS": "10.0"
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
