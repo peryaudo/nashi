@@ -1,0 +1,195 @@
+{
+  "probe": "SwiftData/Store/context_concurrent_to_one_optional",
+  "records": [
+    {
+      "key": "initial.members",
+      "kind": "value",
+      "value": [
+        [10],
+        [10]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "initial.parentsListed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "initial.firstArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "initial.secondArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "assigned.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "assigned.changes",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "assigned.parentsListed",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "assigned.firstArrays",
+      "kind": "value",
+      "value": [1, 2, 0]
+    },
+    {
+      "key": "assigned.secondArrays",
+      "kind": "value",
+      "value": [1, 2, 0]
+    },
+    {
+      "key": "inserted.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "inserted.changes",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "inserted.parentsListed",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inserted.firstArrays",
+      "kind": "value",
+      "value": [1, 2, 0]
+    },
+    {
+      "key": "inserted.secondArrays",
+      "kind": "value",
+      "value": [1, 2, 0]
+    },
+    {
+      "key": "newChanges",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "newParents",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "firstSaved.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "firstSaved.changes",
+      "kind": "value",
+      "value": [false, true, false, true]
+    },
+    {
+      "key": "firstSaved.parentsListed",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "firstSaved.firstArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "firstSaved.secondArrays",
+      "kind": "value",
+      "value": [1, 2, 0]
+    },
+    {
+      "key": "secondSaved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondSave.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 30]
+      ]
+    },
+    {
+      "key": "afterSecondSave.changes",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "afterSecondSave.parentsListed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSecondSave.firstArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "afterSecondSave.secondArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "heldNewChanges",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "heldNewParents",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "storedParentCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [10, 30]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": [1, null, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5580e4e37df4606abcac743a18cf6e5eba5c01266246e58892c4f651944c3613"
+}
