@@ -32,6 +32,7 @@ func probe_SwiftData_Store_delete_unpaired_required_stored_reference(_ r: Record
         let owner = Owner(1, target: target)
         context.insert(owner)
         try context.save()
+        let identifier = target.persistentModelID
         r.record("initialReference", owner.target === target)
         context.delete(target)
         do {
@@ -46,7 +47,8 @@ func probe_SwiftData_Store_delete_unpaired_required_stored_reference(_ r: Record
         let reader = ModelContext(container)
         let owners = try reader.fetch(FetchDescriptor<Owner>())
         r.record("storedOwnerCodes", owners.map { $0.code })
-        r.record("storedTargetCodes", owners.map { $0.target.code })
+        r.record("storedTargetIdentity", owners.map { $0.target.persistentModelID == identifier })
+        r.record("storedTargetAttached", owners.map { $0.target.modelContext === reader })
     } catch {
         let nsError = error as NSError
         r.record("setupOrCountErrorType", String(describing: type(of: error)))

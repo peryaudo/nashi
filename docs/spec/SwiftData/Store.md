@@ -748,3 +748,38 @@ once per fetch, save, rollback or lookup, including cyclic and shared graphs.
   `delete_unpaired_required_stored_reference`.
 
 These new cases await oracle goldens.
+
+### Ended the process
+
+With an owner and target saved and no inverse relationship on the target,
+`delete_unpaired_optional_target` and `delete_unpaired_required_stored_reference`
+ended the oracle process after deleting and saving the target. The diagnostic
+reports that the target instance was invalidated because its backing record
+could no longer be found in the store. The required-target case is bounded by
+`delete_unpaired_required_stored_fetch`, which successfully fetches the owner
+and reads its own code after the deletion. The terminating probes attempted
+to read the target's code through the owner's relationship in a fresh context.
+Reading a stored attribute of a related target requires its backing record
+still to exist. The optional case also attempted a later refetch; its original
+oracle run does not establish those later observations. The repaired probes
+check reference presence and identifier equality one step short of reading the
+missing target's stored attribute. The new `unpaired_optional_target_retained`
+and `unpaired_required_target_retained` cases read the target's code at the
+nearest valid input, leaving the saved target in the store.
+
+The other oracle answers establish the following.
+
+- `remove_required_child_save` removes the child from the held parent's array
+  immediately and marks the parent and removed child changed. Save throws
+  SwiftDataError.modelValidationFailure (domain SwiftData.SwiftDataError,
+  code 1). The held membership and change flags remain pending, while the
+  stored membership still contains both children. The pending and saved
+  reference probes show that both held children still reference the parent,
+  and the stored fetch and reference probes confirm the same committed links.
+- `delete_unpaired_required_target_save` records a nil schema inverse name
+  and a successful deletion save, leaving one stored owner and zero stored
+  targets. The pending and saved reference probes record that the held owner
+  still references the original target and can read its held code even after
+  that target is detached. The fresh-context fetch reads the owner's code.
+  This behavior differs from the validation error observed when a surviving
+  required reference has an inverse.

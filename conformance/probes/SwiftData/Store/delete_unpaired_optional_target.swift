@@ -32,6 +32,7 @@ func probe_SwiftData_Store_delete_unpaired_optional_target(_ r: Recorder) {
         let owner = Owner(1, target: target)
         context.insert(owner)
         try context.save()
+        let identifier = target.persistentModelID
         func observe(_ phase: String) {
             r.record(phase + ".sameTarget", owner.target === target)
             r.record(phase + ".nilReference", owner.target == nil)
@@ -55,7 +56,8 @@ func probe_SwiftData_Store_delete_unpaired_optional_target(_ r: Recorder) {
         let reader = ModelContext(container)
         let owners = try reader.fetch(FetchDescriptor<Owner>())
         r.record("storedOwnerCodes", owners.map { $0.code })
-        r.record("storedTargetCodes", owners.map { $0.target?.code })
+        r.record("storedReferenceNil", owners.map { $0.target == nil })
+        r.record("storedTargetIdentity", owners.map { $0.target?.persistentModelID == identifier })
         r.record("storedTargetCount", try reader.fetchCount(FetchDescriptor<Target>()))
         let refetched = try context.fetch(FetchDescriptor<Owner>())
         r.record("refetchedNil", refetched.map { $0.target == nil })
