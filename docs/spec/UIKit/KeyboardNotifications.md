@@ -81,6 +81,16 @@ No page gives the text of a name or key. No rule generates the texts, so the dom
 One for each of the eight entries this item adds, with the name the entry gives. Each reads the constant in a function that is
 nonisolated and has an annotated result (`NSNotification.Name` or `String`) and records `compiles`.
 
+## Probe coverage
+
+The public probes record each of the eleven strings individually and read each through `UIResponder`, `UIApplication` and
+`UIView`. For each of the six notification names, a separate public probe posts once on its own notification center with
+an ordinary object and five distinct string payloads under the five keyboard keys. Each observer has its own log, so the
+records distinguish delivery, sender identity, payload preservation and collisions without depending on observer order.
+String payloads exercise the constants as keys in app-created notifications; D3 and the system's payload types remain open.
+The holdout repeats the inheritance behavior through other responder subclasses and the delivery behavior with different
+payloads. Its sources are under `conformance/holdout/`.
+
 ## Not probed
 
 - D1 to D3. They need a keyboard to appear, which needs a focused text input. The inputs that would settle them: a text field in the
