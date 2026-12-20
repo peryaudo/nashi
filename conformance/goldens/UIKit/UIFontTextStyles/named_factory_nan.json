@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_factory_nan",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "nan", "nan", "nan", "nan"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5813664c37fdf8a2c81e7bf8ceb08afd524942f32174f853f5ed76c72b54efdb"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/rustic_barn_doorway",
+  "records": [
+    {
+      "key": "14.25",
+      "kind": "value",
+      "value": 7.500732
+    },
+    {
+      "key": "20.75",
+      "kind": "value",
+      "value": 10.790405
+    },
+    {
+      "key": "27.25",
+      "kind": "value",
+      "value": 13.851196
+    },
+    {
+      "key": "42.0",
+      "kind": "value",
+      "value": 21.328125
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fabfc7e7568e59ee3dcb33e8d69194ade1b4d8c09ab525097e664c9ce08eea7c"
+}

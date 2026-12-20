@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/prairie_bison_herd",
+  "records": [
+    {
+      "key": "13.75",
+      "kind": "value",
+      "value": [7.546387, 7.546387]
+    },
+    {
+      "key": "20.75",
+      "kind": "value",
+      "value": [11.317261, 11.317261]
+    },
+    {
+      "key": "25.5",
+      "kind": "value",
+      "value": [13.770996, 13.770996]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "467e570690d42220954526fdc5b18e82e4a3141176b2639ac23cfdce11540a25"
+}

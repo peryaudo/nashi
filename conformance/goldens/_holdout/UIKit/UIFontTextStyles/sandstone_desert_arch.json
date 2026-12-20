@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/sandstone_desert_arch",
+  "records": [
+    {
+      "key": "19.625",
+      "kind": "value",
+      "value": [10.253296, 10.253296]
+    },
+    {
+      "key": "22.75",
+      "kind": "value",
+      "value": [11.697144, 11.697144]
+    },
+    {
+      "key": "36.0",
+      "kind": "value",
+      "value": [18.28125, 18.28125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19139e903511878fcfaea2440b6b665acc7417b0c6527a1c2e54b531c5234ccd"
+}

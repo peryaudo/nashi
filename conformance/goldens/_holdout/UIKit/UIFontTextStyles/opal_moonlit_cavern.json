@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/opal_moonlit_cavern",
+  "records": [
+    {
+      "key": "12.25",
+      "kind": "value",
+      "value": 6.49585
+    },
+    {
+      "key": "19.375",
+      "kind": "value",
+      "value": 10.226746
+    },
+    {
+      "key": "23.25",
+      "kind": "value",
+      "value": 12.056396
+    },
+    {
+      "key": "43.0",
+      "kind": "value",
+      "value": 22.087891
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f57f840711ca8af6126c708f6f8f6343564980ae60b973ae2cd4797605b1fba6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_factory_infinity",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": ["infinity", "infinity", "-infinity", "infinity", "nan", "infinity", "nan"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daf4c4fcb6999cba969542c50f5fe4fd0468df5f37ec3ad3473be872b8f8dcc0"
+}

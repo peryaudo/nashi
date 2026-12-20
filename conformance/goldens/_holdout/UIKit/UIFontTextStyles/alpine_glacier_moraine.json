@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/alpine_glacier_moraine",
+  "records": [
+    {
+      "key": "10.5",
+      "kind": "value",
+      "value": 5.644775
+    },
+    {
+      "key": "18.75",
+      "kind": "value",
+      "value": 10.061646
+    },
+    {
+      "key": "24.5",
+      "kind": "value",
+      "value": 12.884033
+    },
+    {
+      "key": "39.0",
+      "kind": "value",
+      "value": 20.414063
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0a6c7398f9f592cbfc7cc0d4a729f36bfbbf2e585b8a443318f4d5142ca20eb"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_resize_bold_from_small",
+  "records": [
+    {
+      "key": "17.0",
+      "kind": "value",
+      "value": [9.13916, 9.13916]
+    },
+    {
+      "key": "19.0",
+      "kind": "value",
+      "value": [10.186523, 10.186523]
+    },
+    {
+      "key": "20.0",
+      "kind": "value",
+      "value": [10.683594, 10.683594]
+    },
+    {
+      "key": "24.0",
+      "kind": "value",
+      "value": [12.621094, 12.621094]
+    },
+    {
+      "key": "28.0",
+      "kind": "value",
+      "value": [14.65625, 14.65625]
+    },
+    {
+      "key": "34.0",
+      "kind": "value",
+      "value": [17.796875, 17.796875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1343fab3f679853389744bfb2927685841796f631bd7f0ce865cf30d85547d43"
+}

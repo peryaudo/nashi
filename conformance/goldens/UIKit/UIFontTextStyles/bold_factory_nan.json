@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_factory_nan",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313, 0.0, 8.455078, 6.404297]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70899aaf99cf1b236aa608b95b5e5729ab43845414eaa756ff4444e026200bfc"
+}

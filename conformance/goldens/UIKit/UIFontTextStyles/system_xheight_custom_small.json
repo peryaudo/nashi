@@ -1,0 +1,173 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_custom_small",
+  "records": [
+    {
+      "key": "12.5.-0.9",
+      "kind": "value",
+      "value": 6.567383
+    },
+    {
+      "key": "12.5.-0.65",
+      "kind": "value",
+      "value": 6.567383
+    },
+    {
+      "key": "12.5.-0.45",
+      "kind": "value",
+      "value": 6.573486
+    },
+    {
+      "key": "12.5.-0.15",
+      "kind": "value",
+      "value": 6.57959
+    },
+    {
+      "key": "12.5.0.125",
+      "kind": "value",
+      "value": 6.610107
+    },
+    {
+      "key": "12.5.0.25",
+      "kind": "value",
+      "value": 6.640625
+    },
+    {
+      "key": "12.5.0.35",
+      "kind": "value",
+      "value": 6.695557
+    },
+    {
+      "key": "12.5.0.5",
+      "kind": "value",
+      "value": 6.768799
+    },
+    {
+      "key": "12.5.0.7",
+      "kind": "value",
+      "value": 6.860352
+    },
+    {
+      "key": "12.5.0.8",
+      "kind": "value",
+      "value": 6.860352
+    },
+    {
+      "key": "12.5.0.9",
+      "kind": "value",
+      "value": 6.860352
+    },
+    {
+      "key": "17.0.-0.9",
+      "kind": "value",
+      "value": 8.931641
+    },
+    {
+      "key": "17.0.-0.65",
+      "kind": "value",
+      "value": 8.931641
+    },
+    {
+      "key": "17.0.-0.45",
+      "kind": "value",
+      "value": 8.939941
+    },
+    {
+      "key": "17.0.-0.15",
+      "kind": "value",
+      "value": 8.948242
+    },
+    {
+      "key": "17.0.0.125",
+      "kind": "value",
+      "value": 8.989746
+    },
+    {
+      "key": "17.0.0.25",
+      "kind": "value",
+      "value": 9.03125
+    },
+    {
+      "key": "17.0.0.35",
+      "kind": "value",
+      "value": 9.105957
+    },
+    {
+      "key": "17.0.0.5",
+      "kind": "value",
+      "value": 9.205566
+    },
+    {
+      "key": "17.0.0.7",
+      "kind": "value",
+      "value": 9.330078
+    },
+    {
+      "key": "17.0.0.8",
+      "kind": "value",
+      "value": 9.330078
+    },
+    {
+      "key": "17.0.0.9",
+      "kind": "value",
+      "value": 9.330078
+    },
+    {
+      "key": "19.0.-0.9",
+      "kind": "value",
+      "value": 9.95459
+    },
+    {
+      "key": "19.0.-0.65",
+      "kind": "value",
+      "value": 9.95459
+    },
+    {
+      "key": "19.0.-0.45",
+      "kind": "value",
+      "value": 9.963867
+    },
+    {
+      "key": "19.0.-0.15",
+      "kind": "value",
+      "value": 9.963867
+    },
+    {
+      "key": "19.0.0.125",
+      "kind": "value",
+      "value": 10.010254
+    },
+    {
+      "key": "19.0.0.25",
+      "kind": "value",
+      "value": 10.065918
+    },
+    {
+      "key": "19.0.0.35",
+      "kind": "value",
+      "value": 10.149414
+    },
+    {
+      "key": "19.0.0.5",
+      "kind": "value",
+      "value": 10.260742
+    },
+    {
+      "key": "19.0.0.7",
+      "kind": "value",
+      "value": 10.40918
+    },
+    {
+      "key": "19.0.0.8",
+      "kind": "value",
+      "value": 10.40918
+    },
+    {
+      "key": "19.0.0.9",
+      "kind": "value",
+      "value": 10.40918
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "188dd3d57810c5c1e8d0d7b1ee2a96a675ac7d4ab226da8e8e8ac100a64f57dd"
+}

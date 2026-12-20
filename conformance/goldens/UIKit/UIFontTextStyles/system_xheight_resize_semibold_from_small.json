@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_resize_semibold_from_small",
+  "records": [
+    {
+      "key": "17.0",
+      "kind": "value",
+      "value": [9.072754, 9.072754]
+    },
+    {
+      "key": "19.0",
+      "kind": "value",
+      "value": [10.112305, 10.112305]
+    },
+    {
+      "key": "20.0",
+      "kind": "value",
+      "value": [10.595703, 10.595703]
+    },
+    {
+      "key": "24.0",
+      "kind": "value",
+      "value": [12.492188, 12.492188]
+    },
+    {
+      "key": "28.0",
+      "kind": "value",
+      "value": [14.492188, 14.492188]
+    },
+    {
+      "key": "34.0",
+      "kind": "value",
+      "value": [17.597656, 17.597656]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f68342539841f318fd884431e3187dbfa90f708602f276c659b2158bc50fc5e"
+}

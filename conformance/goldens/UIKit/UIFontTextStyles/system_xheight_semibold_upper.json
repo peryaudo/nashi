@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_semibold_upper",
+  "records": [
+    {
+      "key": "29.0",
+      "kind": "value",
+      "value": 15.009766
+    },
+    {
+      "key": "30.0",
+      "kind": "value",
+      "value": 15.527344
+    },
+    {
+      "key": "31.0",
+      "kind": "value",
+      "value": 16.044922
+    },
+    {
+      "key": "32.0",
+      "kind": "value",
+      "value": 16.5625
+    },
+    {
+      "key": "33.0",
+      "kind": "value",
+      "value": 17.080078
+    },
+    {
+      "key": "34.0",
+      "kind": "value",
+      "value": 17.597656
+    },
+    {
+      "key": "36.0",
+      "kind": "value",
+      "value": 18.632813
+    },
+    {
+      "key": "40.0",
+      "kind": "value",
+      "value": 20.703125
+    },
+    {
+      "key": "48.0",
+      "kind": "value",
+      "value": 24.84375
+    },
+    {
+      "key": "64.0",
+      "kind": "value",
+      "value": 33.125
+    },
+    {
+      "key": "100.0",
+      "kind": "value",
+      "value": 51.757813
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3a8807980732fa1dfadeb0a0bbb5a87e250ef283240a8290ecc24cda41826c"
+}

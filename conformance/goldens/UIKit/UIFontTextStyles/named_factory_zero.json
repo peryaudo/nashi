@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_factory_zero",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77250efe3efd256085e83ae0bb8bb263b5ccfef7c660a9e319372baee619d7b3"
+}

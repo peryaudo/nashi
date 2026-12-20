@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_unknown_default",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.040234, -2.759766, 13.8, 0.0, 8.607422, 6.275391]
+    },
+    {
+      "key": "equalsBody",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00a5c039fbfa47197a7a1c76f18e632fc0353661b21e4c0ebfc424c4dda2c1f4"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/descriptor_metrics_body",
+  "records": [
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0.metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 1.712891, 11.978027, 9.072754]
+    },
+    {
+      "key": "0.0.bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20.0.metrics",
+      "kind": "value",
+      "value": [20.0, 19.042969, -4.824219, 23.867188, 2.015165, 14.091797, 10.595703]
+    },
+    {
+      "key": "20.0.bold",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "960b8d00c627e7bd9ef6030f6bfa38b01eabeb8ad9c3290e9ddd706cb6e7cda8"
+}

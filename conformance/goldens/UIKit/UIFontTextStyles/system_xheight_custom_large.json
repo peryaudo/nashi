@@ -1,0 +1,118 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_custom_large",
+  "records": [
+    {
+      "key": "34.0.-0.9",
+      "kind": "value",
+      "value": 17.265625
+    },
+    {
+      "key": "34.0.-0.65",
+      "kind": "value",
+      "value": 17.265625
+    },
+    {
+      "key": "34.0.-0.45",
+      "kind": "value",
+      "value": 17.265625
+    },
+    {
+      "key": "34.0.-0.15",
+      "kind": "value",
+      "value": 17.265625
+    },
+    {
+      "key": "34.0.0.125",
+      "kind": "value",
+      "value": 17.365234
+    },
+    {
+      "key": "34.0.0.25",
+      "kind": "value",
+      "value": 17.498047
+    },
+    {
+      "key": "34.0.0.35",
+      "kind": "value",
+      "value": 17.697266
+    },
+    {
+      "key": "34.0.0.5",
+      "kind": "value",
+      "value": 17.979492
+    },
+    {
+      "key": "34.0.0.7",
+      "kind": "value",
+      "value": 18.328125
+    },
+    {
+      "key": "34.0.0.8",
+      "kind": "value",
+      "value": 18.328125
+    },
+    {
+      "key": "34.0.0.9",
+      "kind": "value",
+      "value": 18.328125
+    },
+    {
+      "key": "48.0.-0.9",
+      "kind": "value",
+      "value": 24.375
+    },
+    {
+      "key": "48.0.-0.65",
+      "kind": "value",
+      "value": 24.375
+    },
+    {
+      "key": "48.0.-0.45",
+      "kind": "value",
+      "value": 24.375
+    },
+    {
+      "key": "48.0.-0.15",
+      "kind": "value",
+      "value": 24.375
+    },
+    {
+      "key": "48.0.0.125",
+      "kind": "value",
+      "value": 24.515625
+    },
+    {
+      "key": "48.0.0.25",
+      "kind": "value",
+      "value": 24.703125
+    },
+    {
+      "key": "48.0.0.35",
+      "kind": "value",
+      "value": 24.984375
+    },
+    {
+      "key": "48.0.0.5",
+      "kind": "value",
+      "value": 25.382813
+    },
+    {
+      "key": "48.0.0.7",
+      "kind": "value",
+      "value": 25.875
+    },
+    {
+      "key": "48.0.0.8",
+      "kind": "value",
+      "value": 25.875
+    },
+    {
+      "key": "48.0.0.9",
+      "kind": "value",
+      "value": 25.875
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "056bdca8d0c254ba729d7ddb232bb2ee8aad1543061eccdfd2280ec5e2da58b5"
+}

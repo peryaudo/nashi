@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/crimson_tulip_bouquet",
+  "records": [
+    {
+      "key": "14.5",
+      "kind": "value",
+      "value": 7.674805
+    },
+    {
+      "key": "19.875",
+      "kind": "value",
+      "value": 10.442139
+    },
+    {
+      "key": "23.5",
+      "kind": "value",
+      "value": 12.140137
+    },
+    {
+      "key": "37.0",
+      "kind": "value",
+      "value": 18.95166
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "864069faacc71a52dff0419f02297a8b51983b8d2e752b956f6613ccb6785c24"
+}

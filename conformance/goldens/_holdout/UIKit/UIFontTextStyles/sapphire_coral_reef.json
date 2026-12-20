@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/sapphire_coral_reef",
+  "records": [
+    {
+      "key": "15.25",
+      "kind": "value",
+      "value": 8.369629
+    },
+    {
+      "key": "20.625",
+      "kind": "value",
+      "value": 11.249084
+    },
+    {
+      "key": "29.5",
+      "kind": "value",
+      "value": 15.902344
+    },
+    {
+      "key": "60.0",
+      "kind": "value",
+      "value": 32.34375
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa9a595d118f90c5b949bbf7b8e05169d6392686d90116c28dc55272c6e90c81"
+}

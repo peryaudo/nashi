@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/purple_heather_blossoms",
+  "records": [
+    {
+      "key": "16.5",
+      "kind": "value",
+      "value": 8.677002
+    },
+    {
+      "key": "19.625",
+      "kind": "value",
+      "value": 10.253296
+    },
+    {
+      "key": "25.5",
+      "kind": "value",
+      "value": 12.999023
+    },
+    {
+      "key": "38.0",
+      "kind": "value",
+      "value": 19.296875
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5c72ce97974d976b447723d7fe3c4d6bcf1fd490234bb42cbff1aac3ba3ad73"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_factory_negative_infinity",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313, 0.0, 8.455078, 6.404297]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c58241a5737955540b9d3a265aec37f1a1c4dd33dd413faeb338a29e1dfbada2"
+}

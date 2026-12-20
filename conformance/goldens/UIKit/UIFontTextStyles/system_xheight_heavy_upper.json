@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_heavy_upper",
+  "records": [
+    {
+      "key": "29.0",
+      "kind": "value",
+      "value": 15.42041
+    },
+    {
+      "key": "30.0",
+      "kind": "value",
+      "value": 15.952148
+    },
+    {
+      "key": "31.0",
+      "kind": "value",
+      "value": 16.483887
+    },
+    {
+      "key": "32.0",
+      "kind": "value",
+      "value": 17.015625
+    },
+    {
+      "key": "33.0",
+      "kind": "value",
+      "value": 17.547363
+    },
+    {
+      "key": "34.0",
+      "kind": "value",
+      "value": 18.079102
+    },
+    {
+      "key": "36.0",
+      "kind": "value",
+      "value": 19.142578
+    },
+    {
+      "key": "40.0",
+      "kind": "value",
+      "value": 21.269531
+    },
+    {
+      "key": "48.0",
+      "kind": "value",
+      "value": 25.523438
+    },
+    {
+      "key": "64.0",
+      "kind": "value",
+      "value": 34.03125
+    },
+    {
+      "key": "100.0",
+      "kind": "value",
+      "value": 53.173828
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59e1f4a3c609f9825c4a1f2fe9eb8324fdcddc3cab81827e83f3af8105089088"
+}

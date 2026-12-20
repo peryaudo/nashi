@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/amber_lighthouse_beacon",
+  "records": [
+    {
+      "key": "13.5",
+      "kind": "value",
+      "value": 7.099365
+    },
+    {
+      "key": "19.125",
+      "kind": "value",
+      "value": 10.020081
+    },
+    {
+      "key": "21.5",
+      "kind": "value",
+      "value": 11.12793
+    },
+    {
+      "key": "35.0",
+      "kind": "value",
+      "value": 17.773438
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54eeddbc7dbc319f437966df035065e4058f5ba49a1506fa0d0d9e8691ff85b7"
+}

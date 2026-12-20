@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_factory_infinity",
+  "records": [
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": ["infinity", "infinity", "-infinity", "infinity", "nan", "infinity", "nan"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f642a02f0bd257cd691d1f0f9fbbd4e14e451faf3244f0e058a4a299d071775a"
+}

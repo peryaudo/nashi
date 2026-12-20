@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/ivory_seashell_collection",
+  "records": [
+    {
+      "key": "11.5",
+      "kind": "value",
+      "value": 6.041992
+    },
+    {
+      "key": "18.25",
+      "kind": "value",
+      "value": 9.570557
+    },
+    {
+      "key": "22.5",
+      "kind": "value",
+      "value": 11.57959
+    },
+    {
+      "key": "45.0",
+      "kind": "value",
+      "value": 22.851563
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e2ef664f408504c96d3b7a24c0665afb28d1b8f43a9a4838239815b01a5a837"
+}

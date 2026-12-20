@@ -1,0 +1,228 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_custom_transition",
+  "records": [
+    {
+      "key": "20.0.-0.9",
+      "kind": "value",
+      "value": 10.429688
+    },
+    {
+      "key": "20.0.-0.65",
+      "kind": "value",
+      "value": 10.429688
+    },
+    {
+      "key": "20.0.-0.45",
+      "kind": "value",
+      "value": 10.429688
+    },
+    {
+      "key": "20.0.-0.15",
+      "kind": "value",
+      "value": 10.439453
+    },
+    {
+      "key": "20.0.0.125",
+      "kind": "value",
+      "value": 10.488281
+    },
+    {
+      "key": "20.0.0.25",
+      "kind": "value",
+      "value": 10.546875
+    },
+    {
+      "key": "20.0.0.35",
+      "kind": "value",
+      "value": 10.644531
+    },
+    {
+      "key": "20.0.0.5",
+      "kind": "value",
+      "value": 10.771484
+    },
+    {
+      "key": "20.0.0.7",
+      "kind": "value",
+      "value": 10.927734
+    },
+    {
+      "key": "20.0.0.8",
+      "kind": "value",
+      "value": 10.927734
+    },
+    {
+      "key": "20.0.0.9",
+      "kind": "value",
+      "value": 10.927734
+    },
+    {
+      "key": "22.0.-0.9",
+      "kind": "value",
+      "value": 11.354492
+    },
+    {
+      "key": "22.0.-0.65",
+      "kind": "value",
+      "value": 11.354492
+    },
+    {
+      "key": "22.0.-0.45",
+      "kind": "value",
+      "value": 11.365234
+    },
+    {
+      "key": "22.0.-0.15",
+      "kind": "value",
+      "value": 11.365234
+    },
+    {
+      "key": "22.0.0.125",
+      "kind": "value",
+      "value": 11.418945
+    },
+    {
+      "key": "22.0.0.25",
+      "kind": "value",
+      "value": 11.494141
+    },
+    {
+      "key": "22.0.0.35",
+      "kind": "value",
+      "value": 11.612305
+    },
+    {
+      "key": "22.0.0.5",
+      "kind": "value",
+      "value": 11.762695
+    },
+    {
+      "key": "22.0.0.7",
+      "kind": "value",
+      "value": 11.956055
+    },
+    {
+      "key": "22.0.0.8",
+      "kind": "value",
+      "value": 11.956055
+    },
+    {
+      "key": "22.0.0.9",
+      "kind": "value",
+      "value": 11.956055
+    },
+    {
+      "key": "24.0.-0.9",
+      "kind": "value",
+      "value": 12.269531
+    },
+    {
+      "key": "24.0.-0.65",
+      "kind": "value",
+      "value": 12.269531
+    },
+    {
+      "key": "24.0.-0.45",
+      "kind": "value",
+      "value": 12.269531
+    },
+    {
+      "key": "24.0.-0.15",
+      "kind": "value",
+      "value": 12.269531
+    },
+    {
+      "key": "24.0.0.125",
+      "kind": "value",
+      "value": 12.339844
+    },
+    {
+      "key": "24.0.0.25",
+      "kind": "value",
+      "value": 12.421875
+    },
+    {
+      "key": "24.0.0.35",
+      "kind": "value",
+      "value": 12.5625
+    },
+    {
+      "key": "24.0.0.5",
+      "kind": "value",
+      "value": 12.738281
+    },
+    {
+      "key": "24.0.0.7",
+      "kind": "value",
+      "value": 12.984375
+    },
+    {
+      "key": "24.0.0.8",
+      "kind": "value",
+      "value": 12.984375
+    },
+    {
+      "key": "24.0.0.9",
+      "kind": "value",
+      "value": 12.984375
+    },
+    {
+      "key": "28.0.-0.9",
+      "kind": "value",
+      "value": 14.21875
+    },
+    {
+      "key": "28.0.-0.65",
+      "kind": "value",
+      "value": 14.21875
+    },
+    {
+      "key": "28.0.-0.45",
+      "kind": "value",
+      "value": 14.21875
+    },
+    {
+      "key": "28.0.-0.15",
+      "kind": "value",
+      "value": 14.21875
+    },
+    {
+      "key": "28.0.0.125",
+      "kind": "value",
+      "value": 14.300781
+    },
+    {
+      "key": "28.0.0.25",
+      "kind": "value",
+      "value": 14.410156
+    },
+    {
+      "key": "28.0.0.35",
+      "kind": "value",
+      "value": 14.574219
+    },
+    {
+      "key": "28.0.0.5",
+      "kind": "value",
+      "value": 14.806641
+    },
+    {
+      "key": "28.0.0.7",
+      "kind": "value",
+      "value": 15.09375
+    },
+    {
+      "key": "28.0.0.8",
+      "kind": "value",
+      "value": 15.09375
+    },
+    {
+      "key": "28.0.0.9",
+      "kind": "value",
+      "value": 15.09375
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69f08b4fb884f9c8398cd108e4a0ec1c8681985f4ea33759fa9d190c9092f892"
+}

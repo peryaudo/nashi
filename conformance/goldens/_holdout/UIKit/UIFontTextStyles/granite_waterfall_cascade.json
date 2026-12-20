@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/granite_waterfall_cascade",
+  "records": [
+    {
+      "key": "15.5",
+      "kind": "value",
+      "value": 8.423584
+    },
+    {
+      "key": "20.125",
+      "kind": "value",
+      "value": 10.878113
+    },
+    {
+      "key": "26.5",
+      "kind": "value",
+      "value": 14.116943
+    },
+    {
+      "key": "55.0",
+      "kind": "value",
+      "value": 29.245605
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5532123d2482c6dac23158bb5ca6d50cdb380d96addf59f56c5352dc3d196a7a"
+}

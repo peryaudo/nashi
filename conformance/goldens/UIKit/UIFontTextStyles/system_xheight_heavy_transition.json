@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_heavy_transition",
+  "records": [
+    {
+      "key": "19.25",
+      "kind": "value",
+      "value": 10.43335
+    },
+    {
+      "key": "19.5",
+      "kind": "value",
+      "value": 10.559326
+    },
+    {
+      "key": "19.75",
+      "kind": "value",
+      "value": 10.685059
+    },
+    {
+      "key": "20.0",
+      "kind": "value",
+      "value": 10.820313
+    },
+    {
+      "key": "20.25",
+      "kind": "value",
+      "value": 10.945679
+    },
+    {
+      "key": "20.5",
+      "kind": "value",
+      "value": 11.070801
+    },
+    {
+      "key": "21.0",
+      "kind": "value",
+      "value": 11.320313
+    },
+    {
+      "key": "22.0",
+      "kind": "value",
+      "value": 11.827148
+    },
+    {
+      "key": "23.0",
+      "kind": "value",
+      "value": 12.319824
+    },
+    {
+      "key": "24.0",
+      "kind": "value",
+      "value": 12.808594
+    },
+    {
+      "key": "25.0",
+      "kind": "value",
+      "value": 13.330078
+    },
+    {
+      "key": "26.0",
+      "kind": "value",
+      "value": 13.850586
+    },
+    {
+      "key": "27.0",
+      "kind": "value",
+      "value": 14.370117
+    },
+    {
+      "key": "28.0",
+      "kind": "value",
+      "value": 14.888672
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1b26c86f53db2ee3c45d1b0cbdb0482dfdd94d8707374635d63df7370d6dabd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/willow_creek_tributary",
+  "records": [
+    {
+      "key": "18.25",
+      "kind": "value",
+      "value": [9.659668, 9.659668]
+    },
+    {
+      "key": "23.5",
+      "kind": "value",
+      "value": [12.174561, 12.174561]
+    },
+    {
+      "key": "31.5",
+      "kind": "value",
+      "value": [16.180664, 16.180664]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb3a5e0985a0e85935bceba95a2f27a35d08cc7ef3e1cae19340a847d33e4041"
+}

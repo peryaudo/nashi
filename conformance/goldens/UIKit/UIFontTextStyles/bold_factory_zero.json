@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_factory_zero",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f99488a95cd5a9bd07d882aff1f66bafdea46e7415ac3a1ddc7bba71b2c696"
+}

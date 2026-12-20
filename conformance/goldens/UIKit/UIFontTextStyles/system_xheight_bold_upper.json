@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_bold_upper",
+  "records": [
+    {
+      "key": "29.0",
+      "kind": "value",
+      "value": 15.179688
+    },
+    {
+      "key": "30.0",
+      "kind": "value",
+      "value": 15.703125
+    },
+    {
+      "key": "31.0",
+      "kind": "value",
+      "value": 16.226563
+    },
+    {
+      "key": "32.0",
+      "kind": "value",
+      "value": 16.75
+    },
+    {
+      "key": "33.0",
+      "kind": "value",
+      "value": 17.273438
+    },
+    {
+      "key": "34.0",
+      "kind": "value",
+      "value": 17.796875
+    },
+    {
+      "key": "36.0",
+      "kind": "value",
+      "value": 18.84375
+    },
+    {
+      "key": "40.0",
+      "kind": "value",
+      "value": 20.9375
+    },
+    {
+      "key": "48.0",
+      "kind": "value",
+      "value": 25.125
+    },
+    {
+      "key": "64.0",
+      "kind": "value",
+      "value": 33.5
+    },
+    {
+      "key": "100.0",
+      "kind": "value",
+      "value": 52.34375
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e07c9544f305dd32644b99e3e6dac60498a809cc96c0f73514df4d365cddef8e"
+}

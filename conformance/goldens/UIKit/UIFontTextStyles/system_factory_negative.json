@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_factory_negative",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313, 0.0, 8.455078, 6.316406]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf7670d267ed7df041e6d4a7a8ca309203e07cdb34ca1a18e9b98611fa549631"
+}

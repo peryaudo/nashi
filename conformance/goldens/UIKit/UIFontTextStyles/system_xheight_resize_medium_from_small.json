@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_resize_medium_from_small",
+  "records": [
+    {
+      "key": "17.0",
+      "kind": "value",
+      "value": [9.014648, 9.014648]
+    },
+    {
+      "key": "19.0",
+      "kind": "value",
+      "value": [10.047363, 10.047363]
+    },
+    {
+      "key": "20.0",
+      "kind": "value",
+      "value": [10.527344, 10.527344]
+    },
+    {
+      "key": "24.0",
+      "kind": "value",
+      "value": [12.398438, 12.398438]
+    },
+    {
+      "key": "28.0",
+      "kind": "value",
+      "value": [14.382813, 14.382813]
+    },
+    {
+      "key": "34.0",
+      "kind": "value",
+      "value": [17.464844, 17.464844]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e835fee033b33f7521bf0f979d8dc7654d7c356bf32525f50b755ff162fabc14"
+}

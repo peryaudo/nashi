@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weighted_factory_negative_infinity",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313, 0.0, 8.455078, 6.404297]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acda44dd9349b7575d140fda7d4a00a2d5a2c017d98cec1bf348edf47b4e3204"
+}

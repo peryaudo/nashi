@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_factory_weight_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eed9d05f1af5c406663f778dacc180d5eb2caa5cfd30d95455780ea44f66850f"
+}

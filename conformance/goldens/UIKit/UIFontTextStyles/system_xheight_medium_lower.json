@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_xheight_medium_lower",
+  "records": [
+    {
+      "key": "8.0",
+      "kind": "value",
+      "value": 4.242188
+    },
+    {
+      "key": "10.0",
+      "kind": "value",
+      "value": 5.302734
+    },
+    {
+      "key": "12.0",
+      "kind": "value",
+      "value": 6.363281
+    },
+    {
+      "key": "12.5",
+      "kind": "value",
+      "value": 6.628418
+    },
+    {
+      "key": "13.0",
+      "kind": "value",
+      "value": 6.893555
+    },
+    {
+      "key": "14.0",
+      "kind": "value",
+      "value": 7.423828
+    },
+    {
+      "key": "15.0",
+      "kind": "value",
+      "value": 7.954102
+    },
+    {
+      "key": "16.0",
+      "kind": "value",
+      "value": 8.484375
+    },
+    {
+      "key": "17.0",
+      "kind": "value",
+      "value": 9.014648
+    },
+    {
+      "key": "18.0",
+      "kind": "value",
+      "value": 9.536133
+    },
+    {
+      "key": "18.5",
+      "kind": "value",
+      "value": 9.791992
+    },
+    {
+      "key": "19.0",
+      "kind": "value",
+      "value": 10.047363
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f48c7986ead8c56cee4fe353a2c9c693f118c60911bf458177b1d79da1829324"
+}

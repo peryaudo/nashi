@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/copper_windmill_sails",
+  "records": [
+    {
+      "key": "13.5",
+      "kind": "value",
+      "value": [7.270752, 7.270752]
+    },
+    {
+      "key": "21.5",
+      "kind": "value",
+      "value": [11.442871, 11.442871]
+    },
+    {
+      "key": "27.5",
+      "kind": "value",
+      "value": [14.434814, 14.434814]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd0cc939f3adfa4468bf5b446c42a4243de20f94ea3b59a013161d890c69570b"
+}
