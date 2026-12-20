@@ -289,7 +289,9 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   For nested observers, record each observer's sequence of values when the inner action writes state that changes
   the preference, with and without calling layoutIfNeeded() during the action. The logs are separate for each subscriber.
   For an action that raises the state behind its preference on each delivery, record delivery and body counts
-  when layout returns and after bounded run-loop turns. Stop writing after fifty writes to bound the feedback.
+  when layout returns and after bounded run-loop turns. Compare the fifty-write cap with a separate three-hundred-write
+  cap (`preference_feedback_three_hundred`). If the longer sequence reaches its cap before layout returns, it establishes
+  a lower bound on synchronous passes. If it stops earlier, subsequent turns distinguish deferred passes from halted feedback.
 - P2. The order and number of `reduce` calls for three siblings, and whether a sibling without a value takes part.
 - P3. Two `preference` modifiers for one key on one view: which value reaches the parent.
 - P4. Whether `EmptyView().preference(...)` gives a value.
@@ -315,7 +317,6 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 
 ## Not probed
 
-- A preference feedback sequence whose bounded caller writes more than the current target work budget (for instance 300 writes), recording layout completion, evaluations and deliveries after each turn. The 50-write golden does not establish the simulator's limit.
 - Custom Equatable payloads whose first assignment is equal in every field, then a changed ignored field, as well as payloads with reference-valued fields. Record writes, body values and counts across repeated changes to distinguish when semantic comparison begins.
 
 - A non-Equatable CustomReflectable value whose custom mirror omits a field when used as an environment value or a view input. The State case has a public probe.
