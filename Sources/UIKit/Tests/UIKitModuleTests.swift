@@ -1815,6 +1815,62 @@ final class UIKitTouchDeliveryTests: XCTestCase {
 
 // Target-only back button delivery, documented in UINavigationController memo D26.
 final class UIKitNavigationTests: XCTestCase {
+    func testDeferredPopPreservesReparentedControllerAndView() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            import Foundation
+            final class MovingController: UIViewController {
+                var removalCompletions = 0
+                override func didMove(toParent parent: UIViewController?) {
+                    super.didMove(toParent: parent)
+                    if parent == nil { removalCompletions += 1 }
+                }
+            }
+            @MainActor func verify() {
+                let root = UIViewController()
+                let top = MovingController()
+                let navigation = UINavigationController(rootViewController: root)
+                navigation.pushViewController(top, animated: false)
+                let host = UIViewController()
+                let container = UIViewController()
+                host.addChild(navigation)
+                host.view.addSubview(navigation.view)
+                navigation.didMove(toParent: host)
+                host.addChild(container)
+                host.view.addSubview(container.view)
+                container.didMove(toParent: host)
+
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                defer { window.isHidden = true; window.rootViewController = nil }
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(top.view.superview === navigation.view && top.view.window === window)
+                precondition(navigation.popViewController(animated: false) === top)
+                precondition(top.parent == nil && top.view.superview === navigation.view)
+                let completions = top.removalCompletions
+                container.addChild(top)
+                container.view.addSubview(top.view)
+                top.didMove(toParent: container)
+
+                window.layoutIfNeeded()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(navigation.viewControllers == [root] && navigation.children == [root])
+                precondition(root.view.superview === navigation.view)
+                precondition(container.children == [top] && top.parent === container)
+                precondition(top.view.superview === container.view && top.view.window === window)
+                precondition(top.removalCompletions == completions)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "navigation-deferred-pop-reparent", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testOffscreenNavigationRestoresRemovedAndReinsertedTopView() throws {
         let build = try ModuleBuild.made()
         let source = """

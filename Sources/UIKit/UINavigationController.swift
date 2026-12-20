@@ -157,7 +157,9 @@ open class UINavigationController: UIViewController {
             if !appeared, let previous, previous.hasStartedNavigationAppearance {
                 managingTopAppearance = true
                 previous.interruptInitialNavigationAppearance()
-                previous.viewIfLoaded?.removeFromSuperview()
+                if let previousView = previous.viewIfLoaded, previousView.superview === view {
+                    previousView.removeFromSuperview()
+                }
                 managingTopAppearance = false
                 displayed = nil
                 continue
@@ -183,9 +185,11 @@ open class UINavigationController: UIViewController {
                 content.frame = view.bounds
                 view.insertSubview(content, belowSubview: bar)
             }
-            previous?.viewIfLoaded?.removeFromSuperview()
+            if let previousView = previous?.viewIfLoaded, previousView.superview === view {
+                previousView.removeFromSuperview()
+            }
             if removing {
-                if repositioning { previous?.detachNavigationChild() }
+                if repositioning, previous?.parent === self { previous?.detachNavigationChild() }
                 if removedDisplayed === previous { removedDisplayed = nil }
             }
             layoutNavigation()
@@ -195,8 +199,8 @@ open class UINavigationController: UIViewController {
                 previous?.navigationDidDisappear(removing: removing, movingOut: removing && !repositioning, animated: animated)
                 if !returning && !animated { next?.navigationIsAppearing(animated: false) }
                 next?.navigationDidAppear(animated: animated)
-            } else if removing {
-                previous?.didMove(toParent: nil)
+            } else if removing, let previous, previous.parent == nil {
+                previous.didMove(toParent: nil)
             }
             managingTopAppearance = false
         }
