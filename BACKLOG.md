@@ -16,7 +16,7 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
-- [!] fix UIKit/SolidColorViewsOrdinaryRadii -- Corner radii of ordinary size render and clip on the target as the oracle records: the probe author, who may read the holdout, first adds to `UIKit/SolidColorViews` public probes with goldens that sample afresh, with values of their own and without naming or copying any holdout probe, the class of ordinary-size corner radii in which a holdout probe of the area fails on the target (the implementer asks for them by a probe finding before changing code); then every one of these probes passes on the target, no public probe of the area that passes today fails, and no holdout probe of the area with finite geometry and radii of ordinary size fails. -- stuck: answered probe finding raised again: Add fresh UIKit/SolidColorViews public probes for the ordinary-size CALayer.cornerRadius behavior implicated by the holdout failures. Use independently chosen finite radii and view geometry, pairing background rendering with masksToBounds clipping of an overflowing child. Record the radius getter, clip flags, view tree, and RGBA samples with the memo's required
+- [ ] fix UIKit/SolidColorViewsOrdinaryRadii -- The sixteen public probes of ordinary-size corner radii that the branch added to `UIKit/SolidColorViews` land with their goldens and pass on the target with the renderer as it is, and no change under `Sources/` is made; the area's memo, `docs/known-gaps/UIKit/SolidColorViews.md` and every open point say that corner radii of ordinary size match the oracle and no longer that a divergent rule for them is unresolved.
 
 
 ## M6 First app first: trials and oracle (ADR-0261)
