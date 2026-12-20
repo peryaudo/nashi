@@ -3,7 +3,9 @@
 
 Spec memo for the one window scene of an app that adopts scenes: how it is configured by the application
 delegate, how its delegate is made, and the callbacks from the connection to the active state and out of it.
-Statements under "Documented behavior" are own-words summaries of the cited pages. The public value probes have oracle records; the launch sequence still awaits a standalone log.
+Statements under "Documented behavior" are own-words summaries of the cited pages. The public value probes have
+oracle records. The launch sequence, the choice of the configuration at launch and the interruption have none: the target
+follows the documentation there, and `docs/known-gaps/UIKit/SceneLifecycle.md` names them as not verified.
 
 ## Sources
 
@@ -34,7 +36,7 @@ Read 2026-12-19, one page at a time and more than one second apart, in their JSO
 | [Role] | U/uiscenesession/role-swift.struct, /windowapplication |
 | [winInit] [winScene] | U/uiwindow/init(windowscene:), U/uiwindow/windowscene |
 | [next] | U/uiresponder/next |
-| [manifest] | https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationscenemanifest, and below it /uisceneconfigurations/uiwindowscenesessionroleapplication |
+| [manifest] | https://developer.apple.com/documentation/bundleresources/information-property-list/uiapplicationscenemanifest, and below it /uisceneconfigurations/uiwindowscenesessionroleapplication with the keys of one configuration |
 | [seq] | U/about-the-app-launch-sequence |
 | [respond] | U/responding-to-the-launch-of-your-app |
 | [specify] | U/specifying-the-scenes-your-app-supports |
@@ -86,6 +88,8 @@ Configuration
 - D2. UIKit calls that method shortly before it makes a scene. The session it passes holds the configuration read from the
   Info.plist, if there is one. The result says which scene class, delegate class and storyboard to use [configFor]. An app
   that does not implement it needs the data in the Info.plist.
+  One configuration there is a dictionary that can hold `UISceneConfigurationName`, `UISceneClassName`,
+  `UISceneDelegateClassName` and `UISceneStoryboardFile` [manifest]; the two classes are given by name.
 - D3. A configuration made in code has the given name and role; the scene class, delegate class and storyboard are set
   afterwards [config]. `name` and `role` can only be read.
 - D4. The scene class is `UIScene` or a subclass, for windows `UIWindowScene`. The delegate class conforms to
@@ -144,7 +148,7 @@ Scenes and windows
 ## The order a scene-based launch has to have
 
 This follows from D2, D6 to D9, D12 and D14. Entries of one step are not ordered against each other by the pages; what the
-target does there is a choice until a launch log of the oracle settles it (Q15 to Q17).
+target does there is a choice, made under "Choices of the target", until a launch log of the oracle settles it (Q15 to Q17).
 
 1. application delegate made
 2. `application(_:willFinishLaunchingWithOptions:)`, options nil
@@ -247,7 +251,32 @@ standalone launch of `UIKit/AppLaunch`. They need the launch log of an app of Na
 - observers of the notifications of D14, of `willConnectNotification` and of `didFinishLaunchingNotification`, registered in
   the application delegate's `init()` with a nil queue, so that they are called inside the posting.
 
-Until then the target is held to the documented order by unit tests, which are no record of the oracle.
+That log is the work of `UIKit/AppLaunchStandalone` in the backlog, not of this area, and no probe or oracle request of this
+area is needed for Q15 to Q18. Until then the target is held to the documented order by unit tests, which are no record of
+the oracle.
+
+## Choices of the target
+
+Where the pages leave the launch open, the target does the following. None of it is an oracle answer.
+
+- C1. Scene callbacks are used by an app that has a scene manifest or whose delegate implements
+  `application(_:configurationForConnecting:options:)`. That the method counts without the manifest is a choice (Q16).
+  An app with neither has an implicit window scene without a delegate, as Q7 records for the probe host, and keeps the
+  application callbacks of `UIKit/AppLaunch`.
+- C2. The session first holds the first configuration of the manifest for the role `windowApplication`, if there is one
+  (D1, D2). If the method is implemented, its result takes the place of that one (D5); otherwise it stays.
+- C3. Within a step the state changes first, then the scene delegate is called, then the notifications are posted, the
+  scene's before the application's. So `activationState` is already `foregroundInactive` in `sceneWillResignActive(_:)`.
+- C4. The end of an interruption repeats step 8 alone, without `sceneWillEnterForeground(_:)`, since the scene never left
+  the foreground (D12, D17).
+
+What the unit tests have to show on the target:
+
+- steps 1 to 8 in their order, with the notifications in the same log, nil launch options, and no
+  `applicationDidBecomeActive(_:)`;
+- the choice of C2 in each case: the method alone, the manifest alone with the first of two configurations taken, and both
+  with the method's result taken; and the launch of C1 with neither;
+- one interruption and its end, with the two states and the notifications of D14 in the order of C3.
 
 ## Advice to the probe author
 
@@ -289,8 +318,6 @@ using alternate inputs. The public oracle run has supplied the answers below.
 - Q13: Membership follows creation order even when windows are shown in reverse (`window_order`).
 - Q14: The window's next is the scene and the scene's next is the application, even with a responder delegate; the screen is UIScreen.main (`responder_chain`, `scene_screen`).
 
-The target uses the configuration callback's presence or a manifest to opt into scene callbacks. A launch with neither still has an implicit window scene, as Q7 records. Activation changes state before calling the delegate, then posts the scene and application notifications in that order. These ordering choices await Q15–Q18.
-
 ## Further oracle answers
 
 - Q12: In `key_window_fallback`, three windows become key in creation order, then the first becomes key again.
@@ -307,21 +334,21 @@ The target uses the configuration callback's presence or a manifest to opt into 
 - The corrected `window_membership` records the same screen-sized frame and hidden/shown membership as the
   original oracle observation, using four Double geometry components.
 
-## Further oracle answers pending
-
-- Q11: `key_window_detach_fallback` detaches the current key window when a previously key window remains
-  visible. It records visibility, key status and the scene's key selection.
-- Q12: `key_window_unused_fallback` shows three windows in reverse creation order, makes only the first
-  key and hides it. The record distinguishes the second, the third, and neither as a fallback, including
-  whether showing the windows itself made any of them key.
+- Q11: in `key_window_detach_fallback` the scene's key window is taken out of the scene while the window that was key before
+  it stays visible. Both windows stay visible, the detached one is no longer key, and the other becomes the key window.
+- Q12: in `key_window_unused_fallback` three windows are shown in reverse order of creation. Showing alone makes none of them
+  the scene's key window. After the first is made key and hidden, the second becomes key, a window that was never key: the
+  one shown last, not the one created last.
 
 ## Not probed
 
-Q15–Q18 remain pending on standalone oracle app launch logging. The existing harness backlog item supplies the
-launch capture prerequisite; the scene-enabled variant and interruption capture are still required. The per-probe
-host cannot trigger a fresh scene connection or activation transition through the documented APIs in this memo.
-- Q15 to Q18. The app described above settles Q15 and Q17; variants of it, one for each case named, settle Q16; a system
-  alert raised by the app and dismissed, or the app left by Home and opened again, settles Q18.
+The first two points are the work of `UIKit/AppLaunchStandalone`, which has the oracle log the launch of an app of Nashi's own.
+
+- Q15 to Q17. The app described under "Order of the callbacks" settles Q15 and Q17; variants of it, one for each case named,
+  settle Q16. A further variant has two named configurations in its manifest and returns
+  `UISceneConfiguration(name:sessionRole:)` with the name of the second, with an unknown name and with nil: which `name`,
+  `sceneClass` and `delegateClass` the result has. Q1 is answered for an app without a manifest only.
+- Q18. A system alert raised by the app and dismissed, or the app left by Home and opened again.
 - D16 for more than one scene: an app with two scenes in different states.
 - A configuration with a storyboard, and the window that comes from it: an app with a storyboard in its manifest.
 - A subclass of `UIWindowScene` as `sceneClass` that overrides the initializer: the app above with such a class.

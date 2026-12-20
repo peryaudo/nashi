@@ -34,20 +34,26 @@ These have `membersTranscribed` false in `api-docs/UIKit.json`; the area of the 
 | `UISceneDelegate`, `UIWindowSceneDelegate` | the connection, the foreground, the two activation callbacks, `window` | every other method |
 | `UIApplicationDelegate` | `application(_:configurationForConnecting:options:)`, besides those of `AppLaunch` | see `AppLaunch.md` |
 
-## Not verified against the oracle: the order of the callbacks
+## Not verified against the oracle: launch, configuration choice, interruption
 
-The callback-order probe requirement in the item goal remains unresolved. The probe host runs in a sceneless app
-that has already launched, so its probes cannot observe UIKit asking for a configuration, making a scene delegate
-or calling it. `UIKitSceneLifecycleTests.testSceneLaunchAndInterruption` exercises the documented order on the target.
-The following observations still require an independent oracle record:
+The points below are implemented after the documentation. No oracle record exists for them, so they are not claimed to match
+the simulator. The probe host is an app that has already launched, so a probe inside it cannot see UIKit ask for a
+configuration, make a scene delegate or call it, and no public call starts or ends an interruption. This entry is the answer
+to a finding that asks for their oracle record: this area adds no probe and no oracle request for them.
 
-- The order from the application delegate's `init()` to `sceneDidBecomeActive(_:)`, with the notifications and the root
-  controller's callbacks among them, and the states of the application and the scene at each entry. The memo gives the
-  documented part of the order.
-- The scene made for a nil `sceneClass`, a subclass as `sceneClass` (currently unsupported), a nil or a wrong `delegateClass`, and whether the delegate method counts without
-  the Info.plist key.
-- `sceneWillResignActive(_:)`, its notifications and the return to the active state. The target has no interruption of its
-  own: only a request of the host process or a unit test can cause it.
+Unit tests of the target (`UIKitSceneLifecycleTests`) hold it to the documented order. They are no record of the oracle.
 
-They wait for an app of Nashi's own whose launch the oracle logs (`harness/oracle-app-launch-log` in the backlog).
-`UIKit/AppLaunchStandalone`, the item behind it, has the sceneless launch only, so the scene-based launch and interruption log needs a backlog item of its own, or the planner must revise this item’s goal.
+- **Order at launch.** The order of callbacks and notifications of a standalone launch of a scene-based app, from the
+  application delegate's `init()` to `sceneDidBecomeActive(_:)`; the root controller's callbacks among them; and the states of
+  the application and the scene at each entry. The pages give the order of the steps. The order inside a step (state, then
+  callback, then the scene's notification, then the application's) is a choice of the target.
+- **Choice of the configuration at launch.** The first configuration of the manifest for the role, or the result of
+  `application(_:configurationForConnecting:options:)`; what a configuration name that the manifest has resolves to; the scene
+  made for a nil `sceneClass`; a nil or a wrong `delegateClass`; and whether the method counts without the manifest, which
+  the target assumes. A subclass of `UIWindowScene` as `sceneClass` is not supported and ends in `nashiUnimplemented`.
+- **Interruption.** `sceneWillResignActive(_:)`, its notifications, the state inside the callback and the return to the active
+  state. The target has no interruption of its own: only a request inside UIKit, by the host process or a unit test, causes it.
+
+The memo lists the open answers as Q15 to Q18 and the target's choices as C1 to C4. `UIKit/AppLaunchStandalone` in the backlog
+records the launch of a scene-based app on the oracle, and the interruption if the oracle can produce one, and then removes
+these entries or keeps them with the reason.
