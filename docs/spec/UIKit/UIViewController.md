@@ -474,6 +474,10 @@ The presenting controller A is the root of a visible key window of the screen's 
 
 ## Not probed
 
+Three kinds of input get no further probes in this area: an animated dismissal directly after an animated presentation, the insets
+of a window smaller than the screen or reaching beyond it, and non-finite insets or frames. The points below that belong to them are
+open and not requests; the gaps file says what the oracle records and what the target gives for the probes that exist.
+
 - The root's top threshold is established at integer heights 479 and 480 at two origins. Fractional heights around that boundary and
   small windows overlapping the top strip remain unmeasured.
   Small windows extending beyond the display bottom and fractional offsets at the crossing remain unmeasured.

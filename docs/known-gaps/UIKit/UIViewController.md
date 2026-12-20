@@ -14,12 +14,33 @@ An entry named here has no specified behavior: it is inventory.
 - `transition(from:to:duration:options:animations:completion:)` between children.
 - `providesPresentationContextTransitionStyle`, `restoresFocusAfterTransition`.
 - Interactive dismissal of a sheet.
-- `present_then_dismiss_animated`: its refreshed golden still stops inside the animated dismissal, even after completion-driven
-  root setup and a 0.94-second dismissal bound. Both companion probes with a single animated leg pass on the target, but the
-  oracle has not recorded the end of the pair with both legs animated.
-  The root setup and dismissal bounds already total 0.97 seconds, so a
-  longer wait cannot be given while preserving the one-second probe limit.
-  The completed pair with both callback arguments true remains unverified.
+- An animated dismissal directly after an animated presentation: see the next section.
+
+## Probes that may fail on the target
+
+Three kinds of probe stay unchanged with their goldens, may fail on the target, and get no further probes in this area. The
+backlog item `UIKit/UIViewControllerWindowInsets` takes up the first two. "Target" below is what the implementer's last run of the
+area's probes reported (see "Target diagnostics"); a later judge's output replaces it.
+
+1. An animated dismissal requested directly after an animated presentation: `present_then_dismiss_animated`.
+   - Oracle: the whole presentation with its completion, then B `viewWillDisappear`, A `viewWillAppear`, A `viewIsAppearing`, where
+     the log ends. `completed` and `clear` are false: the dismissal was not over when the probe's 0.94-second bound was reached.
+     With the root's setup the run-loop time is 0.97 seconds, so the one second a probe may last leaves no room for a longer wait.
+   - Target: the probe fails. The target ends both animations at once, so its dismissal runs to its completion and its log goes on
+     where the golden stops. The order after that point with both calls animated is not verified by any golden.
+   - `present_animated_then_dismiss_immediate` and `present_immediate_then_dismiss_animated`, each with one animated call, have
+     complete goldens and are not of this kind: they have to pass.
+2. The safe-area insets of a window whose frame is smaller than the screen or reaches beyond it: `window_below_top`,
+   `window_above_bottom`, `window_middle`, `window_horizontal_overlap`, `window_vertical_overlap`, `window_top_origin_sweep`, the three
+   `window_top_sweep_*`, the eight `window_height_sweep_*` and the eight `window_bottom_sweep_*` probes.
+   - Oracle: the numbers under I2 of the memo. They are not the window's overlap with the screen's unsafe strips: the root keeps its insets when only
+     the window's origin changes, and its top inset is 0 at height 479 and 62 at height 480.
+   - Target: all of them pass. Between and beyond the measured frames its insets are not verified.
+   - The insets of a window that fills the screen (`root_safe_area`: 62, 0, 34, 0) are not of this kind: they have to match.
+3. Non-finite insets or frames: the twelve `additional_{top,left,bottom,right}_{nan,positive_infinity,negative_infinity}` probes.
+   No public probe gives a window or a view a non-finite frame.
+   - Oracle: the edge is stored as assigned, and the same edge of the root's safe area has the same non-finite value, at once and after layout (I4).
+   - Target: all twelve pass. For a non-finite frame neither side is recorded.
 
 ## Adaptivity
 
