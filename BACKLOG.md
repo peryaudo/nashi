@@ -53,7 +53,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M7 First app first: text (ADR-0261)
 
-- [ ] fix harness/text-dependencies after=harness/system-font-trial -- HarfBuzz is available beside FreeType to the build of `CoreText` on the target through `pkg-config`, the test fonts (OFL) the trial's document names are in the repository with their license files, each recorded in `THIRD_PARTY_NOTICES.md` and `NOTICE`, and a test shapes and measures one line of Latin text with them.
 - [ ] area CoreText/LineMeasure after=harness/text-dependencies,harness/first-app-modules -- `CTFont`, `CTLine` and `CTFramesetter` are implemented on the target for creating a font from a test font, typographic bounds of a line, and the suggested frame size and line breaks of a string in a width, with probes of their values with the test fonts, as far as measuring single-style Latin strings needs; attributes, truncation, runs and drawing are named in the area's gaps file for a later item.
 - [ ] area UIKit/UIFontTextStyles after=CoreText/LineMeasure,UIKit/FirstAppDeclarations -- `UIFont` is implemented on the target for `preferredFont(forTextStyle:)`, `systemFont(ofSize:weight:)`, `pointSize`, `lineHeight`, `ascender`, `descender` and bold variants, for the text styles the first app uses at the default content size, with probes under `SystemFont/` judged by its tolerance and probes with the test fonts judged exactly; the font the system styles resolve to on the target is the one `docs/spec/UIKit/system-font-trial.md` settles on.
 
