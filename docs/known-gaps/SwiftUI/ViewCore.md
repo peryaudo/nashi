@@ -51,6 +51,17 @@ The set of probes is closed, so these stay open for `SwiftUI/ViewCoreRemainder`.
 
 ## Members of this area's types without an entry
 
+`tools/api-docs-check --check` requires every type entry of a listed area to be transcribed whole, each current member with a compile probe. Read against the
+types' pages on 2026-12-20, 14 type entries of this area are not, and the check fails for them: `Binding`, `CoordinateSpaceProtocol`, `EmptyView`, `Environment`,
+`EnvironmentValues`, `ForEach`, `GeometryProxy`, `GeometryReader`, `Group`, `ModifiedContent`, `UIHostingController`, `View`, `ViewBuilder` and
+`ViewModifier`. The largest remainders are `View`, most of whose members belong to other areas, `EnvironmentValues` (159 listed members), `ModifiedContent` (35)
+and `UIHostingController` (22). Completing them needs new compile probes, which the closed set of probes excludes, or other owning areas for the types
+([DECISIONS.md](../../../DECISIONS.md) has both as precedents). That choice is open and is the planner's.
+
+- `Environment`: the two initializers from an observable type. `EmptyView`: its conformances to `ChartContent`, `Commands`, `CustomizableToolbarContent`,
+  `HomeContent`, `SceneAccessoryContent` and `ToolbarContent`, as far as they exist on the pinned release. `GeometryReader.content`.
+  `ViewBuilder.buildLimitedAvailability(_:)`. `ViewModifier.concat(_:)`. `Binding.subscript(_:)`.
+
 - `ForEach`: the initializers from a `Binding` to a collection, with edit actions, from sections and from subviews, and those for tables, tabs, maps, charts
   and attachments. `DynamicViewContent`.
 - `Group`: the initializers from sections and subviews. Its conformances to `Scene` and `ToolbarContent` have entries and are not declared.

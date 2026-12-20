@@ -662,7 +662,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/anyview",
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_AnyView",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "AnyView:View",
@@ -2242,7 +2242,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/dynamicproperty",
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_DynamicProperty",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "DynamicProperty.update()",
@@ -5769,7 +5769,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/preferencekey",
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_PreferenceKey",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "PreferenceKey.defaultValue",
@@ -7264,7 +7264,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/state",
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_State",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "State:DynamicProperty",
@@ -8160,7 +8160,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/tupleview",
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_TupleView",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "TupleView:View",
