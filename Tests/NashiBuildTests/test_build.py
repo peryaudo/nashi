@@ -311,6 +311,90 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_app_scenario_launch_matches_recorded_minimal_app(self):
+        from contextlib import redirect_stdout
+        import io
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
+        oracle = json.loads(fixture.read_text())
+        source = runpy.run_path(str(REPOSITORY / "harness/tests/test_oracle_app_tree.py"))["app_source"]()
+        self.assertEqual(hashlib.sha256(source.encode()).hexdigest(), oracle["source_sha256"])
+        with tempfile.TemporaryDirectory(prefix="nashi-scenario-test-") as scratch:
+            app = Path(scratch)
+            package = self.make_package(scratch)
+            package.rename(app / "src")
+            (app / "src/Sources/MinimalApp/main.swift").write_text(source)
+            (app / "fixtures").mkdir()
+            (app / "fixtures/body.json").write_text("{}")
+            manifest = {"version": 1, "project": "MinimalApp.xcodeproj", "target": "MinimalApp",
+                        "fixtures": [{"method": "GET", "url": "https://example.invalid/",
+                                      "file": "fixtures/body.json", "contentType": "application/json"}],
+                        "steps": [{"id": "launch", "action": "launch",
+                                   "wait": {"snapshot": {"fixtures": [], "changed": False}}},
+                                  {"id": "tap", "action": "tap", "element": {"type": "any"},
+                                   "wait": {"type": "any"}}]}
+            data = json.dumps(manifest).encode()
+            (app / "scenario.json").write_bytes(data)
+            # Adapt the existing app-tree observation to a launch-only scenario envelope.
+            report = {"result": 1, "schema": 1, "exit": 0, "ok": True,
+                      "scenario_sha256": hashlib.sha256(data).hexdigest(),
+                      "oracle_env_sha256": oracle["oracle_env_sha256"], "unmatched_requests": [],
+                      "steps": [{"id": "launch", "tree": oracle["tree"]}]}
+            recording = app / "recording.json"
+            recording.write_text(json.dumps(report))
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(runner["replay"](app, 0), 0)
+            self.assertEqual(output.getvalue(), "launch: PASS\n")
+            with self.assertRaisesRegex(ValueError, "does not cover"):
+                runner["replay"](app, None)
+            report["steps"][0]["tree"]["class"] = "DifferentWindow"
+            recording.write_text(json.dumps(report))
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(runner["replay"](app, 0), 1)
+            self.assertIn('tree[0].class: expected "DifferentWindow", got "UIWindow"', output.getvalue())
+
+    def test_app_scenario_replays_and_reports_each_step(self):
+        from contextlib import redirect_stdout
+        import copy
+        import io
+        from unittest.mock import patch
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
+        initial = runner["compare"].loads(fixture.read_text())["tree"]
+        changed = copy.deepcopy(initial)
+        changed["class"] = "UIView"
+        recorded = copy.deepcopy(initial)
+        recorded["class"] = "DifferentWindow"
+        # The stand-in command records delivery and returns a stable tree per step.
+        steps = [{"id": "launch", "action": "launch", "wait": {"type": "any"}},
+                 {"id": "tap", "action": "tap", "element": {"type": "any"},
+                  "wait": {"type": "any"}},
+                 {"id": "type", "action": "type", "element": {"type": "any"}, "text": "hello",
+                  "wait": {"snapshot": {"fixtures": [], "changed": True}}}]
+        calls = []
+        initial_json = json.loads(fixture.read_text())["tree"]
+        changed_json = copy.deepcopy(initial_json)
+        changed_json["class"] = "UIView"
+        responses = [json.dumps(initial_json)] * 8 + [json.dumps(changed_json)] * 4
+
+        def command(*args):
+            calls.append(args)
+            if args[0] == "tree":
+                return responses.pop(0)
+            return ""
+
+        with patch.object(runner["time"], "sleep"), redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(runner["replay_steps"](command, steps, [
+                {"tree": recorded}, {"tree": initial}, {"tree": changed}]), 1)
+        x, y, w, h = runner["rect"](initial)
+        tap = ("tap", f"{x + w / 2},{y + h / 2}")
+        self.assertEqual(calls, [("tree",)] * 4 + [tap] + [("tree",)] * 4 +
+                         [tap, ("type", "--", "hello")] + [("tree",)] * 4)
+        self.assertEqual(responses, [])
+        self.assertEqual(output.getvalue().splitlines(), [
+            'launch: FAIL: tree[0].class: expected "DifferentWindow", got "UIWindow"',
+            'tap: PASS', 'type: PASS'])
+
     def test_built_app_sessions(self):
         with tempfile.TemporaryDirectory(prefix="nashi-sessions-") as scratch:
             package = self.make_package(scratch)

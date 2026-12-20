@@ -57,7 +57,7 @@ class CheckOwners(unittest.TestCase):
     def test_unit_tests_run_for_a_change_of_a_test_or_of_the_command_nashi(self):
         selected = CHECK["UNIT_PATHS"].match
         for path in ("Tests/NashiBuildTests/test_build.py", "Tests/NashiRuntimeTests/NashiBuildTests.swift", "nashi",
-                     "Sources/nashi/main.swift"):
+                     "Sources/nashi/main.swift", "tools/app-scenario"):
             self.assertTrue(selected(path), path)
         for path in ("docs/nashi", "nashi.md", "BACKLOG.md"):
             self.assertFalse(selected(path), path)

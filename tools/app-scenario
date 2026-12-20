@@ -1,0 +1,260 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Replay a recorded app scenario (oracle/README.md, PROMPT.md §7.3)."""
+import argparse
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import select
+import signal
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
+import app_scenario
+import run
+from comparator import compare
+
+
+def directory(path):
+    if not stat.S_ISDIR(path.lstat().st_mode):
+        raise ValueError(f"{path}: expected a directory")
+    return path
+
+
+def recording(path, manifest, data, count):
+    report = compare.loads(run.read_regular(str(path), "scenario recording").decode())
+    if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
+            or report.get("ok") is not True or type(report.get("exit")) is not int or report["exit"] != 0
+            or type(report.get("schema")) is not int or report["schema"] != compare.SCHEMA
+            or report.get("scenario_sha256") != hashlib.sha256(data).hexdigest()
+            or report.get("oracle_env_sha256") != hashlib.sha256((ROOT / "oracle/ORACLE_ENV.json").read_bytes()).hexdigest()
+            or report.get("unmatched_requests") != [] or not isinstance(report.get("steps"), list)):
+        raise ValueError(f"{path}: invalid or stale scenario recording")
+    steps = report["steps"]
+    if not count <= len(steps) <= len(manifest["steps"]):
+        raise ValueError(f"{path}: recording does not cover the selected steps")
+    for expected, step in zip(manifest["steps"], steps):
+        if not isinstance(step, dict) or step.get("id") != expected["id"]:
+            raise ValueError(f"{path}: recording steps differ from the manifest")
+        validate_tree(step.get("tree"))
+    return steps[:count]
+
+
+def validate_tree(node):
+    # Snapshot node fields, conformance/ProbeKit/README.md.
+    def number(value):
+        return compare.is_number(value) or (type(value) is str and value in ("NaN", "+Infinity", "-Infinity"))
+
+    def vector(value, length):
+        return isinstance(value, list) and len(value) == length and all(number(n) for n in value)
+
+    def color(value):
+        return value is None or value == "<unconvertible>" or vector(value, 4)
+
+    compare.check_node(node, "scenario")
+    if (not node["class"] or not isinstance(node.get("children"), list)
+            or type(node.get("isHidden")) is not bool or not number(node.get("alpha"))
+            or not all(vector(node.get(k), 4) for k in ("frame", "bounds", "rootFrame"))
+            or not all(k in node and color(node[k]) for k in ("backgroundColor", "tintColor"))):
+        raise ValueError("invalid scenario snapshot node")
+    layer = node.get("layer")
+    if (not isinstance(layer, dict)
+            or not all(vector(layer.get(k), size) for k, size in (("position", 2), ("bounds", 4), ("transform", 16)))
+            or not all(number(layer.get(k)) for k in ("cornerRadius", "opacity"))):
+        raise ValueError("invalid scenario snapshot layer")
+    for child in node["children"]:
+        validate_tree(child)
+
+
+def visible(node):
+    if not node["isHidden"] and compare.is_number(node["alpha"]) and node["alpha"] > 0:
+        yield node
+        for child in node["children"]:
+            yield from visible(child)
+
+
+def rect(node):
+    frame = node["rootFrame"]
+    if all(compare.is_number(n) for n in frame) and frame[2] > 0 and frame[3] > 0:
+        x, y, w, h = map(float, frame)
+        if all(math.isfinite(n) for n in (x, y, w, h, x + w, y + h)):
+            return x, y, w, h
+    return None
+
+
+def coordinate(tree, selectors):
+    window = rect(tree)
+    if window is None:
+        return None
+    wx, wy, ww, wh = window
+    for selector in selectors:
+        candidates = []
+        for node in visible(tree):
+            if "classes" in selector and node["class"] not in selector["classes"]:
+                continue
+            frame = rect(node)
+            if frame is None:
+                continue
+            x, y, w, h = frame
+            cx, cy = (x + w / 2 - wx) / ww, (y + h / 2 - wy) / wh
+            left, top, right, bottom = selector["region"]
+            if (selector["width"][0] <= w <= selector["width"][1]
+                    and selector["height"][0] <= h <= selector["height"][1]
+                    and left <= cx <= right and top <= cy <= bottom):
+                candidates.append(frame)
+        if selector.get("order") == "front":
+            candidates.reverse()
+        else:
+            candidates.sort(key=lambda f: (f[1] + f[3] / 2, f[0] + f[2] / 2, -f[2] * f[3]))
+        for x, y, w, h in candidates:
+            px, py = selector.get("point", [0.5, 0.5])
+            x, y = x + w * px, y + h * py
+            if wx <= x < wx + ww and wy <= y < wy + wh:
+                return x, y
+    return None
+
+
+ELEMENT_CLASSES = {"button": {"UIButton"}, "staticText": {"UILabel"},
+                   "searchField": {"UISearchBar", "UITextField"}, "image": {"UIImageView"}}
+
+
+def element(tree, query):
+    for node in visible(tree):
+        if query["type"] != "any" and node["class"] not in ELEMENT_CLASSES[query["type"]]:
+            continue
+        accessibility = node.get("accessibility")
+        label = accessibility.get("label") if isinstance(accessibility, dict) else None
+        if "label" in query and label != query["label"]:
+            continue
+        if "labelPrefix" in query and (not isinstance(label, str) or not label.startswith(query["labelPrefix"])):
+            continue
+        frame = rect(node)
+        if frame:
+            x, y, w, h = frame
+            return x + w / 2, y + h / 2
+    return None
+
+
+def structure(tree):
+    def rounded(n, multiplier=1):
+        if not compare.is_number(n):
+            return n
+        return compare.Decimal(n * multiplier).to_integral_value(rounding="ROUND_HALF_UP")
+    return (tree["class"], tuple(rounded(n) for n in tree["rootFrame"]), tree["isHidden"],
+            rounded(tree["alpha"], 100), tuple(structure(c) for c in tree["children"]))
+
+
+def capture(command, wait, previous):
+    deadline = time.monotonic() + 30
+    candidate, consecutive = None, 0
+    while True:
+        tree = compare.loads(command("tree"))
+        validate_tree(tree)
+        current = structure(tree)
+        if "snapshot" in wait:
+            spec = wait["snapshot"]
+            ready = (not spec["changed"] or current != previous) and (
+                "match" not in spec or coordinate(tree, spec["match"]) is not None)
+        else:
+            ready = element(tree, wait) is not None
+        consecutive = (consecutive + 1 if current == candidate else 1) if ready else 0
+        candidate = current
+        if consecutive >= 4:
+            return tree, True
+        if time.monotonic() >= deadline:
+            return tree, False
+        time.sleep(0.5)
+
+
+def replay_steps(command, steps, recordings):
+    pixel = compare.absolute(compare.CONTEXT.divide(compare.Decimal(1), compare.DEFAULT_SCALE))
+    tree, previous, passed = None, None, True
+    # The isolated working directory selects only this session for input commands.
+    for step, recorded in zip(steps, recordings):
+        if step.get("reactivate"):
+            raise ValueError("launch reactivation is unavailable through nashi")
+        if step["action"] != "launch":
+            point = element(tree, step["element"]) if "element" in step else None
+            if point is None:
+                point = coordinate(tree, step.get("coordinate", []))
+            if point is None:
+                raise ValueError(f"{step['id']}: no matching input target")
+            command("tap", f"{point[0]},{point[1]}")
+            if step["action"] == "type":
+                command("type", "--", step["text"])
+        tree, ready = capture(command, step["wait"], previous)
+        previous = structure(tree)
+        differences = []
+        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel)
+        if differences or not ready:
+            print(f"{step['id']}: FAIL: " + (differences[0] if differences else "wait did not settle"))
+            passed = False
+        else:
+            print(f"{step['id']}: PASS")
+    return 0 if passed else 1
+
+
+def replay(app, limit, *, nashi=ROOT / "nashi"):
+    manifest, data = app_scenario.manifest(directory(app))
+    count = len(manifest["steps"]) if limit is None else limit + 1
+    if not 1 <= count <= len(manifest["steps"]):
+        raise ValueError("--steps must be between 0 and the number of steps after launch")
+    steps = recording(app / "recording.json", manifest, data, count)
+    source = directory(app / "src")
+    with tempfile.TemporaryDirectory(prefix="nashi-scenario-") as scratch:
+        def command(*args):
+            result = subprocess.run([str(nashi), *map(str, args)], cwd=scratch,
+                                    stdout=subprocess.PIPE, text=True, timeout=180)
+            if result.returncode:
+                raise ValueError(f"nashi {args[0]} failed (exit {result.returncode})")
+            return result.stdout
+
+        command("build", source)
+        session = json.loads(command("run", source, "--fixtures", app / "fixtures", "--json"))["session"]
+        if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
+            raise ValueError("invalid nashi session ID")
+        pid = int((Path(scratch) / ".nashi/sessions" / session / "pid").read_text())
+        try:
+            pidfd = os.pidfd_open(pid)
+        except ProcessLookupError as error:
+            raise ValueError("scenario app exited before replay") from error
+        try:
+            return replay_steps(command, manifest["steps"][:count], steps)
+        finally:
+            try:
+                signal.pidfd_send_signal(pidfd, signal.SIGTERM)
+                poller = select.poll()
+                poller.register(pidfd, select.POLLIN)
+                if not poller.poll(2000):
+                    signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            finally:
+                os.close(pidfd)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("name")
+    parser.add_argument("--steps", type=int)
+    args = parser.parse_args()
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.name):
+        parser.error("invalid app name")
+    try:
+        return replay(ROOT / "apps" / args.name, args.steps)
+    except (OSError, ValueError, KeyError, TypeError, compare.Malformed, subprocess.TimeoutExpired) as error:
+        print(f"app-scenario: {error}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

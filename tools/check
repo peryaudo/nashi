@@ -61,7 +61,7 @@ TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeK
 # What the unit tests of the package (Package.swift) build or read: its targets, the sources the
 # Nashi target is built from, the command nashi and the tools that build it.
 UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
-                        r"|tools/swift-decls/|tools/build$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
+                        r"|tools/swift-decls/|tools/build$|tools/app-scenario$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
 APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/test_oracle_app_scenario\.py$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|apps/clean-architecture-swiftui/)")
 APP_TREE_LIVE = "python3 harness/tests/test_oracle_app_tree.py --live"

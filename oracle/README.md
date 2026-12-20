@@ -473,3 +473,26 @@ nodes and their descendants. The judge checks the committed inventory
 against its recorded input. A fresh live run establishes that launch still
 succeeds; the committed recording describes the observation from which the
 inventory was generated.
+
+### Linux replay
+
+`tools/app-scenario <name> [--steps <n>]` consumes a successful version 1
+app-scenario response saved verbatim as `apps/<name>/recording.json` by the
+oracle-requesting flow. The recording may cover a prefix of the manifest.
+Replay validates the manifest and pinned environment digests and requires the
+selected step IDs in order. The replay count excludes launch, so `--steps 0`
+requires a recording of launch (oracle `--steps 1`), and omitting the option
+requires a complete recording. A missing or stale recording is an error.
+
+The runner uses `nashi build` on `apps/<name>/src`, then `nashi run` with the
+scenario fixtures in a fresh session and data container. It uses the previous
+Linux snapshot to select a point for `nashi tap` and sends text with `nashi type`.
+The geometry selectors follow the rules above. Element matching uses recorded
+public view classes and accessibility labels, with geometry as a fallback.
+Snapshot waits use the same four stable captures and structure conditions;
+fixture request completion is not yet observable through the Linux CLI.
+Each captured tree is compared by the shared snapshot comparator in
+`tools/comparator/compare.py` at the default three-times screen scale. The
+first difference is printed for each failing step. Failures to build, launch,
+interact, settle, or compare cause a nonzero exit. Launch reactivation requires
+a future CLI operation. Input delivery requires the `NashiHost/TapAndType` item.
