@@ -32,6 +32,26 @@
       }
     },
     {
+      "key": "backLabel0.symbolicTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "backLabel0.descriptorPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "backLabel0.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "backLabel0.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
       "key": "backLabel0.measured",
       "kind": "text",
       "value": {
@@ -144,5 +164,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1e1d1d7056376c44eb876ff1112d7e10beb65d4734830f02c462452a8fb4d803"
+  "source_sha256": "e06de1d094b2b4f261311c8be70840d501b2d3f9a361a960115679ec2bad4132"
 }

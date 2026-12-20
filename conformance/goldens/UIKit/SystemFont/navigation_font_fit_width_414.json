@@ -1,0 +1,163 @@
+{
+  "probe": "UIKit/SystemFont/navigation_font_fit_width_414",
+  "records": [
+    {
+      "key": "actualBarWidth",
+      "kind": "geometry",
+      "value": 414.0
+    },
+    {
+      "key": "requestedTitle",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 30],
+            "width": 231.317871
+          }
+        ],
+        "width": 231.317871
+      }
+    },
+    {
+      "key": "requestedSemibold",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 30],
+            "width": 241.671318
+          }
+        ],
+        "width": 241.671318
+      }
+    },
+    {
+      "key": "inlineTitle",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 61.143555
+          }
+        ],
+        "width": 61.143555
+      }
+    },
+    {
+      "key": "inlineSemibold",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 64.16101
+          }
+        ],
+        "width": 64.16101
+      }
+    },
+    {
+      "key": "inlineLabel0.symbolicTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "inlineLabel0.descriptorPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "inlineLabel0.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "inlineLabel0.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "inlineLabel0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 64.16101
+          }
+        ],
+        "width": 64.16101
+      }
+    },
+    {
+      "key": "inlineLabel0.frameSize",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 7],
+            "width": 64.333333
+          }
+        ],
+        "width": 64.333333
+      }
+    },
+    {
+      "key": "backLabelCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inlineLabelCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "combinedButtonSize",
+      "kind": "text",
+      "value": {
+        "height": 44.0,
+        "lines": [
+          {
+            "height": 44.0,
+            "range": [0, 0],
+            "width": 44.0
+          }
+        ],
+        "width": 44.0
+      }
+    },
+    {
+      "key": "combinedButtonOrigin",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 20.0
+          }
+        ],
+        "width": 20.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a34b2fdd94a9a6595beec014c5bd3946f26b41fe8a77ae0c6f07fc66d4545deb"
+}

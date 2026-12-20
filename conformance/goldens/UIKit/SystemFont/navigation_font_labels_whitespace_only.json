@@ -2,6 +2,26 @@
   "probe": "UIKit/SystemFont/navigation_font_labels_whitespace_only",
   "records": [
     {
+      "key": "shown.0.symbolicTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "shown.0.descriptorPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "shown.0.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "shown.0.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
       "key": "shown.0.measured",
       "kind": "text",
       "value": {
@@ -104,5 +124,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3cb3dc99b356bfef7b102c4f76eabdce9f8faa568b379d8d72047d600a8d31dd"
+  "source_sha256": "cc7bb8639c8070e762265700f921ea01f4575a3a6cd2593dbf0b3cae43af5bee"
 }

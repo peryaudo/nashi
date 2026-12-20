@@ -2,6 +2,26 @@
   "probe": "UIKit/SystemFont/navigation_font_labels_custom_back_title",
   "records": [
     {
+      "key": "shown.0.symbolicTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "shown.0.descriptorPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "shown.0.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "shown.0.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
       "key": "shown.0.measured",
       "kind": "text",
       "value": {
@@ -95,6 +115,26 @@
         ],
         "width": 0.0
       }
+    },
+    {
+      "key": "shown.1.symbolicTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "shown.1.descriptorPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "shown.1.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "shown.1.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
     },
     {
       "key": "shown.1.measured",
@@ -199,5 +239,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "26a830b43021aabb7e63875912755e6ef6931dfccfc99b024a36a70e5459eaea"
+  "source_sha256": "18754057005daf6279c341360c430bbf697d1b5587117cfde8b58aa4b6d7cb92"
 }

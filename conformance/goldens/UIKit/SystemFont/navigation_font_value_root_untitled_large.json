@@ -2,6 +2,26 @@
   "probe": "UIKit/SystemFont/navigation_font_value_root_untitled_large",
   "records": [
     {
+      "key": "shown.0.symbolicTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "shown.0.descriptorPointSize",
+      "kind": "value",
+      "value": 34.0
+    },
+    {
+      "key": "shown.0.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "shown.0.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
       "key": "shown.0.measured",
       "kind": "text",
       "value": {
@@ -104,5 +124,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0684ac834f6e6c4e640f08a2ac9ec2ddb129e855d947e4ab09e4fe17e0d1d6d4"
+  "source_sha256": "3f1602eba81da26cdedfcc90e6bd4526bb8d616b4eec691aa1cf07c00ef55716"
 }
