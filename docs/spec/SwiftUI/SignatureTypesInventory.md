@@ -99,6 +99,17 @@ confirms the condition `Value : MutableCollection` for the conformance. [Index] 
 concrete array, bind `formIndex(after:)` to a closure of type
 `(Binding<Value>, inout Binding<Value>.Index) -> Void`. It records `compiles` and runs none of it.
 
+`compile_Binding_formIndex_dictionary_values` checks the concrete signature for
+`Dictionary<String, Int>.Values`, a mutable collection with a non-integer index.
+
+`compile_Binding_Index_identity` compares index metatypes through a generic function over
+`MutableCollection`, instantiated with an array and dictionary values. It also compares the
+dictionary binding's index metatype with `Int.self`. These are declaration observations, and
+record the answers even if the hypothesized same-type relationship does not hold.
+
+The holdout covers the generic and concrete method signatures with a different mutable
+collection type.
+
 The four types without a page get no probe of their name: a probe never calls a non-public API
 (PROMPT.md §2.3a).
 
@@ -106,9 +117,9 @@ The four types without a page get no probe of their name: a probe never calls a 
 
 - U1. Whether `formIndex(after:)` is available for every `Value : MutableCollection`. The generic function
   above compiles if it is; if it needs more, the diagnostic names the missing condition.
-- U2. Whether `Binding<Value>.Index` is `Value.Index` or a type of its own. Passing an `inout` variable typed
-  `Value.Index` in the generic function compiles only in the first case. A concrete value whose index is not `Int`, such as
-  `Dictionary<String, Int>.Values`, tells `Value.Index` from a fixed `Int`.
+- U2. Whether `Binding<Value>.Index` is `Value.Index` or a type of its own. The metatype comparisons in
+  `compile_Binding_Index_identity` record whether the two types are identical. Dictionary values
+  distinguish `Value.Index` from a fixed `Int`.
 
 ## Not probed
 
