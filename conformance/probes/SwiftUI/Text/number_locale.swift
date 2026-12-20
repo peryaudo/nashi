@@ -66,8 +66,16 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.05)
         r.record(phase + "Counts", journal.counts)
-        if journal.frames.isEmpty { r.record(phase + "Frames", journal.frames) }
-        else { r.record(phase + "Frames", journal.frames, as: .geometry) }
+        let exactFrames = journal.frames.filter { $0.key == "0" || $0.key == "1" }
+        r.record(phase + "Frames", exactFrames, as: .geometry)
+        r.record(phase + "MeasuredNames", journal.frames.keys.sorted())
+        if let french = journal.frames["2"] {
+            for name in ["narrowSpace", "noBreakSpace", "ordinarySpace", "noGrouping"] {
+                if let control = journal.frames[name] {
+                    r.record(name + "SizeMatches", abs(french[4] - control[4]) <= 0.01 && abs(french[5] - control[5]) <= 0.01)
+                }
+            }
+        }
         r.snapshotCurrent(phase + "Tree", host.view)
     }
     capture(label)
@@ -123,6 +131,10 @@ func probe_SwiftUI_Text_number_locale(_ r: Recorder) {
             Text("\(1234567) / \(1234.5)").environment(\.locale, Locale(identifier: "en_US")).measured("0")
             Text("\(1234567) / \(1234.5)").environment(\.locale, Locale(identifier: "de_DE")).measured("1")
             Text("\(1234567) / \(1234.5)").environment(\.locale, Locale(identifier: "fr_FR")).measured("2")
+            Text(verbatim: "1\u{202F}234\u{202F}567 / 1\u{202F}234,500000").measured("narrowSpace")
+            Text(verbatim: "1\u{00A0}234\u{00A0}567 / 1\u{00A0}234,500000").measured("noBreakSpace")
+            Text(verbatim: "1 234 567 / 1 234,500000").measured("ordinarySpace")
+            Text(verbatim: "1234567 / 1234,500000").measured("noGrouping")
         }
             .font(.custom("BIZUDGothic-Regular", fixedSize: 20)))
     }

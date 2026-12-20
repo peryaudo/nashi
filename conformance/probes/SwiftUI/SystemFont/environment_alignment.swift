@@ -17,6 +17,7 @@ private final class Journal {
     var frames: [String: [Double]] = [:]
     var counts: [String: Int] = [:]
     var advance: (() -> Void)?
+    var environment: [String: String] = [:]
 }
 
 private struct Marker: View {
@@ -66,10 +67,11 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.05)
         r.record(phase + "Counts", journal.counts)
+        r.record(phase + "Environment", journal.environment)
         r.record(phase + "MeasuredNames", journal.frames.keys.sorted())
         for name in journal.frames.keys.sorted() {
             guard let frame = journal.frames[name], frame.count == 6 else { continue }
-            r.record(phase + "Size" + name, text: TextMeasurement(lines: [.init(location: 0, length: 6, width: frame[4], height: frame[5])], width: frame[4], height: frame[5]))
+            r.record(phase + "Frame" + name, frame, as: .geometry)
         }
         r.snapshotCurrent(phase + "Tree", host.view)
     }
@@ -93,18 +95,22 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 private struct EnvironmentReader: View {
     @Environment(\.font) var font
     @Environment(\.multilineTextAlignment) var alignment
-    let r: Recorder
+    let journal: Journal
     let name: String
     var body: some View {
-        Text(verbatim: name).onAppear {
-            r.record(name + "FontIsNil", font == nil)
-            r.record(name + "FontIsTitle", font == .title)
-            r.record(name + "Alignment", String(describing: alignment))
-        }
+        journal.counts[name, default: 0] += 1
+        journal.environment[name + "FontIsNil"] = String(font == nil)
+        journal.environment[name + "FontIsTitle"] = String(font == .title)
+        journal.environment[name + "Alignment"] = String(describing: alignment)
+        return Color.clear.frame(width: 40, height: 20).measured(name)
     }
 }
 
 @MainActor
 func probe_SwiftUI_SystemFont_environment_alignment(_ r: Recorder) {
-    observe(r, VStack { EnvironmentReader(r: r, name: "outer"); EnvironmentReader(r: r, name: "inner").multilineTextAlignment(.trailing) }.multilineTextAlignment(.center))
+    let journal = Journal()
+    observe(r, VStack {
+        EnvironmentReader(journal: journal, name: "outer")
+        EnvironmentReader(journal: journal, name: "inner").multilineTextAlignment(.trailing)
+    }.font(.title).multilineTextAlignment(.center), journal: journal)
 }

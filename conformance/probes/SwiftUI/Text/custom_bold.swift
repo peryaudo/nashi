@@ -96,8 +96,14 @@ private func withFaces(_ r: Recorder, _ observe: () -> Void) {
         for url in registered { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
         #endif
     }
-    for (file, name) in [("LiberationSans-Regular", "LiberationSans"), ("LiberationSans-Bold", "LiberationSans-Bold")] {
+    for (file, name) in [("BIZUDGothic-Regular", "BIZUDGothic-Regular"), ("BIZUDGothic-Bold", "BIZUDGothic-Bold")] {
         var url = Bundle.main.url(forResource: file, withExtension: "ttf")
+        if url == nil {
+            var source = URL(fileURLWithPath: #filePath)
+            for _ in 0..<4 { source.deleteLastPathComponent() }
+            let candidate = source.appendingPathComponent("fonts/" + file + ".ttf")
+            if manager.fileExists(atPath: candidate.path) { url = candidate }
+        }
         if url == nil {
             var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
             for _ in 0..<32 {
@@ -110,7 +116,8 @@ private func withFaces(_ r: Recorder, _ observe: () -> Void) {
         }
         guard let url else { r.record("testFontAvailable", false); return }
         if CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) { registered.append(url) }
-        guard UIFont(name: name, size: 20)?.fontName == name else {
+        let face = CTFontCreateWithName(name as CFString, 20, nil)
+        guard CTFontCopyPostScriptName(face) as String == name else {
             r.record("testFontAvailable", false); return
         }
     }
@@ -125,7 +132,7 @@ func probe_SwiftUI_Text_custom_bold(_ r: Recorder) {
             Text(verbatim: "Wide sample").measured("regular")
             Text(verbatim: "Wide sample").bold().measured("emphasized")
             Text(verbatim: "Wide sample").fontWeight(.bold).measured("weight")
-            Text(verbatim: "Wide sample").font(.custom("LiberationSans-Bold", fixedSize: 20)).measured("boldFace")
-        }.font(.custom("LiberationSans", fixedSize: 20)))
+            Text(verbatim: "Wide sample").font(.custom("BIZUDGothic-Bold", fixedSize: 20)).measured("boldFace")
+        }.font(.custom("BIZUDGothic-Regular", fixedSize: 20)))
     }
 }

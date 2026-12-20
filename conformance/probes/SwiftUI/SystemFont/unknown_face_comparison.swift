@@ -93,10 +93,22 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_SystemFont_unknown_face_comparison(_ r: Recorder) {
     let journal = Journal()
-    observe(r, Text(verbatim: "Sample").font(.custom("NoSuchNashiFace", fixedSize: 20)).measured("sample"), journal: journal)
-    let expected = ("Sample" as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 20)])
-    if let frame = journal.frames["sample"] {
-        r.record("systemWidth", abs(frame[4] - Double(expected.width)) <= 1)
-        r.record("systemHeight", abs(frame[5] - Double(expected.height)) <= 1)
+    observe(r, VStack(spacing: 0) {
+        Text(verbatim: "Sample").font(.custom("NoSuchNashiFace", fixedSize: 12)).measured("12")
+        Text(verbatim: "Sample").font(.custom("NoSuchNashiFace", fixedSize: 20)).measured("20")
+        Text(verbatim: "Sample").font(.custom("NoSuchNashiFace", fixedSize: 32)).measured("32")
+    }, journal: journal)
+    let weights: [(String, UIFont.Weight)] = [("ultraLight", .ultraLight), ("thin", .thin), ("light", .light),
+        ("regular", .regular), ("medium", .medium), ("semibold", .semibold), ("bold", .bold),
+        ("heavy", .heavy), ("black", .black)]
+    for size in [12, 20, 32] {
+        let key = String(size)
+        guard let frame = journal.frames[key] else { continue }
+        for (name, weight) in weights {
+            let font = UIFont.systemFont(ofSize: CGFloat(size), weight: weight)
+            let expected = ("Sample" as NSString).size(withAttributes: [.font: font])
+            r.record(key + name + "Width", abs(frame[4] - Double(expected.width)) <= 1)
+            r.record(key + name + "Height", abs(frame[5] - Double(expected.height)) <= 1)
+        }
     }
 }

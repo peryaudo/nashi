@@ -17,6 +17,7 @@ private final class Journal {
     var frames: [String: [Double]] = [:]
     var counts: [String: Int] = [:]
     var advance: (() -> Void)?
+    var environment: [String: String] = [:]
 }
 
 private struct Marker: View {
@@ -66,6 +67,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.05)
         r.record(phase + "Counts", journal.counts)
+        r.record(phase + "Environment", journal.environment)
         if journal.frames.isEmpty { r.record(phase + "Frames", journal.frames) }
         else { r.record(phase + "Frames", journal.frames, as: .geometry) }
         r.snapshotCurrent(phase + "Tree", host.view)
@@ -90,14 +92,14 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 private struct EnvironmentReader: View {
     @Environment(\.font) var font
     @Environment(\.multilineTextAlignment) var alignment
-    let r: Recorder
+    let journal: Journal
     let name: String
     var body: some View {
-        Color.clear.frame(width: 40, height: 20).onAppear {
-            r.record(name + "FontIsNil", font == nil)
-            r.record(name + "FontIsTitle", font == .title)
-            r.record(name + "Alignment", String(describing: alignment))
-        }
+        journal.counts[name, default: 0] += 1
+        journal.environment[name + "FontIsNil"] = String(font == nil)
+        journal.environment[name + "FontIsTitle"] = String(font == .title)
+        journal.environment[name + "Alignment"] = String(describing: alignment)
+        return Color.clear.frame(width: 40, height: 20).measured(name)
     }
 }
 
@@ -106,5 +108,6 @@ func probe_SwiftUI_Text_environment_defaults(_ r: Recorder) {
     let values = EnvironmentValues()
     r.record("freshFontIsNil", values.font == nil)
     r.record("freshAlignment", String(describing: values.multilineTextAlignment))
-    observe(r, EnvironmentReader(r: r, name: "mounted").measured("child"))
+    let journal = Journal()
+    observe(r, EnvironmentReader(journal: journal, name: "mounted"), journal: journal)
 }

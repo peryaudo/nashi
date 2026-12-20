@@ -150,11 +150,14 @@ func probe_SwiftUI_SystemFont_bold_styles(_ r: Recorder) {
             Text(verbatim: "Sample").font(.caption2).fontWeight(.bold).measured("10w")
         }
     }, journal: journal)
-    for index in 0..<11 {
+    let styles: [Font] = [.largeTitle, .title, .title2, .title3, .headline, .body,
+                          .callout, .subheadline, .footnote, .caption, .caption2]
+    for (index, style) in styles.enumerated() {
         let key = String(index)
-        if let b = journal.frames[key + "b"], let s = journal.frames[key + "s"], let w = journal.frames[key + "w"] {
-            r.record(key + "SemiboldWidth", abs(b[4] - s[4]) < 0.01)
-            r.record(key + "BoldWidth", abs(b[4] - w[4]) < 0.01)
-        }
+        let text = Text(verbatim: "Sample").font(style)
+        r.record(key + "FontSemibold", style.bold() == style.weight(.semibold))
+        r.record(key + "FontBold", style.bold() == style.weight(.bold))
+        r.record(key + "TextSemibold", text.bold() == text.fontWeight(.semibold))
+        r.record(key + "TextBold", text.bold() == text.fontWeight(.bold))
     }
 }

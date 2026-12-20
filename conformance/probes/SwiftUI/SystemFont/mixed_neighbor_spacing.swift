@@ -106,8 +106,23 @@ func probe_SwiftUI_SystemFont_mixed_neighbor_spacing(_ r: Recorder) {
             VStack { Text(verbatim: "Sample").measured("textA"); Color.clear.frame(width: 30, height: 20).measured("colorA") }
             VStack { Color.clear.frame(width: 30, height: 20).measured("colorB"); Text(verbatim: "Sample").measured("textB") }
         }
+        HStack {
+            VStack { Text(verbatim: "Sample").font(.title).measured("titleSmall"); Color.clear.frame(width: 18, height: 8).measured("colorSmallAfterTitle") }
+            VStack { Color.clear.frame(width: 18, height: 8).measured("colorSmallBeforeTitle"); Text(verbatim: "Sample").font(.title).measured("titleAfterSmall") }
+        }
+        HStack {
+            VStack { Text(verbatim: "Sample").font(.caption).measured("captionLarge"); Color.clear.frame(width: 40, height: 44).measured("colorLargeAfterCaption") }
+            VStack { Color.clear.frame(width: 40, height: 44).measured("colorLargeBeforeCaption"); Text(verbatim: "Sample").font(.caption).measured("captionAfterLarge") }
+        }
+        HStack {
+            VStack { Text(verbatim: "Sample").font(.title).measured("titleLarge"); Color.clear.frame(width: 40, height: 44).measured("colorLargeAfterTitle") }
+            VStack { Color.clear.frame(width: 40, height: 44).measured("colorLargeBeforeTitle"); Text(verbatim: "Sample").font(.title).measured("titleAfterLarge") }
+        }
     }, journal: journal)
-    for (a, b) in [("titleA", "bodyA"), ("bodyB", "titleB"), ("textA", "colorA"), ("colorB", "textB")] {
+    for (a, b) in [("titleA", "bodyA"), ("bodyB", "titleB"), ("textA", "colorA"), ("colorB", "textB"),
+                  ("titleSmall", "colorSmallAfterTitle"), ("colorSmallBeforeTitle", "titleAfterSmall"),
+                  ("captionLarge", "colorLargeAfterCaption"), ("colorLargeBeforeCaption", "captionAfterLarge"),
+                  ("titleLarge", "colorLargeAfterTitle"), ("colorLargeBeforeTitle", "titleAfterLarge")] {
         if let first = journal.frames[a], let second = journal.frames[b] {
             r.record(a + "Spacing", second[1] - first[1] - first[3], as: .geometry)
         }
