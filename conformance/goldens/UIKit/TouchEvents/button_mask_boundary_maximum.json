@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/button_mask_boundary_maximum",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2488f1b558aae08aa5829c4995d84142370b3a6bb4aeb9f171ebcfe0f27253fb"
+}

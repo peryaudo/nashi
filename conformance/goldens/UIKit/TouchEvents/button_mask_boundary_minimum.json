@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/button_mask_boundary_minimum",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6be5805d6ea81267352eeca0e8fb8c816db22ce6113953565586a40e15c14220"
+}

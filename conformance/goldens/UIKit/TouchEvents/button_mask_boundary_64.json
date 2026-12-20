@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/button_mask_boundary_64",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0231f6d7e0126431505874f75f1c425709b0b434719e454df8e7a0f7eacbc8"
+}
