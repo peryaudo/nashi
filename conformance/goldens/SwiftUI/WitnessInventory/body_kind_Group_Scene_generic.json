@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/WitnessInventory/body_kind_Group_Scene_generic",
+  "records": [
+    {
+      "key": "isNever",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3179ceee2643ff42db5de0ab6db43cfed70b51d612b0325d9aba9b9a35bc45dc"
+}
