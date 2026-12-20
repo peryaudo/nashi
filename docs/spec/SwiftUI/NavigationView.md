@@ -57,8 +57,7 @@ a `NavigationStack`; `NavigationView` itself is named by the item's goal and is 
 As in [NavigationStack](NavigationStack.md), "How to observe": mount the view as the root of a hosting controller in a visible window of the screen's size; collect global frames by a `GeometryReader` in the
 background of the root's content, written into a `PreferenceKey` keyed by name and kept inside as well as outside the container; record the bar by the walk of public classes (`as? UINavigationController`,
 `as? UINavigationBar`) and the labels of titles by the walk of N30 in [UINavigationController](../UIKit/UINavigationController.md); give a toolbar item a color of fixed size whose `GeometryReader` writes its frame
-into the probe's object; count the bodies of the owner, the root's content and the item's content. Wait until updates come to rest before each recording. Give titles short texts; their widths are under the
-tolerance of `SystemFont`.
+into the probe's object; count the bodies of the owner, the root's content and the item's content. Wait until updates come to rest before each recording. The probes use short titles. The title-label measurements depend on the system font, and the structural snapshot judge reports the width differences listed in the gaps file.
 
 ## Oracle answers
 
