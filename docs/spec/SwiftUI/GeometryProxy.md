@@ -22,3 +22,5 @@ The public NavigationStack oracle recordings measure those four fields in that o
 Thus the measured container matters. Within the recorded flexible titled root the top inset includes the large navigation bar and status area. A bounded stack can have a different top inset and no bottom inset, while the fixed-size content and ignored-safe-area examples have all four distances zero. These observations establish the navigation cases; general geometry outside them remains open.
 
 The declaration has a compile witness in `SwiftUI/NavigationStack/compile_geometry_proxy_insets`.
+
+The target derives these distances from the hosting or navigation container’s safe region for the edges the measured frame meets. A frame expanded through the safe area does not inherit the margins on those expanded edges. Other geometry configurations remain outside the recorded cases.

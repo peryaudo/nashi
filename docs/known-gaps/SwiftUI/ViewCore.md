@@ -71,7 +71,7 @@ and `UIHostingController` (22). Their entries are filed under `SwiftUI/<Type>`, 
 - `ModifiedContent`: conformances other than `View`, among them `ViewModifier`, so combining two modifiers with `ViewModifier.concat(_:)` is
   missing. Its accessibility methods.
 - `EmptyModifier`.
-- `GeometryProxy`: everything except `size` and `frame(in:)`, among them `safeAreaInsets` and anchors.
+- `GeometryProxy`: everything except `size`, `frame(in:)` and `safeAreaInsets` (added for [NavigationStack](NavigationStack.md), see [GeometryProxy](../../spec/SwiftUI/GeometryProxy.md)). Anchors remain undeclared.
 - `CoordinateSpaceProtocol`: `named(_:)`, `scrollView`, `scrollView(axis:)`, `immersiveSpace`; `NamedCoordinateSpace` and
   `View.coordinateSpace(_:)`. The case `CoordinateSpace.named(_:)` is declared, and nothing can give a view a name.
 - `EnvironmentValues`: all properties except the five with an entry.

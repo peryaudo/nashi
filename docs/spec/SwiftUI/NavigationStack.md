@@ -125,7 +125,7 @@ the list's first row starts at 168, where the bar ends. Not shown there: a root 
 
 - Declared before: both initializers of `NavigationStack` for a `NavigationPath`, `NavigationLink.init(destination:label:)` with a view and `init(value:label:)` twice, `NavigationPath` with `init()`, `isEmpty`,
   `append(_:)` twice and `==`, `ToolbarItem.init(placement:content:)`, the part of `ToolbarContentBuilder` that one item needs, and the modifiers named at the top.
-- Added with entries, all trapping: `NavigationStack.init(path:root:)` for a collection, which makes the type whole; `NavigationLink.init(destination:label:)` with a closure, `init(_:destination:)` and `init(_:value:)` for
+- Added with entries: `NavigationStack.init(path:root:)` for a collection, which makes the type whole; `NavigationLink.init(destination:label:)` with a closure, `init(_:destination:)` and `init(_:value:)` for
   a key and a string; `NavigationPath.init(_:)` for a sequence, `count` and `removeLast(_:)`. The public compile probes now exercise them.
 - A link by value has two overloads for each form, one for a value that is `Codable` too [L.value]. They differ only in what `NavigationPath.codable` can give later [L.value], which is left out; so both do the same here.
 - The string forms of `navigationTitle`, `navigationBarTitle`, `NavigationLink.init(_:destination:)` and `init(_:value:)` are marked as disfavored on the target, as `Text.init(_:)` is, so that a literal makes a key. That a
@@ -185,44 +185,44 @@ The modifiers are under `SwiftUI/View`, as before.
 - G3. Answer: `titled_flexible` records a large bar of height 106, starting at 62, and root content starting at 168. The same with a title on the root. Candidates for the top: 116 (inline), 168 (large). Content that does not scroll and a `List` may differ.
 - G4. Answer: `safe_area_ignored` records a full-screen content frame (0, 0, 402, 874), while retaining the large navigation bar. The public inset measurements and the declaration of `safeAreaInsets` are specified in [GeometryProxy](GeometryProxy.md). `safeAreaInsets` by the `GeometryProxy` in the root's content, and the frame with `ignoresSafeArea()`: which part of the bar counts as inset. Likewise the bottom (34).
 - G5. The place of a content of a fixed size in the region: centered, as in a hosting controller without a stack. A `VStack` of two views likewise.
-- G6. Answer: `push_pop_repeat` records a 106-point bar after pushing a titled view; `push_untitled` records a 54-point bar after pushing an untitled view. The region of a pushed view: with a title, without one, over a root with and without a title. `automatic` takes over the mode of the item before (D21); so a pushed view is large under a large root, or inline when the system decides otherwise.
+- G6. Answer: `push_without_root_title` records a 54-point bar and a 17-point title when a titled screen is pushed over an untitled root. `titled_list` records a 106-point bar with only the inline title in its label walk and the first row starting 15 points below the bar. `push_pop_repeat` records a 106-point bar after pushing a titled view; `push_untitled` records a 54-point bar after pushing an untitled view. The region of a pushed view: with a title, without one, over a root with and without a title. `automatic` takes over the mode of the item before (D21); so a pushed view is large under a large root, or inline when the system decides otherwise.
 - G7. The frame of the bar by `as? UINavigationBar` in each case of G2, G3 and G6, and again after popping.
 - G8. The stack's own size: in a `VStack` beside a fixed view, in a frame of 300 by 400, and by `sizeThatFits(in:)` of the hosting controller. All of the space, or that of the root.
 - G9. Answer: `bounded_stack` gives the bar at (51, 261, 300, 106) and the content at (51, 367, 300, 284). `stack_below_sibling` gives the bar at (0, 272, 402, 106), ten points below the 200-point sibling. A stack in a frame that does not touch the top of the screen (200 points below it): the bar's origin relative to the stack, and whether the 62 points of the status bar still count.
-- G10. The structural snapshot of: an untitled root; a titled root; after a push; after the pop back; with one toolbar item. What is there of public classes and frames, and whether the snapshot after a pop equals the first one.
+- G10. Answer: `untitled_flexible` has no public descendant views, while `titled_flexible` records two public UILabel descendants followed by a UIView. The structural snapshot of: an untitled root; a titled root; after a push; after the pop back; with one toolbar item. What is there of public classes and frames, and whether the snapshot after a pop equals the first one.
 
 ### Pushing and popping by the path
 
 - N1. The path is empty at first, then one element is appended: the frames of both contents, the snapshot, the controllers of the stack (if one is found) and the counts. The pop by `removeLast()`, and a second push of the same element.
 - N2. Three elements appended at once, one after another in one run-loop turn, and in three turns: which destinations are evaluated, all three or only the top one, and how often.
-- N3. A path that is not empty at mounting, with one and with three elements: shown at once, or after the first frame; which destinations have appeared at rest.
+- N3. Answer: `initial_multiple` measures the never-shown root at zero size and the two covered fixed destinations centered at the origin; only the top receives its on-screen frame. Its appearance events are root appearing, top appearing, and root disappearing. A path that is not empty at mounting, with one and with three elements: shown at once, or after the first frame; which destinations have appeared at rest.
 - N4. Popping from three elements to one, and to none by a new path. A pop of the top and a push in one turn (the last element replaced), and a change of the middle element under an unchanged top.
-- N5. The whole path replaced by one of the same count and other values; by an equal one (no evaluation, or one).
+- N5. Answer: `replace_equal` records no path-owner body evaluation and no additional destination closure evaluations for an equal assignment. The whole path replaced by one of the same count and other values; by an equal one (no evaluation, or one).
 - N6. The same with an `Array` as path. Equal frames and counts, or not. A path with the same element twice: two views with state of their own.
 - N7. Answer: `state_when_value_changes` records a height of 40 after incrementing state, then the same height after replacing the element with another Int. `state_when_middle_changes` keeps the top height of 40 when the middle element changes. The state of the root (a `@State` counter) after a push and a pop: kept. The state of a destination after it was popped and pushed again: new, or kept. The state of a destination when the element below it changes, and when its own element is replaced by another of
   the same type.
-- N8. The writes to the binding while the app changes the path: none, or one that confirms it. And the writes at mounting.
+- N8. Answer: `push_pop_repeat` records no binding writes at mount or while the owner appends and removes elements. The writes to the binding while the app changes the path: none, or one that confirms it. And the writes at mounting.
 - N9. A `NavigationStack` without a path: the frames and the snapshot equal those of one with an empty path.
 - N10. `onAppear` and `onDisappear` of root and destination on a push, a pop, and a push of two at once: order, and whether the covered root disappears. Order against the first evaluation of the new body.
-- N11. Counts for an update that has nothing to do with the path: a state of the owner that the root reads, one that only the destination reads, with a destination on top. Whether the covered root is evaluated at once, or when it is shown again.
+- N11. Answer: `owner_root_revision` records another root evaluation while covered, with its revised fixed frame centered at the origin. `title_change` and `toolbar_resize` record another root evaluation when their modifier content changes. Counts for an update that has nothing to do with the path: a state of the owner that the root reads, one that only the destination reads, with a destination on top. Whether the covered root is evaluated at once, or when it is shown again.
 - N12. The destination's closure captures a state of the owner: after a change, the shown destination has the new value, or the old one.
 
 ### Destinations
 
 - T1. Two types in one path (`Int` and `String`), each with its modifier: each element gets its own view.
-- T2. An element of a type without a modifier: the snapshot and frames; whether the path keeps the element; and what an element above it, which has a modifier, shows. The system may show a view of its own, which the snapshot tells.
+- T2. Answer: `missing_destination` and `destination_below_registration` retain the unresolved path element and show a controller with no measured destination. Appending a further element leaves the controller count at two, with the longer path intact. `conditional_destination` later resolves a waiting element when the registration appears. An element of a type without a modifier: the snapshot and frames; whether the path keeps the element; and what an element above it, which has a modifier, shows. The system may show a view of its own, which the snapshot tells.
 - T3. Answer: `duplicate_modifiers` records number1 from the inner registration; `sibling_destinations` records firstChoice from the first sibling. Two modifiers for one type, the inner and the outer one, and two on sibling views: which of them wins. Mark the destinations by different sizes.
 - T4. A modifier inside a pushed view for a type that occurs above it in the path; and for a type that occurs below it.
 - T5. The modifier on the `NavigationStack` from outside, and one inside an `if` that is false at first and then true: whether an element that waits for it gets its view.
-- T6. A path element of a subtype, or an optional: a value appended as `Int?` with a modifier for `Int`, and for `Int?`. Nothing is documented about conversion, so the exact type is expected.
+- T6. Answer: `optional_destination` records the optional registration for an appended Optional<Int>, preserving its type. A path element of a subtype, or an optional: a value appended as `Int?` with a modifier for `Int`, and for `Int?`. Nothing is documented about conversion, so the exact type is expected.
 - T7. A custom environment value set on the stack, on the root inside the stack, and on the destination: which of them the destination sees. The modifiers on the root inside the stack are the case to tell.
 
 ### Links
 
 - K1. Answer: `value_link`, `destination_link`, and `outside_link` each record the 60 by 30 label centered at (171, 436). The frame and the snapshot of a link with a label of a fixed size, by value and by destination, outside a list: the label's frame alone, or with space around it. Equal to a `Button` with the same label, or not.
-- K2. A link in a row of a `List`: the label's frame, the width offered to it, the row's height, and what the disclosure indicator takes. Against a row without a link in the same list.
+- K2. Answer: `link_list_row` records label width 316 and ordinary row width 338, both starting at x=32, reserving 22 points for the disclosure affordance. A link in a row of a `List`: the label's frame, the width offered to it, the row's height, and what the disclosure indicator takes. Against a row without a link in the same list.
 - K3. Answer: `outside_link` and `nil_link` record a disabled label. `missing_link` records an enabled label even without a destination. `\.isEnabled` in the label of: a link by value in a stack, one with a `nil` value, one without a matching modifier, a link outside a stack, a link under `disabled(true)`.
-- K4. Counts: the destination closure of `NavigationLink(destination:label:)` when the link is mounted but not used, and the `body` of a destination passed as a view. The label's count when the path changes.
+- K4. Answer: the bound `value_link`, `destination_link`, `missing_link` and `disabled_link` record two initial label evaluations, whereas `link_font_environment` records one with an unbound stack. Counts: the destination closure of `NavigationLink(destination:label:)` when the link is mounted but not used, and the `body` of a destination passed as a view. The label's count when the path changes.
 - K5. The font and color that a label with a `Text` gets, by `\.font` in its environment and by its height with the test font: changed by the link, or not.
 
 ### Titles
@@ -231,21 +231,21 @@ The modifiers are under `SwiftUI/View`, as before.
 - B2. The title taken from a state, changed while shown: the new text, and the counts. The title removed by a condition, and set again: the height of the bar follows, or stays.
 - B3. Answer: `nested_titles` records Inner and `sibling_titles` records First. Two `navigationTitle` in one screen: an inner and an outer one, and two on siblings in a `VStack`. First, last, inner or outer wins.
 - B4. `navigationBarTitle("a")` inside a `NavigationStack` against `navigationTitle("a")`: the same record, or nothing at all (D20). Both on one view.
-- B5. `navigationTitle` on the `NavigationStack` from outside, and without any stack: no effect, and equal frames to a view without it.
+- B5. Answer: `outside_title` records an untitled stack and no bar, and `title_without_stack` records no navigation controller or bar. `navigationTitle` on the `NavigationStack` from outside, and without any stack: no effect, and equal frames to a view without it.
 - B6. Answer: `empty_title` records no bar and the same content frame as `untitled_flexible`. The empty string as title against no title: the bar's height.
-- B7. The text of the back button in the bar's labels, when the root has a title and when it has none. In UIKit no text is shown for an implicit title (N30 there).
+- B7. Answer: `mixed_types` records an empty hidden 17-point label of zero height after pushing an untitled registered destination over the titled destination. The hidden label remains after popping back to the titled destination. `optional_destination`, `missing_destination` and `push_untitled` record no labels on their first push. The text of the back button in the bar's labels, when the root has a title and when it has none. In UIKit no text is shown for an implicit title (N30 there).
 - B8. A key with an interpolation, `navigationTitle("n \(3)")`: the text.
 
 ### Toolbar
 
-- U1. Answer: `toolbar_small` gives a 10-point square at (359, 79), `toolbar_titled` gives (342, 69, 40, 30), and `toolbar_wide` gives (282, 74, 100, 20). The content is centered in a capsule of at least 44 points with 4-point margins. One item with a color of 40 by 30 in an untitled and in a titled root: its global frame. From [trees] the trailing edge of a capsule 44 points high lies at 386, with 4 points around the content; whether that holds for a small view, and whether the content is
+- U1. The initial root toolbar item has appearance, disappearance and appearance events in `toolbar_titled`; `toolbar_two_modifiers` records the two items appearing, disappearing in reverse order, then appearing again. Answer: `toolbar_small` gives a 10-point square at (359, 79), `toolbar_titled` gives (342, 69, 40, 30), and `toolbar_wide` gives (282, 74, 100, 20). The content is centered in a capsule of at least 44 points with 4-point margins. One item with a color of 40 by 30 in an untitled and in a titled root: its global frame. From [trees] the trailing edge of a capsule 44 points high lies at 386, with 4 points around the content; whether that holds for a small view, and whether the content is
   centered in it, is open. Contents of 10 by 10 and 100 by 20 show the least size of the capsule.
 - U2. Answer: `toolbar_two_modifiers` gives the first item at (349, 74, 30, 20) and the second at (290, 74, 40, 20), placing them from trailing to leading. Two modifiers with one item each, on one view and on the root and its child: both are shown or one, in which order, in one capsule or two.
 - U3. Answer: `toolbar_flexible` gives a frame (20, 66, 362, 36), and `toolbar_tall` gives (342, 44, 40, 80). The size proposed to a flexible view in an item, and the result for a content higher than the bar (80 points).
-- U4. An item on the root after a push of a view without items: gone, or kept. An item on the destination likewise; after popping.
-- U5. An item whose content reads a state of the owner: after a change, its new size, and the counts of owner, item and root content.
+- U4. Answer: `toolbar_push_pop` records the covered root item at (342, 7, 40, 30) after a push, and its on-screen placement again after a pop. `toolbar_destination` records one appearance of a newly pushed item. An item on the root after a push of a view without items: gone, or kept. An item on the destination likewise; after popping.
+- U5. Answer: `toolbar_resize` records another root evaluation and changed item geometry when the owner changes the item width. An item whose content reads a state of the owner: after a change, its new size, and the counts of owner, item and root content.
 - U6. Whether the item changes the region of the content: not expected, since the bar keeps its height.
-- U7. `toolbar` outside of a stack: nothing is shown, and the content's frame stays.
+- U7. Answer: `toolbar_outside` records a measured 40 by 30 item at (-20, -15) whose preferences leave the modifier, with no bar. `toolbar` outside of a stack: nothing is shown, and the content's frame stays.
 - U8. The environment in an item: a custom value set outside the stack and one on the view that has the modifier.
 
 ## Taps, shown on the target only
@@ -272,5 +272,7 @@ Unit tests written after the documentation; never reported as matching the oracl
 - For either call the requested number must not exceed the path count. The invalid calls were discarded using the conformance tool. `path_remove_boundary` observes zero removal on an empty path, one removal on a single-element path, and two removals on a two-element path.
 
 The first oracle run also found that ProbeKit rejects empty geometry records. The affected probes now preserve empty observations as value records and retain geometry records for nonempty measurements.
+- A simultaneous path mutation and change of a retained destination closure’s captured input is unrecorded. Change both the bound path and a revision captured by the destination modifier in one turn; record the retained destination’s closure count and measured content.
+- The empty hidden label observed in `mixed_types` when a titled pushed destination is covered has not been observed on a longer untitled sequence or after returning all the way to the root. Record the bar label text, sizes and visibility after pushing two untitled registered destinations over a titled pushed view, then popping to the root.
 - D14 and what a pop by the path does to views pushed by destination: such views come only by a tap, so no probe can make them. A value link of another type inside a stack bound to an array also lacks a tap observation; for example, activate a String link with an Int-array binding and record the array, the presented view, and any writes.
 - The overflow of items (D26), the look of the bar and of the capsule, and frames during a transition.

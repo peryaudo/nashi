@@ -14,7 +14,7 @@ public protocol UINavigationControllerDelegate: NSObjectProtocol {}
 @objc(UINavigationController)
 open class UINavigationController: UIViewController {
     private var stack: [UIViewController] = []
-    private let bar = UINavigationBar(frame: .zero)
+    private let bar: UINavigationBar
     private weak var displayed: UIViewController?
     private var preparing = false
     internal private(set) var managingTopAppearance = false
@@ -26,12 +26,18 @@ open class UINavigationController: UIViewController {
     private var repositionedRemoval = false
 
     public init(rootViewController: UIViewController) {
+        bar = UINavigationBar(frame: .zero)
         super.init(nibName: nil, bundle: nil)
         pushViewController(rootViewController, animated: false)
     }
     public init(navigationBarClass: AnyClass?, toolbarClass: AnyClass?) { nashiUnimplemented("UINavigationController.init(navigationBarClass:toolbarClass:)") }
     public override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
+        bar = UINavigationBar(frame: .zero)
         super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)
+    }
+    @_spi(NashiImplementation) public init(navigationBar: UINavigationBar) {
+        bar = navigationBar
+        super.init(nibName: nil, bundle: nil)
     }
     public required init?(coder aDecoder: NSCoder) { nashiUnimplemented("UINavigationController.init(coder:)") }
     open override func loadView() {

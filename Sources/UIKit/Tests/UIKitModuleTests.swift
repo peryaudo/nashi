@@ -1835,6 +1835,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 var path = NavigationPath()
                 var writes = [Int]()
                 var frames = [String: CGRect]()
+                var push: (() -> Void)?
+                var pop: (() -> Void)?
             }
             struct Marker: View {
                 let journal: Journal
@@ -1843,6 +1845,21 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     GeometryReader { proxy in
                         let _ = journal.frames[name] = proxy.frame(in: .global)
                         Color.clear
+                    }
+                }
+            }
+            struct StateOwner: View {
+                let journal: Journal
+                @State private var path = NavigationPath()
+                init(journal: Journal) { self.journal = journal }
+                var body: some View {
+                    journal.push = { path.append(13) }
+                    journal.pop = { path.removeLast() }
+                    return NavigationStack(path: $path) {
+                        Color(UIColor.blue).navigationTitle("State root")
+                            .navigationDestination(for: Int.self) { value in
+                                Color(UIColor.green).navigationTitle(String(value))
+                            }
                     }
                 }
             }
@@ -1909,6 +1926,19 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 back()
                 precondition(journal.path.isEmpty && journal.writes == [1, 0])
                 precondition(navigation.topViewController?.navigationItem.title == "Root")
+
+                // Path observation must work when the owner only passes the projected binding.
+                let stateHost = UIHostingController(rootView: StateOwner(journal: journal))
+                window.rootViewController = stateHost
+                settle()
+                let stateNavigation = stateHost.children.compactMap { $0 as? UINavigationController }.first!
+                precondition(stateNavigation.topViewController?.navigationItem.title == "State root")
+                journal.push!()
+                settle()
+                precondition(stateNavigation.topViewController?.navigationItem.title == "13")
+                journal.pop!()
+                settle()
+                precondition(stateNavigation.topViewController?.navigationItem.title == "State root")
             }
             MainActor.assumeIsolated { verify() }
             """
