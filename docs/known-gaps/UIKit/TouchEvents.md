@@ -9,7 +9,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TouchEvents.md`.
   `UIPinchGestureRecognizer`, `UIRotationGestureRecognizer`, `UISwipeGestureRecognizer`, `UIHoverGestureRecognizer`. None is declared.
 - Multi-touch: more than one finger, `isMultipleTouchEnabled` and `isExclusiveTouch` on `UIView`, and the effect of
   `numberOfTouchesRequired` above 1. The properties are declared; the views' two are unimplemented.
-- `UIControl` target/action and event tracking, and controls other than the partial `UITextField` editing scope.
+- `UIControl` target/action and event tracking, and controls including `UITextField`.
 - App-defined recognizers. The module `UIKit.UIGestureRecognizerSubclass` is not provided, and the methods for subclasses
   are not declared: the four touch and four press methods of the recognizer, `touchesEstimatedPropertiesUpdated(_:)`, `reset()`,
   `ignore(_:for:)` (two), `canPrevent(_:)`, `canBePrevented(by:)`, `shouldReceive(_:)`, `shouldRequireFailure(of:)`,
@@ -23,7 +23,7 @@ These have `membersTranscribed` false in `api-docs/UIKit.json`; the area of the 
 
 | Type | Entries made here | Left out |
 |---|---|---|
-| `UIResponder` | `next`, the four touch methods, first-responder declarations | presses, motion, remote control, input views, undo, menus and commands, key commands, text input mode, user activities, keyboard notifications and messages, `touchesEstimatedPropertiesUpdated(_:)`, the conformances |
+| `UIResponder` | `next`, the four touch methods | first responder, presses, motion, remote control, input views, undo, menus and commands, key commands, text input mode, user activities, keyboard notifications and messages, `touchesEstimatedPropertiesUpdated(_:)`, the conformances |
 | `UITouch` | locations, `view`, `window`, `tapCount`, `timestamp`, `type`, `phase`, `gestureRecognizers`, `Phase` and `TouchType` (whole) | radius, force, precise locations, Pencil angles, estimated properties with `Properties`, the two SpriteKit methods, the conformances |
 | `UIEvent` | `allTouches`, the three `touches(for:)`, `timestamp`, `type`, `subtype`, `EventType`, `EventSubtype` and `ButtonMask` (whole) | `coalescedTouches(for:)`, `predictedTouches(for:)`, `buttonMask`, `modifierFlags`, the conformances |
 | `UIGestureRecognizer` | the initializers, target and action, locations, `state` with `State` (whole), `view`, the flags, `name`, `delegate`, `require(toFail:)` | `buttonMask`, `modifierFlags`, the allowed touch and press types, `requiresExclusiveTouchType`, the methods for subclasses, the conformances |
@@ -78,13 +78,22 @@ The package-only tap injection accepts a caller-supplied timestamp (zero by defa
 
 The target judge passed all 185 public TouchEvents probes. The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` also passed on the target. Its assertions are documentation-based and do not compare with an oracle.
 
-- First-responder acquisition, refusal, resignation, transfer and removal, and direct Unicode editing have public oracle observations in the memo. External Unicode text delivery through `UIKeyInput` awaits the live app-scenario recording and comparison.
+## Deferred to UIKit/TextInput
 
-The target judge passed all 213 public TouchEvents probes, including the additional focus, removal and direct key-input probes in the memo.
-The target routes `nashi type` to a focused `UIKeyInput` responder. The minimal scenario exposes
-received UTF-8 bytes through public view geometry, and the live judge compares its three trees.
-`UITextInputTraits`, `UIControl` and `UITextField` are partially declared. A `UITextField` session
-snapshot returns a diagnostic pending font and accessibility support. Input traits, selection,
-cursor/marked-text editing, keyboard appearance, automatic UITextField focus from a tap, and focus
-across window or scene changes remain outside these observations. Explicit UITextField acquisition
-and resignation are established by `focus_text_field`.
+The public focus and key-input probes and their oracle goldens remain available.
+The target does not declare the first-responder APIs, `UIKeyInput`, or `UITextField`.
+These probes await UIKit/TextInput:
+
+- `compile_UIKeyInput_deleteBackward`, `compile_UIKeyInput_hasText`, `compile_UIKeyInput_insertText`,
+  `compile_type_UIKeyInput`
+- `compile_UIResponder_becomeFirstResponder`, `compile_UIResponder_canBecomeFirstResponder`,
+  `compile_UIResponder_canResignFirstResponder`, `compile_UIResponder_isFirstResponder`,
+  `compile_UIResponder_resignFirstResponder`
+- `compile_UITextField_text`, `compile_type_UITextField`
+- `focus_acquisition`, `focus_default_responder`, `focus_detached`, `focus_refusal`,
+  `focus_resignation`, `focus_resignation_refused`, `focus_transfer`, `focus_transfer_blocked`,
+  `focus_transfer_candidate_refuses`, `focus_remove_ancestor`, `focus_remove_from_window`, `focus_text_field`
+- `application_send_nil_target_focused`
+- `key_input_empty_delete`, `key_input_insert`, `key_input_unicode_delete`, `key_input_nil_text`
+
+UIKit sessions reject text requests until that area implements focus and key input.

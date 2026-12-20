@@ -14,8 +14,6 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         window.layoutIfNeeded()
         do {
             return .success(Array(try snapshot(window, in: window).utf8))
-        } catch SnapshotError.unsupportedTextField {
-            return .failure("session snapshot of UITextField requires font and accessibility support")
         } catch {
             return .failure("session tree contains non-finite geometry or appearance")
         }
@@ -30,13 +28,8 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         guard window.bounds.contains(point) else { return .failure("tap lies outside the key window") }
         UIApplication.shared.injectTap(at: point, in: window)
         return .success([])
-    case .type(let text):
-        guard let responder = UIWindow.keyWindow?.focusedResponder,
-              let input = responder as? any UIKeyInput else {
-            return .failure("session has no focused text input")
-        }
-        input.insertText(text)
-        return .success([])
+    case .type:
+        return .failure("session has no text input provider")
     @unknown default:
         return .failure("unknown session request")
     }
@@ -87,7 +80,6 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
 
 private enum SnapshotError: Error {
     case nonFinite
-    case unsupportedTextField
 }
 
 // Preserve floating-point JSON literals even when a component is a whole number.
@@ -114,17 +106,13 @@ private func rgba(_ color: UIColor?) throws -> String {
 
 @MainActor
 private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
-    // The complete public text-field snapshot requires font and accessibility APIs.
-    if view is UITextField { throw SnapshotError.unsupportedTextField }
     let children = try view.subviews.map { try snapshot($0, in: window) }
-    // Match the recorded public classes by exact type, leaving app subclasses private.
+    // UIView and UIWindow are the currently implemented public view classes.
     let name: String
     if type(of: view) == UIView.self {
         name = "UIView"
     } else if type(of: view) == UIWindow.self {
         name = "UIWindow"
-    } else if type(of: view) == UIControl.self {
-        name = "UIControl"
     } else {
         name = "<private>"
     }

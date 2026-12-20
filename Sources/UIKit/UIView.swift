@@ -10,41 +10,6 @@ internal import NashiRuntime
 @objc(UIResponder)
 open class UIResponder: NSObject {
     open var next: UIResponder? { /* TouchEvents D24: a plain responder has no next responder. */ nil }
-    // Focus is held weakly by the window, independently of the touch responder chain.
-    // A responder that refuses resignation can retain focus after its view is detached.
-    private weak var firstResponderWindow: UIWindow?
-    internal var focusWindow: UIWindow? {
-        if let window = self as? UIWindow { return window }
-        if let view = self as? UIView { return view.window }
-        if let controller = self as? UIViewController { return controller.viewIfLoaded?.window }
-        return nil
-    }
-    // docs/spec/UIKit/TouchEvents.md: focus_default_responder.
-    open var canBecomeFirstResponder: Bool { false }
-    // docs/spec/UIKit/TouchEvents.md: focus_default_responder.
-    open var canResignFirstResponder: Bool { true }
-    open var isFirstResponder: Bool { firstResponderWindow?.focusedResponder === self }
-    @discardableResult
-    open func becomeFirstResponder() -> Bool {
-        if isFirstResponder { return true }
-        guard let window = focusWindow else { return false }
-        guard canBecomeFirstResponder, focusWindow === window else { return false }
-        if let previous = window.focusedResponder, previous !== self {
-            guard previous.resignFirstResponder(), focusWindow === window else { return false }
-        }
-        guard window.focusedResponder == nil || window.focusedResponder === self else { return false }
-        window.focusedResponder = self
-        firstResponderWindow = window
-        return true
-    }
-    @discardableResult
-    open func resignFirstResponder() -> Bool {
-        guard let window = firstResponderWindow, window.focusedResponder === self, canResignFirstResponder,
-              firstResponderWindow === window, window.focusedResponder === self else { return false }
-        window.focusedResponder = nil
-        firstResponderWindow = nil
-        return true
-    }
     open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesBegan(touches, with: event) } }
     open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesMoved(touches, with: event) } }
     open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesEnded(touches, with: event) } }
@@ -179,19 +144,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // Default callback has no work (docs/spec/UIKit/UIView.md, Appearance).
     open func tintColorDidChange() {}
     open var window: UIWindow? { attachedWindow }
-    // TouchEvents focus_remove_from_window and focus_remove_ancestor record an attempt
-    // before removal, and a second attempt when the first refused.
-    private func resignFocus(in previousWindow: UIWindow?, movingTo newWindow: UIWindow?) {
-        guard let previousWindow, previousWindow !== newWindow,
-              let responder = previousWindow.focusedResponder,
-              responder === self || responder === owningController else { return }
-        _ = responder.resignFirstResponder()
-    }
     private func updateWindow(_ newWindow: UIWindow?) {
-        let previousWindow = attachedWindow
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
-        resignFocus(in: previousWindow, movingTo: newWindow)
         for child in layerSubviews { child.updateWindow(newWindow) }
     }
     open var tag: Int = 0
@@ -213,7 +168,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func didMoveToWindow() { /* Default callback: docs/spec/UIKit/UIView.md, Callbacks. */ }
 
     private func willChangeWindow(_ newWindow: UIWindow?) {
-        resignFocus(in: attachedWindow, movingTo: newWindow)
         willMove(toWindow: newWindow)
         for child in subviews { child.willChangeWindow(newWindow) }
     }
@@ -640,7 +594,6 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 @objc(UIWindow)
 open class UIWindow: UIView {
     internal private(set) static weak var keyWindow: UIWindow?
-    internal weak var focusedResponder: UIResponder?
     private var controller: UIViewController?
     private var presentedController: UIViewController?
     private var presentationContainer: UIView?

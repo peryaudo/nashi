@@ -316,7 +316,7 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. `button_mask_intermediate_values` records each mask from 4 through 62, all equal to 2 raised to the button number minus one. The target gives these recorded masks. The records cover -1, 0 to 65, `Int.min` and `Int.max` only. What the numbers between the observed values give (66 to `Int.max` - 1, and `Int.min` + 1 to -2), and so the supported range as a rule, is not established; the gaps file names it and `UIKit/ButtonMaskRange` takes it.
 - Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
 
-- Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus, with no first responder installed, the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. The target currently tries the focused responder of the key window before the responder sender. The new `application_send_nil_target_focused` probe has two independent responder branches and will establish whether this precedence and any fallback to the sender branch match the oracle.
+- Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus, with no first responder installed, the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. The focused case is deferred to UIKit/TextInput. The `application_send_nil_target_focused` golden records that the focused responder handles the shared selector once, its sender branch receives no calls, and the sender-only selector returns false with no calls to the sender parent. Focus remains acquired after both dispatches.
 
 ## Not probed
 
@@ -354,7 +354,9 @@ visibility and opacity eligibility, recognizer construction, required tap counts
 attachment and replacement, idle recognizer state during attachment and enabling changes,
 and direct responder forwarding. Each has a public counterpart.
 
-## First-responder focus and key input (additional scope)
+## First-responder focus and key input (deferred to UIKit/TextInput)
+
+These public observations are retained for the subsequent implementation. The target currently lacks these APIs.
 
 Public API references for the focus contract are
 [UIResponder](https://developer.apple.com/documentation/uikit/uiresponder),
@@ -380,21 +382,19 @@ focus and hides its window before returning.
 - `focus_resignation`: acquisition and resignation return true, then the view is unfocused and a repeated resignation returns false. `focus_resignation_refused` records that an incumbent refusing resignation returns false and remains focused.
 - `focus_transfer`: an eligible new responder acquires focus and the incumbent loses it. `focus_transfer_blocked` and `focus_transfer_candidate_refuses` record false for replacement when the incumbent refuses resignation or the candidate refuses acquisition, with the incumbent retaining focus in each case.
 
-The target holds a weak focused responder per window and a weak association back to that window,
-independently of the view's current window membership. `focus_remove_from_window` and
+`focus_remove_from_window` and
 `focus_remove_ancestor` record one resignation call and one eligibility query when a focused view or
 its parent is removed and the view permits resignation. After removal and after reattachment the
 view is unfocused; no further resignation calls or queries occur. With a refusing incumbent both
 probes record two calls and two queries during removal, and the detached view remains focused,
-including after reattachment. The target attempts resignation around the window transition and
-retains the association if both attempts refuse. The probes establish the counts and resulting
+including after reattachment. The probes establish the counts and resulting
 state, not the order of the calls relative to window callbacks. Focus in a hidden or non-key window,
 a transfer between different windows, input delivered while a refusing responder is detached, and
 reentrant eligibility overrides remain unobserved. Probes could acquire in one window, change the
 key window, move a focused view to another window, or perform a nested acquisition during a
 resignation override, and record both responders' focus flags and return values.
 
-The nominal `UITextInputTraits` and `UIControl` declarations support the recorded API shapes
+The recorded API shapes are
 `UIKeyInput : UITextInputTraits` and `UITextField : UIControl` in `api-docs/UIKit.json`.
 `compile_type_UITextField` confirms that the field also inherits `UIView`; `compile_type_UIKeyInput`
 and the behavioral probes confirm the protocol and its methods are available. The inherited types'
@@ -407,11 +407,9 @@ first responder before attachment, in a shown key window, and after removal. It 
 before acquisition and after resignation and removal. Both acquisition and resignation return
 true while attached, and resignation eligibility is true while focused. These results establish
 the field's eligibility and explicit focus lifecycle. They do not establish which touch callback
-acquires focus. The target leaves automatic tap-driven focus undeclared as field-specific behavior
-until the relevant control tracking and input behavior is established. A live oracle app can start
+acquires focus. Automatic tap-driven focus awaits the relevant control tracking and input behavior. A live oracle app can start
 with an unfocused text field, deliver a real tap, and record the field's focus flag along with the
-touch callback sequence. The minimal scenario uses an app-defined input view with its own explicit
-focus action.
+touch callback sequence. The text-input scenario fixture uses an app-defined input view with its own explicit focus action.
 
 ### Real typing through XCUITest
 
@@ -420,13 +418,7 @@ implementing `UIKeyInput`. The app acquires focus after showing the window and c
 child view to green on successful acquisition. The launch and tap trees have no byte bars. The
 subsequent type step taps the input view and sends `café` through XCUITest. The view appends the
 actual received text and displays each UTF-8 byte as a public blue view whose width is the byte
-value plus one, in order. The live judge decodes the bars, checks the focus marker and exact text
-for each step, then compares all three recorded trees with the target using the existing snapshot
-rules. The target routes host text through `UIKeyInput.insertText(_:)` on the key window's focused
-responder. The local test verifies this delivery through the app's geometry. The live judge must
-establish the interaction match. A separate target test verifies that a real `UITextField` receives
-text through the session, but its snapshot returns a diagnostic until its font and accessibility
-APIs can be read. It does not report an absent font or omit required observations to make a match.
+value plus one, in order. The text-input scenario comparison is deferred to UIKit/TextInput. The launch judge uses the minimal app without the input view.
 
 `key_input_insert`, `key_input_empty_delete` and `key_input_unicode_delete` exercise the documented
 [UIKeyInput](https://developer.apple.com/documentation/uikit/uikeyinput) methods on a system text
@@ -436,12 +428,11 @@ multi-scalar emoji distinguishes deletion of a grapheme from deletion of smaller
 records `café` and true for `hasText` after insertion into an explicitly empty field. `key_input_empty_delete`
 records an unchanged empty string and false both after deletion and after inserting an empty string.
 `key_input_unicode_delete` records `a👩‍💻`, then `a` after one deletion and an empty string after the second;
-`hasText` is true after the first and false after the second. The implementation appends text and removes
-one extended grapheme cluster. `key_input_nil_text` records an empty string and false `hasText`
+`hasText` is true after the first and false after the second. These recorded edits remove one extended grapheme cluster. `key_input_nil_text` records an empty string and false `hasText`
 on initialization, after assigning nil over a nonempty string, after an empty insertion, and after
 resetting to nil and deleting. Inserting `é` after another nil assignment records `é` and true.
-The target normalizes nil assignments to empty text. Selection and cursor-relative edits remain
+Selection and cursor-relative edits remain
 unobserved.
-These direct calls do not establish external keyboard delivery; the live scenario addresses that question.
+These direct calls do not establish external keyboard delivery. The deferred text-input scenario addresses that question.
 
-The target comparison passed all 213 public `UIKit/TouchEvents` probes after this implementation.
+The deferred probe list is in `docs/known-gaps/UIKit/TouchEvents.md`.
