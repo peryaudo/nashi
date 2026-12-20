@@ -532,6 +532,17 @@ The window has an explicit frame and is shown with the container as its root; th
   including the final parent membership and attachment after reappearance. This distinguishes an interrupted appearance that
   completes before disappearance from one that omits its completion, and whether reattachment cancels a deferred disappearance
   or starts a new appearance. Answered in A19 under "Recorded answers".
+- A20. Interrupt B's appearance by removing only its view, keeping B in A's `children` throughout. Use the A19
+  attachment steps for visible A, then remove B's view and put it back in the same turn or after the run loop settles
+  (`child_view_only_visible_reattach_immediate`, `child_view_only_visible_reattach_later`). Repeat both timings for B attached
+  during A's `viewDidLoad()`, removing B's view immediately after showing the window (`child_view_only_initial_reattach_immediate`,
+  `child_view_only_initial_reattach_later`). Finally repeat both timings during the initial appearance after B has received
+  `viewIsAppearing(_:)`, from B's subsequent `viewWillLayoutSubviews()` before `viewDidAppear(_:)`
+  (`child_view_only_after_is_appearing_reattach_immediate`, `child_view_only_after_is_appearing_reattach_later`).
+  Record both controllers' joint callback log, moving flags, membership and attachment before and after view removal and
+  reinsertion, at settlement when applicable, and after the final run-loop turn. No containment operations accompany the
+  removal or reinsertion. This distinguishes interruption of the appearance phase from completion, renewed appearance,
+  or deferred disappearance while containment persists. The six probes await oracle observation.
 
 ### Presentation styles
 
@@ -719,10 +730,6 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - A18 does not measure insertion during an animated modal appearance or manual appearance. Use the same markers and
   callback records as A18 with those inputs.
-- A19 measures removal of both the view and the containment relationship. Removing only the view of B, leaving B in A's
-  `children`, and reattaching within the same turn or after settlement is unmeasured. Also unmeasured is removing B after its
-  `viewIsAppearing` and before `viewDidAppear` during the container's initial appearance. Use A19's callback and state markers,
-  including final membership and attachment, to distinguish the moving flags and whether each phase resumes or starts anew.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
 - A16 measures root replacement after presentation has settled; A17 measures replacement from the presented controller's appearance
