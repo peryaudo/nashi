@@ -1,0 +1,35 @@
+{
+  "probe": "SwiftData/Store/unique_two_attribute_collision",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedCodes",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "storedNames",
+      "kind": "value",
+      "value": ["two"]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["incoming"]
+    },
+    {
+      "key": "storedIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "140b4cb4de6f88d5da0864d252109bf1b763739ad335af8c2cab3f1fed51a833"
+}

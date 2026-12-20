@@ -1,0 +1,65 @@
+{
+  "probe": "SwiftData/Store/unique_replace_related",
+  "records": [
+    {
+      "key": "parents",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "parentMembers",
+      "kind": "value",
+      "value": [
+        [10, 20]
+      ]
+    },
+    {
+      "key": "parentIdentity",
+      "kind": "value",
+      "value": [
+        [true, false]
+      ]
+    },
+    {
+      "key": "heldMembers",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [20]
+      ]
+    },
+    {
+      "key": "heldChildInverse",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [true, false, false]
+      ]
+    },
+    {
+      "key": "storedChildren",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "parentOf10",
+      "kind": "value",
+      "value": "new"
+    },
+    {
+      "key": "parentOf20",
+      "kind": "value",
+      "value": "new"
+    },
+    {
+      "key": "storedMembers",
+      "kind": "value",
+      "value": [
+        [10, 20]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc21e13fa34dd4f11b61bace27632a9992e08163809ca9922b83108834c7bd0f"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftData/Store/relationship_initializer_one",
+  "records": [
+    {
+      "key": "before.members",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "before.inverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.attached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "inserted.members",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "inserted.inverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inserted.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved.members",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "saved.inverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88d160fe219db58d81147910ec321501b85bc6ac8050d2f747195680e38787f0"
+}

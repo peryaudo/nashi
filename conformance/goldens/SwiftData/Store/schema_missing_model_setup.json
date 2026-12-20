@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/schema_missing_model_setup",
+  "records": [
+    {
+      "key": "included",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "excluded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasChanges",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a56128a1b5644958904284eed304903e698ac047700b4f44adc91d07b64ba767"
+}

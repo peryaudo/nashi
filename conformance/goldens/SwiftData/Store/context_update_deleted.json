@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/Store/context_update_deleted",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondChanges",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "heldAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "heldDeleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "storedIdentifiers",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ee74dde51a245c3086383480c5163ecd0e4e5c5741fbf26a9d9f59f5cd1dec0"
+}

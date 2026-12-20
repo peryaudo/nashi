@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/identifier_order",
+  "records": [
+    {
+      "key": "numericKeys",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "equalKeys",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "entityNames",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "storeNames",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47266641f50359881b35632a7f644d6652c9e0d9d3da7b17f3be4d95d736f0b0"
+}

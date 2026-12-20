@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/schema_missing_model_insert",
+  "records": [
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73a71564b43de2c5bfcfc7883b8e928bc15c2048b8dd183261d8ac628e0100ca"
+}

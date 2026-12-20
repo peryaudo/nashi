@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/context_disjoint_changes",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedNumbers",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["second"]
+    },
+    {
+      "key": "heldNumbers",
+      "kind": "value",
+      "value": [9, 1]
+    },
+    {
+      "key": "heldLabels",
+      "kind": "value",
+      "value": ["original", "second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fad2e073a7d1bf8715b261c193dee21a0a7150bc790efbecbaecd40f190e2ace"
+}

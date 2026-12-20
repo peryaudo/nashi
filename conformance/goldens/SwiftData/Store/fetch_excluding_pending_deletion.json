@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftData/Store/fetch_excluding_pending_deletion",
+  "records": [
+    {
+      "key": "before.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.changed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.listed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "identifier",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deleted",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "after.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.changed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.listed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "652e174106c9c6f243e55601ad9da5e0ef14304765e2d28387577dd112c60f1b"
+}

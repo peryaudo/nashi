@@ -1,0 +1,73 @@
+{
+  "probe": "SwiftData/Store/entity_attribute_defaults",
+  "records": [
+    {
+      "key": "assigned.originalName",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "assigned.hasDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count.originalName",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "count.hasDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count.integerDefault",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "optional.originalName",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "optional.hasDefault",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "renamed.originalName",
+      "kind": "value",
+      "value": "oldTitle"
+    },
+    {
+      "key": "renamed.hasDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "renamed.stringDefault",
+      "kind": "value",
+      "value": "renamed default"
+    },
+    {
+      "key": "title.originalName",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "title.hasDefault",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "title.stringDefault",
+      "kind": "value",
+      "value": "default title"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f4d14df0e5d46d9f3e0b92e85d694a65706fe6fa966bd286354c54fc048db2d"
+}

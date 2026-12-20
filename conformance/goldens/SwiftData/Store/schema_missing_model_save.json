@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/schema_missing_model_save",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead598f138acd59e35fc391d811843d0f7ac9735cdf86854943910396e41459a"
+}

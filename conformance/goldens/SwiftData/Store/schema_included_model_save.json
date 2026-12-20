@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/schema_included_model_save",
+  "records": [
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f87678f81c90475a9c102af2f62beeff03b9cf1b8f33113900c278d556fab1c4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/identifier_saved_order",
+  "records": [
+    {
+      "key": "savedComparison",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "identifierOrder",
+      "kind": "value",
+      "value": [7, 3]
+    },
+    {
+      "key": "equalComparison",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09f98b4ce0237a1ff7b0d822d3fba38075496fd087573d869143def822bb373f"
+}
