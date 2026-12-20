@@ -18,6 +18,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
   with `Color(UIColor.red)` and `Color(UIColor.systemRed)`, and resolved components in light and dark appearance. Semantic red remains a flexible leaf for structural layout; equality/hash involving semantic red and actual resolution of its color layer trap until that area supplies the behavior.
 
 - Mounted trait propagation awaits UIKit's trait declarations and behavior. The target starts with light scheme, left-to-right direction, and large content size category; `environment_default_locale_and_traits` uses UIKit's undeclared UIUserInterfaceStyle and UISemanticContentAttribute for its setup.
+- Preference feedback is bounded by a target work budget of 1024 passes per synchronous render. The oracle has demonstrated 301 synchronous passes; its actual limit remains unknown.
 - `EnvironmentValues.description` is the target's own description text, rather than the simulator's text. The public description probe records nonemptiness only.
 
 ## Members of this area's types without an entry
@@ -52,4 +53,4 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target judge reported 195/196 PASS for SwiftUI/ViewCore after the review fixes. The remaining public probe, `environment_default_locale_and_traits`, fails to compile pending UIKit UIUserInterfaceStyle and UISemanticContentAttribute and their corresponding view properties.
+The target judge reported 196/197 PASS for SwiftUI/ViewCore after the review fixes. The remaining public probe, `environment_default_locale_and_traits`, fails to compile pending UIKit UIUserInterfaceStyle and UISemanticContentAttribute and their corresponding view properties.

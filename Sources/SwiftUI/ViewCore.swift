@@ -644,9 +644,9 @@ extension GeometryReader: LayoutView {
         defer { rendering = false }
         var currentView = view
         var currentFrame = rect
-        // The oracle's bounded feedback probe completes all 51 evaluations in one layout.
-        // A larger target work quantum prevents unbounded synchronous feedback.
-        let passBudget = 256
+        // Keep synchronous feedback bounded so a nonconverging layout can yield.
+        // This is a target work budget; the simulator's limit is unknown.
+        let passBudget = 1 << 10
         var passes = 0
         repeat {
             passes += 1

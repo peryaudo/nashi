@@ -188,7 +188,7 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - E3, P6: `geometry_deferred_environment_width` records evaluation following an inherited environment change before the geometry closure reads the value, and another geometry evaluation at wider bounds that reads the current value. Further changes of the environment update the reader.
 - P6: `geometry_content_two`, `geometry_content_three` and `geometry_content_group` record all the content views in the full reader rectangle, overlaid with no internal spacing.
 - H2: `hosting_size_wrapped_group` records zero-proposal heights of 8 and 16 for a wrapped pair and beside another flexible child, and unbounded heights of 28 and 46. In `wrapped_group_member_frames`, the wrapped pair and a sibling each receive the same flexible height per leaf, with two 8-point gaps. In `group_wrapping_modifier`, a wrapper containing the content placeholder and another view allocates two equal slots; the pair inside the placeholder then divides its own slot.
-- V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. The latter probe does not establish an oracle pass limit. The target limits one synchronous render invocation to 256 passes as a work budget and schedules further requested layout.
+- V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. `preference_feedback_three_hundred` records all 301 evaluations and deliveries in the first layout, with no changes during the subsequent turns. These observations establish a lower bound only. The target retains a synchronous feedback work budget of 1024 passes and schedules further requested layout; the budget is a target safety limit.
 - E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme when the window's interface style is overridden. UIKit's trait setup types are still undeclared on the target.
 
 ### Evaluation of `body`
@@ -290,8 +290,7 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   the preference, with and without calling layoutIfNeeded() during the action. The logs are separate for each subscriber.
   For an action that raises the state behind its preference on each delivery, record delivery and body counts
   when layout returns and after bounded run-loop turns. Compare the fifty-write cap with a separate three-hundred-write
-  cap (`preference_feedback_three_hundred`). If the longer sequence reaches its cap before layout returns, it establishes
-  a lower bound on synchronous passes. If it stops earlier, subsequent turns distinguish deferred passes from halted feedback.
+  cap (`preference_feedback_three_hundred`). All 301 passes complete before layout returns, establishing a lower bound on synchronous passes.
 - P2. The order and number of `reduce` calls for three siblings, and whether a sibling without a value takes part.
 - P3. Two `preference` modifiers for one key on one view: which value reaches the parent.
 - P4. Whether `EmptyView().preference(...)` gives a value.
@@ -316,6 +315,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - H5. A state change while the hosting controller is a child of another controller.
 
 ## Not probed
+
+- The synchronous preference feedback limit, if any, above 301 evaluations. Record counts immediately after layout and after later turns for longer bounded feedback sequences.
 
 - Custom Equatable payloads whose first assignment is equal in every field, then a changed ignored field, as well as payloads with reference-valued fields. Record writes, body values and counts across repeated changes to distinguish when semantic comparison begins.
 
