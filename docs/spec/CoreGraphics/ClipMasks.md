@@ -297,6 +297,14 @@ fills, a single number denotes all four channels.
   samples. All six probes give zero outside. `clip_gray_depth_16` gives 255
   at every point including outside, consistent with the clip having had no
   effect. These are observed domains for these layouts.
+  `clip_gray_depth_2_padded_orders`, `clip_gray_depth_4_padded_orders`,
+  `clip_image_depth_2_padded_orders` and `clip_image_depth_4_padded_orders`
+  repeat the complete domains in ascending, reversed and shuffled orders,
+  with two extra padding bytes per row. All reproduce the same coverage
+  per sample value as the original probes, including 119 and 136 for
+  2-bit sample 2 and 238 for both 4-bit image-mask samples 1 and 2.
+  The anomalous coverages follow the sample value across the tested positions
+  and strides.
 - U4. Both `clip_gray_decode` and `clip_image_decode` give
   [0, 64, 192, 255] for the reversed decode. Gray decode is ignored here,
   while image-mask decode reverses the usual inverse coverage.
@@ -376,8 +384,11 @@ fills, a single number denotes all four channels.
 
 - U23. `clip_restricted_rgb` gives [0,255,130,220,70,128,0] for black,
   white, red, green, blue, mid-gray and exterior, respectively. All three
-  color components can affect coverage; these samples do not uniquely
-  determine the conversion rule.
+  color components can affect coverage. `clip_restricted_rgb_mixed` gives
+  [248,228,145,62,110,30,123,143,0] for yellow, cyan, magenta,
+  (128,0,0), (0,128,0), (0,0,128), (64,128,192), (192,128,64)
+  and exterior. These observations constrain the RGB conversion, including
+  its nonlinear combination of components.
 - U24. `clip_restricted_gray_alpha` gives [200,200,200,0,0];
   `clip_restricted_rgb_alpha` gives 200 at every interior point and zero
   outside. The tested alpha values determine the coverage.
@@ -404,8 +415,17 @@ fills, a single number denotes all four channels.
   `masking_size_single_source` gives [10,30,50,70] at the top and zero in
   the other two rows. `masking_size_column` gives full rows of 32, 128, 224.
   `masking_size_larger` retains all 48 mask samples (10 through 245 in
-  steps of 5) and repeats source colors in 2 by 2 blocks. This refutes
-  D8 and N3 as general full-rectangle scaling claims.
+  steps of 5) and repeats source colors in 2 by 2 blocks.
+  `masking_size_two_by_two_mask` and `masking_size_two_by_two_source`
+  sample a 4 by 6 grid in a 48 by 48 rectangle, with a 4 by 3 source
+  and 2 by 2 mask and the reverse, respectively. Both cover the entire
+  rectangle. The first memory row of the two-row image occupies the top
+  third and its second row the remaining two thirds. In the mask case,
+  alpha is [16,16,80,80] for the top two sampled rows and
+  [160,160,240,240] for the other four. In the source case, alpha follows
+  the three mask rows while source green is 30 in the top third and 120
+  elsewhere (before premultiplication). D8 and N3 fail as general
+  full-rectangle uniform scaling claims for unequal heights.
 - U30. All four `masking_alpha_last_*` and
   `masking_alpha_premultipliedLast_*` return images. Alpha is
   [128,76,0,0] for gray and [127,76,0,0] for image masks: source alpha
@@ -461,8 +481,11 @@ fills, a single number denotes all four channels.
   `key_rgb555` omits the two red endpoints, and `key_float` omits
   red 0.25 and 0.5 while retaining 0.125 and 0.75. These confirm D12
   and inclusive ranges for those inputs. `key_gray_depth_16` contradicts
-  D12/D11 for its range [16384,32768]: all four source samples draw
-  including both endpoints.
+  D12 for its range [16384,32768]: all four source samples draw
+  including both endpoints. `key_gray_depth_16_byte_units` with [64,128]
+  omits stored 16384 and 32768, drawing 0, 1, 63, 64, 128 and 65535.
+  `key_gray_depth_16_fraction_units` with [0.25,0.5] omits only stored 0.
+  The 16-bit gray bounds act in 8-bit units for these cases, contrary to D12.
 - U42. `key_noninteger` omits red 100, 101 and 150 and draws 151
   for [100.5,150.5]. This is consistent with truncation of the endpoints;
   it excludes a direct fractional comparison of the lower bound.
@@ -470,14 +493,24 @@ fills, a single number denotes all four channels.
   source cell; `key_reversed_range` returns an image and omits none.
   These observations do not distinguish clamping from comparison in
   wider numeric units for the out-of-range case.
+  All six non-finite endpoint probes return an image. With red samples
+  [0,64,128,192,255] and the other endpoint held at 128,
+  `key_range_nan_maximum` and `key_range_positive_infinity_maximum`
+  omit 128, 192 and 255; `key_range_negative_infinity_minimum` omits
+  0, 64 and 128. `key_range_nan_minimum`,
+  `key_range_positive_infinity_minimum` and
+  `key_range_negative_infinity_maximum` omit none.
 - U44. All six `key_alpha_last_*`, `key_alpha_premultipliedLast_*`
   and `key_alpha_premultipliedFirst_*` return nil; no component comparison
   with source alpha is observed.
 - U45. `key_skip_first` omits the first cell and draws the second;
   `key_little_endian` draws the first and omits the second. The skip-first
-  result follows logical red; the little-endian result
-  instead omits logical red 200 (blue 100), contrary to the expected
-  component order.
+  result follows logical red. `key_little_endian_first_red` and
+  `key_little_endian_last_red` omit the pixel with blue 100;
+  `key_little_endian_first_green` and `key_little_endian_last_green`
+  omit green 100; `key_little_endian_first_blue` and
+  `key_little_endian_last_blue` omit red 100. The pairs apply in blue,
+  green, red order for both tested byteOrder32Little layouts, contrary to D10.
 - U46. `key_decode` draws white and gray 205 for stored 0 and 50;
   stored 205 and 255 are omitted. The decoded values are compared.
 - U47. `key_restricted_image_mask`, `key_restricted_masked`,
@@ -506,39 +539,23 @@ confirmed for ordinary rectangles by U1, U2, U6–U11, U14–U15, with the
 16-bit and degenerate cases described there. D5 is a documented restriction,
 but U23–U26 show useful drawing even for the tested restricted inputs.
 D6 is confirmed by U19. D7 is confirmed by U27, U30 and U35. D8 is
-refuted by the one-row sizing cases in U29. D9 is partially confirmed
+refuted by the one-row and uneven two-row sizing cases in U29. D9 is partially confirmed
 and partially refuted by U33.
 
 D10 is confirmed for the tested gray and RGB layouts by U39, U41,
 U44–U45 and U48: pairs per color component, with the little-endian order
 exception in U45. Additional numbers are accepted, and the tested
-alpha-bearing images are rejected. D11 is confirmed by U39–U40 and U41 except the tested 16-bit
-gray case. D12 is confirmed and qualified by U41–U42, and D13 is
+alpha-bearing images are rejected. D11 is confirmed by U39–U40 and U41
+when the bounds use the observed sample units. D12 is confirmed for the
+tested lower integer depths and float samples and refuted for 16-bit gray
+(U41); U42–U43 qualify fractional and non-finite endpoints. D13 is
 confirmed by U47.
 
 N1 is confirmed within byte rounding by U5 and U27 for normal compositing.
 N2 is confirmed at sampled interior points by U14–U15 and U37.
 N3 is confirmed for matching-size images (U27) and for the larger
-mask case (U29), but refuted as a general scaling rule by the other
-one-row cases in U29.
-
-## Follow-up probes awaiting oracle answers
-
-- U3. Both gray and image masks at 2 and 4 bits use ascending, reversed and
-  shuffled permutations of the complete sample domain in rows with two
-  extra padding bytes. This separates coverage depending on sample value
-  from coverage depending on position or stride.
-- U23. Mixed RGB colors include half-intensity primaries, secondary colors
-  and asymmetric triplets to distinguish conversion rules.
-- U29. A 4 by 3 source with a 2 by 2 gray mask and the reverse use a common
-  4 by 6 sampling grid, with centers away from the edges of either grid.
-- U41. The 16-bit gray range variants use [64,128] and [0.25,0.5] with
-  both low stored samples and the original 0, 16384, 32768 and 65535 values.
-- U45. Separate narrow red, green and blue ranges test both little-endian
-  skip-first and skip-last layouts with exactly one pixel matching each range.
-- Non-finite color-key endpoints are tested separately for NaN, positive
-  infinity and negative infinity as the lower or upper bound of a red
-  component range. Each probe records nil or draws through the returned image.
+mask case (U29), but refuted as a general scaling rule by the one-row
+and uneven two-row cases in U29.
 
 ## Not probed
 
