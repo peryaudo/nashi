@@ -195,7 +195,8 @@ In the probe host, with its own scene. The host declares no manifest, so these s
 - Q10. `UIWindow(frame:)` and `UIWindow()`: `windowScene` nil or the host's scene, before and after `makeKeyAndVisible()`.
 - Q11. `windowScene = nil` on a hidden and on a shown window, and setting it back: whether `scene.windows` holds the window,
   `isHidden`, `isKeyWindow`, and whether the root view stays attached. Assigning the scene it already has: no change, or a
-  change of any of these.
+  change of any of these. With two visible windows previously made key in turn, detach the current key
+  window: does the remaining visible window become key, or does the scene have no key window or another one?
 - Q12. `scene.keyWindow` after one of two windows of the probe is made key, after the other is, and after the key one is
   hidden: the first, the second, or neither. Say only which of the probe's own windows it is.
   With three visible windows, make each key in creation order, make the first key again, and hide it:
@@ -203,6 +204,9 @@ In the probe host, with its own scene. The host declares no manifest, so these s
   Repeat with the reverse key order (third, second, first) so the last member in creation order
   and the most recently key remaining window differ. To distinguish visibility order from key history,
   show the three windows in creation order before making them key in reverse order without changing visibility.
+  With three windows shown without making them key, make only the first key and then hide it: does a visible
+  window which has never been key become key, and which? Show the windows in reverse creation order to
+  distinguish the last created candidate from the last shown candidate.
 - Q13. The order of `scene.windows` for two windows shown in turn, filtered to the probe's own: the order of making, the
   order of showing, or its reverse. For hidden and shown windows, does the scene retain membership after
   the caller releases its last strong reference and drains its autorelease pool?
@@ -302,6 +306,14 @@ The target uses the configuration callback's presence or a manifest to opt into 
   and no longer appear in the scene's windows. The target uses weak membership.
 - The corrected `window_membership` records the same screen-sized frame and hidden/shown membership as the
   original oracle observation, using four Double geometry components.
+
+## Further oracle answers pending
+
+- Q11: `key_window_detach_fallback` detaches the current key window when a previously key window remains
+  visible. It records visibility, key status and the scene's key selection.
+- Q12: `key_window_unused_fallback` shows three windows in reverse creation order, makes only the first
+  key and hides it. The record distinguishes the second, the third, and neither as a fallback, including
+  whether showing the windows itself made any of them key.
 
 ## Not probed
 
