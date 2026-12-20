@@ -1,0 +1,158 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/SearchableField
+
+Spec memo for three modifiers as the first screen of the first app applies them to its list, at rest: `searchable(text:placement:prompt:)` with an empty text,
+`refreshable(action:)` before any pull, and `toolbar(content:)` with a `ToolbarItem` whose content is empty. The stack, its bar and toolbar items in general are in
+[NavigationStack](NavigationStack.md), the list in [List](List.md), evaluation in [ViewCore](ViewCore.md) and [Updates](Updates.md), the UIKit bar in
+[UINavigationController](../UIKit/UINavigationController.md). Typing, the pull gesture, toolbar item content and the rest are in
+[the gaps file](../../known-gaps/SwiftUI/SearchableField.md). The text that changes after the field is used belongs to the later area `SwiftUI/Searchable`.
+
+## Scope
+
+What must match: the structural snapshot, the global frames of bar, search field and content, and the `body` counts after each step, for views whose updates come to rest and
+for ordinary sizes. The probe set closes after the second review round.
+
+## Sources
+
+Fetched 2026-12-20, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [search] | S/view/searchable(text:placement:prompt:)-18a8f |
+| [guide] | S/adding-a-search-interface-to-your-app |
+| [SFP] [SFP.auto] [SFP.toolbar] | S/searchfieldplacement, S/searchfieldplacement/automatic, S/searchfieldplacement/toolbar |
+| [refresh] | S/view/refreshable(action:) |
+| [RA] [env.refresh] | S/refreshaction, S/environmentvalues/refresh |
+| [toolbar] | S/view/toolbar(content:) |
+| [TI] | S/toolbaritem, S/toolbaritem/init(placement:content:) (read for [NavigationStack](NavigationStack.md)) |
+| [W25.323] | https://developer.apple.com/videos/play/wwdc2025/323/ ("Build a SwiftUI app with the new design", transcript and chapter notes) |
+| [trees] | [docs/first-app-trees.md](../../first-app-trees.md), the oracle's recording of the first app's launch |
+
+The pinned oracle is Xcode 26.3 with iOS 26.2; [W25.323] describes the design of that release.
+
+## Documented behavior
+
+### Search field
+
+- D1. The modifier marks the view as searchable and so configures a search field. Its text is the binding, `placement` is a preference only, and `prompt` is a `Text` that
+  guides the user [search].
+- D2. A search field is meant for a view inside a `NavigationStack` or `NavigationSplitView`, or for the stack itself; the field then shows in the toolbar. Where exactly depends on the
+  platform, on where the modifier stands, and on its configuration [guide].
+- D3. With `automatic`, on iOS the field is in the toolbar [SFP.auto]. A placement that cannot be met falls back to the automatic rules [SFP] [guide].
+- D4. With the design of iOS 26, a field in the toolbar of an iPhone stands at the bottom of the screen, on a glass surface of its own [W25.323]. Depending on the device size and
+  the number of toolbar buttons the system may instead shrink it to a button [W25.323]. The older page of `toolbar` placement still describes a field under the bar that scrolling
+  reveals [SFP.toolbar]; for the pinned release the oracle decides (S1).
+- D5. Without a prompt the field shows "Search" as placeholder [guide].
+- D6. What a searchable view shows outside any navigation container is not said.
+
+### Refresh
+
+- D7. `refreshable(action:)` stores a `RefreshAction` with the handler in the environment value `refresh`, which is `nil` by default [refresh] [env.refresh] [RA].
+- D8. Views that see that value may offer a way to refresh. On iOS a `List` offers pull to refresh: dragging the top of the scrolled area down shows a progress indicator and runs the
+  handler, and the indicator stays while the handler runs [refresh] [RA].
+- D9. No page says that the handler runs at any other time. In particular nothing runs it when the view appears; the oracle confirms this at rest (R1).
+
+### Toolbar
+
+- D10. `toolbar(content:)` fills the toolbar or navigation bar with the items of a toolbar content builder; each view is wrapped in a `ToolbarItem` [toolbar] [TI].
+- D11. What an item with empty content shows (an empty capsule, nothing, or a slot of some width) is not said.
+
+## Recorded by earlier items
+
+[trees] holds the launch of the first app on a screen of 402 by 874 points: a list in a navigation stack with a large title, `searchable(text:)`, `refreshable`, and a toolbar
+item whose content is not empty. The recording gives frames and public class names only; which node is which is read from the frames and is an inference.
+
+| Node | Frame | Class |
+|---|---|---|
+| the bar, as in [NavigationStack](NavigationStack.md) | 0, 62, 402, 106 | private |
+| a region below the bar's upper part | 0, 116, 402, 60 | `UIView` |
+| in it, a square centered on x 201 | 151, 96, 100, 100 | `UIView`, with a private child of 3.666667 by 10 at 199.333333, 131 |
+| the container at the bottom of the screen | 0, 788, 402, 86 | private |
+| the capsule of the field | 28, 798, 346, 48 | private |
+| the field inside it | 33, 803, 336, 38 | private: 5 points inside the capsule on every side |
+| the magnifier | 46, 812.333333, 20.333333, 18.666667 | `UIImageView` |
+| the placeholder | 74.333333, 812, 53.333333, 20.333333 | private |
+| the area for text | 74.333333, 803, 294.666667, 38 | private, with a caret-like child 0 by 21 at 74.333333, 812 |
+
+So on that screen the field is at the bottom (D4), 28 points from both sides, its capsule ending 28 points above the bottom edge, while the bar keeps the height of a large title and the
+first row starts at 168. The list still fills 0, 0, 402, 874. That the 60-point region with the 100-point square is the refresh control at rest is a guess from the frames; no
+node is recorded as `UIRefreshControl`. Not shown there: an empty toolbar item, a stack without title, a view without `refreshable`, and anything inside the field's private nodes.
+
+## Declarations
+
+All are declared already and have entries; this item adds none.
+
+| Entry | Area | Target |
+|---|---|---|
+| `View.searchable(text:placement:prompt:)` | `SwiftUI/View` | traps |
+| `View.refreshable(action:)` | `SwiftUI/View` | traps |
+| `View.toolbar(content:)` | `SwiftUI/View` | implemented for [NavigationStack](NavigationStack.md) |
+| `SearchFieldPlacement`, `.automatic`, its conformances | `SwiftUI/Searchable` | type declared, `automatic` traps |
+| `ToolbarItem.init(placement:content:)`, `ToolbarContentBuilder` | `SwiftUI/ToolbarItem`, `SwiftUI/ToolbarContentBuilder` | as [NavigationStack](NavigationStack.md) |
+
+`ToolbarItem { }` needs the empty `ViewBuilder.buildBlock()`, which is declared and has its entry under `SwiftUI/ViewBuilder`. The other overloads of `searchable` (prompt as a key or a string, tokens, scopes,
+`isPresented`), `RefreshAction` and `EnvironmentValues.refresh` have no declaration; see the gaps file. `SearchFieldPlacement` has more members than `automatic`, so its entries stay
+under its own non-target area and this area adds no entries to `api-docs`.
+
+## How to observe
+
+- Mount as [NavigationStack](NavigationStack.md) says: a hosting controller that is the root of a visible window of the screen's size, a `NavigationStack` with a titled `List`
+  of two fixed-height rows (or a fixed-size color where a non-scrolling view is asked for), `GeometryReader`s in the backgrounds collected by a `PreferenceKey`, and `ProbeRunLoop`
+  until no change comes, before each record.
+- The text is a binding of the probe's own, `Binding(get:set:)`, that records each write. At rest no write is expected (S7).
+- The refresh handler increments a counter in the probe's object; record the counter after rest. Do not drag.
+- Reach UIKit by public API only, walking views with `as?`: count and frame of `UINavigationBar`, `UISearchBar`, `UISearchTextField`, `UIRefreshControl`, and `UIScrollView`s with
+  a non-nil `refreshControl`. Of a found `UISearchTextField` record `text` and `placeholder`. None found is an answer too. Name no private class; read no bar button items.
+- Read the glass and the frames of the private nodes only through the structural snapshot.
+- Count the bodies of: the owner of the text state, the list's rows, the toolbar item's content (an empty builder has none to count, so a probe also uses a counted
+  `EmptyView` wrapper), and the root's content.
+
+## Unspecified: confirm with a probe
+
+Each states the candidates a probe tells apart. Screen 402 by 874 unless the probe says otherwise.
+
+### Search field at rest
+
+- S1. A titled `List` in a `NavigationStack` with `searchable(text:)` and empty text: where the field is. Candidates: at the bottom, capsule 28, 798, 346, 48 as in [trees], with the bar at
+  0, 62, 402, 106; under the large title in the bar, which then grows past 106; minimized to a button in the bar; absent.
+- S2. The same with the modifier on the `NavigationStack` instead of on the list: the same frames as S1, or different.
+- S3. The same without a title: does a bar appear (none in `untitled_flexible` of NavigationStack), and where the field is.
+- S4. The same with a non-scrolling root (a fixed-size color): the field's place, and whether the content's region changes.
+- S5. The content's global frame and the `safeAreaInsets.bottom` its `GeometryProxy` reads with the field present: 0, 0, 402, 874 and 34 as without a field, or an inset that
+  includes the field's container (86 tall from 788).
+- S6. `placement: .automatic` given explicitly versus omitted: the same snapshot, or not.
+- S7. The text binding at rest: whether the field writes to it at mount (number of writes 0, or 1 with an empty string).
+- S8. The `UIKit` walk: number of `UISearchBar` and `UISearchTextField` (0 or 1 each), frame of the text field against the private nodes of [trees], its `placeholder` ("Search" by D5,
+  or nil) with no prompt, and with `prompt: Text("Find")`.
+- S9. `searchable` on a view with no navigation container: a field at the bottom, at the top, or none.
+- S10. `body` counts at rest with and without `searchable`: the same counts, or one more evaluation of the root's content or rows.
+
+### Refresh at rest
+
+- R1. A titled `List` in a stack with `refreshable`: the handler counter after rest is 0 (D9), or more.
+- R2. The frames of bar and rows with and without `refreshable`: equal, or rows moved.
+- R3. The `UIKit` walk: whether a `UIRefreshControl` exists before any pull (0 or 1), whether a scroll view has a non-nil `refreshControl`, and its frame; whether it is the
+  0, 116, 402, 60 region of [trees].
+- R4. `refreshable` on a non-scrolling view (a fixed-size color): no control and handler 0, or a control anyway.
+- R5. `body` counts with and without `refreshable`: equal, or not.
+
+### Empty toolbar item
+
+- T1. A titled stack with `toolbar { ToolbarItem { } }`: whether the bar shows a capsule for the item (a node at the trailing side ending 16 points from the edge, as in [trees], and
+  of which width), or nothing. The bar's frame: 0, 62, 402, 106 as without the toolbar, or other.
+- T2. The structural snapshot with an empty item versus no `toolbar` at all: identical, or extra nodes in the bar.
+- T3. `ToolbarItem { EmptyView() }` and a counted wrapper whose body is `EmptyView()` versus the empty builder: the same snapshot, and whether the wrapper's body is evaluated (0 or 1
+  or more times).
+
+### The first screen's chain
+
+- F1. `List` with a title, `.searchable(text:)`, `.refreshable { }` and `.toolbar { ToolbarItem { } }` in that order in a stack: the frames of bar, field, content and rows, the
+  handler count and the body counts at rest; whether they are those of S1, R1 and T1 combined.
+- F2. The same chain in another order (toolbar first): the same snapshot, or not.
+
+## Not probed
+
+- Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
+- A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
+- Other screen sizes, landscape, and the iPad layouts that [guide] describes.
