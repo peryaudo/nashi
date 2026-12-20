@@ -46,7 +46,7 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## Rendering outside the public measurements
 
-I10 is deferred within the degenerate-input bound. B5 (Gaussian pixel rendering) remains open outside this item’s size, frame and structure measurements. The target preserves the blur layout and currently renders the underlying content. The circular indicator animation appearance is not measured.
+I10 is deferred within the degenerate-input bound. B5 (Gaussian pixel rendering) remains open outside this item’s size, frame and structure measurements. The target preserves blur layout. Rasterizing a visible nonzero-radius blur traps with `View.blur(radius:opaque:)` for either opacity option. A zero radius renders the underlying content. The target-only test `SwiftUIAppSceneTests.testBlurRasterizationReportsUnsupportedEffect` verifies both opacity options and confirms nonzero radius still permits layout. The circular indicator animation appearance is not measured.
 
 ## Public conformance
 

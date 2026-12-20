@@ -1205,6 +1205,14 @@ extension GeometryReader: LayoutView {
         host.layer.addSublayer(layer)
         colorLayers.append(layer)
     }
+    fileprivate func markUnsupportedBlur(in rect: CGRect) {
+        guard !HiddenLayout.active, !rect.isEmpty, let host else { return }
+        let layer = UnresolvedBlurLayer()
+        layer.frame = host.convert(rect, from: host.window)
+        host.layer.addSublayer(layer)
+        colorLayers.append(layer)
+    }
+
     fileprivate func drawImage(_ image: UIImage, in rect: CGRect) {
         guard !HiddenLayout.active, let host else { return }
         let layer = UIImageView(image: image).layer
@@ -1322,6 +1330,13 @@ private final class UnresolvedRedLayer: CALayer {
     override var backgroundColor: CGColor? {
         get { nashiUnimplemented("Color.red resolution") }
         set { nashiUnimplemented("Color.red resolution") }
+    }
+}
+
+private final class UnresolvedBlurLayer: CALayer {
+    override var backgroundColor: CGColor? {
+        get { nashiUnimplemented("View.blur(radius:opaque:)") }
+        set { nashiUnimplemented("View.blur(radius:opaque:)") }
     }
 }
 
@@ -1898,7 +1913,18 @@ internal nonisolated struct BlurLayoutView<Content: View>: View, LayoutView {
     let opaque: Bool
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        // Controls B1–B4 concern layout and structure. Gaussian rendering is outside that coverage.
-        engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        guard radius != 0 else { return child }
+        // Both opaque and transparent nonzero Gaussian effects await rasterization support.
+        func mark(_ layout: ViewLayout) -> ViewLayout {
+            var result = layout
+            result.draw = { rect in
+                engine.markUnsupportedBlur(in: rect)
+                return layout.draw(rect)
+            }
+            result.members = layout.members?.map(mark)
+            return result
+        }
+        return mark(child)
     }
 }

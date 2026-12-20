@@ -218,7 +218,7 @@ and resizable image offers and aspect filling, gesture layout and grouped childr
 and blur layout and radius updates. Its sources are under `conformance/holdout/`.
 
 I10 (an empty image) is deferred as degenerate input within the item's bound.
-B5 (blur pixels) is deferred because this item observes size, frames and structure.
+B5 (blur pixels) is deferred because this item observes size, frames and structure. On the target, rasterization of a visible nonzero-radius blur traps until Gaussian rendering is implemented.
 The oracle measurements are recorded in the public goldens. After the setup colors were changed to use `Color(UIColor)` and the oracle goldens regenerated, the target judge reported all 56 public Controls probes passing. The target-only `SwiftUIAppSceneTests.testHostedControlTapActions` test passed independently.
 
 

@@ -1627,6 +1627,49 @@ final class UIKitAppLaunchTests: XCTestCase {
 
 // Target-only documented sequence from SceneLifecycle.md D7–D17.
 final class SwiftUIAppSceneTests: XCTestCase {
+    func testBlurRasterizationReportsUnsupportedEffect() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            @MainActor func verify() {
+                let radius = CGFloat(Double(CommandLine.arguments[1])!)
+                let opaque = CommandLine.arguments[2] == "opaque"
+                let host = UIHostingController(rootView: HStack {
+                    Group {
+                        Color(UIColor.blue).frame(width: 20, height: 20)
+                        Color(UIColor.green).frame(width: 20, height: 20)
+                    }.blur(radius: radius, opaque: opaque)
+                })
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                if CommandLine.arguments[3] == "render" {
+                    let context = CGContext(data: nil, width: 16, height: 16, bitsPerComponent: 8,
+                                            bytesPerRow: 64, space: CGColorSpaceCreateDeviceRGB(),
+                                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    host.view.layer.render(in: context)
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-blur-rasterization", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        for opacity in ["transparent", "opaque"] {
+            let zero = try execute([program.path, "0", opacity, "render"])
+            XCTAssertTrue(zero.silentSuccess, zero.everything)
+            let layout = try execute([program.path, "20", opacity, "layout"])
+            XCTAssertTrue(layout.silentSuccess, layout.everything)
+            let render = try execute([program.path, "20", opacity, "render"])
+            XCTAssertTrue(render.signalled, render.everything)
+            XCTAssertTrue(render.everything.contains("nashi: unimplemented API reached: View.blur(radius:opaque:) (declared at "), render.everything)
+        }
+    }
+
     func testHostedControlTapActions() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
