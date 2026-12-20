@@ -219,6 +219,7 @@ What the layer holds
 - Q13. Samples for each of the thirteen modes with A, and for `scaleAspectFit`, `scaleAspectFill`, `center`,
   `topLeft` and `bottomRight` with B: does the drawing follow the working model? At a fractional
   destination coordinate, does filtering depend on the source image’s `shouldInterpolate`?
+  When reducing an image, does filtering incorporate the full source footprint or only nearby pixels?
 - Q14. The modes with an image larger than the view (A in a 16×8 view) and `clipsToBounds` false and true: is the
   overflow drawn?
 - Q15. `contentMode` after the layer's gravity is set directly, and the gravity after the next change of
@@ -510,7 +511,14 @@ U33 and the center and placement observations in Q17.
   precise phase boundaries between the recorded samples are an inference. The target
   judge reports clear pixels for this probe because the image view is constructed at
   8×8 and the sampled y coordinate 9 is outside the view; an explicit 19×19 frame
-  in the probe is needed to judge the scaled renderer.
+  has now been set in the probe to judge the scaled renderer. The revised probe awaits the oracle.
+
+- Q13, `reduction_filtering` (awaiting oracle): a 32×32 opaque bitmap has a repeating
+  white, black, black, black column pattern. Scaling it to 8×8 covers one white and
+  three black pixels per destination column; at each destination pixel center the two
+  adjacent source pixels are black. Scaling to 11×11 varies the footprint and sampling
+  phase. Samples across the interior row at both sizes and with both interpolation flags
+  distinguish a footprint average from interpolation of nearby source pixels.
 
 ### Not probed
 

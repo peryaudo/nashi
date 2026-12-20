@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import UIKit
-#if !os(Linux)
+#if canImport(Darwin)
 import CoreFoundation
 #endif
 import CoreGraphics
@@ -39,7 +39,7 @@ func probe_UIKit_UIImageView_contents_identity_changes(_ r: Recorder) {
         return UIImage(cgImage: cg, scale: scale, orientation: orientation)
     }
     func contents(_ v: UIImageView) -> CGImage? {
-        #if os(Linux)
+        #if !canImport(Darwin)
         return v.layer.contents as? CGImage
         #else
         guard let contents = v.layer.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID else { return nil }

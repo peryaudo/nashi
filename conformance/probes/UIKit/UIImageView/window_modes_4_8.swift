@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import UIKit
-#if !os(Linux)
+#if canImport(Darwin)
 import CoreFoundation
 #endif
 import CoreGraphics
@@ -40,7 +40,7 @@ func probe_UIKit_UIImageView_window_modes_4_8(_ r: Recorder) {
     }
     func layerRow(_ v: UIImageView, _ image: UIImage?) -> [String: Any] {
         let l = v.layer
-        #if os(Linux)
+        #if !canImport(Darwin)
         let cg = l.contents as? CGImage
         #else
         let cg: CGImage?

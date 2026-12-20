@@ -95,10 +95,11 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
 
 ### Layer recorder setup
 
-The following probes still fail at `import CoreFoundation`. The revised recorder uses
-`#if os(Linux)` for its checked `CGImage` cast, but the Nashi target selects the other
-branch. The compiler reports `no such module 'CoreFoundation'` at the guarded import.
-The recorder needs to select its CoreGraphics-only path on the Nashi target.
+The following probes failed at `import CoreFoundation` in the last target run. The
+recorder's `os(Linux)` guard selected the simulator branch on the target. The revised
+recorder tests `canImport(Darwin)` and uses the checked `CGImage` cast when Darwin is
+unavailable. The ordinary bitmap probes in both sets now use this guard. The revised
+probes await the oracle and target judge.
 
 - `defaults`: Q2 records the empty view and layer defaults, including priorities which
   also await UIKit's layout priority declarations.
@@ -124,8 +125,8 @@ The recorder needs to select its CoreGraphics-only path on the Nashi target.
   flags, with gray bytes 31 and 192 at the two intermediate points. The target records
   nine clear pixels for both flags. The probe constructs an 8×8 image view and never sets
   its frame to the 19×19 destination; the sampled y coordinate 9 is outside the view's
-  initial bounds. Set the frame explicitly to exercise the intended scaled rendering on
-  both platforms.
+  initial bounds. The revised probe sets the frame explicitly to exercise the intended
+  scaled rendering on both platforms; a fresh oracle and target run are pending.
 
 All thirteen mode sample probes, the five scaled mode sample probes, overflow, ordinary
 highlight and sizing probes passed, as did the new `highlight_replacement` probe.

@@ -19,7 +19,8 @@ func probe_UIKit_UIImageView_fractional_filtering(_ r: Recorder) {
                          bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
                          provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil,
                          shouldInterpolate: interpolate, intent: .defaultIntent)!
-        let v = UIImageView(image: UIImage(cgImage: cg))
+        let v = UIImageView(frame: CGRect(origin: .zero, size: size))
+        v.image = UIImage(cgImage: cg)
         v.contentMode = .scaleToFill
         // The source boundary at x=3 maps to x=7.125, inside the drawn bitmap.
         r.samples(interpolate ? "interpolate" : "noInterpolation", v, size: size, points: points)
