@@ -200,3 +200,17 @@ Objects
 - A value under `.font` that is not a `UIFont`, for example a `String`.
 - Text without `.font`: it needs Helvetica, which is no test font. `("ab" as NSString).size(withAttributes: nil)` would settle it.
 - Other content size categories and a preferred language of D3, which change the device or need `UITraitCollection`'s initializers.
+
+## Probe coverage
+
+The public set records S1–S15. The system-font width comparisons in S7–S9
+record equality of measured widths, without recording the face of a system
+font. Each of the seven first-app styles has independent single-line
+measurements under `UIKit/SystemFont`, using the strings from the trial.
+The named-font probes register and check the BIZ faces as described in
+LineMeasure, and restore successful explicit registrations on Darwin.
+
+The holdout coverage samples system metrics at other sizes and weights,
+preferred-style metrics and nil-trait equivalence, named-font metrics,
+measurement and resizing, and single-line system-font text with other
+strings. Its full sources are under `conformance/holdout/`.

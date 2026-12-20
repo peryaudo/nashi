@@ -24302,7 +24302,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFont",
       "membersTranscribed": true
     },
     {
@@ -24319,7 +24319,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_CVarArg"
     },
     {
       "name": "UIFont:CustomDebugStringConvertible",
@@ -24335,7 +24335,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_CustomDebugStringConvertible"
     },
     {
       "name": "UIFont:CustomStringConvertible",
@@ -24351,7 +24351,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_CustomStringConvertible"
     },
     {
       "name": "UIFont:Equatable",
@@ -24367,7 +24367,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_Equatable"
     },
     {
       "name": "UIFont:Hashable",
@@ -24383,7 +24383,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_Hashable"
     },
     {
       "name": "UIFont:NSCoding",
@@ -24399,7 +24399,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_NSCoding"
     },
     {
       "name": "UIFont:NSCopying",
@@ -24415,7 +24415,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_NSCopying"
     },
     {
       "name": "UIFont:NSObjectProtocol",
@@ -24431,7 +24431,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_NSObjectProtocol"
     },
     {
       "name": "UIFont:NSSecureCoding",
@@ -24447,7 +24447,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_NSSecureCoding"
     },
     {
       "name": "UIFont:Sendable",
@@ -24463,7 +24463,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_Sendable"
     },
     {
       "name": "UIFont:SendableMetatype",
@@ -24479,7 +24479,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_SendableMetatype"
     },
     {
       "name": "UIFont.ascender",
@@ -24495,7 +24495,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/ascender",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_ascender"
     },
     {
       "name": "UIFont.boldSystemFont(ofSize:)",
@@ -24511,7 +24511,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/boldsystemfont(ofsize:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_boldSystemFont_ofSize"
     },
     {
       "name": "UIFont.buttonFontSize",
@@ -24521,7 +24521,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/buttonfontsize",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_buttonFontSize"
     },
     {
       "name": "UIFont.capHeight",
@@ -24537,7 +24537,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/capheight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_capHeight"
     },
     {
       "name": "UIFont.descender",
@@ -24553,7 +24553,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/descender",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_descender"
     },
     {
       "name": "UIFont.familyName",
@@ -24569,7 +24569,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/familyname",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_familyName"
     },
     {
       "name": "UIFont.familyNames",
@@ -24585,7 +24585,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/familynames",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_familyNames"
     },
     {
       "name": "UIFont.fontDescriptor",
@@ -24601,7 +24601,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/fontdescriptor",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_fontDescriptor"
     },
     {
       "name": "UIFont.fontName",
@@ -24617,7 +24617,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/fontname",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_fontName"
     },
     {
       "name": "UIFont.fontNames(forFamilyName:)",
@@ -24633,7 +24633,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/fontnames(forfamilyname:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_fontNames_forFamilyName"
     },
     {
       "name": "UIFont.init(coder:)",
@@ -24649,7 +24649,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/init(coder:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_init_coder"
     },
     {
       "name": "UIFont.init(descriptor:size:)",
@@ -24665,7 +24665,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/init(descriptor:size:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_init_descriptor_size"
     },
     {
       "name": "UIFont.init(name:size:)",
@@ -24681,7 +24681,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/init(name:size:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_init_name_size"
     },
     {
       "name": "UIFont.italicSystemFont(ofSize:)",
@@ -24697,7 +24697,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/italicsystemfont(ofsize:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_italicSystemFont_ofSize"
     },
     {
       "name": "UIFont.labelFontSize",
@@ -24707,7 +24707,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/labelfontsize",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_labelFontSize"
     },
     {
       "name": "UIFont.leading",
@@ -24723,7 +24723,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/leading",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_leading"
     },
     {
       "name": "UIFont.lineHeight",
@@ -24739,7 +24739,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/lineheight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_lineHeight"
     },
     {
       "name": "UIFont.monospacedDigitSystemFont(ofSize:weight:)",
@@ -24756,7 +24756,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/monospaceddigitsystemfont(ofsize:weight:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_monospacedDigitSystemFont_ofSize_weight"
     },
     {
       "name": "UIFont.monospacedSystemFont(ofSize:weight:)",
@@ -24773,7 +24773,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/monospacedsystemfont(ofsize:weight:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_monospacedSystemFont_ofSize_weight"
     },
     {
       "name": "UIFont.pointSize",
@@ -24789,7 +24789,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/pointsize",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_pointSize"
     },
     {
       "name": "UIFont.preferredFont(forTextStyle:)",
@@ -24805,7 +24805,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/preferredfont(fortextstyle:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_preferredFont_forTextStyle"
     },
     {
       "name": "UIFont.preferredFont(forTextStyle:compatibleWith:)",
@@ -24821,7 +24821,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/preferredfont(fortextstyle:compatiblewith:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_preferredFont_forTextStyle_compatibleWith"
     },
     {
       "name": "UIFont.smallSystemFontSize",
@@ -24831,7 +24831,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/smallsystemfontsize",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_smallSystemFontSize"
     },
     {
       "name": "UIFont.systemFont(ofSize:)",
@@ -24847,7 +24847,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/systemfont(ofsize:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_systemFont_ofSize"
     },
     {
       "name": "UIFont.systemFont(ofSize:weight:)",
@@ -24863,7 +24863,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/systemfont(ofsize:weight:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_systemFont_ofSize_weight"
     },
     {
       "name": "UIFont.systemFont(ofSize:weight:width:)",
@@ -24880,7 +24880,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/systemfont(ofsize:weight:width:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_systemFont_ofSize_weight_width"
     },
     {
       "name": "UIFont.systemFontSize",
@@ -24890,7 +24890,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/systemfontsize",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_systemFontSize"
     },
     {
       "name": "UIFont.withSize(_:)",
@@ -24906,7 +24906,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/withsize(_:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_withSize"
     },
     {
       "name": "UIFont.xHeight",
@@ -24922,7 +24922,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/xheight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_xHeight"
     },
     {
       "name": "UIFont.encode(with:)",
@@ -24939,7 +24939,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_encode_with"
     },
     {
       "name": "UIFont.supportsSecureCoding",
@@ -24956,7 +24956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_supportsSecureCoding"
     },
     {
       "name": "UIFont.copy(with:)",
@@ -24973,7 +24973,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_copy_with"
     },
     {
       "name": "UIFont.isEqual(_:)",
@@ -24990,7 +24990,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_isEqual"
     },
     {
       "name": "UIFont.hash",
@@ -25007,7 +25007,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_hash"
     },
     {
       "name": "UIFont.TextStyle",
@@ -25019,7 +25019,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFont_TextStyle",
       "membersTranscribed": true
     },
     {
@@ -25032,7 +25032,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_conforms_Equatable"
     },
     {
       "name": "UIFont.TextStyle:Hashable",
@@ -25044,7 +25044,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_conforms_Hashable"
     },
     {
       "name": "UIFont.TextStyle:RawRepresentable",
@@ -25056,7 +25056,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_conforms_RawRepresentable"
     },
     {
       "name": "UIFont.TextStyle:Sendable",
@@ -25068,7 +25068,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_conforms_Sendable"
     },
     {
       "name": "UIFont.TextStyle:SendableMetatype",
@@ -25080,7 +25080,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_conforms_SendableMetatype"
     },
     {
       "name": "UIFont.TextStyle.body",
@@ -25096,7 +25096,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/body",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_body"
     },
     {
       "name": "UIFont.TextStyle.callout",
@@ -25113,7 +25113,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/callout",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_callout"
     },
     {
       "name": "UIFont.TextStyle.caption1",
@@ -25129,7 +25129,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/caption1",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_caption1"
     },
     {
       "name": "UIFont.TextStyle.caption2",
@@ -25145,7 +25145,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/caption2",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_caption2"
     },
     {
       "name": "UIFont.TextStyle.extraLargeTitle",
@@ -25162,7 +25162,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/extralargetitle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_extraLargeTitle"
     },
     {
       "name": "UIFont.TextStyle.extraLargeTitle2",
@@ -25179,7 +25179,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/extralargetitle2",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_extraLargeTitle2"
     },
     {
       "name": "UIFont.TextStyle.footnote",
@@ -25195,7 +25195,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/footnote",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_footnote"
     },
     {
       "name": "UIFont.TextStyle.headline",
@@ -25211,7 +25211,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/headline",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_headline"
     },
     {
       "name": "UIFont.TextStyle.init(rawValue:)",
@@ -25223,7 +25223,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/init(rawvalue:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_init_rawValue"
     },
     {
       "name": "UIFont.TextStyle.largeTitle",
@@ -25239,7 +25239,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/largetitle",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_largeTitle"
     },
     {
       "name": "UIFont.TextStyle.metrics",
@@ -25255,7 +25255,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/metrics",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_metrics"
     },
     {
       "name": "UIFont.TextStyle.subheadline",
@@ -25271,7 +25271,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/subheadline",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_subheadline"
     },
     {
       "name": "UIFont.TextStyle.title1",
@@ -25288,7 +25288,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/title1",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_title1"
     },
     {
       "name": "UIFont.TextStyle.title2",
@@ -25305,7 +25305,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/title2",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_title2"
     },
     {
       "name": "UIFont.TextStyle.title3",
@@ -25322,7 +25322,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/textstyle/title3",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_title3"
     },
     {
       "name": "UIFont.TextStyle.rawValue",
@@ -25335,7 +25335,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_rawValue"
     },
     {
       "name": "UIFont.Weight",
@@ -25347,7 +25347,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFont_Weight",
       "membersTranscribed": true
     },
     {
@@ -25360,7 +25360,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_BitwiseCopyable"
     },
     {
       "name": "UIFont.Weight:Comparable",
@@ -25372,7 +25372,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_Comparable"
     },
     {
       "name": "UIFont.Weight:Copyable",
@@ -25384,7 +25384,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_Copyable"
     },
     {
       "name": "UIFont.Weight:Equatable",
@@ -25396,7 +25396,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_Equatable"
     },
     {
       "name": "UIFont.Weight:Escapable",
@@ -25408,7 +25408,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_Escapable"
     },
     {
       "name": "UIFont.Weight:Hashable",
@@ -25420,7 +25420,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_Hashable"
     },
     {
       "name": "UIFont.Weight:RawRepresentable",
@@ -25432,7 +25432,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_RawRepresentable"
     },
     {
       "name": "UIFont.Weight:Sendable",
@@ -25444,7 +25444,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_Sendable"
     },
     {
       "name": "UIFont.Weight:SendableMetatype",
@@ -25456,7 +25456,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_SendableMetatype"
     },
     {
       "name": "UIFont.Weight.black",
@@ -25472,7 +25472,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/black",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_black"
     },
     {
       "name": "UIFont.Weight.bold",
@@ -25488,7 +25488,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/bold",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_bold"
     },
     {
       "name": "UIFont.Weight.heavy",
@@ -25504,7 +25504,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/heavy",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_heavy"
     },
     {
       "name": "UIFont.Weight.init(_:)",
@@ -25516,7 +25516,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/init(_:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_init"
     },
     {
       "name": "UIFont.Weight.init(rawValue:)",
@@ -25528,7 +25528,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/init(rawvalue:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_init_rawValue"
     },
     {
       "name": "UIFont.Weight.light",
@@ -25544,7 +25544,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/light",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_light"
     },
     {
       "name": "UIFont.Weight.medium",
@@ -25560,7 +25560,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/medium",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_medium"
     },
     {
       "name": "UIFont.Weight.regular",
@@ -25576,7 +25576,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/regular",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_regular"
     },
     {
       "name": "UIFont.Weight.semibold",
@@ -25592,7 +25592,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/semibold",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_semibold"
     },
     {
       "name": "UIFont.Weight.symbolWeight()",
@@ -25609,7 +25609,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/symbolweight()",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_symbolWeight"
     },
     {
       "name": "UIFont.Weight.thin",
@@ -25625,7 +25625,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/thin",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_thin"
     },
     {
       "name": "UIFont.Weight.ultraLight",
@@ -25641,7 +25641,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/weight/ultralight",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_ultraLight"
     },
     {
       "name": "UIFont.Weight.rawValue",
@@ -25654,7 +25654,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_rawValue"
     },
     {
       "name": "UIFont.Weight.<(_:_:)",
@@ -25667,7 +25667,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_lessThan"
     },
     {
       "name": "UIFont.Width",
@@ -25679,7 +25679,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFont_Width",
       "membersTranscribed": true
     },
     {
@@ -25692,7 +25692,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_BitwiseCopyable"
     },
     {
       "name": "UIFont.Width:Comparable",
@@ -25704,7 +25704,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_Comparable"
     },
     {
       "name": "UIFont.Width:Copyable",
@@ -25716,7 +25716,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_Copyable"
     },
     {
       "name": "UIFont.Width:Equatable",
@@ -25728,7 +25728,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_Equatable"
     },
     {
       "name": "UIFont.Width:Escapable",
@@ -25740,7 +25740,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_Escapable"
     },
     {
       "name": "UIFont.Width:Hashable",
@@ -25752,7 +25752,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_Hashable"
     },
     {
       "name": "UIFont.Width:RawRepresentable",
@@ -25764,7 +25764,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_RawRepresentable"
     },
     {
       "name": "UIFont.Width:Sendable",
@@ -25776,7 +25776,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_Sendable"
     },
     {
       "name": "UIFont.Width:SendableMetatype",
@@ -25788,7 +25788,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_conforms_SendableMetatype"
     },
     {
       "name": "UIFont.Width.compressed",
@@ -25805,7 +25805,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width/compressed",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_compressed"
     },
     {
       "name": "UIFont.Width.condensed",
@@ -25822,7 +25822,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width/condensed",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_condensed"
     },
     {
       "name": "UIFont.Width.expanded",
@@ -25839,7 +25839,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width/expanded",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_expanded"
     },
     {
       "name": "UIFont.Width.init(_:)",
@@ -25851,7 +25851,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width/init(_:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_init"
     },
     {
       "name": "UIFont.Width.init(rawValue:)",
@@ -25863,7 +25863,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width/init(rawvalue:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_init_rawValue"
     },
     {
       "name": "UIFont.Width.standard",
@@ -25880,7 +25880,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifont/width/standard",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_standard"
     },
     {
       "name": "UIFont.Width.rawValue",
@@ -25893,7 +25893,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_rawValue"
     },
     {
       "name": "UIFont.Width.<(_:_:)",
@@ -25906,7 +25906,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFont_Width_lessThan"
     },
     {
       "name": "NSAttributedString.Key.font",
@@ -25924,7 +25924,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/font",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_NSAttributedString_Key_font"
     },
     {
       "name": "NSString.size(withAttributes:)",
@@ -25942,7 +25942,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/size(withattributes:)",
       "area": "UIKit/UIFontTextStyles",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_NSString_size_withAttributes"
     },
     {
       "name": "UIFontDescriptor",
@@ -25958,7 +25958,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFontDescriptor",
       "membersTranscribed": false
     },
     {
@@ -25975,7 +25975,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/pointsize",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_pointSize"
     },
     {
       "name": "UIFontDescriptor.postscriptName",
@@ -25991,7 +25991,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/postscriptname",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_postscriptName"
     },
     {
       "name": "UIFontDescriptor.symbolicTraits",
@@ -26007,7 +26007,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.property",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_symbolicTraits"
     },
     {
       "name": "UIFontDescriptor.withSymbolicTraits(_:)",
@@ -26023,7 +26023,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/withsymbolictraits(_:)",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_withSymbolicTraits"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits",
@@ -26039,7 +26039,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null,
+      "compileProbe": "UIKit/UIFontTextStyles/compile_type_UIFontDescriptor_SymbolicTraits",
       "membersTranscribed": false
     },
     {
@@ -26056,7 +26056,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_BitwiseCopyable"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:Equatable",
@@ -26072,7 +26072,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_Equatable"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:ExpressibleByArrayLiteral",
@@ -26088,7 +26088,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_ExpressibleByArrayLiteral"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:OptionSet",
@@ -26104,7 +26104,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_OptionSet"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:RawRepresentable",
@@ -26120,7 +26120,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_RawRepresentable"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:Sendable",
@@ -26136,7 +26136,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_Sendable"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:SendableMetatype",
@@ -26152,7 +26152,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_SendableMetatype"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits:SetAlgebra",
@@ -26168,7 +26168,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_SetAlgebra"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits.traitBold",
@@ -26184,7 +26184,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traitbold",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_traitBold"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits.traitItalic",
@@ -26200,7 +26200,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/traititalic",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_traitItalic"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits.init(rawValue:)",
@@ -26216,7 +26216,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uifontdescriptor/symbolictraits-swift.struct/init(rawvalue:)",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_init_rawValue"
     },
     {
       "name": "UIFontDescriptor.SymbolicTraits.rawValue",
@@ -26233,7 +26233,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UIFontDescriptor",
-      "compileProbe": null
+      "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_rawValue"
     }
   ]
 }

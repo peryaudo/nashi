@@ -40,3 +40,7 @@ The target has no declaration of a type in the signature, so the compile probes 
 
 Widths of system-font text come from Liberation Sans and differ from the oracle. The strings beyond the `SystemFont/` allowance are to be
 listed here once the probes have been judged; the estimate is in `docs/spec/UIKit/system-font-trial.md`.
+
+The compile probes `compile_UIFont_TextStyle_metrics` and
+`compile_UIFont_Weight_symbolWeight` wait for `UIFontMetrics` and
+`UIImage.SymbolWeight`, respectively.
