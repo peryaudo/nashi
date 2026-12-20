@@ -465,3 +465,17 @@ All six probes rejected by the compiler were repaired in place. The declaration 
 now records the concrete raw types and the compiler-reported constraints. The new and
 repaired witnesses require a fresh oracle answer. The own declaration kinds and full
 requirements of the types named only through public signatures remain to be established.
+
+### Second oracle repair
+
+Request `001797748039134-e8dc9314` confirms the generic `Binding.Indices == Value.Indices`
+relationship, the direct ViewBuilder expression signature, the repaired Group initializer
+and the three repaired builder signatures. The ForEach witness needed to explicitly ignore
+its single closure argument. The numeric witness failed because the compiler reports the
+protocol name ambiguous even with the SwiftUI qualifier. The SwiftUI declaration in the
+compiler diagnostic still establishes its Equatable inheritance. The repaired witness
+makes typed Int, Double and Float calls to both the original interpolation overload and the
+[specifier overload](https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:specifier:)),
+whose documented generic constraint is also `_FormatSpecifiable`. The explicit specifier
+label selects the constrained numeric API without directly naming the ambiguous protocol.
+Its entry is added to the inventory. Both repaired probe sources require a new oracle answer.

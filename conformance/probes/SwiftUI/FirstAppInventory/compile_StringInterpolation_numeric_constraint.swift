@@ -4,13 +4,16 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_FirstAppInventory_compile_StringInterpolation_numeric_constraint(_ r: Recorder) {
-    func reference<T: SwiftUI._FormatSpecifiable>(_ value: T, into interpolation: inout LocalizedStringKey.StringInterpolation) {
-        interpolation.appendInterpolation(value)
-    }
     let typed = { (interpolation: inout LocalizedStringKey.StringInterpolation) in
-        reference(Int(7), into: &interpolation)
-        reference(Double(0.5), into: &interpolation)
-        reference(Float(0.25), into: &interpolation)
+        let integer: Int = 7
+        let double: Double = 0.5
+        let float: Float = 0.25
+        interpolation.appendInterpolation(integer)
+        interpolation.appendInterpolation(double)
+        interpolation.appendInterpolation(float)
+        interpolation.appendInterpolation(integer, specifier: "%lld")
+        interpolation.appendInterpolation(double, specifier: "%.2f")
+        interpolation.appendInterpolation(float, specifier: "%.2f")
     }
     _ = typed
     r.record("compiles", true)

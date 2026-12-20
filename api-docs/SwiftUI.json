@@ -11243,27 +11243,6 @@
       "membersTranscribed": false
     },
     {
-      "name": "Binding.Indices",
-      "kind": "typealias",
-      "declaration": "typealias Indices",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swift/collection",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_witnesses",
-      "where": "Value : MutableCollection",
-      "requirementOf": "Collection",
-      "note": "Oracle records Range<Int> for Binding<[Int]>. Its generic alias awaits a witness against Value.Indices."
-    },
-    {
       "name": "Binding.index(_:offsetBy:)",
       "kind": "method",
       "declaration": "func index(_ i: Value.Index, offsetBy distance: Int) -> Value.Index",
@@ -11616,7 +11595,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:)-378v9",
       "area": "SwiftUI/Text",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_numeric_constraint",
-      "note": "Pinned compiler request 001797747826108-31536f0e identifies SwiftUI._FormatSpecifiable as Equatable and distinguishes it from Foundation._FormatSpecifiable. Other requirements remain unspecified.",
+      "note": "Pinned compiler request 001797747826108-31536f0e identifies SwiftUI._FormatSpecifiable as Equatable and distinguishes it from Foundation._FormatSpecifiable. Other requirements remain unspecified. Request 001797748039134-e8dc9314 reports ambiguity even when qualified with SwiftUI; the numeric calls instead use the documented specifier overload to witness the constraint without naming the ambiguous protocol.",
       "membersTranscribed": false
     },
     {
@@ -11740,9 +11719,9 @@
       "note": "Pinned compiler request 001797747826108-31536f0e prints this public declaration in the ForEach diagnostic."
     },
     {
-      "name": "Binding.indices",
-      "kind": "property",
-      "declaration": "var indices: Indices { get }",
+      "name": "Binding.Indices",
+      "kind": "typealias",
+      "declaration": "typealias Indices = Value.Indices",
       "availability": {
         "iOS": "13.0",
         "iPadOS": "13.0",
@@ -11758,7 +11737,47 @@
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_indices_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
-      "note": "Collection requires indices; the new generic witness checks the concrete alias against Value.Indices."
+      "note": "Oracle request 001797748039134-e8dc9314 confirms that a generic mutable collection binding has indices of type Value.Indices."
+    },
+    {
+      "name": "Binding.indices",
+      "kind": "property",
+      "declaration": "var indices: Value.Indices { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_indices_generic",
+      "where": "Value : MutableCollection",
+      "requirementOf": "Collection",
+      "note": "The generic witness compiles in oracle request 001797748039134-e8dc9314."
+    },
+    {
+      "name": "LocalizedStringKey.StringInterpolation.appendInterpolation(_:specifier:)",
+      "kind": "method",
+      "declaration": "mutating func appendInterpolation<T>(_ value: T, specifier: String) where T : _FormatSpecifiable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localizedstringkey/stringinterpolation/appendinterpolation(_:specifier:)",
+      "area": "SwiftUI/Text",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_StringInterpolation_numeric_constraint",
+      "note": "The documented specifier overload has the same generic constraint and provides typed numeric witnesses without a reference to the ambiguous protocol name."
     }
   ]
 }
