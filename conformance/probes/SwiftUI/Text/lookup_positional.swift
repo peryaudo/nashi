@@ -139,7 +139,9 @@ func probe_SwiftUI_Text_lookup_positional(_ r: Recorder) {
     withFace(r) {
         withTables(["en.lproj/Localizable.strings": ["%@ and %@": "%2$@ %1$@", "repeat %@": "%1$@ %1$@", "omit %@": "omitted"]]) { bundle in
             observe(r, VStack(spacing: 0) {
-            Text("\(String("abc")) and \(String("x"))", bundle: bundle).measured("0")
+            Text("\(String("abc def")) and \(String("xy"))", bundle: bundle).measured("0").frame(width: 75)
+            Text(verbatim: "xy abc def").measured("positionalControl").frame(width: 75)
+            Text(verbatim: "abc def xy").measured("sequentialControl").frame(width: 75)
             Text("repeat \(String("abc"))", bundle: bundle).measured("1")
             Text("omit \(String("abc"))", bundle: bundle).measured("2")
         }
