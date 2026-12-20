@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_traitCollection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ed3397ef3edbeee1fb41caa3cb60144b8d2e76a269bd4c4f02220b58c13239d"
+}

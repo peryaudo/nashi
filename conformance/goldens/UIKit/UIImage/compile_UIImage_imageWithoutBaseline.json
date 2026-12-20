@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_imageWithoutBaseline",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96b85d5ddd644fe6493e236002c30a5aa17af4a7807d9bcae2c23291858086b6"
+}

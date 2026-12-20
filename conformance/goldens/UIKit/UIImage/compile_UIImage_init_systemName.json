@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_init_systemName",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b1d705db4f3c90bc6462f3ae1dc5b75b6b18b7480e52f4a7064ec1ca1952171"
+}

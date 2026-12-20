@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_type_UIImageReader",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c57208fbff720c3a7ed065c889888573788b275e205f0c013b65841b32015135"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_conforms_SendableMetatype",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6a8cb4264bafd29ccd473dc73fdeb61830708cba07f40c82789c7898d04b194"
+}

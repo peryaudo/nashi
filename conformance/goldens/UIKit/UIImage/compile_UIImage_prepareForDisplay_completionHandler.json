@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_prepareForDisplay_completionHandler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02865c9245f6717747d557e35769e823f5aabe13bba88aedaa18b6b7ff40356a"
+}

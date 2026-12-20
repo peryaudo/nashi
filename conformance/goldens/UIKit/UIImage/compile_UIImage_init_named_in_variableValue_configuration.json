@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_init_named_in_variableValue_configuration",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab5cf5a824b49fca8e131a58e007aa7b6017c1d4c281531541b780e3eaeeedf7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_imageFlippedForRightToLeftLayoutDirection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42d4199eb47a62ea4c0bf02ce2c6ffb93a74c886795cc11a1fa30ae6a18fda70"
+}

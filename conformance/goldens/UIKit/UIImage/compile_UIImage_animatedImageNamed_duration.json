@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_animatedImageNamed_duration",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28585612b6b5d31f3e6a0cf20eced60e7e0d157cb29295f85267c18f75e76ea8"
+}

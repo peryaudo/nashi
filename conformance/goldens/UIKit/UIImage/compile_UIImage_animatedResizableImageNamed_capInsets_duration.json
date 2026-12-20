@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_animatedResizableImageNamed_capInsets_duration",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8a3401e542007b1ba7d0cb3338a964532f4a3886ab2ff1cceb4eb4ea47490b2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_withBaselineOffset_fromBottom",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9024ede348df3bd993fe4248bec59637a4237b1f360900df7070feeae80a0ae0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_stretchableImage_withLeftCapWidth_topCapHeight",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "534bb0792fb5fd8a7b906e15e8802c64e190bc32a4993ee290fdecacadd1e6b9"
+}

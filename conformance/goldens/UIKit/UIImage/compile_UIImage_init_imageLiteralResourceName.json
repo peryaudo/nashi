@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_init_imageLiteralResourceName",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b16e72b42774f6fb81e2bf8ec606c9fe73bde00ec7e7933d48d688fe663b5a26"
+}

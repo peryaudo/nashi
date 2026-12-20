@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_conforms_NSItemProviderWriting",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60048c458df5e7fb7c99c0c7731f16bcf129d0e9a61dc41ffa69a9c584c20ec2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_leftCapWidth",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdc8f50b4460d1b08601a4c5ef6fb1779c4bc12aeab5aeded0520ad0a00c739e"
+}

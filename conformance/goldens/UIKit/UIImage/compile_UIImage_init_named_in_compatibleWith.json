@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_init_named_in_compatibleWith",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a6dbcccd06cd84843da9d97219982c89d5e0ed0ae2064de368c1f38c3e335c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_conforms_UIItemProviderPresentationSizeProviding",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08fb1d74222af3b8ae1e4178f08d01773855b24fbedcb93d391d7e3987a5eed8"
+}

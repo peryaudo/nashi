@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_imageRestrictedToStandardDynamicRange",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c206b6b52d7347f3783c1f7918bd39c3fc7f6bb6d49812507747223e1fa8ecdd"
+}

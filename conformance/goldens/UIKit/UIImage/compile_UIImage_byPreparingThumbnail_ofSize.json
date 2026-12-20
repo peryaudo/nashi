@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_byPreparingThumbnail_ofSize",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86b6116e252980ae468fd7357e0825775071f7ac1aa1eb0a9ae7c720d21886e2"
+}
