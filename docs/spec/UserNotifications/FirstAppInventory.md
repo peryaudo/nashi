@@ -55,6 +55,8 @@ Besides the rows of the report, entries exist for what those rows cannot be decl
 - of the enumeration and the two option sets, the documented conformances, `init(rawValue:)` and `rawValue`;
 - `getNotificationSettings(completionHandler:)`, which shares its page with `notificationSettings()`.
 
+What follows is the state this item left. [Center.md](Center.md) has since transcribed the types of its area whole.
+
 Only `UNAuthorizationStatus` is transcribed whole. Every other type has `membersTranscribed` false, and
 the owner's item transcribes the rest before its area is listed for the target. Left out so far:
 
