@@ -71,7 +71,7 @@ A spelling not in this table has an entry of the same name.
 | `Attribute(.unique)` | `Schema.Attribute.Option.unique` |
 | `ModelContext.transaction()` | `ModelContext.transaction(block:)`, called with a trailing closure |
 | `FetchDescriptor.init(predicate:)` | `FetchDescriptor.init(predicate:sortBy:)`, the second argument defaulted |
-| `Query.init(filter:sort:)` | The existing witness calls `Query.init(filter:sort:transaction:)` with an array of sort descriptors. The app instead passes a key path; that overload needs its own inventory entry and witness. |
+| `Query.init(filter:sort:)` | `Query.init(filter:sort:order:transaction:)` with a nonoptional comparable key-path value and defaulted order and transaction; the first-app compile mapping points to `compile_Query_init_sort_key_path`. |
 | `ModelConfiguration.init(_:schema:isStoredInMemoryOnly:)` | `ModelConfiguration.init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)`, three arguments defaulted |
 | `ModelContainer.init(for:configurations:)` | two entries: `ModelContainer.init(for:migrationPlan:configurations:)` with the plan defaulted, and `ModelContainer.init(for:configurations:)` |
 
@@ -114,7 +114,7 @@ The public golden `compile_conformances_ModelConfiguration` establishes the conf
   `PersistentModel`) and `Result`. The initializer exists where `Result` is `[Element]`. Of the two forms
   with a filter and a list of descriptors, only [Qt] gives its last parameter a default; [Qa] requires an
   `Animation`, so the descriptor-array witness with no animation is [Qt]. The app's
-  call passes a key path and needs the separately documented overload.
+  call passes a key path and uses the separately documented overload below.
 - The pages of `Query` and of its macro name SwiftUI as a related module of SwiftData [Q] [Qm], which the
   other pages read here do not. The existing goldens import both modules.
 - The macro signatures: `Attribute` takes variadic `Schema.Attribute.Option` values, an original name and
@@ -362,8 +362,14 @@ including the macro and both initializer witnesses.
 Review of the pinned app's `CountriesListView.swift` establishes the written
 call `Query(filter: #Predicate<DBModel.Country> { ... }, sort: \DBModel.Country.name)`.
 The existing array-of-descriptors witnesses do not establish this overload.
-The key-path declaration, including its generic constraints and defaulted
-arguments, needs a documented inventory entry and an oracle compile witness
-using a model with a String name and the predicate and key-path arguments.
-The syntactic first-app report currently associates the labels with the array
-initializer, so a passing row alone does not establish the app's call shape.
+The Apple reference for the
+[nonoptional key-path initializer](https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:transaction:)-2bx9a)
+gives a main-actor, preconcurrency generic initializer constrained to a comparable
+key-path value and an array result of the model type. The predicate defaults to
+nil, the order to `.forward`, and the transaction to nil. The inventory records
+this overload, and `compile_Query_init_sort_key_path` checks the written app call
+with a String model property and a `#Predicate` expression, as well as the
+signature with all four arguments supplied. Both references are type-checked
+without being invoked. The first-app compile mapping now links this witness
+and overload to the app's initializer reference. Oracle and target verification
+of the new witness remain pending.

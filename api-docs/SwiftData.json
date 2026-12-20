@@ -165,6 +165,24 @@
       "compileProbe": "SwiftData/FirstAppInventory/compile_Query_init_transaction"
     },
     {
+      "name": "Query.init(filter:sort:order:transaction:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, transaction: Transaction? = nil) where Result == [Element], Value : Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:transaction:)-2bx9a",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Query_init_sort_key_path"
+    },
+    {
       "name": "PersistentModel",
       "kind": "protocol",
       "declaration": "protocol PersistentModel : AnyObject, Observable, Hashable, Identifiable, SendableMetatype",
