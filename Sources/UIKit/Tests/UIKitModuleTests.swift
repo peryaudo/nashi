@@ -1346,6 +1346,89 @@ final class UIKitAppLaunchTests: XCTestCase {
 
 // Target-only documented sequence from SceneLifecycle.md D7–D17.
 final class SwiftUIAppSceneTests: XCTestCase {
+    func testAppStateWritesUpdateTheHostedContent() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import Foundation
+
+            @MainActor enum Trace {
+                static var rendered: [[Int]] = []
+                static var assign: (() -> Void)?
+
+                static func observe(snapshot: Int, count: Binding<Int>, detail: Binding<Int>) {
+                    let values = [snapshot, count.wrappedValue, detail.wrappedValue]
+                    guard rendered.last != values else { return }
+                    rendered.append(values)
+                    switch values {
+                    case [0, 0, 0]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                count.wrappedValue = 7
+                                precondition(count.wrappedValue == 7)
+                            }
+                        }
+                    case [7, 7, 0]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                detail.wrappedValue = 3
+                                precondition(detail.wrappedValue == 3)
+                            }
+                        }
+                    case [7, 7, 3]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                assign!()
+                                precondition(count.wrappedValue == 9)
+                            }
+                        }
+                    case [9, 9, 3]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                precondition(rendered == [[0, 0, 0], [7, 7, 0], [7, 7, 3], [9, 9, 3]])
+                                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                                let controller = scene.keyWindow!.rootViewController as! UIHostingController<Child>
+                                precondition(controller.rootView.snapshot == 9)
+                                precondition(controller.rootView.count == 9 && controller.rootView.detail == 3)
+                                precondition(controller.view.layer.sublayers?.last?.backgroundColor == UIColor.white.cgColor)
+                                print("SwiftUI app state verified")
+                                exit(0)
+                            }
+                        }
+                    default: preconditionFailure("Unexpected app state: \(values)")
+                    }
+                }
+            }
+
+            struct Child: View {
+                @Binding var count: Int
+                @Binding var detail: Int
+                let snapshot: Int
+                var body: some View {
+                    let _ = Trace.observe(snapshot: snapshot, count: $count, detail: $detail)
+                    Color(snapshot == 9 ? UIColor.white : UIColor.clear)
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                @State var count = 0
+                @State var detail = 0
+                var body: some Scene {
+                    let snapshot = count
+                    let _ = Trace.assign = { count = 9 }
+                    WindowGroup { Child(count: $count, detail: $detail, snapshot: snapshot) }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-app-state", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "SwiftUI app state verified\n")
+    }
+
     func testAppMainWithoutAdaptorCreatesSceneWindow() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

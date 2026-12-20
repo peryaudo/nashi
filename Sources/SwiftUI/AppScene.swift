@@ -44,13 +44,13 @@ internal import NashiRuntime
 private final class DefaultAppDelegate: NSObject, UIApplicationDelegate {}
 
 @MainActor internal protocol LaunchScene {
-    @MainActor func firstController() -> UIViewController?
+    @MainActor func firstContent() -> (any View)?
 }
 
-@MainActor internal func sceneController<S: Scene>(_ scene: S) -> UIViewController? {
-    if let primitive = scene as? any LaunchScene { return primitive.firstController() }
+@MainActor internal func sceneContent<S: Scene>(_ scene: S) -> (any View)? {
+    if let primitive = scene as? any LaunchScene { return primitive.firstContent() }
     guard S.Body.self != Never.self else { return nil }
-    return sceneController(scene.body)
+    return sceneContent(scene.body)
 }
 
 internal nonisolated struct SceneList<each Content: Scene>: Scene, LaunchScene {
@@ -63,31 +63,59 @@ internal nonisolated struct SceneList<each Content: Scene>: Scene, LaunchScene {
     }
 
     var body: Never { nashiUnimplemented("SceneList.body") }
-    @MainActor func firstController() -> UIViewController? {
+    @MainActor func firstContent() -> (any View)? {
         guard let first = content.first else { return nil }
-        return sceneController(first)
+        return sceneContent(first)
     }
 }
 
 extension WindowGroup: LaunchScene {
-    @MainActor func firstController() -> UIViewController? {
-        UIHostingController(rootView: makeContent())
+    @MainActor func firstContent() -> (any View)? {
+        makeContent()
     }
 }
 
 extension Group: LaunchScene where Content: Scene {
-    @MainActor func firstController() -> UIViewController? { sceneController(content) }
+    @MainActor func firstContent() -> (any View)? { sceneContent(content) }
 }
 
 @MainActor private final class AppLaunch<Application: App> {
     let app: Application
+    private let engine = ViewEngine()
+    private lazy var node = ViewNode(engine: engine)
+    private var installed = false
 
     init() { app = Application() }
 
-    func makeWindow(in scene: UIWindowScene) -> UIWindow {
-        guard let controller = sceneController(app.body) else {
-            preconditionFailure("App has no supported window scene")
+    private func evaluateContent() -> any View {
+        let initial = !installed
+        let mounted = engine.prepare(app, node: node, environment: engine.rootEnvironment(), inputChanged: false)
+        installed = true
+        node.dirty = false
+        let content = EvaluationContext.atRoot {
+            EvaluationContext.evaluate(on: node) {
+                sceneContent(engine.updated(mounted, initial: initial).body)
+            }
         }
+        node.finishEvaluation()
+        guard let content else { preconditionFailure("App has no supported window scene") }
+        return content
+    }
+
+    private func makeController<Content: View>(_ content: Content) -> UIViewController {
+        let controller = UIHostingController(rootView: content, engine: engine)
+        engine.refreshRoot = { [weak self, weak controller] in
+            guard let self, let controller, self.node.dirty else { return }
+            guard let content = self.evaluateContent() as? Content else {
+                preconditionFailure("App changed the window content type")
+            }
+            controller.rootView = content
+        }
+        return controller
+    }
+
+    func makeWindow(in scene: UIWindowScene) -> UIWindow {
+        let controller = makeController(evaluateContent())
         let window = UIWindow(windowScene: scene)
         window.rootViewController = controller
         return window

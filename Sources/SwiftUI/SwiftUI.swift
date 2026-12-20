@@ -657,8 +657,14 @@ public struct ToolbarItemPlacement {
 }
 
 @MainActor @preconcurrency open class UIHostingController<Content>: UIViewController where Content : View {
-    private let engine = ViewEngine()
+    private let engine: ViewEngine
     @MainActor @preconcurrency public init(rootView: Content) {
+        engine = ViewEngine()
+        self.rootView = rootView
+        super.init(nibName: nil, bundle: nil)
+    }
+    internal init(rootView: Content, engine: ViewEngine) {
+        self.engine = engine
         self.rootView = rootView
         super.init(nibName: nil, bundle: nil)
     }
@@ -670,7 +676,8 @@ public struct ToolbarItemPlacement {
     @MainActor @preconcurrency public init?(coder aDecoder: NSCoder, rootView: Content) { nashiUnimplemented("UIHostingController.init(coder:rootView:)") }
     // ViewCore H1 and H2: size proposals do not load the hosting view.
     @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize {
-        engine.sizeThatFits(rootView, proposal: size)
+        engine.refreshRoot?()
+        return engine.sizeThatFits(rootView, proposal: size)
     }
     @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView, engine: engine) }
     @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); view.setNeedsLayout() }

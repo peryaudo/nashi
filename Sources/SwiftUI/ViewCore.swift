@@ -856,6 +856,7 @@ extension GeometryReader: LayoutView {
     private var revision = 0
     private var colorLayers: [CALayer] = []
     var rootRevision = 0
+    var refreshRoot: (() -> Void)?
     func nextRevision() -> Int { revision += 1; return revision }
     private var layoutScheduled = false
     private var rendering = false
@@ -917,7 +918,7 @@ extension GeometryReader: LayoutView {
         return CGSize(width: aligned(fitted(contentProposal(proposal.width, inset: horizontal), ideal: 10) + horizontal), height: aligned(total + vertical))
     }
 
-    private func rootEnvironment() -> EnvironmentValues {
+    func rootEnvironment() -> EnvironmentValues {
         var environment = EnvironmentValues()
         if host?.window != nil { environment.locale = .current }
         return environment
@@ -941,6 +942,10 @@ extension GeometryReader: LayoutView {
             passes += 1
             renderRequested = false
             requestedFrame = nil
+            if let refreshRoot {
+                refreshRoot()
+                currentView = host?.root ?? currentView
+            }
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
             _ = EvaluationContext.atRoot {
@@ -1080,7 +1085,7 @@ extension GeometryReader: LayoutView {
         return result
     }
 
-    fileprivate func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues, inputChanged: Bool, path: [Int] = []) -> V {
+    func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues, inputChanged: Bool, path: [Int] = []) -> V {
         transformProperties(input) { value, slot in
             let fieldPath = path + [slot]
             if var property = value as? any MountProperty {
@@ -1091,7 +1096,7 @@ extension GeometryReader: LayoutView {
         }
     }
 
-    fileprivate func updated<V>(_ input: V, initial: Bool = false) -> V {
+    func updated<V>(_ input: V, initial: Bool = false) -> V {
         transformProperties(input) { value, _ in
             var property: any DynamicProperty = value is any MountProperty ? value : updated(value, initial: initial)
             // An environment-containing property gets an installation update on a copy.
