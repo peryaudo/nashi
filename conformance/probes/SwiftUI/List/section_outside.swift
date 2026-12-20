@@ -89,8 +89,8 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
         r.record(phase + "Counts", journal.counts)
         r.record(phase + "PreferenceOrder", journal.outer.map { $0.name })
         let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) }, uniquingKeysWith: { _, new in new })
-        r.record(phase + "OuterFrames", outer, as: .geometry)
-        r.record(phase + "LocalFrames", journal.local, as: .geometry)
+        r.record(phase + "OuterFrames", outer, as: outer.isEmpty ? .value : .geometry)
+        r.record(phase + "LocalFrames", journal.local, as: journal.local.isEmpty ? .value : .geometry)
         r.record(phase + "Events", journal.events)
         let scrolls = scrollViews(host.view)
         r.record(phase + "ScrollDepths", scrolls.map { $0.1 })
@@ -109,7 +109,7 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
                                             Double(adjusted.bottom), Double(adjusted.right)]
             return boundsValues + contentValues + insetValues + adjustedValues
         }
-        r.record(phase + "ScrollGeometry", scrollGeometry, as: .geometry)
+        r.record(phase + "ScrollGeometry", scrollGeometry, as: scrollGeometry.isEmpty ? .value : .geometry)
         r.snapshotCurrent(phase + "Tree", host.view)
     }
     capture("initial")
