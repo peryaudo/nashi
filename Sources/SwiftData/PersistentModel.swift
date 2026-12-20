@@ -396,6 +396,7 @@ internal class MemoryState {
     var originalMemberships: [AnyKeyPath: [UUID]] = [:]
     var implicitMemberships = Set<AnyKeyPath>()
     var unresolvedRequiredInverses = Set<AnyKeyPath>()
+    var unresolvedRollbackReferences = Set<AnyKeyPath>()
     var deferredInverseRepairs: [AnyKeyPath: any PersistentModel] = [:]
     var deleted = false
     var invalidated = false
@@ -408,7 +409,7 @@ internal class MemoryState {
 
     func savepoint() -> () -> Void {
         { [values, identifier, context, dirty, inserted, changedKeys, originalMemberships,
-           implicitMemberships, unresolvedRequiredInverses, deferredInverseRepairs, deleted,
+           implicitMemberships, unresolvedRequiredInverses, unresolvedRollbackReferences, deferredInverseRepairs, deleted,
            invalidated, initializedRelationships, pendingInitialReferences] in
             self.values = values
             self.identifier = identifier
@@ -419,6 +420,7 @@ internal class MemoryState {
             self.originalMemberships = originalMemberships
             self.implicitMemberships = implicitMemberships
             self.unresolvedRequiredInverses = unresolvedRequiredInverses
+            self.unresolvedRollbackReferences = unresolvedRollbackReferences
             self.deferredInverseRepairs = deferredInverseRepairs
             self.deleted = deleted
             self.invalidated = invalidated
@@ -465,11 +467,13 @@ internal class MemoryState {
 
     func read<V>(_ key: AnyKeyPath) -> V {
         guard !invalidated else { nashiUnimplemented("PersistentModel.getTransformableValue(forKey:)") }
+        guard !unresolvedRollbackReferences.contains(key) else { nashiUnimplemented("BackingData.getValue(forKey:)") }
         guard let value = values[key] as? V else { nashiUnimplemented("BackingData.getValue(forKey:)") }
         return value
     }
 
     func write(_ key: AnyKeyPath, _ incoming: Any, owner: any PersistentModel, markDirty: Bool = true) {
+        unresolvedRollbackReferences.remove(key)
         let value: Any
         if let type = Swift.type(of: key).valueType as? any ModelReference.Type,
            type.target != nil, type.multiple, (incoming as? any OptionalValue)?.isNil == true {

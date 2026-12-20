@@ -1168,7 +1168,10 @@ from the pre-rollback owner. The fetched instance is attached to the context,
 is absent from its inserted models, and the context has no changes. The
 refetch golden records an empty fresh-context fetch and an empty second fetch
 in the saving context. The save golden records a successful later save and
-empty subsequent fetches in both contexts.
+empty subsequent fetches in both contexts. The context-local failed insertion
+snapshot consequently receives a new identifier and is removed from fetch
+membership when it is returned; its registration permits lookup by that
+identifier.
 
 The saved-owner and predicate-traversal goldens return the held owners or
 root models with the references intact. The saved-owner predicate matches code
@@ -1197,10 +1200,20 @@ required target, and terminated with an unexpected-type error. The diagnostic
 raises the same backing-reference precondition as the preceding crash; it
 does not establish the result of the fetch or the restored reference. The
 repaired case stops before reading the relationship, recording fetch identity,
-attachment and fresh-context visibility. The neighboring
+attachment and fresh-context visibility. Its golden records error 1570 before
+rollback, the same saved owner and identifier after rollback, still attached
+but absent from the pending array, and no context changes. A fresh context
+also fetches an owner with code 10. The neighboring
 `unique_duplicate_saved_owner_valid_rollback` case creates a second valid
 saved target, changes the saved owner's reference to it, and rolls back
 without attempting an invalid save, then reads the restored relationship.
 The previously recorded `unique_duplicate_saved_owner_fetch_reference`
 bounds the pending relationship before attempting the failing save. The
-repaired and new cases await oracle results.
+`unique_duplicate_saved_owner_valid_rollback` golden returns the held saved
+owner, with its original target and identifier restored and no pending
+changes. Together these observations narrow the missing backing-reference
+precondition to the required relationship whose save failed because its
+target had no stored row and which is accessed in the saving context after
+rollback. The implementation marks that relationship unresolved on rollback,
+without invalidating the owner's other properties or changing the committed
+row; assigning a valid target replaces the faulted relationship.

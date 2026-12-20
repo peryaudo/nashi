@@ -9,6 +9,7 @@ public class ModelContext: Equatable {
     private var visited = Set<UUID>()
     private var failedInsertions: [any PersistentModel] = []
     private var rolledBackInsertions: [any PersistentModel] = []
+    private var failedRequiredReferences: [UUID: Set<AnyKeyPath>] = [:]
 
     private func register(_ model: any PersistentModel) {
         registered.append(model)
@@ -208,7 +209,10 @@ public class ModelContext: Equatable {
                     }
                 }
             }
-            return selected.map(\.model)
+            let result = selected.map(\.model)
+            let returned = Set(result.map(ObjectIdentifier.init))
+            rolledBackInsertions.removeAll { returned.contains(ObjectIdentifier($0)) }
+            return result
         }
     }
 
@@ -448,8 +452,12 @@ public class ModelContext: Equatable {
             guard let reference = Swift.type(of: key).valueType as? any ModelReference.Type else {
                 if state.inserted && state.identifier.storeIdentifier == nil {
                     let snapshot = MemoryRecord(model).instantiate()
+                    snapshot.memory.identifier = PersistentIdentifier(entityName: state.identifier.entityName)
                     snapshot.memory.values = state.values
+                    snapshot.memory.unresolvedRollbackReferences.insert(key)
                     failedInsertions.append(snapshot)
+                } else {
+                    failedRequiredReferences[state.identifier.token, default: []].insert(key)
                 }
                 throw NSError(domain: "NSCocoaErrorDomain", code: 1570)
             }
@@ -625,6 +633,7 @@ public class ModelContext: Equatable {
     private func commit() throws {
         try container.lock.withLock {
             failedInsertions.removeAll()
+            failedRequiredReferences.removeAll()
             visited.removeAll()
             defer { visited.removeAll() }
             for model in insertedModelsArray + modelsToUpdate + deletedModelsArray {
@@ -827,6 +836,7 @@ public class ModelContext: Equatable {
                     model.memory.originalMemberships.removeAll()
                     model.memory.implicitMemberships.removeAll()
                     model.memory.unresolvedRequiredInverses.removeAll()
+                    model.memory.unresolvedRollbackReferences = failedRequiredReferences[model.persistentModelID.token] ?? []
                     model.memory.deferredInverseRepairs.removeAll()
                     model.memory.deleted = false
                 } else { detach(model) }
@@ -835,6 +845,7 @@ public class ModelContext: Equatable {
             // context after rollback detaches the original pending instance.
             rolledBackInsertions = failedInsertions
             failedInsertions.removeAll()
+            failedRequiredReferences.removeAll()
             for snapshot in rolledBackInsertions {
                 snapshot.memory.context = self
                 register(snapshot)
