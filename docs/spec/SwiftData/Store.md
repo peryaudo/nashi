@@ -318,6 +318,16 @@ Further public cases cover configurations with partitioned schemas and duplicate
 names, nil and string sort keys, uniqueness across contexts and on property
 mutation, an inferred inverse, a read-only save and a nested transaction.
 
+Two additional U13 public cases isolate one-writer-at-a-time use. In
+`context_sequential_updates`, a second context reads a saved record, changes it
+and saves. The first context refetches before making a further change and saving;
+a fresh context records both property values and identifier equality. In
+`relationship_sequential_contexts`, a second context fetches both endpoints of a
+saved relationship, moves the child to another parent, and saves. The probe
+records inverse identity within the editing context and membership and inverse
+identity in a fresh context. The holdout set also samples sequential attribute
+updates after refetch with other inputs. These additions await oracle results.
+
 ## Oracle repair
 
 The oracle compiler rejects `ModelContext.debugDescription` as a member of
