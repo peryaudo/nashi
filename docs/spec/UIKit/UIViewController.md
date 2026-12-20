@@ -443,6 +443,11 @@ The window has an explicit frame and is shown with the container as its root; th
   root, presentation references and view attachment of A, B and D after the assignment and after the run loop. In a third probe,
   `dismiss_after_root_replacement`, dismiss full-screen B after that replacement has settled. Record its completion, the callbacks,
   references and attachment of all three to see whether A returns despite D being the selected root.
+- A17. Present full-screen B without animation from visible root A. Assign D as the window's root once inside B's
+  `viewWillAppear(_:)`, or separately inside B's `viewDidAppear(_:)` (`replace_root_from_presented_will_appear`,
+  `replace_root_from_presented_did_appear`). Record the callbacks of A, B and D, the original presentation's completion,
+  root identity, presentation references and attachment before and on return from the nested assignment, on return from
+  `present`, and after the run loop.
 
 ### Presentation styles
 
@@ -593,8 +598,9 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
-- A16 measures root replacement after presentation has settled. Replacement while a presentation or dismissal is pending, or during
-  a dismissal appearance callback, is unmeasured. The target invalidates old dismissal requests and checks that the presentation's
+- A16 measures root replacement after presentation has settled; A17 measures replacement from the presented controller's appearance
+  callbacks. Replacement outside those callbacks while a presentation or dismissal is pending, or during a dismissal appearance
+  callback, is unmeasured. The target invalidates old dismissal requests and checks that the presentation's
   original root still owns the window before restoring a covered presenter.
 - I8 measures an affine rotation and one anchor change. Other affine matrices, and restoring identity after the rotation, are
   unmeasured. The target retains insets for a nonidentity affine transform assigned after attachment and resumes recomputation
