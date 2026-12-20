@@ -650,5 +650,11 @@ Its owner is `SwiftUI/NavigationStack`, with availability following `NavigationP
 The typed ownership witness binds a `NavigationPath` getter to a function returning
 `Bool`. The mapping uses the qualified receiver spelling because the app also
 reads `isEmpty` on collections and strings. The two value probes distinguish an
-initially empty path from a path containing one appended integer. Their results
-await the oracle.
+initially empty path from a path containing one appended integer. The oracle
+records `true` in `navigation_path_is_empty_initial` and `false` in
+`navigation_path_is_empty_after_append` (appending the integer 7). The target
+stores appended hashable values and reports whether its storage is empty.
+
+Not probed: emptiness after appending a non-Codable Hashable value and after
+mutating a copy of a path; equality of two paths containing the same or different
+values. Equality remains unimplemented.

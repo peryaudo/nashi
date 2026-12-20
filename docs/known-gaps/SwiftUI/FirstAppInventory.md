@@ -1,10 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftUI/FirstAppInventory
 
-The target-stage public judge reports 421/425 PASS (4 FAIL) after the first-app
+The target-stage public judge reports 424/428 PASS (4 FAIL) after the first-app
 build work. The `Text`, `AnyView` and other documented conformances and the
 `List`, `Picker` and `StrokeStyle` initializers now permit the original
-signature-dependency and view-conformance probes to compile.
+signature-dependency and view-conformance probes to compile. All three new
+`NavigationPath.isEmpty` probes pass.
 
 ## Body metatype witnesses
 

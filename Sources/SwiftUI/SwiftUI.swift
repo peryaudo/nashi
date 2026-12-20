@@ -290,9 +290,12 @@ public nonisolated struct NavigationLink<Label, Destination>: View where Label :
 }
 
 public struct NavigationPath: Equatable {
-    public init() { nashiUnimplemented("NavigationPath.init()") }
-    public mutating func append<V>(_ value: V) where V : Decodable, V : Encodable, V : Hashable { nashiUnimplemented("NavigationPath.append(_:)") }
-    public mutating func append<V>(_ value: V) where V : Hashable { nashiUnimplemented("NavigationPath.append(_:)") }
+    private var elements: [AnyHashable]
+
+    public init() { elements = [] }
+    public var isEmpty: Bool { elements.isEmpty }
+    public mutating func append<V>(_ value: V) where V : Decodable, V : Encodable, V : Hashable { elements.append(AnyHashable(value)) }
+    public mutating func append<V>(_ value: V) where V : Hashable { elements.append(AnyHashable(value)) }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("NavigationPath.==") }
 }
 

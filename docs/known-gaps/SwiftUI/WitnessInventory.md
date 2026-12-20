@@ -49,17 +49,12 @@ implementation are not documented. The memo's U1 to U4 state what probes can set
 
 ## Linux results
 
-The target-stage public judge reports 134/137 PASS (3 FAIL) after the first-app
-build adds the documented conformances with constrained default witnesses.
+The target-stage public judge reports 136/137 PASS (1 FAIL) after the first-app
+build adds the documented conformances with constrained default witnesses and
+the oracle confirms the revised generic `Group` metatype probes.
 
-- `body_kind_Group_Scene` fails to compile because direct lookup of `Body` on
-  `Group<WindowGroup<Text>>` selects the `View` constraint.
-- `body_kind_Group_ToolbarContent` fails for the same reason with
-  `Group<ToolbarItem<Void, Text>>`. The probes using the respective generic
-  protocol requirements pass. The direct associated-type witness needs
-  inventory coverage for the conditional `Group` conformances.
 - `default_shape_type_names` fails because the target uses `EmptyView` for the
   shape bodies in place of the undocumented `_ShapeView` result, as described
   in [FirstAppInventory](FirstAppInventory.md).
 
-All three probes remain public and unskipped.
+The probe remains public and unskipped.

@@ -626,7 +626,7 @@ See `tools/api-usage/README.md` for limitations.
 | .isActive | members | 4 | unknown | unknown | app declaration also matches; UIKit: UIView.ReservedRegion.isActive; imports: Combine, SwiftUI, UIKit |
 | .isDisjoint(with:) | members | 1 | unknown | unknown | imports: SwiftUI |
 | .isDisplayed | members | 1 | unknown | unknown | app declaration also matches; imports: SwiftUI |
-| .isEmpty | members | 3 | unknown | unknown | imports: Combine, SwiftData, SwiftUI |
+| .isEmpty | members | 3 | unknown | unknown | SwiftUI: NavigationPath.isEmpty; imports: Combine, SwiftData, SwiftUI |
 | .isEqual(to:) | members | 1 | unknown | unknown | app declaration also matches; Foundation: Decimal.isEqual(to:), NSArray.isEqual(to:), NSAttributedString.isEqual(to:), NSData.isEqual(to:), NSDate.isEqual(to:), NSDictionary.isEqual(to:), NSIndexSet.isEqual(to:), NSNumber.isEqual(to:), NSOrderedSet.isEqual(to:), NSSet.isEqual(to:), NSString.isEqual(to:), NSTimeZone.isEqual(to:), NSValue.isEqual(to:); imports: Foundation, SwiftUI |
 | .isExpanded | members | 1 | unknown | unknown | app declaration also matches; imports: SwiftUI |
 | .isHidden | members | 2 | unknown | unknown | app declaration also matches; imports: SwiftUI |
@@ -719,7 +719,7 @@ See `tools/api-usage/README.md` for limitations.
 | .count | members | 1 | unknown | unknown | Combine: Publishers.CollectByCount.count, Publishers.Drop.count; written generic receiver root: Array; imports: Combine, SwiftData, SwiftUI |
 | .map() | members | 1 | unknown | unknown | app declaration also matches; written generic receiver root: Array; imports: Foundation, SwiftData |
 | .first(where:) | members | 1 | unknown | unknown | Combine: Optional.Publisher.first(where:), Publisher.first(where:), Publishers.Sequence.first(where:); written generic receiver root: Array; imports: Combine, SwiftData, SwiftUI |
-| .isEmpty | members | 3 | unknown | unknown | written generic receiver root: Array; imports: Combine, SwiftData, SwiftUI |
+| .isEmpty | members | 3 | unknown | unknown | SwiftUI: NavigationPath.isEmpty; written generic receiver root: Array; imports: Combine, SwiftData, SwiftUI |
 | .count | members | 1 | unknown | unknown | written generic receiver root: Array; imports: SwiftUI |
 | .locale(withId:) | members | 2 | unknown | unknown | app declaration also matches; written generic receiver root: Array; imports: SwiftUI |
 | .contains(_:) | members | 1 | unknown | unknown | Foundation: CharacterSet.contains(_:), IndexSet.contains(_:), NSArray.contains(_:), NSIndexSet.contains(_:), NSOrderedSet.contains(_:), NSSet.contains(_:), NSString.EnumerationOptions.contains(_:), NSString.contains(_:); written generic receiver root: Array; imports: Foundation, SwiftData |

@@ -1,12 +1,15 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: nashi/BuildFirstApp
 
-`nashi build apps/clean-architecture-swiftui/src` compiles the pinned
-`EnvironmentOverrides` dependency, processes the application target's resources
-and reaches type-checking of the application. It exits 3 at the two-argument
-`onChange` closure in `CountriesListView.swift`. A separate target compiler
-check confirms `NavigationPath.isEmpty` is undeclared, and that the documented
-two-argument `onChange(of:initial:_:)` resolves when its closure has no missing
-member. `NavigationPath.isEmpty` has no entry in `api-docs/SwiftUI.json` and
-needs its documented declaration and public compile witness before the app can
-complete its build.
+The initial application build reached `CountriesListView.swift` and failed
+because `NavigationPath.isEmpty` was missing from the API inventory. The
+follow-up oracle run covers this member, and all three new public probes pass.
+`nashi build apps/clean-architecture-swiftui/src` now exits 0 and publishes
+`CountriesSwiftUI.app/CountriesSwiftUI`, the generated Info.plist, the app icon
+resources and localizations. The pinned app and dependency remain unmodified.
+
+The first-app report still includes the macOS-only `CGFloat.init(_: Float80)`
+overload in its iOS coverage aggregation, producing a partial declaration row
+for `CGFloat.init(_:)`. The required report-generator correction is documented in
+[CGFloat](../../spec/Foundation/CGFloat.md#first-app-report-coverage). Workers
+may change `tools/` only in a harness item.
