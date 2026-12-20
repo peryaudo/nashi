@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIScrollView/inset_offset_zero_width",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [-20.0, 0.0]
+    },
+    {
+      "key": "insetLayout",
+      "kind": "geometry",
+      "value": [-20.0, 0.0]
+    },
+    {
+      "key": "afterReset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "resetLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e27d01396e8368dc5b8e34d5fb1a8ebf8fec8089e08bd33730b8e07afa1a9df"
+}

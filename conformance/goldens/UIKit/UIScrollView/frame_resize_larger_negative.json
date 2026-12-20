@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/frame_resize_larger_negative",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [-20.0, -30.0]
+    },
+    {
+      "key": "afterResize",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d86d4bc83606e262a358376c9e3e234e3695f0b2a295df8f61fb4b139c5b059"
+}

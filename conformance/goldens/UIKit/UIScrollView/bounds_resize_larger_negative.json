@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/bounds_resize_larger_negative",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [-20.0, -30.0]
+    },
+    {
+      "key": "afterResize",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fc2d50b4d61c5e36e53ff89a5cb5d3ef407a5e9f1f303a480c29652cce1a06"
+}

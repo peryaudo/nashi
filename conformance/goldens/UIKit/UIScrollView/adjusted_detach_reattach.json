@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_detach_reattach",
+  "records": [
+    {
+      "key": "beforeSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeOffset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    },
+    {
+      "key": "removedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removedOffset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    },
+    {
+      "key": "removedLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removedLayoutAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "removedLayoutOffset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    },
+    {
+      "key": "returnedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returnedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returnedOffset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    },
+    {
+      "key": "returnedLayoutSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returnedLayoutAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "returnedLayoutOffset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a19f95c1bd1ea1150b6536c6e812fae410fcada28b1672c986650704110f3ade"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIScrollView/inset_offset_fitting",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [-20.0, 0.0]
+    },
+    {
+      "key": "insetLayout",
+      "kind": "geometry",
+      "value": [-20.0, 0.0]
+    },
+    {
+      "key": "afterReset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "resetLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98295f905e711924b469001f0c09d1fc1e15d23cdff559b3dc350d9ccd04c918"
+}

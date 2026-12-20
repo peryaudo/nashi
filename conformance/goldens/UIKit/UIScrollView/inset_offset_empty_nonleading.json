@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIScrollView/inset_offset_empty_nonleading",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    },
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [-20.0, -10.0]
+    },
+    {
+      "key": "insetLayout",
+      "kind": "geometry",
+      "value": [-20.0, -10.0]
+    },
+    {
+      "key": "afterReset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "resetLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac37e1aacbb63195bec4f713769828e14163e44c8453f3e4fc5ffa013c90b144"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/frame_resize_larger_beyond",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [500.0, 700.0]
+    },
+    {
+      "key": "afterResize",
+      "kind": "geometry",
+      "value": [140.0, 270.0]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "geometry",
+      "value": [140.0, 270.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041baad032686567df6ffafdafbbe7ecab06df80e414ca0a8ebf900f81068640"
+}

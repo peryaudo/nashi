@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIScrollView/inset_offset_reduce_leading",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [-20.0, -10.0]
+    },
+    {
+      "key": "afterReduction",
+      "kind": "geometry",
+      "value": [-8.0, -4.0]
+    },
+    {
+      "key": "reductionLayout",
+      "kind": "geometry",
+      "value": [-8.0, -4.0]
+    },
+    {
+      "key": "afterReset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "resetLayout",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb5c8d02914cdd590cd0c5c01b22a649afb4c46a52d75647479f01f04be7ca3b"
+}
