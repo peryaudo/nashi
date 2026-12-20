@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/FirstAppInventory/model_observation_property_observers",
+  "records": [
+    {
+      "key": "callbacks",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "willSetCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "didSetCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "proposedValue",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "previousValue",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d354b2cde3fbd8851eb9acf1a16463fa7cda61d308810139f8cb51c979400a6b"
+}

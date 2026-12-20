@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_Model_explicit_ID",
+  "records": [
+    {
+      "key": "identityType",
+      "kind": "value",
+      "value": "String"
+    },
+    {
+      "key": "memberType",
+      "kind": "value",
+      "value": "String"
+    },
+    {
+      "key": "persistentIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e96e2889ca724a710b8ef6c05b1eb209161fe70a7fc9f2f08c6f435f6d5a411"
+}

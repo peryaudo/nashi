@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/FirstAppInventory/ledger_change_receipts",
+  "records": [
+    {
+      "key": "callbacks",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "willSetCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "didSetCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "proposedValue",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "previousValue",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfefee674706a757ca18946abe7870864e1f74922d65d0895ba6c0d216ef35f8"
+}
