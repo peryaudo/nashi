@@ -13,9 +13,8 @@ Their behavior on the target has not been verified against the simulator by
 public Foundation/Predicate probes.
 
 - Logical conjunction (`&&`), disjunction (`||`) and negation (`!`).
-- Property key paths on the predicate input and nested member access.
+- Nested member access.
 - Optional bindings (`if let`), `flatMap`, nil literals and force unwraps.
-- The `if`/`else` conditional form (the oracle probe uses a ternary).
 - Arithmetic, including unary minus, division and remainder, and closed and
   half-open ranges.
 - Sequence `contains(where:)`, `starts(with:)`, `allSatisfy`, `filter`, `min`
@@ -25,9 +24,14 @@ public Foundation/Predicate probes.
   evaluation.
 - Predicate archiving and descriptions.
 
-The target unit-test program exercises conjunction, property access and the
-`if`/`else` form with local assertions. Those assertions have no corresponding
-oracle results in this area.
+The public oracle probes now cover property access and an explicit `if`/`else`
+form over a struct input. The target unit-test program also exercises
+conjunction, which still has no corresponding oracle result in this area.
+
+The oracle macro rejects `captured?.contains($0.code) == true` when the
+optional array is captured and its membership argument accesses the predicate
+input. The compiler recommends explicit `flatMap(_:)`; the repaired public
+probe asks for the corresponding evaluation results.
 
 ## Unavailable on the target
 

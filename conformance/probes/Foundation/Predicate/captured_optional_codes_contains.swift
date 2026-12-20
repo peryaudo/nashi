@@ -17,7 +17,9 @@ func probe_Foundation_Predicate_captured_optional_codes_contains(_ r: Recorder) 
     ]
     for (key, input) in zip(["nil", "empty", "matching", "nonmatching"], inputs) {
         let captured = input.codes
-        let predicate = #Predicate<CapturedCodesInput> { captured?.contains($0.code) == true }
+        let predicate = #Predicate<CapturedCodesInput> { input in
+            captured.flatMap { codes in codes.contains(input.code) } == true
+        }
         r.record(key, try? predicate.evaluate(input))
     }
 }
