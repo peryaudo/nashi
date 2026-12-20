@@ -119,7 +119,8 @@ DIAGNOSTIC = re.compile(r"(?P<file>[^:\s][^:]*):(?P<line>\d{1,9}):(?P<column>\d{
 # suppresses later diagnostics. The spelling of an unconditional import is independent of compiler
 # settings (README.md, "A module the build lacks").
 NO_MODULE = re.compile(r"no such module '(?P<module>\w+)'\Z")
-PLAIN_IMPORT = re.compile(rb"^(?P<before>(?:@preconcurrency )?import )(?P<module>\w+)[ \t]*$", re.M)
+PLAIN_IMPORT = re.compile(rb"^(?P<before>(?:@preconcurrency )?import (?P<scoped>(?:typealias|struct|class|enum|protocol|let|var|func) )?)"
+                          rb"(?P<module>\w+)(?(scoped)\.\w+)[ \t]*$", re.M)
 CONDITION = re.compile(rb"^[ \t]*#if\b", re.M)
 # A failed build names the probes of the compiler's jobs that failed before the build system
 # stopped the others, a few of all that do not compile (README.md, "What a run does"). The line

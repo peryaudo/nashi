@@ -93,7 +93,7 @@ for path in sorted(files):
     relative = os.path.relpath(path, root)
     function = re.search(r"func (probe_\w+)", text).group(1)
     row = [index for index, line in enumerate(rows) if "run: %s)" % function in line]
-    absent = re.search(r"^(?:@preconcurrency )?import (Absent\w*)$", text, re.M)
+    absent = re.search(r"^(?:@preconcurrency )?import (?:func |struct )?(Absent\w*)(?:\.\w+)?$", text, re.M)
     if absent and "#if" not in text:
         line = text.count("\n", 0, absent.start()) + 1
         diagnostics.append({"file": relative, "line": line, "column": absent.start(1) - absent.start() + 1, "severity": "error", "message": "no such module '%s'" % absent.group(1)})
@@ -876,6 +876,35 @@ class Build(RunnerCase):
                          set(names) - {"Mod/Area/asks", "Mod/Area/mentions", "Mod/Area/good"})
         self.assertIn("conform: 39 more probes import a module that build 1 does not have\n", printed.getvalue())
         self.assertNotIn("lacks", printed.getvalue())
+
+    def test_imports_of_one_declaration_of_a_missing_module_are_left_out_together(self):
+        """678 probes import `CoreFoundation` by `import func CoreFoundation.name` only. Each took
+        a build of its own, and the run stopped at its limit of builds with exit code 3."""
+        imports = ("import func Absent.make", "import struct Absent.Thing", "@preconcurrency import func Absent.make", "import Absent")
+
+        def fill(tree):
+            for number in range(20):
+                tree.probe("Mod/Area/lacks%02d" % number, extra=imports[number % 4])
+            tree.probe("Mod/Area/asks", extra="#if canImport(Absent)\nimport func Absent.make\n#endif")
+            tree.probe("Mod/Area/mentions", extra="// import func Absent.make")
+            tree.probe("Mod/Area/good")
+
+        whole = Tree(self)
+        fill(whole)
+        whole.run()
+        fill(self.tree)
+        self.tree.mode("gateway", "first-error")
+        printed = io.StringIO()
+        with contextlib.redirect_stderr(printed):
+            self.tree.run()
+        self.assertEqual(len(self.tree.gateway_calls()), 2)
+        self.assertIn("conform: 19 more probes import a module that build 1 does not have\n", printed.getvalue())
+        for number in range(20):
+            name = "Mod/Area/lacks%02d" % number
+            self.assertEqual(self.tree.document(name).get("status"), "build_error")
+            self.assertEqual(self.tree.document(name), whole.document(name))
+        for name in ("asks", "mentions", "good"):
+            self.assertNotEqual(self.tree.document("Mod/Area/" + name).get("status"), "build_error")
 
     def test_a_build_that_names_one_probe_at_a_time_is_repeated_until_every_one_is_left_out(self):
         """The compiler stops at the first source it cannot compile. On main 29 probes that do not

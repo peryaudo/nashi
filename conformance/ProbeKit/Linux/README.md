@@ -126,7 +126,8 @@ were scheduled; the type-check that follows it names the rest whose errors a typ
 **A module the build lacks.** A frontend suppresses diagnostics after the first fatal import
 it cannot resolve, so one build names one probe of a job, and a type-check one of each frontend,
 however many probes import the module. When a build says of a probe `no such module 'X'`, every other staged probe with a line
-`import X` (or `@preconcurrency import X`) and no `#if` is `build_error` with it, with that
+`import X` or `import func X.name` (or another kind of declaration; `@preconcurrency` may stand
+before either) and no `#if` is `build_error` with it, with that
 error at its own line: the sources of one build are compiled with the same modules.
 
 The runner therefore builds again for as long as a failed build leaves out a
