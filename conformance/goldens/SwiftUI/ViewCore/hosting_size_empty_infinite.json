@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_empty_infinite",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a0b2e87decf7bd09bc506108a9de6dc0db39f892b266caa262a71582e300bfb"
+}

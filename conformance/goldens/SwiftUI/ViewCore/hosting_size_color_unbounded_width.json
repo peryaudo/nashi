@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_color_unbounded_width",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [10.0, 50.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7454c59a12a5d40746a8100f1ae4ba39fff602727d68f0a947b965eddeda25ec"
+}

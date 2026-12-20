@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_color_nan",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9db83c26580238bc84e32412db9ba3e84a37614064d392e51fe6377f52c7c728"
+}

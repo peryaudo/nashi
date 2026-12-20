@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_empty_nan",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [10.0, 10.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aded77457092833bd8a448af44e6c55038ca308c1623758b5b40f5536629832"
+}

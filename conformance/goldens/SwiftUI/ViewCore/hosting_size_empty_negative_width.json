@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_empty_negative_width",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [0.0, 50.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47a0202e5b6eeea294d2b7c9d5324b6d6d811686a267f1832167e2fd340b25d4"
+}
