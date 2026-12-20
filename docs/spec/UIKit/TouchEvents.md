@@ -303,13 +303,12 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q10. `responder_forwarding_empty` and `responder_forwarding_chain` show no forwarding of empty sets, refining D21. `responder_forwarding_touch` records all four forwarded messages with the same touch and event.
 - Q11. `recognizer_attachment`, `recognizer_array_assignment`, `recognizer_retention`, `recognizer_target_lifetime`, `recognizer_delegate_lifetime`, `recognizer_view_should_begin` show strong view ownership, weak view, target and delegate links, transfer on add, assignment ignoring recognizers attached elsewhere, and true shouldBegin. `application_send_action`, `application_action_selector_availability` and `application_send_nil_target` show the three selector forms and false for the recorded nil-target case.
 
-## Awaiting oracle results
-
-- Q1. The five independent `button_mask_boundary_*` probes record the raw mask at `Int.min`, 63, 64, 65 and `Int.max`.
-- Q3 and Q4. Location recordings now use arrays of two `Double` coordinates. The previous observations are cited above; fresh goldens must verify the recording format.
+- Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. The maximum supported button number is still unknown.
+- Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
 
 ## Not probed
 
+- Q1. `UIEvent.ButtonMask.button(_:)` for button numbers 4 through 62 inclusive. Record each raw mask to locate the upper boundary and establish whether every intervening button has the corresponding bit; the existing zero results at 63 and 64 do not establish the boundary.
 - Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
 - The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
   stepped across the limit; a single `tap()` cannot settle them.
