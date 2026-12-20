@@ -2856,15 +2856,22 @@ extension Picker: LayoutView {
                          proposal: CGSize(width: CGFloat.nan, height: CGFloat.nan), alignment: .center,
                          direction: environment.layoutDirection).width
         }.max() ?? 0
-        let ideal = titleWidth + 20
+        // FormControls P1: all segments share an ideal width; short titles have a minimum.
+        let ideal = max(32, (titleWidth + 20).rounded(.up))
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect in
             guard !HiddenLayout.active else { return [:] }
             let control = UISegmentedControl(frame: .zero)
             control.segmentTitles = options.map(\.title)
             control.selectedSegmentIndex = selected
-            control.backgroundColor = .gray
             control.layer.cornerRadius = 16
-            engine.drawControl(control, in: rect)
+            // The native control is one point taller than the SwiftUI layout slot.
+            let controlRect = CGRect(origin: rect.origin, size: CGSize(width: rect.width, height: 32))
+            let track = CALayer()
+            track.frame = CGRect(origin: .zero, size: controlRect.size)
+            track.backgroundColor = UIColor.gray.cgColor
+            track.cornerRadius = 16
+            control.layer.addSublayer(track)
+            engine.drawControl(control, in: controlRect)
             guard !options.isEmpty else { return [:] }
             let width = rect.width / CGFloat(options.count)
             for index in options.indices {

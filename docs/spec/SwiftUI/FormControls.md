@@ -222,9 +222,11 @@ The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as bef
 - C1. A `VStack` with a toggle, a slider, a segmented picker, dividers and a circular progress view, in a frame of ordinary width with padding: all frames, and the values after the state changes each of the three.
 - C2. The progress view with `CircularProgressViewStyle()` set on that whole stack: the frames of the other controls are unchanged.
 
-## Not probed: segmented ideal width
+## Segmented ideal width (P1)
 
-`picker_ideal_size` records 186 points for three options, with the longest title “Longer”. It does not establish the size contribution of each title, the margins, or the system font's effect on ideal width. A series of unbounded proposals with two and five options, with short equal titles and mixed title lengths, would distinguish content measurement, per-segment insets, and minimum segment width. The implementation measures titles with the target footnote font and allows margins; its width differs on the recorded case (see gaps).
+The second oracle round records 64 and 160 points for two and five "A" titles (`picker_ideal_two_short`, `picker_ideal_five_short`). With all "Longer" titles the widths are 124 and 310 points (`picker_ideal_two_long`, `picker_ideal_five_long`), unchanged when only one title is "Longer" (`picker_ideal_two_mixed`, `picker_ideal_five_mixed`). The three-option `picker_ideal_size` records 186 points. These observations establish equal ideal segment widths governed by the widest title for these cases: 32 points per short segment, 62 per longer segment. Bounded proposals continue to use the offered width.
+
+The exact inset, minimum width for empty titles, and rounding of fractional title widths remain unspecified. The target measures title advances with its footnote font, adds a 20-point allowance, rounds each segment width up to a whole point, and enforces a 32-point minimum. This is a layout choice in the absence of a complete metric rule. The target's system font differs from the oracle's, so the longer-title widths remain a gap. The item closes probe coverage after the second review round.
 
 ## Not probed: changes by a touch
 
@@ -261,6 +263,5 @@ style with alternate ordinary inputs. The holdout source coverage is under
 
 The ideal segmented picker recordings also compare two and five options with
 uniform short titles, uniform longer titles, and a single longer title among
-short ones. These distinguish a minimum segment width from title-dependent
-width, and equal-width segments from independently measured segments. They
+short ones. These show equal-width sizing controlled by the longest title for the recorded cases. They
 use the system-rendered segment titles as in P1 and P7.
