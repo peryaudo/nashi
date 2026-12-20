@@ -13,6 +13,8 @@ share, the kernel divides the CPUs among whatever runs. The limits:
   NASHI_TASKS_MAX  the number of tasks; TASKS_PER_CPU for each CPU without it.
 All scopes are in one slice (SLICE) whose memory limit is CEILING of the machine's memory: every
 run together stays below it, and the kernel kills inside the slice, not the host or the session.
+The kernel counts cached files as well. It starts to drop them HEADROOM below the ceiling; at the
+ceiling itself it can refuse a new process although there are caches left to drop (ENOMEM).
 
 When the command has ended and the kernel has killed a process of the scope because the memory
 limit was reached, one line on standard error says so, with the limit and the peak the scope
@@ -44,6 +46,7 @@ INSIDE = "--inside-the-scope"
 UNITS = {"": 1, "K": 1024, "M": 1024 ** 2, "G": 1024 ** 3, "T": 1024 ** 4}
 SLICE = "nashi.slice"
 CEILING = 0.9
+HEADROOM = 4 * 1024 ** 3
 # The largest peak measured on 32 CPUs is MEASURED_PEAK; a run gets twice that.
 MEASURED_PEAK = 15 * 1024 ** 3  # 14.2 GiB: the nightly and three `make check`s together, 2026-12-07
 RUN_MEMORY = 2 * MEASURED_PEAK
@@ -76,7 +79,8 @@ def memory_max(ceiling):
 def scope_available(ceiling):
     """Whether a scope can be made; sets the ceiling of the slice on the way."""
     try:
-        subprocess.run(["systemctl", "--user", "set-property", "--runtime", SLICE, "MemoryMax=%d" % ceiling, "MemorySwapMax=0"],
+        subprocess.run(["systemctl", "--user", "set-property", "--runtime", SLICE, "MemoryMax=%d" % ceiling,
+                        "MemoryHigh=%d" % max(ceiling - HEADROOM, ceiling // 2), "MemorySwapMax=0"],
                        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return subprocess.run(["systemd-run", "--user", "--scope", "-q", "--slice=" + SLICE, "-p", "MemoryMax=1G", "true"],
                               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0

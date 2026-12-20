@@ -889,6 +889,16 @@ class Limited(unittest.TestCase):
         if not scope_available():
             self.skipTest("no systemd scope can be made here, so harness/limited limits by ulimit and reads no memory.events")
 
+    def test_the_slice_drops_caches_before_its_ceiling(self):
+        self.scoped()
+        shown = subprocess.run(["systemctl", "--user", "show", limited.SLICE, "-p", "MemoryHigh", "-p", "MemoryMax"],
+                               capture_output=True, text=True, check=True).stdout
+        slice_limits = dict(line.split("=", 1) for line in shown.splitlines())
+        # The kernel keeps both in whole pages.
+        high, most = int(slice_limits["MemoryHigh"]), int(slice_limits["MemoryMax"])
+        self.assertLess(abs(most - int(limited.machine_memory() * limited.CEILING)), 65536)
+        self.assertLess(abs(most - high - min(limited.HEADROOM, most // 2)), 2 * 65536)
+
     def test_a_command_the_memory_limit_ended_gets_the_line_the_runner_reads(self):
         self.scoped()
         # A child that takes 300 MiB in a scope of 64 MiB is killed by the kernel. The command
