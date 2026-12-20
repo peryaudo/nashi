@@ -739,6 +739,12 @@ open class UIWindow: UIView {
     private var presentationGeneration = 0
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
+    @objc(initWithWindowScene:)
+    public init(windowScene: UIWindowScene) { nashiUnimplemented("UIWindow.init(windowScene:)") }
+    open var windowScene: UIWindowScene? {
+        get { nashiUnimplemented("UIWindow.windowScene") }
+        set { nashiUnimplemented("UIWindow.windowScene") }
+    }
 
     open var rootViewController: UIViewController? {
         get { controller }

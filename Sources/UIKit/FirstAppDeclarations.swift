@@ -48,45 +48,6 @@ open class UINotificationFeedbackGenerator: UIFeedbackGenerator {
 }
 
 @MainActor
-@objc(UIScene)
-open class UIScene: UIResponder {
-    @MainActor
-    @objc(UISceneConnectionOptions)
-    open class ConnectionOptions: NSObject {}
-}
-
-@MainActor
-@objc(UISceneSession)
-open class UISceneSession: NSObject {
-    public struct Role: RawRepresentable, Hashable, Sendable {
-        private let storage: String
-        public init(rawValue: String) { nashiUnimplemented("UISceneSession.Role.init(rawValue:)") }
-        public var rawValue: String { nashiUnimplemented("UISceneSession.Role.rawValue") }
-        public static var windowApplication: Role { nashiUnimplemented("UISceneSession.Role.windowApplication") }
-    }
-
-    open var role: Role { nashiUnimplemented("UISceneSession.role") }
-}
-
-@MainActor
-@objc(UISceneConfiguration)
-open class UISceneConfiguration: NSObject {
-    public init(name: String?, sessionRole: UISceneSession.Role) { nashiUnimplemented("UISceneConfiguration.init(name:sessionRole:)") }
-    open var delegateClass: AnyClass? {
-        get { nashiUnimplemented("UISceneConfiguration.delegateClass") }
-        set { nashiUnimplemented("UISceneConfiguration.delegateClass") }
-    }
-}
-
-@MainActor
-@objc(UISceneDelegate)
-public protocol UISceneDelegate: NSObjectProtocol {}
-
-@MainActor
-@objc(UIWindowSceneDelegate)
-public protocol UIWindowSceneDelegate: UISceneDelegate {}
-
-@MainActor
 @objc(UIOpenURLContext)
 open class UIOpenURLContext: NSObject {
     open var url: URL { nashiUnimplemented("UIOpenURLContext.url") }

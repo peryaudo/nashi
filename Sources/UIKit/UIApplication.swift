@@ -77,6 +77,8 @@ open class UIApplication: UIResponder {
     private var sessionRequests: DispatchSourceRead?
 
     open class var shared: UIApplication { instance }
+    open var connectedScenes: Set<UIScene> { nashiUnimplemented("UIApplication.connectedScenes") }
+    nonisolated public class var willResignActiveNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willResignActiveNotification") }
     open unowned(unsafe) var delegate: (any UIApplicationDelegate)?
     open override var next: UIResponder? {
         guard let responder = delegate as? UIResponder, responder !== self,
@@ -212,6 +214,9 @@ public protocol UIApplicationDelegate: NSObjectProtocol {
 
     @objc(applicationDidBecomeActive:)
     optional func applicationDidBecomeActive(_ application: UIApplication)
+
+    @objc(application:configurationForConnectingSceneSession:options:)
+    optional func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration
 
     @objc optional var window: UIWindow? { get set }
 }
