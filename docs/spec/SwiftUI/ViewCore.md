@@ -545,5 +545,5 @@ Environment storage checks inherited assignments at each visit, including when a
 
 The transform node evaluates the installation and initial transform on copies of the inherited environment, and caches its output until its input revision, inherited assignments or dependencies change. Representation comparison traverses the Swift field offsets of aggregates and compares the stored fields without reading their inter-field padding. For the first view input comparison, a nontrivial Equatable aggregate with an alignment gap refreshes once, matching the observed Bool-and-String input; later comparisons use its declared equality. Padding after the last field is no such gap.
 
-The first write to a State has to follow the same rule: `state_reordered_padded_payloads` records one refresh on the first equal assignment of a value with an
-inner gap, reused or rebuilt, and none for trailing padding. A State write that compares only the stored fields, without this refresh, does not match.
+State writes use the same first-comparison alignment-gap rule: `state_reordered_padded_payloads` records one refresh on the first equal assignment of a value with an
+inner gap, reused or rebuilt, and none for trailing padding. Subsequent equal assignments in this probe do not refresh the body.

@@ -777,20 +777,13 @@ public extension View where Body == Never {
     var body: Never { nashiUnimplemented("View.body") }
 }
 
-extension AnyView: View {}
-extension Color: View {}
 extension Divider: View {}
 extension EquatableView: View {}
-extension ForEach: View where Content: View {}
-extension GeometryReader: View {}
-extension Group: View where Content: View {}
 extension HStack: View {}
 extension Image: View {}
-extension Optional: View where Wrapped: View {}
 extension Section: View where Parent: View, Content: View, Footer: View {}
 extension Spacer: View {}
 extension Text: View {}
-extension TupleView: View {}
 extension VStack: View {}
 extension ZStack: View {}
 

@@ -98,8 +98,8 @@ private func compareReferenceBacked<T>(_ lhs: T, _ rhs: Any, firstComparison: Fi
     guard !_isPOD(T.self), let rhs = rhs as? T else { return nil }
     guard firstComparison != .none else { return true }
     let comparison = compareRepresentation(lhs, rhs)
-    // The first comparison of a padded nontrivial input refreshes the body.
-    return comparison.same && (firstComparison != .input || !comparison.hasPadding)
+    // The first comparison of a nontrivial value with an alignment gap refreshes the body.
+    return comparison.same && !comparison.hasPadding
 }
 
 // Compare stored function representations before reflection can reabstract them.
