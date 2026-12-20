@@ -120,13 +120,21 @@ class BuildTests(unittest.TestCase):
                  *flags["link_flags"], "-o", str(executable)],
                 capture_output=True, text=True, timeout=120)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            result = subprocess.run(
-                [executable, REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf",
-                 REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"],
-                capture_output=True, text=True, timeout=10)
+            command = [executable, REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf",
+                       REPOSITORY / "conformance/fonts/BIZUDGothic-Regular.ttf"]
+            result = subprocess.run(command, capture_output=True, text=True, timeout=10)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertEqual(result.stdout, "")
             self.assertEqual(result.stderr, "")
+            for mode, member in (("missingFont", "CTLineCreateWithAttributedString(_:)"),
+                                 ("mixedFonts", "CTFramesetterCreateWithAttributedString(_:)"),
+                                 ("otherAttribute", "CTLineCreateWithAttributedString(_:)"),
+                                 ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)")):
+                with self.subTest(mode=mode):
+                    rejected = subprocess.run([*command, mode], cwd=scratch,
+                                              capture_output=True, text=True, timeout=10)
+                    self.assertNotEqual(rejected.returncode, 0)
+                    self.assertIn(f"nashi: unimplemented API reached: {member} (declared at ", rejected.stderr)
 
     def test_session_requests(self):
         with tempfile.TemporaryDirectory(prefix="nashi-requests-") as scratch:

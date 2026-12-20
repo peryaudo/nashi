@@ -3,3 +3,8 @@ module CNashiHarfBuzz [system] {
     header "shim.h"
     export *
 }
+
+// CoreText also uses the toolchain's existing Unicode break iterator.
+module CNashiICULink [system] {
+    link "_FoundationICU"
+}

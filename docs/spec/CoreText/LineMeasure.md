@@ -325,8 +325,8 @@ Fonts
 - U3. `font_name_matching`: the PostScript name matches in any letter case; the family name gives the regular face, the full name of the
   bold face the bold one. An unknown or empty name gives neither test face.
 - U4. `registration_results`: false with the error filled for a file already registered, a missing file and a file that is no
-  font. Successful first registration was not observed. The error domains and codes for these three failures
-  await the oracle answer to `registration_error_details`; the earlier golden gives only the presence of errors.
+  font. `registration_error_details` gives domain `com.apple.CoreText.CTFontManagerErrorDomain` in all three cases, with
+  codes 105, 101 and 104, respectively. Successful first registration was not observed.
 - U5. `font_metrics_default_fractional`: size 0 reads back as 12 with the metrics of 12; 12.5 is kept.
 - U6. `object_equality`: fonts are equal by face and size. Two framesetters of one string are unequal. Two lines, and two frames, with
   the same content are equal, yet their hashes differ: a pair that breaks the contract of `Hashable`, and is right here.
@@ -389,8 +389,16 @@ Additional observations
   20.5/40.5/60.5, consistent with using the unrounded extent for fit and rounding up the returned suggested height.
 - `line_bold_fractional`: the bold face retains fractional advances and the font metrics for each of the measured single-style strings.
 
-U45 and U46 await their new public goldens. No answer about those inputs is inferred from the existing punctuation
-or height-limit goldens.
+- U45. `break_numeric_punctuation`: the dates at widths 60 and 80 break after six and eight characters; the longer
+  fractions at 30 and 40 break after three and four characters. These distinguish forced character breaks from break
+  opportunities at the internal hyphen-minus and slash. `break_dash_variants`: U+2010, U+2013 and U+2014 end the
+  first line at length four at both widths. `break_nonbreaking_variants`: U+2011 gives first line lengths four and five
+  at widths 50 and 60, consistent with forced breaks. U+202F produces different line metrics (ascent 18.564453, descent
+  4.716797, versus BIZ 17.597656 and 2.402344) and width 12.041016 for the trailing character. The BIZ regular file's
+  character map lacks U+202F, so these measurements require font fallback beyond this area's scope. They cannot establish
+  a BIZ-only typographic measurement for the narrow no-break space.
+- U46. `suggest_zero_width`: zero width and the largest finite width give identical fit ranges and sizes at each tested
+  height; zero width means unlimited width for suggested-size measurement.
 
 Not answered: U10, U11, U12, U25 and the Liberation parts of U1, U28 and U33, for want of the font.
 
@@ -403,15 +411,30 @@ they do not show that Core Text does the same, and no text may call it matching.
 - A2. Pair kerning is on without an attribute (N2, U10), a pair with a space included (U11). At 16: "AV" 20.15625, "To" 16.8984375, "11" 16.609375,
   "Wa" 23.40625. The sum of the single advances is larger by 1.1875, 1.7734375, 1.1875 and 0.59375.
 - A3. "fi" and "office" have as many glyphs as characters (U12), as the font has no `liga`.
-- A4. Lines break by the rules of U18 to U20, with the width of the kerned text.
+- A4. Lines break by the rules of U18 to U20, with the width of the kerned text after removing trailing white space **before shaping**.
+  In particular, the `STOP ` line can kern its final P with the space; its fitting width still equals the width of `STOP` alone.
+  The width of trailing white space itself is measured independently. The oracle has not answered its treatment of kerning (U11).
 
 How a leading other than 0 enters the line height and the suggested height is unobserved. The target currently adds rounded leading to the rounded ascent and descent for the baseline step. The target test checks that a frame of its suggested size shows all of the text, with no fixed expected height. The font has to be found by explicit registration of its file (D5).
+
+## Implementation scope
+
+The target uses the existing Swift toolchain ICU line-break iterator for general Unicode break opportunities. The BIZ oracle answers
+U18 to U24, U41 to U43 and U45 establish the measured cases. Other contexts use ICU's rules pending observations. In particular,
+font fallback for U+202F is outside this item's single-font scope; no fallback font metrics are inferred from a BIZ golden.
+
+Nonempty attributed strings require a CTFont everywhere and a single equal font value throughout, with no other attributes.
+Missing fonts, mixed fonts and other attributes reach `nashiUnimplemented`; the empty string still has no metrics.
+Frame creation accepts the upright rectangle path and nil frame attributes. Nonrectangular paths and non-nil frame attributes
+reach `nashiUnimplemented`, as does a non-nil frame attributes argument to suggested-size measurement.
 
 ## Target verification
 
 After the BIZ lookup repair and oracle refresh, `make conform FILTER=CoreText/LineMeasure` reported 133/133 PASS.
-`Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by `test_coretext_liberation_sans_measurement`, also passed
-with explicit registration of the Liberation Sans regular face. The unchanged proportional-font public probes
+After the review changes and five additional probes, it reported 137/138 PASS; `break_nonbreaking_variants` remains
+open because U+202F requires font fallback. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
+`test_coretext_liberation_sans_measurement`, passed with explicit registration of the Liberation Sans regular face,
+including the P-space fitting-width regression and the unsupported layout diagnostics. The unchanged proportional-font public probes
 still record unavailability, so their passing results do not verify proportional measurement against the oracle.
 
 ## Remaining observation needs

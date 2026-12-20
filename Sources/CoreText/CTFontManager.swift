@@ -17,18 +17,27 @@ public struct CTFontManagerScope: RawRepresentable, Hashable, Sendable, BitwiseC
     }
 }
 
+// Domain and codes observed by registration_error_details (spec memo U4).
+internal enum FontRegistrationFailure: Int {
+    case fileNotFound = 101
+    case invalidFontData = 104
+    case alreadyRegistered = 105
+}
+
 internal final class FontRegistry: @unchecked Sendable {
     static let shared = FontRegistry()
     private let lock = NSLock()
     private var faces: [String: FontFace] = [:]
 
-    func register(_ path: String) -> Bool {
-        guard let face = FontFace(path: path) else { return false }
+    func register(_ path: String) -> FontRegistrationFailure? {
+        guard let face = FontFace(path: path) else {
+            return FileManager.default.fileExists(atPath: path) ? .invalidFontData : .fileNotFound
+        }
         lock.lock()
         defer { lock.unlock() }
-        guard faces[face.postScript.lowercased()] == nil else { return false }
+        guard faces[face.postScript.lowercased()] == nil else { return .alreadyRegistered }
         faces[face.postScript.lowercased()] = face
-        return true
+        return nil
     }
 
     func match(_ name: String) -> FontFace {
@@ -51,9 +60,12 @@ public func CTFontManagerRegisterFontsForURL(
     _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
     guard scope == .process else { nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)") }
-    if let path = fontURL.path, FontRegistry.shared.register(path) { return true }
+    guard let path = fontURL.path, fontURL.isFileURL else {
+        nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)")
+    }
+    guard let failure = FontRegistry.shared.register(path) else { return true }
     if let error {
-        let value = NSError(domain: "CTFontManagerErrorDomain", code: 1, userInfo: nil)
+        let value = NSError(domain: "com.apple.CoreText.CTFontManagerErrorDomain", code: failure.rawValue, userInfo: nil)
         error.pointee = Unmanaged.passRetained(unsafeBitCast(value, to: CFError.self))
     }
     return false

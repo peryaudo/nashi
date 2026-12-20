@@ -11,7 +11,8 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
   colors, underline, baseline, superscript, language, writing direction, glyph info, run delegates, and
   `CTParagraphStyle` with alignment, indents, tab stops, line spacing and line break mode. Strings with more
   than one font. The default font of text without the attribute, which the documentation names as Helvetica 12
-  and which is no test font.
+  and which is no test font. Nonempty strings with these unsupported attributes or without the font attribute reach
+  `nashiUnimplemented`.
 - **Truncation and justification**: `CTLineCreateTruncatedLine`, `CTLineTruncationType`,
   `CTLineCreateJustifiedLine`, `CTLineGetPenOffsetForFlush`.
 - **Runs**: `CTRun`, `CTLineGetGlyphRuns`.
@@ -21,13 +22,15 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 - **Typesetter**: `CTTypesetter`, `CTFramesetterCreateWithTypesetter`, `CTFramesetterGetTypesetter`.
 - **Frames**: `CTFrameGetPath`, `CTFrameGetFrameAttributes`, the frame attribute keys, `CTFrameProgression`,
   `CTFramePathFillRule`, and paths other than one upright rectangle. Non-nil frame attributes cannot be used:
-  `CFDictionary` is a name without members in `CoreGraphics`.
+  `CFDictionary` is a name without members in `CoreGraphics`. The frame APIs reach `nashiUnimplemented` for unsupported
+  paths or non-nil frame attributes.
 - **Fonts**: `CTFontDescriptor` and creation from it, the eight initializers of `CTFont`, creation from a
   `CGFont`, with options, for a string, for the user interface, and as a changed copy; traits, variations,
   features, tables, character sets, glyph lookup, advances and bounds; the full, display and localized names;
   the bounding box, underline and slant metrics. A font matrix other than nil or the identity.
 - **Font manager**: everything but `CTFontManagerRegisterFontsForURL` in the process scope: registration of
-  several files, unregistration, the persistent and user scopes, descriptors from files or data, the error codes.
+  several files, unregistration, the persistent and user scopes, descriptors from files or data, and error cases beyond the three
+  process registration errors observed in `registration_error_details`.
 - `CTFontManagerScope.session` has an entry for macOS only and no declaration.
 - The type identifiers (`CTFontGetTypeID` and the like) and the functions of `CFArray`, `CFAttributedString` and
   `CFURL`.
@@ -56,12 +59,22 @@ so the probes may fail there:
 `harness/oracle-more-test-fonts` brings the fonts into the simulator's app and has the probes recorded afresh. Until then no
 further probe that needs another font file inside the simulator is written.
 
+## Probe setup outside the single-font scope
+
+`break_nonbreaking_variants` includes U+202F, which neither bundled BIZ face contains (the file character maps).
+The oracle reports a different ascent, descent and advance for that line in `break_nonbreaking_variants`.
+It needs a probe setup that measures an available glyph in the pinned fonts; matching the simulator's fallback
+font is outside this item. The U+2011 measurements use the BIZ line metrics.
+
 ## Public conformance
 
-After the probe font lookup repair and oracle refresh, the target judge reported 133/133 PASS. The BIZ
-measurement probes now locate the actual font files on both platforms. The `scope_values` probe passes after
-freezing the stored layout of `CTFontManagerScope` for cross-module `BitwiseCopyable` lowering.
-The target test `test_coretext_liberation_sans_measurement` also passes.
+After the probe font lookup repair and oracle refresh, the target judge reported 133/133 PASS. With the
+review changes and the five additional public probes, it reported 137/138 PASS, with only
+`break_nonbreaking_variants` failing for the fallback-dependent U+202F case described above. The new
+registration error, numeric punctuation, dash and zero-width probes pass. The `scope_values` probe passes
+after freezing the stored layout of `CTFontManagerScope` for cross-module `BitwiseCopyable` lowering.
+The target test `test_coretext_liberation_sans_measurement` also passes, including the P-space fitting-width
+regression, numeric break opportunities and unsupported-input diagnostics.
 
 The unchanged Liberation Sans probes still record font unavailability on the target. The target test independently
 verifies actual measurement when the font file is supplied. Those probes do not establish simulator equivalence.

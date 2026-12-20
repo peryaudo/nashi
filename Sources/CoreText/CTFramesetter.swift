@@ -2,12 +2,39 @@
 
 import CoreGraphics
 import Foundation
+internal import _FoundationICU
+internal import CNashiICULink
+internal import NashiRuntime
+
+private func lineBreakOffsets(_ text: String) -> Set<Int> {
+    let units = Array(text.utf16)
+    guard let length = Int32(exactly: units.count) else {
+        nashiUnimplemented("CTFramesetterCreateWithAttributedString(_:)")
+    }
+    return units.withUnsafeBufferPointer { buffer in
+        var status = U_ZERO_ERROR
+        guard let iterator = swift_ubrk_open(UBRK_LINE, "root", buffer.baseAddress, length, &status),
+              status.rawValue <= 0 else {
+            nashiUnimplemented("CTFramesetterCreateWithAttributedString(_:)")
+        }
+        defer { swift_ubrk_close(iterator) }
+        var offsets: Set<Int> = []
+        var offset = swift_ubrk_first(iterator)
+        while offset != UBRK_DONE {
+            offsets.insert(Int(offset))
+            offset = swift_ubrk_next(iterator)
+        }
+        return offsets
+    }
+}
 
 public class CTFramesetter: Hashable {
     internal let text: NSAttributedString
+    internal let font: CTFont?
 
     internal init(_ text: NSAttributedString) {
         self.text = NSAttributedString(attributedString: text)
+        font = lineFont(self.text, member: "CTFramesetterCreateWithAttributedString(_:)")
     }
 
     public static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool { lhs === rhs }
@@ -19,10 +46,13 @@ public class CTFramesetter: Hashable {
         precondition(length <= text.length - requested.location)
         let range = CFRangeMake(requested.location, length)
         let substring = text.attributedSubstring(from: NSRange(location: range.location, length: range.length))
-        guard let font = lineFont(substring), width > 0, height > 0 else {
+        guard let font, length > 0, width > 0, height > 0 else {
             return CTFrame(range: range, lines: [], origins: [])
         }
         let chars = Array(substring.string)
+        let breakOffsets = lineBreakOffsets(substring.string)
+        var offsets = [0]
+        for char in chars { offsets.append(offsets.last! + char.utf16.count) }
         let ascent = CTFontGetAscent(font).rounded()
         let descent = CTFontGetDescent(font)
         let step = ascent + descent.rounded() + CTFontGetLeading(font).rounded()
@@ -43,13 +73,13 @@ public class CTFramesetter: Hashable {
                 }
                 let candidate = String(chars[start...end])
                 let line = CTLine(text: candidate, font: font, location: location)
-                if line.width - line.trailing > width {
+                if line.visibleWidth > width {
                     if opportunity > start { end = opportunity }
                     if end == start { end += 1 }
                     break
                 }
                 end += 1
-                if (char.isTrailingSpace && char != "\u{00A0}") || char == "-" || char == "/" || char == "\u{200B}" || char == "\u{00AD}" {
+                if breakOffsets.contains(offsets[end]) {
                     opportunity = end
                 }
             }
@@ -71,12 +101,13 @@ public func CTFramesetterSuggestFrameSizeWithConstraints(
     _ framesetter: CTFramesetter, _ stringRange: CFRange, _ frameAttributes: CFDictionary?,
     _ constraints: CGSize, _ fitRange: UnsafeMutablePointer<CFRange>?
 ) -> CGSize {
+    guard frameAttributes == nil else { nashiUnimplemented("CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)") }
     let frame = framesetter.layout(stringRange,
         width: constraints.width == 0 ? .greatestFiniteMagnitude : constraints.width,
         height: constraints.height == 0 ? .greatestFiniteMagnitude : constraints.height)
     fitRange?.pointee = frame.visible
     guard let first = frame.lines.first, let last = frame.lines.last else { return .zero }
-    let width = frame.lines.map { $0.width - $0.trailing }.max() ?? 0
+    let width = frame.lines.map { $0.visibleWidth }.max() ?? 0
     let step = first.ascent.rounded() + first.descent.rounded() + first.leading.rounded()
     return CGSize(width: width,
         height: (first.ascent.rounded() + CGFloat(frame.lines.count - 1) * step + last.descent).rounded(.up))
@@ -86,6 +117,9 @@ public func CTFramesetterCreateFrame(
     _ framesetter: CTFramesetter, _ stringRange: CFRange, _ path: CGPath, _ frameAttributes: CFDictionary?
 ) -> CTFrame {
     let bounds = path.boundingBox
+    guard frameAttributes == nil, path == CGPath(rect: bounds, transform: nil) else {
+        nashiUnimplemented("CTFramesetterCreateFrame(_:_:_:_:)")
+    }
     return framesetter.layout(stringRange, width: bounds.width, height: bounds.height)
 }
 

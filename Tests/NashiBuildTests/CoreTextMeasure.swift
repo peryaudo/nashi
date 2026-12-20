@@ -34,6 +34,18 @@ func testMeasurement() {
         CTFrameGetLineOrigins(bundledFrame, CFRangeMake(0, 0), $0.baseAddress!)
     }
     precondition(origins == [CGPoint(x: 0, y: 17), CGPoint(x: 0, y: 2)])
+    // ICU line boundaries keep a numeric expression together when the earlier
+    // space offers a break. The width would otherwise admit its first separator.
+    for (text, width) in [("x 2026-12-19", 51.0), ("x 12/34", 37.0)] {
+        let numberText = NSAttributedString(string: text, attributes: [NSAttributedString.Key(kCTFontAttributeName): bundled])
+        let numberSetter = CTFramesetterCreateWithAttributedString(numberText)
+        let numberFrame = CTFramesetterCreateFrame(numberSetter, CFRangeMake(0, 0),
+            CGPath(rect: CGRect(x: 0, y: 0, width: width, height: 200), transform: nil), nil)
+        let numberLines = CTFrameGetLines(numberFrame) as! [CTLine]
+        precondition(numberLines.count > 1)
+        precondition(CTLineGetStringRange(numberLines[0]).length == 2)
+        precondition(CTFrameGetVisibleStringRange(numberFrame).length == text.utf16.count)
+    }
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
     precondition(CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil))
     let font = CTFontCreateWithName("LiberationSans", 16, nil)
@@ -83,5 +95,49 @@ func testMeasurement() {
         precondition(CTLineGetTypographicBounds(line, nil, nil, nil) - CTLineGetTrailingWhitespaceWidth(line) == 20.15625)
     }
     precondition(CTFrameGetVisibleStringRange(frame).length == 8)
+
+    // A4: the fitting width excludes trailing whitespace before shaping, so
+    // the P-space pair adjustment cannot make the preceding word too narrow.
+    let stopWidth = width("STOP")
+    let stopSetter = CTFramesetterCreateWithAttributedString(attributed("STOP A"))
+    let stopSize = CTFramesetterSuggestFrameSizeWithConstraints(stopSetter, CFRangeMake(0, 0), nil,
+        CGSize(width: CGFloat(stopWidth), height: 0), &fit)
+    precondition(fit.location == 0 && fit.length == 6)
+    precondition(stopSize.width == CGFloat(stopWidth))
+    let stopFrame = CTFramesetterCreateFrame(stopSetter, CFRangeMake(0, 0),
+        CGPath(rect: CGRect(origin: .zero, size: stopSize), transform: nil), nil)
+    let stopLines = CTFrameGetLines(stopFrame) as! [CTLine]
+    precondition(stopLines.count == 2)
+    precondition(CTLineGetStringRange(stopLines[0]).location == 0 && CTLineGetStringRange(stopLines[0]).length == 5)
+    precondition(CTFrameGetVisibleStringRange(stopFrame).length == 6)
 }
-testMeasurement()
+func testUnsupported(_ mode: String) {
+    let url = URL(fileURLWithPath: CommandLine.arguments[1])
+    precondition(CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil))
+    let font = CTFontCreateWithName("LiberationSans", 16, nil)
+    let key = NSAttributedString.Key(kCTFontAttributeName)
+    let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
+    switch mode {
+    case "missingFont":
+        _ = CTLineCreateWithAttributedString(NSAttributedString(string: "AB"))
+    case "mixedFonts":
+        attributed.addAttribute(key, value: CTFontCreateWithName("LiberationSans", 18, nil),
+            range: NSRange(location: 1, length: 1))
+        _ = CTFramesetterCreateWithAttributedString(attributed)
+    case "otherAttribute":
+        attributed.addAttribute(NSAttributedString.Key("NSKern"), value: 1, range: NSRange(location: 1, length: 1))
+        _ = CTLineCreateWithAttributedString(attributed)
+    case "ellipse":
+        let setter = CTFramesetterCreateWithAttributedString(attributed)
+        let ellipse = CGPath(ellipseIn: CGRect(x: 0, y: 0, width: 100, height: 100), transform: nil)
+        _ = CTFramesetterCreateFrame(setter, CFRangeMake(0, 0), ellipse, nil)
+    default:
+        preconditionFailure("unknown test mode")
+    }
+}
+
+if CommandLine.arguments.count == 4 {
+    testUnsupported(CommandLine.arguments[3])
+} else {
+    testMeasurement()
+}

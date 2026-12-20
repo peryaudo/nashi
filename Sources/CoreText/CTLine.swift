@@ -2,16 +2,30 @@
 
 import CoreGraphics
 import Foundation
+internal import NashiRuntime
 
 internal extension Character {
     var isLineSeparator: Bool { isNewline }
     var isTrailingSpace: Bool { isWhitespace && !isNewline }
 }
 
-internal func lineFont(_ text: NSAttributedString) -> CTFont? {
+internal func lineFont(_ text: NSAttributedString, member: String) -> CTFont? {
     guard text.length > 0 else { return nil }
-    return text.attribute(NSAttributedString.Key(kCTFontAttributeName), at: 0, effectiveRange: nil) as? CTFont
-        ?? CTFontCreateWithName("Helvetica", 12, nil)
+    let fontKey = NSAttributedString.Key(kCTFontAttributeName)
+    var location = 0
+    var selected: CTFont?
+    while location < text.length {
+        var range = NSRange(location: 0, length: 0)
+        let attributes = text.attributes(at: location, effectiveRange: &range)
+        guard attributes.count == 1, let font = attributes[fontKey] as? CTFont,
+              selected == nil || selected == font,
+              NSMaxRange(range) > location else {
+            nashiUnimplemented(member)
+        }
+        selected = font
+        location = NSMaxRange(range)
+    }
+    return selected
 }
 
 public class CTLine: Hashable {
@@ -19,6 +33,7 @@ public class CTLine: Hashable {
     internal let font: CTFont?
     internal let range: CFRange
     internal let width: CGFloat
+    internal let visibleWidth: CGFloat
     internal let trailing: CGFloat
     internal let glyphCount: Int
     internal var ascent: CGFloat { font.map(CTFontGetAscent) ?? 0 }
@@ -34,10 +49,13 @@ public class CTLine: Hashable {
             let (advance, count) = font.measure(visible)
             width = advance
             glyphCount = count + text.filter { $0.isLineSeparator }.utf16.count
-            let suffix = String(text.reversed().drop(while: { $0.isLineSeparator }).prefix(while: { $0.isTrailingSpace }).reversed())
-            trailing = font.measure(suffix).0
+            let reversed = visible.reversed()
+            let suffix = reversed.prefix(while: { $0.isTrailingSpace })
+            visibleWidth = suffix.isEmpty ? width : font.measure(String(reversed.dropFirst(suffix.count).reversed())).0
+            trailing = suffix.isEmpty ? 0 : font.measure(String(suffix.reversed())).0
         } else {
             width = 0
+            visibleWidth = 0
             trailing = 0
             glyphCount = 0
         }
@@ -53,7 +71,7 @@ public class CTLine: Hashable {
 }
 
 public func CTLineCreateWithAttributedString(_ attrString: CFAttributedString) -> CTLine {
-    CTLine(text: attrString.string, font: lineFont(attrString), location: 0)
+    CTLine(text: attrString.string, font: lineFont(attrString, member: "CTLineCreateWithAttributedString(_:)"), location: 0)
 }
 
 public func CTLineGetTypographicBounds(
