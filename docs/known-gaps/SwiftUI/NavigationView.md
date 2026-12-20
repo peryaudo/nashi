@@ -28,4 +28,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 
 ## Public check differences
 
-None recorded yet: the area has no goldens.
+No oracle values recorded yet. Two public compile probes cover documented styles outside the item's scope and wait for their declarations:
+
+- `compile_automatic_style.swift` checks `NavigationViewStyle.automatic`, which is absent on the target.
+- `compile_columns_style.swift` checks `NavigationViewStyle.columns`, which is absent on the target.

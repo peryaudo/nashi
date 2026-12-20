@@ -114,4 +114,17 @@ No golden of this area exists yet; nothing above is an oracle answer. Pushing in
 | `SwiftUI/StackNavigationViewStyle` | the type, whole, as before |
 | `SwiftUI/View` | `navigationViewStyle(_:)`, as before |
 
-The entries under `SwiftUI/NavigationView` have no compile probe yet; the probe author names them.
+The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, which checks the type, one- and two-view builders, conformance and body. `compile_stack_style` checks the style type and static member and both spellings of the modifier on both containers. `body_kind` records whether the associated body type is `Never` without evaluating it.
+
+## Probe coverage before oracle recording
+
+- C1 and body kind: the compile probes and `body_kind`. C2: `compile_automatic_style` and `compile_columns_style` record successful compilation on the oracle; their absent target declarations are listed in the gaps file.
+- V1, V6, S1, S2, E1: `titled_default`, `titled_stack_style`, `titled_explicit_style`, `fixed_flag_default`, and `fixed_flag_content`. The fixed cases use an optional 300 by 200 colored view in a spacer-separated row and a toolbar button, as in the app's root structure.
+- V2: `untitled_default`, `untitled_stack_style`, `untitled_fixed`, and `untitled_toolbar` distinguish absence of a title from absence of a toolbar item.
+- V3: `stack_flag_default` and `stack_flag_explicit_style` mount the same flag-shaped root in a `NavigationStack` with and without the modifier.
+- V4: `two_builder_children` gives only the second view a title and records whether each child evaluates and lays out.
+- V5: `inner_style` applies the style on the content inside the builder.
+- E2 and E3: `title_change_default`, `title_change_styled`, and `item_resize` record mounting and one state change, including all three body counts and the geometry and title after each step.
+- The holdout covers titled mounting with the explicit stack style and a differently sized toolbar item, untitled fixed content, a title change with the shorthand style, and state-driven resizing of a toolbar item. Its public counterparts vary the inputs and record the same observations.
+
+The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. No oracle observations have been recorded yet.

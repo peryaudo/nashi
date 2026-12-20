@@ -5455,7 +5455,8 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/navigationviewstyle/stack",
-      "area": "SwiftUI/NavigationViewStyle"
+      "area": "SwiftUI/NavigationViewStyle",
+      "compileProbe": "SwiftUI/NavigationView/compile_stack_style"
     },
     {
       "name": "Path",
@@ -14587,7 +14588,8 @@
       },
       "url": "https://developer.apple.com/documentation/swiftui/navigationview",
       "area": "SwiftUI/NavigationView",
-      "membersTranscribed": true
+      "membersTranscribed": true,
+      "compileProbe": "SwiftUI/NavigationView/compile_navigation_view"
     },
     {
       "name": "NavigationView:View",
@@ -14613,7 +14615,8 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/navigationview",
-      "area": "SwiftUI/NavigationView"
+      "area": "SwiftUI/NavigationView",
+      "compileProbe": "SwiftUI/NavigationView/compile_navigation_view"
     },
     {
       "name": "NavigationView.init(content:)",
@@ -14639,7 +14642,8 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/navigationview/init(content:)",
-      "area": "SwiftUI/NavigationView"
+      "area": "SwiftUI/NavigationView",
+      "compileProbe": "SwiftUI/NavigationView/compile_navigation_view"
     },
     {
       "name": "NavigationView.body",
@@ -14667,7 +14671,8 @@
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/NavigationView",
-      "note": "The member has no page under NavigationView; the page is that of the View requirement. Availability and deprecation are those of the entry NavigationView:View."
+      "note": "The member has no page under NavigationView; the page is that of the View requirement. Availability and deprecation are those of the entry NavigationView:View.",
+      "compileProbe": "SwiftUI/NavigationView/compile_navigation_view"
     },
     {
       "name": "NavigationLink.init(destination:label:)",
