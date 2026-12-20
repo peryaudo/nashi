@@ -98,7 +98,26 @@ Not observed: competing edits of one-to-one, many-to-many or unpaired relationsh
 against other changes than those above, competing values of a unique attribute, and more than two
 contexts.
 
+## Open, without a probe
+
+The set of probes of this area is closed. These points are open for
+`SwiftData/StoreConcurrentContexts`; the memo gives their inputs under "Not probed".
+
+- After `context_sequential_required_child_parent_fetch` the held parent's array no longer shows the
+  pending child. No probe saves from that state.
+- `context_sequential_required_child_insert_delete` stores the parent name the saving context held,
+  overwriting the one another context saved before, whereas `context_sequential_required_child_parent_name`
+  stores the other context's name. The rule that separates the two beyond these inputs is not known.
+
 ## Probe status
+
+The eight `actor_subscript_*` probes (`known`, `wrong_type`, `changed_held`, `changed_unheld`,
+`deleted_held`, `deleted_held_value`, `deleted_unheld`, `deleted_unheld_value`) have no golden. The oracle
+answer for the subscript of a model actor is therefore unknown, and the target cannot be judged on it.
+
+`context_sequential_required_child_parent_fetch`, `context_sequential_required_child_insert_delete`,
+`unique_sequential_required_parent_membership` and `context_model_known_identifier` have goldens newer
+than the judged run above; the target has not been judged on them.
 
 `relationship_required_one_to_one_reassign_optional` was discarded after
 three oracle runs disagreed. Its behavior awaits a stable oracle observation.

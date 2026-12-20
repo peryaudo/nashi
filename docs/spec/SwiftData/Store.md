@@ -292,6 +292,14 @@ only type-check them, within closures that are never called.
   observe each separately on a bounded data set, including the error domain and
   code if the request throws.
 
+- The subscript of a model actor: the inputs are those of the `actor_subscript_*`
+  probes, which have no golden (see "Model actor and context identifier lookups").
+- A save after the fetch of `context_sequential_required_child_parent_fetch`,
+  which emptied the held parent's array while the inserted child was pending:
+  whether the child is stored with its parent, and what both arrays then hold.
+- An insertion and a deletion of children under one parent whose name another
+  context saved, with the deletion alone, and with an optional inverse: which
+  name is stored.
 - The variants listed under "Unspecified" beyond the observations below remain unprobed.
 - Whether two in-memory containers alive at once can disturb each other in a probe process; U5's pair of
   containers with equal configurations settles it and should be recorded first.
@@ -326,7 +334,14 @@ a fresh context records both property values and identifier equality. In
 saved relationship, moves the child to another parent, and saves. The probe
 records inverse identity within the editing context and membership and inverse
 identity in a fresh context. The holdout set also samples sequential attribute
-updates after refetch with other inputs. These additions await oracle results.
+updates after refetch with other inputs.
+
+Their goldens record the following. In `context_sequential_updates` the first
+context, after its refetch, holds the second context's label; its own further
+change saves, and a fresh context reads one row with both changes and the
+original identifier. In `relationship_sequential_contexts` the moved child is
+listed by the second parent alone, in the editing context and in a fresh one,
+and its inverse is that parent in both.
 
 ## Oracle repair
 
@@ -979,7 +994,34 @@ same deferred inverse mechanism:
   save outcome, held memberships, and the stored membership and parent of
   each child, including identifier preservation of the initial child.
 
-These cases await oracle results.
+Their goldens record the following.
+
+- `context_sequential_required_child_parent_fetch`: insertion adds the child
+  to the held parent's array, with the parent neither changed nor listed and
+  the old name still held. The unrestricted fetch returns the held parent
+  object with the updated name, and its array is then empty: the refresh also
+  replaces the membership by the stored one, so the deferred addition is no
+  longer shown. The name predicate matches the updated name and returns the
+  same object, again with an empty array. The child and the context still have
+  changes after both fetches.
+- `context_sequential_required_child_insert_delete`: the parent is neither
+  changed nor listed at any point. Before the save its array holds both
+  children, afterwards only the new one. The save succeeds, but the held name
+  stays "original" and the store holds "original" too, so the other context's
+  saved name is overwritten. The new child is the only stored child, and its
+  parent has the original identifier.
+- `unique_sequential_required_parent_membership`: insertion of the duplicate
+  leaves the original child listed by the first parent and lists the duplicate
+  under the second, with no parent changed. The save succeeds. Afterwards the
+  first parent lists no child and the second lists the child of each context,
+  in the saving context and in a fresh one. Both stored children refer to the
+  second parent, and the replaced child keeps its identifier.
+
+Together with `context_sequential_required_child_parent_name`: a parent whose
+array only gains a child is saved with the stored attributes, while deletion of
+one of its children in the same save writes the attributes the saving context
+holds, though the parent's change flag is false. What distinguishes the two
+beyond these inputs is not recorded.
 
 ## Cross-context competing to-one edits
 
@@ -1276,4 +1318,12 @@ writer's next edit and save.
 `context_model_known_identifier` saves a model, calls `model(for:)` in a fresh
 context, and compares its type, label, context and identifier. It records
 `registeredModel(for:)` before and after lookup and identity with the model
-returned by a fetch. These cases await oracle results.
+returned by a fetch.
+
+The `context_model_known_identifier` golden records no registered model before
+the lookup. `model(for:)` then gives a model of the right type, attached to the
+fresh context, with the identifier asked for and the stored label. Afterwards
+`registeredModel(for:)` gives that same object, and so does a fetch.
+
+The eight `actor_subscript_*` probes have no golden, so this memo states no
+answer for the subscript.
