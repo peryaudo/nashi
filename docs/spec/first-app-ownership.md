@@ -200,6 +200,20 @@ for the `first(where:)` predicate and its bound result. The existing
 `URLQueryItem.name` and `URLQueryItem.value` entries and public compile probes
 establish those members' declaration and compile status.
 
+The matching written `Schema.Version` annotation in the app's `extension Schema`
+qualifies the `Version(1, 0, 0)` constructor. Its type is established by the
+SwiftData `compile_ownership_type_Schema_Version` witness. The constructor's
+independent compile observation is still needed. The dependency's explicitly
+written `GeometryReader(content:)` closure, `Animation.linear(duration:)` result,
+and `UIApplication.shared.windows` collection chain retain their contexts in the
+source tally. Typed compile witnesses are still needed for the geometry closure
+parameter and its `size` result, the animation factory result and `delay` call,
+the windows collection and window-level result, and the window frame and level
+raw value reads. The `UIImpactFeedbackGenerator.init(style:)` constructor context
+also now distinguishes its `.medium` argument from the content-size references;
+its typed argument witness and the notification feedback `.success` and `.error`
+argument witnesses are pending.
+
 ## Not probed
 
 The mapping deliberately distinguishes a type or function reference from a call.

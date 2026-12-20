@@ -189,6 +189,60 @@ func read(items: Set<Item>, components: Components) {
         self.assertIn("| .value | members | 1 | yes | yes | Item.value (documented receiver result: Components.items.first(where:)) |\n", section)
         self.assertNotIn("ownMember()", section)
 
+    def test_first_app_nested_constructor_factory_and_closure_context(self):
+        self.docs(symbol("Value", "struct"), symbol("Value.Nested", "struct"),
+                  symbol("Value.Nested.init(_:)", "init"),
+                  symbol("Value.factory()", "method", declaration="static func factory() -> Value"),
+                  symbol("Value.delay(_:)", "method"),
+                  symbol("Value.init(style:)", "init", declaration="init(style: Style)"),
+                  symbol("Style", "enum"), symbol("Style.medium", "property"),
+                  symbol("Container", "struct"), symbol("Metric", "struct"),
+                  symbol("Metric.width", "property"), symbol("Proxy", "struct"),
+                  symbol("Window", "struct"), symbol("Window.frame", "property"),
+                  symbol("Level", "struct"), symbol("Level.rawValue", "property"))
+        self.put("docs/first-app-ownership.json", json.dumps({"version": 2, "groups": [], "aliases": []}))
+        probe = "Kit/FirstAppInventory/compile_ownership_contexts"
+        source = "// Fixture typed closure and getter result witnesses\n"
+        self.put("conformance/probes/" + probe + ".swift", source)
+        self.put("conformance/goldens/" + probe + ".json", json.dumps({
+            "schema": 1, "probe": probe, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+            "records": [{"key": "compiles", "kind": "value", "value": True}], "screenshots": []}))
+        self.put("docs/first-app-compile-probes.json", json.dumps({"version": 2, "entries": [
+            {"probe": probe, "reference": "Container.init(content:).<closure0:0>", "symbol": "Proxy", "resultType": "Proxy",
+             "related": [
+                 {"reference": "Proxy.size", "symbol": "Proxy.size", "resultType": "Metric"},
+                 {"reference": "Value.windows", "symbol": "Value.windows", "resultType": "Array<Window>"},
+                 {"reference": "Window.level", "symbol": "Window.level", "resultType": "Level"}]}]}))
+        self.put("app/Package.swift", """// swift-tools-version: 6.1
+import PackageDescription
+let package = Package(name: "Fixture", targets: [.target(name: "Fixture")])
+""")
+        self.put("app/Sources/Fixture/App.swift", """import Kit
+extension Value {
+    static var nested: Value.Nested = Nested(1)
+}
+let delayed = Value.factory().delay(1)
+let styled = Value(style: .medium)
+let container = Container(content: { proxy in proxy.size.width })
+func draw(value: Value) {
+    value.windows.sorted(by: { $0.level.rawValue < $1.level.rawValue }).forEach { window in
+        _ = window.frame
+    }
+}
+""")
+        (self.root / "packages").mkdir()
+        result = run([TOOL.with_name("first-app"), "--root", self.root,
+                      "--app", self.root / "app", "--packages", self.root / "packages"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = (self.root / "docs/first-app.md").read_text()
+        self.assertIn("| Value.Nested.init(_:) | members | 1 | yes | yes | Value.Nested.init(_:) |\n", report)
+        self.assertIn("| .delay(_:) | members | 1 | yes | yes | Value.delay(_:) (documented receiver result: Value.factory()) |\n", report)
+        self.assertIn("| .medium | members | 1 | yes | yes | Style.medium (documented argument type: Style) |\n", report)
+        self.assertIn(f"| .size | members | 1 | no | no | Proxy.size (oracle receiver result: Container.init(content:).&lt;closure0:0&gt;) (oracle compiles: {probe}) (receiver candidate) |\n", report)
+        self.assertIn("| .width | members | 1 | yes | yes | Metric.width (oracle receiver result: Container.init(content:).&lt;closure0:0&gt;.size) |\n", report)
+        self.assertIn("| .rawValue | members | 2 | yes | yes | Level.rawValue (oracle receiver result: Value.windows.&lt;element&gt;.level) |\n", report)
+        self.assertIn("| .frame | members | 1 | yes | yes | Window.frame (oracle receiver result: Value.windows.sorted(by:).&lt;element&gt;) |\n", report)
+
     def test_first_app_report_reads_production_and_dependency_sources(self):
         self.docs(symbol("Value", "struct"), symbol("Value.init()", "init"),
                   symbol("Value.missing", "property", compileProbe=None),

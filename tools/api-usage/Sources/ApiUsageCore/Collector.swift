@@ -503,16 +503,17 @@ private final class Collector: SyntaxVisitor {
             }
             if let closure = scope.as(ClosureExprSyntax.self) {
                 guard let clause = closure.signature?.parameterClause else {
-                    if name == "$0" { return collectionPredicateRoot(closure) }
+                    if name == "$0" || name == "$1" {
+                        return closureParameterRoot(closure, index: name == "$0" ? 0 : 1)
+                    }
                     ancestor = scope.parent
                     continue
                 }
                 switch clause {
                 case .simpleInput(let params):
-                    if let first = params.first, first.name.text == name {
-                        return collectionPredicateRoot(closure)
+                    if let parameter = params.firstIndex(where: { $0.name.text == name }) {
+                        return closureParameterRoot(closure, index: params.distance(from: params.startIndex, to: parameter))
                     }
-                    if params.contains(where: { $0.name.text == name }) { return nil }
                 case .parameterClause(let params):
                     if let parameter = params.parameters.first(where: { ($0.secondName ?? $0.firstName).text == name }) {
                         return parameter.type.flatMap(annotationRoot)
@@ -575,14 +576,26 @@ private final class Collector: SyntaxVisitor {
         return nil
     }
 
-    /// A first(where:) predicate receives the collection's element. The report
-    /// resolves this path only when the preceding receiver is a known collection.
-    private func collectionPredicateRoot(_ closure: ClosureExprSyntax) -> String? {
-        guard let argument = closure.parent?.as(LabeledExprSyntax.self), argument.label?.text == "where",
-              let call = argument.parent?.parent?.as(FunctionCallExprSyntax.self),
-              let member = call.calledExpression.as(MemberAccessExprSyntax.self), member.declName.baseName.text == "first",
-              let base = member.base, let owner = deepReceiverRoot(base) else { return nil }
-        return owner + ".first."
+    /// Keep a closure parameter's call context for a documented collection or
+    /// an explicitly typed compile witness. The report checks the receiver type.
+    private func closureParameterRoot(_ closure: ClosureExprSyntax, index: Int) -> String? {
+        let argument = closure.parent?.as(LabeledExprSyntax.self)
+        guard let call = argument?.parent?.parent?.as(FunctionCallExprSyntax.self)
+                ?? closure.parent?.as(FunctionCallExprSyntax.self) else { return nil }
+        if let member = call.calledExpression.as(MemberAccessExprSyntax.self), let base = member.base,
+           let owner = deepReceiverRoot(base) {
+            let name = member.declName.baseName.text
+            if name == "first" && index == 0 { return owner + ".first." }
+            if name == "forEach" && index == 0 || name == "sorted" && index < 2 {
+                return owner + ".<element>."
+            }
+        }
+        if let type = typePath(call.calledExpression), let argument,
+           let position = call.arguments.firstIndex(where: { $0.id == argument.id }) {
+            let offset = call.arguments.distance(from: call.arguments.startIndex, to: position)
+            return type + ".init" + labels(call) + ".<closure" + String(offset) + ":" + String(index) + ">."
+        }
+        return nil
     }
 
     private func callbackArgumentRoot(_ argument: LabeledExprSyntax) -> String? {
@@ -633,10 +646,10 @@ private final class Collector: SyntaxVisitor {
                 if let attribute = argument.parent?.parent?.as(AttributeSyntax.self),
                    let type = typePath(attribute.attributeName) { return "&" + type }
                 if let arguments = argument.parent?.as(LabeledExprListSyntax.self), arguments.count == 1,
-                   let call = arguments.parent?.as(FunctionCallExprSyntax.self),
-                   let member = call.calledExpression.as(MemberAccessExprSyntax.self),
-                   let name = identifier(member.declName.baseName) {
-                    return "^" + name + labels(call)
+                   let call = arguments.parent?.as(FunctionCallExprSyntax.self) {
+                    if let type = typePath(call.calledExpression) { return "^" + type + ".init" + labels(call) }
+                    if let member = call.calledExpression.as(MemberAccessExprSyntax.self),
+                       let name = identifier(member.declName.baseName) { return "^" + name + labels(call) }
                 }
                 return nil
             }
@@ -879,9 +892,16 @@ private final class Collector: SyntaxVisitor {
             return .visitChildren
         }
         if let name = identifier(node.baseName), isCapitalized(name) {
-            record(type: name)
+            var writtenType = name
+            if extendedReferences, let call = call(of: node),
+               let binding = call.parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
+               let annotation = binding.typeAnnotation.flatMap({ typePath($0.type) }),
+               let owner = extensionType(at: node), annotation == owner + "." + name {
+                writtenType = annotation
+            }
+            record(type: writtenType)
             if let call = call(of: node) {
-                record(member: name + ".init" + labels(call))
+                record(member: writtenType + ".init" + labels(call))
             }
         } else if extendedReferences, let name = identifier(node.baseName) {
             if let call = call(of: node) {

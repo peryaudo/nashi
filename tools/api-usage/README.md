@@ -248,7 +248,13 @@ of a subsequent call. The source tally retains a written typealias target in
 and direct member roots resolve through that target unless the app declares the
 member on the alias. The resolver retains written Array and Set element types in
 angle brackets and follows documented collection property types to the element
-for `first`, `first(where:)`, and the latter's predicate argument. An attribute argument
+for `first`, `first(where:)`, and the latter's predicate argument. The collector
+also retains the element path for `sorted(by:)` and `forEach` closure parameters.
+A constructor closure argument records the call path followed by
+`.<closureN:M>`, where N is the zero-based written argument position and M is the
+zero-based closure parameter position. A nested constructor with a written
+matching type annotation in its outer type's extension retains the qualified type.
+An attribute argument
 origin carries `&` followed by the attribute name. A directly returned implicit
 member uses the declared function result, including `Self` in an extension.
 Multiple candidate modules
@@ -279,7 +285,11 @@ source also uses that reference; its passing verdict supplies declaration eviden
 of the mapped compile probe's verdict. An optional `related` array of `{reference, symbol}` objects records additional
 contextual references explicitly compiled by the same probe. The references within
 an entry are distinct, and a primary `targetProbe` is not copied to related
-references. Entries are unique by probe ID, and every public `FirstAppInventory`
+references. An optional `resultType` on a primary or related entry records the
+explicit type established by that probe's typed public reference. This can supply
+a property or factory result or the written constructor closure parameter path.
+The report follows a result only when all entries for that path agree.
+Entries are unique by probe ID, and every public `FirstAppInventory`
 probe whose name starts with `compile_ownership_` needs a mapping. The report validates the current
 public oracle golden and requires a single boolean `compiles = true` record. Missing,
 stale or invalid goldens fail report generation. Type and macro entries supply ownership

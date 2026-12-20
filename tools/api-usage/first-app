@@ -193,7 +193,7 @@ def load_compile_probes(root):
     targets = target_probe_areas(root)
     for entry in document["entries"]:
         required = {"probe", "reference", "symbol"}
-        if (type(entry) is not dict or not required <= set(entry) or set(entry) - required - {"targetProbe", "related"}
+        if (type(entry) is not dict or not required <= set(entry) or set(entry) - required - {"targetProbe", "related", "resultType"}
                 or any(type(value) is not str or not value or not coverage.writable(value)
                        for key, value in entry.items() if key != "related")
                 or not judge.PROBE_ID.fullmatch(entry["probe"])):
@@ -226,7 +226,8 @@ def load_compile_probes(root):
                 raise coverage.Unusable(f"{probe}: invalid related compile references")
             references = {entry["reference"]}
             for item in related:
-                if (type(item) is not dict or set(item) != {"reference", "symbol"}
+                if (type(item) is not dict or not {"reference", "symbol"} <= set(item)
+                        or set(item) - {"reference", "symbol", "resultType"}
                         or any(type(value) is not str or not value or not coverage.writable(value) for value in item.values())
                         or item["reference"] in references):
                     raise coverage.Unusable(f"{probe}: invalid or duplicate related compile reference")
@@ -304,7 +305,7 @@ def receiver_parts(spelling):
     return parts + [spelling[start:]]
 
 
-def resolved_property_chain(receiver, indices, property_types, known_types, collection_results, unwrap_final=False):
+def resolved_property_chain(receiver, indices, property_types, known_types, collection_results, oracle_results, unwrap_final=False):
     """Follow every recorded intermediate member, or leave the origin unresolved."""
     parts = receiver_parts(receiver)
     explicit = parts[0] if parts[0] in indices else None
@@ -313,18 +314,29 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
     # A root can itself be a nested type. Prefer its longest known spelling.
     roots = [i for i in range(1, len(parts)) if ".".join(parts[:i]) in known_types
              or collection_element(".".join(parts[:i]))
-             or any(key.startswith(".".join(parts[:i]) + ".") for key in property_types)]
+             or ".".join(parts[:i]) in oracle_results
+             or any(key.startswith(".".join(parts[:i]) + ".") for key in property_types)
+             or any(key.startswith(".".join(parts[:i]) + ".") for key in oracle_results)]
     if not roots:
         return None
     split = max(roots)
     current = ".".join(parts[:split])
+    used_oracle_result = current in oracle_results
+    if used_oracle_result:
+        results = oracle_results[current]
+        if len(results) != 1:
+            return None
+        current = next(iter(results))
     module = explicit
     used_app_property = False
     for position, member in enumerate(parts[split:], start=split):
         unwrap = unwrap_final and position == len(parts) - 1
         element = collection_element(current)
-        if element and member in {"first", "first(where:)"}:
+        if element and member in {"first", "first(where:)", "<element>"}:
             current, module = element, None
+            continue
+        if element and member in {"sorted()", "sorted(by:)"}:
+            current, module = f"Array<{element}>", None
             continue
         path = current.removesuffix("<>") + "." + member
         qualified_path = module + "." + path if module else path
@@ -344,6 +356,13 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
         alias = property_types.get(current.removesuffix("<>") + ".<alias>", set())
         if len(alias) == 1:
             path = next(iter(alias)).removesuffix("<>") + "." + member
+        if path in oracle_results or qualified_path in oracle_results:
+            values = oracle_results.get(path, set()) | oracle_results.get(qualified_path, set())
+            if len(values) != 1:
+                return None
+            current, module = next(iter(values)), None
+            used_oracle_result = True
+            continue
         results = set()
         for owner_module, (_, entries, functions, methods) in indices.items():
             if module and module != owner_module:
@@ -378,7 +397,8 @@ def resolved_property_chain(receiver, indices, property_types, known_types, coll
         current = result
         # A different result type can belong to another module.
         module = owner_module if result in indices[owner_module][0] else None
-    return current if module is None else module + "." + current, used_app_property
+    basis = "oracle receiver result" if used_oracle_result else "resolved app property chain" if used_app_property else "documented receiver result"
+    return current if module is None else module + "." + current, basis
 
 
 def documented_argument_type(call, scope, suffixes, known_types, own):
@@ -389,8 +409,8 @@ def documented_argument_type(call, scope, suffixes, known_types, own):
         return None
     results = set()
     for module in scope:
-        for documented, entry in suffixes[module].get(stem, ()):
-            if documented != labels:
+        for documented, entry in suffixes[module].get(stem.rpartition(".")[2], ()):
+            if documented != labels or "." in stem and usage["call_parts"](entry["name"])[0] != stem:
                 continue
             # This is the documented declaration text, not Swift source. Only
             # recognize a simple single parameter whose type is inventoried.
@@ -459,6 +479,11 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                           for result, spellings in ((f"Array<{element}>", (f"[{element}]", f"[{element}]?", f"Array<{element}>", f"Array<{element}>?")),
                                                     (f"Set<{element}>", (f"Set<{element}>", f"Set<{element}>?")))
                           for spelling in spellings}
+    oracle_results = defaultdict(set)
+    for (_, reference), entries in oracle_probes.items():
+        for entry in entries:
+            if "resultType" in entry:
+                oracle_results[reference].add(entry["resultType"])
     rows = defaultdict(list)
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
@@ -512,10 +537,10 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         receiver = receiver.replace("<>", "")
         documented_result = None
         if deep and not generated_owner:
-            resolved = resolved_property_chain(receiver, indices, property_types, known_types, collection_results, unwrap_final=expected_type)
+            resolved = resolved_property_chain(receiver, indices, property_types, known_types, collection_results, oracle_results, unwrap_final=expected_type)
             if resolved:
-                result, used_app_property = resolved
-                documented_result = receiver, used_app_property
+                result, basis = resolved
+                documented_result = receiver, basis
                 receiver, deep = result, False
                 generic_receiver = "<>" in receiver or collection_element(receiver) is not None
                 receiver = receiver.replace("<>", "")
@@ -537,7 +562,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                     original_receiver = receiver
                     receiver = next(iter(protocols))
                     if documented_result is None:
-                        documented_result = original_receiver, False
+                        documented_result = original_receiver, "documented receiver result"
                     generic_receiver = False
         own_stems = [stem] if "." in stem else [stem, "." + stem]
         if separator:
@@ -611,7 +636,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         constructor_candidates = {module for module in receiver_modules
                                   if (module == explicit_module or (module, receiver.removeprefix(module + ".").partition(".")[0]) in oracle_probes)
                                   and receiver.removeprefix(module + ".").partition(".")[0] not in indices[module][0]}
-        if (deep and "(" in receiver and not witnesses or
+        if (deep and ("(" in receiver or "<element>" in receiver or "<closure" in receiver) and not witnesses or
                 (deep or constructor) and not (receiver_modules & supported_modules or constructor and constructor_candidates)):
             separator = ""
             explicit_module = None
@@ -734,8 +759,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             elif attribute_context and separator:
                 detail += f" (attribute argument origin: {receiver})"
             elif documented_result:
-                origin, app_property = documented_result
-                description = "resolved app property chain" if app_property else "documented receiver result"
+                origin, description = documented_result
                 detail += f" ({description}: {origin})"
             elif separator:
                 description = "constructor origin" if constructor else "long receiver chain root" if deep else "written receiver root"
