@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftData/Store/unique_replace",
+  "records": [
+    {
+      "key": "before.labels",
+      "kind": "value",
+      "value": ["new", "old"]
+    },
+    {
+      "key": "before.identityA",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "before.identityB",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "before.identifier",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "before.detached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "before.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "before.ownValues",
+      "kind": "value",
+      "value": ["old", "new"]
+    },
+    {
+      "key": "after.labels",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "after.identityA",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after.identityB",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "after.identifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after.detached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "after.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "after.ownValues",
+      "kind": "value",
+      "value": ["new", "new"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "393464e079425685bafaa7e2c321409b925ac0a4a9062ee4f98cc470a4d953ab"
+}

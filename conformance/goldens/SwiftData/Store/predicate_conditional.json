@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/predicate_conditional",
+  "records": [
+    {
+      "key": "saved.evaluated",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "saved.store",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "pending.evaluated",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "pending.store",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "159e00bb60a44d33d54e38f61916ff79d4b4c5022c58cd3646b9ac865c546f0c"
+}

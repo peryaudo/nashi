@@ -1,1 +1,2 @@
 Foundation/UserDefaults/persistent_replacement_variant oracle: 3 runs did not agree
+SwiftData/Store/winter_market_stall oracle: 3 runs did not agree

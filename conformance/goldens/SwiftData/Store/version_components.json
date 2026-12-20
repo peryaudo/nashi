@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/version_components",
+  "records": [
+    {
+      "key": "descriptions",
+      "kind": "value",
+      "value": ["1.0.0", "0.0.0", "1.2.3", "10.20.30"]
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [
+        [1, 0, 0],
+        [0, 0, 0],
+        [1, 2, 3],
+        [10, 20, 30]
+      ]
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "628882baae16d50333d9e13b636f65a341608808af1b671f9638288f52c3494c"
+}

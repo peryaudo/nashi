@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/transaction_throw",
+  "records": [
+    {
+      "key": "sameError",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changes",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": ["before", "inside"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0d44eeb1e928501e92f37e801d50e711a5a51f28e5d6421a8afad9a30e2e79d"
+}

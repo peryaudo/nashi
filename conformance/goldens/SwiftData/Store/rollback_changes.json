@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/rollback_changes",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": [false, true, true, true]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5148c79cc294e358f93743c4807180f81b151e369b9166f21ccf0dea250fa5fd"
+}

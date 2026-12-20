@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/fetch_pending",
+  "records": [
+    {
+      "key": "true.labels",
+      "kind": "value",
+      "value": ["A", "D"]
+    },
+    {
+      "key": "true.numbers",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "false.labels",
+      "kind": "value",
+      "value": ["B", "C"]
+    },
+    {
+      "key": "false.numbers",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47696497e48dd7e70c10bf4609853708d889d494fbf5e8c1a67a7359b6668e24"
+}

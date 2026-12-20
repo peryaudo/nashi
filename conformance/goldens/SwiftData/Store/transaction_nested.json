@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/transaction_nested",
+  "records": [
+    {
+      "key": "innerSaved",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "outerSaved",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rows",
+      "kind": "value",
+      "value": ["outer", "inner"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14949585a36afc1b5338bb0b90f635b04b930b3a10da0434bfd8d7bad4d0e592"
+}

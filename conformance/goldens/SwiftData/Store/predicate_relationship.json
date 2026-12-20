@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/predicate_relationship",
+  "records": [
+    {
+      "key": "0.evaluated",
+      "kind": "value",
+      "value": ["empty"]
+    },
+    {
+      "key": "0.store",
+      "kind": "value",
+      "value": ["empty"]
+    },
+    {
+      "key": "1.evaluated",
+      "kind": "value",
+      "value": ["full"]
+    },
+    {
+      "key": "1.store",
+      "kind": "value",
+      "value": ["full"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04066cec984cd0c6503883f12bd23f2cdf83ee7fdd74139de6421a80f06043df"
+}

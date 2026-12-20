@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/context_visibility",
+  "records": [
+    {
+      "key": "held",
+      "kind": "value",
+      "value": "original"
+    },
+    {
+      "key": "fetched",
+      "kind": "value",
+      "value": "updated"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "final",
+      "kind": "value",
+      "value": ["other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9a2495005db4c38c5f830d866d08c0764ae3b51cdd24a2d5e369833bbc111b2"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/actor_context",
+  "records": [
+    {
+      "key": "container",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "executor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actorState",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "actorError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mainValues",
+      "kind": "value",
+      "value": ["actor"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "258133600e9fc3f3cc7b9f84d7a610d5c598d2fff37dd12cf64b7dc82a305b80"
+}

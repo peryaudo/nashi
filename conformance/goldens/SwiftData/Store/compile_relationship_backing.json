@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/compile_relationship_backing",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4993b013abbba58f0379531f98e1b34054d8bd60662570c251ef733da069674"
+}

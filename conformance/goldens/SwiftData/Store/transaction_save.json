@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/transaction_save",
+  "records": [
+    {
+      "key": "changes",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["before", "inside"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7351e68e0a376d57e42c874b031163f24fefccfa084b41c420bded8d1f5d564"
+}

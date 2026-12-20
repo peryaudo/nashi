@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/sort_strings",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": ["2", "10", "a", "B", "é"]
+    },
+    {
+      "key": "lexical",
+      "kind": "value",
+      "value": ["10", "2", "B", "a", "é"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a650c644428f8f5217fbef7344bc5df3d266b19cce1a8b4c7eea709c813e0a31"
+}

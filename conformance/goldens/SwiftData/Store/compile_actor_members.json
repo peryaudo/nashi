@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/compile_actor_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5040a04373aa5915c11d821f351ed3b6c0979c4485542fa4f2fdc29bb8bffb27"
+}

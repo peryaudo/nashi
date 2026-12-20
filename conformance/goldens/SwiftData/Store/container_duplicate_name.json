@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/container_duplicate_name",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a38a41eba9056e42016be5a6c61a7200999aadeca71c703ec186f2073f610ee"
+}

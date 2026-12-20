@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/model_identity",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec05dbe5faef68cc041d156ebcb90498da6b69ac18602e0fc4cd06e4f3e13751"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/unique_cross_context",
+  "records": [
+    {
+      "key": "held",
+      "kind": "value",
+      "value": "old"
+    },
+    {
+      "key": "fetched",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["new"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be5e514232f09154186766b7fc55523541dfade8027f7fe858bd937d6209d0a7"
+}

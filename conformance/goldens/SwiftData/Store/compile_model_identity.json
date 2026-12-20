@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/compile_model_identity",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72915d7a3b1f84db35a2e93602904863b6c6fe3355d2a8698f1f78c39a518904"
+}

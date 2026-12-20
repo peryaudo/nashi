@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/copper_violin_rehearsal",
+  "records": [
+    {
+      "key": "true.labels",
+      "kind": "value",
+      "value": ["alpha", "delta"]
+    },
+    {
+      "key": "true.numbers",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "false.labels",
+      "kind": "value",
+      "value": ["beta", "gamma"]
+    },
+    {
+      "key": "false.numbers",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c428db3c4f15d62c0d0da0c83b3c81de2c20f60f2fc34d5fb1008cfcb5b1fb1"
+}

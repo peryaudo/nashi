@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/schema_entities",
+  "records": [
+    {
+      "key": "both",
+      "kind": "value",
+      "value": ["Shelf", "Volume"]
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": ["Shelf", "Volume"]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["Shelf", "Volume"]
+    },
+    {
+      "key": "versions",
+      "kind": "value",
+      "value": ["2.1.0", "1.0.0"]
+    },
+    {
+      "key": "entityName",
+      "kind": "value",
+      "value": "Volume"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2cc10e2fda585d4a1747208f1711954ec3b6237f7032447ddad6602aa1a1e14"
+}

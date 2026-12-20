@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/container_context",
+  "records": [
+    {
+      "key": "schemaIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configurations",
+      "kind": "value",
+      "value": ["container_context"]
+    },
+    {
+      "key": "mainIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "autosave",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "containerIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contextEquality",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "containerEquality",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8f19e7023dc8557ca50d362755326a33f0b68273539244117ac37f9adcd83ba"
+}

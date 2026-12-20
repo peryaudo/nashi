@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/container_configurations",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["first_partition", "second_partition"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a39aee3fffb17fcc31f71545ad5e953427291d7ae8d2917e7ae14ad44ce45e9"
+}

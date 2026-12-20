@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/compile_history",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91c0ecff9339c895c5c7d6fa29e3977344a6e85e2b2488deea74803504059a03"
+}

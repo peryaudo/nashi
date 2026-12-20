@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/fetch_sort",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": ["D", "E", "A", "B", "C"]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": ["C", "B", "A", "E", "D"]
+    },
+    {
+      "key": "primaryKeys",
+      "kind": "value",
+      "value": [1, 1, 2, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb7af8be52f2e766cf70d263e27d41360561ae8f2d5f20eef731a79350eeafc8"
+}

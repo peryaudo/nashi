@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/relationship_inferred",
+  "records": [
+    {
+      "key": "before.members",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "before.inverse",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inserted.members",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "inserted.inverse",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved.members",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "saved.inverse",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccb20862c4623c9b94960fb8663759eb7688ef37a59b77b935948b12ff9f55aa"
+}

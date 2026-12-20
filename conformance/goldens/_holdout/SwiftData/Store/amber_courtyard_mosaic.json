@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/amber_courtyard_mosaic",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["alpha", "beta"]
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": [false, true, true, true]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "alpha"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49d4d977c7ac141a9de17921575a80be2f919fb611c287848572c343db23cc33"
+}

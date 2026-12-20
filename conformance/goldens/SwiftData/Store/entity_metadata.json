@@ -1,0 +1,123 @@
+{
+  "probe": "SwiftData/Store/entity_metadata",
+  "records": [
+    {
+      "key": "Shelf.attributes",
+      "kind": "value",
+      "value": ["title"]
+    },
+    {
+      "key": "Shelf.relationships",
+      "kind": "value",
+      "value": ["volumes"]
+    },
+    {
+      "key": "Shelf.stored",
+      "kind": "value",
+      "value": ["title", "volumes"]
+    },
+    {
+      "key": "Shelf.unique",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "Shelf.title",
+      "kind": "value",
+      "value": [false, false, false, true, false]
+    },
+    {
+      "key": "Shelf.volumes",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "Shelf.volumes.destination",
+      "kind": "value",
+      "value": "Volume"
+    },
+    {
+      "key": "Shelf.volumes.inverse",
+      "kind": "value",
+      "value": "shelf"
+    },
+    {
+      "key": "Shelf.volumes.toOne",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Shelf.volumes.minimum",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "Shelf.volumes.maximum",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "Volume.attributes",
+      "kind": "value",
+      "value": ["code", "note"]
+    },
+    {
+      "key": "Volume.relationships",
+      "kind": "value",
+      "value": ["shelf"]
+    },
+    {
+      "key": "Volume.stored",
+      "kind": "value",
+      "value": ["code", "note", "shelf"]
+    },
+    {
+      "key": "Volume.unique",
+      "kind": "value",
+      "value": ["code"]
+    },
+    {
+      "key": "Volume.code",
+      "kind": "value",
+      "value": [false, true, false, true, false]
+    },
+    {
+      "key": "Volume.note",
+      "kind": "value",
+      "value": [true, false, false, true, false]
+    },
+    {
+      "key": "Volume.shelf",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "Volume.shelf.destination",
+      "kind": "value",
+      "value": "Shelf"
+    },
+    {
+      "key": "Volume.shelf.inverse",
+      "kind": "value",
+      "value": "volumes"
+    },
+    {
+      "key": "Volume.shelf.toOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "Volume.shelf.minimum",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Volume.shelf.maximum",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1a3c782d4902924e51f38c05699ca9731f228ea0a061ecaf6aa75b914dcbd16"
+}

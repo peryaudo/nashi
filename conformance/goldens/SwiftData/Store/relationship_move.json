@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/relationship_move",
+  "records": [
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duplicated",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "savedMembers",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84d9bf026d9ac7bfde48c58fb04a37ff927abe927e7e3e9e745cf09e7a1820bf"
+}

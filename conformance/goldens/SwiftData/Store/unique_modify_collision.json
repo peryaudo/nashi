@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/unique_modify_collision",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bcbe36ac3d0bbeea2dbb8e9eac6a65e0a2bdacad1a7854fde307a3d91a293b8"
+}

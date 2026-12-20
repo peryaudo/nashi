@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftData/Store/duplicate_ticket_receipt",
+  "records": [
+    {
+      "key": "before.labels",
+      "kind": "value",
+      "value": ["early", "late"]
+    },
+    {
+      "key": "before.identityA",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "before.identityB",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "before.identifier",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "before.detached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "before.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "before.ownValues",
+      "kind": "value",
+      "value": ["early", "late"]
+    },
+    {
+      "key": "after.labels",
+      "kind": "value",
+      "value": ["late"]
+    },
+    {
+      "key": "after.identityA",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after.identityB",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "after.identifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "after.detached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "after.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "after.ownValues",
+      "kind": "value",
+      "value": ["late", "late"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad835381a4e6d2feab57dca8c3868ceb71dea33dfa86f15b813fed2aa616adbc"
+}

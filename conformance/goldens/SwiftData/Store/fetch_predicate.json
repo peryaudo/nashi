@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/fetch_predicate",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": ["A", "B", "F"]
+    },
+    {
+      "key": "evaluated",
+      "kind": "value",
+      "value": ["A", "B", "F"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0ac94d5db5412de6fbdcc56b436e091f436db9ad5cc6696477b39188670ebfb"
+}

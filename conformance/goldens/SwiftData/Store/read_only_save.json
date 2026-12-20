@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/read_only_save",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "SwiftDataError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be031e215ea9d6d914d8ae3f77c5c6ce5d3fcf139be84a183655db75916b29ea"
+}

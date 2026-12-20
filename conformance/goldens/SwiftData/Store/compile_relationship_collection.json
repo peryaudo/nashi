@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/compile_relationship_collection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dd789e99ffaacda957f5cef232bd02c4efcb5e95f74cbc7c4c87ec95206608a"
+}

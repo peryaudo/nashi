@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftData/Store/library_volume_checkout",
+  "records": [
+    {
+      "key": "before.members",
+      "kind": "value",
+      "value": [12, 25]
+    },
+    {
+      "key": "before.inverse",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inserted.members",
+      "kind": "value",
+      "value": [12, 25]
+    },
+    {
+      "key": "inserted.inverse",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved.members",
+      "kind": "value",
+      "value": [12, 25]
+    },
+    {
+      "key": "saved.inverse",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f35f47df1be87085b3c02ec091a9c2ff1f43a993b3c201817aec5427f651ed3"
+}

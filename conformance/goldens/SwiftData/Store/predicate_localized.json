@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/predicate_localized",
+  "records": [
+    {
+      "key": "saved.evaluated",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "saved.store",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "pending.evaluated",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "pending.store",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e85eef2577dde79fce5aad76cda93ab095f0f251c12b21bb26ae480cfb79f4a6"
+}

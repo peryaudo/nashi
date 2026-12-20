@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/compile_configuration_container",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "731976c4b99554bead4f84b71ffc7aea68d00ea07994503c668bce50cd691532"
+}

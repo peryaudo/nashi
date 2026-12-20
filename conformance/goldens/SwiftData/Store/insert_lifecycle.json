@@ -1,0 +1,178 @@
+{
+  "probe": "SwiftData/Store/insert_lifecycle",
+  "records": [
+    {
+      "key": "initial.flags",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "initial.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "initial.counts",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "initial.id",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "inserted.flags",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "inserted.arrays",
+      "kind": "value",
+      "value": [1, 0, 0]
+    },
+    {
+      "key": "inserted.counts",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "inserted.id",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved.flags",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "saved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "saved.counts",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "saved.id",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "entity",
+      "kind": "value",
+      "value": "Row"
+    },
+    {
+      "key": "oldRegistration",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changed.flags",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "changed.arrays",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "changed.counts",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "changed.id",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "repeated.flags",
+      "kind": "value",
+      "value": [true, true, true, false]
+    },
+    {
+      "key": "repeated.arrays",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "repeated.counts",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "repeated.id",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "resaved.flags",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "resaved.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "resaved.counts",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "resaved.id",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "deleted.flags",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "deleted.arrays",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "deleted.counts",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "deleted.id",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "removed.flags",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "removed.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "removed.counts",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "removed.id",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4c0afe35527b6be1c7a1908c43457373fe6cf7a0cb1cce24c1aad361b00c4f2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/fetch_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "identifiers",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f656686cce2ea8366c44858eaebbaed87982373b9a7914e79236eed7eb2dffc5"
+}

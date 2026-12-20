@@ -1,0 +1,133 @@
+{
+  "probe": "SwiftData/Store/parcel_delivery_route",
+  "records": [
+    {
+      "key": "defaults",
+      "kind": "value",
+      "value": [null, 0]
+    },
+    {
+      "key": "1.0.labels",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "1.0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.2.labels",
+      "kind": "value",
+      "value": ["C"]
+    },
+    {
+      "key": "1.2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.4.labels",
+      "kind": "value",
+      "value": ["E"]
+    },
+    {
+      "key": "1.4.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.6.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "1.6.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "3.0.labels",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    },
+    {
+      "key": "3.0.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.2.labels",
+      "kind": "value",
+      "value": ["C", "D", "E"]
+    },
+    {
+      "key": "3.2.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.4.labels",
+      "kind": "value",
+      "value": ["E"]
+    },
+    {
+      "key": "3.4.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "3.6.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "3.6.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "6.0.labels",
+      "kind": "value",
+      "value": ["A", "B", "C", "D", "E"]
+    },
+    {
+      "key": "6.0.count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "6.2.labels",
+      "kind": "value",
+      "value": ["C", "D", "E"]
+    },
+    {
+      "key": "6.2.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "6.4.labels",
+      "kind": "value",
+      "value": ["E"]
+    },
+    {
+      "key": "6.4.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "6.6.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "6.6.count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c5390522cbd5f503eed71c5823c1880468e6251ee6e5b19e020a65d581d4504"
+}

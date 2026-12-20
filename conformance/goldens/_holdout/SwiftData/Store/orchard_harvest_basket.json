@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Store/orchard_harvest_basket",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": ["D", "E"]
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": ["D", "E"]
+    },
+    {
+      "key": "evaluated",
+      "kind": "value",
+      "value": ["D", "E"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4bf07643b2aaa7872603f52037d48d23be8bf19349bb9ff24542b0b8546e043"
+}

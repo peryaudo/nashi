@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftData/Store/configuration_values",
+  "records": [
+    {
+      "key": "name0",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "flags0",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "nullURL0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "component0",
+      "kind": "value",
+      "value": "null"
+    },
+    {
+      "key": "name1",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "flags1",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "nullURL1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "component1",
+      "kind": "value",
+      "value": "null"
+    },
+    {
+      "key": "name2",
+      "kind": "value",
+      "value": "stub"
+    },
+    {
+      "key": "flags2",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "nullURL2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "component2",
+      "kind": "value",
+      "value": "null"
+    },
+    {
+      "key": "name3",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "flags3",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "nullURL3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "component3",
+      "kind": "value",
+      "value": "null"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e17cee0e1dcbe5dd05a0a406e7088f8a4913fef5516575561019dedf9d3c760"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/relationship_nullify",
+  "records": [
+    {
+      "key": "parents",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f50bbb74803c4fbfa9ebafff7dc1d0ef00914615590f03bc680561a92c0534a6"
+}
