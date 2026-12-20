@@ -2750,14 +2750,254 @@
         "iOS": "8.0",
         "iPadOS": "8.0",
         "macCatalyst": "13.1",
-        "tvOS": null,
         "visionOS": "1.0"
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
-      "area": "UIKit/UIColor",
+      "area": "UIKit/UITraitCollection",
       "membersTranscribed": false,
       "compileProbe": "UIKit/UIColor/compile_type_UITraitCollection"
+    },
+    {
+      "name": "UITraitCollection.init(userInterfaceStyle:)",
+      "kind": "init",
+      "declaration": "init(userInterfaceStyle: UIUserInterfaceStyle)",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/init(userinterfacestyle:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UITraitCollection_init_userInterfaceStyle"
+    },
+    {
+      "name": "UITraitCollection.userInterfaceStyle",
+      "kind": "property",
+      "declaration": "var userInterfaceStyle: UIUserInterfaceStyle { get }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection/userinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UITraitCollection_userInterfaceStyle"
+    },
+    {
+      "name": "UIUserInterfaceStyle",
+      "kind": "enum",
+      "declaration": "enum UIUserInterfaceStyle",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_type_UIUserInterfaceStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIUserInterfaceStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceStyle : BitwiseCopyable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_conformances_UIUserInterfaceStyle"
+    },
+    {
+      "name": "UIUserInterfaceStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceStyle : Equatable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_conformances_UIUserInterfaceStyle"
+    },
+    {
+      "name": "UIUserInterfaceStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceStyle : Hashable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_conformances_UIUserInterfaceStyle"
+    },
+    {
+      "name": "UIUserInterfaceStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceStyle : RawRepresentable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_conformances_UIUserInterfaceStyle"
+    },
+    {
+      "name": "UIUserInterfaceStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceStyle : Sendable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_conformances_UIUserInterfaceStyle"
+    },
+    {
+      "name": "UIUserInterfaceStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIUserInterfaceStyle : SendableMetatype",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_conformances_UIUserInterfaceStyle"
+    },
+    {
+      "name": "UIUserInterfaceStyle.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle/unspecified",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_unspecified"
+    },
+    {
+      "name": "UIUserInterfaceStyle.light",
+      "kind": "case",
+      "declaration": "case light",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle/light",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_light"
+    },
+    {
+      "name": "UIUserInterfaceStyle.dark",
+      "kind": "case",
+      "declaration": "case dark",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle/dark",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_dark"
+    },
+    {
+      "name": "UIUserInterfaceStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle/init(rawvalue:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_init_rawValue"
+    },
+    {
+      "name": "UIUserInterfaceStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_rawValue"
+    },
+    {
+      "name": "UIUserInterfaceStyle.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ colorScheme: ColorScheme?)",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "tvOS": "14.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiuserinterfacestyle/init(_:)",
+      "area": "UIKit/UITraitCollection",
+      "compileProbe": "UIKit/TraitStyleInventory/compile_UIUserInterfaceStyle_init_colorScheme"
     },
     {
       "name": "UIColor.init()",

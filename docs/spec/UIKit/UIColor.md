@@ -50,8 +50,9 @@ The 83 entries of this area in `api-docs/UIKit.json`, declared in two files:
   because an extension cannot hold a designated initializer, and keeps its trap.
 - `Sources/UIKit/UIColor+Dynamic.swift`, whose members keep their trap until the area of dynamic and
   system colors: `resolvedColor(with:)`, the eighteen adaptable colors of [Std], and the twenty colors of [UI]
-  but the two of [Text]. `UITraitCollection` is there as a name without members
-  (`"membersTranscribed": false`), because two signatures need it.
+  but the two of [Text]. `UITraitCollection` is declared there as a name without
+  members, because two signatures need it; its entry is in the area `UIKit/UITraitCollection`
+  ([TraitStyleInventory.md](TraitStyleInventory.md)).
 
 How the entries were transcribed:
 
