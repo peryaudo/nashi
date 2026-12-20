@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIImageView/window_animation_array_states",
+  "records": [
+    {
+      "key": "state_0",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    },
+    {
+      "key": "state_1",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    },
+    {
+      "key": "state_2",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    },
+    {
+      "key": "state_3",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false]
+    },
+    {
+      "key": "state_4",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false]
+    },
+    {
+      "key": "state_5",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    },
+    {
+      "key": "state_6",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    },
+    {
+      "key": "state_7",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    },
+    {
+      "key": "state_8",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    },
+    {
+      "key": "state_9",
+      "kind": "value",
+      "value": [false, false, true, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22aff06f2aa7b344b34d76899b471962246cd8aa54c104637e03a985e3f3dccb"
+}

@@ -1,0 +1,308 @@
+{
+  "probe": "UIKit/UIImageView/animation_size_selection",
+  "records": [
+    {
+      "key": "0_false_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "0_false_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "0_false_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "0_true_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "0_true_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "0_true_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "1_false_idle",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "1_false_started",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "1_false_stopped",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "1_true_idle",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "1_true_started",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "1_true_stopped",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "2_false_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "2_false_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "2_false_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "2_true_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "2_true_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "2_true_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "3_false_idle",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "3_false_started",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "3_false_stopped",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "3_true_idle",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "3_true_started",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "3_true_stopped",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 0.0, 0.0]
+    },
+    {
+      "key": "4_false_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "4_false_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "4_false_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "4_true_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "4_true_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "4_true_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "5_false_idle",
+      "kind": "value",
+      "value": [64.0, 32.0, 64.0, 32.0, 0.0, 0.0]
+    },
+    {
+      "key": "5_false_started",
+      "kind": "value",
+      "value": [64.0, 32.0, 64.0, 32.0, 0.0, 0.0]
+    },
+    {
+      "key": "5_false_stopped",
+      "kind": "value",
+      "value": [64.0, 32.0, 64.0, 32.0, 0.0, 0.0]
+    },
+    {
+      "key": "5_true_idle",
+      "kind": "value",
+      "value": [64.0, 32.0, 64.0, 32.0, 0.0, 0.0]
+    },
+    {
+      "key": "5_true_started",
+      "kind": "value",
+      "value": [64.0, 32.0, 64.0, 32.0, 0.0, 0.0]
+    },
+    {
+      "key": "5_true_stopped",
+      "kind": "value",
+      "value": [64.0, 32.0, 64.0, 32.0, 0.0, 0.0]
+    },
+    {
+      "key": "6_false_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "6_false_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "6_false_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "6_true_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "6_true_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "6_true_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "7_false_idle",
+      "kind": "value",
+      "value": [-1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "7_false_started",
+      "kind": "value",
+      "value": [-1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "7_false_stopped",
+      "kind": "value",
+      "value": [-1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "7_true_idle",
+      "kind": "value",
+      "value": [-1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "7_true_started",
+      "kind": "value",
+      "value": [-1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "7_true_stopped",
+      "kind": "value",
+      "value": [-1.0, -1.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "8_false_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "8_false_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "8_false_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "8_true_idle",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "8_true_started",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "8_true_stopped",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "9_false_idle",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 32.0, 16.0]
+    },
+    {
+      "key": "9_false_started",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 32.0, 16.0]
+    },
+    {
+      "key": "9_false_stopped",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 32.0, 16.0]
+    },
+    {
+      "key": "9_true_idle",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 32.0, 16.0]
+    },
+    {
+      "key": "9_true_started",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 32.0, 16.0]
+    },
+    {
+      "key": "9_true_stopped",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 32.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04c807837f918607ad04c8043debf6be0a02656c5fc9dd675a7e720e2441f694"
+}

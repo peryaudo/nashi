@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/duration_negative_infinity",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "119cf7ecb47eb13b844b74a4e9eb3e3eec33928c06fc8a87bb1e29d99de9ee63"
+}

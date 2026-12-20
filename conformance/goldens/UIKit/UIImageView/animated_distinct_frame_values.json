@@ -1,0 +1,478 @@
+{
+  "probe": "UIKit/UIImageView/animated_distinct_frame_values",
+  "records": [
+    {
+      "key": "1.0_images",
+      "kind": "value",
+      "value": [
+        {
+          "a": true,
+          "aPixels": true,
+          "size": [32.0, 16.0],
+          "t": false,
+          "tPixels": false
+        },
+        {
+          "a": false,
+          "aPixels": false,
+          "size": [32.0, 16.0],
+          "t": true,
+          "tPixels": true
+        }
+      ]
+    },
+    {
+      "key": "1.0_imageDuration",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "1.0_0_detached_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_0_detached_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_0_detached_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_0_detached_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_0_detached_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_0_detached_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.0_0_detached_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "1.0_0_shown_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_0_shown_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_0_shown_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_0_shown_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_0_shown_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_0_shown_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.0_0_shown_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "1.0_0_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_0_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_0_turn_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_0_turn_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_0_turn_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_0_turn_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.0_0_turn_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "1.0_1_detached_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_1_detached_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_1_detached_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_1_detached_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_1_detached_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_1_detached_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.0_1_detached_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 96.0, 80.0]
+    },
+    {
+      "key": "1.0_1_shown_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_1_shown_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_1_shown_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_1_shown_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_1_shown_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_1_shown_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.0_1_shown_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 96.0, 80.0]
+    },
+    {
+      "key": "1.0_1_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.0_1_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0_1_turn_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_1_turn_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1.0_1_turn_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.0_1_turn_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.0_1_turn_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 96.0, 80.0]
+    },
+    {
+      "key": "0.0_images",
+      "kind": "value",
+      "value": [
+        {
+          "a": true,
+          "aPixels": true,
+          "size": [32.0, 16.0],
+          "t": false,
+          "tPixels": false
+        },
+        {
+          "a": false,
+          "aPixels": false,
+          "size": [32.0, 16.0],
+          "t": true,
+          "tPixels": true
+        }
+      ]
+    },
+    {
+      "key": "0.0_imageDuration",
+      "kind": "value",
+      "value": 0.066667
+    },
+    {
+      "key": "0.0_0_detached_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_0_detached_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_0_detached_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_0_detached_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_0_detached_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_0_detached_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.0_0_detached_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "0.0_0_shown_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_0_shown_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_0_shown_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_0_shown_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_0_shown_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_0_shown_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.0_0_shown_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "0.0_0_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_0_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_0_turn_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_0_turn_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_0_turn_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_0_turn_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.0_0_turn_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "0.0_1_detached_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_1_detached_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_1_detached_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_1_detached_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_1_detached_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_1_detached_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.0_1_detached_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 96.0, 80.0]
+    },
+    {
+      "key": "0.0_1_shown_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_1_shown_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_1_shown_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_1_shown_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_1_shown_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_1_shown_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.0_1_shown_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 96.0, 80.0]
+    },
+    {
+      "key": "0.0_1_turn_animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.0_1_turn_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0_1_turn_animationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_1_turn_highlightedAnimationImages",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0.0_1_turn_animationDuration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0_1_turn_repeatCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.0_1_turn_sizes",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 96.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4cad1f344776963915bc5ddbe27037fec23332abff032aac59d5a976fcd1381"
+}
