@@ -196,14 +196,16 @@ an entry that names another. They are not changed. The new ones, by family:
 
 - U1. Settled by the oracle: the pinned SDK reports both `ContentBuilder` and `EmptyContent` out of scope.
   The repaired probes use `ViewBuilder` and `EmptyView` respectively.
-- U2. The result of `ViewBuilder.buildBlock()` there: annotate `EmptyView`, which also holds if U1 says
-  that the alias exists.
-- U3. The result of `ViewBuilder.buildBlock(_:)` for two views: annotate `TupleView<(Text, Text)>`. A
-  diagnostic names the other type if it is not that.
-- U4. The type `buildEither` returns is underscored and has no page. The probe gives both branches to one
-  generic parameter and asks for `View`, without writing the type.
-- U5. Whether `PreviewTrait`, `Preview.ViewTraits` and the struct `Preview` can be named with `import SwiftUI`
-  alone, as `PreviewLayout` can (golden `compile_ownership_member_PreviewLayout_fixed`).
+- U2. Settled by `compile_ViewBuilder_buildBlock_empty`: the result can be assigned to
+  `EmptyView`.
+- U3. Settled by `compile_ViewBuilder_buildBlock_pack`: the result for two `Text`
+  arguments can be assigned to `TupleView<(Text, Text)>`.
+- U4. The two `compile_ViewBuilder_buildEither_*` goldens establish that the two branches
+  with `Text` arguments can be passed to the same generic `View` parameter. They do not establish
+  the underlying type declaration or its generic constraints.
+- U5. Settled by `compile_type_PreviewTrait`, `compile_type_Preview_ViewTraits`, and
+  `compile_type_Preview`: all three type names are available with `import SwiftUI` alone
+  (along with the probe recorder).
 - U6. For which arguments `ModifiedContent` is a `View`. Its page states `Content : DynamicViewContent` [MC],
   while `modifier(_:)` returns it for any view. The golden `compile_conformances_ModifiedContent`
   records that `ModifiedContent<Text, M>` compiles as a `View`, so the page's `DynamicViewContent`
@@ -213,8 +215,10 @@ an entry that names another. They are not changed. The new ones, by family:
   condition, which the inventory records as `Wrapped : View`.
 - U8. The type of `ContentSizeCategory.allCases`: [CI] gives the associated type only. The existing golden shows
   that the member exists, not its type.
-- U9. The result builder methods with a parameter pack in `SceneBuilder`, and whether a `ToolbarContentBuilder`
-  method returns the type its page gives, on the pinned SDK.
+- U9. `compile_SceneBuilder_buildBlock_pack` compiles two `WindowGroup<Text>` arguments
+  with a result constrained to `Scene`. `compile_ToolbarContentBuilder_buildBlock` compiles a
+  `ToolbarItem<Void, Text>` argument with a result constrained to `ToolbarContent`. Neither
+  golden establishes a concrete result type.
 - U10. Whether the pinned `Binding.init(get:set:)` has the isolation its page shows. The probe passes closures
   typed `@Sendable () -> Int` and `@Sendable (Int) -> Void`, which every spelling accepts.
 - U11. Whether the conformances the pages give without a version (an entry then has that of its type) are all
@@ -299,6 +303,19 @@ The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired p
   order, would settle it. `SwiftUI/EnvironmentTypes` needs both.
 - Underscored names the declarations mention and that have no page: see
   [the gaps file](../../known-gaps/SwiftUI/FirstAppInventory.md).
+- Generic initializer constraints omitted from their declarations: the inventory witnesses call
+  `List` without a selection, `ForEach` with an identifiable element or explicit ID,
+  `Group` with view content, `Section` without a footer, `Picker` with a title,
+  `Slider` without labels, and `ProgressView` without labels. Annotating the resulting
+  types, including `List<Never, Text>`, `Section<Text, Text, EmptyView>`,
+  `Picker<Text, Int, Text>`, `Slider<EmptyView, EmptyView>`, and
+  `ProgressView<EmptyView, EmptyView>`, would establish the same-type constraints.
+  Generic witnesses with non-View arguments to `ForEach.init` and `Group.init`
+  would establish their content constraints.
+- `ViewBuilder.buildBlock(_:)` and `buildIf(_:)` with a non-View argument, such as
+  `Int`, would establish whether their omitted constraints permit such content.
+- `PreviewTrait<Int>.fixedLayout(width:height:)` would establish whether the
+  fixed-layout member is limited to `Preview.ViewTraits`.
 - `#colorLiteral`, which the report lists as unresolved: an argument of `Color.init(_:)` there. Compiling
   `Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 1))` with `import SwiftUI` alone, and with UIKit too,
   would show what it needs.
@@ -326,3 +343,22 @@ the associated type's metatype to `Never.Type`. Both oracle goldens record
 `compiles: true`, establishing the two associated types as `Never`. The target
 integration test now checks both metatypes and passed. Each public witness
 still fails at `import SwiftUI` on the host runner, pending target routing.
+
+## Declaration implementation
+
+The target declarations use this inventory and the compile witnesses above. Their executable
+members trap through `nashiUnimplemented`. The type-checking witnesses for protocol conformances
+do not exercise the behavior of the protocol members.
+
+Some signatures require public declarations that the inventory does not yet contain. In
+particular, the collection, raw representable, option-set, identifiable and string-interpolation
+conformances require witnesses beyond the currently entered SwiftUI declarations. The
+target cannot supply those witnesses without entries under the public-symbol rule. The
+underscored types listed in the gaps file also need their public declaration shapes before
+the signatures referencing them can be provided. `ViewModifier.Content` needs its
+underlying type. These gaps are recorded with the inventory probes in the known-gaps file.
+
+Other signature dependencies are currently absent from target modules: UIKit's `UIImage`,
+CoreGraphics' `CGLineCap` and `CGLineJoin`, and SwiftData's `ModelContainer`. The external
+`Entry` macro declaration also needs host plugin support for its expansion. The two
+`Preview` forms have the headless plugin support described above.

@@ -1,11 +1,68 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftUI/FirstAppInventory
 
-The public compile witnesses have successful oracle goldens. This area is currently judged
-on the Linux host, where the filtered build reports `no such module 'SwiftUI'`. All 395 probes wait for
-harness/first-app-modules and SwiftUI/FirstAppDeclarations. The first 180 are the ownership witnesses.
-They remain public, with their original goldens, and are not skipped. The report records
-their Linux compile status independently of oracle ownership evidence.
+The public compile witnesses have oracle goldens. The Nashi target builds with the
+first-app SwiftUI declarations. The area's `make conform FILTER=SwiftUI/FirstAppInventory`
+run of the original 393 probes compiled in the Linux host stage and reported
+`no such module 'SwiftUI'` for every probe, 0/393 PASS (393 FAIL). The two additional
+body metatype witnesses report the same import failure individually, bringing the
+area to 395 probes awaiting target routing. The first 180 are the ownership witnesses.
+All probe IDs remain listed below, with original goldens and sources retained and
+no skips. The report records Linux compile status independently of oracle ownership evidence.
+
+A direct type-check of all 393 public sources with the built target's compiler and ProbeKit
+flags returned exit 1, with errors in the following 26 probe files. This is a compiler
+diagnostic, independent of the conformance judge.
+
+### Missing target types and macro plugin
+
+- `compile_ownership_member_Image_init_uiImage` waits for UIKit's `UIImage`.
+- `compile_ownership_member_StrokeStyle_init_lineWidth` and
+  `compile_ownership_member_stroke` wait for CoreGraphics' `CGLineCap` and `CGLineJoin`,
+  which are named in the documented initializer signature.
+- `compile_ownership_member_modelContainer` waits for SwiftData's `ModelContainer`
+  and the module build dependency.
+- `compile_ownership_macro_Entry` waits for a host plugin implementing the declared macro.
+- `compile_ownership_macro_Preview` and `compile_ownership_member_Preview_fixedLayout`
+  were among the macro plugin diagnostics in that type-check. The headless Preview
+  plugin now supports both forms in target integration tests; the public witnesses
+  still await target routing.
+
+### Inventory coverage
+
+The public-symbol check rejects required witnesses that are absent from the inventory.
+The affected conformances and dependent signatures await the corresponding inventory
+entries.
+
+- `compile_conformances_Binding` needs the collection and identifiable witnesses
+  (including the index, element, iterator, subscript and ID types and members).
+  A build with explicit collection witnesses also hit a target Swift compiler
+  memory lifetime verifier abort in the `Collection.formIndex(after:)` witness.
+- `compile_conformances_Edge`, `compile_conformances_Edge_Set`, and
+  `compile_conformances_SafeAreaRegions` need the raw-value witnesses and the
+  `Edge` enumeration cases or `allCases` witness.
+- `compile_conformances_ToolbarItem` needs the identifiable ID witness.
+- `compile_conformances_LocalizedStringKey`,
+  `compile_conformances_LocalizedStringKey_StringInterpolation`,
+  `compile_LocalizedStringKey_StringInterpolation_appendInterpolation_string`,
+  `compile_LocalizedStringKey_StringInterpolation_appendInterpolation_value`,
+  `compile_LocalizedStringKey_StringInterpolation_appendLiteral`, and
+  `compile_LocalizedStringKey_init__stringInterpolation` need the
+  `StringInterpolation.init(literalCapacity:interpolationCount:)` entry and the
+  `_FormatSpecifiable` constraint declaration for the generic interpolation overload.
+- `compile_ViewBuilder_buildEither_first` and `compile_ViewBuilder_buildEither_second`
+  need the declaration shape of `_ConditionalContent`.
+- `compile_ViewModifier_body_never`, `compile_conformances_ModifiedContent`,
+  `compile_ownership_member_modifier`, `compile_requirements_EnvironmentalModifier`,
+  `compile_requirements_ViewModifier`, and `compile_type_ModifiedContent` need
+  the underlying type of `ViewModifier.Content` and the two body declarations.
+
+The generic witnesses `compile_constraints_Binding_Sequence`,
+`compile_constraints_Binding_Collection`,
+`compile_constraints_Binding_BidirectionalCollection`,
+`compile_constraints_Binding_RandomAccessCollection`, and
+`compile_constraints_ToolbarItem_Identifiable` also await the missing conditional
+conformances. Their target runtime verdict has not been obtained.
 
 Probe IDs below are relative to this area.
 
@@ -202,8 +259,8 @@ entry and nothing is specified of them.
 
 ## Probes named by the inventory
 
-The inventory has 198 further compile probes. They wait on Linux for SwiftUI/FirstAppDeclarations,
-like the ones above. Oracle request `001797744654796-f1a3c6fb` supplied goldens for 192 of them.
+The inventory has 198 further compile probes. The host-stage judge cannot import SwiftUI,
+like the ownership probes above. Oracle request `001797744654796-f1a3c6fb` supplied goldens for 192 of them.
 The subsequent oracle commit `2629f8b0e6` supplied goldens for the six repaired probes.
 
 - `compile_Alignment_center`
@@ -407,8 +464,8 @@ The subsequent oracle commit `2629f8b0e6` supplied goldens for the six repaired 
 
 ## Generic constraint witnesses
 
-The 15 further compile witnesses below have oracle goldens and wait on Linux for
-`harness/first-app-modules` and `SwiftUI/FirstAppDeclarations`, like the preceding probes.
+The 15 further compile witnesses below have oracle goldens and are affected by the host-stage
+import failure, like the preceding probes.
 Together with the 180 ownership and 198 inventory witnesses, they bring the area to 393 probes.
 
 - `compile_constraints_Binding_BidirectionalCollection`
