@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UISearchBar/compile_UISearchBar",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ea1b9d10f05f4cacadf801354a718a4437d85516f51668e6989005ac25c082"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UISearchBar/Style_raw_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "prominent",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minimal",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdb77a805ee5eedaf4f6b12aa5a4bf9c301761e6fa14dd5bc078d5f8ad6d45a2"
+}
