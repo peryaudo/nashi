@@ -133,7 +133,7 @@ private struct ValueRow: View {
     let value: Value
     var body: some View {
         journal.counts["value:" + String(value.id), default: 0] += 1
-        return (value.selected ? Color.blue : Color.red)
+        return (value.selected ? Color(UIColor.blue) : Color.red)
             .frame(width: 40, height: 30)
             .background { Marker(name: String(value.id)) }
             .onPreferenceChange(Frames.self) { values in

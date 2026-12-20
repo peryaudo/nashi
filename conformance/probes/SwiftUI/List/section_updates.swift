@@ -84,7 +84,7 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
     window.makeKeyAndVisible()
     func capture(_ phase: String) {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.08)
+        ProbeRunLoop.run(for: phase == "step1" || phase == "step2" ? 0.34 : 0.08)
         window.layoutIfNeeded()
         r.record(phase + "Counts", journal.counts)
         r.record(phase + "PreferenceOrder", journal.outer.map { $0.name })

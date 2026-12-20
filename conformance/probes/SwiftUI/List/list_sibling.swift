@@ -128,11 +128,11 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
 func probe_SwiftUI_List_list_sibling(_ r: Recorder) {
     let journal = Journal()
     observe(r, journal, VStack {
-        Color.blue.frame(height: 80)
+        Color(UIColor.blue).frame(height: 80)
         List {
         Row(journal: journal, name: "a", width: 40, height: 20)
         Row(journal: journal, name: "b", width: 40, height: 20)
     }
-        Color.blue
+        Color(UIColor.blue)
     })
 }
