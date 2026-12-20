@@ -5,6 +5,136 @@
 https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-19), except `Copyable` and
 `Escapable`. The memo is `docs/spec/UIKit/UIImageView.md`.
 
+## Linux baseline
+
+2026-12-19: `make conform FILTER=UIKit/UIImageView` exited 2 and reported
+`UIKit/UIImageView: public 0/120 PASS (120 FAIL)` and
+`conform: 0/120 PASS (120 FAIL); not everything passes`.
+The compiler diagnostic is `no such module 'UIKit'`. There were no TRAP or NO_GOLDEN results.
+The later area item owes all 120 public probes when UIKit and its image, view, layer and
+rendering prerequisites are available. Each probe below has result FAIL.
+
+- `alignment_samples`
+- `alpha_compositing_false`
+- `alpha_compositing_true`
+- `animated_image_in_window`
+- `animated_image_values`
+- `animation_change_array`
+- `animation_change_duration`
+- `animation_change_highlight`
+- `animation_change_image`
+- `animation_change_repeat`
+- `animation_duration_values`
+- `animation_model_pixels`
+- `animation_sizes`
+- `animation_start_stop`
+- `assigned_identity`
+- `cap_samples_center`
+- `cap_samples_scaleAspectFit`
+- `cap_samples_scaleToFill`
+- `cap_template`
+- `compile_UIImageView_addSymbolEffect_discrete`
+- `compile_UIImageView_addSymbolEffect_discrete_indefinite`
+- `compile_UIImageView_addSymbolEffect_indefinite`
+- `compile_UIImageView_adjustsImageSizeForAccessibilityContentSizeCategory`
+- `compile_UIImageView_animationDuration`
+- `compile_UIImageView_animationImages`
+- `compile_UIImageView_animationRepeatCount`
+- `compile_UIImageView_highlightedAnimationImages`
+- `compile_UIImageView_highlightedImage`
+- `compile_UIImageView_image`
+- `compile_UIImageView_imageDynamicRange`
+- `compile_UIImageView_init_image`
+- `compile_UIImageView_init_image_highlightedImage`
+- `compile_UIImageView_isAnimating`
+- `compile_UIImageView_isHighlighted`
+- `compile_UIImageView_isUserInteractionEnabled`
+- `compile_UIImageView_preferredImageDynamicRange`
+- `compile_UIImageView_preferredSymbolConfiguration`
+- `compile_UIImageView_removeAllSymbolEffects`
+- `compile_UIImageView_removeSymbolEffect_discrete`
+- `compile_UIImageView_removeSymbolEffect_discrete_indefinite`
+- `compile_UIImageView_removeSymbolEffect_indefinite`
+- `compile_UIImageView_setSymbolImage`
+- `compile_UIImageView_startAnimating`
+- `compile_UIImageView_stopAnimating`
+- `compile_UIImageView_tintColor`
+- `compile_conformances_UIImageView`
+- `compile_type_UIImageView`
+- `constraints_resize`
+- `content_modes_layer`
+- `contents_identity_changes`
+- `contents_scale`
+- `defaults`
+- `draw_override`
+- `duration_infinity`
+- `duration_nan`
+- `fitting_proposals`
+- `hierarchy_tint_highlight`
+- `highlight_fallback`
+- `highlight_order`
+- `highlight_switch`
+- `highlight_template`
+- `highlighted_animation`
+- `highlighted_sizes`
+- `initializer_images`
+- `intrinsic_sizes`
+- `layer_contents`
+- `manual_gravity`
+- `mode_samples_0`
+- `mode_samples_1`
+- `mode_samples_10`
+- `mode_samples_11`
+- `mode_samples_12`
+- `mode_samples_2`
+- `mode_samples_3`
+- `mode_samples_4`
+- `mode_samples_5`
+- `mode_samples_6`
+- `mode_samples_7`
+- `mode_samples_8`
+- `mode_samples_9`
+- `mode_sizes`
+- `opaque_state`
+- `orientation_down`
+- `orientation_downMirrored`
+- `orientation_left`
+- `orientation_leftMirrored`
+- `orientation_right`
+- `orientation_rightMirrored`
+- `orientation_up`
+- `orientation_upMirrored`
+- `overflow_clipping`
+- `repeat_values`
+- `resize_to_fit`
+- `scaled_mode_samples_1`
+- `scaled_mode_samples_12`
+- `scaled_mode_samples_2`
+- `scaled_mode_samples_4`
+- `scaled_mode_samples_9`
+- `shown_window_animation`
+- `shown_window_layer`
+- `shown_window_template`
+- `snapshot_child`
+- `snapshot_empty`
+- `snapshot_highlight`
+- `snapshot_ordinary`
+- `snapshot_rounded`
+- `snapshot_tinted`
+- `tint_inheritance`
+- `tint_samples_alwaysOriginal`
+- `tint_samples_alwaysTemplate`
+- `tint_samples_automatic`
+- `tinted_copy`
+- `user_interaction_values`
+- `values_animationImages`
+- `values_highlightedAnimationImages`
+- `window_highlight_layer`
+- `window_layer_replacement`
+- `window_modes_0_3`
+- `window_modes_4_8`
+- `window_modes_9_12`
+
 ## Entries without specified behavior
 
 Transcribed for the inventory. Their compile probes observe the declaration only.

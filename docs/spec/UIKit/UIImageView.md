@@ -5,8 +5,8 @@ Spec memo for the view that shows an image: its images and highlight, its sizes,
 for each content mode, the tint of template images and the animation properties as values (PROMPT.md
 §7.6 step 2, a baseline area: nothing under `Sources/`).
 
-State of this memo (2026-12-19): documented behavior and open questions. The oracle has not run for
-this area.
+State of this memo (2026-12-19): documented behavior and simulator observations from the committed
+public goldens. Linux baseline results are recorded in the known-gaps memo.
 
 ## Sources
 
@@ -121,14 +121,15 @@ Animation properties
 - D21. An image made by `animatedImage(with:duration:)` is said to have the same result as its images
   assigned to `animationImages`. [IV]
 
-## Working model
+## Observed content placement model
 
-A hypothesis to choose samples by, not a requirement. With an image of size (w, h) in points and bounds (W, H),
-y down, the image fills this rectangle:
+The public samples support the following placement model for ordinary images. With an image of
+size (w, h) in points and bounds (W, H), y down, the image fills this rectangle:
 
-| Mode | Size | Origin | Gravity of a plain view's layer |
+| Mode | Size | Origin | UIImageView layer gravity |
 |---|---|---|---|
-| `scaleToFill`, `redraw` | (W, H) | (0, 0) | `resize` |
+| `scaleToFill` | (W, H) | (0, 0) | `resize` |
+| `redraw` | according to previous gravity | according to previous gravity | unchanged |
 | `scaleAspectFit` | s(w, h), s = min(W/w, H/h) | centered | `resizeAspect` |
 | `scaleAspectFill` | s(w, h), s = max(W/w, H/h) | centered | `resizeAspectFill` |
 | `center` | (w, h) | centered | `center` |
@@ -137,8 +138,9 @@ y down, the image fills this rectangle:
 | `topLeft`, `topRight` | (w, h) | (0, 0), (W - w, 0) | `bottomLeft`, `bottomRight` |
 | `bottomLeft`, `bottomRight` | (w, h) | (0, H - h), (W - w, H - h) | `topLeft`, `topRight` |
 
-The last column is `layer_mapping_*` of `UIKit/DrawRect`, recorded for a plain `UIView`; whether the
-layer of an image view follows it is Q12.
+The gravity column is observed in `content_modes_layer` and `window_modes_0_3`,
+`window_modes_4_8`, `window_modes_9_12`. Redraw enables
+`needsDisplayOnBoundsChange` and preserves the preceding gravity (see Q12).
 
 For a 32×16 point image in 96×80: `scaleAspectFit` fills (0, 16, 96, 48), `scaleAspectFill` (-32, 0, 160, 80),
 `center` (32, 32, 32, 16).
@@ -177,7 +179,7 @@ For a 32×16 point image in 96×80: `scaleAspectFit` fills (0, 16, 96, 48), `sca
 - Inputs marked **alone** may end the process. Each goes in a probe of its own, and what is recorded is
   only whether the process ended.
 
-## Unspecified: confirm with a probe
+## Questions addressed by the oracle
 
 Creation and defaults
 - Q1. Of `init(frame:)`, `init()`, `init(image:)` with A, with B, with nil, and of
@@ -275,6 +277,172 @@ Structure
 - Q40. A subclass that overrides `draw(_:)` and counts its calls through display and layout: zero calls, as D14
   suggests? Is `draw(_:)` called once `setNeedsDisplay()` was?
 
+## Oracle answers
+
+All citations below name public goldens in `conformance/goldens/UIKit/UIImageView/`. The recorded
+samples are premultiplied RGBA values.
+
+Creation and defaults
+- Q1. `initializer_images`: the explicit frame (3,4,19,21) is preserved. The default and nil-image
+  initializers have zero bounds and frame. A and B both initialize to 32×16 points. The two-image
+  initializer uses the ordinary image's size when present, otherwise the highlighted image's size
+  (24×40 for nil,H). All start unhighlighted and with interaction disabled.
+- Q2. `defaults`: mode 0, opaque view and layer, no clipping, scale 1, nil background, clears true,
+  hugging priorities 250 and compression priorities 750 on both axes. Both arrays nil, duration and
+  repeat zero, animating false. Layer contents nil, gravity resize, rect and center (0,0,1,1),
+  scale 1, redraw and masks false, zero subviews and sublayers.
+- Q3. `initializer_images`, `assigned_identity`: both image properties preserve identity on
+  initialization, assignment and replacement, and read nil after clearing.
+  `user_interaction_values` also shows interaction remains enabled across highlighting and clearing
+  an image after explicitly enabling it.
+
+Sizes
+- Q4. `intrinsic_sizes`: nil and empty UIImage give (-1,-1); A and B give (32,16),
+  F gives (3.5,2.5), right orientation (16,32), and alignment insets give (28,8).
+  Clearing returns (-1,-1). Sizes are in points without rounding, subtracting alignment insets.
+- Q5. `fitting_proposals`: both bounds sizes and all four proposals give identical results for each
+  image; nil and empty UIImage give (0,0). A, B and the inset image all give (32,16),
+  F (3.5,2.5), right orientation (16,32). Fitting uses image size without subtracting alignment
+  insets, unlike Q4.
+- Q6. `resize_to_fit`: preserves frame origin (12,18), changes 60×70 to 32×16 for A, 24×40
+  for H, and zero for nil.
+- Q7. `highlighted_sizes`: all three sizes follow A for (A,H) and (A,nil), and H for (nil,H),
+  regardless of highlight flag. This qualifies D9: the displayed image need not determine the
+  fitting size.
+- Q8. `animation_sizes`: [A,H] with no still image and [A] with H both give intrinsic and fitting
+  sizes 32×16 before and during animation. Frame stays zero and 24×40 respectively.
+  `mode_sizes`: all thirteen modes and the symbol configuration applied to A give 32×16.
+- Q9. `resize_to_fit` shows image assignment leaves the frame unchanged.
+  `constraints_resize`: leading and top pinned in a detached container, A replaced by H,
+  frame remains (0,0,32,16) after layout.
+
+Layer and placement
+- Q10. `layer_contents`, `window_layer_replacement`: A, B, T and N appear immediately as their
+  own CGImage (32×16, 64×32, 32×16, 32×32 respectively), unchanged on display and run-loop turn.
+  Gravity resize, rect unit, scale 1 except B=2, opacity false, masks and redraw false, no
+  children. N has center (0.25,0.25,0.5,0.5); other images have unit center. Clearing gives nil
+  contents and opaque true, retaining N's center.
+- Q11. `contents_scale`: setting view scale 1 before A or B yields layer scale 1 or 2 respectively.
+  Setting view scale 2 afterwards yields 2 for both; clearing and reassigning restores image scale.
+  All readings are unchanged after display and turn. `shown_window_layer` gives scale 2 for B
+  in a window.
+- Q12. `content_modes_layer` and the three `window_modes_*` goldens cover the full table above.
+  Ordinary modes write their listed gravity and clear redraw. Mode 3 enables redraw and leaves
+  gravity at resize on a fresh view or resizeAspectFill following mode 2 in a window.
+  Contents remain the original CGImage; other layer fields remain as in Q10 for A.
+- Q13. `mode_samples_0` through `mode_samples_12`, and `scaled_mode_samples_1`, `_2`, `_4`,
+  `_9`, `_12`: all eight expected cell centers have their original colors and the outside
+  points are clear. This supports the table's placement for the sampled rectangles, including
+  redraw on a fresh view with resize gravity and B's point rather than pixel dimensions.
+- Q14. `overflow_clipping`: for center, topLeft and bottomRight in the smaller view, the four
+  tested image cells are visible without clipping; with clipping, only interior sampled cells
+  survive. Aspect fill gives identical samples in both clipping states for the tested aspect ratio.
+- Q15. `manual_gravity`: setting gravity topRight after center changes contentMode to raw 12
+  (bottomRight); replacing A with H preserves topRight.
+- Q16. `contents_identity_changes`: contents remain present and identical across the mode
+  change and bounds change.
+- Q17. `cap_samples_scaleToFill`, `cap_samples_center`, `cap_samples_scaleAspectFit`:
+  for both resizing modes the contents are the original 32×32 CGImage. Stretch (raw 1)
+  has center (0.265625,0.265625,0.46875,0.46875); tile (raw 0) has (0.25,0.25,0.5,0.5).
+  The sampled colors are identical between resizing modes: all nine for fill, only the center
+  for center, and the middle column for aspect fit.
+- Q18. `orientation_up`, `orientation_down`, `orientation_left`, `orientation_right` and their
+  four Mirrored variants: every layer contains the original 32×16 CGImage by identity. The
+  displayed corner colors reflect the orientation. With R=red, Y=yellow, C=cyan, O=orange,
+  top-left, top-right, bottom-left, bottom-right read respectively:
+  up RYCO, down OCYR, left YORC, right CROY, upMirrored YROC, downMirrored CORY,
+  leftMirrored RCYO, rightMirrored OYCR.
+- Q19. `alignment_samples`: center samples hit the ordinary top-left and bottom-right colors
+  with two clear outside points, and fill shows all eight colors and a clear outside point.
+  Alignment insets do not change these sampled placements.
+
+Highlight
+- Q20. `highlight_switch`, `window_highlight_layer`: contents switch immediately A,H,A by
+  CGImage identity and stay the same through display and turn; samples switch accordingly.
+- Q21. `highlight_fallback`, `hierarchy_tint_highlight`: ordinary A's colors remain unchanged
+  when highlighted without H, including hierarchy capture, contrary to D6's default-highlight
+  claim. H alone while unhighlighted draws clear samples.
+- Q22. `highlight_order`: flag first then assigning H leaves A's pixels; resetting the flag,
+  assigning H then highlighting draws H. The order matters.
+
+Tint
+- Q23. `tint_inheritance`: fresh (0,0.533333,1,1), inherited green, own red, resetting nil
+  yields inherited green. No nil reading, contrary to the nil default in D17.
+- Q24. `tint_samples_alwaysTemplate`, `tint_samples_automatic`, `tint_samples_alwaysOriginal`:
+  the template replaces RGB with tint and multiplies by image alpha and tint alpha (within
+  8-bit quantization); automatic and original retain T's premultiplied colors.
+- Q25. The tint sample layer rows and `shown_window_template` retain T's original CGImage
+  by identity across tint changes, including all three shown-window readings for red and blue.
+- Q26. `tint_samples_alwaysTemplate`: own (0.2,0.4,0.8,1), inherited red and translucent
+  own tint change samples with no image reassignment. `hierarchy_tint_highlight` confirms blue
+  template pixels with alpha 0,0.2,0.6,1 in the hierarchy renderer.
+- Q27. The same three tint sample goldens: dimmed template with the translucent tint gives
+  (0.164706,0.164706,0.164706,0.4) on originally opaque cells; original and automatic
+  samples remain unchanged.
+- Q28. `tinted_copy`: red tinted copy with original mode displays red, template under blue
+  displays blue, preserving source alpha.
+- Q29. `highlight_template`: highlighted T uses blue tint; `cap_template`: N template gives
+  magenta samples and retains original CGImage and center (0.25,0.25,0.5,0.5).
+
+Transparency
+- Q30. `alpha_compositing_false`, `alpha_compositing_true`: both opacity states give the
+  same samples. At alpha 1, transparent T cells show the white background; at alpha 0.5
+  even opaque view samples are multiplied by about 0.502, contrary to D16.
+- Q31. `opaque_state`: both view and layer start true, become false with A and T, and return
+  true on nil.
+
+Animation properties
+- Q32. `values_animationImages`, `values_highlightedAnimationImages`: [A,H,A] retains all
+  three identities, [] reads as count zero, nil reads as nil.
+- Q33. `animation_duration_values`, `repeat_values`: 2.5,0,-1 duration and 3,0,-1 repeat
+  read back unchanged; setting images does not change the duration. `duration_nan` and
+  `duration_infinity` record NaN and positive infinity successfully.
+- Q34. `animation_start_stop`: two, one and empty arrays all read false,true,true,false
+  across stop,start,start,stop. Nil array with still image stays false.
+  `highlighted_animation`: highlighted-only array starts only when highlighted.
+  `shown_window_animation`: starting also reports true in a shown window and after a turn.
+- Q35. `animation_change_array`, `animation_change_duration`, `animation_change_repeat`,
+  `animation_change_highlight`: each tested change stops animation.
+  `animation_change_image`: replacing image leaves it running. `shown_window_animation`:
+  removal from window does not stop it immediately or after a turn.
+- Q36. `animation_model_pixels`: assigning [H] retains A's layer contents by identity before
+  start, contrary to D4 and D7. While running the layer holds a 32×16 CGImage distinct from H's;
+  after stop it is A's own CGImage again. All three model renders show A's colors.
+- Q37. `animated_image_values`, `animated_image_in_window`: for duration 1 or 0, init or
+  assignment, image identity is preserved, array nil, duration 0, isAnimating false.
+  Intrinsic and fitting sizes 32×16, frame 32×16 on initialization and zero on assignment
+  to a zero-frame view. In the shown window the contents are 32×16 and match the frame CGImage
+  immediately and after a turn. These observations contradict D2 and D21 for these inputs.
+
+Structure
+- Q38. `snapshot_ordinary`, `snapshot_empty`, `snapshot_highlight`, `snapshot_tinted`,
+  `snapshot_rounded`, `snapshot_child`: image view class, frame (40,16,96,80), bounds
+  (0,0,96,80), nil background, alpha and layer opacity 1, position (88,56), identity transform,
+  visible, no implicit children. Tinted snapshot has red tint, rounded has radius 8,
+  child snapshot has exactly the added UIView at (4,6,12,14).
+- Q39. `shown_window_layer`: shown window at the turn retains zero subviews and sublayers,
+  and the same structural snapshot as ordinary.
+- Q40. `draw_override`: zero calls before and after explicit invalidation/display.
+
+## Not probed
+
+- Size selection among multiple animation frames is only observed with A first and H second.
+  Reverse their order and vary highlighted animation arrays to establish which frame supplies
+  intrinsic and fitting sizes, including empty arrays.
+- Q11's scale sequence covers setting 1 before assignment and 2 afterwards. Setting 2 before
+  a scale-1 image and changing a scale-2 image's view scale to 1 afterwards would distinguish
+  assignment from a redundant scale set in the other direction.
+- Q14 tests aspect fill with equal image and view aspect ratios. Use a 16×16 view with A,
+  sampling cells outside the view on each side with clipping on and off, to measure aspect
+  fill overflow when the ratios differ.
+- Q33 tests positive infinity and NaN as stored duration values, but no negative infinity.
+  Record its setter and getter independently.
+- Q34 tests the full array-state matrix detached, and a nonempty ordinary array in a window.
+  The other shown-window array cases are unmeasured.
+- Q37 uses identical animation frames. Distinct frames and the animated UIImage's own
+  images and duration would distinguish whether automatic playback is absent for genuinely
+  varying frames. Time-dependent playback is outside this item's value-only scope.
+
 ## Probe coverage
 
 The compile probes check the declarations named by the inventory, using typed closures for the
@@ -293,14 +461,8 @@ for image replacement, mode changes and highlights, both detached and shown. The
 restore window visibility. The hierarchy capture additionally observes tint and highlight without
 relying solely on the layer renderer.
 
-The protected coverage uses alternate inputs for initialization and image identity, natural and
-fitting sizes, resizing, highlight-dependent sizes, content scale and mode mapping, rendered
-aspect and unscaled placement, manual gravity, orientation, highlight switching and fallback,
-tint and alpha, animation array identity, duration, repeat and start/stop, and rounded clipping
-in a structural snapshot. Its detailed observations are under `conformance/holdout/`.
-
-Syntax parsing on Linux precedes the oracle. Compiler acceptance of the public APIs, the actual
-measurements, and the goldens remain to be established by the simulator.
+The public compile and behavior goldens are committed for the simulator, including the revised
+Q11 and Q37 observations. The Linux baseline remains outstanding as an implementation obligation.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment. Q37 additionally
