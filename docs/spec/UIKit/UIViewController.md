@@ -12,27 +12,122 @@ observations below refer to the public probes of this area.
 
 ## Recorded answers
 
-- C1/C2: `add_child_order` records the parent and child list already updated
-  at willMove. The views remain unloaded. `duplicate_child` and
-  `reparent_child` record willMove(nil), didMove(nil), then willMove(new parent).
-  `remove_without_will` records only didMove(nil) on removal.
-- P1/P2: `style_raw_domain` records raw values -2 through 7 in declaration
-  order and successful round trips at -3 and 8. `style_assignment` records
-  formSheet (2) as the initial value and the readback of automatic.
-- P3: `stored_controller_properties` records title and nib name nil,
-  nib bundle nonnil, both flags false, and successful flag and title
-  assignment. The identity of the default nib bundle is not recorded.
-- P4/P6/P9: `present_fullScreen`, `present_overFullScreen` and
-  `dismiss_fullScreen_a` record the return before appearance callbacks,
-  reference changes before completion, and disappearance of the underlying
-  controller only for fullScreen.
-- I1/I3/I4: `root_safe_area` records 62 top and 34 bottom after attachment.
-  `hidden_safe_area` retains those insets when hidden.
-  `unattached_safe_area` records zero even with additional insets.
-  `additional_negative` records signed addition without clamping.
-- E3: `edge_codable` records an unkeyed top, left, bottom, right array
-  and a round-trip equality. Short or empty arrays produce valueNotFound,
-  while an object produces typeMismatch.
+Each line cites the public golden that records it. A question of "Unspecified" below whose number stands here is answered;
+the question stays there as the description of its probe. In a log, "A > B" means A came directly or later before B.
+
+### Containment
+
+- C1, C7. Inside the child's `willMove(toParent:)` the parent is already set and the child is already in `children`. Neither view is
+  loaded by `addChild(_:)` (`add_child_order`).
+- C2. Adding a child again to the same parent gives `willMove(nil)`, `didMove(nil)`, `willMove(parent)`; the child has one entry, now
+  the last (`duplicate_child`).
+- C3. Adding a child of another parent gives `willMove(nil)`, `didMove(nil)`, `willMove(new)` (`reparent_child`).
+- C4. `removeFromParent()` alone gives only `didMove(nil)` (`remove_without_will`).
+- C5. The child's view stays in its superview after `removeFromParent()` (`remove_attached_view`).
+- C6. Removing the middle one of three leaves the other two in their order (`children_order`).
+- C8. A child can be added in the container's `viewDidLoad()` (`child_during_load`).
+- C9. When the container is released the child's `parent` is nil and the child hears nothing (`released_container`).
+- C11. Outside a window, both forms return: the child's view put into the view of a controller that is not its parent
+  (`wrong_view_parent`), and `addChild(_:)` after the view was put there (`wrong_controller_parent`). This is weaker than D7.
+- C12. The raw value of `hierarchyInconsistencyException` is `UIViewControllerHierarchyInconsistency` (`exception_name`).
+
+### Appearance
+
+- A1, A9. With a child, and with a grandchild: `viewWillAppear` from the outermost to the innermost; then for each level from the
+  outermost its `viewIsAppearing` and its layout callbacks; then `viewDidAppear` from the outermost to the innermost
+  (`child_during_load`, `three_levels`).
+- A2. Child added to a visible container: `viewWillAppear` comes inside `addSubview(_:)`; then, after `didMove(toParent:)`, the
+  container's layout callbacks, the child's `viewIsAppearing`, its layout callbacks and its `viewDidAppear`. `isMovingToParent` is
+  true in these three appearance callbacks (`child_after_appearance`).
+- A3. Without `didMove(toParent:)` the sequence still runs to `viewDidAppear` (`child_without_did_move`).
+- A4. `viewWillDisappear` comes inside `removeFromSuperview()` with `isMovingFromParent` true and the view still in the window. No
+  `viewDidDisappear` is in the log by the return of `removeFromParent()` (`child_removal`).
+- A5. The view of a controller with no parent gets all the callbacks, with both moving flags false (`uncontained_view`).
+- A6. A child whose view is not in the hierarchy hears nothing and its view is not loaded (`child_without_view`).
+- A7. Hiding and showing the window sends no callback (`hide_show_window`).
+- A8. Replacing a visible root: old `viewWillDisappear` > new from loading to its layout callbacks > old `viewDidDisappear` > new
+  `viewDidAppear`. Setting nil then gives `viewWillDisappear`, `viewDidDisappear` (`root_replacement`).
+- A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`). Its log starts
+  after the container's own appearance, so what the child hears then is not recorded.
+- A11. Outside a window, begin(true) loads the view and sends `viewWillAppear`; end sends `viewIsAppearing` and `viewDidAppear`.
+  begin(false) sends `viewWillDisappear`, end sends `viewDidDisappear` (`manual_transition`).
+- A12. begin(true) twice with two ends gives one appearance (`nested_transition_repeat`). begin(true), begin(false), end gives
+  `viewWillAppear`, `viewIsAppearing`, `viewWillDisappear`, `viewDidDisappear` (`nested_transition_reverse`). An end alone sends nothing
+  and loads nothing (`end_without_begin`).
+- A13. The default is true (`default_forwarding`).
+- A14. Resizing the window gives the container one pair of layout callbacks and the child none; its frame stays (`child_resize`).
+
+### Presentation styles and stored values
+
+- P1. In declaration order, `automatic` -2, `none` -1, `fullScreen` 0, `pageSheet` 1, `formSheet` 2, `currentContext` 3, `custom` 4,
+  `overFullScreen` 5, `overCurrentContext` 6, `popover` 7. Every one round-trips, and so do -3 and 8, which have no name
+  (`style_raw_domain`).
+- P2. A new controller reads `formSheet`. After `automatic` is assigned it reads `formSheet` again; each of the other nine reads back
+  as itself (`style_assignment`). So `automatic` is never read from the property.
+- P3. `title` and `nibName` are nil and `nibBundle` is not; both flags are false and take an assignment
+  (`stored_controller_properties`). Which bundle it is was not recorded.
+
+### Presentation and dismissal
+
+- P4. `fullScreen`, not animated: B is loaded before `present` returns. After the return: A `viewWillDisappear` > B `viewWillAppear` > B
+  safe area, `viewIsAppearing`, layout > B `viewDidAppear` > A `viewDidDisappear` > completion (`present_fullScreen`).
+- P5. Animated: the same order with the argument true, and more safe-area callbacks of B in between (`present_animated_fullScreen`,
+  `present_animated_overFullScreen`).
+- P6, P7. `overFullScreen`, `automatic`, `pageSheet` and `formSheet`: A hears nothing and its view stays in the window
+  (`present_overFullScreen`, `present_automatic`, `present_pageSheet`, `present_formSheet`). For the last three `isBeingPresented` is
+  already true while B loads; for the two full-screen styles it is still false there.
+- P8, P21. `isBeingPresented` is true from the return of `present` to `viewDidAppear` and false in the completion. `isBeingDismissed` is
+  true from the return of `dismiss` to B's `viewDidDisappear` and false in the completion. The references
+  are set when `present` returns and stay through the completion. In a dismissal they are still set when `dismiss` returns and in A's
+  `viewWillAppear` and `viewIsAppearing`, and nil from A's `viewDidAppear` on (`present_fullScreen`, `dismiss_fullScreen_a`).
+- P9, P10. `dismiss` on A and on B give the same log. `fullScreen`: B `viewWillDisappear` > A `viewWillAppear`, `viewIsAppearing`,
+  `viewDidAppear` > B `viewDidDisappear` > completion, with no layout callback of A. `overFullScreen`: only B's two callbacks and the
+  completion (`dismiss_fullScreen_a`, `dismiss_fullScreen_b`, `dismiss_overFullScreen_a`, `dismiss_overFullScreen_b`). All come after
+  the return. Animated, the order is the same (`dismiss_animated`).
+- P11, P12. Both styles give B the window's whole bounds, 402 by 874, under a second child of the window. `fullScreen` takes A's view out of
+  the window and the dismissal puts it back with its old frame; `overFullScreen` leaves it in (`hierarchy_fullScreen`,
+  `hierarchy_overFullScreen`).
+- P13. When the child K of A presents, B's `presentingViewController` is A, and `presentedViewController` of both A and K is B. Both A and K
+  disappear, A first (`present_from_child`).
+- P14. `dismiss` on A with the stack A, B, C: C and B `viewWillDisappear` > A `viewWillAppear`, `viewIsAppearing` > C `viewDidDisappear` > A
+  `viewDidAppear` > B `viewDidDisappear` > completion, and all references are cleared (`dismiss_stack_a`). On B only C goes
+  (`dismiss_stack_b`).
+- P15. A second controller presented on A is ignored: not loaded, not referenced, no completion (`present_second`). Presenting B again
+  while it is presented returns and sends nothing (`present_again_while_presented`).
+- P16. The completion runs, with no callback (`dismiss_unpresented`).
+- P17. From a controller in no window nothing is presented and the completion does not run. The presenter's view is loaded, B's is not
+  (`present_detached`).
+- P19. `dismiss` directly after `present`: the whole presentation with its completion, then the whole dismissal with its completion
+  (`present_then_dismiss_immediate`). The animated golden, `present_then_dismiss_animated`, ends in the middle of the dismissal.
+- P20. Dismissal with children M of B and K of A: B, M `viewWillDisappear` > A, K `viewWillAppear` > K, then A, `viewIsAppearing` > A, K
+  `viewDidAppear` > B, M `viewDidDisappear` (`presentation_children`).
+- P22. Presented again, B keeps its view and gets no second loading, safe-area or layout callback (`representation`).
+- S1. The sheet begins 62 points below the top: B's view is 402 by 812 (`sheet_structure`).
+
+### Safe area
+
+- I1. Root view and window: top 62, left 0, bottom 34, right 0 (`root_safe_area`). A `fullScreen` B has the same
+  (`presented_safe_area`).
+- I2. Window (0, 100, 300, 600): root top 62, window all 0 (`window_below_top`). Window (0, 0, 300, 500): top 62, bottom 0 for both
+  (`window_above_bottom`). Window (30, 140, 150, 200): all 0 for both, and no safe-area callback (`window_middle`).
+- I3. Hiding the window keeps the insets, and additional insets still count (`hidden_safe_area`). In no window they are zero, also with
+  additional insets (`unattached_safe_area`).
+- I4. Additional insets are added edge by edge, at once in the setter, and the sum can be negative (`additional_before_show`,
+  `additional_after_show`, `additional_negative`).
+- I5. First appearance: one `viewSafeAreaInsetsDidChange()`, between `viewWillAppear` and `viewIsAppearing`, followed by the root
+  view's `safeAreaInsetsDidChange()`. A setter that changes the value gives the same pair (`safe_area_callback_order`).
+- I6. A subview that fills the root has the root's insets. One wholly inside has 0. One from y 20 has top 42. One that begins 30 above the
+  root has top 62, not 92: the superview's inset is the limit. A frame change shows at once (`subview_safe_area`).
+- I7. A child over the lower half has bottom 34. Container's and child's additional insets both count: (10, 20, 30, 40) and
+  (5, 6, 7, 8) give the child (5, 26, 71, 48) (`child_safe_area`).
+- I8. The numbers for a rotated view and a shifted bounds origin are in `transformed_safe_area`.
+
+### Edge insets values
+
+- E1. -0 equals 0, and a value with a NaN does not equal itself; a difference in any one edge makes two values unequal (`edge_values`).
+- E2. Setting one field leaves the others (`edge_mutation`).
+- E3. The encoded form is an array of four numbers: top, left, bottom, right. A short or empty array gives `valueNotFound`, an object
+  `typeMismatch` (`edge_codable`).
 
 ## Sources
 
@@ -101,9 +196,14 @@ Every other member has an entry and, where its types exist, a declaration that t
 - `parent` is weak on its page: a child does not keep its container.
 - The pages show `hierarchyInconsistencyException` as `class let`, which Swift source can only write as a class property.
 - `completion` of both `present` and `dismiss` defaults to nil.
-- `UIModalPresentationStyle` is an enum with an `Int` raw value. No page gives the numbers, so the declaration has cases without
-  numbers and traps in `rawValue` and `init(rawValue:)` until P1 is answered. `blurOverFullScreen` is for tvOS only [styles].
-- `UIEdgeInsets` is `Codable`. No page says in what form it is encoded (E3).
+- `UIModalPresentationStyle` is an enum with an `Int` raw value on its page, and no page gives the numbers. The oracle makes a value from
+  numbers that have no case (P1), which a Swift enum with those cases cannot hold. The target therefore declares a structure with
+  a raw value and a constant for each case, as `UIView.ContentMode` is. `blurOverFullScreen` is for tvOS only [styles].
+- The public value types of this area with a `BitwiseCopyable` conformance, `UIEdgeInsets` and `UIModalPresentationStyle`, are
+  `@frozen`. This is a rule of Nashi's build and not a fact of the pages: without it the module's clients see a resilient type, and the
+  compiler aborts without a diagnostic in a client that holds one in a `let` (ADR-0262, second amendment). Any value type added here
+  with that conformance follows the rule, and its stored properties are then part of its fixed layout.
+- `UIEdgeInsets` is `Codable`. No page says in what form it is encoded; E3 records it.
 
 ## Documented behavior
 
@@ -341,6 +441,11 @@ The presenting controller A is the root of a visible key window of the screen's 
   larger than the root view's dimensions. Record the resulting values
   or whether the setter ends the process.
 
+- The child's callbacks while a container with forwarding off appears (A10). Inputs: `manual_forwarding` with the log kept from the start.
+- D7 for a view that enters a visible window: both probes of C11 run without one. Inputs: the same two forms with the other
+  controller's view in a visible window, each as a dangerous probe.
+- The end of an animated `dismiss` called directly after an animated `present`: the fixed 0.7 seconds of
+  `present_then_dismiss_animated` end before A's `viewDidAppear`. Inputs: the same calls, run until the completion of `dismiss`.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate

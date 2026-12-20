@@ -14,9 +14,13 @@ An entry named here has no specified behavior: it is inventory.
 - `transition(from:to:duration:options:animations:completion:)` between children.
 - `providesPresentationContextTransitionStyle`, `restoresFocusAfterTransition`.
 - Interactive dismissal of a sheet.
+- `present_then_dismiss_animated`: its golden stops inside the animated dismissal, a state the target does not have, since it ends
+  the animation at once.
 
 ## Adaptivity
 
+- `UIModalPresentationStyle` is a structure with constants on the target (memo, "Declarations"), so a `switch` that lists every case
+  without a `default` does not compile there.
 - The presentation styles `currentContext`, `overCurrentContext`, `popover` and `custom`, and the search for a presentation context.
 - `presentationController`, `activePresentationController`, `sheetPresentationController`, `popoverPresentationController` and the
   adaptive delegate.
@@ -107,8 +111,8 @@ The compile probes waiting for these types are named below (the
 
 ## Unresolved target diagnostics
 
-- `add_child_order`, `style_raw_domain` and `edge_codable`: the isolated conformance
-  runs report a build error with no compiler error located in a probe.
+- `add_child_order`, `style_raw_domain` and `edge_codable` gave a build error with no located compiler error while
+  `UIEdgeInsets` and `UIModalPresentationStyle` were not `@frozen` (ADR-0262, second amendment). Both are now; the judge has not run since.
 - `edge_values`: the isolated run crashes in ProbeKit while recording
   the `values` array of CGFloat values.
 - The area run reached the judge's 200-build limit with 110 of 281

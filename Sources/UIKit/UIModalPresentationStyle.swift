@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// docs/spec/UIKit/UIViewController.md, "Presentation styles". No page gives the raw values.
+// docs/spec/UIKit/UIViewController.md, "Declarations" and P1. The raw values are the oracle's.
 
 internal import NashiRuntime
 
+@frozen
 public struct UIModalPresentationStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
     public static let automatic = Self(rawValue: -2)!
     public static let none = Self(rawValue: -1)!
