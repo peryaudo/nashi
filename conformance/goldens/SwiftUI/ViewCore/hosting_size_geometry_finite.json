@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_geometry_finite",
+  "records": [
+    {
+      "key": "size0",
+      "kind": "geometry",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "loaded0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "loaded1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size2",
+      "kind": "geometry",
+      "value": [80.0, 120.0]
+    },
+    {
+      "key": "loaded2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bba319f45e6834c45520f4e8e23cb6a35731ceffbf1b477e41976a50f1be4fc4"
+}

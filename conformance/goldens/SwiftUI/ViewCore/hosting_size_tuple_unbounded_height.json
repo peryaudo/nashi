@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_tuple_unbounded_height",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [100.0, 28.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09928901979561d3a10eea350a6907dd352635407fc5412fb694ab16a8a450dc"
+}

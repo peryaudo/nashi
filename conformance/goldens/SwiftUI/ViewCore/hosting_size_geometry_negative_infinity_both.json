@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_geometry_negative_infinity_both",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b7fd3eda3aab2f4c1e4f0197f7c91554173a01b71c7bc4b208d20149bad83a7"
+}

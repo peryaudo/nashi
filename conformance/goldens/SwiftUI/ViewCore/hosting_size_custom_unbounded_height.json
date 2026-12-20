@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_custom_unbounded_height",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [100.0, 28.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6773c030687afc5dbe4c8864a0127b80b59c24cc5cfe7b40d4fe173a1a485602"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_group_unbounded",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [10.0, 46.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c26752c45698bc35ff8fb2e2f284e6a88c53e2fccaa2ac36e28ec5a94957b476"
+}

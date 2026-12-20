@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_foreach_finite",
+  "records": [
+    {
+      "key": "size0",
+      "kind": "geometry",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "loaded0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size1",
+      "kind": "geometry",
+      "value": [0.0, 16.0]
+    },
+    {
+      "key": "loaded1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "size2",
+      "kind": "geometry",
+      "value": [80.0, 120.333333]
+    },
+    {
+      "key": "loaded2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6940ebecbf9d17f74883a836c4ccbbb6ef85272ad30c06f327812a30547e41e2"
+}

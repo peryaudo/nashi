@@ -1,0 +1,40 @@
+{
+  "probe": "SwiftUI/ViewCore/geometry_unknown_named_space",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "value",
+      "value": {
+        "global": [20.0, 62.0, 160.0, 163.0],
+        "local": [0.0, 0.0, 160.0, 163.0],
+        "unknown": [20.0, 62.0, 160.0, 163.0]
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 160.0, 190.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [20.0, 35.0, 160.0, 190.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 160.0, 190.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [100.0, 130.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [20.0, 35.0, 160.0, 190.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17af4272cf1c445012d44f02a059ff83bb64af2d7f29b2df7e0f781bcd24048a"
+}

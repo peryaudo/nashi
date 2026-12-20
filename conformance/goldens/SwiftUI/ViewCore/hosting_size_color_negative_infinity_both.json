@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_color_negative_infinity_both",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee0e7f4c454b1a73212bf5214f51467c779754ad1202d07936d5b594992ce12d"
+}
