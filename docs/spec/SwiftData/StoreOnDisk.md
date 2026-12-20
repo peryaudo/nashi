@@ -223,3 +223,27 @@ whatever they show. The set closes after the second review round of the item.
 - The moment of autosave of `mainContext` on an on-disk store. An insert with autosave on, then a second
   container's count after a fixed number of run loop turns, would show it; the timing may vary.
 - Two processes that hold one file at the same time, and the data after a process is killed during a save.
+
+## Probe coverage awaiting oracle
+
+The public sources in `conformance/probes/SwiftData/StoreOnDisk/` exercise the following questions.
+The compile probe checks the first-app initializer expression without opening a default store. The
+existing declarations and their owning compile probes remain in the Store and FirstAppInventory areas.
+
+| Question | Public observations |
+|---|---|
+| S1–S3 | Generated names, home-relative directory and directory comparisons, explicit URLs, flags, identifier and equality |
+| S4 | File existence before opening, at opening, after insert and save, configuration membership and empty count |
+| S5 | Sorted and predicate-limited fetch, count, registered-model lookup, identifier coding/equality and additional saved model |
+| S6 | Unsaved edits, rollback, successful edits, throwing transaction, failed validation and reopened contents |
+| S7 | Reopened inverse membership, identity, additional child, moved and removed child, nullify deletion, unpaired and many-to-many relationships, duplicate and colliding unique attributes |
+| S8 | Sequential writers with two containers, fetched and held values |
+| S9–S10 | Read-only missing and populated stores, separate configurations, mixed storage and repeated configuration names |
+| S11–S12 | Given URL with existing or missing parent, directory URL, slash and long names, damaged and empty files |
+| S13 | Changed type order, schema version, added or removed entity and optional property added to the same entity name |
+| S14–S16 | Removed store and new store identity, ordinary value kinds and floating-point classification, model actor save and reopen |
+
+The holdout set in `conformance/holdout/` covers sorted and limited fetches, unsaved changes and rollback,
+relationship membership and moves, unique replacement, sequential writers and a removed store, with
+other inputs. All of these behaviors have public probes. No observation in either set is credited as
+oracle evidence until a golden is produced.
