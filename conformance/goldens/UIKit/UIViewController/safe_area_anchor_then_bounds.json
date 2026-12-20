@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UIViewController/safe_area_anchor_then_bounds",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "firstSetterCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstImmediate",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "firstCallbacksAfterRead",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstLayoutCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstAfterLayout",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "firstCallbacksAfterLayoutRead",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "secondSetterCallbacks",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "secondImmediate",
+      "kind": "value",
+      "value": [
+        [17.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "secondCallbacksAfterRead",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "secondLayoutCallbacks",
+      "kind": "value",
+      "value": ["nestedView"]
+    },
+    {
+      "key": "secondAfterLayout",
+      "kind": "value",
+      "value": [
+        [17.0, 0.0, 0.0, 0.0],
+        [17.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "secondCallbacksAfterLayoutRead",
+      "kind": "value",
+      "value": ["nestedView"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4026cd8712f76f7cec3ca2bcf628a03016fe8b859b588fed19f6da3a0c689a1f"
+}
