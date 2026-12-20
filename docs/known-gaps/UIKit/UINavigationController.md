@@ -87,8 +87,11 @@ The replacement face has other advance widths than the system font, so these are
 
 | Outside the tolerance | Oracle: text measured / label / side margin | Target |
 |---|---|---|
-| `navigation_font_labels_whitespace_only` | 29.063183 / 29.333333 / 186.333333 | fails by the glyph advances; values to be copied from the judge |
-| `navigation_font_value_root_untitled_large` | 7.105469 / 7.333333 / 16 leading, 378.666667 trailing | fails by the glyph advances; values to be copied from the judge |
+| `navigation_font_labels_whitespace_only` | 29.063183 / 29.333333 / 186.333333 | 31.169434 / 31.333333 / 185.333333 |
+| `navigation_font_value_root_untitled_large` | 7.105469 / 7.333333 / 16 leading, 378.666667 trailing | 9.446289 / 9.666667 / 16 leading, 376.333333 trailing |
+
+The SystemFont judge reported the target's measured widths in both cases and the large label's rounded width. The other target
+frame values in the table follow from the bar's three-pixel-per-point rounding and alignment rule. Both failures are due to glyph advances.
 
 ## Unfinished transitions
 
@@ -118,7 +121,7 @@ not declare, so these two fail there, as do the compile probes of the members ca
 
 ## Public conformance
 
-The latest navigation public judge reported 276/320 PASS and 44 FAIL. Every remaining failure waits for a missing type: the 43 compile probes named above and `snapshot_pushed_back` (UIImageView). The earlier `hits_wide_back` and `labels_embedded_newline` failures now pass with their revised public observations, and all of the completed transition and scroll-subview probes pass.
+The latest navigation public judge reported 277/321 PASS and 44 FAIL. Every remaining failure waits for a missing type: the 43 compile probes named above and `snapshot_pushed_back` (UIImageView). The earlier `hits_wide_back` and `labels_embedded_newline` failures now pass with their revised public observations, and all of the completed transition and scroll-subview probes pass. The new `back_title_after_replacement` probe also passes.
 
 The separate `UIKit/SystemFont` judge reported 122/137 PASS and 15 FAIL: the two navigation probes in the table above, and thirteen that
 `docs/known-gaps/UIKit/SystemFont.md` lists and that have nothing to do with the bar.

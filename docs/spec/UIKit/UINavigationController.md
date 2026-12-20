@@ -319,8 +319,11 @@ the standalone label initializers remain outside the implemented behavior as sta
 The back-title source is also observed before and after replacing the controller below an unchanged top controller
 (D14, D23, N15 and N30). The public probe `back_title_after_replacement` records the identity and explicit title of the
 bar's back item and the visible label texts, with short, distinct titles. The holdout coverage includes the same replacement
-behavior with different titles. Neither observation records label widths or frames. The existing public probes have goldens;
-the new replacement observation awaits the oracle.
+behavior with different titles. Neither observation records label widths or frames. All public probes have goldens.
+The `back_title_after_replacement` golden confirms that the bar's back item changes to the replacement predecessor, the
+top item keeps its identity, and the requested back title and visible back label change from "Oak" to "Bay" while
+the visible top title remains "Map". The target updates the bar's item stack and lays out its labels even when the displayed
+top controller's identity does not change.
 
 ## Ended the process
 
