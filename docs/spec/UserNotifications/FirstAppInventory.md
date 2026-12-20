@@ -152,6 +152,15 @@ named by no entry. Thirty-one probes are new:
 - U2. `rawValue` is accepted as `Int` for `UNAuthorizationStatus` and `UInt` for both option sets,
   as shown by `compile_UNAuthorizationStatus_rawValue`, `compile_UNAuthorizationOptions_rawValue`
   and `compile_UNNotificationPresentationOptions_rawValue`, each recording `compiles: true`.
+- U3. Whether each class satisfies `T: Sendable` in Swift 6 independently of the center's async
+  methods. `compile_UNUserNotificationCenter_conforms_Sendable` and
+  `compile_UNNotificationSettings_conforms_Sendable` apply that constraint separately to each
+  class's metatype. Oracle results are pending.
+- U4. Whether the compiler accepts delegate classes that omit `@Sendable` from their escaping
+  completion handlers, as the first app does. `compile_delegate_plain_willPresent` and
+  `compile_delegate_plain_didReceive` declare separate conforming classes with the app's handler
+  types. Oracle results are pending. Acceptance alone cannot establish that an optional Objective-C
+  requirement matches the method without diagnostics.
 
 The Linux baseline run reported 0/51 PASS (51 FAIL), because the host lacks the UserNotifications
 module. After the declarations were added and the inventory moved to the Nashi target,
@@ -166,15 +175,19 @@ The target's optional delegate requirement for presentation uses a trapping inte
 bridge for the Swift-defined option set. The notification delivery area must implement the
 callback's representation and conversion before it delivers notifications.
 
+## Compile observation limits
+
+The ordinary oracle probe builder (`oracle/OracleHost/run.py`, `swiftc`) specifies
+`-swift-version 6`. It returns compiler diagnostics for probes that fail to build, while a successful
+build yields runtime records; the golden does not record compiler warnings. Consequently U4's
+probes observe Swift 6 compile acceptance, and any compiler errors will come from the oracle's
+build report. Comparing acceptance and diagnostics in Swift 5 and Swift 6, including warnings
+on successful builds, requires a compiler-observation facility with selectable language modes
+and diagnostics returned on success. The ordinary probe runner cannot perform that comparison.
+
 ## Not probed
 
-- Whether `UNUserNotificationCenter` and `UNNotificationSettings` separately satisfy a generic
-  `T: Sendable` constraint in Swift 6. The async call witnesses above do not distinguish a sendable
-  class from an isolation annotation on the method.
-
-- Whether a class whose delegate methods take handlers without `@Sendable`, as the first app writes them,
-  meets the optional requirements, and with what diagnostics: a class with the app's two signatures, built
-  in Swift 5 and in Swift 6 language mode, would settle it.
+- Swift 5 delegate acceptance and compiler diagnostics on successful builds (U4).
 - The raw value of each case and option, and what `UNAuthorizationStatus(rawValue:)` gives for a value no
   case has (the app's unit tests pass 10). The pages give no numbers; reading `rawValue` of every case and
   option whole, and the initializer at -1, 0 to 5 and 10, would settle it.
