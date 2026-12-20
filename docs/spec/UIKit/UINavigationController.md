@@ -346,6 +346,8 @@ Stack assignment can call client code from willMove and didMove. A replacement s
 
 If an app pops the displayed controller without animation and transfers it directly to another container in the same window before layout, the deferred navigation transition leaves the transferred controller's view, containment and appearance intact. This is a target invariant tested by `testDeferredPopPreservesReparentedControllerAndView`, including the appearance of a child subsequently added to the transferred controller. The general same-window transfer observation A23 in `docs/spec/UIKit/UIViewController.md` (`settled_child_move_between_containers`) records no appearance callbacks during a direct transfer between settled containers. The navigation-specific pop followed by transfer in one turn has no oracle observation.
 
+If a second navigation controller accepts the popped controller before the first navigation controller lays out, but its view remains in the first controller, the first controller still delivers disappearance when removing the view. Appearance is delivered again when the second controller shows it. `testDeferredPopDisappearsBeforeJoiningAnotherNavigationStack` checks this target invariant with both a visible and an offscreen destination. The exact inter-stack callback order has no oracle observation.
+
 ## Probe coverage
 
 The compile probes reference the entries with a `compileProbe` assigned to this area, including the delegate and label declarations.

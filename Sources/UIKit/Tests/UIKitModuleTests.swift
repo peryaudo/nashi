@@ -1815,6 +1815,92 @@ final class UIKitTouchDeliveryTests: XCTestCase {
 
 // Target-only back button delivery, documented in UINavigationController memo D26.
 final class UIKitNavigationTests: XCTestCase {
+    func testDeferredPopDisappearsBeforeJoiningAnotherNavigationStack() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            import Foundation
+            final class MovingController: UIViewController {
+                var removalCompletions = 0
+                var appearanceEvents: [String] = []
+                override func viewWillAppear(_ animated: Bool) {
+                    super.viewWillAppear(animated)
+                    appearanceEvents.append("willAppear")
+                }
+                override func viewDidAppear(_ animated: Bool) {
+                    super.viewDidAppear(animated)
+                    appearanceEvents.append("didAppear")
+                }
+                override func viewWillDisappear(_ animated: Bool) {
+                    super.viewWillDisappear(animated)
+                    appearanceEvents.append("willDisappear")
+                }
+                override func viewDidDisappear(_ animated: Bool) {
+                    super.viewDidDisappear(animated)
+                    appearanceEvents.append("didDisappear")
+                }
+                override func didMove(toParent parent: UIViewController?) {
+                    super.didMove(toParent: parent)
+                    if parent == nil { removalCompletions += 1 }
+                }
+            }
+            @MainActor func verify(destinationVisible: Bool) {
+                let detail = MovingController()
+                let first = UINavigationController(rootViewController: UIViewController())
+                first.pushViewController(detail, animated: false)
+                let second = UINavigationController(rootViewController: UIViewController())
+                let host = UIViewController()
+                func attach(_ navigation: UINavigationController) {
+                    host.addChild(navigation)
+                    host.view.addSubview(navigation.view)
+                    navigation.didMove(toParent: host)
+                }
+                attach(first)
+                if destinationVisible { attach(second) }
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                defer { window.isHidden = true; window.rootViewController = nil }
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                let initial = ["willAppear", "didAppear"]
+                let disappeared = initial + ["willDisappear", "didDisappear"]
+                precondition(detail.appearanceEvents == initial && detail.view.window === window)
+                precondition((second.view.window === window) == destinationVisible)
+                precondition(first.popViewController(animated: false) === detail)
+                precondition(detail.parent == nil && detail.view.superview === first.view)
+                let completions = detail.removalCompletions
+                second.pushViewController(detail, animated: false)
+                precondition(detail.parent === second && detail.view.superview === first.view)
+
+                first.view.layoutIfNeeded()
+                precondition(detail.parent === second && detail.view.superview == nil && detail.view.window == nil)
+                precondition(detail.appearanceEvents == disappeared)
+                precondition(detail.removalCompletions == completions)
+
+                if !destinationVisible {
+                    second.view.layoutIfNeeded()
+                    precondition(detail.view.superview === second.view && detail.view.window == nil)
+                    precondition(detail.appearanceEvents == disappeared)
+                    attach(second)
+                }
+                window.layoutIfNeeded()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(detail.parent === second && detail.view.superview === second.view && detail.view.window === window)
+                precondition(detail.appearanceEvents == disappeared + initial)
+                precondition(detail.removalCompletions == completions)
+            }
+            MainActor.assumeIsolated {
+                verify(destinationVisible: false)
+                verify(destinationVisible: true)
+            }
+            """
+        let (compiled, program) = try build.compile(source, name: "navigation-deferred-pop-to-stack", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testNavigationScrollableAxesAdjustsOnlyScrollableVerticalContent() throws {
         let build = try ModuleBuild.made()
         let source = """
