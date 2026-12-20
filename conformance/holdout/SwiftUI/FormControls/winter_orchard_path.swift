@@ -90,6 +90,6 @@ func probe_SwiftUI_FormControls_winter_orchard_path(_ r: Recorder) {
     observe(r, HStack {
         Color(UIColor.blue).frame(width: 16, height: 12).measured("before")
         Slider(value: .constant(Double(0.75)), in: 0...1).measured("control")
-        Color.green.frame(width: 23, height: 19).measured("after")
+        Color(UIColor.green).frame(width: 23, height: 19).measured("after")
     }.frame(width: 260))
 }

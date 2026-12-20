@@ -90,6 +90,6 @@ func probe_SwiftUI_FormControls_amber_cloudy_dawn(_ r: Recorder) {
     observe(r, VStack {
         Color(UIColor.blue).frame(width: 16, height: 12).measured("before")
         Toggle(isOn: .constant(true)) { Color.red.frame(width: 36, height: 24) .measured("label") }.measured("control")
-        Color.green.frame(width: 23, height: 19).measured("after")
+        Color(UIColor.green).frame(width: 23, height: 19).measured("after")
     }.frame(width: 220))
 }

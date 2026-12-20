@@ -90,6 +90,6 @@ func probe_SwiftUI_FormControls_picker_vertical_spacing(_ r: Recorder) {
     observe(r, VStack {
         Color(UIColor.blue).frame(width: 16, height: 12).measured("before")
         Picker("Choice", selection: .constant(20)) { Text("A").tag(10); Text("Longer").tag(20); Text("C").tag(30) }.pickerStyle(SegmentedPickerStyle()).measured("control")
-        Color.green.frame(width: 23, height: 19).measured("after")
+        Color(UIColor.green).frame(width: 23, height: 19).measured("after")
     }.frame(width: 240))
 }

@@ -90,6 +90,6 @@ func probe_SwiftUI_FormControls_divider_tree(_ r: Recorder) {
     observe(r, VStack {
         Color(UIColor.blue).frame(width: 16, height: 12).measured("before")
         Divider().measured("control")
-        Color.green.frame(width: 23, height: 19).measured("after")
+        Color(UIColor.green).frame(width: 23, height: 19).measured("after")
     }.frame(width: 240), snapshot: true)
 }
