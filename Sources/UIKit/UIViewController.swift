@@ -18,6 +18,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private var presenting = false
     private var dismissing = false
     private var dismissalPending = false
+    private var dismissalGeneration = 0
     private var hasCompletedPresentation = false
     private var appearance: (appearing: Bool, animated: Bool)?
     private var appearanceDepth = 0
@@ -123,6 +124,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open func show(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.show(_:sender:)") }
     open func showDetailViewController(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.showDetailViewController(_:sender:)") }
     private weak var presentationWindow: UIWindow?
+    private weak var presentationRoot: UIViewController?
     private var modalContainer: UIView?
     private weak var previousSuperview: UIView?
 
@@ -145,12 +147,19 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         presented = target
         target.presenter = self
         target.presentationWindow = window
+        target.presentationRoot = window.rootViewController
         target.presenting = true
         target.dismissing = false
         target.loadViewIfNeeded()
         RunLoop.main.perform { [weak self, weak target] in
             MainActor.assumeIsolated {
                 guard let self, let target, self.presented === target else { return }
+                guard window.rootViewController === target.presentationRoot, self.viewIfLoaded?.window === window else {
+                    self.presented = nil
+                    target.presenter = nil
+                    target.presenting = false
+                    return
+                }
                 let full = target.modalPresentationStyle == .fullScreen
                 if full { self.forwardWillDisappear(flag) }
                 if !isSheet { target.forwardWillAppear(flag) }
@@ -204,68 +213,92 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         }
         guard !target.dismissing, !target.dismissalPending else { return }
         target.dismissalPending = true
+        target.dismissalGeneration += 1
+        let generation = target.dismissalGeneration
         if !target.presenting { target.dismissing = true }
         RunLoop.main.perform { [weak target, weak source] in
             MainActor.assumeIsolated {
                 guard let target, let source else { return }
-                target.dismissalPending = false
-                target.dismissing = true
-                let full = target.modalPresentationStyle == .fullScreen
-                var descendants: [UIViewController] = []
-                var next = target.presented
-                while let controller = next {
-                    descendants.append(controller)
-                    next = controller.presented
+                if target.dismissalGeneration == generation, source.presented === target, target.presenter === source {
+                    source.completeDismissal(of: target, animated: flag)
                 }
-                // P14: uncover each full-screen presenter, even if its appearance is
-                // immediately interrupted by the rest of the dismissal.
-                var interrupted: [UIViewController] = []
-                var disappearing: [UIViewController] = []
-                for controller in descendants.reversed() + [target] {
-                    controller.dismissing = true
-                    if controller.appeared || interrupted.contains(where: { $0 === controller }) {
-                        controller.forwardWillDisappear(flag)
-                        disappearing.append(controller)
-                    }
-                    if controller.modalPresentationStyle == .fullScreen, let presenter = controller.presenter {
-                        presenter.forwardWillAppear(flag)
-                        presenter.previousSuperview?.addSubview(presenter.view)
-                        presenter.forwardIsAppearing(flag)
-                        if presenter !== source { interrupted.append(presenter) }
-                    }
-                }
-                for controller in [target] + descendants.reversed() {
-                    controller.modalContainer?.removeFromSuperview()
-                    controller.view.removeFromSuperview()
-                    controller.modalContainer = nil
-                }
-                @MainActor func disconnect(_ controller: UIViewController) {
-                    controller.presenter?.presented = nil
-                    controller.presenter = nil
-                }
-                @MainActor func finish(_ controller: UIViewController) {
-                    controller.dismissing = true
-                    if disappearing.contains(where: { $0 === controller }) {
-                        controller.forwardDidDisappear(flag)
-                    }
-                    controller.dismissing = false
-                    controller.presenting = false
-                }
-                for controller in interrupted {
-                    disconnect(controller)
-                    finish(controller)
-                }
-                for controller in descendants.reversed() where !interrupted.contains(where: { $0 === controller }) {
-                    disconnect(controller)
-                    finish(controller)
-                }
-                let targetWasInterrupted = interrupted.contains(where: { $0 === target })
-                if !targetWasInterrupted { disconnect(target) }
-                if full { source.forwardDidAppear(flag) }
-                if !targetWasInterrupted { finish(target) }
                 completion?()
             }
         }
+    }
+    // A16: root replacement first completes the outstanding presentation synchronously.
+    internal func dismissPresentationsForRootReplacement() {
+        guard let target = presented, !target.dismissing || target.dismissalPending else { return }
+        completeDismissal(of: target, animated: false)
+    }
+    private func completeDismissal(of target: UIViewController, animated flag: Bool) {
+        var descendants: [UIViewController] = []
+        var next = target.presented
+        while let controller = next {
+            descendants.append(controller)
+            next = controller.presented
+        }
+        // P14: uncover each full-screen presenter, even if its appearance is
+        // immediately interrupted by the rest of the dismissal.
+        var interrupted: [UIViewController] = []
+        var disappearing: [UIViewController] = []
+        var restoredSource = false
+        for controller in descendants.reversed() + [target] {
+            controller.dismissalPending = false
+            controller.dismissalGeneration += 1
+            controller.dismissing = true
+            if controller.appeared || interrupted.contains(where: { $0 === controller }) {
+                controller.forwardWillDisappear(flag)
+                disappearing.append(controller)
+            }
+            if controller.modalPresentationStyle == .fullScreen, let presenter = controller.presenter, !presenter.appeared,
+               let window = controller.presentationWindow, window.rootViewController === controller.presentationRoot,
+               let destination = presenter.previousSuperview, destination === window || destination.window === window {
+                presenter.forwardWillAppear(flag)
+                guard window.rootViewController === controller.presentationRoot,
+                      destination === window || destination.window === window else { continue }
+                destination.addSubview(presenter.view)
+                guard window.rootViewController === controller.presentationRoot else {
+                    if presenter.viewIfLoaded?.superview === destination { presenter.viewIfLoaded?.removeFromSuperview() }
+                    continue
+                }
+                presenter.forwardIsAppearing(flag)
+                if presenter === self { restoredSource = true }
+                else { interrupted.append(presenter) }
+            }
+        }
+        for controller in [target] + descendants.reversed() {
+            controller.modalContainer?.removeFromSuperview()
+            controller.view.removeFromSuperview()
+            controller.modalContainer = nil
+        }
+        func disconnect(_ controller: UIViewController) {
+            controller.presenter?.presented = nil
+            controller.presenter = nil
+        }
+        func finish(_ controller: UIViewController) {
+            controller.dismissing = true
+            if disappearing.contains(where: { $0 === controller }) {
+                controller.forwardDidDisappear(flag)
+            }
+            controller.dismissing = false
+            controller.presenting = false
+        }
+        for controller in interrupted {
+            disconnect(controller)
+            finish(controller)
+        }
+        for controller in descendants.reversed() where !interrupted.contains(where: { $0 === controller }) {
+            disconnect(controller)
+            finish(controller)
+        }
+        let targetWasInterrupted = interrupted.contains(where: { $0 === target })
+        if !targetWasInterrupted { disconnect(target) }
+        if restoredSource, let window = target.presentationWindow, window.rootViewController === target.presentationRoot,
+           viewIfLoaded?.window === window {
+            forwardDidAppear(flag)
+        }
+        if !targetWasInterrupted { finish(target) }
     }
     private var presentationStyle: UIModalPresentationStyle = .automatic
     open var modalPresentationStyle: UIModalPresentationStyle {

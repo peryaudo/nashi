@@ -911,9 +911,12 @@ open class UIWindow: UIView {
             presentationGeneration += 1
             let generation = presentationGeneration
             if let previous {
+                previous.dismissPresentationsForRootReplacement()
                 if interrupted { previous.forwardIsAppearing(false) }
-                previous.forwardWillDisappear(false)
-                disappearingRoots.append(previous)
+                if previous.appeared || interrupted || previous.viewIfLoaded?.window === self {
+                    previous.forwardWillDisappear(false)
+                    disappearingRoots.append(previous)
+                }
                 if presentedController !== previous {
                     previous.viewIfLoaded?.removeFromSuperview()
                 }

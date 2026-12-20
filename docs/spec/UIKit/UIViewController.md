@@ -65,6 +65,15 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   received `viewIsAppearing` and layout. B `viewWillDisappear` precedes C's loading and `viewWillAppear`; after the nested assignment
   returns B gets `viewDidDisappear`, then C receives `viewIsAppearing`, layout and `viewDidAppear`. Only C remains attached
   and it is the final root (`replace_root_from_did_disappear`).
+- A16. Replacing A with D while A presents full-screen B first dismisses B synchronously. B receives `viewWillDisappear` with
+  `isBeingDismissed` true, A receives `viewWillAppear`, `viewIsAppearing` and `viewDidAppear` (the latter after clearing the two
+  presentation references), then B receives `viewDidDisappear` with `isBeingDismissed` true. A then receives `viewWillDisappear`,
+  followed by D's loading, `viewWillAppear` and safe-area callback before the assignment returns. D's `viewIsAppearing` and layout,
+  A's `viewDidDisappear`, then D's `viewDidAppear` follow on the run loop (`replace_root_presented_fullscreen`).
+  For `overFullScreen` the dismissal instead consists of B's two disappearance callbacks; A stays attached until the root replacement
+  (`replace_root_presented_overfullscreen`). In both cases only D is attached when the assignment returns and afterward, with no
+  presentation references among A, B and D. Calling `dismiss` on B after the full-screen replacement invokes its completion before
+  returning, without appearance callbacks or attachment or reference changes (`dismiss_after_root_replacement`).
 - A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`).
   `forwarding_disabled_initial` records no automatic callbacks during the container's appearance, and records
   `willAppear`, `isAppearing`, `didAppear` in the subsequent manual transition.
@@ -545,6 +554,8 @@ The presenting controller A is the root of a visible key window of the screen's 
   the old root disappearance callbacks. The root property retains the old controller until the new assignment is installed. A nested
   assignment in `viewWillDisappear` and the outer assignment both finish their appearances (A15); an assignment in
   `viewDidDisappear` interrupts the current appearance and completes its disappearance before the next appearance.
+  If the old root presents another controller, the target completes that dismissal synchronously first (A16). A dismissed controller
+  may restore its presenter only while the original window root and the presenter's destination are still in place.
 
 ## Advice to the probe author
 
@@ -582,6 +593,9 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
+- A16 measures root replacement after presentation has settled. Replacement while a presentation or dismissal is pending, or during
+  a dismissal appearance callback, is unmeasured. The target invalidates old dismissal requests and checks that the presentation's
+  original root still owns the window before restoring a covered presenter.
 - I8 measures an affine rotation and one anchor change. Other affine matrices, and restoring identity after the rotation, are
   unmeasured. The target retains insets for a nonidentity affine transform assigned after attachment and resumes recomputation
   on a return to identity.
