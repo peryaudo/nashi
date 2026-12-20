@@ -825,3 +825,31 @@ with that restoration before modifying stored values.
 `relationship_required_one_to_one_reassign_optional` records the alternate
 reassignment via the optional relationship. The oracle quarantined the
 probe because three runs disagreed, so its results do not establish behavior.
+
+## Cross-context membership changes
+
+The following U13 cases await oracle observations.
+
+- `context_concurrent_append_optional` and `context_concurrent_append_required`
+  hold the same saved parent in two contexts. Each adds a different child
+  before either save. For the required-reference case the initializer receives
+  the corresponding parent, and the array is explicitly appended when the
+  initializer has not already created the membership. Both cases save the
+  first context and then the second, record the second save's success or error
+  type, domain and code, both held arrays, and the new children's held parents.
+  A third context records the stored membership and each child's parent.
+- `context_stale_append_after_move` first materializes each of two saved
+  parents and their membership in both contexts. The first context moves a
+  child to the other parent and saves; the second appends a new child to the
+  original parent without refetching and saves. It records both held arrays,
+  pending flags, the second save outcome and the stored memberships and
+  parent references in a third context.
+- `context_stale_append_after_removal` and
+  `context_stale_append_after_deletion` materialize the same saved parent with
+  two children in both contexts. The first removes a membership or deletes
+  one child and saves; the second, still holding the original membership,
+  appends a new child and saves. The probes observe each held and stored
+  membership by comparisons with identifiers of the removed, retained and
+  appended children, avoiding attribute reads on an invalidated deleted
+  instance. A third context fetches actual child records and records each
+  child's parent. The second save outcome is recorded in both variants.
