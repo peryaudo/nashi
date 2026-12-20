@@ -359,11 +359,20 @@ public final class CGContext: Hashable {
         guard allowScaling || unitMapping else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
         }
-        // UIImageView Q13: reduction with shouldInterpolate uses a wider,
-        // as yet undetermined filter, unlike the observed two-pixel phase model.
-        if allowScaling && image.shouldInterpolate && (a * a + b * b < 1 || c * c + d * d < 1) {
-            nashiUnimplemented("CALayer.render(in:)")
+        let horizontalScale = (a * a + b * b).squareRoot()
+        let verticalScale = (c * c + d * d).squareRoot()
+        let reduceX = allowScaling && image.shouldInterpolate && horizontalScale < 1
+        let reduceY = allowScaling && image.shouldInterpolate && verticalScale < 1
+        // Q13 and ImageDrawing U9: whole-factor noninterpolating reductions
+        // choose the source pixel at the mapped center on aligned device axes.
+        func wholeReduction(_ scale: CGFloat) -> Bool {
+            guard allowScaling, !image.shouldInterpolate, scale > 0, scale < 1,
+                  origin.x == origin.x.rounded(), origin.y == origin.y.rounded() else { return false }
+            let factor = 1 / scale
+            return factor.isFinite && factor == factor.rounded()
         }
+        let nearestX = wholeReduction(horizontalScale)
+        let nearestY = wholeReduction(verticalScale)
         let inverse = ctm.inverted()
         let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
@@ -422,7 +431,9 @@ public final class CGContext: Hashable {
         func filteredSample(_ x: CGFloat, _ y: CGFloat) -> [CGFloat] {
             let sx = x - 0.5, sy = y - 0.5
             let ix = Int(floor(sx)), iy = Int(floor(sy))
-            let wx = phaseWeight(sx - CGFloat(ix)), wy = phaseWeight(sy - CGFloat(iy))
+            let fx = sx - CGFloat(ix), fy = sy - CGFloat(iy)
+            let wx = nearestX ? fx.rounded() : phaseWeight(fx)
+            let wy = nearestY ? fy.rounded() : phaseWeight(fy)
             let left = max(0, min(image.width - 1, ix))
             let right = max(0, min(image.width - 1, ix + 1))
             let top = max(0, min(image.height - 1, iy))
@@ -434,6 +445,72 @@ public final class CGContext: Hashable {
                 let lower = bl[channel] * (1 - wx) + br[channel] * wx
                 return upper * (1 - wy) + lower * wy
             }
+        }
+
+        // UIImageView Q13: the reduction impulse traces closely follow a
+        // normalized two-lobe windowed sinc, with endpoint-aligned centers.
+        func sinc(_ value: CGFloat) -> CGFloat {
+            if value == 0 { return 1 }
+            let angle = value * .pi
+            return CGFloat(sin(Double(angle))) / angle
+        }
+
+        func axisWeights(_ coordinate: CGFloat, count: Int, deviceScale: CGFloat,
+                         reducing: Bool) -> [(index: Int, weight: CGFloat)] {
+            if !reducing {
+                let center = coordinate - 0.5
+                let index = Int(floor(center))
+                let weight = phaseWeight(center - CGFloat(index))
+                return [(max(0, min(count - 1, index)), 1 - weight),
+                        (max(0, min(count - 1, index + 1)), weight)]
+            }
+            let extent = CGFloat(count) * deviceScale
+            guard extent.isFinite, extent >= 2, count <= Int.max / 4 else {
+                nashiUnimplemented("CALayer.render(in:)")
+            }
+            let scale = CGFloat(count - 1) / (extent - 1)
+            let center = (coordinate * deviceScale - 0.5) * scale
+            let radius = 2 * scale
+            guard radius.isFinite, radius <= CGFloat(Int.max / 4) else {
+                nashiUnimplemented("CALayer.render(in:)")
+            }
+            let first = Int(ceil(center - radius))
+            let last = Int(floor(center + radius))
+            var weights: [(Int, CGFloat)] = []
+            var total: CGFloat = 0
+            for source in first...last {
+                let t = (CGFloat(source) - center) / scale
+                let weight = sinc(t) * sinc(t / 2)
+                weights.append((max(0, min(count - 1, source)), weight))
+                total += weight
+            }
+            guard total.isFinite, total > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+            // Quantize the cumulative normalized weights, preserving their sum
+            // even across negative lobes and repeated edge pixels.
+            var cumulative: CGFloat = 0
+            var previous: CGFloat = 0
+            return weights.map { index, weight in
+                cumulative += weight / total
+                let quantized = (cumulative * 256).rounded()
+                let coefficient = (quantized - previous) / 256
+                previous = quantized
+                return (index, coefficient)
+            }
+        }
+
+        func reducedSample(_ x: CGFloat, _ y: CGFloat) -> [CGFloat] {
+            let horizontal = axisWeights(x, count: image.width, deviceScale: horizontalScale, reducing: reduceX)
+            let vertical = axisWeights(y, count: image.height, deviceScale: verticalScale, reducing: reduceY)
+            var result = [CGFloat](repeating: 0, count: 4)
+            for (iy, wy) in vertical {
+                for (ix, wx) in horizontal {
+                    let rgba = sample(ix, iy)
+                    let weight = wx * wy
+                    for channel in 0..<4 { result[channel] += rgba[channel] * weight }
+                }
+            }
+            let alpha = Self.clamp(result[3])
+            return result.prefix(3).map { min(alpha, Self.clamp($0)) } + [alpha]
         }
 
         let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
@@ -460,9 +537,14 @@ public final class CGContext: Hashable {
                 u = Self.clamp(u); v = Self.clamp(v)
                 let x = u*CGFloat(image.width)
                 let y = v*CGFloat(image.height)
-                let rgba = allowScaling && !unitMapping
-                    ? filteredSample(x, y)
-                    : sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
+                let rgba: [CGFloat]
+                if reduceX || reduceY {
+                    rgba = reducedSample(x, y)
+                } else if allowScaling && !unitMapping {
+                    rgba = filteredSample(x, y)
+                } else {
+                    rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
+                }
                 var packed: UInt32 = 0
                 for c in 0..<4 {
                     packed |= UInt32((Self.clamp(rgba[c]*state.alpha)*255).rounded()) << (8*c)

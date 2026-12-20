@@ -9,7 +9,7 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 
 The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
 warnings. With the refreshed probes and goldens, `make conform FILTER=UIKit/UIImageView`
-exited 2 and reported `91/129 PASS (21 FAIL, 17 TRAP)`.
+exited 2 and reported `94/131 PASS (21 FAIL, 16 TRAP)`.
 The following nonpassing probes are grouped
 by the actual target result, with oracle answers cited from the area memo.
 
@@ -99,14 +99,6 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
   corrected recorder compiles its image type checks but the target lacks the layout priority
   type and `contentHuggingPriority(for:)` and `contentCompressionResistancePriority(for:)`.
 
-### Interpolated reduction
-
-- `reduction_filtering`: Q13 records all-zero interior gray samples at 4:1 and a phase
-  staircase at 32:11 when the image's interpolation flag is false. With the flag true,
-  both reductions record varying opaque grays around 0.25. The wider kernel and edge
-  handling cannot be isolated from the repeating source pattern; interpolated reduction
-  traps at `CALayer.render(in:)` on the target and is reported as a probe finding.
-
 The corrected `fractional_filtering` probe passed before the review fixes. The earlier clear
 pixels came from an image view whose convenience initializer did not publish the image to
 its layer. The recorder sets the view frame before rendering on both platforms. The initializer
@@ -115,7 +107,8 @@ now explicitly updates layer contents, independent of property observers.
 The corrected ordinary layer recorders now compile and pass, including image assignment,
 content modes, cap insets, all eight orientations and highlight transitions. All thirteen
 mode sample probes, the five scaled mode sample probes, fractional magnification, overflow,
-ordinary highlight and sizing probes passed, as did `highlight_replacement`.
+ordinary highlight and sizing probes passed, as did `highlight_replacement`. Both
+reduction impulse probes and `reduction_filtering` also passed.
 Non-finite animation-duration value probes also passed.
 
 ## Entries without specified behavior

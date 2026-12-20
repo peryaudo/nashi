@@ -477,7 +477,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-91/129 PASS, with 21 FAIL and 17 TRAP, as detailed in the known-gaps memo.
+94/131 PASS, with 21 FAIL and 16 TRAP, as detailed in the known-gaps memo.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment in both scale orders.
@@ -521,20 +521,38 @@ U33 and the center and placement observations in Q17.
   at 8×8 the bytes are 54, 64, 63, 63, 63, 68; at 11×11 they are 54, 60, 62, 69,
   69, 61, 60, 65, 74. Alpha is 255 in every sample. The different values even for
   identical interior source footprints show that a simple box average does not account
-  for the reduction filter. Its weights and treatment of image edges remain unsettled.
-  The target reports an unimplemented rendering operation for interpolated reduction.
+  for the reduction filter. The impulse observations below identify a more suitable model.
 
-### Additional reduction probes awaiting the oracle
+- Q13, `reduction_impulse_integral` and `reduction_impulse_fractional`: each records
+  complete destination rows while sweeping a white column across all 32 source offsets,
+  on a black opaque background. The output widths are 8 and 11. When the flag is false,
+  the integral probe selects source columns 2, 6, 10, 14, 18, 22, 26 and 30, all at
+  full intensity; the fractional probe agrees with the magnification phase staircase.
+  With the flag true, the first destination column receives 156, 51, 36, 19, 4 from
+  source columns 0 through 4 for width 8, and 168, 65, 30, 2 from columns 0 through 3
+  for width 11. Other source columns give zero there. At width 8, destination column 1
+  receives 12, 29, 46, 57, 55, 43, 26, 10 from columns 1 through 8. At width 11,
+  destination column 5 receives 14, 48, 76, 80, 48, 14 from columns 13 through 18.
+  The black background clips negative lobes, so these are observed nonnegative
+  responses rather than a direct measurement of all signed coefficients. All alpha
+  samples are 255.
 
-- Q13, `reduction_impulse_integral` and `reduction_impulse_fractional`: a 32×32 opaque
-  black bitmap with one white column is reduced to 8×8 and 11×11, respectively. Each
-  probe sweeps the white column through every source offset from 0 through 31, for both
-  `shouldInterpolate` values. It records every pixel in the middle destination row,
-  including the first and last pixel centers. Together these rows measure the response
-  to each individual source column across the destination, separating the weights and
-  edge handling that the periodic input of `reduction_filtering` cannot distinguish.
+  The shapes and symmetry of the two impulse sweeps support the following reduction
+  model. For source length N and destination length M, align the first and last pixel
+  centers and use scale s=(N−1)/(M−1). A destination index j has source center j*s.
+  Use a two-lobe windowed sinc, sinc(t)*sinc(t/2), for t=(i−j*s)/s within |t|≤2;
+  extend the source edge samples, normalize the signed weights to sum to one, and
+  apply the separable filter to premultiplied components. The periodic input of
+  `reduction_filtering` also constrains the negative contributions. The target uses
+  cumulative eight-bit weight quantization to conserve the weights' sum; the exact
+  internal coefficient rounding is not established by the oracle. The target judges
+  both impulse probes and the periodic reduction probe as passing.
 
 ### Not probed
 
+- Interpolated reduction in which only one axis shrinks, or a destination axis smaller than two
+  pixels (which the target rejects), and exact signed coefficient values (a gray background with white and black
+  impulses would expose those). The reduction goldens use square opaque bitmaps and
+  opaque black backgrounds.
 - A resizable image in a view smaller than its caps, or caps on an oriented image.
   The sampled rectangles of Q17 use an upright image and nonoverlapping caps.
