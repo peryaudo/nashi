@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_idle_locations",
+  "records": [
+    {
+      "key": "detachedCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "detachedLocation",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "attachedCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attachedWindowLocation",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "attachedViewLocation",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c8493ee292c0eaaf5df0768e3920e426330dfed2687c8067eac70efd69a3b06"
+}

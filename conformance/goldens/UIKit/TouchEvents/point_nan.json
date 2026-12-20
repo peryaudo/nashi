@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/point_nan",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b75c9269564155c41a9a75f159eb05a3a1eb7c9f85712c16d75338e2478b70c8"
+}

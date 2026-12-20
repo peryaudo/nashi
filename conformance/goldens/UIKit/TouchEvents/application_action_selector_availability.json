@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/application_action_selector_availability",
+  "records": [
+    {
+      "key": "missingResponds",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "availableResponds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8367eafcda4678db1fb5b7bed74943d4411a6221aa3450e466073d5a6a267173"
+}
