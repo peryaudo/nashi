@@ -88,7 +88,7 @@ private struct Measured<Content: View>: View {
 private func rows(_ journal: Journal, height: CGFloat) -> some View {
     Measured(journal: journal, name: "content", content: List {
         Measured(journal: journal, name: "first", content: Color.red.frame(height: height))
-        Measured(journal: journal, name: "second", content: Color.blue.frame(height: height + 10))
+        Measured(journal: journal, name: "second", content: Color.red.frame(height: height + 10))
     })
 }
 
