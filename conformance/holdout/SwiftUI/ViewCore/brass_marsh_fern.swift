@@ -69,7 +69,11 @@ private func observe<V: View>(_ root: V, _ journal: Journal, _ r: Recorder,
         ProbeRunLoop.run(for: 0.045)
         r.record(name + "Counts", journal.counts)
         r.record(name + "Values", journal.values)
-        r.record(name + "Frames", journal.frames)
+        if journal.frames.isEmpty {
+            r.record(name + "Frames", journal.frames)
+        } else {
+            r.record(name + "Frames", journal.frames, as: .geometry)
+        }
         r.snapshotCurrent(name + "Tree", host.view)
         ProbeRunLoop.run(for: 0.025)
         r.record(name + "LateCounts", journal.counts)
@@ -87,11 +91,11 @@ private func observe<V: View>(_ root: V, _ journal: Journal, _ r: Recorder,
 private struct Root: View {
     let journal: Journal
     @State private var selection = 0
-    
+
     var body: some View {
         journal.note("root", selection)
         journal.changes["root"] = { selection = $0 }
-        
+
         return Leaf(name: "child", journal: journal).id(selection)
     }
 }
