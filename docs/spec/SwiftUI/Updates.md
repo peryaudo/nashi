@@ -258,4 +258,16 @@ These are alternate inputs to the respective public observations above. Public o
   They observe equality calls and body evaluations for wrapped and plain children, each with
   and without child state, while all child inputs remain constant.
 
-These additions await oracle observations.
+The oracle records one collection appearance when mounted, then a member appearance for
+each appended or inserted ID and a member disappearance for the removed ID, following the
+updated preference delivery (`appear_dynamic_collection`). Existing member bodies remain
+unevaluated during these membership changes.
+
+All four unchanged-child probes (`equatable_plain_unchanged_stateful`,
+`equatable_plain_unchanged_stateless`, `equatable_wrapped_unchanged_stateful`,
+`equatable_wrapped_unchanged_stateless`) record neither a child body evaluation nor a
+call to equality on the first unrelated parent update. The second unrelated parent
+update records one call to equality and no child body evaluation. This also applies
+to children holding State. The target compares the stored fields on the first
+input comparison, using the initial inputs of mounted dynamic properties rather
+than their storage identities.

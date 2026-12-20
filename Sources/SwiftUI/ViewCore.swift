@@ -170,14 +170,9 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompar
     }
     if let lhs = lhs as? any MountProperty { return lhs.sameInput(as: rhs) }
     var semanticEqual = false
-    if let comparable = lhs as? any Equatable {
-        if firstComparison == .input, lhs is any View {
-            func compare<T: Equatable>(_ lhs: T) -> Bool {
-                guard let rhs = rhs as? T else { return false }
-                return sameRepresentation(lhs, rhs)
-            }
-            return compare(comparable)
-        }
+    // The first comparison of Equatable view inputs compares their fields, including
+    // dynamic properties by their inputs rather than the identity of their storage.
+    if let comparable = lhs as? any Equatable, !(firstComparison == .input && lhs is any View) {
         func compare<T: Equatable>(_ lhs: T) -> Bool {
             guard let rhs = rhs as? T else { return false }
             return lhs == rhs
