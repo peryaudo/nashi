@@ -15,6 +15,7 @@ declaration on the target. "Declared" here means that it traps when used. Page: 
 
 ## Not named by the goal
 
+- Glyph rasterization: the target rasterizes no glyphs of a mounted `Text`. It allocates the measured layout space, which contains no visible text. `multilineTextAlignment` reaches only the computed line rectangles used to determine the text's bounds; visible lines are not drawn.
 - Formatted content: `Text.init(_:style:)`, `init(_:format:)`, `init(_:formatter:)`, `init(timerInterval:pauseTime:countsDown:showsHours:)`, and the interpolations with `format:`, `formatter:`,
   `style:`, `timerInterval:` and `accessibilityName:`.
 - `Text` from a `LocalizedStringResource`.
@@ -31,7 +32,7 @@ with `membersTranscribed` false. What is missing stays so until these areas are 
 
 ## Cannot be observed
 
-- Where each line lies under `multilineTextAlignment`: the frame of the text does not change, and PROMPT.md §7.1 allows no sampling of glyphs. The target `test_swiftui_text_line_alignment` verifies the computed line origins for all three alignments and both layout directions. Oracle line positions remain unverified.
+- Where visible lines lie under `multilineTextAlignment`: PROMPT.md §7.1 allows no sampling of glyphs. The target `test_swiftui_text_line_alignment` verifies only the computed line rectangles for all three alignments and both layout directions. Glyph placement and rasterization remain unimplemented, and oracle line positions remain unverified.
 - A string catalog compiled by Xcode: the oracle's host has no resource build ([Resources](../nashi/Resources.md)). Probes look strings up in a bundle of `.strings` tables that they write themselves. The target `test_build_compiles_asset_and_string_catalogs` verifies localized interpolated Text sizing from compiled catalog resources in English and German.
   Plural and device variants of a catalog are refused by Nashi's resource build.
 - Widths of text in the system font: the target has another font. They are judged by the tolerance of `SystemFont/` ([SystemFont](../UIKit/SystemFont.md)).

@@ -12,7 +12,7 @@ The oracle has run for this area. "Documented behavior" summarizes the cited pag
 
 What must match is the size and the global frame of a `Text` and of its neighbors, the structural snapshot, and the `body` counts after each step, for views whose updates come
 to rest and for ordinary sizes. Feedback that does not come to rest, and non-finite or degenerate input, are outside the bound; the gaps file holds them. The set
-of probes closes after the second review round.
+of probes closes after the second review round. The target implements Text geometry and font-dependent measurement. Mounted Text currently rasterizes no glyphs and its allocated space contains no visible text. `multilineTextAlignment` affects the computed line rectangles and the resulting bounds only. The rendering limitation is recorded in the gaps file.
 
 ## Sources
 
@@ -241,7 +241,7 @@ Remaining observations include explicit format specifiers for Bool and Character
 
 - The target measures a custom face with the same HarfBuzz font backend as UIKit and CoreText. When a cluster is absent it tries the configured system face. This matters for the French numeric grouping character; the target reports 222.333333 points for the French sample and the oracle 246.333333. The original `number_locale` oracle record does not establish its fallback face. The refreshed record uses the verbatim controls described below.
 
-The target unit tests `test_swiftui_text_line_alignment` and `test_build_compiles_asset_and_string_catalogs` passed together. The former checks the computed rectangles of the two lines for leading, center and trailing alignment in both layout directions. The latter builds the catalog and compares mounted-controller fitting sizes with verbatim controls in two locales.
+The target unit tests `test_swiftui_text_line_alignment` and `test_build_compiles_asset_and_string_catalogs` passed together. The former checks the computed rectangles of the two lines for leading, center and trailing alignment in both layout directions, which are used for sizing. It does not exercise glyph rasterization. The latter builds the catalog and compares mounted-controller fitting sizes with verbatim controls in two locales.
 
 ## First review probe changes
 
