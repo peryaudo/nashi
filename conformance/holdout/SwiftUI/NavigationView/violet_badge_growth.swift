@@ -127,7 +127,8 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.12)
         window.layoutIfNeeded()
-        r.snapshotCurrent(phase + "Tree", host.view)
+        let contentView: UIView = controllers(host).first?.topViewController?.view ?? host.view
+        r.snapshotCurrent(phase + "ContentTree", contentView)
         r.record(phase + "Counts", journal.counts)
         r.record(phase + "LocalFrames", journal.local, as: .geometry)
         let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) },

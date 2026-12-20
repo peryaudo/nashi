@@ -32,14 +32,14 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 `NavigationViewStyle.automatic`, `NavigationViewStyle.columns`, `DefaultNavigationViewStyle` and `ColumnNavigationViewStyle` are now on the branch, with `nashiUnimplemented` bodies until the
 implementer makes `automatic` work; whether they pass on the target is for the judge.
 
-Open, with no probe on the branch: whether `.automatic` gives the same tree, frames and counts as no modifier in a compact width, and what `.columns` gives there (memo D7a, D7b).
+Open pending oracle readings: `titled_automatic_style` and `titled_columns_style` mount the same root as `titled_default` (memo D7a, D7b). The columns layout is excluded by the item goal and waits for the declared column style to be implemented.
 
 ## Title label geometry
 
 Cause, as traced in the memo ("Widths of the title labels"): the small view is the bar's title label and its text, which the bar sets from `navigationTitle` and draws in the system's title font unless the
 bar's title text attributes name another ([largeTitleTextAttributes](https://developer.apple.com/documentation/uikit/uinavigationbar/largetitletextattributes)). Its width follows text in the system font,
-so the difference is not a fault of the target, and the strict comparison of it in these probes breaks PROMPT.md §7.3. This is a probe finding for the probe author: give the labels a test font through
-the bar's title text attributes, if SwiftUI takes them (unspecified, memo), or take the label frames out of the strict snapshot and probe them under `SwiftUI/SystemFont`, with new goldens from the oracle.
+so the difference is not a fault of the target, and the strict comparison of it in these probes breaks PROMPT.md §7.3. The revised probes snapshot the content controller view at strict tolerance and retain all full hosting hierarchy snapshots with font-dependent label widths in `SwiftUI/SystemFont` under the
+`navigation_view_` prefix. The oracle must regenerate the affected goldens. Whether the SwiftUI bar takes a test font through UIKit appearance attributes is open.
 The blank label (7.333333 against 9.666667) and the large B (22.333333 against 24.666667) differ by more than that directory's tolerance of 2 points or 5%.
 
 The judge's report before that answer:

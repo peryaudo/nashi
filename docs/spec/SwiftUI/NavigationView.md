@@ -104,8 +104,7 @@ automatic container has not yet published its title). Their text is set by the b
 the system's title font [LTA]. A label's width follows the advances of its text in that font, and the target has no Apple font (PROMPT.md §2.1.8; the test fonts stand in for it, layer L3'), so a strict comparison of these widths compares
 system-font text. The goldens agree in proportion: the oracle's large A (24.0) is about twice its inline A (11.666667), and the target's two widths (24.666667, 12.333333) keep that ratio with another font's advance.
 
-So these widths fall under the rule of PROMPT.md §7.3: they are not a fault of the target's layout of the bar, and a probe that compares them strictly is a probe finding. Two ways answer it within the
-rules, and which one holds is open:
+These widths fall under PROMPT.md §7.3. The revised probes take the second approach below. The alternative of setting a test font through the appearance proxy remains unverified:
 
 - The bar's title text attributes (`UINavigationBar.appearance()` or a `UINavigationBarAppearance` with `titleTextAttributes` and `largeTitleTextAttributes`) name a test font of `conformance/fonts/`.
   Whether a SwiftUI `NavigationView` takes the appearance proxy's attributes is not documented. Unspecified: confirm with a probe that sets a test font of a known advance through the proxy and records the
@@ -113,7 +112,11 @@ rules, and which one holds is open:
 - The label frames leave the strict snapshot of these probes, and their widths are probed under `SwiftUI/SystemFont` with that directory's tolerance. Note that the blank label (7.333333 against 9.666667)
   and the large B after the title change (22.333333 against 24.666667) differ by more than 2 points and 5%, so even there they would fail; the blank label's width is that of the system font's space.
 
-The frames of bar and content, the item preference, the title values and the body counts do not depend on the font and are judged strictly as they are.
+The revised NavigationView cases with title labels snapshot the top navigation controller's content view, leaving the full hosting hierarchy snapshots in `SwiftUI/SystemFont` under the
+`navigation_view_` prefix. The no-label cases retain their full hosting hierarchy snapshots in NavigationView. All original counts, content and toolbar preference frames, bar frames,
+controller stack sizes, titles and label texts are still recorded at strict tolerances in NavigationView. The roots and toolbar content draw colors, with no probe-placed text.
+The new `titled_automatic_style` and `titled_columns_style` mount and settle the same root as `titled_default`, recording its content tree, frames, label texts and counts; their
+oracle readings are pending. The full hierarchy SystemFont copies also await the oracle.
 
 ## Not probed
 
@@ -155,4 +158,4 @@ The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, 
 
 The mounted probes use UIApplication.windows to save the previous key window. Its documented membership includes hidden and shown app-owned windows (UIKit/FirstAppInventory.md, B1); the target tracks live windows weakly at creation, in creation order for the currently supported normal window level. Ordering across levels and lifetime observations of this application-wide property remain unprobed.
 
-The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. The repaired probes use Color(UIColor.blue) for the toolbar color. They record empty arrays with exact comparison and nonempty arrays with geometry comparison.
+The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the structural snapshots described above after settling the run loop. The previous key window and animation setting are restored on return. The repaired probes use Color(UIColor.blue) for the toolbar color. They record empty arrays with exact comparison and nonempty arrays with geometry comparison.
