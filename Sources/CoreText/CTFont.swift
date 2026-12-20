@@ -155,4 +155,4 @@ public func CTFontGetXHeight(_ font: CTFont) -> CGFloat {
 }
 public func CTFontCopyPostScriptName(_ font: CTFont) -> CFString { font.face.postScript }
 public func CTFontCopyFamilyName(_ font: CTFont) -> CFString { font.face.family }
-public var kCTFontAttributeName: CFString { "NSFont" }
+public let kCTFontAttributeName: CFString = "NSFont"
