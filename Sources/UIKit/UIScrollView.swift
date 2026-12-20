@@ -45,6 +45,17 @@ open class UIScrollView: UIView {
             updateAdjustedInset()
         }
     }
+    open override var bounds: CGRect {
+        get { super.bounds }
+        set {
+            let oldSize = super.bounds.size
+            super.bounds = newValue
+            if oldSize != super.bounds.size {
+                constrainOffset()
+                updateAdjustedInset()
+            }
+        }
+    }
     open var contentOffset: CGPoint {
         get { bounds.origin }
         set {
@@ -96,30 +107,27 @@ open class UIScrollView: UIView {
     }
     private var previousAdjustedInset: UIEdgeInsets = .zero
     private var hasEnteredVisibleWindow = false
-    private func updateAdjustedInset(followLeadingEdge: Bool = false, translateOffset: Bool = false) {
+    private func updateAdjustedInset(clampOffset: Bool = false, translateOffset: Bool = false) {
         let adjusted = adjustedContentInset
         let previous = previousAdjustedInset
         guard adjusted != previous else { return }
         previousAdjustedInset = adjusted
-        var offset = contentOffset
-        if translateOffset || followLeadingEdge {
-            if translateOffset || offset.x == -previous.left {
-                let x = offset.x + previous.left - adjusted.left
-                if x.isFinite { offset.x = x }
-            }
-            if translateOffset || offset.y == -previous.top {
-                let y = offset.y + previous.top - adjusted.top
-                if y.isFinite { offset.y = y }
-            }
+        if translateOffset {
+            var offset = contentOffset
+            let x = offset.x + previous.left - adjusted.left
+            let y = offset.y + previous.top - adjusted.top
+            if x.isFinite { offset.x = x }
+            if y.isFinite { offset.y = y }
+            if offset != contentOffset { contentOffset = offset }
         }
-        if offset != contentOffset { contentOffset = offset }
+        if clampOffset { constrainOffset() }
         adjustedContentInsetDidChange()
     }
     open var contentInset: UIEdgeInsets = .zero {
-        didSet { updateAdjustedInset(followLeadingEdge: contentSize == .zero) }
+        didSet { updateAdjustedInset(clampOffset: true) }
     }
     open var contentInsetAdjustmentBehavior: UIScrollView.ContentInsetAdjustmentBehavior = .automatic {
-        didSet { updateAdjustedInset(followLeadingEdge: contentInsetAdjustmentBehavior == .never) }
+        didSet { updateAdjustedInset(clampOffset: contentInsetAdjustmentBehavior == .never) }
     }
     open func adjustedContentInsetDidChange() {} // Default callback, memo D16.
     internal override func windowAttachmentDidChange() {
@@ -134,12 +142,11 @@ open class UIScrollView: UIView {
     open override func layoutSubviews() {
         super.layoutSubviews()
         updateWindowInsets()
-        let requestedOffset = contentOffset
         constrainOffset(duringLayout: true)
-        layoutIndicators(requestedOffset: requestedOffset)
+        layoutIndicators()
     }
 
-    private func layoutIndicators(requestedOffset: CGPoint) {
+    private func layoutIndicators() {
         guard indicatorViews.count == 2 else { return }
         let inset = adjustedContentInset
         let width = bounds.width
@@ -155,13 +162,14 @@ open class UIScrollView: UIView {
         // S23: each axis has its own track, with the horizontal track
         // stopping short of the vertical indicator.
         func thumb(viewport: CGFloat, extent: CGFloat, leading: CGFloat, trailing: CGFloat,
-                   offset: CGFloat, requested: CGFloat, vertical: Bool) -> (CGFloat, CGFloat) {
+                   offset: CGFloat, vertical: Bool) -> (CGFloat, CGFloat) {
             let total = extent + leading + trailing
             let track = max(0, viewport - (vertical ? 6 : 9))
             let distance = max(0, total - viewport)
             if total < viewport {
-                let length = max(0, min(track, total - 6))
-                let position = requested > -leading ? viewport - 3 - length : 3
+                let minimumLength: CGFloat = 7
+                let length = max(minimumLength, min(track, total - 6))
+                let position = min(viewport - 3 - length, 3 + track - minimumLength)
                 return (align(offset + position), align(length))
             }
             let length = distance == 0 ? track : max(36, align(track * (viewport / total)))
@@ -174,10 +182,10 @@ open class UIScrollView: UIView {
         let offset = contentOffset
         let (y, verticalLength) = thumb(viewport: height, extent: contentSize.height,
             leading: inset.top, trailing: inset.bottom, offset: offset.y,
-            requested: requestedOffset.y, vertical: true)
+            vertical: true)
         let (x, horizontalLength) = thumb(viewport: width, extent: contentSize.width,
             leading: inset.left, trailing: inset.right, offset: offset.x,
-            requested: requestedOffset.x, vertical: false)
+            vertical: false)
         indicatorViews[0].frame = CGRect(x: offset.x + width - 6, y: y, width: 3, height: verticalLength)
         indicatorViews[1].frame = CGRect(x: x, y: offset.y + height - 6, width: horizontalLength, height: 3)
         for indicator in indicatorViews { indicator.updateThumb() }

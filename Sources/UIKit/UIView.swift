@@ -31,6 +31,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var cachedSubviews: [UIView]?
     private weak var attachedWindow: UIWindow?
     private var hasAttachedWindow = false
+    private var lastSafeAreaInsets: UIEdgeInsets = .zero
     private static var animationsEnabled = true
     // The layer owner is weak and has cleared when the parent begins teardown.
     private var releasingSuperview: Unmanaged<UIView>?
@@ -352,12 +353,13 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func layoutMarginsDidChange() { nashiUnimplemented("UIView.layoutMarginsDidChange()") }
     open var safeAreaInsets: UIEdgeInsets {
-        guard let host = (self as? UIWindow) ?? window, host.hasBeenShown, !isHidden else { return .zero }
+        guard let host = (self as? UIWindow) ?? window, host.hasBeenShown else { return lastSafeAreaInsets }
         // Pinned screen safe area, UIScrollView/adjusted_window_small.
         let screenFrame = host.screen.bounds
         let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
-        return UIEdgeInsets(top: min(rect.height, max(0, screenFrame.minY + 62 - rect.minY)),
-                            left: 0, bottom: min(rect.height, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
+        lastSafeAreaInsets = UIEdgeInsets(top: min(rect.height, max(0, screenFrame.minY + 62 - rect.minY)),
+                                          left: 0, bottom: min(rect.height, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
+        return lastSafeAreaInsets
     }
     open func safeAreaInsetsDidChange() { nashiUnimplemented("UIView.safeAreaInsetsDidChange()") }
     open var insetsLayoutMarginsFromSafeArea: Bool {

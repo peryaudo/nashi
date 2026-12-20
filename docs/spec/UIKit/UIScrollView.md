@@ -99,7 +99,7 @@ Insets
 - D14. `automatic` always adjusts vertically for the content view of a controller shown by a navigation or tab bar
   controller, and adjusts horizontally where the scroll view scrolls horizontally and the safe area is not zero there
   [cases]. What it does outside such a controller is not said; see S16.
-- D15. The safe area insets of a view are zero while it is in no hierarchy or not visible [safe]. The simulator retains the adjusted safe-area contribution for a scroll view whose previously shown window is hidden, as observed in S18.
+- D15. The safe area insets of a view are zero while it is in no hierarchy or not visible [safe]. The simulator retains the previously established safe-area insets of a scroll view through detachment or hiding the view, parent or window, as observed in S18.
 - D16. `adjustedContentInsetDidChange()` is called on the scroll view when the adjusted insets change [didChange].
 
 Others that touch the goal
@@ -283,27 +283,36 @@ remain separate.
   Previously established safe-area contributions persist through the window's hide/show
   transition, contrary to a reading of D15 in which a hidden ancestor resets those insets.
 
-## Additional probes awaiting oracle answers
+## Boundary transition oracle answers
 
-- S9: `frame_resize_*` and `bounds_resize_*` with the names ending in `negative` or `beyond`
-  distinguish immediate from layout-time clamping when an existing out-of-range offset is
-  followed by a smaller or larger viewport. Each starts with the standard frame and content
-  and records the offset before resizing, immediately afterward, and after layout.
-- S23: `snapshot_indicator_second_layout` records a small-content hierarchy on successive
-  layouts without assigning another offset. `snapshot_indicator_nonpositive_extent` tests
-  negative insets that make the total width zero and total height negative.
-  `snapshot_indicator_tiny_viewport` tests an overflowing content size in a 10 by 12 viewport.
-  `snapshot_indicator_late_subview` records sibling order before and after adding a child
-  to a scroll view whose offset has already changed and whose hierarchy has been laid out.
-- S14: `inset_offset_fitting`, `inset_offset_zero_width`, `inset_offset_zero_height` and
-  `inset_offset_empty_nonleading` distinguish the exact zero-size case from fitting and
-  partially empty content, and test an empty view with a nonleading offset.
-  `inset_offset_reduce_leading` starts at the old negative leading edge with overflowing
-  content and reduces the inset before resetting it. Each records offsets immediately
-  after each inset change and after layout.
-- S18: `adjusted_behavior_nonleading` changes adjustment to never and back after assigning
-  an offset away from the leading edge in a shown window. `adjusted_detach_reattach` removes
-  and returns the view to the shown window. `adjusted_hide_scroll` and `adjusted_hide_parent`
-  separately hide and show the scroll view and its containing view. Each records safe-area
-  insets, adjusted insets and offset before and immediately after the transitions and after
-  layout. These observations are needed to establish the adjustment and visibility rules.
+- S9: The eight `frame_resize_*` and `bounds_resize_*` probes ending in
+  `negative` or `beyond` record immediate clamping when either viewport size
+  changes. The negative offset becomes (0, 0). For the beyond-end offset,
+  enlargement to (160, 130) gives (140, 270), and reduction to (60, 50) gives
+  (240, 350). Layout leaves those offsets unchanged.
+- S14: `inset_offset_fitting`, `inset_offset_zero_width` and
+  `inset_offset_zero_height` show that a content inset change clamps each axis
+  independently. When the total extent including the new insets fits, the
+  offset is the negative leading inset on that axis. Overflowing axes retain
+  in-range offsets. `inset_offset_empty_nonleading` moves both axes to the
+  leading inset even from a nonleading offset. `inset_offset_reduce_leading`
+  clamps from (-20, -10) to (-8, -4) when the leading insets shrink, then to
+  (0, 0) when they are removed. Layout does not change these values.
+- S18: `adjusted_behavior_nonleading` records safe-area insets (62, 0, 34, 0)
+  throughout. Changing automatic adjustment to never clamps the offset from
+  (20, 35) to (20, 26) immediately. Switching back retains (20, 26).
+  `adjusted_detach_reattach`, `adjusted_hide_scroll` and
+  `adjusted_hide_parent` record the same safe-area insets, adjusted insets
+  and offset (20, 35) after each transition and after layout. These observed
+  retention rules contradict D15's general statement about a view without
+  a visible hierarchy. The model retains the last established inset when
+  the window is unavailable and recomputes it when the view has a shown window.
+- S23: `snapshot_indicator_second_layout` shows identical leading/trailing
+  geometry after the second layout. For fitting content the model uses
+  trailing alignment and a minimum thumb length of 7 points, which is
+  observed in `snapshot_indicator_nonpositive_extent` for zero and negative
+  total extents. The minimum-length thumb ends within its track, which
+  reserves an additional 3 points at the horizontal trailing edge. `snapshot_indicator_tiny_viewport` retains the 36-point
+  minimum overflowing thumb even when wider or taller than the viewport.
+  `snapshot_indicator_late_subview` shows ordinary insertion order: a child
+  added after the indicators stays above them.
