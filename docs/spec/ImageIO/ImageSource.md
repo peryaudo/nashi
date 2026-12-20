@@ -494,6 +494,43 @@ dictionaries, layouts and sample values.
   fixtures cover conversion rounding, over composition and subsampling in
   the holdout set, whose coverage is recorded under `conformance/holdout/`.
 
+## Additional follow-up probes awaiting oracle observations
+
+- The legacy APNG frame and PNG/JPEG subsampling probes now read the same
+  provider samples through Foundation Data. The existing layout, drawn
+  pixel, frame order and source observations are retained, including
+  `apng_default_excluded`, `frame_order_png_over`, `subsample_png_2` and
+  `subsample_jpeg_odd_8`.
+- U24 and U29: `jpeg_gray_ac_unit`, `jpeg_gray_ac_positive`,
+  `jpeg_gray_ac_negative`, `jpeg_gray_ac_half_dc` and
+  `jpeg_gray_ac_large` isolate full-resolution inverse-transform rounding
+  from YCbCr conversion. Each is a baseline grayscale JPEG with unit
+  quantization and 64 blocks in raster order. The first has DC only;
+  block n has the same DC and one nonzero AC coefficient at zigzag
+  position n, covering every frequency. The fixtures vary the sign
+  and magnitude of the coefficient, including a half-integer DC offset
+  and a negative DC offset. The probes record the full visible provider
+  rows at native resolution, with stride padding excluded. Local fixture
+  decoding independently verifies the encoded single-coefficient blocks.
+- U24: the original `decode_jpeg_cmyk_provider` golden records
+  kCGColorSpaceGenericCMYK and four provider samples. The new
+  `jpeg_cmyk_conversion_ramps` uses that decoded color space for
+  `CGColor.converted(to:intent:options:)` with default intent and sRGB.
+  Inputs include each channel ramp on zero and nonzero CMYK baselines,
+  equal-CMY ramps at two black levels, and the four original JPEG colors.
+  The companion `jpeg_cmyk_drawn_ramps` decodes the same JPEG, records
+  its layout, decode array and provider samples, and draws into an 8-bit
+  premultiplied-last sRGB bitmap. Each sampled pixel is at the center of
+  a constant 8 × 8 block. The two observations distinguish conversion
+  arithmetic from JPEG provider representation and the bitmap drawing
+  path. The sample values in the original provider golden complement
+  the corresponding nominal CMYK fixture values; the new decode array
+  and drawing observations test how the image represents those values.
+  Existing GenericCMYK conversion evidence is in
+  CoreGraphics/ColorSpaces, I4 (`icc_color_roundtrip_cmyk`).
+- Alternate grayscale coefficient and CMYK ramp fixtures cover the same
+  behavior in the holdout set under `conformance/holdout/`.
+
 ## Probe coverage
 
 The compile probes exercise the named declarations and UIKit import visibility. Public

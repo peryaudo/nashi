@@ -1,10 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Linux zlib/Pillow, source-blended half-alpha middle patch; explicit disposal and nonoverlapping final patch.
 import Foundation
-import func CoreFoundation.CFGetTypeID
-import func CoreFoundation.CFBooleanGetTypeID
-import func CoreFoundation.CFDataGetLength
-import func CoreFoundation.CFDataGetBytePtr
 import CoreGraphics
 import ImageIO
 import ProbeKit
@@ -24,19 +20,17 @@ func probe_ImageIO_ImageSource_frame_composition_png_background(_ r: Recorder) {
         r.record(label + "_space", image.colorSpace.flatMap { $0.name }.map { String(describing: $0) })
         r.record(label + "_model", image.colorSpace?.model.rawValue)
         let points = [(w/4, h/4), (3*w/4, h/4), (w/4, 3*h/4), (3*w/4, 3*h/4), (w/2, 3*h/8), (w/2, 5*h/8), (5*w/6, 5*h/8), (w/12, h/8)]
-        if let bytes = image.dataProvider?.data {
-            let length = CFDataGetLength(bytes)
-            if let base = CFDataGetBytePtr(bytes) {
-                var samples: [[UInt8]] = []
-                for (x, y) in points {
-                    let first = y * image.bytesPerRow + x * image.bitsPerPixel / 8
-                    let count = max(1, (image.bitsPerPixel + 7) / 8)
-                    if first >= 0 && first + count <= length {
-                        samples.append(Array(UnsafeBufferPointer(start: base + first, count: count)))
-                    }
+        if let data = image.dataProvider?.data {
+            let bytes = Array(data as Data)
+            var samples: [[UInt8]] = []
+            for (x, y) in points {
+                let first = y * image.bytesPerRow + x * image.bitsPerPixel / 8
+                let count = max(1, (image.bitsPerPixel + 7) / 8)
+                if first >= 0 && first + count <= bytes.count {
+                    samples.append(Array(bytes[first..<(first + count)]))
                 }
-                r.record(label + "_provider", samples)
             }
+            r.record(label + "_provider", samples)
         }
         guard let space = CGColorSpace(name: CGColorSpace.sRGB),
               let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w*4, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),

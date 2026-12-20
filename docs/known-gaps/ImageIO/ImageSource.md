@@ -22,18 +22,19 @@ probe passes with both orders identical.
 The target lacks the CoreFoundation module imported by the following public
 probes. For pixel readback, CoreGraphics exposes provider data as Foundation
 Data, so the probe author can measure the provider bytes directly. The
-ordinary PNG and JPEG decode and independent provider probes now use Data.
+ordinary PNG and JPEG decode and independent provider probes now use Data,
+as do the APNG frame and PNG/JPEG subsampling probes. The original
+provider and drawn samples are preserved, pending refreshed goldens.
 The following list identifies the remaining CoreFoundation-import dependencies.
 
-  `apng_default_excluded`, `decode_gif`,
+  `decode_gif`,
   `decode_webp`, `decode_webp_lossy`, `decode_webp_translucent`, `float_rgb16_false`,
   `float_rgb16_true`, `float_sixteen_false`, `float_sixteen_true`, `frame_composition_gif_0`,
   `frame_composition_gif_1`, `frame_composition_gif_2`, `frame_composition_gif_background`, `frame_composition_gif_previous`,
-  `frame_composition_png_0`, `frame_composition_png_1`, `frame_composition_png_2`, `frame_composition_png_background`,
-  `frame_composition_png_over`, `frame_composition_png_previous`, `frame_composition_png_source`, `frame_composition_webp_0`,
+  `frame_composition_webp_0`,
   `frame_composition_webp_background`, `frame_composition_webp_over`, `frame_composition_webp_source`, `frame_order_gif_background`,
-  `frame_order_gif_previous`, `frame_order_png_background`, `frame_order_png_over`, `frame_order_png_previous`,
-  `frame_order_png_source`, `frame_order_webp_background`, `frame_order_webp_over`, `frame_order_webp_source`,
+  `frame_order_gif_previous`,
+  `frame_order_webp_background`, `frame_order_webp_over`, `frame_order_webp_source`,
   `gif_extra`, `gif_header`, `gif_middle`, `gif_no_loop_extension`,
   `gif_short`, `gif_signature`, `incremental_empty`, `incremental_options_correct`,
   `incremental_options_empty_hint`, `incremental_options_empty_options`, `incremental_options_nil_options`, `incremental_options_numeric`,
@@ -83,12 +84,7 @@ The following list identifies the remaining CoreFoundation-import dependencies.
   `source_identity`, `source_options_empty`, `source_options_numeric_hint`, `source_options_unknown`,
   `subsample_gif_0`, `subsample_gif_1`, `subsample_gif_16`, `subsample_gif_2`,
   `subsample_gif_3`, `subsample_gif_4`, `subsample_gif_8`, `subsample_gif_minus2`,
-  `subsample_jpeg_0`, `subsample_jpeg_1`, `subsample_jpeg_16`, `subsample_jpeg_2`,
-  `subsample_jpeg_3`, `subsample_jpeg_4`, `subsample_jpeg_8`, `subsample_jpeg_minus2`,
-  `subsample_jpeg_odd_2`, `subsample_jpeg_odd_4`, `subsample_jpeg_odd_8`, `subsample_png_0`,
-  `subsample_png_1`, `subsample_png_16`, `subsample_png_2`, `subsample_png_3`,
-  `subsample_png_4`, `subsample_png_8`, `subsample_png_minus2`, `subsample_png_odd_2`,
-  `subsample_png_odd_4`, `subsample_png_odd_8`, `subsample_webp_0`, `subsample_webp_1`,
+  `subsample_webp_0`, `subsample_webp_1`,
   `subsample_webp_16`, `subsample_webp_2`, `subsample_webp_3`, `subsample_webp_4`,
   `subsample_webp_8`, `subsample_webp_minus2`, `thumbnail_gif_absent`, `thumbnail_gif_always`,
   `thumbnail_gif_disabled`, `thumbnail_gif_none`, `thumbnail_jpeg_absent`, `thumbnail_jpeg_always`,
