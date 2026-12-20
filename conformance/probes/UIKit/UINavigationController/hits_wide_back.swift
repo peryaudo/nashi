@@ -71,7 +71,7 @@ func probe_UIKit_UINavigationController_hits_wide_back(_ r: Recorder) {
     let nav = UINavigationController(rootViewController: a)
     let b = UIViewController()
     b.view.backgroundColor = .white
-    b.title = "Chapter"
+    b.title = "A much longer chapter heading for the collection"
     a.navigationItem.backButtonTitle = "Return to the previous chapter"
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer { window.isHidden = true; window.rootViewController = nil }

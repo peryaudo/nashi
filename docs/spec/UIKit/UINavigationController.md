@@ -418,3 +418,27 @@ Stack assignment can call client code from willMove and didMove. A replacement s
 The latest `UIKit/SystemFont/navigation_font_fit_map_fine_379` and `navigation_font_fit_map_fine_380` goldens bracket the transition between rejection and acceptance at 379 and 380 points for the 288 2/3-point leading button and 34.470595-point inline title. `navigation_font_fit_width_414` rejects and `navigation_font_fit_width_418` accepts the same leading button with a 64.16101-point inline title. The leading origin is 16 at 402 and below, and 20 from 403 onward (`navigation_font_fit_width_402`, `navigation_font_fit_chapter_fine_403`), so the fit budget is consistent with two outer margins and two 12-point title gaps. The target uses the wider margin when the bar exceeds the pinned screen width; the transition for fractional widths or other screens is not established. The inline-width series at 402 accepts 53.192547 points and rejects 59.105364 points (`navigation_font_fit_inline_3`, `navigation_font_fit_inline_4`), consistent with the same budget. These binary decisions depend on the actual font widths, so a one-point oracle boundary need not be a one-point boundary for another font face.
 
 `navigation_font_hits_medium_back`, `navigation_font_labels_custom_back_title`, and `navigation_font_fit_map_fine_380` give the explicit back-label font no bold symbolic trait, matching the descriptor traits of regular and medium and differing from semibold and bold. The actual 17-point font compares unequal to all four ordinary factory candidates, while its measured width is between plain and semibold in the fit examples. The target selects a medium-weight substitute face for the distinct navigation configuration. The inline label uses the bold symbolic trait and measured semibold size; the 34-point label also has the bold trait (`navigation_font_value_root_untitled_large`). Both have inequality to the four ordinary factory candidates in their respective probes. The configuration is preserved by font copies and descriptor construction. Exact back-title weight, tracking and the effect of the configuration on arbitrary glyph advances are not established by descriptor-trait equality alone.
+
+
+### Font-relative back-title acceptance follow-up (awaiting oracle verification)
+
+The earlier width sweeps established the boundary for the simulator's face, with the actual label fonts and button widths recorded
+in the goldens cited above. A substitute face can have a different boundary even when the same fit rule is applied. The strict
+`hits_wide_back` now uses the same explicit back title over a much longer inline title, so its combined width is well beyond the
+pinned bar's capacity. Its prior near-boundary inputs remain in `UIKit/SystemFont/navigation_font_hits_wide_back`.
+
+Each SystemFont fit probe now first shows the same explicit back title over "Map" at the pinned width, where prior goldens establish
+that the label is present. It retains both actual label fonts and the leading button's measured width from that calibration. It then
+shows the original inline title in the original test window and records the test bar width, ordinary system-font measurements,
+calibrated descriptor traits and label/button sizes, and the actual inline label's measurement and geometry. The required width
+is the measured calibrated button width plus the inline title measured with the calibrated inline font, twice the observed leading
+margin of the test button, and two 12-point gaps. The SystemFont record of the required width preserves the measured threshold;
+the exact boolean compares the actual visible back-label count with the sign of available width minus required width. Additional
+relations check the button width (calibrated width if the title fits, square if omitted), and check any shown label against the
+calibrated label's font traits, measurement, and frame size. The calibration records exist regardless of the later decision.
+The original raw decisions and measured boundaries remain in the previous oracle results. The held-out fit probes in
+`UIKit/SystemFont` use the same two-window observations with their alternate inputs.
+
+Both windows are hidden and detached at the end of their respective observations; every probe drives the run loop for a total of
+0.24 seconds. No font name or private class is needed to calculate the fit. A failure to calibrate or find the leading control is
+recorded explicitly. The relative decisions and widths require fresh oracle answers and target verification.
