@@ -31,7 +31,22 @@ public macro ModelActor() = #externalMacro(module: "NashiSwiftDataMacros", type:
 
 public protocol PersistentModel: AnyObject, Observable, Hashable, Identifiable, SendableMetatype {}
 
+// Persistent identity is assigned and maintained by SwiftData/Store.
+public struct PersistentIdentifier: Hashable {
+    public static func == (lhs: PersistentIdentifier, rhs: PersistentIdentifier) -> Bool {
+        nashiUnimplemented("PersistentIdentifier.==(_:_:)")
+    }
+
+    public func hash(into hasher: inout Hasher) {
+        nashiUnimplemented("PersistentIdentifier.hash(into:)")
+    }
+}
+
 extension PersistentModel {
+    public var id: PersistentIdentifier {
+        nashiUnimplemented("PersistentModel.id")
+    }
+
     public static func == (lhs: Self, rhs: Self) -> Bool {
         nashiUnimplemented("PersistentModel.==(_:_:)")
     }

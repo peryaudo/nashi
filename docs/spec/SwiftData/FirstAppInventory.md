@@ -237,12 +237,17 @@ expansion explicitly adopts `Observable` and `PersistentModel` (which inherits
 `Observable`, `Hashable` and `Identifiable`) and uses the official Swift
 Observation toolchain macro to track stored mutable properties. The private
 `shouldNotifyObservers` member is the notification hook that this toolchain
-macro requires. The transient annotation excludes its property from
-that expansion. The attribute and relationship annotations have a peer role with
-no declarations of their own. Their persistence metadata and enforcement belong
-to `SwiftData/Store`, as do the equality and hash witnesses, the backing data and
-the model actor's context and executor. The actor expansion provides the
-container initializer and the `ModelActor` conformance. `ModelContainer` is
+macro requires. Stored mutable properties with `willSet` or `didSet` also
+receive that attribute. Computed properties and properties with the transient
+annotation are excluded. The attribute and relationship annotations have a
+peer role with no declarations of their own. Their persistence metadata and enforcement belong
+to `SwiftData/Store`, as do the identity, equality and hash witnesses, the
+backing data and the model actor's context and executor. The documented
+[`PersistentModel.id`](https://developer.apple.com/documentation/swiftdata/persistentmodel/id)
+returns a [`PersistentIdentifier`](https://developer.apple.com/documentation/swiftdata/persistentidentifier),
+whose Hashable requirement allows it to serve as an `Identifiable.ID`. Until the
+store supplies identity, these bodies trap through `nashiUnimplemented`. The
+actor expansion provides the container initializer and the `ModelActor` conformance. `ModelContainer` is
 marked `@unchecked Sendable` to support the documented nonisolated container
 requirement [mMA]. Its existing declaration holds no store state. The store
 implementation must preserve safe sharing. The direct oracle witness below
@@ -274,10 +279,25 @@ four additional witnesses. The five remaining Query witnesses are in the gaps fi
   The callback count is read immediately after the setter returns. See
   [Observation tracking](https://developer.apple.com/documentation/observation/withobservationtracking(_:onchange:)).
 
+### First-app target integration
+
+The target test `testFirstAppMacrosExpandAndCompileOnTarget` passed with three
+models declared in an extension of a caseless enum, relationships between the
+nested types with optional to-many inverses, a dictionary with optional values,
+an optional URL, and a final model actor. It also checks that a model's inferred
+`ID` is `PersistentIdentifier` and that reading `id` traps. The stored property
+with both observers notified once and preserved both observer effects, while the
+computed getter forms remained usable. These are target test results.
+
 ### Not probed (macros)
 
-- Equality and hashing of distinct unsaved model instances, and of one instance
-  before and after insertion and saving.
+- The exact identity type for a model that declares its own `id`, and the
+  identity, equality and hashing of distinct unsaved model instances and of
+  one instance before and after insertion and saving.
+- Observation of a stored property with `willSet` and `didSet`: register
+  tracking on the property, assign a new value and record the callback count
+  and both observer effects. The current expansion applies the same tracking
+  attribute to ordinary stored properties and those with observers.
 - The actor's initializer, executor and context on a container configured for
   memory only. Record whether the context's container is the same instance and
   whether repeated actor context reads yield the same object.

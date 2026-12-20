@@ -37,7 +37,14 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
         guard let variable = member.as(VariableDeclSyntax.self),
               variable.bindingSpecifier.tokenKind == .keyword(.var),
               !variable.modifiers.contains(where: { $0.name.tokenKind == .keyword(.static) || $0.name.tokenKind == .keyword(.class) }),
-              variable.bindings.allSatisfy({ $0.accessorBlock == nil }),
+              variable.bindings.allSatisfy({ binding in
+                  guard let block = binding.accessorBlock else { return true }
+                  guard case .accessors(let accessors) = block.accessors else { return false }
+                  return accessors.allSatisfy { accessor in
+                      accessor.accessorSpecifier.tokenKind == .keyword(.willSet) ||
+                      accessor.accessorSpecifier.tokenKind == .keyword(.didSet)
+                  }
+              }),
               !variable.attributes.contains(where: { attribute in
                   guard case .attribute(let syntax) = attribute else { return false }
                   return ["Transient", "ObservationIgnored", "ObservationTracked"].contains(syntax.attributeName.trimmedDescription.split(separator: ".").last.map(String.init) ?? "")

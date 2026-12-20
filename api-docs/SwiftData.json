@@ -184,6 +184,95 @@
       "membersTranscribed": false
     },
     {
+      "name": "PersistentModel.id",
+      "kind": "property",
+      "declaration": "var id: PersistentIdentifier { get }",
+      "url": "https://developer.apple.com/documentation/swiftdata/persistentmodel/id",
+      "requirementOf": "Identifiable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "area": "SwiftData/Store"
+    },
+    {
+      "name": "PersistentIdentifier",
+      "kind": "struct",
+      "declaration": "struct PersistentIdentifier",
+      "url": "https://developer.apple.com/documentation/swiftdata/persistentidentifier",
+      "membersTranscribed": false,
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "area": "SwiftData/Store"
+    },
+    {
+      "name": "PersistentIdentifier:Hashable",
+      "kind": "conformance",
+      "declaration": "extension PersistentIdentifier : Hashable",
+      "url": "https://developer.apple.com/documentation/swiftdata/persistentidentifier",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "area": "SwiftData/Store"
+    },
+    {
+      "name": "PersistentIdentifier.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: PersistentIdentifier, rhs: PersistentIdentifier) -> Bool",
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "area": "SwiftData/Store"
+    },
+    {
+      "name": "PersistentIdentifier.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "area": "SwiftData/Store"
+    },
+    {
       "name": "PersistentModel.==(_:_:)",
       "kind": "operator",
       "declaration": "static func == (lhs: Self, rhs: Self) -> Bool",

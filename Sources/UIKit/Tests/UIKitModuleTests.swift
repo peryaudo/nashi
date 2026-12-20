@@ -236,24 +236,55 @@ final class UIKitImportTests: XCTestCase {
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
         flags.swiftc_flags += ["-swift-version", "6"]
         let source = #"""
+            import Foundation
             import SwiftData
             import SwiftUI
 
-            @Model final class Country {
-                @Attribute(.unique) var code: String
-                @Relationship(inverse: \City.country) var cities: [City] = []
-                @Transient var cachedName: String? = nil
-                init(code: String) { self.code = code }
+            enum DBModel {}
+
+            extension DBModel {
+                @Model final class Country {
+                    @Attribute(.unique) var code: String
+                    @Relationship(inverse: \Region.countries) var regions: [Region] = []
+                    @Relationship(inverse: \Language.countries) var languages: [Language] = []
+                    var names: [String: String?] = [:]
+                    var website: URL?
+                    @Transient var cachedName: String? = nil
+                    @Transient var previousName: String? = nil
+                    @Transient var edits = 0
+                    var name = "" {
+                        willSet { previousName = name }
+                        didSet { edits += 1 }
+                    }
+                    var displayName: String { name }
+                    var displayCode: String { get { code } }
+                    init(code: String) { self.code = code }
+                }
+
+                @Model final class Region {
+                    var name: String
+                    var countries: [Country]?
+                    @Relationship(inverse: \Language.regions) var languages: [Language] = []
+                    init(name: String) { self.name = name }
+                }
+
+                @Model final class Language {
+                    var code: String
+                    var countries: [Country]?
+                    var regions: [Region]?
+                    init(code: String) { self.code = code }
+                }
             }
 
-            @Model final class City {
-                var name: String
-                var country: Country?
-                init(name: String) { self.name = name }
-            }
-
-            @ModelActor actor CountryStore {
+            @ModelActor final actor CountryStore {
                 func context() -> ModelContext { modelContext }
+            }
+
+            final class CallbackCount: @unchecked Sendable {
+                private let lock = NSLock()
+                private var count = 0
+                func increment() { lock.withLock { count += 1 } }
+                var value: Int { lock.withLock { count } }
             }
 
             func requireModel<T: PersistentModel>(_ model: T) -> T { model }
@@ -263,6 +294,7 @@ final class UIKitImportTests: XCTestCase {
                 _ = container.configurations
                 return actor
             }
+            func identity(_ model: DBModel.Country) -> PersistentIdentifier { model.id }
 
             #Preview("Countries") { fatalError("a preview body ran") }
             #Preview(traits: .fixedLayout(width: 120, height: 80)) { EmptyView() }
@@ -270,13 +302,36 @@ final class UIKitImportTests: XCTestCase {
             let _: Never.Type = EmptyView.Body.self
             let _: Never.Type = Never.Body.self
 
-            let country = requireModel(Country(code: "FR"))
-            let city = requireModel(City(name: "Paris"))
-            country.cities.append(city)
-            city.country = country
+            let _: PersistentIdentifier.Type = DBModel.Country.ID.self
+            let country = requireModel(DBModel.Country(code: "FR"))
+            if CommandLine.arguments.contains("identity") { _ = identity(country) }
+            let region = requireModel(DBModel.Region(name: "Europe"))
+            let language = requireModel(DBModel.Language(code: "fr"))
+            country.regions.append(region)
+            country.languages.append(language)
+            region.countries = [country]
+            region.languages.append(language)
+            language.countries = [country]
+            language.regions = [region]
+            country.names = ["en": "France", "fr": nil]
+            country.website = URL(string: "https://example.com")
             country.cachedName = "France"
-            precondition(country.cities.first === city && city.country === country)
+            precondition(country.regions.first === region && region.countries?.first === country)
+            precondition(country.languages.first === language && language.countries?.first === country)
+            precondition(region.languages.first === language && language.regions?.first === region)
+            precondition(country.names.count == 2 && country.website != nil)
             precondition(country.cachedName == "France")
+
+            let callbacks = CallbackCount()
+            withObservationTracking {
+                _ = country.name
+            } onChange: {
+                callbacks.increment()
+            }
+            country.name = "France"
+            precondition(callbacks.value == 1)
+            precondition(country.previousName == "" && country.edits == 1)
+            precondition(country.displayName == "France" && country.displayCode == "FR")
             print("macros expanded")
             """#
         let compiled = try build.compile(source, name: "first-app-macros", with: flags)
@@ -287,6 +342,10 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertFalse(ran.signalled)
         XCTAssertEqual(ran.output, "macros expanded\n")
         XCTAssertEqual(ran.errors, "")
+
+        let identity = try execute([compiled.program.path, "identity"])
+        XCTAssertNotEqual(identity.status, 0, identity.everything)
+        XCTAssertTrue(identity.errors.contains("nashi: unimplemented API reached: PersistentModel.id (declared at "), identity.everything)
     }
 
     func testUIKitReexportsQuartzCoreAndFoundation() throws {
