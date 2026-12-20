@@ -451,9 +451,14 @@ open class CALayer: NSObject, NSSecureCoding {
         if caps == .zero {
             ctx.drawLayerImage(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
         } else {
-            guard !contentsSwapsAxes, contentsOrientation.isIdentity,
-                  size.width >= caps.origin.x + caps.size.width, size.height >= caps.origin.y + caps.size.height else {
+            guard !contentsSwapsAxes, contentsOrientation.isIdentity else {
                 nashiUnimplemented("CALayer.render(in:)")
+            }
+            // Compare full pixel extents, allowing for roundoff in the point
+            // conversion and the length of the device transform's axes.
+            func atLeast(_ available: CGFloat, _ required: CGFloat) -> Bool {
+                guard available.isFinite, required.isFinite else { return false }
+                return available >= required || required - available <= 8 * max(available.ulp, required.ulp)
             }
             let leadingX = caps.origin.x * scale, trailingX = caps.size.width * scale
             let leadingY = caps.origin.y * scale, trailingY = caps.size.height * scale
@@ -462,7 +467,9 @@ open class CALayer: NSObject, NSSecureCoding {
             // LayerContents U21 supplies the zero-center boundary rule.
             guard [leadingX, trailingX, leadingY, trailingY].allSatisfy({
                 $0.isFinite && $0 >= 0 && $0 == $0.rounded()
-            }), leadingX + trailingX <= pixelWidth, leadingY + trailingY <= pixelHeight else {
+            }), leadingX + trailingX <= pixelWidth, leadingY + trailingY <= pixelHeight,
+                  atLeast(size.width * scale, leadingX + trailingX),
+                  atLeast(size.height * scale, leadingY + trailingY) else {
                 nashiUnimplemented("CALayer.render(in:)")
             }
             var sourceX = [0, leadingX, pixelWidth - trailingX, pixelWidth]
@@ -491,10 +498,20 @@ open class CALayer: NSObject, NSSecureCoding {
             let deviceHeight = (transform.c * transform.c + transform.d * transform.d).squareRoot()
             let zeroCenter = zeroX || zeroY
             if zeroCenter {
-                let deviceX = deviceWidth / size.width, deviceY = deviceHeight / size.height
-                guard deviceX >= scale, deviceY >= scale,
-                      (size.width - left - right) * deviceX >= sourceX[2] - sourceX[1],
-                      (size.height - top - bottom) * deviceY >= sourceY[2] - sourceY[1] else {
+                func preservesSourceIntervals(_ source: [CGFloat], nominalExtent: CGFloat,
+                                              deviceExtent: CGFloat) -> Bool {
+                    let deviceRatio = deviceExtent / nominalExtent
+                    let centerPixels = source[2] - source[1]
+                    let capPixels = source[3] - centerPixels
+                    // The required full extent includes the device-scaled caps
+                    // and a center at least as wide as its source interval.
+                    return atLeast(deviceRatio, 1) &&
+                        atLeast(deviceExtent, capPixels * deviceRatio + centerPixels)
+                }
+                guard preservesSourceIntervals(sourceX, nominalExtent: size.width * scale,
+                                              deviceExtent: deviceWidth),
+                      preservesSourceIntervals(sourceY, nominalExtent: size.height * scale,
+                                              deviceExtent: deviceHeight) else {
                     nashiUnimplemented("CALayer.render(in:)")
                 }
             }

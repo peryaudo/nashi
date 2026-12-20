@@ -574,7 +574,11 @@ of 15.5 pixels each, with the middle stretched between them. The nonempty-center
 path also maps all destination pixels in a single draw, using the applicable
 source interval and local device scale for filtering. Outer image coverage is
 applied once, so fractional internal boundaries cannot introduce translucent
-seams. Regression tests cover zero centers and opaque nonempty centers in centered,
+seams. For zero centers, compare the full device extent with the device-scaled
+cap pixels plus the source center's pixels, rather than subtracting point-valued
+caps from the destination extent. A small ULP allowance accounts for transform
+and point-to-pixel arithmetic at natural size. Regression tests cover zero centers
+at scale 3 with a natural-size axis and opaque nonempty centers in centered,
 fractionally enlarged, and fractionally reduced destinations. Overlapping, negative,
 or fractional source-pixel caps, zero centers at the outer source edge, and reduction
 of a band in a zero-center image are unsupported.

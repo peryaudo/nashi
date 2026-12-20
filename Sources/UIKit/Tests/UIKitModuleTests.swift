@@ -543,6 +543,53 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testImageViewZeroCapCenterAtScaleThreeAndNaturalHeight() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                let scale: CGFloat = 3
+                func check(pixelHeight: Int, verticalCap: Int) {
+                    let bytes = Data(Array(repeating: [UInt8(17), 41, 83, 255], count: 32 * pixelHeight).flatMap { $0 })
+                    let image = CGImage(width: 32, height: pixelHeight, bitsPerComponent: 8, bitsPerPixel: 32,
+                                        bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                        provider: CGDataProvider(data: bytes)!, decode: nil,
+                                        shouldInterpolate: true, intent: .defaultIntent)!
+                    let caps = UIEdgeInsets(top: CGFloat(verticalCap) / scale, left: 16 / scale,
+                                            bottom: CGFloat(verticalCap) / scale, right: 16 / scale)
+                    let view = UIImageView(image: UIImage(cgImage: image, scale: scale, orientation: .up)
+                        .resizableImage(withCapInsets: caps))
+                    view.frame = CGRect(x: 0, y: 0, width: 100, height: CGFloat(pixelHeight) / scale)
+                    let ctx = CGContext(data: nil, width: 300, height: pixelHeight, bitsPerComponent: 8,
+                                        bytesPerRow: 1200, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    ctx.translateBy(x: 0, y: CGFloat(pixelHeight))
+                    ctx.scaleBy(x: scale, y: -scale)
+                    view.layer.render(in: ctx)
+                    let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                    for y in 0..<pixelHeight {
+                        for x in 0..<300 {
+                            let offset = y * ctx.bytesPerRow + x * 4
+                            precondition((0..<4).map { pixels[offset + $0] } == [17, 41, 83, 255])
+                        }
+                    }
+                }
+                // Both axes have zero centers, or only the horizontal one does.
+                check(pixelHeight: 32, verticalCap: 16)
+                check(pixelHeight: 60, verticalCap: 30)
+                check(pixelHeight: 96, verticalCap: 48)
+                check(pixelHeight: 12, verticalCap: 5)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "scale-three-zero-cap-center", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testImageViewCapsKeepOpaqueCoverageAtFractionalBoundaries() throws {
         let build = try ModuleBuild.made()
         let source = """
