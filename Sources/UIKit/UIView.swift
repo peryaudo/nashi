@@ -535,8 +535,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let top = frame.maxY > screen.maxY ? 62 : screen.minY + 62 - frame.minY
             insets.top = max(0, min(bounds.height, 62, top))
             insets.bottom = max(0, min(bounds.height, 34, insets.bottom))
-        } else if enclosingScrollView == nil, let parent = superview,
-           parent.safeAreaInsets != parent.geometricSafeAreaInsets {
+        } else if enclosingScrollView == nil, let parent = superview {
             let safe = parent.safeAreaInsets
             let base = parent.geometricSafeAreaInsets
             let rect = retainedSafeAreaFrame ?? convert(bounds, to: parent)
@@ -547,10 +546,18 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let left = rect.minX - parent.bounds.minX
             let bottom = parent.bounds.maxY - rect.maxY
             let right = parent.bounds.maxX - rect.maxX
-            insets.top += projected(safe.top, distance: top) - projected(base.top, distance: top)
-            insets.left += projected(safe.left, distance: left) - projected(base.left, distance: left)
-            insets.bottom += projected(safe.bottom, distance: bottom) - projected(base.bottom, distance: bottom)
-            insets.right += projected(safe.right, distance: right) - projected(base.right, distance: right)
+            if parent.owningController != nil, owningController == nil, !(self is UIScrollView) {
+                // I8: content of a controller root uses its established safe area in local coordinates.
+                insets = UIEdgeInsets(top: projected(safe.top, distance: top),
+                                     left: projected(safe.left, distance: left),
+                                     bottom: projected(safe.bottom, distance: bottom),
+                                     right: projected(safe.right, distance: right))
+            } else if safe != base {
+                insets.top += projected(safe.top, distance: top) - projected(base.top, distance: top)
+                insets.left += projected(safe.left, distance: left) - projected(base.left, distance: left)
+                insets.bottom += projected(safe.bottom, distance: bottom) - projected(base.bottom, distance: bottom)
+                insets.right += projected(safe.right, distance: right) - projected(base.right, distance: right)
+            }
         } else if host == nil, superview == nil, owningController?.participatesInLayout == true {
             // A detached controller that has completed manual appearance lays out with the fallback top inset (A11).
             insets.top = 54

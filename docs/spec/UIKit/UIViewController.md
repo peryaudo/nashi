@@ -320,7 +320,7 @@ Every other member has an entry and, where its types exist, a declaration that t
 - A public override that the target adds in a subclass is a symbol of its own, and has an entry under the subclass's name with the URL of
   the inherited member's page. `UIWindow.frame` is one: the page U/uiview/frame describes it, and no page under `UIWindow` does. Its
   compile probe is `compile_ownership_member_UIWindow_frame` of `UIKit/FirstAppInventory`, which has a golden.
-  This area's own probe of both accessors is `compile_UIWindow_frame`; only its golden says whether the oracle accepts it.
+  This area's own probe of both accessors, `compile_UIWindow_frame`, records successful compilation on the oracle.
 - `parent` is weak on its page: a child does not keep its container.
 - The pages show `hierarchyInconsistencyException` as `class let`, which Swift source can only write as a class property.
 - `completion` of both `present` and `dismiss` defaults to nil.

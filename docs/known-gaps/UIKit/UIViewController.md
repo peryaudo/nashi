@@ -149,31 +149,24 @@ The compile probes waiting for these types are named below (the
 
 ## Probes of a type another area owns
 
-The nine compile probes of `UIEdgeInsets` (memo, "Declarations") have not been run against the C structure of
-`UIKit/UIScrollView` yet, so none is known to fail or to pass there. The next run of the area's probes settles it; each one that fails
-is then named here with its diagnostic.
+All nine retained compile probes of `UIEdgeInsets` pass against the C structure of `UIKit/UIScrollView`:
+`compile_type_UIEdgeInsets`, `compile_conformances_UIEdgeInsets`, `compile_UIEdgeInsets_init`,
+`compile_UIEdgeInsets_init_top_left_bottom_right`, `compile_UIEdgeInsets_zero`, `compile_UIEdgeInsets_top`,
+`compile_UIEdgeInsets_left`, `compile_UIEdgeInsets_bottom` and `compile_UIEdgeInsets_right`.
 
 ## Target diagnostics
 
-These runs were made before the branch took over the `UIEdgeInsets` of `UIKit/UIScrollView` and before `setContentScrollView(_:)` was
-declared. The counts are of that time, and a new run replaces them.
+The latest `make conform FILTER=UIKit/UIViewController` reports 267/356 passing after importing the owner's
+C structure and projecting the established controller-root safe area into its content views. The 89 failures
+are the 87 missing-type and protocol compile probes listed above, `present_then_dismiss_animated`, and
+`sheet_structure`. No other probe fails.
 
-- With `UIModalPresentationStyle` frozen, `add_child_order`,
-  `style_raw_domain`, `edge_codable`, `edge_values` and `compile_immutable_values`
-  pass. The full area run builds in two attempts and reports 88 compile failures,
-  all in the groups of missing types listed above. The 19 recorder crashes are resolved,
-  and all twelve probes of nonfinite additional insets pass. The latest judge reports
-  265/355 passing. `did_move_without_view`, `compile_immutable_value_fields`,
-  `dismiss_stack_fullscreen_a` and `dismiss_stack_fullscreen_b` pass. The 90 failures consist of the 88 missing-type compile probes,
-  `present_then_dismiss_animated` (incomplete oracle recording), and `sheet_structure` (private adaptive presentation views).
-- All public safe-area and root geometry probes pass, including `window_vertical_overlap`, the eight fixed-bottom sweeps and the four
-  window-top sweeps. Both rapid-root probes and both manual-subtree probes also pass.
-- All five `safe_area_after_*` geometry setter probes pass, including the immediate root and deferred nested-view callbacks.
-- All six `safe_area_transform_then_*` and `safe_area_anchor_then_*` probes pass.
-- `safe_area_after_frame` and `safe_area_after_additional` also pass.
-- `present_from_dismissal_callback`, `replace_root_from_will_disappear` and `replace_root_from_did_disappear` pass.
-- `replace_root_presented_fullscreen`, `replace_root_presented_overfullscreen` and `dismiss_after_root_replacement` pass.
-- `replace_root_from_presented_will_appear` and `replace_root_from_presented_did_appear` pass.
-- `replace_root_from_presenter_will_disappear` passes, including the final explicit layout.
-- The AppLaunch regression run reports 102/111 passing, with the nine failures already named in
-  `docs/known-gaps/UIKit/AppLaunch.md`. All listed passing probes in that area remain passing.
+- `compile_UIWindow_frame`, `compile_UIViewController_setContentScrollView`, `compile_immutable_values`,
+  `compile_immutable_value_fields`, `edge_codable`, `edge_mutation` and `edge_values` pass.
+- All safe-area and root geometry probes pass, including `root_safe_area` (62, 0, 34, 0 for the root and the window),
+  all retained window-frame sweeps and all twelve non-finite additional-insets probes.
+- All `safe_area_after_*`, `safe_area_transform_then_*` and `safe_area_anchor_then_*` probes pass.
+- All containment, appearance, rapid-root replacement, manual-subtree and reentrant presentation and dismissal
+  probes pass except the immediate pair of animated calls named above.
+- The earlier AppLaunch regression run reported 102/111 passing, with the nine failures already named in
+  `docs/known-gaps/UIKit/AppLaunch.md`. The landing judges verify the affected modules again.

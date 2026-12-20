@@ -3,6 +3,7 @@
 // The view controller as far as the launch of an app needs it (docs/spec/UIKit/AppLaunch.md).
 import Foundation
 import CoreGraphics
+import NashiUIKitTypes
 internal import NashiRuntime
 
 @MainActor
