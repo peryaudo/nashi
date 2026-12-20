@@ -81,15 +81,14 @@ The target judge passed all 185 public TouchEvents probes. The focused `UIKitTou
 ## Deferred to UIKit/TextInput
 
 The public focus and key-input probes and their oracle goldens remain available.
-The target does not declare the first-responder APIs, `UIKeyInput`, or `UITextField`.
+The target does not declare the first-responder APIs. `UIKeyInput` and `UITextField` are declared and unimplemented
+(see [KeyboardNotifications](KeyboardNotifications.md)), for which `compile_UIKeyInput_deleteBackward`, `compile_UIKeyInput_hasText`,
+`compile_UIKeyInput_insertText`, `compile_type_UIKeyInput`, `compile_UITextField_text` and `compile_type_UITextField` ask.
 These probes await UIKit/TextInput:
 
-- `compile_UIKeyInput_deleteBackward`, `compile_UIKeyInput_hasText`, `compile_UIKeyInput_insertText`,
-  `compile_type_UIKeyInput`
 - `compile_UIResponder_becomeFirstResponder`, `compile_UIResponder_canBecomeFirstResponder`,
   `compile_UIResponder_canResignFirstResponder`, `compile_UIResponder_isFirstResponder`,
   `compile_UIResponder_resignFirstResponder`
-- `compile_UITextField_text`, `compile_type_UITextField`
 - `focus_acquisition`, `focus_default_responder`, `focus_detached`, `focus_refusal`,
   `focus_resignation`, `focus_resignation_refused`, `focus_transfer`, `focus_transfer_blocked`,
   `focus_transfer_candidate_refuses`, `focus_remove_ancestor`, `focus_remove_from_window`, `focus_text_field`
@@ -99,4 +98,4 @@ These probes await UIKit/TextInput:
 UIKit sessions reject text requests until that area implements focus and key input.
 
 After deferring text input, `make conform FILTER=UIKit/TouchEvents` reported 185/213 PASS and 28 FAIL.
-The 28 failures are exactly the probes listed above.
+The 28 failures were the probes listed above and the six compile probes named before them. That run preceded the declarations.

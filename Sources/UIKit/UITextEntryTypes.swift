@@ -1,0 +1,217 @@
+// SPDX-License-Identifier: Apache-2.0
+// The public types of text entry, declared after docs/spec/UIKit/KeyboardNotifications.md and unimplemented.
+// Their behavior belongs to UIKit/TextInput. What is left out is in docs/known-gaps/UIKit/KeyboardNotifications.md.
+import Foundation
+import CoreGraphics
+internal import NashiRuntime
+
+@objc
+@frozen public enum UIKeyboardType: Int, Sendable, BitwiseCopyable {
+    case `default`, asciiCapable, numbersAndPunctuation, URL, numberPad, phonePad, namePhonePad, emailAddress, decimalPad, twitter, webSearch, asciiCapableNumberPad
+
+    public static var alphabet: UIKeyboardType { nashiUnimplemented("UIKeyboardType.alphabet") }
+    public init?(rawValue: Int) { nashiUnimplemented("UIKeyboardType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UIKeyboardType.rawValue") }
+}
+
+@objc
+@frozen public enum UIKeyboardAppearance: Int, Sendable, BitwiseCopyable {
+    case `default`, dark, light
+
+    public static var alert: UIKeyboardAppearance { nashiUnimplemented("UIKeyboardAppearance.alert") }
+    public init?(rawValue: Int) { nashiUnimplemented("UIKeyboardAppearance.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UIKeyboardAppearance.rawValue") }
+}
+
+@objc
+@frozen public enum UIReturnKeyType: Int, Sendable, BitwiseCopyable {
+    case `default`, go, google, join, next, route, search, send, yahoo, done, emergencyCall, `continue`
+
+    public init?(rawValue: Int) { nashiUnimplemented("UIReturnKeyType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UIReturnKeyType.rawValue") }
+}
+
+@objc
+@frozen public enum UITextAutocapitalizationType: Int, Sendable, BitwiseCopyable {
+    case none, words, sentences, allCharacters
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextAutocapitalizationType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextAutocapitalizationType.rawValue") }
+}
+
+@objc
+@frozen public enum UITextAutocorrectionType: Int, Sendable, BitwiseCopyable {
+    case `default`, no, yes
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextAutocorrectionType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextAutocorrectionType.rawValue") }
+}
+
+@objc
+@frozen public enum UITextSpellCheckingType: Int, Sendable, BitwiseCopyable {
+    case `default`, no, yes
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextSpellCheckingType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextSpellCheckingType.rawValue") }
+}
+
+@objc
+@frozen public enum UITextInlinePredictionType: Int, Sendable, BitwiseCopyable {
+    case `default`, no, yes
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextInlinePredictionType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextInlinePredictionType.rawValue") }
+}
+
+@objc
+@frozen public enum UITextSmartQuotesType: Int, Sendable, BitwiseCopyable {
+    case `default`, no, yes
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextSmartQuotesType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextSmartQuotesType.rawValue") }
+}
+
+@objc
+@frozen public enum UITextSmartDashesType: Int, Sendable, BitwiseCopyable {
+    case `default`, no, yes
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextSmartDashesType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextSmartDashesType.rawValue") }
+}
+
+@objc
+@frozen public enum UITextSmartInsertDeleteType: Int, Sendable, BitwiseCopyable {
+    case `default`, no, yes
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextSmartInsertDeleteType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextSmartInsertDeleteType.rawValue") }
+}
+
+@objc
+@frozen public enum UIWritingToolsBehavior: Int, Sendable, BitwiseCopyable {
+    case none, `default`, complete, limited
+
+    public init?(rawValue: Int) { nashiUnimplemented("UIWritingToolsBehavior.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UIWritingToolsBehavior.rawValue") }
+}
+
+@objc
+@frozen public enum UITextMathExpressionCompletionType: Int, Sendable, BitwiseCopyable {
+    case `default`, no, yes
+
+    public init?(rawValue: Int) { nashiUnimplemented("UITextMathExpressionCompletionType.init(rawValue:)") }
+    public var rawValue: Int { nashiUnimplemented("UITextMathExpressionCompletionType.rawValue") }
+}
+
+@MainActor
+@objc(UITextInputTraits)
+public protocol UITextInputTraits: NSObjectProtocol {
+    @objc optional var keyboardType: UIKeyboardType { get set }
+    @objc optional var keyboardAppearance: UIKeyboardAppearance { get set }
+    @objc optional var returnKeyType: UIReturnKeyType { get set }
+    @objc(secureTextEntry) optional var isSecureTextEntry: Bool { @objc(isSecureTextEntry) get set }
+    @objc optional var enablesReturnKeyAutomatically: Bool { get set }
+    @objc optional var allowsNumberPadPopover: Bool { get set }
+    @objc optional var autocapitalizationType: UITextAutocapitalizationType { get set }
+    @objc optional var autocorrectionType: UITextAutocorrectionType { get set }
+    @objc optional var spellCheckingType: UITextSpellCheckingType { get set }
+    @objc optional var inlinePredictionType: UITextInlinePredictionType { get set }
+    @objc optional var smartQuotesType: UITextSmartQuotesType { get set }
+    @objc optional var smartDashesType: UITextSmartDashesType { get set }
+    @objc optional var smartInsertDeleteType: UITextSmartInsertDeleteType { get set }
+    @objc optional var writingToolsBehavior: UIWritingToolsBehavior { get set }
+    @objc optional var mathExpressionCompletionType: UITextMathExpressionCompletionType { get set }
+}
+
+@MainActor
+@objc(UIKeyInput)
+public protocol UIKeyInput: UITextInputTraits {
+    var hasText: Bool { get }
+
+    @objc(insertText:)
+    func insertText(_ text: String)
+
+    func deleteBackward()
+}
+
+@MainActor
+@objc(UIControl)
+open class UIControl: UIView {
+    public override init(frame: CGRect) { nashiUnimplemented("UIControl.init(frame:)") }
+    public required init?(coder: NSCoder) { nashiUnimplemented("UIControl.init(coder:)") }
+}
+
+@MainActor
+@objc(UITextField)
+open class UITextField: UIControl, UIKeyInput {
+    @objc(UITextFieldDidEndEditingReason)
+    @frozen public enum DidEndEditingReason: Int, Sendable, BitwiseCopyable {
+        case committed
+
+        public init?(rawValue: Int) { nashiUnimplemented("UITextField.DidEndEditingReason.init(rawValue:)") }
+        public var rawValue: Int { nashiUnimplemented("UITextField.DidEndEditingReason.rawValue") }
+    }
+
+    open var delegate: (any UITextFieldDelegate)? {
+        get { nashiUnimplemented("UITextField.delegate") }
+        set { nashiUnimplemented("UITextField.delegate") }
+    }
+    open var text: String? {
+        get { nashiUnimplemented("UITextField.text") }
+        set { nashiUnimplemented("UITextField.text") }
+    }
+
+    open var hasText: Bool { nashiUnimplemented("UITextField.hasText") }
+    open func insertText(_ text: String) { nashiUnimplemented("UITextField.insertText(_:)") }
+    open func deleteBackward() { nashiUnimplemented("UITextField.deleteBackward()") }
+}
+
+@MainActor
+@objc(UITextFieldDelegate)
+public protocol UITextFieldDelegate: NSObjectProtocol {
+    @objc(textFieldShouldBeginEditing:)
+    optional func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool
+
+    @objc(textFieldDidBeginEditing:)
+    optional func textFieldDidBeginEditing(_ textField: UITextField)
+
+    @objc(textFieldShouldEndEditing:)
+    optional func textFieldShouldEndEditing(_ textField: UITextField) -> Bool
+
+    @objc(textFieldDidEndEditing:reason:)
+    optional func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason)
+
+    @objc(textFieldDidEndEditing:)
+    optional func textFieldDidEndEditing(_ textField: UITextField)
+
+    @objc(textFieldShouldClear:)
+    optional func textFieldShouldClear(_ textField: UITextField) -> Bool
+
+    @objc(textFieldShouldReturn:)
+    optional func textFieldShouldReturn(_ textField: UITextField) -> Bool
+
+    @objc(textField:shouldChangeCharactersInRange:replacementString:)
+    optional func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool
+
+    @objc(textField:shouldChangeCharactersInRanges:replacementString:)
+    optional func textField(_ textField: UITextField, shouldChangeCharactersInRanges ranges: [NSValue], replacementString string: String) -> Bool
+
+    @objc(textFieldDidChangeSelection:)
+    optional func textFieldDidChangeSelection(_ textField: UITextField)
+}
+
+@MainActor
+@objc(UITextView)
+open class UITextView: UIScrollView, UIKeyInput {
+    public override init(frame: CGRect) { nashiUnimplemented("UITextView.init(frame:)") }
+    public required init?(coder: NSCoder) { nashiUnimplemented("UITextView.init(coder:)") }
+
+    open var text: String! {
+        get { nashiUnimplemented("UITextView.text") }
+        set { nashiUnimplemented("UITextView.text") }
+    }
+
+    open var hasText: Bool { nashiUnimplemented("UITextView.hasText") }
+    open func insertText(_ text: String) { nashiUnimplemented("UITextView.insertText(_:)") }
+    open func deleteBackward() { nashiUnimplemented("UITextView.deleteBackward()") }
+}

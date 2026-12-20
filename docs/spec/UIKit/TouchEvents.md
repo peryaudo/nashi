@@ -356,7 +356,8 @@ and direct responder forwarding. Each has a public counterpart.
 
 ## First-responder focus and key input (deferred to UIKit/TextInput)
 
-These public observations are retained for the subsequent implementation. The target currently lacks these APIs.
+These public observations are retained for the subsequent implementation. The target lacks the
+first-responder APIs and declares `UIKeyInput` and `UITextField` without behavior ([KeyboardNotifications](KeyboardNotifications.md)).
 
 Public API references for the focus contract are
 [UIResponder](https://developer.apple.com/documentation/uikit/uiresponder),

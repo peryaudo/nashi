@@ -1,13 +1,37 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: UIKit/KeyboardNotifications
 
-The area covers the eleven constants of [the memo](../../spec/UIKit/KeyboardNotifications.md).
+The area covers the eleven constants of [the memo](../../spec/UIKit/KeyboardNotifications.md) and declares, without behavior, the
+public types of text entry.
 
 ## Left to `UIKit/TextInput`
 
 - The target posts none of the six notifications: it has no keyboard that would appear, so an observer is called only for what the
   app posts itself. Open with it: which of the six are posted when a text input gains and loses focus, their order, their
   object, and the frames, duration, curve and locality in their user info.
+
+## Declared and unimplemented
+
+Every body ends in `nashiUnimplemented`. They have compile probes and no value probe; their behavior is open with `UIKit/TextInput`.
+
+- `UITextField`, `UITextView` and `UIControl`: neither initializer works, so no instance can be made and no subclass can be used.
+  `text`, `delegate` of the field, `hasText`, `insertText(_:)` and `deleteBackward()` trap.
+- `UIKeyboardType`, `UIKeyboardAppearance`, `UIReturnKeyType`, `UITextAutocapitalizationType`, `UITextAutocorrectionType`,
+  `UITextSpellCheckingType`, `UITextInlinePredictionType`, `UITextSmartQuotesType`, `UITextSmartDashesType`, `UITextSmartInsertDeleteType`,
+  `UIWritingToolsBehavior`, `UITextMathExpressionCompletionType` and `UITextField.DidEndEditingReason`: the cases exist; `init(rawValue:)`,
+  `rawValue`, `UIKeyboardType.alphabet` and `UIKeyboardAppearance.alert` trap, since no page gives the numbers.
+- `UITextInputTraits`, `UIKeyInput` and `UITextFieldDelegate`: a class can adopt them; nothing on the target calls their members.
+
+## Not declared
+
+- Members whose types the target lacks. Of `UITextInputTraits`: `textContentType`, `passwordRules`, `conversationContext`,
+  `allowedWritingToolsResultOptions`. Of `UITextFieldDelegate`: the two methods about the edit menu's appearance, the two that supply a
+  menu, and `textField(_:insertInputSuggestion:)`. Of `UITextView`: `delegate` and `init(frame:textContainer:)`, among others.
+- `UITextInputTraits.grammarCheckingType`, with its enumeration, is from iOS 27.0, after the oracle's 26.2.
+- The traits as members of the two classes: `UITextField` and `UITextView` adopt the protocol, whose properties are optional, and declare
+  none of them, so setting `keyboardType` on a field does not build.
+- The remaining members of `UIControl`, `UITextField` and `UITextView`, and their other conformances, `UITextInput` among them.
+- The first-responder members of `UIResponder`: see [TouchEvents](TouchEvents.md).
 
 ## Outside the area
 

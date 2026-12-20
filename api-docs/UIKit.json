@@ -16782,16 +16782,6 @@
       "compileProbe": "UIKit/TouchEvents/compile_UIResponder_resignFirstResponder"
     },
     {
-      "name": "UITextInputTraits",
-      "kind": "protocol",
-      "declaration": "@MainActor protocol UITextInputTraits",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits",
-      "area": "UIKit/UITextInputTraits",
-      "membersTranscribed": false
-    },
-    {
       "name": "UIKeyInput",
       "kind": "protocol",
       "declaration": "@MainActor protocol UIKeyInput : UITextInputTraits",
@@ -16836,17 +16826,28 @@
       "name": "UIControl",
       "kind": "class",
       "declaration": "@MainActor class UIControl : UIView",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uicontrol",
       "area": "UIKit/UIControl",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UIControl",
       "membersTranscribed": false
     },
     {
       "name": "UITextField",
       "kind": "class",
       "declaration": "@MainActor class UITextField : UIControl",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield",
       "area": "UIKit/UITextField",
@@ -16857,16 +16858,27 @@
       "name": "UITextField:UIKeyInput",
       "kind": "conformance",
       "declaration": "extension UITextField : UIKeyInput",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield",
-      "area": "UIKit/UITextField"
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField"
     },
     {
       "name": "UITextField.text",
       "kind": "property",
       "declaration": "var text: String? { get set }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/text",
       "area": "UIKit/UITextField",
@@ -32457,6 +32469,3006 @@
       "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardislocaluserinfokey",
       "area": "UIKit/UIResponder",
       "compileProbe": "UIKit/KeyboardNotifications/compile_UIResponder_keyboardIsLocalUserInfoKey"
+    },
+    {
+      "name": "UITextInputTraits",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UITextInputTraits : NSObjectProtocol",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextInputTraits",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITextInputTraits.keyboardType",
+      "kind": "property",
+      "declaration": "optional var keyboardType: UIKeyboardType { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/keyboardtype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_keyboardType"
+    },
+    {
+      "name": "UITextInputTraits.keyboardAppearance",
+      "kind": "property",
+      "declaration": "optional var keyboardAppearance: UIKeyboardAppearance { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/keyboardappearance",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_keyboardAppearance"
+    },
+    {
+      "name": "UITextInputTraits.returnKeyType",
+      "kind": "property",
+      "declaration": "optional var returnKeyType: UIReturnKeyType { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/returnkeytype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_returnKeyType"
+    },
+    {
+      "name": "UITextInputTraits.isSecureTextEntry",
+      "kind": "property",
+      "declaration": "optional var isSecureTextEntry: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/issecuretextentry",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_isSecureTextEntry"
+    },
+    {
+      "name": "UITextInputTraits.enablesReturnKeyAutomatically",
+      "kind": "property",
+      "declaration": "optional var enablesReturnKeyAutomatically: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/enablesreturnkeyautomatically",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_enablesReturnKeyAutomatically"
+    },
+    {
+      "name": "UITextInputTraits.allowsNumberPadPopover",
+      "kind": "property",
+      "declaration": "optional var allowsNumberPadPopover: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/allowsnumberpadpopover",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_allowsNumberPadPopover"
+    },
+    {
+      "name": "UITextInputTraits.autocapitalizationType",
+      "kind": "property",
+      "declaration": "optional var autocapitalizationType: UITextAutocapitalizationType { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/autocapitalizationtype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_autocapitalizationType"
+    },
+    {
+      "name": "UITextInputTraits.autocorrectionType",
+      "kind": "property",
+      "declaration": "optional var autocorrectionType: UITextAutocorrectionType { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/autocorrectiontype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_autocorrectionType"
+    },
+    {
+      "name": "UITextInputTraits.spellCheckingType",
+      "kind": "property",
+      "declaration": "optional var spellCheckingType: UITextSpellCheckingType { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/spellcheckingtype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_spellCheckingType"
+    },
+    {
+      "name": "UITextInputTraits.inlinePredictionType",
+      "kind": "property",
+      "declaration": "optional var inlinePredictionType: UITextInlinePredictionType { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/inlinepredictiontype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_inlinePredictionType"
+    },
+    {
+      "name": "UITextInputTraits.smartQuotesType",
+      "kind": "property",
+      "declaration": "optional var smartQuotesType: UITextSmartQuotesType { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/smartquotestype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_smartQuotesType"
+    },
+    {
+      "name": "UITextInputTraits.smartDashesType",
+      "kind": "property",
+      "declaration": "optional var smartDashesType: UITextSmartDashesType { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/smartdashestype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_smartDashesType"
+    },
+    {
+      "name": "UITextInputTraits.smartInsertDeleteType",
+      "kind": "property",
+      "declaration": "optional var smartInsertDeleteType: UITextSmartInsertDeleteType { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/smartinsertdeletetype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_smartInsertDeleteType"
+    },
+    {
+      "name": "UITextInputTraits.writingToolsBehavior",
+      "kind": "property",
+      "declaration": "optional var writingToolsBehavior: UIWritingToolsBehavior { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/writingtoolsbehavior",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_writingToolsBehavior"
+    },
+    {
+      "name": "UITextInputTraits.mathExpressionCompletionType",
+      "kind": "property",
+      "declaration": "optional var mathExpressionCompletionType: UITextMathExpressionCompletionType { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinputtraits/mathexpressioncompletiontype",
+      "area": "UIKit/UITextInputTraits",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInputTraits_mathExpressionCompletionType"
+    },
+    {
+      "name": "UIKeyboardType",
+      "kind": "enum",
+      "declaration": "enum UIKeyboardType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UIKeyboardType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIKeyboardType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardType : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardType"
+    },
+    {
+      "name": "UIKeyboardType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardType : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardType"
+    },
+    {
+      "name": "UIKeyboardType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardType : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardType"
+    },
+    {
+      "name": "UIKeyboardType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardType : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardType"
+    },
+    {
+      "name": "UIKeyboardType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardType : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardType"
+    },
+    {
+      "name": "UIKeyboardType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardType : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardType"
+    },
+    {
+      "name": "UIKeyboardType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/default",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_default"
+    },
+    {
+      "name": "UIKeyboardType.asciiCapable",
+      "kind": "case",
+      "declaration": "case asciiCapable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/asciicapable",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_asciiCapable"
+    },
+    {
+      "name": "UIKeyboardType.numbersAndPunctuation",
+      "kind": "case",
+      "declaration": "case numbersAndPunctuation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/numbersandpunctuation",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_numbersAndPunctuation"
+    },
+    {
+      "name": "UIKeyboardType.URL",
+      "kind": "case",
+      "declaration": "case URL",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/url",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_URL"
+    },
+    {
+      "name": "UIKeyboardType.numberPad",
+      "kind": "case",
+      "declaration": "case numberPad",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/numberpad",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_numberPad"
+    },
+    {
+      "name": "UIKeyboardType.phonePad",
+      "kind": "case",
+      "declaration": "case phonePad",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/phonepad",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_phonePad"
+    },
+    {
+      "name": "UIKeyboardType.namePhonePad",
+      "kind": "case",
+      "declaration": "case namePhonePad",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/namephonepad",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_namePhonePad"
+    },
+    {
+      "name": "UIKeyboardType.emailAddress",
+      "kind": "case",
+      "declaration": "case emailAddress",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/emailaddress",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_emailAddress"
+    },
+    {
+      "name": "UIKeyboardType.decimalPad",
+      "kind": "case",
+      "declaration": "case decimalPad",
+      "availability": {
+        "iOS": "4.1",
+        "iPadOS": "4.1",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/decimalpad",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_decimalPad"
+    },
+    {
+      "name": "UIKeyboardType.twitter",
+      "kind": "case",
+      "declaration": "case twitter",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/twitter",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_twitter"
+    },
+    {
+      "name": "UIKeyboardType.webSearch",
+      "kind": "case",
+      "declaration": "case webSearch",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/websearch",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_webSearch"
+    },
+    {
+      "name": "UIKeyboardType.asciiCapableNumberPad",
+      "kind": "case",
+      "declaration": "case asciiCapableNumberPad",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/asciicapablenumberpad",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_asciiCapableNumberPad"
+    },
+    {
+      "name": "UIKeyboardType.alphabet",
+      "kind": "property",
+      "declaration": "static var alphabet: UIKeyboardType { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/alphabet",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_alphabet"
+    },
+    {
+      "name": "UIKeyboardType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardtype/init(rawvalue:)",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_init_rawValue"
+    },
+    {
+      "name": "UIKeyboardType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIKeyboardType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIKeyboardAppearance",
+      "kind": "enum",
+      "declaration": "enum UIKeyboardAppearance",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UIKeyboardAppearance",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIKeyboardAppearance:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardAppearance : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardAppearance"
+    },
+    {
+      "name": "UIKeyboardAppearance:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardAppearance : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardAppearance"
+    },
+    {
+      "name": "UIKeyboardAppearance:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardAppearance : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardAppearance"
+    },
+    {
+      "name": "UIKeyboardAppearance:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardAppearance : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardAppearance"
+    },
+    {
+      "name": "UIKeyboardAppearance:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardAppearance : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardAppearance"
+    },
+    {
+      "name": "UIKeyboardAppearance:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIKeyboardAppearance : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIKeyboardAppearance"
+    },
+    {
+      "name": "UIKeyboardAppearance.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance/default",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardAppearance_default"
+    },
+    {
+      "name": "UIKeyboardAppearance.dark",
+      "kind": "case",
+      "declaration": "case dark",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance/dark",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardAppearance_dark"
+    },
+    {
+      "name": "UIKeyboardAppearance.light",
+      "kind": "case",
+      "declaration": "case light",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance/light",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardAppearance_light"
+    },
+    {
+      "name": "UIKeyboardAppearance.alert",
+      "kind": "property",
+      "declaration": "static var alert: UIKeyboardAppearance { get }",
+      "availability": {},
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance/alert",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardAppearance_alert"
+    },
+    {
+      "name": "UIKeyboardAppearance.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyboardappearance/init(rawvalue:)",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardAppearance_init_rawValue"
+    },
+    {
+      "name": "UIKeyboardAppearance.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIKeyboardAppearance",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIKeyboardAppearance_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIReturnKeyType",
+      "kind": "enum",
+      "declaration": "enum UIReturnKeyType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UIReturnKeyType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIReturnKeyType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIReturnKeyType : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIReturnKeyType"
+    },
+    {
+      "name": "UIReturnKeyType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIReturnKeyType : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIReturnKeyType"
+    },
+    {
+      "name": "UIReturnKeyType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIReturnKeyType : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIReturnKeyType"
+    },
+    {
+      "name": "UIReturnKeyType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIReturnKeyType : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIReturnKeyType"
+    },
+    {
+      "name": "UIReturnKeyType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIReturnKeyType : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIReturnKeyType"
+    },
+    {
+      "name": "UIReturnKeyType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIReturnKeyType : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIReturnKeyType"
+    },
+    {
+      "name": "UIReturnKeyType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/default",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_default"
+    },
+    {
+      "name": "UIReturnKeyType.go",
+      "kind": "case",
+      "declaration": "case go",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/go",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_go"
+    },
+    {
+      "name": "UIReturnKeyType.google",
+      "kind": "case",
+      "declaration": "case google",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/google",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_google"
+    },
+    {
+      "name": "UIReturnKeyType.join",
+      "kind": "case",
+      "declaration": "case join",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/join",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_join"
+    },
+    {
+      "name": "UIReturnKeyType.next",
+      "kind": "case",
+      "declaration": "case next",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/next",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_next"
+    },
+    {
+      "name": "UIReturnKeyType.route",
+      "kind": "case",
+      "declaration": "case route",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/route",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_route"
+    },
+    {
+      "name": "UIReturnKeyType.search",
+      "kind": "case",
+      "declaration": "case search",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/search",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_search"
+    },
+    {
+      "name": "UIReturnKeyType.send",
+      "kind": "case",
+      "declaration": "case send",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/send",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_send"
+    },
+    {
+      "name": "UIReturnKeyType.yahoo",
+      "kind": "case",
+      "declaration": "case yahoo",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/yahoo",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_yahoo"
+    },
+    {
+      "name": "UIReturnKeyType.done",
+      "kind": "case",
+      "declaration": "case done",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/done",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_done"
+    },
+    {
+      "name": "UIReturnKeyType.emergencyCall",
+      "kind": "case",
+      "declaration": "case emergencyCall",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/emergencycall",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_emergencyCall"
+    },
+    {
+      "name": "UIReturnKeyType.continue",
+      "kind": "case",
+      "declaration": "case `continue`",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/continue",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_continue"
+    },
+    {
+      "name": "UIReturnKeyType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uireturnkeytype/init(rawvalue:)",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_init_rawValue"
+    },
+    {
+      "name": "UIReturnKeyType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIReturnKeyType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIReturnKeyType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextAutocapitalizationType",
+      "kind": "enum",
+      "declaration": "enum UITextAutocapitalizationType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextAutocapitalizationType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextAutocapitalizationType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocapitalizationType : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocapitalizationType"
+    },
+    {
+      "name": "UITextAutocapitalizationType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocapitalizationType : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocapitalizationType"
+    },
+    {
+      "name": "UITextAutocapitalizationType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocapitalizationType : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocapitalizationType"
+    },
+    {
+      "name": "UITextAutocapitalizationType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocapitalizationType : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocapitalizationType"
+    },
+    {
+      "name": "UITextAutocapitalizationType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocapitalizationType : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocapitalizationType"
+    },
+    {
+      "name": "UITextAutocapitalizationType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocapitalizationType : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocapitalizationType"
+    },
+    {
+      "name": "UITextAutocapitalizationType.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype/none",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocapitalizationType_none"
+    },
+    {
+      "name": "UITextAutocapitalizationType.words",
+      "kind": "case",
+      "declaration": "case words",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype/words",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocapitalizationType_words"
+    },
+    {
+      "name": "UITextAutocapitalizationType.sentences",
+      "kind": "case",
+      "declaration": "case sentences",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype/sentences",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocapitalizationType_sentences"
+    },
+    {
+      "name": "UITextAutocapitalizationType.allCharacters",
+      "kind": "case",
+      "declaration": "case allCharacters",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype/allcharacters",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocapitalizationType_allCharacters"
+    },
+    {
+      "name": "UITextAutocapitalizationType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocapitalizationtype/init(rawvalue:)",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocapitalizationType_init_rawValue"
+    },
+    {
+      "name": "UITextAutocapitalizationType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextAutocapitalizationType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocapitalizationType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextAutocorrectionType",
+      "kind": "enum",
+      "declaration": "enum UITextAutocorrectionType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextAutocorrectionType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextAutocorrectionType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocorrectionType : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocorrectionType"
+    },
+    {
+      "name": "UITextAutocorrectionType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocorrectionType : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocorrectionType"
+    },
+    {
+      "name": "UITextAutocorrectionType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocorrectionType : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocorrectionType"
+    },
+    {
+      "name": "UITextAutocorrectionType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocorrectionType : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocorrectionType"
+    },
+    {
+      "name": "UITextAutocorrectionType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocorrectionType : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocorrectionType"
+    },
+    {
+      "name": "UITextAutocorrectionType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextAutocorrectionType : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextAutocorrectionType"
+    },
+    {
+      "name": "UITextAutocorrectionType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype/default",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocorrectionType_default"
+    },
+    {
+      "name": "UITextAutocorrectionType.no",
+      "kind": "case",
+      "declaration": "case no",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype/no",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocorrectionType_no"
+    },
+    {
+      "name": "UITextAutocorrectionType.yes",
+      "kind": "case",
+      "declaration": "case yes",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype/yes",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocorrectionType_yes"
+    },
+    {
+      "name": "UITextAutocorrectionType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextautocorrectiontype/init(rawvalue:)",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocorrectionType_init_rawValue"
+    },
+    {
+      "name": "UITextAutocorrectionType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextAutocorrectionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextAutocorrectionType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextSpellCheckingType",
+      "kind": "enum",
+      "declaration": "enum UITextSpellCheckingType",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextSpellCheckingType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextSpellCheckingType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextSpellCheckingType : BitwiseCopyable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSpellCheckingType"
+    },
+    {
+      "name": "UITextSpellCheckingType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextSpellCheckingType : Equatable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSpellCheckingType"
+    },
+    {
+      "name": "UITextSpellCheckingType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextSpellCheckingType : Hashable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSpellCheckingType"
+    },
+    {
+      "name": "UITextSpellCheckingType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextSpellCheckingType : RawRepresentable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSpellCheckingType"
+    },
+    {
+      "name": "UITextSpellCheckingType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextSpellCheckingType : Sendable",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSpellCheckingType"
+    },
+    {
+      "name": "UITextSpellCheckingType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextSpellCheckingType : SendableMetatype",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSpellCheckingType"
+    },
+    {
+      "name": "UITextSpellCheckingType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype/default",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSpellCheckingType_default"
+    },
+    {
+      "name": "UITextSpellCheckingType.no",
+      "kind": "case",
+      "declaration": "case no",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype/no",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSpellCheckingType_no"
+    },
+    {
+      "name": "UITextSpellCheckingType.yes",
+      "kind": "case",
+      "declaration": "case yes",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype/yes",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSpellCheckingType_yes"
+    },
+    {
+      "name": "UITextSpellCheckingType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextspellcheckingtype/init(rawvalue:)",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSpellCheckingType_init_rawValue"
+    },
+    {
+      "name": "UITextSpellCheckingType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextSpellCheckingType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSpellCheckingType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextInlinePredictionType",
+      "kind": "enum",
+      "declaration": "enum UITextInlinePredictionType",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextInlinePredictionType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextInlinePredictionType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextInlinePredictionType : BitwiseCopyable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextInlinePredictionType"
+    },
+    {
+      "name": "UITextInlinePredictionType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextInlinePredictionType : Equatable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextInlinePredictionType"
+    },
+    {
+      "name": "UITextInlinePredictionType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextInlinePredictionType : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextInlinePredictionType"
+    },
+    {
+      "name": "UITextInlinePredictionType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextInlinePredictionType : RawRepresentable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextInlinePredictionType"
+    },
+    {
+      "name": "UITextInlinePredictionType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextInlinePredictionType : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextInlinePredictionType"
+    },
+    {
+      "name": "UITextInlinePredictionType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextInlinePredictionType : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextInlinePredictionType"
+    },
+    {
+      "name": "UITextInlinePredictionType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype/default",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInlinePredictionType_default"
+    },
+    {
+      "name": "UITextInlinePredictionType.no",
+      "kind": "case",
+      "declaration": "case no",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype/no",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInlinePredictionType_no"
+    },
+    {
+      "name": "UITextInlinePredictionType.yes",
+      "kind": "case",
+      "declaration": "case yes",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype/yes",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInlinePredictionType_yes"
+    },
+    {
+      "name": "UITextInlinePredictionType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextinlinepredictiontype/init(rawvalue:)",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInlinePredictionType_init_rawValue"
+    },
+    {
+      "name": "UITextInlinePredictionType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextInlinePredictionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextInlinePredictionType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextSmartQuotesType",
+      "kind": "enum",
+      "declaration": "enum UITextSmartQuotesType",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextSmartQuotesType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextSmartQuotesType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartQuotesType : BitwiseCopyable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartQuotesType"
+    },
+    {
+      "name": "UITextSmartQuotesType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartQuotesType : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartQuotesType"
+    },
+    {
+      "name": "UITextSmartQuotesType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartQuotesType : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartQuotesType"
+    },
+    {
+      "name": "UITextSmartQuotesType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartQuotesType : RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartQuotesType"
+    },
+    {
+      "name": "UITextSmartQuotesType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartQuotesType : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartQuotesType"
+    },
+    {
+      "name": "UITextSmartQuotesType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartQuotesType : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartQuotesType"
+    },
+    {
+      "name": "UITextSmartQuotesType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype/default",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartQuotesType_default"
+    },
+    {
+      "name": "UITextSmartQuotesType.no",
+      "kind": "case",
+      "declaration": "case no",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype/no",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartQuotesType_no"
+    },
+    {
+      "name": "UITextSmartQuotesType.yes",
+      "kind": "case",
+      "declaration": "case yes",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype/yes",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartQuotesType_yes"
+    },
+    {
+      "name": "UITextSmartQuotesType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartquotestype/init(rawvalue:)",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartQuotesType_init_rawValue"
+    },
+    {
+      "name": "UITextSmartQuotesType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextSmartQuotesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartQuotesType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextSmartDashesType",
+      "kind": "enum",
+      "declaration": "enum UITextSmartDashesType",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextSmartDashesType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextSmartDashesType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartDashesType : BitwiseCopyable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartDashesType"
+    },
+    {
+      "name": "UITextSmartDashesType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartDashesType : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartDashesType"
+    },
+    {
+      "name": "UITextSmartDashesType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartDashesType : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartDashesType"
+    },
+    {
+      "name": "UITextSmartDashesType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartDashesType : RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartDashesType"
+    },
+    {
+      "name": "UITextSmartDashesType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartDashesType : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartDashesType"
+    },
+    {
+      "name": "UITextSmartDashesType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartDashesType : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartDashesType"
+    },
+    {
+      "name": "UITextSmartDashesType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype/default",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartDashesType_default"
+    },
+    {
+      "name": "UITextSmartDashesType.no",
+      "kind": "case",
+      "declaration": "case no",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype/no",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartDashesType_no"
+    },
+    {
+      "name": "UITextSmartDashesType.yes",
+      "kind": "case",
+      "declaration": "case yes",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype/yes",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartDashesType_yes"
+    },
+    {
+      "name": "UITextSmartDashesType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartdashestype/init(rawvalue:)",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartDashesType_init_rawValue"
+    },
+    {
+      "name": "UITextSmartDashesType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextSmartDashesType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartDashesType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType",
+      "kind": "enum",
+      "declaration": "enum UITextSmartInsertDeleteType",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextSmartInsertDeleteType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextSmartInsertDeleteType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartInsertDeleteType : BitwiseCopyable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartInsertDeleteType"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartInsertDeleteType : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartInsertDeleteType"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartInsertDeleteType : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartInsertDeleteType"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartInsertDeleteType : RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartInsertDeleteType"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartInsertDeleteType : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartInsertDeleteType"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextSmartInsertDeleteType : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextSmartInsertDeleteType"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype/default",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartInsertDeleteType_default"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType.no",
+      "kind": "case",
+      "declaration": "case no",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype/no",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartInsertDeleteType_no"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType.yes",
+      "kind": "case",
+      "declaration": "case yes",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype/yes",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartInsertDeleteType_yes"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextsmartinsertdeletetype/init(rawvalue:)",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartInsertDeleteType_init_rawValue"
+    },
+    {
+      "name": "UITextSmartInsertDeleteType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextSmartInsertDeleteType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextSmartInsertDeleteType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIWritingToolsBehavior",
+      "kind": "enum",
+      "declaration": "enum UIWritingToolsBehavior",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UIWritingToolsBehavior",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIWritingToolsBehavior:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIWritingToolsBehavior : BitwiseCopyable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIWritingToolsBehavior"
+    },
+    {
+      "name": "UIWritingToolsBehavior:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIWritingToolsBehavior : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIWritingToolsBehavior"
+    },
+    {
+      "name": "UIWritingToolsBehavior:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIWritingToolsBehavior : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIWritingToolsBehavior"
+    },
+    {
+      "name": "UIWritingToolsBehavior:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIWritingToolsBehavior : RawRepresentable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIWritingToolsBehavior"
+    },
+    {
+      "name": "UIWritingToolsBehavior:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIWritingToolsBehavior : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIWritingToolsBehavior"
+    },
+    {
+      "name": "UIWritingToolsBehavior:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIWritingToolsBehavior : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UIWritingToolsBehavior"
+    },
+    {
+      "name": "UIWritingToolsBehavior.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior/none",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_none"
+    },
+    {
+      "name": "UIWritingToolsBehavior.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior/default",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_default"
+    },
+    {
+      "name": "UIWritingToolsBehavior.complete",
+      "kind": "case",
+      "declaration": "case complete",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior/complete",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_complete"
+    },
+    {
+      "name": "UIWritingToolsBehavior.limited",
+      "kind": "case",
+      "declaration": "case limited",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior/limited",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_limited"
+    },
+    {
+      "name": "UIWritingToolsBehavior.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwritingtoolsbehavior/init(rawvalue:)",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_init_rawValue"
+    },
+    {
+      "name": "UIWritingToolsBehavior.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "visionOS": "2.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIWritingToolsBehavior",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIWritingToolsBehavior_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType",
+      "kind": "enum",
+      "declaration": "enum UITextMathExpressionCompletionType",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextMathExpressionCompletionType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextMathExpressionCompletionType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextMathExpressionCompletionType : BitwiseCopyable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextMathExpressionCompletionType"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextMathExpressionCompletionType : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextMathExpressionCompletionType"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextMathExpressionCompletionType : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextMathExpressionCompletionType"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextMathExpressionCompletionType : RawRepresentable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextMathExpressionCompletionType"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextMathExpressionCompletionType : Sendable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextMathExpressionCompletionType"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextMathExpressionCompletionType : SendableMetatype",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextMathExpressionCompletionType"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype/default",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextMathExpressionCompletionType_default"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType.no",
+      "kind": "case",
+      "declaration": "case no",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype/no",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextMathExpressionCompletionType_no"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType.yes",
+      "kind": "case",
+      "declaration": "case yes",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype/yes",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextMathExpressionCompletionType_yes"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextmathexpressioncompletiontype/init(rawvalue:)",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextMathExpressionCompletionType_init_rawValue"
+    },
+    {
+      "name": "UITextMathExpressionCompletionType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextMathExpressionCompletionType",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextMathExpressionCompletionType_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UIControl.init(frame:)",
+      "kind": "init",
+      "declaration": "init(frame: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontrol/init(frame:)",
+      "area": "UIKit/UIControl",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIControl_init_frame"
+    },
+    {
+      "name": "UIControl.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicontrol/init(coder:)",
+      "area": "UIKit/UIControl",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UIControl_init_coder"
+    },
+    {
+      "name": "UITextField:UITextInputTraits",
+      "kind": "conformance",
+      "declaration": "extension UITextField : UITextInputTraits",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField"
+    },
+    {
+      "name": "UITextField.delegate",
+      "kind": "property",
+      "declaration": "weak var delegate: (any UITextFieldDelegate)? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/delegate",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextField_delegate"
+    },
+    {
+      "name": "UITextField.hasText",
+      "kind": "property",
+      "declaration": "var hasText: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/hastext",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextField_hasText"
+    },
+    {
+      "name": "UITextField.insertText(_:)",
+      "kind": "method",
+      "declaration": "func insertText(_ text: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/inserttext(_:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextField_insertText"
+    },
+    {
+      "name": "UITextField.deleteBackward()",
+      "kind": "method",
+      "declaration": "func deleteBackward()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/deletebackward()",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextField_deleteBackward"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason",
+      "kind": "enum",
+      "declaration": "enum DidEndEditingReason",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextField_DidEndEditingReason",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITextField.DidEndEditingReason:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.DidEndEditingReason : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField_DidEndEditingReason"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.DidEndEditingReason : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField_DidEndEditingReason"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.DidEndEditingReason : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField_DidEndEditingReason"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.DidEndEditingReason : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField_DidEndEditingReason"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITextField.DidEndEditingReason : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField_DidEndEditingReason"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITextField.DidEndEditingReason : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextField_DidEndEditingReason"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason.committed",
+      "kind": "case",
+      "declaration": "case committed",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason/committed",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextField_DidEndEditingReason_committed"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason.cancelled",
+      "kind": "case",
+      "declaration": "case cancelled",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "tvOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason/cancelled",
+      "area": "UIKit/UITextField"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfield/didendeditingreason/init(rawvalue:)",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextField_DidEndEditingReason_init_rawValue"
+    },
+    {
+      "name": "UITextField.DidEndEditingReason.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITextField",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextField_DidEndEditingReason_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UITextFieldDelegate",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UITextFieldDelegate : NSObjectProtocol",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextFieldDelegate",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldShouldBeginEditing(_:)",
+      "kind": "method",
+      "declaration": "optional func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfieldshouldbeginediting(_:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldShouldBeginEditing"
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldDidBeginEditing(_:)",
+      "kind": "method",
+      "declaration": "optional func textFieldDidBeginEditing(_ textField: UITextField)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfielddidbeginediting(_:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldDidBeginEditing"
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldShouldEndEditing(_:)",
+      "kind": "method",
+      "declaration": "optional func textFieldShouldEndEditing(_ textField: UITextField) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfieldshouldendediting(_:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldShouldEndEditing"
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldDidEndEditing(_:reason:)",
+      "kind": "method",
+      "declaration": "optional func textFieldDidEndEditing(_ textField: UITextField, reason: UITextField.DidEndEditingReason)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfielddidendediting(_:reason:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldDidEndEditing_reason"
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldDidEndEditing(_:)",
+      "kind": "method",
+      "declaration": "optional func textFieldDidEndEditing(_ textField: UITextField)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfielddidendediting(_:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldDidEndEditing"
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldShouldClear(_:)",
+      "kind": "method",
+      "declaration": "optional func textFieldShouldClear(_ textField: UITextField) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfieldshouldclear(_:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldShouldClear"
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldShouldReturn(_:)",
+      "kind": "method",
+      "declaration": "optional func textFieldShouldReturn(_ textField: UITextField) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfieldshouldreturn(_:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldShouldReturn"
+    },
+    {
+      "name": "UITextFieldDelegate.textField(_:shouldChangeCharactersIn:replacementString:)",
+      "kind": "method",
+      "declaration": "optional func textField(_ textField: UITextField, shouldChangeCharactersIn range: NSRange, replacementString string: String) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfield(_:shouldchangecharactersin:replacementstring:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textField_shouldChangeCharactersIn_replacementString",
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3"
+      }
+    },
+    {
+      "name": "UITextFieldDelegate.textField(_:shouldChangeCharactersInRanges:replacementString:)",
+      "kind": "method",
+      "declaration": "optional func textField(_ textField: UITextField, shouldChangeCharactersInRanges ranges: [NSValue], replacementString string: String) -> Bool",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfield(_:shouldchangecharactersinranges:replacementstring:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textField_shouldChangeCharactersInRanges_replacementString"
+    },
+    {
+      "name": "UITextFieldDelegate.textFieldDidChangeSelection(_:)",
+      "kind": "method",
+      "declaration": "optional func textFieldDidChangeSelection(_ textField: UITextField)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextfielddelegate/textfielddidchangeselection(_:)",
+      "area": "UIKit/UITextFieldDelegate",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextFieldDelegate_textFieldDidChangeSelection"
+    },
+    {
+      "name": "UITextView",
+      "kind": "class",
+      "declaration": "@MainActor class UITextView : UIScrollView",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextview",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_type_UITextView",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITextView:UIKeyInput",
+      "kind": "conformance",
+      "declaration": "extension UITextView : UIKeyInput",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextview",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextView"
+    },
+    {
+      "name": "UITextView:UITextInputTraits",
+      "kind": "conformance",
+      "declaration": "extension UITextView : UITextInputTraits",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextview",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_conformances_UITextView"
+    },
+    {
+      "name": "UITextView.init(frame:)",
+      "kind": "init",
+      "declaration": "init(frame: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(frame:)",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextView_init_frame"
+    },
+    {
+      "name": "UITextView.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextview/init(coder:)",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextView_init_coder"
+    },
+    {
+      "name": "UITextView.text",
+      "kind": "property",
+      "declaration": "var text: String! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitextview/text",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextView_text"
+    },
+    {
+      "name": "UITextView.hasText",
+      "kind": "property",
+      "declaration": "var hasText: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/hastext",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextView_hasText"
+    },
+    {
+      "name": "UITextView.insertText(_:)",
+      "kind": "method",
+      "declaration": "func insertText(_ text: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/inserttext(_:)",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextView_insertText"
+    },
+    {
+      "name": "UITextView.deleteBackward()",
+      "kind": "method",
+      "declaration": "func deleteBackward()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uikeyinput/deletebackward()",
+      "area": "UIKit/UITextView",
+      "compileProbe": "UIKit/KeyboardNotifications/compile_UITextView_deleteBackward"
     }
   ]
 }
