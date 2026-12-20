@@ -101,7 +101,15 @@ class UsageCoverage(unittest.TestCase):
                   symbol("Mapping.map(_:)", "method"),
                   symbol("Returned.choice", "property"),
                   symbol("Value.convert(using:)", "method", declaration="func convert(using value: Returned) -> Int"),
-                  symbol("ExternalError.description", "property"))
+                  symbol("ExternalError.description", "property"),
+                  symbol("Value.load(_:)", "method", declaration="func load(_ value: Int)"),
+                  symbol("Value.load(_:)", "method", declaration="func load(_ value: Float80)",
+                         availability={"iOS": None, "macOS": "10.0"}, compileProbe=None),
+                  symbol("Value.save(_:)", "method", declaration="func save(_ value: Int)"),
+                  symbol("Value.save(_:)", "method", declaration="func save(_ value: Float80)",
+                         availability={"iOS": None}, compileProbe=None),
+                  symbol("Value.macOnly(_:)", "method", declaration="func macOnly(_ value: Int)",
+                         availability={"iOS": None, "macOS": "10.0"}, compileProbe=None))
         self.put("docs/first-app-ownership.json", json.dumps({"version": 2, "groups": [], "aliases": []}))
         context_probe = "Kit/FirstAppInventory/compile_ownership_member_contextual"
         context_source = "// Fixture: Value accepts Returned.otherChoice in contextual(_:)\n"
@@ -134,6 +142,9 @@ extension Value {
         _ = localResult().map { $0 }
         _ = self.convert(using: .choice)
         _ = self.contextual(.otherChoice)
+        self.load(1)
+        self.save(1)
+        self.macOnly(1)
     }
     func shadow(environment: Int) { _ = environment }
     func shadowLocal() { let userInfo = 1; _ = userInfo; let unknownProperty = 2; _ = unknownProperty }
@@ -148,6 +159,10 @@ func show(error: ExternalError) { _ = error.description }
                       "--app", self.root / "app", "--packages", self.root / "packages"])
         self.assertEqual(result.returncode, 0, result.stderr)
         report = (self.root / "docs/first-app.md").read_text()
+        # Only an overload that the documentation gives to other platforms and not to iOS is left out.
+        self.assertIn("| .load(_:) | members | 1 | yes | yes | Value.load(_:) (written receiver root: Value) |\n", report)
+        self.assertIn("| .save(_:) | members | 1 | some | some | Value.save(_:)", report)
+        self.assertIn("| .macOnly(_:) | members | 1 | no | no entry | Value.macOnly(_:)", report)
         self.assertIn("| .environment | members | 1 | yes | yes | Value.environment (written receiver root: Value) |\n", report)
         self.assertIn("| .userInfo | members | 1 | yes | yes | Value.userInfo (written receiver root: Value) |\n", report)
         self.assertIn("| .detail | members | 1 | yes | yes | Returned.detail (documented receiver result: Value.items.first) |\n", report)

@@ -431,6 +431,12 @@ def documented_argument_type(call, scope, suffixes, known_types, own):
     return None
 
 
+def off_ios(entry):
+    """Whether the documentation gives the entry to other platforms and expressly not to iOS."""
+    availability = entry.get("availability") or {}
+    return "iOS" in availability and availability["iOS"] is None and any(availability.values())
+
+
 def render(root, files, external, descriptions, ownership, oracle_probes, verdict_paths):
     imported = set().union(*(set(file["imports"]) for file in files)) - external
     root_hints, member_hints, aliases = ownership
@@ -753,6 +759,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence)))
             continue
         for module, qualified, matches in candidates:
+            # The app is built for iOS: an overload that only other platforms have is none of its.
+            matches = [entry for entry in matches if not off_ios(entry)] or matches
             exact = witnesses.get(module, ())
             names = {entry["name"] for entry in matches} or {entry["symbol"] for entry in exact} or {qualified}
             probes = ({entry.get("compileProbe") for entry in matches} | {entry["probe"] for entry in exact}) or {None}
