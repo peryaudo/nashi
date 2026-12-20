@@ -146,6 +146,7 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
     for key in objects[app["buildConfigurationList"]]["buildConfigurations"]:
         settings = objects[key]["buildSettings"]
         settings.update(PRODUCT_BUNDLE_IDENTIFIER="dev.nashi.OracleScenario", CODE_SIGNING_ALLOWED="NO",
+                        ONLY_ACTIVE_ARCH="YES",
                         IPHONEOS_DEPLOYMENT_TARGET=pin["runtime"]["version"],
                         SWIFT_INCLUDE_PATHS=["$(inherited)", str(kit)],
                         OTHER_LDFLAGS=["$(inherited)", "-force_load", str(kit / "libProbeKit.a")])
@@ -160,7 +161,7 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
     config = add("XCBuildConfiguration", name="Debug", buildSettings={
         "PRODUCT_NAME": "$(TARGET_NAME)", "PRODUCT_BUNDLE_IDENTIFIER": "dev.nashi.OracleScenarioTests",
         "GENERATE_INFOPLIST_FILE": "YES", "SWIFT_VERSION": "5.0", "TEST_TARGET_NAME": target_name,
-        "CODE_SIGNING_ALLOWED": "NO", "SDKROOT": "iphonesimulator",
+        "CODE_SIGNING_ALLOWED": "NO", "SDKROOT": "iphonesimulator", "ONLY_ACTIVE_ARCH": "YES",
         "IPHONEOS_DEPLOYMENT_TARGET": pin["runtime"]["version"]})
     configs = add("XCConfigurationList", buildConfigurations=[config], defaultConfigurationName="Debug",
                   defaultConfigurationIsVisible=0)

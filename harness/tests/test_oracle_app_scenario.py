@@ -578,6 +578,7 @@ class ScenarioTests(unittest.TestCase):
                 for key in ("debug", "release", test_config):
                     self.assertEqual(objects[key]["buildSettings"]["IPHONEOS_DEPLOYMENT_TARGET"],
                                      pin["runtime"]["version"])
+                    self.assertEqual(objects[key]["buildSettings"]["ONLY_ACTIVE_ARCH"], "YES")
                 for option, path in (("-packageCachePath", work / "package-cache"),
                                      ("-clonedSourcePackagesDirPath", work / "source-packages")):
                     self.assertEqual(argv[argv.index(option) + 1], path)
