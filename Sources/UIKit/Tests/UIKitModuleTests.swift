@@ -1697,7 +1697,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             import CoreGraphics
             @MainActor func verify() {
                 let host = UIHostingController(rootView: Toggle(isOn: .constant(true)) {
-                    Text("Toggle")
+                    Color(UIColor.blue).frame(width: 20, height: 20)
                 }.blur(radius: 4))
                 let window = UIWindow(frame: UIScreen.main.bounds)
                 window.rootViewController = host
