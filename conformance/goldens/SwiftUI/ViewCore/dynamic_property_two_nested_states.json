@@ -1,0 +1,421 @@
+{
+  "probe": "SwiftUI/ViewCore/dynamic_property_two_nested_states",
+  "records": [
+    {
+      "key": "initCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "body": 1,
+        "update": 1
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {
+        "body": 2,
+        "bodyMutation": 11,
+        "bodySecond": 5,
+        "update": 2,
+        "updateMutation": 11,
+        "updateSecond": 5
+      }
+    },
+    {
+      "key": "initialUpdateLog",
+      "kind": "value",
+      "value": [
+        [2, 5, 11]
+      ]
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "2:5": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialLateCounts",
+      "kind": "value",
+      "value": {
+        "body": 1,
+        "update": 1
+      }
+    },
+    {
+      "key": "immediate0",
+      "kind": "value",
+      "value": {
+        "body": 1,
+        "update": 1
+      }
+    },
+    {
+      "key": "layout0",
+      "kind": "value",
+      "value": {
+        "body": 2,
+        "update": 2
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "body": 2,
+        "update": 2
+      }
+    },
+    {
+      "key": "step0Values",
+      "kind": "value",
+      "value": {
+        "body": 17,
+        "bodyMutation": 11,
+        "bodySecond": 5,
+        "update": 17,
+        "updateMutation": 11,
+        "updateSecond": 5
+      }
+    },
+    {
+      "key": "step0UpdateLog",
+      "kind": "value",
+      "value": [
+        [2, 5, 11],
+        [17, 5, 11]
+      ]
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "17:5": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0LateCounts",
+      "kind": "value",
+      "value": {
+        "body": 2,
+        "update": 2
+      }
+    },
+    {
+      "key": "immediate1",
+      "kind": "value",
+      "value": {
+        "body": 2,
+        "update": 2
+      }
+    },
+    {
+      "key": "layout1",
+      "kind": "value",
+      "value": {
+        "body": 3,
+        "update": 3
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "body": 3,
+        "update": 3
+      }
+    },
+    {
+      "key": "step1Values",
+      "kind": "value",
+      "value": {
+        "body": 17,
+        "bodyMutation": 11,
+        "bodySecond": 29,
+        "update": 17,
+        "updateMutation": 11,
+        "updateSecond": 29
+      }
+    },
+    {
+      "key": "step1UpdateLog",
+      "kind": "value",
+      "value": [
+        [2, 5, 11],
+        [17, 5, 11],
+        [17, 29, 11]
+      ]
+    },
+    {
+      "key": "step1Frames",
+      "kind": "geometry",
+      "value": {
+        "17:29": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step1Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step1LateCounts",
+      "kind": "value",
+      "value": {
+        "body": 3,
+        "update": 3
+      }
+    },
+    {
+      "key": "immediate2",
+      "kind": "value",
+      "value": {
+        "body": 3,
+        "update": 3
+      }
+    },
+    {
+      "key": "layout2",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "update": 4
+      }
+    },
+    {
+      "key": "step2Counts",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "update": 4
+      }
+    },
+    {
+      "key": "step2Values",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "bodyMutation": 11,
+        "bodySecond": 29,
+        "update": 4,
+        "updateMutation": 11,
+        "updateSecond": 29
+      }
+    },
+    {
+      "key": "step2UpdateLog",
+      "kind": "value",
+      "value": [
+        [2, 5, 11],
+        [17, 5, 11],
+        [17, 29, 11],
+        [4, 29, 11]
+      ]
+    },
+    {
+      "key": "step2Frames",
+      "kind": "geometry",
+      "value": {
+        "4:29": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step2Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step2LateCounts",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "update": 4
+      }
+    },
+    {
+      "key": "immediate3",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "update": 4
+      }
+    },
+    {
+      "key": "layout3",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "update": 4
+      }
+    },
+    {
+      "key": "step3Counts",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "update": 4
+      }
+    },
+    {
+      "key": "step3Values",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "bodyMutation": 11,
+        "bodySecond": 29,
+        "update": 4,
+        "updateMutation": 11,
+        "updateSecond": 29
+      }
+    },
+    {
+      "key": "step3UpdateLog",
+      "kind": "value",
+      "value": [
+        [2, 5, 11],
+        [17, 5, 11],
+        [17, 29, 11],
+        [4, 29, 11]
+      ]
+    },
+    {
+      "key": "step3Frames",
+      "kind": "geometry",
+      "value": {
+        "4:29": [0.0, 62.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "step3Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step3LateCounts",
+      "kind": "value",
+      "value": {
+        "body": 4,
+        "update": 4
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9ff162bd49fefc0652c13e7b22d188342e305aa44c934254bf25734dc50e082"
+}

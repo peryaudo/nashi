@@ -1,0 +1,71 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_nested_group_fractional",
+  "records": [
+    {
+      "key": "sizes2",
+      "kind": "value",
+      "value": [
+        [100.333333, 50.333333],
+        [100.666667, 50.666667],
+        [100.666667, 50.666667],
+        [33.666667, 50.666667],
+        [20.333333, 8.0]
+      ]
+    },
+    {
+      "key": "bodyCounts2",
+      "kind": "value",
+      "value": [0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "loaded2",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "sizes3",
+      "kind": "value",
+      "value": [
+        [100.333333, 50.333333],
+        [100.666667, 50.666667],
+        [100.666667, 50.666667],
+        [33.666667, 50.333333],
+        [20.333333, 16.0]
+      ]
+    },
+    {
+      "key": "bodyCounts3",
+      "kind": "value",
+      "value": [0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "loaded3",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "sizes4",
+      "kind": "value",
+      "value": [
+        [100.333333, 50.333333],
+        [100.666667, 50.666667],
+        [100.666667, 50.666667],
+        [33.666667, 50.666667],
+        [20.333333, 24.0]
+      ]
+    },
+    {
+      "key": "bodyCounts4",
+      "kind": "value",
+      "value": [0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "loaded4",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82d9cc51f42aa24613b4aa91a39f3d132c375ac0fceee2575bd95614024c4a03"
+}
