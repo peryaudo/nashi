@@ -261,6 +261,8 @@ divider orientation, state writes, missing picker tags, and the composed progres
 style with alternate ordinary inputs. The holdout source coverage is under
 `conformance/holdout/`.
 
+The final public area run reported 58 of 65 passing. The spacing and divider probes that previously required undeclared color members now compile with UIKit color initializers and pass. The remaining structural snapshot and ideal-width differences are recorded individually in the gaps file.
+
 The ideal segmented picker recordings also compare two and five options with
 uniform short titles, uniform longer titles, and a single longer title among
 short ones. These show equal-width sizing controlled by the longest title for the recorded cases. They
