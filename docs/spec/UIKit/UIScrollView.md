@@ -259,17 +259,13 @@ remain separate.
 - S23: The snapshots show unmodified child frames. The offset snapshots include two transparent indicator subtrees, absent in the zero, inset and small-content snapshots without offset changes. The additional results are below.
 - S24: `size_nan`, `size_infinity`, `inset_nan` and `inset_infinity` retain the assigned nonfinite values. Nonfinite offsets terminate the process as described above.
 
-## Not probed
-
-- Frame changes with existing negative or beyond-end offsets.
-
 ## Follow-up oracle answers
 
 - S7: `offset_half_pixel_property` and `offset_half_pixel_method` record nearest-pixel alignment with ties toward positive infinity and a positive zero for negative offsets near zero. The negative one-third and two-thirds outputs differ by one ULP from the corresponding negated positive outputs. Aligning the fractional part above the integral floor and adding that floor reproduces these bits. `offset_half_pixel_bounds` preserves the input bits directly.
 - S22: `edge_insets_description` records both `UIEdgeInsets(top: 10.0, left: 20.0, bottom: 30.0, right: 40.0)` and its reflective spelling prefixed by `__C.`. The target uses a C struct in a separate Clang module, staged with the foundational headers and exposed through UIKit. This matches the value type's imported identity as well as its fields.
 - S23: `snapshot_indicator_before_start`, `snapshot_indicator_beyond_end` and `snapshot_indicator_small_with_offset` show that layout clamps the bounds origin after a programmatic offset outside the content; the offset property probes read the unclamped value before layout. The two single-axis snapshots still have both transparent indicator views. Their cross-axis thickness is 3 and their trailing edge lies 3 points from the viewport edge. The interior colored view has alpha 0.35 and corner radius 1.5.
 - The indicator geometry in `snapshot_indicator_wide_viewport`, `snapshot_indicator_tall_viewport` and `snapshot_indicator_inset_only_overflow` is consistent with a track of viewport minus 6 vertically or minus 9 horizontally, with a thumb length proportional to the viewport divided by total content extent including insets, at least 36 for overflow. The asymmetric inset, near-end, at-end, nested and large-ratio snapshots constrain position along that track and the trailing clearance. The model uses a leading distance of 3, progress along the scrollable extent, and an upper position limit of track minus thumb length minus two screen pixels.
-- `snapshot_indicator_small_with_offset` records thumb lengths of content extent minus 6 and trailing alignment when the content fits but an offset beyond its end was requested. Subsequent layout after another setNeedsLayout without a new offset, negative insets that make the total content extent nonpositive, and viewports of 10 by 12 are not probed. Record the indicator subtrees and bounds after layout in each case.
+- `snapshot_indicator_small_with_offset` records thumb lengths of content extent minus 6 and trailing alignment when the content fits but an offset beyond its end was requested.
 - The geometry records now use scalar arrays. This retains their recorded fields and geometry comparison while permitting the recorder to accept the target's values.
 
 ## Content growth and window visibility
@@ -286,3 +282,28 @@ remain separate.
   the leading adjusted insets even when it starts away from the leading edge.
   Previously established safe-area contributions persist through the window's hide/show
   transition, contrary to a reading of D15 in which a hidden ancestor resets those insets.
+
+## Additional probes awaiting oracle answers
+
+- S9: `frame_resize_*` and `bounds_resize_*` with the names ending in `negative` or `beyond`
+  distinguish immediate from layout-time clamping when an existing out-of-range offset is
+  followed by a smaller or larger viewport. Each starts with the standard frame and content
+  and records the offset before resizing, immediately afterward, and after layout.
+- S23: `snapshot_indicator_second_layout` records a small-content hierarchy on successive
+  layouts without assigning another offset. `snapshot_indicator_nonpositive_extent` tests
+  negative insets that make the total width zero and total height negative.
+  `snapshot_indicator_tiny_viewport` tests an overflowing content size in a 10 by 12 viewport.
+  `snapshot_indicator_late_subview` records sibling order before and after adding a child
+  to a scroll view whose offset has already changed and whose hierarchy has been laid out.
+- S14: `inset_offset_fitting`, `inset_offset_zero_width`, `inset_offset_zero_height` and
+  `inset_offset_empty_nonleading` distinguish the exact zero-size case from fitting and
+  partially empty content, and test an empty view with a nonleading offset.
+  `inset_offset_reduce_leading` starts at the old negative leading edge with overflowing
+  content and reduces the inset before resetting it. Each records offsets immediately
+  after each inset change and after layout.
+- S18: `adjusted_behavior_nonleading` changes adjustment to never and back after assigning
+  an offset away from the leading edge in a shown window. `adjusted_detach_reattach` removes
+  and returns the view to the shown window. `adjusted_hide_scroll` and `adjusted_hide_parent`
+  separately hide and show the scroll view and its containing view. Each records safe-area
+  insets, adjusted insets and offset before and immediately after the transitions and after
+  layout. These observations are needed to establish the adjustment and visibility rules.
