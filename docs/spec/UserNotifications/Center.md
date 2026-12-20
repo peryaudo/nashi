@@ -153,6 +153,8 @@ that are never called and with annotated types, as in the inventory.
   optional also without it, from a synchronous closure.
 - `compile_UNUserNotificationCenterDelegate_didReceive_async` and `_willPresent_async`: an `NSObject` subclass that
   implements the `async` form. They are expected to fail on the target, where the form is not declared (gaps file).
+  The oracle's Swift 6.2.4 compiler crashed when generating code for calls through the optional async requirements.
+  The compile probes instead ask for the selectors of the async requirement and its subclass implementation.
 - `compile_UNAuthorizationOptions_announcement` and `_timeSensitive`: deprecated in iOS 15.0, so a warning is expected on the oracle.
 
 ## Declaration choices
