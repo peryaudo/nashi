@@ -84,7 +84,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - D15. `constant(_:)` gives a binding whose value does not change [Binding]. The getter and setter form calls the closures [B.getset].
 - D16. `Binding` projects to an optional [B.optional] and to `AnyHashable` [B.hashable]. The failable form gives nil when
   the base holds nil; its binding unwraps by force, so reading it after the base became nil ends the process [B.unwrap].
-- D17. `DynamicProperty.update()` is called before `body` is evaluated [DP].
+- D17. `DynamicProperty.update()` is called before `body` is evaluated [DP]. On the target the default implementation, for a type that does not
+  write its own, has an empty body: the engine refreshes the nested `State` and `Environment` fields itself. The page states no effect of the default.
 
 ### Environment
 
@@ -125,20 +126,13 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - The overrides that [HC] lists and this area needs have entries with their own pages. `viewDidLoad()` and `viewDidLayoutSubviews()` are not on
   the page. An override that adds nothing still has to call `super`.
 
-### API documentation coverage at landing
+### Which area the entries are under
 
-The landing review identifies 14 incomplete type entries in `tools/api-docs-check --check`:
-`Binding`, `CoordinateSpaceProtocol`, `EmptyView`, `Environment`, `EnvironmentValues`, `ForEach`,
-`GeometryProxy`, `GeometryReader`, `Group`, `ModifiedContent`, `UIHostingController`, `View`,
-`ViewBuilder` and `ViewModifier`. The [known gaps](../../known-gaps/SwiftUI/ViewCore.md#members-of-this-areas-types-without-an-entry)
-list the missing member families from the official documentation review.
-
-The whole-type coverage check requires a compile probe for each newly transcribed current member.
-The item closes its existing probe set, including compile probes. Completion of the outstanding
-transcription therefore requires the planner to authorize reopening that set or assign ownership
-of the incomplete types to areas that can complete their transcription and compile coverage.
-The current review finding remains open for the planner before landing. The existing probes and
-oracle recordings are sufficient for this disposition; there is no new oracle request.
+This area transcribes only a part of the members of 14 types: `Binding`, `CoordinateSpaceProtocol`, `EmptyView`, `Environment`, `EnvironmentValues`,
+`ForEach`, `GeometryProxy`, `GeometryReader`, `Group`, `ModifiedContent`, `UIHostingController`, `View`, `ViewBuilder` and `ViewModifier`. Their entries in
+`api-docs/SwiftUI.json` (the type, its conformances and its members) are under `SwiftUI/<Type>`, the area that owns the type, which is not a target area. Each
+keeps its compile probe, and the type entries keep `membersTranscribed` false. The behavior of those members that this memo describes stays with this
+area. The [known gaps](../../known-gaps/SwiftUI/ViewCore.md#members-of-this-areas-types-without-an-entry) name the members without an entry.
 
 ## How to observe
 
@@ -479,6 +473,8 @@ The set of probes of this area is closed. These points are kept for `SwiftUI/Vie
 - Child view and modifier inputs and Equatable State values with weak class-reference fields: record body values and counts after updates with the same
   live referent, a different live referent, and a referent that has become nil.
 
+- Unspecified: confirm with a probe. A custom `DynamicProperty` that does not write `update()` and holds a `State` and an `Environment` field: whether
+  `body` reads the mounted state and the inherited value, and the evaluation counts after each changes, beside the same type with an empty `update()`.
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
 - Equatable values with an inner alignment gap and no String: integers only, or a class reference, as child input, State and environment value. Compare

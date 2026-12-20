@@ -788,7 +788,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Binding",
       "membersTranscribed": false
     },
@@ -809,7 +809,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -829,7 +829,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -847,7 +847,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -867,7 +867,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -887,7 +887,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -907,7 +907,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -925,7 +925,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -945,7 +945,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding"
     },
     {
@@ -963,7 +963,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/init(get:set:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_init__get_set"
     },
     {
@@ -981,7 +981,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/wrappedvalue",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_wrappedValue"
     },
     {
@@ -999,7 +999,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/projectedvalue",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_projectedValue"
     },
     {
@@ -1017,7 +1017,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/subscript(dynamicmember:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_subscript_dynamicMember"
     },
     {
@@ -1035,7 +1035,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/constant(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_constant"
     },
     {
@@ -1055,7 +1055,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/formindex(after:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/SignatureTypesInventory/compile_Binding_formIndex_after",
       "note": "SwiftUI has no page for this member; the page is that of the Collection requirement. Availability and condition are those of the entry Binding:Collection."
     },
@@ -2820,7 +2820,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/emptyview",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EmptyView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_EmptyView",
       "membersTranscribed": false
     },
@@ -2839,7 +2839,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/emptyview",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EmptyView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_EmptyView"
     },
     {
@@ -2857,7 +2857,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/emptyview",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EmptyView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_EmptyView"
     },
     {
@@ -2875,7 +2875,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/emptyview",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EmptyView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_EmptyView"
     },
     {
@@ -2893,7 +2893,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/emptyview",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EmptyView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_EmptyView"
     },
     {
@@ -2911,7 +2911,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/emptyview/init()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EmptyView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_EmptyView_init"
     },
     {
@@ -2929,7 +2929,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Environment",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Environment",
       "membersTranscribed": false
     },
@@ -2948,7 +2948,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Environment",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Environment"
     },
     {
@@ -2968,7 +2968,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Environment",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Environment"
     },
     {
@@ -2986,7 +2986,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Environment",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Environment"
     },
     {
@@ -3004,7 +3004,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment/init(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Environment",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Environment_init"
     },
     {
@@ -3022,7 +3022,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environment/wrappedvalue",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Environment",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Environment_wrappedValue"
     },
     {
@@ -3150,7 +3150,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_EnvironmentValues",
       "membersTranscribed": false
     },
@@ -3169,7 +3169,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_EnvironmentValues"
     },
     {
@@ -3187,7 +3187,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/init()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_init"
     },
     {
@@ -3205,7 +3205,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityenabled",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_accessibilityEnabled_set"
     },
     {
@@ -3223,7 +3223,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/colorscheme",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_colorScheme_set"
     },
     {
@@ -3241,7 +3241,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/layoutdirection",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_layoutDirection_set"
     },
     {
@@ -3259,7 +3259,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/locale",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_locale_set"
     },
     {
@@ -3286,7 +3286,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/sizecategory",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_sizeCategory_set"
     },
     {
@@ -3304,7 +3304,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/subscript(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_EnvironmentValues_subscript"
     },
     {
@@ -3812,7 +3812,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_ForEach",
       "membersTranscribed": false
     },
@@ -3832,7 +3832,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_ForEach"
     },
     {
@@ -3850,7 +3850,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/geometryproxy",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryProxy",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_GeometryProxy",
       "membersTranscribed": false
     },
@@ -3869,7 +3869,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/geometryproxy/size",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryProxy",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_GeometryProxy_size"
     },
     {
@@ -3887,7 +3887,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/geometryreader",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryReader",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_GeometryReader",
       "membersTranscribed": false
     },
@@ -3906,7 +3906,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/geometryreader",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryReader",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_GeometryReader"
     },
     {
@@ -3924,7 +3924,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/geometryreader/init(content:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryReader",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_GeometryReader_init_content_typed"
     },
     {
@@ -3942,7 +3942,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/group",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Group",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Group",
       "membersTranscribed": false
     },
@@ -3962,7 +3962,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/group",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Group",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Group"
     },
     {
@@ -3981,7 +3981,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/group",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Group",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Group"
     },
     {
@@ -4000,7 +4000,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/group",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Group",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Group"
     },
     {
@@ -5050,7 +5050,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ModifiedContent",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_ModifiedContent",
       "membersTranscribed": false
     },
@@ -5070,7 +5070,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ModifiedContent",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_ModifiedContent",
       "note": "The page states the constraint Content : DynamicViewContent for this conformance; the probe decides between the two."
     },
@@ -8290,7 +8290,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_UIHostingController",
       "membersTranscribed": false
     },
@@ -8307,7 +8307,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/init(rootview:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_UIHostingController_init__rootView"
     },
     {
@@ -8323,7 +8323,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/init(coder:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_UIHostingController_init__coder"
     },
     {
@@ -8339,7 +8339,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/rootview",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_UIHostingController_rootView"
     },
     {
@@ -8466,7 +8466,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_View",
       "membersTranscribed": false
     },
@@ -8485,7 +8485,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_View"
     },
     {
@@ -8512,7 +8512,7 @@
         "watchOS": "8.0"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/animation(_:)-1hc0p",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_animation"
     },
     {
@@ -8530,7 +8530,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/aspectratio(_:contentmode:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_aspectRatio"
     },
     {
@@ -8557,7 +8557,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/background(_:alignment:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_background"
     },
     {
@@ -8575,7 +8575,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/background(_:ignoressafeareaedges:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_background_style"
     },
     {
@@ -8593,7 +8593,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/background(alignment:content:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_background_content"
     },
     {
@@ -8611,7 +8611,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/blur(radius:opaque:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_blur"
     },
     {
@@ -8638,7 +8638,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/colorscheme(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_colorScheme"
     },
     {
@@ -8656,7 +8656,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/contentshape(_:eofill:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_contentShape___eoFill"
     },
     {
@@ -8674,7 +8674,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/disabled(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_disabled"
     },
     {
@@ -8692,7 +8692,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/environment(_:_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_environment"
     },
     {
@@ -8711,7 +8711,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/equatable()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_equatable"
     },
     {
@@ -8729,7 +8729,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/flipsforrighttoleftlayoutdirection(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_flipsForRightToLeftLayoutDirection"
     },
     {
@@ -8747,7 +8747,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/frame(width:height:alignment:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_frame_width_height"
     },
     {
@@ -8765,7 +8765,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/frame(minwidth:idealwidth:maxwidth:minheight:idealheight:maxheight:alignment:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_frame_maxWidth_maxHeight"
     },
     {
@@ -8783,7 +8783,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/hidden()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_hidden"
     },
     {
@@ -8801,7 +8801,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/ignoressafearea(_:edges:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_ignoresSafeArea"
     },
     {
@@ -8819,7 +8819,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/liststyle(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_listStyle"
     },
     {
@@ -8837,7 +8837,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/modifier(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_modifier"
     },
     {
@@ -8855,7 +8855,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/multilinetextalignment(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_multilineTextAlignment"
     },
     {
@@ -8880,7 +8880,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/navigationbartitle(_:)-7fhkr",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_navigationBarTitle"
     },
     {
@@ -8905,7 +8905,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/navigationbartitle(_:)-25l7u",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_navigationBarTitle_string"
     },
     {
@@ -8923,7 +8923,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/navigationdestination(for:destination:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_navigationDestination"
     },
     {
@@ -8941,7 +8941,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/navigationtitle(_:)-43srq",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_navigationTitle"
     },
     {
@@ -8959,7 +8959,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/navigationtitle(_:)-avgj",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_navigationTitle_string"
     },
     {
@@ -8986,7 +8986,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/navigationviewstyle(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_navigationViewStyle"
     },
     {
@@ -9004,7 +9004,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/offset(x:y:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_offset"
     },
     {
@@ -9022,7 +9022,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/onappear(perform:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_onAppear"
     },
     {
@@ -9040,7 +9040,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/onchange(of:initial:_:)-4psgg",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_onChange_initial"
     },
     {
@@ -9067,7 +9067,7 @@
         "watchOS": "10.0"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/onchange(of:perform:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_onChange_of"
     },
     {
@@ -9085,7 +9085,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/ondisappear(perform:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_onDisappear"
     },
     {
@@ -9103,7 +9103,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/onpreferencechange(_:perform:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_onPreferenceChange"
     },
     {
@@ -9121,7 +9121,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/onreceive(_:perform:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_onReceive"
     },
     {
@@ -9139,7 +9139,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/ontapgesture(count:perform:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_onTapGesture"
     },
     {
@@ -9157,7 +9157,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/opacity(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_opacity"
     },
     {
@@ -9184,7 +9184,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/overlay(_:alignment:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_overlay_alignment"
     },
     {
@@ -9202,7 +9202,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/padding(_:_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_padding_length"
     },
     {
@@ -9220,7 +9220,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/padding(_:)-68shk",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_padding_length"
     },
     {
@@ -9238,7 +9238,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/pickerstyle(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_pickerStyle"
     },
     {
@@ -9256,7 +9256,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/preference(key:value:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_preference"
     },
     {
@@ -9283,7 +9283,7 @@
         "watchOS": "27.0"
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/previewlayout(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_previewLayout"
     },
     {
@@ -9301,7 +9301,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/progressviewstyle(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_progressViewStyle"
     },
     {
@@ -9319,7 +9319,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/refreshable(action:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_refreshable"
     },
     {
@@ -9337,7 +9337,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/searchable(text:placement:prompt:)-18a8f",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_searchable"
     },
     {
@@ -9355,7 +9355,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/sheet(ispresented:ondismiss:content:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_sheet"
     },
     {
@@ -9373,7 +9373,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/toolbar(content:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_toolbar"
     },
     {
@@ -9391,7 +9391,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-swift.associatedtype",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_View"
     },
     {
@@ -9409,7 +9409,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_ViewBuilder",
       "membersTranscribed": false
     },
@@ -9428,7 +9428,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder/buildblock()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildBlock_empty"
     },
     {
@@ -9446,7 +9446,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder/buildblock(_:)-2bj1g",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildBlock_pack"
     },
     {
@@ -9464,7 +9464,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder/buildlimitedavailability(_:)-6alqb",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildLimitedAvailability"
     },
     {
@@ -9482,7 +9482,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewmodifier",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewModifier",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_ViewModifier",
       "membersTranscribed": false
     },
@@ -9501,7 +9501,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewmodifier/body",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewModifier",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_ViewModifier"
     },
     {
@@ -9519,7 +9519,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewmodifier/body(content:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewModifier",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_ViewModifier"
     },
     {
@@ -9538,7 +9538,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewmodifier/body(content:)-70h6f",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewModifier",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewModifier_body_never"
     },
     {
@@ -9926,7 +9926,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EmptyView",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_EmptyView_Body",
       "requirementOf": "View"
     },
@@ -10242,7 +10242,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/description",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/WitnessInventory/compile_EnvironmentValues_description"
     },
     {
@@ -10441,7 +10441,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ModifiedContent",
       "compileProbe": "SwiftUI/WitnessInventory/compile_ModifiedContent_body",
       "note": "The member has no page under ModifiedContent; the page is that of the View requirement. Availability and condition are those of the entry ModifiedContent:View."
     },
@@ -11010,7 +11010,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/id",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_id_witness",
       "where": "Value : Identifiable",
       "requirementOf": "Identifiable"
@@ -11051,7 +11051,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/index",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
@@ -11072,7 +11072,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/sequence/element",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Sequence",
@@ -11093,7 +11093,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/startindex",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
@@ -11114,7 +11114,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/endindex",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
@@ -11135,7 +11135,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/index(after:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
@@ -11156,7 +11156,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/subscript(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
@@ -11177,7 +11177,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/bidirectionalcollection/index(before:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_generic",
       "where": "Value : MutableCollection, Value : BidirectionalCollection",
       "requirementOf": "BidirectionalCollection",
@@ -11198,7 +11198,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/sequence/makeiterator()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_witnesses",
       "where": "Value : MutableCollection",
       "requirementOf": "Sequence",
@@ -11258,7 +11258,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/index(_:offsetby:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_random_access_witness",
       "where": "Value : MutableCollection, Value : RandomAccessCollection",
       "requirementOf": "RandomAccessCollection",
@@ -11279,7 +11279,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/distance(from:to:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_random_access_witness",
       "where": "Value : MutableCollection, Value : RandomAccessCollection",
       "requirementOf": "RandomAccessCollection",
@@ -11301,7 +11301,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach/init(_:content:)-6if9a",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_ForEach_init_identifiable",
       "note": "Pinned compiler request 001797747826108-31536f0e rejects unconstrained content for the ViewBuilder overload; the builder expression requires Content : View."
     },
@@ -11321,7 +11321,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach/init(_:id:content:)-67eeu",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_ForEach_init",
       "note": "Pinned compiler request 001797747826108-31536f0e rejects unconstrained content for the ViewBuilder overload; the builder expression requires Content : View."
     },
@@ -11340,7 +11340,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/group/init(content:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Group",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Group_init",
       "where": "Content : View",
       "note": "The unconstrained content witness is rejected by the pinned compiler; the View-content witness is repaired with the View constraint."
@@ -11360,7 +11360,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder/buildblock(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildBlock_single",
       "note": "Constraint reported in pinned compiler request 001797747826108-31536f0e."
     },
@@ -11379,7 +11379,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder/buildeither(first:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildEither_first",
       "note": "Both generic constraints reported for buildEither(first:) in pinned compiler request 001797747826108-31536f0e; the typed first and second witnesses compile with both arguments conforming to View."
     },
@@ -11398,7 +11398,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder/buildeither(second:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildEither_second",
       "note": "Both generic constraints reported for buildEither(first:) in pinned compiler request 001797747826108-31536f0e; the typed first and second witnesses compile with both arguments conforming to View."
     },
@@ -11417,7 +11417,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder/buildif(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildIf",
       "note": "Constraint reported in pinned compiler request 001797747826108-31536f0e."
     },
@@ -11436,7 +11436,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewmodifier/content",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewModifier",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewModifier_content_type",
       "note": "The oracle metatype witness records _ViewModifier_Content<InventoryContentModifier>. The underlying type is named through the public Content alias."
     },
@@ -11694,7 +11694,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/sequence",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_collection_witnesses",
       "where": "Value : MutableCollection",
       "requirementOf": "Sequence",
@@ -11715,7 +11715,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/viewbuilder",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ViewBuilder",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildExpression",
       "note": "Pinned compiler request 001797747826108-31536f0e prints this public declaration in the ForEach diagnostic."
     },
@@ -11734,7 +11734,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_indices_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
@@ -11755,7 +11755,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_indices_generic",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection",
@@ -11873,7 +11873,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/collection/formindex(after:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Binding_formIndex_after",
       "note": "The documented Collection requirement takes an inout Index; the established conditional conformance uses Value.Index. The generic and concrete witnesses await the oracle.",
       "where": "Value : MutableCollection",
@@ -11974,7 +11974,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/bidirectionalcollection/formindex(before:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding",
       "note": "Documented BidirectionalCollection requirement; the conformance and index type are established by the existing witnesses.",
       "where": "Value : MutableCollection, Value : BidirectionalCollection",
@@ -12086,7 +12086,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/init(content:modifier:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ModifiedContent",
       "compileProbe": "SwiftUI/ViewCore/compile_ModifiedContent_init"
     },
     {
@@ -12104,7 +12104,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/content",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ModifiedContent",
       "compileProbe": "SwiftUI/ViewCore/compile_ModifiedContent_content"
     },
     {
@@ -12122,7 +12122,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/modifier",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ModifiedContent",
       "compileProbe": "SwiftUI/ViewCore/compile_ModifiedContent_modifier"
     },
     {
@@ -12140,7 +12140,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach/data",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/ViewCore/compile_ForEach_data"
     },
     {
@@ -12158,7 +12158,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach/content",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/ViewCore/compile_ForEach_content"
     },
     {
@@ -12177,7 +12177,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/foreach/init(_:content:)-ktgx",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/ViewCore/compile_ForEach_init_range",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have, and shows no constraint in the declaration; the constraint is that of the sibling overloads for a range and of the identifiable overload."
     },
@@ -12216,7 +12216,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/init(projectedvalue:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_projectedValue"
     },
     {
@@ -12234,7 +12234,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/init(_:)-6krsi",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_optional"
     },
     {
@@ -12252,7 +12252,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/init(_:)-5z9t9",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_unwrapping"
     },
     {
@@ -12270,7 +12270,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/binding/init(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Binding",
       "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_anyHashable"
     },
     {
@@ -12307,7 +12307,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/geometryproxy/frame(in:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryProxy",
       "compileProbe": "SwiftUI/ViewCore/compile_GeometryProxy_frame_protocol"
     },
     {
@@ -12334,7 +12334,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/geometryproxy/frame(in:)-4d7dw",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryProxy",
       "compileProbe": "SwiftUI/ViewCore/compile_GeometryProxy_frame_enum"
     },
     {
@@ -12496,7 +12496,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/CoordinateSpaceProtocol",
       "compileProbe": "SwiftUI/ViewCore/compile_type_CoordinateSpaceProtocol",
       "membersTranscribed": false
     },
@@ -12515,7 +12515,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/coordinatespace",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/CoordinateSpaceProtocol",
       "compileProbe": "SwiftUI/ViewCore/compile_requirements_CoordinateSpaceProtocol"
     },
     {
@@ -12534,7 +12534,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/global",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/CoordinateSpaceProtocol",
       "compileProbe": "SwiftUI/ViewCore/compile_CoordinateSpaceProtocol_global",
       "note": "The constraint is not on the page; a leading-dot use such as frame(in: .global) needs it."
     },
@@ -12629,7 +12629,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/local",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/CoordinateSpaceProtocol",
       "compileProbe": "SwiftUI/ViewCore/compile_CoordinateSpaceProtocol_local",
       "note": "The constraint is not on the page; a leading-dot use such as frame(in: .local) needs it."
     },
@@ -12723,7 +12723,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/id(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/ViewCore/compile_View_id"
     },
     {
@@ -12741,7 +12741,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/transformenvironment(_:transform:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/ViewCore/compile_View_transformEnvironment"
     },
     {
@@ -12757,7 +12757,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/init(coder:rootview:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_init_coder_rootView"
     },
     {
@@ -12773,7 +12773,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/sizethatfits(in:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_sizeThatFits"
     },
     {
@@ -12789,7 +12789,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/loadview()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_loadView"
     },
     {
@@ -12805,7 +12805,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewwillappear(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewWillAppear"
     },
     {
@@ -12821,7 +12821,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewdidappear(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewDidAppear"
     },
     {
@@ -12837,7 +12837,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewwilldisappear(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewWillDisappear"
     },
     {
@@ -12853,7 +12853,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewdiddisappear(_:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewDidDisappear"
     },
     {
@@ -12869,7 +12869,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewwilllayoutsubviews()",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewWillLayoutSubviews"
     },
     {
@@ -12884,7 +12884,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/willmove(toparent:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_willMove"
     },
     {
@@ -12899,7 +12899,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/didmove(toparent:)",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/UIHostingController",
       "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_didMove"
     },
     {
@@ -12958,7 +12958,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/GeometryReader",
       "compileProbe": "SwiftUI/WitnessInventory/body_kind_GeometryReader",
       "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives GeometryReader no directly accessible View witness of this name, so no probe reads it as a member."
     },
@@ -12979,7 +12979,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/Group",
       "compileProbe": "SwiftUI/WitnessInventory/body_kind_Group_View",
       "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives Group no directly accessible View witness of this name, so no probe reads it as a member."
     },
@@ -13000,7 +13000,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
+      "area": "SwiftUI/ForEach",
       "compileProbe": "SwiftUI/WitnessInventory/body_kind_ForEach",
       "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives ForEach no directly accessible View witness of this name, so no probe reads it as a member."
     },

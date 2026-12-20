@@ -764,7 +764,10 @@ public extension View {
 
 public extension App { static func main() { nashiUnimplemented("App.main()") } }
 
-public extension DynamicProperty { mutating func update() {  } }
+public extension DynamicProperty {
+    // D17 of docs/spec/SwiftUI/ViewCore.md.
+    mutating func update() {}
+}
 
 public extension Shape {
     nonisolated var body: some View { return nashiUnimplemented("Shape.body", returning: EmptyView.self) }
@@ -805,6 +808,7 @@ extension ModifiedContent: View where Content: View, Modifier: ViewModifier { pu
 extension Never: View, Scene, ToolbarContent { public var body: Never { return nashiUnimplemented("Never.body") } }
 
 extension PreferenceKey where Value: ExpressibleByNilLiteral {
+    // D21 of docs/spec/SwiftUI/ViewCore.md.
     public static var defaultValue: Value { nil }
 }
 

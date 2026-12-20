@@ -71,12 +71,13 @@ are spread over many areas, this needs a decision of the planner.
 ## Which area owns what
 
 Every entry is under the area that owns its type, and every member under its type's area, so each
-modifier of `View` is in `SwiftUI/ViewCore` whichever area implements it. No entry is under this area.
+modifier of `View` is in `SwiftUI/View` whichever area implements it. No entry is under this area.
 Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventory`.
 
 | Area | Types |
 |---|---|
-| `SwiftUI/ViewCore` | `View`, `ViewModifier`, `ViewBuilder`, `EmptyView`, `AnyView`, `TupleView`, `ModifiedContent`, `Group`, `ForEach`, `State`, `Binding`, `Environment`, `DynamicProperty`, `EnvironmentValues`, `EnvironmentKey`, `Entry`, `PreferenceKey`, `GeometryReader`, `GeometryProxy`, `UIHostingController` |
+| `SwiftUI/ViewCore` | `AnyView`, `TupleView`, `State`, `DynamicProperty`, `EnvironmentKey`, `Entry`, `PreferenceKey` |
+| `SwiftUI/<Type>`, one unlisted area per type ([ViewCore](ViewCore.md), "Which area the entries are under") | `View`, `ViewModifier`, `ViewBuilder`, `EmptyView`, `ModifiedContent`, `Group`, `ForEach`, `Binding`, `Environment`, `EnvironmentValues`, `GeometryReader`, `GeometryProxy`, `CoordinateSpaceProtocol`, `UIHostingController` |
 | `SwiftUI/Updates` | `EnvironmentalModifier`, `EquatableView` |
 | `SwiftUI/Layout` | the stacks, `Spacer`, `Divider`, `Rectangle`, the alignments, `Edge`, `EdgeInsets`, `ContentMode`, `SafeAreaRegions` |
 | `SwiftUI/Text` | `Text`, `LocalizedStringKey`, `TextAlignment`, `Font` |

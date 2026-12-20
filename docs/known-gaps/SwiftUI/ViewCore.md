@@ -48,17 +48,17 @@ The set of probes is closed, so these stay open for `SwiftUI/ViewCoreRemainder`.
   (`child_reordered_padded_payloads`, `state_reordered_padded_payloads`), comes from the inner alignment gap alone, and whether an environment value shows it.
 - When comparison by declared equality begins for a directly stored State or Environment value that holds a class reference.
 - Whether a custom mirror that hides a field affects the comparison of an environment value or a child input.
+- Whether a custom `DynamicProperty` that relies on the default `update()` differs from one with an empty `update()`.
 - Evaluation counts when a child view, modifier or Equatable State payload contains a weak class reference, with the same live referent,
   a different live referent, and a referent that has become nil. The implementation uses weak-aware runtime reflection to load these fields safely.
 
 ## Members of this area's types without an entry
 
-`tools/api-docs-check --check` requires every type entry of a listed area to be transcribed whole, each current member with a compile probe. Read against the
-types' pages on 2026-12-20, 14 type entries of this area are not, and the check fails for them: `Binding`, `CoordinateSpaceProtocol`, `EmptyView`, `Environment`,
-`EnvironmentValues`, `ForEach`, `GeometryProxy`, `GeometryReader`, `Group`, `ModifiedContent`, `UIHostingController`, `View`, `ViewBuilder` and
+Read against the types' pages on 2026-12-20, 14 types that this area uses are not transcribed whole: `Binding`, `CoordinateSpaceProtocol`, `EmptyView`,
+`Environment`, `EnvironmentValues`, `ForEach`, `GeometryProxy`, `GeometryReader`, `Group`, `ModifiedContent`, `UIHostingController`, `View`, `ViewBuilder` and
 `ViewModifier`. The largest remainders are `View`, most of whose members belong to other areas, `EnvironmentValues` (159 listed members), `ModifiedContent` (35)
-and `UIHostingController` (22). Completing them needs new compile probes, which the closed set of probes excludes, or other owning areas for the types
-([DECISIONS.md](../../../DECISIONS.md) has both as precedents). That choice is open and is the planner's.
+and `UIHostingController` (22). Their entries are filed under `SwiftUI/<Type>`, which is not a target area, with `membersTranscribed` false on the type
+([DECISIONS.md](../../../DECISIONS.md), 2026-12-20). What is missing stays so until the type's own area is queued:
 
 - `Environment`: the two initializers from an observable type. `EmptyView`: its conformances to `ChartContent`, `Commands`, `CustomizableToolbarContent`,
   `HomeContent`, `SceneAccessoryContent` and `ToolbarContent`, as far as they exist on the pinned release. `GeometryReader.content`.
