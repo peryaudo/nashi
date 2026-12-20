@@ -47,6 +47,7 @@ public class ModelContext: Equatable {
         model.memory.inserted = false
         model.memory.changedKeys.removeAll()
         model.memory.originalMemberships.removeAll()
+        model.memory.implicitMemberships.removeAll()
         model.memory.unresolvedRequiredInverses.removeAll()
         model.memory.deferredInverseRepairs.removeAll()
         model.memory.deleted = false
@@ -237,6 +238,7 @@ public class ModelContext: Equatable {
 
     private struct MembershipChanges {
         var relationships: [UUID: [AnyKeyPath: [UUID]]] = [:]
+        var refreshMemberships: [UUID: Set<AnyKeyPath>] = [:]
 
         mutating func replace(_ token: UUID, _ key: AnyKeyPath, _ members: [UUID],
                               in projected: inout [UUID: MemoryRecord]) {
@@ -259,7 +261,20 @@ public class ModelContext: Equatable {
                 guard Set(committed) != Set(original),
                       let targetType = destination(Swift.type(of: key).valueType),
                       let pending = current.relationshipTokens[key] else { continue }
-                let members = pending.filter { projected[$0] != nil || container.deletedRecords[$0] == nil }
+                let members: [UUID]
+                if model.memory.implicitMemberships.contains(key) {
+                    // Deferred inverses from required child initialization do
+                    // not mark the parent changed. Preserve concurrent members
+                    // and apply the inserted child's membership.
+                    let originalMembers = Set(original)
+                    let committedMembers = Set(committed)
+                    members = committed + pending.filter {
+                        !originalMembers.contains($0) && !committedMembers.contains($0)
+                    }
+                    changes.refreshMemberships[token, default: []].insert(key)
+                } else {
+                    members = pending.filter { projected[$0] != nil || container.deletedRecords[$0] == nil }
+                }
                 if members != pending {
                     changes.replace(token, key, members, in: &projected)
                 }
@@ -420,6 +435,7 @@ public class ModelContext: Equatable {
             state.dirty = false
             state.changedKeys.removeAll()
             state.originalMemberships.removeAll()
+            state.implicitMemberships.removeAll()
             state.unresolvedRequiredInverses.removeAll()
             state.deferredInverseRepairs.removeAll()
         }
@@ -454,6 +470,7 @@ public class ModelContext: Equatable {
         model.memory.dirty = false
         model.memory.changedKeys.removeAll()
         model.memory.originalMemberships.removeAll()
+        model.memory.implicitMemberships.removeAll()
         model.memory.unresolvedRequiredInverses.removeAll()
         model.memory.deferredInverseRepairs.removeAll()
     }
@@ -545,9 +562,15 @@ public class ModelContext: Equatable {
                        let value = held.memory.values[key],
                        let reference = Swift.type(of: key).valueType as? any ModelReference.Type,
                        reference.multiple {
-                        let old = referencedModels(value)
-                        let retained = old.filter { container.deletedRecords[$0.persistentModelID.token] == nil }
-                        if retained.count != old.count { held.memory.values[key] = reference.make(retained) }
+                        if membershipChanges.refreshMemberships[token]?.contains(key) == true {
+                            held.memory.values[key] = reference.make(members.compactMap {
+                                container.record(token: $0).map(materialize)
+                            })
+                        } else {
+                            let old = referencedModels(value)
+                            let retained = old.filter { container.deletedRecords[$0.persistentModelID.token] == nil }
+                            if retained.count != old.count { held.memory.values[key] = reference.make(retained) }
+                        }
                     }
                 }
                 container.storeRecord(record)
@@ -565,6 +588,7 @@ public class ModelContext: Equatable {
                 state.dirty = false
                 state.changedKeys.removeAll()
                 state.originalMemberships.removeAll()
+                state.implicitMemberships.removeAll()
                 state.unresolvedRequiredInverses.removeAll()
                 state.deferredInverseRepairs.removeAll()
             }
@@ -672,6 +696,7 @@ public class ModelContext: Equatable {
                     model.memory.inserted = false
                     model.memory.changedKeys.removeAll()
                     model.memory.originalMemberships.removeAll()
+                    model.memory.implicitMemberships.removeAll()
                     model.memory.unresolvedRequiredInverses.removeAll()
                     model.memory.deferredInverseRepairs.removeAll()
                     model.memory.deleted = false

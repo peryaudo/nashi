@@ -394,6 +394,7 @@ internal class MemoryState {
     var inserted = false
     var changedKeys = Set<AnyKeyPath>()
     var originalMemberships: [AnyKeyPath: [UUID]] = [:]
+    var implicitMemberships = Set<AnyKeyPath>()
     var unresolvedRequiredInverses = Set<AnyKeyPath>()
     var deferredInverseRepairs: [AnyKeyPath: any PersistentModel] = [:]
     var deleted = false
@@ -458,10 +459,14 @@ internal class MemoryState {
         deferredInverseRepairs.removeValue(forKey: key)
         unresolvedRequiredInverses.remove(key)
         let previous = values.updateValue(value, forKey: key)
-        if context != nil, !inserted, originalMemberships[key] == nil,
+        if context != nil, !inserted,
            let reference = Swift.type(of: key).valueType as? any ModelReference.Type,
            reference.target != nil, reference.multiple {
-            originalMemberships[key] = previous.map(referencedModels)?.map { $0.persistentModelID.token } ?? []
+            if originalMemberships[key] == nil {
+                originalMemberships[key] = previous.map(referencedModels)?.map { $0.persistentModelID.token } ?? []
+                if !markDirty { implicitMemberships.insert(key) }
+            }
+            if markDirty { implicitMemberships.remove(key) }
         }
         let pending = pendingInitialReferences[key] ?? []
         if context != nil {

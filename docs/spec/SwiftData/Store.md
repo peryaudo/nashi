@@ -897,26 +897,29 @@ considered before validation. Failed saves retain the unresolved changes.
 
 ## Cross-context insertions through the to-one side
 
-The following U13 cases keep the to-many arrays exclusively as observations.
-They distinguish changes propagated by assignment of a child's parent from
-explicit membership edits to the parent's array.
+These U13 probes distinguish the inverse updates produced by a required
+initializer from ordinary assignment to an optional to-one relationship.
 
-- `context_concurrent_to_one_required` initializes new children with their
-  required parent in each of two contexts holding the same saved parent,
-  and explicitly inserts those children without mutating the array.
-  `context_concurrent_to_one_optional` assigns each new child's optional
-  parent property and inserts it. Both observe the parent arrays and change
-  flags immediately after relationship assignment or initialization, after
-  insertion and after each save. They record membership in changedModelsArray,
-  pending array counts, the second save's result or NSError domain and code,
-  and the new children's held relationships. A third context reads the
-  stored membership and each child's parent.
-- `context_stale_to_one_after_move` has the first context set a saved child's
-  optional parent to a different parent and save. The second context, still
-  holding both original parent instances without refetching, assigns the
-  original parent to a new child and inserts it using only the to-one side.
-  The case records the held arrays, pending flags and array counts at each
-  operation, both the second save's outcome and the stored memberships and
-  each child's parent in a fresh context.
+- `context_concurrent_to_one_required`: initializing each child with its
+  required parent leaves the held parent arrays untouched until insertion.
+  Insertion adds the child to its local parent array without marking the
+  parent changed or listing it in changedModelsArray. Both saves succeed,
+  and after the second save its held array includes both inserted children.
+  The first context retains its own held membership. The store contains
+  all three child records and all three required parent links.
+- `context_concurrent_to_one_optional`: assigning each new child's optional
+  parent attaches it immediately, adds it to the parent's held array, and
+  marks the parent changed. Both saves succeed. The held arrays keep their
+  individual snapshots; the stored membership is the second snapshot, and
+  the first appended child's stored parent becomes nil.
+- `context_stale_to_one_after_move`: declaring a new child's optional
+  parent in a stale context after a remote move reproduces the snapshot
+  replacement behavior of explicit membership assignment. Both contexts
+  keep their held arrays, and a fresh context observes the moved child
+  restored to its original parent along with the new child.
 
-All three cases await oracle goldens.
+An inverse membership addition deferred by a required child initializer
+is tracked independently of the parent's changed flag. On a concurrent
+save the implementation combines that addition with the committed membership
+and refreshes the saving context's held array. An ordinary relationship
+assignment marks the parent changed and uses the snapshot replacement path.
