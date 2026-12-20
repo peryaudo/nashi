@@ -13,10 +13,7 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 - M3 Combine: complete 2026-12-07, ADR-0066
 - M4 The ObjC-layer Foundation: complete 2026-12-19, ADR-0263
 
-
 ## M5 One vertical slice (started behind M4, ADR-0251)
-
-
 
 ## M6 First app first: trials and oracle (ADR-0261)
 
@@ -24,9 +21,9 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M13 First app first: build (ADR-0261)
 
-
 ## M11 First app first: declarations (ADR-0261)
 
+- [ ] app FirstApp/Compiles -- `./nashi build apps/clean-architecture-swiftui/src` exits 0 and leaves the executable of the app.
 
 ## M6 First app first: images (ADR-0261)
 
@@ -34,8 +31,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 - [ ] fix UIKit/UIImageViewOnTarget after=UIKit/UIImageOnTarget -- `UIKit/UIImageView` is listed in `conformance/TARGET_AREAS.txt` and `UIImageView` is implemented on the target as a `UIView` subclass for `init(image:)`, `init(image:highlightedImage:)`, `init(frame:)`, `image`, `highlightedImage`, `isHighlighted`, the default of `isUserInteractionEnabled`, its size from the image (`intrinsicContentSize`, `sizeThatFits(_:)`) and the drawing of the image in its bounds for the content modes, so that the public probes of these pass; the probes of animation images, symbol effects and configurations, dynamic range and template tinting may fail, stay unchanged with their goldens and are named in `docs/known-gaps/UIKit/UIImageView.md` with what the oracle records and what the target gives, as are probes of non-finite or degenerate input, and no further probe is added for either.
 
 ## M7 First app first: text (ADR-0261)
-
-
 
 ## M10 First app first: UIKit (ADR-0261)
 
@@ -94,7 +89,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 - [ ] fix UIKit/UIViewControllerWindowInsets after=UIKit/UIViewController,FirstApp/FirstScreen -- The safe-area insets of a root view in a window whose frame is smaller than the screen or reaches beyond it follow on the target the rule the oracle's recordings give, with probes that settle where the inset changes between the heights the area's probes already hold and that record the actual window and root frames, and an animated dismissal requested directly after an animated presentation gives the callback order the oracle records once a probe can record it to its end; the entries of `docs/known-gaps/UIKit/UIViewController.md` for these are removed, or kept with the reason where the oracle cannot record the end within a probe's time limit.
 - [ ] fix ImageIO/DecodeRemainder after=ImageIO/DecodeOnTarget,FirstApp/FirstScreen -- The probes of `ImageIO/ImageSource` that `docs/known-gaps/ImageIO/ImageSource.md` names for animated PNG frames, CMYK color conversion and the differences of JPEG chroma subsampling and rounding pass on the target and their entries are removed; those that import `CoreFoundation` are left to `CoreFoundation/TypesTrial` and stay named.
 - [ ] fix UIKit/SystemFontMetricsModel after=UIKit/UIFontTextStyles,FirstApp/FirstScreen -- The system font's `xHeight` and `capHeight` across optical sizes and weights, custom weight values, and italic and combined traits give on the target what the oracle records within the tolerance of `SystemFont/`, so that the probes `docs/known-gaps/UIKit/UIFontTextStyles.md` names for these pass and their entries are removed; the width distinctions between weights that the replacement font's faces cannot reproduce stay named there with that reason.
-
 
 - [ ] fix nashi/DefaultFontJapanese after=nashi/DefaultSystemFont,FirstApp/FirstScreen -- Text in Japanese shows in an app run without a font setting: `docs/spec/UIKit/system-font-fallback.md` records, from oracle probes of `UIFont` and `CTFont` that the item adds, which public values (line height, ascender, descender, width of a line) the system font gives for a string with kana and kanji, and the default system font falls back for the characters Liberation Sans lacks to an unmodified Japanese face under OFL 1.1 placed under `ThirdParty/` with its license file and rows, with unit tests of a mixed string; what the fallback cannot match of the recorded values is named in `docs/known-gaps/UIKit/UIFontTextStyles.md`.
 - [ ] fix SwiftUI/ViewCoreRemainder after=SwiftUI/ViewCore,FirstApp/FirstScreen -- The probes of `SwiftUI/ViewCore` that `docs/known-gaps/SwiftUI/ViewCore.md` names for feedback that does not come to rest, for the traits of the mounted hosting controller and for dynamic properties that cannot change pass on the target, each rule taken from what the oracle's recordings show and stated in `docs/spec/SwiftUI/`; where a recording does not fix the rule (the number of passes after which the oracle ends a loop), one probe that records it is added first, and what still cannot be matched stays named in that file.
