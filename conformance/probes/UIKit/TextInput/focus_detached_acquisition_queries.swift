@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import ProbeKit
+
+private final class CountingInput: UIView, UIKeyInput {
+    var reads = 0
+    override var canBecomeFirstResponder: Bool {
+        reads += 1
+        return true
+    }
+    var hasText: Bool { false }
+    func insertText(_ text: String) {}
+    func deleteBackward() {}
+}
+
+private final class CountingField: UITextField {
+    var reads = 0
+    override var canBecomeFirstResponder: Bool {
+        reads += 1
+        return super.canBecomeFirstResponder
+    }
+}
+
+private final class BeginDelegate: NSObject, UITextFieldDelegate {
+    var calls = 0
+    func textFieldShouldBeginEditing(_ textField: UITextField) -> Bool {
+        calls += 1
+        return true
+    }
+}
+
+@MainActor
+func probe_UIKit_TextInput_focus_detached_acquisition_queries(_ r: Recorder) {
+    let input = CountingInput(frame: .zero)
+    let field = CountingField(frame: .zero)
+    let delegate = BeginDelegate()
+    field.delegate = delegate
+    r.record("detached", [input.window == nil, field.window == nil])
+    input.reads = 0
+    r.record("inputAcquired", input.becomeFirstResponder())
+    r.record("inputReads", input.reads)
+    r.record("inputFocused", input.isFirstResponder)
+    if input.isFirstResponder { _ = input.resignFirstResponder() }
+
+    field.reads = 0
+    delegate.calls = 0
+    r.record("fieldAcquired", field.becomeFirstResponder())
+    r.record("fieldReads", field.reads)
+    r.record("delegateCalls", delegate.calls)
+    r.record("fieldFocused", field.isFirstResponder)
+    if field.isFirstResponder { _ = field.resignFirstResponder() }
+}

@@ -127,6 +127,10 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
 - `focus_hidden_ancestor` and `focus_zero_alpha` confirm successful acquisition and focus in both cases.
   `focus_detached_field_acquisition` confirms eligibility true, acquisition and focus false.
 - `focus_attached_controller` confirms an eligible controller whose view is attached acquires focus and reports itself focused.
+- Unspecified: confirm with a probe — whether acquisition checks eligibility before rejecting a detached receiver or
+  one in a hidden window. `focus_detached_acquisition_queries` and `focus_hidden_window_acquisition_queries` record
+  eligibility getter reads for a custom key-input view and a field, and begin-editing delegate calls for the field,
+  during the acquisition attempt itself.
 
 ### R3 One first responder per window, and repeat acquisition
 
@@ -164,8 +168,14 @@ When a candidate asks while another responder of the same window is first respon
   `focus_control_candidate_order` and `focus_view_candidate_order` record five before resignation and four after, but both
   accumulate the candidate's log across the incumbent's initial acquisition and the subsequent transfer. The isolated
   transfer's count and order cannot be inferred from those combined logs; `focus_transfer_queries` records five total
-  reads in an isolated successful transfer. Pending isolation, the target makes four further reads after successful resignation.
-  `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
+  reads in an isolated successful transfer.
+- Unspecified: confirm with a probe — which responders are queried before, during and after the incumbent's successful
+  resignation, and how many times each is queried. `focus_transfer_key_input_bystanders` and
+  `focus_transfer_plain_bystanders` clear all logs and counts after the initial acquisition and record the subsequent
+  transfer alone. They distinguish eligibility reads on the candidate, incumbent, another key-input view, a plain
+  view, a field and a view in another shown window, with separate counts for the three phases. The order log
+  records the candidate and incumbent reads and the start and return of the incumbent's resignation.
+- `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
   permission transferring it, and one should-begin-editing call on transfer back.
 
 ### R5 Field eligibility
@@ -179,6 +189,7 @@ When a candidate asks while another responder of the same window is first respon
   `control_enabled_assignment`.
 - `focus_disabled_delegate_queries` records no begin query on either eligibility or acquisition while disabled.
   `focus_detached_delegate_queries` records one begin query per eligibility read, with the delegate's answer returned.
+  The delegate calls during an attempted acquisition while detached or in a hidden window remain open under R2.
   `focus_disable_incumbent` records loss of focus upon disabling a focused field, with one resignation eligibility
   read, a resignation call, and another resignation eligibility read in that order.
 - `focus_disable_refusing_field` confirms that reading `canResignFirstResponder` asks the end-editing delegate once and
@@ -295,3 +306,11 @@ Further public cases with oracle goldens:
 - R4: `focus_control_candidate_refusal` counts eligibility reads by a key-input control when no incumbent exists and when an incumbent refuses. `focus_view_candidate_order` records eligibility reads of a key-input view relative to entry into and return from the incumbent's successful resignation.
 - R5: `focus_disable_refusing_field` records resignation eligibility and delegate calls before and after disabling a focused field whose delegate refuses to end editing, together with the focus and resignation calls made by disabling.
 - R9: `key_input_leading_combining_mark` records scalars when a base scalar is inserted before an initial combining mark, followed by deletion and another insertion to locate the resulting insertion point.
+
+
+Further public cases awaiting oracle observation:
+
+- R4: `focus_transfer_key_input_bystanders` and `focus_transfer_plain_bystanders` isolate a successful transfer
+  with eligibility read counts for six responders, partitioned around the incumbent's resignation.
+- R2 and R5: `focus_detached_acquisition_queries` and `focus_hidden_window_acquisition_queries` isolate
+  acquisition attempts, recording custom-view and field eligibility reads and field delegate calls.
