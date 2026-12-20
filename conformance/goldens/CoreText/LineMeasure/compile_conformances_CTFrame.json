@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_conformances_CTFrame",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f15d97e904362ed533c9170fceb35a1a18253dfa5d1d5d9081f931790cdecef"
+}

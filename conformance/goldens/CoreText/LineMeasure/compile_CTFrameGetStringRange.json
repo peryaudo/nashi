@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFrameGetStringRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c7be6a9fc0a94dbc555ac0395fd605df29e0643dfe067b35e4c44d7af487c2f"
+}

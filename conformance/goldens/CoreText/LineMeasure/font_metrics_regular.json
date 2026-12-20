@@ -1,0 +1,158 @@
+{
+  "probe": "CoreText/LineMeasure/font_metrics_regular",
+  "records": [
+    {
+      "key": "BIZUDGothic-Regular.10.0.size",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.10.0.metrics",
+      "kind": "value",
+      "value": [8.798828, 1.201172, 0.0, 7.651367, 5.410156]
+    },
+    {
+      "key": "BIZUDGothic-Regular.10.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "BIZUDGothic-Regular.10.0.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "BIZUDGothic-Regular.10.0.postscript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.0.size",
+      "kind": "value",
+      "value": 12.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.0.metrics",
+      "kind": "value",
+      "value": [10.558594, 1.441406, 0.0, 9.181641, 6.492188]
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.0.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "BIZUDGothic-Regular.12.0.postscript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZUDGothic-Regular.16.0.size",
+      "kind": "value",
+      "value": 16.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.16.0.metrics",
+      "kind": "value",
+      "value": [14.078125, 1.921875, 0.0, 12.242188, 8.65625]
+    },
+    {
+      "key": "BIZUDGothic-Regular.16.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "BIZUDGothic-Regular.16.0.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "BIZUDGothic-Regular.16.0.postscript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZUDGothic-Regular.17.0.size",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.17.0.metrics",
+      "kind": "value",
+      "value": [14.958008, 2.041992, 0.0, 13.007324, 9.197266]
+    },
+    {
+      "key": "BIZUDGothic-Regular.17.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "BIZUDGothic-Regular.17.0.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "BIZUDGothic-Regular.17.0.postscript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.0.size",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.0.metrics",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0, 15.302734, 10.820313]
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.0.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "BIZUDGothic-Regular.20.0.postscript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.size",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.metrics",
+      "kind": "value",
+      "value": [87.988281, 12.011719, 0.0, 76.513672, 54.101563]
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.em",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.family",
+      "kind": "value",
+      "value": "BIZ UDGothic"
+    },
+    {
+      "key": "BIZUDGothic-Regular.100.0.postscript",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d26f39a85d5a4e775990ddfc6bd1aa46700ff423e8cf507d7432afeadc636d55"
+}

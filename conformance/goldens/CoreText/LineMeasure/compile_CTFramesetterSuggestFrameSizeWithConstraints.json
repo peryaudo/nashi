@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFramesetterSuggestFrameSizeWithConstraints",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a88c55823ce6da15bf897c0abc1a7e38bb612fdc7772962870421fce760dbef6"
+}

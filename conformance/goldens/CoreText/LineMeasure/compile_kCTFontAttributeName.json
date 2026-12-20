@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_kCTFontAttributeName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2be6111ae06e840501f7a5d1638f99524e223dc959184768334813163b3f742"
+}

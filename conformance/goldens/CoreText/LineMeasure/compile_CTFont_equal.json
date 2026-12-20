@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFont_equal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e464e5dbcae27eafa7dea148252026198d20d377224366d98d5622b7b6a1d8ea"
+}

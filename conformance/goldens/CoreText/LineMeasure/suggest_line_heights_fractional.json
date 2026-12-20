@@ -1,0 +1,64 @@
+{
+  "probe": "CoreText/LineMeasure/suggest_line_heights_fractional",
+  "records": [
+    {
+      "key": "1.fit",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "1.size",
+      "kind": "text",
+      "value": {
+        "height": 13.0,
+        "lines": [],
+        "width": 13.0
+      }
+    },
+    {
+      "key": "2.fit",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "2.size",
+      "kind": "text",
+      "value": {
+        "height": 26.0,
+        "lines": [],
+        "width": 13.0
+      }
+    },
+    {
+      "key": "3.fit",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "3.size",
+      "kind": "text",
+      "value": {
+        "height": 39.0,
+        "lines": [],
+        "width": 13.0
+      }
+    },
+    {
+      "key": "10.fit",
+      "kind": "value",
+      "value": [0, 29]
+    },
+    {
+      "key": "10.size",
+      "kind": "text",
+      "value": {
+        "height": 130.0,
+        "lines": [],
+        "width": 13.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "863ba150de88126cf07d8e0e4f1e48dff5618c73d82476797ea97b4fda7b8cb1"
+}

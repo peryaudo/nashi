@@ -1,0 +1,134 @@
+{
+  "probe": "CoreText/LineMeasure/suggest_widths",
+  "records": [
+    {
+      "key": "110.0.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "110.0.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 110.0
+      }
+    },
+    {
+      "key": "109.5.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "109.5.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "80.0.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "80.0.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "70.0.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "70.0.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 70.0
+      }
+    },
+    {
+      "key": "69.5.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "69.5.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "40.0.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "40.0.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "30.0.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "30.0.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "29.5.fit",
+      "kind": "value",
+      "value": [0, 11]
+    },
+    {
+      "key": "29.5.size",
+      "kind": "text",
+      "value": {
+        "height": 121.0,
+        "lines": [],
+        "width": 20.0
+      }
+    },
+    {
+      "key": "trailing.fit",
+      "kind": "value",
+      "value": [0, 5]
+    },
+    {
+      "key": "trailing.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 20.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58830bc6516e3c6315a3dfb5448fc4abc08d2b2a1f7e698b46bfc58e869855e7"
+}

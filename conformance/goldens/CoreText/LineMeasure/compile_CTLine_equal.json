@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTLine_equal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd95d7e6cda45da49a583afbc61263f321218d25c38198c704ffeb9fe265d4dc"
+}

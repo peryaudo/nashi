@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFramesetterCreateWithAttributedString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1835e2ec29c4b3073861696c6603f8c02d49819aebf7bac15c89c0bdbf0f6695"
+}

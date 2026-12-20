@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFontCopyFamilyName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbda291307ddd614a2d206ed94bf3a67b4c5b43226a12665fae0517422951564"
+}

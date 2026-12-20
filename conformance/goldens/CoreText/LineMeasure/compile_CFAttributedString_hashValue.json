@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CFAttributedString_hashValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22284eb9f056fa1c222cf1b9b8c3c0ac56ec8dcd74b2a88a174d43f4384f7af6"
+}

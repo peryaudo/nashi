@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFrameGetLineOrigins",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a1ef8100e67df6523f7f6b742a00c2817d82d1a627d6aedfc55f2f9e828a2d9"
+}

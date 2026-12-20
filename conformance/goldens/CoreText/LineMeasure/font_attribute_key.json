@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/font_attribute_key",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "NSFont"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b0df2a7b8525d00651007609b51fd23b7567764b453bc33af8bb27954734a49"
+}

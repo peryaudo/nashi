@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CFArray_hash",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "402a4098fdea6989fbbc4af6f3e5909d44103f3fbe4fb0287611862f2fc6833b"
+}

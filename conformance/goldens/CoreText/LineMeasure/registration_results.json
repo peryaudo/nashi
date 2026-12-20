@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineMeasure/registration_results",
+  "records": [
+    {
+      "key": "registeredFile",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "missingFile",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "nonFont",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "proportionalFileAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "792f5d96e24a84b45e08de914449658852923ae33200883ded5b69aac6389d6e"
+}

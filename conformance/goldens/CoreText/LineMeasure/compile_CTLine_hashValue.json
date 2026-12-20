@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTLine_hashValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5811a79e617d61aabd3e664da8e1699dd624970f573b11e8679f9404de26306"
+}

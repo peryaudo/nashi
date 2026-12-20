@@ -1,0 +1,63 @@
+{
+  "probe": "CoreText/LineMeasure/scope_values",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 2]
+    },
+    {
+      "key": "userEqualsPersistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashConsistent",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "4294967295",
+      "kind": "value",
+      "value": 4294967295
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2296bb96af78c9d7a80d91380abbdb3f8ea4db4cb6f3e1df2d9578d8f37a7b76"
+}

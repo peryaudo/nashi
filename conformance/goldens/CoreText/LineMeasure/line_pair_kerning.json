@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/line_pair_kerning",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd601edf258ef8c5c36b94fc8d16b566d3acc7b3018e1cfe3bcde48ffaa446cd"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineMeasure/range_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "mutated",
+      "kind": "value",
+      "value": [7, 3]
+    },
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": [4, 0]
+    },
+    {
+      "key": "made",
+      "kind": "value",
+      "value": [-2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f881d1bb095c10fc26773b97b6f21be9086668509213a4afa2d5924428e4ed1"
+}

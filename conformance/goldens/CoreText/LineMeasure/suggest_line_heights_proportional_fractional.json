@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/suggest_line_heights_proportional_fractional",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a87ded313e38c68f58cf21de0f21b5c29689413587a20c92eaefea702e6158e"
+}

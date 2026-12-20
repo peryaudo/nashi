@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_typealias_CFIndex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77adc44e353397efa12396a60b253a7da49b849a5b29aef34e4c5054b081e315"
+}

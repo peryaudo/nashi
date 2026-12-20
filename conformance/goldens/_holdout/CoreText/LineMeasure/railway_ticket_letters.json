@@ -1,0 +1,296 @@
+{
+  "probe": "CoreText/LineMeasure/railway_ticket_letters",
+  "records": [
+    {
+      "key": "0.range",
+      "kind": "value",
+      "value": [0, 12]
+    },
+    {
+      "key": "0.visible",
+      "kind": "value",
+      "value": [0, 12]
+    },
+    {
+      "key": "0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0]
+      ]
+    },
+    {
+      "key": "0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs0",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs1",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing2",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs2",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "0.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing3",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "0.lines",
+      "kind": "text",
+      "value": {
+        "height": 80.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [3, 3],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [6, 3],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [9, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "1.range",
+      "kind": "value",
+      "value": [0, 12]
+    },
+    {
+      "key": "1.visible",
+      "kind": "value",
+      "value": [0, 12]
+    },
+    {
+      "key": "1.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0],
+        [0.0, 942.0],
+        [0.0, 922.0]
+      ]
+    },
+    {
+      "key": "1.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "1.glyphs0",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs1",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing2",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs2",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.metrics3",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing3",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.lines",
+      "kind": "text",
+      "value": {
+        "height": 80.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 3],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [3, 3],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [6, 3],
+            "width": 30.0
+          },
+          {
+            "height": 20.0,
+            "range": [9, 3],
+            "width": 30.0
+          }
+        ],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "2.range",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "2.visible",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "2.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0]
+      ]
+    },
+    {
+      "key": "2.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "2.trailing0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "2.glyphs0",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "2.trailing1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "2.glyphs1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2.lines",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 10.0
+          },
+          {
+            "height": 20.0,
+            "range": [1, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87d6aff977ba286ae66ed6dc42bb8e56d33f34e5a09b1ebdb52498d2e5ac3b56"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreText/LineMeasure/font_name_matching",
+  "records": [
+    {
+      "key": "BIZUDGothic-Regular",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZ UDGothic",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZ UDGothic Bold",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "bizudgothic-regular",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZUDGothic-Bold",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "fallback.",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fallback.NashiMissingTestFace",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03d75f8df43828f387b114587432c3ddbd8f365727b48270ea6d2a6d8918276f"
+}

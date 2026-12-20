@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_conformances_CFArray",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c3c1810f13ad25a52a20ca218c429a95920ff37afe9862817aeb7bedad92904"
+}

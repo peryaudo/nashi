@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_exported_geometry",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e438265f2b1dc476d902a9dc112a195c75c16f2269f0deb763085801799ff440"
+}

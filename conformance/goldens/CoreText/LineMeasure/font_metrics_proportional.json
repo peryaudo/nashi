@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/font_metrics_proportional",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ad7207ab3f4f0e147d2d11edfb3c14445f693ba4608fade1989553e83cf3842"
+}

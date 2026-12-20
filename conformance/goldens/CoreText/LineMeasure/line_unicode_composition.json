@@ -1,0 +1,68 @@
+{
+  "probe": "CoreText/LineMeasure/line_unicode_composition",
+  "records": [
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 2],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e09752a58adf51b5a02eb2239e423358f24d9011d67715ec5b6d579bbb7fa3"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "CoreText/LineMeasure/suggest_empty",
+  "records": [
+    {
+      "key": "empty.fit",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "empty.size",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1348cb689d2eaca979c595b727e9814d886d55eb34a2df713c98fe82a042d4d9"
+}

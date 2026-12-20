@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CFRange_location",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4c23ed0136f8fee897bd9930c7b437675d4627f1ad3a2199b629a047c3adbcd"
+}

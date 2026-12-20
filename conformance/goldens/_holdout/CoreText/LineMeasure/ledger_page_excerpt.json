@@ -1,0 +1,212 @@
+{
+  "probe": "CoreText/LineMeasure/ledger_page_excerpt",
+  "records": [
+    {
+      "key": "0.0.range",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "0.0.visible",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "0.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 102.0],
+        [0.0, 82.0],
+        [0.0, 62.0]
+      ]
+    },
+    {
+      "key": "0.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "0.0.glyphs0",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.0.trailing1",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "0.0.glyphs1",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "0.0.metrics2",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.0.trailing2",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.0.glyphs2",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "0.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 60.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 4],
+            "width": 40.0
+          },
+          {
+            "height": 20.0,
+            "range": [4, 5],
+            "width": 50.0
+          },
+          {
+            "height": 20.0,
+            "range": [9, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "4.0.range",
+      "kind": "value",
+      "value": [4, 10]
+    },
+    {
+      "key": "4.0.visible",
+      "kind": "value",
+      "value": [4, 10]
+    },
+    {
+      "key": "4.0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 102.0],
+        [0.0, 82.0]
+      ]
+    },
+    {
+      "key": "4.0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "4.0.trailing0",
+      "kind": "value",
+      "value": 10.0
+    },
+    {
+      "key": "4.0.glyphs0",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "4.0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "4.0.trailing1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "4.0.glyphs1",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "4.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [4, 5],
+            "width": 50.0
+          },
+          {
+            "height": 20.0,
+            "range": [9, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "4.4.range",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "4.4.visible",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "4.4.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 102.0]
+      ]
+    },
+    {
+      "key": "4.4.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "4.4.trailing0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "4.4.glyphs0",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "4.4.lines",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [4, 4],
+            "width": 40.0
+          }
+        ],
+        "width": 40.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73cc2f72d4cec7122b469c243c7cf63e240ac9f826b0d05a3b31a6fa351bef3a"
+}

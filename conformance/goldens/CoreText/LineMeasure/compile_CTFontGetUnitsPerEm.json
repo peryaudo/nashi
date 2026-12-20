@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFontGetUnitsPerEm",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01933bb26120ee5513ef9454eb27473c4aa2873b38fc4a1e4108ead064d8b4b1"
+}

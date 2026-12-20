@@ -1,0 +1,106 @@
+{
+  "probe": "CoreText/LineMeasure/suggest_forced_breaks",
+  "records": [
+    {
+      "key": "0.fit",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "0.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "1.fit",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "1.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "2.fit",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "2.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "3.fit",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "3.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "4.fit",
+      "kind": "value",
+      "value": [0, 7]
+    },
+    {
+      "key": "4.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "5.fit",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "5.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "6.fit",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "6.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 30.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df84c31ff80f78e506ca6d9f465c49339a9d79947b45816daa9f2abdcff7acde"
+}

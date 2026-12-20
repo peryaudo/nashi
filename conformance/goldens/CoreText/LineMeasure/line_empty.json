@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LineMeasure/line_empty",
+  "records": [
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "0.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b54cddc7337c3733ca82f824d65103c227e084fc91143db4106177e8c272ca13"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_conformances_CFURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1b5b5573365ad099a68e72715fcffc8a98f1d58d5cfcdd2b311e57769e4c150"
+}

@@ -1,0 +1,338 @@
+{
+  "probe": "CoreText/LineMeasure/object_equality",
+  "records": [
+    {
+      "key": "font.self.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.self.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.self.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.same.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.same.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.smaller.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.smaller.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.smaller.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.bold.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "font.bold.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font.bold.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.self.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.self.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.self.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.same.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.same.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.different.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attributed.different.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributed.different.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line.self.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line.self.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line.self.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line.same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line.same.consistent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "line.same.hashConsistent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "line.different.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "line.different.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "line.different.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setter.self.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setter.self.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setter.self.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setter.same.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setter.same.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setter.same.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setter.different.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setter.different.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setter.different.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame.self.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame.self.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame.self.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame.same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame.same.consistent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frame.same.hashConsistent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frame.different.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "frame.different.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame.different.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.self.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.self.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.self.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.same.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.same.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.different.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "array.different.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "array.different.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.self.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.self.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.self.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.same.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.same.hashConsistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.different.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url.different.consistent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url.different.hashConsistent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84265573d908098450409fb94739a44decd9719b6780a7fdc6acee4a08c810ee"
+}

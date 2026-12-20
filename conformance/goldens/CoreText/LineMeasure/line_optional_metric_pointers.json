@@ -1,0 +1,28 @@
+{
+  "probe": "CoreText/LineMeasure/line_optional_metric_pointers",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "descent",
+      "kind": "value",
+      "value": 2.402344
+    },
+    {
+      "key": "fontDescent",
+      "kind": "value",
+      "value": 2.402344
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ec47f33a11109cf1f78dafabf269225e071cb6642f23200fe68362e9c20ecc9"
+}

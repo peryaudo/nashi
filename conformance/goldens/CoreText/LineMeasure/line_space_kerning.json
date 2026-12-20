@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/line_space_kerning",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2ed189f560d2118a7997169522d0c34752b7a6dfec22c2de6fe2abeb2009529"
+}

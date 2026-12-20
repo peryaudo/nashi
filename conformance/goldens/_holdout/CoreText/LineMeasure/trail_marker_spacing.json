@@ -1,0 +1,144 @@
+{
+  "probe": "CoreText/LineMeasure/trail_marker_spacing",
+  "records": [
+    {
+      "key": "0.range",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "0.visible",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "0.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0]
+      ]
+    },
+    {
+      "key": "0.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing0",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "0.glyphs0",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "0.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs1",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.lines",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [6, 2],
+            "width": 20.0
+          }
+        ],
+        "width": 60.0
+      }
+    },
+    {
+      "key": "1.range",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "1.visible",
+      "kind": "value",
+      "value": [0, 8]
+    },
+    {
+      "key": "1.origins",
+      "kind": "value",
+      "value": [
+        [0.0, 982.0],
+        [0.0, 962.0]
+      ]
+    },
+    {
+      "key": "1.metrics0",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing0",
+      "kind": "value",
+      "value": 40.0
+    },
+    {
+      "key": "1.glyphs0",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "1.metrics1",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs1",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.lines",
+      "kind": "text",
+      "value": {
+        "height": 40.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 6],
+            "width": 60.0
+          },
+          {
+            "height": 20.0,
+            "range": [6, 2],
+            "width": 20.0
+          }
+        ],
+        "width": 60.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c4ee2fa44f2fc109bd5275b0195961a43d2d11eba17779d3d8439f3d83a5a0"
+}

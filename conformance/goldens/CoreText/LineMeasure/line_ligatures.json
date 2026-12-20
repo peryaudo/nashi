@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/line_ligatures",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab64ccca8f10909d0cbdc0772c7cb623dbc4f7d74b3d4249cb3cc771758bc8b6"
+}

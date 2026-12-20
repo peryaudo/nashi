@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTLineGetTypographicBounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5314761ecca3e078f9a414b98a7d998eee8a67a0858b33f77c08ba5edcf728b3"
+}

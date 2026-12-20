@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTLineGetTrailingWhitespaceWidth",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ec059e55dfdc419ba7c839351215b364ea41fb90f014c5708fbf3ff898ca9e"
+}

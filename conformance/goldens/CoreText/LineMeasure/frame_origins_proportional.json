@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/frame_origins_proportional",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67be3b596ab403f6f7e63a14ec17938499b834a25884ddd23df9051b7e28abe2"
+}

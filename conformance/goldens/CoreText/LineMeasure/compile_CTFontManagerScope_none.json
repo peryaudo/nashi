@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CTFontManagerScope_none",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df211c1f2d85c0e5939e4e77fe57aa5e9df0f5d36e2f1976da6a49d8bfab19c"
+}

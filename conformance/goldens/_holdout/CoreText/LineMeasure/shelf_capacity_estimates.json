@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/LineMeasure/shelf_capacity_estimates",
+  "records": [
+    {
+      "key": "0.0.fit",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "0.0.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "15.0.fit",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "15.0.size",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "21.0.fit",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "21.0.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "39.0.fit",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "39.0.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "62.0.fit",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "62.0.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 50.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69ef91e64fe60d1c57ca97e493125b64d761cd9d5ac5fe59eb6820d7389b9b0e"
+}

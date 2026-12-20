@@ -1,0 +1,38 @@
+{
+  "probe": "CoreText/LineMeasure/quiet_blank_sheet",
+  "records": [
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "0.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.measure",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65eb12497e3d8bc7cdb32efcbaf33fc24b50c0b6d4eec3a769c720dcdf587def"
+}

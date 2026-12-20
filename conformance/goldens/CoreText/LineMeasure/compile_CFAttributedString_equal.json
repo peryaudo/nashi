@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CFAttributedString_equal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99b2ab8cef8aef6c3f2a61104c7bf05952e742d296daf151ae66679a23ff6897"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreText/LineMeasure/font_identity_matrix",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [10.998535, 1.501465, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c90f2d7fbcfdb9ed07f0dbaab8cd36f5863753df6aeb91efff39e08ed3dae6"
+}

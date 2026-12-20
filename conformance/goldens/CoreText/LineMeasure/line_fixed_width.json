@@ -1,0 +1,98 @@
+{
+  "probe": "CoreText/LineMeasure/line_fixed_width",
+  "records": [
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "0.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.glyphs",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 1],
+            "width": 10.0
+          }
+        ],
+        "width": 10.0
+      }
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "1.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "1.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 5],
+            "width": 50.0
+          }
+        ],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "2.metrics",
+      "kind": "value",
+      "value": [17.597656, 2.402344, 0.0]
+    },
+    {
+      "key": "2.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "2.glyphs",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "2.measure",
+      "kind": "text",
+      "value": {
+        "height": 20.0,
+        "lines": [
+          {
+            "height": 20.0,
+            "range": [0, 11],
+            "width": 110.0
+          }
+        ],
+        "width": 110.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32a3cad8b87b826ab50b8fe6256168dc38a704f335685da2872c02a3c7ba7426"
+}

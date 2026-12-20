@@ -1,0 +1,56 @@
+{
+  "probe": "CoreText/LineMeasure/frame_empty",
+  "records": [
+    {
+      "key": "20.0.range",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "20.0.visible",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "20.0.origins",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "20.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "100.0.range",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "100.0.visible",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "100.0.origins",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "100.0.lines",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fcd54b37efbb2d2158d11172065a9ea6ec1b082d5afe9c5cb22f765da80776e"
+}

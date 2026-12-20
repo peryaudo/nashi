@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/compile_CFURL_hashValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d1bee2365cdea6e81c381705cb25e17e32d267d47cc4f52ffe56d9965626f2f"
+}

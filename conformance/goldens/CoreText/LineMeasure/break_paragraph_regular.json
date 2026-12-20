@@ -1,0 +1,13 @@
+{
+  "probe": "CoreText/LineMeasure/break_paragraph_regular",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "871c5e78697d61cacdba0ad8650296352eec10e40351b565c124216d78325d14"
+}

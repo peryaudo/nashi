@@ -1,0 +1,128 @@
+{
+  "probe": "CoreText/LineMeasure/parcel_padding_samples",
+  "records": [
+    {
+      "key": "0.metrics",
+      "kind": "value",
+      "value": [11.438477, 1.561523, 0.0]
+    },
+    {
+      "key": "0.trailing",
+      "kind": "value",
+      "value": 13.0
+    },
+    {
+      "key": "0.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.0,
+        "lines": [
+          {
+            "height": 13.0,
+            "range": [0, 4],
+            "width": 26.0
+          }
+        ],
+        "width": 26.0
+      }
+    },
+    {
+      "key": "1.metrics",
+      "kind": "value",
+      "value": [11.438477, 1.561523, 0.0]
+    },
+    {
+      "key": "1.trailing",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.0,
+        "lines": [
+          {
+            "height": 13.0,
+            "range": [0, 4],
+            "width": 26.0
+          }
+        ],
+        "width": 26.0
+      }
+    },
+    {
+      "key": "2.metrics",
+      "kind": "value",
+      "value": [11.438477, 1.561523, 0.0]
+    },
+    {
+      "key": "2.trailing",
+      "kind": "value",
+      "value": 26.0
+    },
+    {
+      "key": "2.glyphs",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.0,
+        "lines": [
+          {
+            "height": 13.0,
+            "range": [0, 4],
+            "width": 26.0
+          }
+        ],
+        "width": 26.0
+      }
+    },
+    {
+      "key": "3.metrics",
+      "kind": "value",
+      "value": [11.438477, 1.561523, 0.0]
+    },
+    {
+      "key": "3.trailing",
+      "kind": "value",
+      "value": 6.5
+    },
+    {
+      "key": "3.glyphs",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.measure",
+      "kind": "text",
+      "value": {
+        "height": 13.0,
+        "lines": [
+          {
+            "height": 13.0,
+            "range": [0, 3],
+            "width": 19.5
+          }
+        ],
+        "width": 19.5
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b5bc4bb2bd5e7f836cea1da4e4aea86f38cb3b664cfc5dcbda3513ed611c254"
+}

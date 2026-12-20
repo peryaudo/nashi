@@ -1,0 +1,26 @@
+{
+  "probe": "CoreText/LineMeasure/frame_cast_lines",
+  "records": [
+    {
+      "key": "forced",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 3]
+      ]
+    },
+    {
+      "key": "conditional",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 4],
+        [8, 3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "902b6dd74cfaa1eff9865d7d4e3f74cccc32a6ff564c1b85e62f27b4e08ac277"
+}

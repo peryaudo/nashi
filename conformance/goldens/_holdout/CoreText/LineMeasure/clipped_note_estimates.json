@@ -1,0 +1,78 @@
+{
+  "probe": "CoreText/LineMeasure/clipped_note_estimates",
+  "records": [
+    {
+      "key": "0.0.fit",
+      "kind": "value",
+      "value": [0, 14]
+    },
+    {
+      "key": "0.0.size",
+      "kind": "text",
+      "value": {
+        "height": 61.0,
+        "lines": [],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "4.0.fit",
+      "kind": "value",
+      "value": [4, 10]
+    },
+    {
+      "key": "4.0.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 50.0
+      }
+    },
+    {
+      "key": "4.4.fit",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "4.4.size",
+      "kind": "text",
+      "value": {
+        "height": 21.0,
+        "lines": [],
+        "width": 40.0
+      }
+    },
+    {
+      "key": "0.6.fit",
+      "kind": "value",
+      "value": [0, 6]
+    },
+    {
+      "key": "0.6.size",
+      "kind": "text",
+      "value": {
+        "height": 41.0,
+        "lines": [],
+        "width": 30.0
+      }
+    },
+    {
+      "key": "14.0.fit",
+      "kind": "value",
+      "value": [14, 0]
+    },
+    {
+      "key": "14.0.size",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [],
+        "width": 0.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5710cd30bd68b31afb63137a5491929e6a32d0f607e35db9fe7e1ada32dba11"
+}
