@@ -18,8 +18,27 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
   with `Color(UIColor.red)` and `Color(UIColor.systemRed)`, and resolved components in light and dark appearance. Semantic red remains a flexible leaf for structural layout; equality/hash involving semantic red and actual resolution of its color layer trap until that area supplies the behavior.
 
 - Mounted trait propagation awaits UIKit's trait declarations and behavior. The target starts with light scheme, left-to-right direction, and large content size category; `environment_default_locale_and_traits` uses UIKit's undeclared UIUserInterfaceStyle and UISemanticContentAttribute for its setup.
-- Preference feedback is bounded by a target work budget of 1024 passes per synchronous render. The oracle has demonstrated 301 synchronous passes; its actual limit remains unknown.
 - `EnvironmentValues.description` is the target's own description text, rather than the simulator's text. The public description probe records nonemptiness only.
+
+## Probes beyond the bound of the item
+
+The item covers views whose updates come to rest. The probes below go beyond that. They and their goldens stay as they are, may fail on the target, and
+get no further probes here; `SwiftUI/ViewCoreRemainder` in `BACKLOG.md` takes up the first, third and fourth subject. The target column gives the
+last report of the public probes on this branch (see "Public conformance"); it is not an oracle result.
+
+| Subject | Probe in `SwiftUI/ViewCore` | Oracle records | Target gives |
+|---|---|---|---|
+| Feedback | `body_repeated_state_writes` | one evaluation, one write, delivery of 1, and no change in later turns | the same |
+| Feedback | `preference_repeated_state_writes` | 51 evaluations and deliveries within the first layout, where the probe stops at 50 writes | the same |
+| Feedback | `preference_feedback_three_hundred` | 301 evaluations and deliveries within the first layout, where the probe stops at 300 writes | the same; a longer loop is cut at 1024 passes, a target limit with no recording behind it |
+| Equality and hashing of colors | none | nothing recorded | operations that involve semantic red trap |
+| Mounted traits | `environment_default_locale_and_traits` | bare locale empty and not current; mounted locale current; light and left-to-right by default; dark with a black background under a dark window; still left-to-right with forced right-to-left semantics | does not compile: `UIUserInterfaceStyle`, `UISemanticContentAttribute` and their view properties are not declared |
+| Dynamic properties that cannot change | `projected_binding_parent_unrelated` | children holding a constant binding are evaluated at the first unrelated parent update, not at the next | the same |
+| Dynamic properties that cannot change | `environment_optional_default_only`, `environment_optional_default`, `environment_optional_repeated_transitions`, `environment_optional_initial_override` | a reader of an optional key nobody sets is evaluated once more at the first parent update, then no more | the same |
+| Dynamic properties that cannot change | `dynamic_property_immutable_fields` | `let` fields of type `State`, `Environment` and a custom dynamic property mount and update like `var` fields | the same |
+
+Not known, for that later work: after how many passes the oracle ends a feedback loop, if it does, and by which rule an unchangeable dynamic property counts
+as changed once.
 
 ## Members of this area's types without an entry
 
@@ -53,4 +72,4 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target judge reported 196/197 PASS for SwiftUI/ViewCore after the review fixes. The remaining public probe, `environment_default_locale_and_traits`, fails to compile pending UIKit UIUserInterfaceStyle and UISemanticContentAttribute and their corresponding view properties.
+The target judge reported 196/197 PASS for SwiftUI/ViewCore after the review fixes, before the bound of the item was written; it has to be judged again on the rebased branch. The remaining public probe, `environment_default_locale_and_traits`, fails to compile pending UIKit UIUserInterfaceStyle and UISemanticContentAttribute and their corresponding view properties.

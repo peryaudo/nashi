@@ -9,6 +9,16 @@ they cite; this memo adds behavior. What is left out is in [the gaps file](../..
 
 The public ViewCore goldens now record the observations below. Documented behavior remains an own-words summary of the cited pages.
 
+## Scope
+
+What must match is the behavior of views whose updates come to rest: composition, identity, environment, state and bindings with the
+re-evaluation of `body`, and the frames under the hosting controller.
+
+Outside the bound, and left to later work, are four subjects: feedback that does not come to rest, equality and hashing of colors, traits of the mounted
+hosting controller, and refinements of when a dynamic property that cannot change counts as changed. Their observations
+stay below as records. The probes concerned, with the oracle's and the target's results, are listed in
+[the gaps file](../../known-gaps/SwiftUI/ViewCore.md), section "Probes beyond the bound of the item". They get no further probes here.
+
 ## Sources
 
 Read 2026-12-20, one page at a time, at most one per second. `S` stands for `https://developer.apple.com/documentation/swiftui`.
@@ -189,7 +199,38 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - P6: `geometry_content_two`, `geometry_content_three` and `geometry_content_group` record all the content views in the full reader rectangle, overlaid with no internal spacing.
 - H2: `hosting_size_wrapped_group` records zero-proposal heights of 8 and 16 for a wrapped pair and beside another flexible child, and unbounded heights of 28 and 46. In `wrapped_group_member_frames`, the wrapped pair and a sibling each receive the same flexible height per leaf, with two 8-point gaps. In `group_wrapping_modifier`, a wrapper containing the content placeholder and another view allocates two equal slots; the pair inside the placeholder then divides its own slot.
 - V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. `preference_feedback_three_hundred` records all 301 evaluations and deliveries in the first layout, with no changes during the subsequent turns. These observations establish a lower bound only. The target retains a synchronous feedback work budget of 1024 passes and schedules further requested layout; the budget is a target safety limit.
-- E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme when the window's interface style is overridden. UIKit's trait setup types are still undeclared on the target.
+- E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme and an opaque black hosting background when the window's interface style is overridden. Forcing right-to-left semantics on the hosting view leaves the mounted layout direction left-to-right. UIKit's trait setup types are still undeclared on the target.
+
+### Answers for the ordinary cases
+
+Each line states what the golden `SwiftUI/ViewCore/<probe>` records. "Evaluation" is one call of `body`, counted after layout and again after further turns;
+no late evaluation was recorded in these probes.
+
+- V3: `sibling_dependency`: a state change in one of two siblings evaluates that sibling once and the other not at all.
+- V4: `state_equal`: assigning an equal `Int` gives no evaluation, at first and after a real change. A different value gives one.
+- V5: `state_unread`: assigning a state that `body` never reads gives no evaluation.
+- V6: `state_coalescing` and `two_states_one_turn`: three assignments to one state, or one to each of two states, before layout give one evaluation,
+  which sees the last values.
+- V8: `child_inputs`: under an evaluated parent, the child whose stored input changed is evaluated once, the child with equal input not.
+- S1, S5: `tuple_frames` and `identified_elements`: two flexible children, from a tuple or from a `ForEach`, share the height inside the safe area equally,
+  in order, with 8 points between them and the full width.
+- S4: `branch_identity`, `switch_identity` and `optional_identity`: leaving a branch and coming back gives the initial state. The two branches
+  of an `if` do not share state, though they hold the same type of view. The arriving view is evaluated once; taking optional
+  content away evaluates only the owner.
+- S7: `erased_identity`: an `AnyView` holding the same type keeps the state and takes the new input; after another type was shown, the state is fresh.
+- S8: `explicit_identity`: assigning the equal selection evaluates nothing. A changed `id(_:)` value gives fresh state and one evaluation of the child.
+- B3: `binding_in_body`: with a getter that reads a state, the body that makes the binding and hands it to a child which reads it runs the getter
+  twice per pass: once when the binding is made, once for the child's read. One write runs the setter once and the getter not at all, and the next layout
+  evaluates both bodies once.
+- B4: `binding_constant_write`: writes through a constant binding, or through its projection, are dropped without ending the process.
+- E1: `environment_dependency`: when the value changes, the view that reads the key is evaluated once; a view that reads another key and one that
+  reads none are not. An equal assignment evaluates nothing.
+- E2: `environment_nonequatable_equal`: the same holds for a non-`Equatable` structure with one stored integer. A changed field evaluates the reader once,
+  an equal one not.
+- E4: `environment_nesting`: of two `environment` modifiers for one key the inner one wins. `transformEnvironment` inside an `environment` modifier
+  changes the value that modifier set. Placed outside of it, it has no effect on the view, since the inner modifier sets the value again.
+- H5: `hosting_child_state`: in a hosting controller that is the child of another controller, the first layout evaluates once and a state
+  change once more, with the new value.
 
 ### Evaluation of `body`
 
@@ -316,6 +357,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 
 ## Not probed
 
+The first three points and color values lie outside the bound of this area (see Scope); they are kept for the work that takes them up.
+
 - The synchronous preference feedback limit, if any, above 301 evaluations. Record counts immediately after layout and after later turns for longer bounded feedback sequences.
 
 - Custom Equatable payloads whose first assignment is equal in every field, then a changed ignored field, as well as payloads with reference-valued fields. Record writes, body values and counts across repeated changes to distinguish when semantic comparison begins.
@@ -347,7 +390,7 @@ The probes record initial and late counts and use bounded run-loop turns for mou
 
 - Oracle request `001797757977740-99d565f4`, B6: assigning `AnyHashable("other")` to the
   `wrappedValue` of a `Binding<AnyHashable>` projected from an initialized, mutable
-  `Binding<Int>` holding `7` ended the process with a failed cast from `String` to `Int`.
+  `Binding<Int>` holding `7` ended the process.
   A projected binding must receive a value whose underlying value can be cast to the
   original binding's value type. The rejected probe was discarded through `tools/conform`.
   `binding_hashable_before_mismatch` observes the projection immediately before the assignment,
