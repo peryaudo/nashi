@@ -16,7 +16,7 @@ the name has no declaration on the target. "Declared" here means that it traps w
 
 ## Oracle comparison
 
-The target judge reported 20/30 passing public probes. All three semantic swatch probes passed, including the state changes. The ten failures are described below.
+The target judge reported 22/31 passing public probes. All three semantic swatch probes, the scheme update probe and the six-swatch compositing probe passed. The nine remaining failures are the blur pixel profiles below.
 The public blur probes complete with the oracle's frames, structural snapshots and body counts. The RGBA samples differ. For this red-on-blue profile each measured sample is `(R, 0, 255-R, 255)` on both platforms, so the red byte lists below specify all four channels. Each lists the offsets in the probe's order from `-3r` to `+3r`, followed by the centre sample. Nashi uses a separable Gaussian with a three-standard-deviation cutoff, sigma equal to the radius for transparent rendering and half the radius for opaque rendering. These are Nashi's filter choices. The oracle's opaque profiles are substantially narrower across all four radii.
 
 | Probe / record | Oracle red bytes | Nashi red bytes |
@@ -33,7 +33,6 @@ The public blur probes complete with the oracle's frames, structural snapshots a
 | `blur_update_positive` / `step1RGBA` | 0, 1, 2, 4, 7, 12, 20, 31, 46, 65, 88, 113, 139, 164, 187, 206, 222, 234, 242, 248, 251, 253, 254, 255, 255, 255 | 0, 1, 2, 4, 7, 13, 21, 33, 48, 68, 90, 115, 140, 165, 187, 207, 222, 234, 242, 248, 251, 253, 254, 255, 255, 255 |
 | `blur_update_positive` / `step2RGBA` | 0, 0, 1, 1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 13, 16, 19, 22, 26, 31, 37, 43, 50, 57, 65, 73, 82, 92, 102, 112, 122, 132, 142, 152, 161, 170, 179, 188, 197, 205, 211, 218, 223, 228, 232, 236, 239, 242, 245, 247, 249, 250, 251, 252, 252, 253, 253, 254, 254, 255, 255, 255, 255 | 0, 0, 0, 1, 1, 2, 2, 3, 4, 5, 6, 8, 10, 12, 15, 18, 22, 27, 32, 37, 43, 50, 58, 66, 74, 83, 93, 102, 112, 122, 133, 143, 153, 162, 172, 181, 189, 197, 205, 212, 218, 223, 228, 233, 237, 240, 243, 245, 247, 249, 250, 251, 252, 253, 253, 254, 254, 255, 255, 255, 255, 255 |
 
-The `scheme_update` probe does not compile on Nashi because it refers to `Color.blue`, whose public member is outside the current API inventory. The target records no values. The oracle's root count stays at one, the owner and both children advance from one to three, and the dependent reading is light, dark, light. Its frames remain `(181, 425, 40, 24)` for the dependent child and `(185, 457, 32, 20)` for the independent child at every step. The hosting view remains a single 402 × 874 view. A `Color(UIColor.blue)` fill would exercise the same layout and update path using the existing target API.
 
 ## Not named by the goal
 

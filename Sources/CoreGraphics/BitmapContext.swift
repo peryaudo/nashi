@@ -257,7 +257,7 @@ public final class CGContext: Hashable {
 
     private func compositeHierarchyFill(_ coverage: [UInt8]) {
         let alpha = CGFloat(Float16(state.colorAlpha)) * state.alpha
-        let components = [state.red, state.green, state.blue].map { CGFloat(Float16($0)) }
+        let premultiplied = [state.red, state.green, state.blue].map { CGFloat(Float16(Float16($0) * Float16(alpha))) }
         let bytes = drawingStorage.assumingMemoryBound(to: UInt8.self)
         for y in 0..<height {
             for x in 0..<width {
@@ -267,7 +267,7 @@ public final class CGContext: Hashable {
                 let sourceAlpha = alpha * amount
                 let offset = y * drawingStride + x * 4
                 for channel in 0..<3 {
-                    let value = components[channel] * sourceAlpha * 255 + CGFloat(bytes[offset + channel]) * (1 - sourceAlpha)
+                    let value = premultiplied[channel] * amount * 255 + CGFloat(bytes[offset + channel]) * (1 - sourceAlpha)
                     bytes[offset + channel] = UInt8(clamping: Int(value.rounded()))
                 }
                 let value = sourceAlpha * 255 + CGFloat(bytes[offset + 3]) * (1 - sourceAlpha)
