@@ -92,6 +92,21 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(check_owner(judge), "implementer")
         validate({judge: []}, CHECK)
 
+    def test_the_live_scenario_judge_names_what_it_failed_on(self):
+        from check_details import details
+        judge = CHECK["APP_SCENARIO_LIVE"]
+        tap = ["clone-apps: present clean-architecture-swiftui 9eca97b8", "Step search: tap at screen point (117.0, 822.0)",
+               "Application frame: (0.0, 0.0, 402.0, 874.0)", "  <private> rootFrame=[0.0, 0.0, 402.0, 874.0] hidden=false alpha=1.0"]
+        moved = [line.replace("117.0, 822.0", "120.0, 820.0") for line in tap]
+        recording = ["Live oracle result retained at /w/.build/oracle-app-scenario-recorded-trees.json.",
+                     "first-app-trees: the committed recording must include every scenario step", "# First app trees", "## launch"]
+        self.assertEqual(details(judge, tap, False), {"Step search: tap"})
+        self.assertEqual(details(judge, moved, False), details(judge, tap, False))
+        self.assertEqual(details(judge, recording, False), {"first-app-trees: the committed recording must include every scenario step"})
+        self.assertEqual(details(judge, ["Invalid live first-app trees at /w/.build/x.json: missing step country"], False),
+                         {"Invalid live first-app trees: missing step country"})
+        self.assertEqual(details(judge, ["oracle-request: the daemon did not answer"], False), set())
+
     def test_scenario_and_api_usage_run_in_separate_phases_after_cloning(self):
         main = CHECK["main"]
         clone = CHECK["CLONE_APPS"]

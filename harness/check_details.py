@@ -101,7 +101,26 @@ def without_unittest_chatter(lines):
     return diagnostics
 
 
+# What a failed run of the live scenario judge says it failed on: the step and its action, or the
+# check of the recording, without the coordinates or paths that change from run to run. A failure
+# of another kind than the one its owner answered is then no repeat of it.
+SCENARIO_STEP = re.compile(r"Step ([\w-]+): ([a-z][a-z ]*?)(?: at |[:(]|$)")
+SCENARIO_RECORDING = re.compile(r"(first-app-trees: |Invalid live first-app trees)(?: at \S+)?:? ?(.*)")
+
+
+def scenario_details(lines):
+    found = set()
+    for line in lines:
+        if match := SCENARIO_STEP.match(line):
+            found.add("Step %s: %s" % (match[1], match[2].strip()))
+        elif match := SCENARIO_RECORDING.match(line):
+            found.add((match[1].rstrip(": ") + ": " + re.sub(r"/\S+", "<path>", match[2]))[:200])
+    return found
+
+
 def details(command, lines, preland):
+    if command == APP_SCENARIO_LIVE:
+        return scenario_details(lines)
     if lint_lines(command, preland):
         return {(case[1] if (case := UNITTEST.fullmatch(line)) else line.strip())
                 for line in without_unittest_chatter(lines) if line.strip()
