@@ -213,6 +213,8 @@ Without a delivered touch: values and types
 - Q3. A new `UITapGestureRecognizer()`, and one made with a target and an action: `state`, `view`, `isEnabled`, the three touch flags,
   `numberOfTapsRequired`, `numberOfTouchesRequired`, `buttonMaskRequired`, `numberOfTouches`, `name`, `delegate`, `location(in: nil)`.
   Whether `numberOfTapsRequired = 0` and `-1` are kept. `location(ofTouch: 0, in: nil)` without touches: an independent dangerous probe.
+  Whether attachment, transfer, removal, enabling and disabling, target changes, or a failure requirement change
+  the idle state. Whether target changes themselves invoke an action.
 - Q4. `UITouch()` and `UIEvent()`: `phase`, `type`, `tapCount`, `timestamp`, `view`, `window`, `gestureRecognizers` (nil or empty),
   both locations; `type`, `subtype`, `timestamp`, `allTouches` (nil or empty), `touches(for:)`.
 
@@ -225,7 +227,8 @@ Without a delivered touch: hit-testing and chain
   whose view is loaded and not attached, and of a window that was never shown.
 - Q6. `point(inside:with:)` on the edges: `bounds` from (0,0) sized (100,100) at (0,0), (100,0), (0,100), (100,100), (99.999,99.999) and
   (-0.001,0): whether the far edges are outside. The same with an origin of `bounds` that is not 0, with an empty `bounds`,
-  and with a NaN coordinate.
+  and with a NaN coordinate. Whether the visibility, interaction and alpha flags affect direct point containment
+  as well as hit-testing.
 - Q7. `hitTest(_:with:)` with nil: overlapping siblings (the last of `subviews`, and one raised by `layer.zPosition`); a nested
   subview; a subview outside its superview, with `clipsToBounds` off and on; a scaled and a rotated subview; a superview with a shifted `bounds`.
 - Q8. D4 at its limits: alpha 0, 0.005, 0.0099, 0.01, 0.011 and 1, recorded each; a receiver that is itself hidden,
@@ -297,7 +300,8 @@ The compile probes cover the TouchEvents entries in api-docs, including a separa
 check of the state setter (Q2). Public value probes cover the enumeration domains,
 button masks, detached touch and event objects, recognizer defaults and property
 storage, hit-testing boundaries and traversal, responder links and direct touch
-forwarding, recognizer attachment and ownership, and action dispatch.
+forwarding, recognizer attachment and ownership, idle state during configuration changes,
+point containment with eligibility flags, and action dispatch.
 
 Q12–Q18 have no probes, by the bounds of the area. The direct forwarding probes
 exercise Q10 only and provide no evidence about the delivery of a touch. No oracle results have been recorded yet.
@@ -307,5 +311,5 @@ exercise Q10 only and provide no evidence about the delivery of a touch. No orac
 The protected sources under `conformance/holdout/` sample point containment,
 overlap ordering, transforms of coordinate origins, protruding descendants,
 visibility and opacity eligibility, recognizer construction, required tap counts,
-attachment and replacement, and direct responder forwarding. Each has a public
-counterpart.
+attachment and replacement, idle recognizer state during attachment and enabling changes,
+and direct responder forwarding. Each has a public counterpart.
