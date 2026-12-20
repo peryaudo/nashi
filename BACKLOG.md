@@ -20,7 +20,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 First app first: trials and oracle (ADR-0261)
 
-- [ ] fix harness/preland-public-symbols -- `harness/preland-lints` refuses within seconds, before the landing's build and tests, a branch on which a module of Nashi declares a public symbol without an `api-docs` entry by the same rule as the modules' public-symbol unit tests (`UIKitPublicSymbolTests` and its like), under which a public override in a subclass needs an entry of its own and is not accepted through its superclass, printing each such symbol with the file that declares it; it stays silent on a branch the unit tests pass, and tests cover an override without an entry, an override with one, and a module with no public symbol.
 - [ ] fix harness/oracle-app-scenario-steps after=harness/oracle-app-scenario,FirstApp/FirstScreen -- The live run of the first app's scenario on the oracle passes every step after `launch` (search, open a country, open the flag sheet, close it, go back) and returns the tree after each, and `docs/first-app-trees.md` is written again from all of them; when a tap or the typing after it fails, the head of the step's error gives the point that was tapped and the views of the in-process snapshot under that point, since the search field may lie elsewhere than the frame chosen; taps and typing stay real XCUITest input.
 
 ## M13 First app first: build (ADR-0261)
