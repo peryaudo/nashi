@@ -380,6 +380,11 @@ binding projections and writes, preference reduction and delivery, and hosting g
 The holdout samples public behaviors with other inputs: initial and subsequent state evaluation, equal assignments,
 explicit and optional identity, sibling geometry, binding closure calls and collection writes, environment dependency,
 preference reduction, hosting size proposals, constant bindings and unmounted state.
+The sample also covers conditional and switch identity, identified collection reordering, modifier inputs and state,
+retention of state on root replacement, state initialization and enum case changes, stored-field comparisons,
+conditional dependencies, nested dynamic properties, reused view values, deferred geometry and collection content,
+binding member and optional projections, nested environment transformations, finite preference feedback,
+and fractional fitting proposals. These are variations on the corresponding public behaviors with different inputs.
 
 The original standard environment probe sets the mounted locale explicitly to `en_US_POSIX`. The default locale
 and traits probe records only equality with Locale.current and identifier emptiness for the locale, avoiding a
