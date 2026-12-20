@@ -1,0 +1,163 @@
+{
+  "probe": "SwiftUI/SystemFont/mixed_neighbor_spacing",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialMeasuredNames",
+      "kind": "value",
+      "value": ["bodyA", "bodyB", "colorA", "colorB", "textA", "textB", "titleA", "titleB"]
+    },
+    {
+      "key": "initialSizebodyA",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 57.0
+          }
+        ],
+        "width": 57.0
+      }
+    },
+    {
+      "key": "initialSizebodyB",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 57.0
+          }
+        ],
+        "width": 57.0
+      }
+    },
+    {
+      "key": "initialSizecolorA",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "initialSizecolorB",
+      "kind": "geometry",
+      "value": [30.0, 20.0]
+    },
+    {
+      "key": "initialSizetextA",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 57.0
+          }
+        ],
+        "width": 57.0
+      }
+    },
+    {
+      "key": "initialSizetextB",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 57.0
+          }
+        ],
+        "width": 57.0
+      }
+    },
+    {
+      "key": "initialSizetitleA",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "initialSizetitleB",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 91.0
+          }
+        ],
+        "width": 91.0
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "titleASpacing",
+      "kind": "geometry",
+      "value": 2.0
+    },
+    {
+      "key": "bodyBSpacing",
+      "kind": "geometry",
+      "value": 0.666667
+    },
+    {
+      "key": "textASpacing",
+      "kind": "geometry",
+      "value": 10.642415
+    },
+    {
+      "key": "colorBSpacing",
+      "kind": "geometry",
+      "value": 6.433919
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48469b407207c95bc536880c40cb7318bb143f832615e76e5a629a9f1546c8ef"
+}

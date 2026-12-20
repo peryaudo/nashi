@@ -1,0 +1,648 @@
+{
+  "probe": "SwiftUI/SystemFont/bold_styles",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialMeasuredNames",
+      "kind": "value",
+      "value": ["0b", "0s", "0w", "10b", "10s", "10w", "1b", "1s", "1w", "2b", "2s", "2w", "3b", "3s", "3w", "4b", "4s", "4w", "5b", "5s", "5w", "6b", "6s", "6w", "7b", "7s", "7w", "8b", "8s", "8w", "9b", "9s", "9w"]
+    },
+    {
+      "key": "initialSize0b",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 6],
+            "width": 119.0
+          }
+        ],
+        "width": 119.0
+      }
+    },
+    {
+      "key": "initialSize0s",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 6],
+            "width": 115.666667
+          }
+        ],
+        "width": 115.666667
+      }
+    },
+    {
+      "key": "initialSize0w",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 6],
+            "width": 119.0
+          }
+        ],
+        "width": 119.0
+      }
+    },
+    {
+      "key": "initialSize10b",
+      "kind": "text",
+      "value": {
+        "height": 13.333333,
+        "lines": [
+          {
+            "height": 13.333333,
+            "range": [0, 6],
+            "width": 40.666667
+          }
+        ],
+        "width": 40.666667
+      }
+    },
+    {
+      "key": "initialSize10s",
+      "kind": "text",
+      "value": {
+        "height": 13.333333,
+        "lines": [
+          {
+            "height": 13.333333,
+            "range": [0, 6],
+            "width": 40.666667
+          }
+        ],
+        "width": 40.666667
+      }
+    },
+    {
+      "key": "initialSize10w",
+      "kind": "text",
+      "value": {
+        "height": 13.333333,
+        "lines": [
+          {
+            "height": 13.333333,
+            "range": [0, 6],
+            "width": 41.666667
+          }
+        ],
+        "width": 41.666667
+      }
+    },
+    {
+      "key": "initialSize1b",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 98.666667
+          }
+        ],
+        "width": 98.666667
+      }
+    },
+    {
+      "key": "initialSize1s",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 95.666667
+          }
+        ],
+        "width": 95.666667
+      }
+    },
+    {
+      "key": "initialSize1w",
+      "kind": "text",
+      "value": {
+        "height": 33.666667,
+        "lines": [
+          {
+            "height": 33.666667,
+            "range": [0, 6],
+            "width": 98.666667
+          }
+        ],
+        "width": 98.666667
+      }
+    },
+    {
+      "key": "initialSize2b",
+      "kind": "text",
+      "value": {
+        "height": 26.333333,
+        "lines": [
+          {
+            "height": 26.333333,
+            "range": [0, 6],
+            "width": 77.333333
+          }
+        ],
+        "width": 77.333333
+      }
+    },
+    {
+      "key": "initialSize2s",
+      "kind": "text",
+      "value": {
+        "height": 26.333333,
+        "lines": [
+          {
+            "height": 26.333333,
+            "range": [0, 6],
+            "width": 75.333333
+          }
+        ],
+        "width": 75.333333
+      }
+    },
+    {
+      "key": "initialSize2w",
+      "kind": "text",
+      "value": {
+        "height": 26.333333,
+        "lines": [
+          {
+            "height": 26.333333,
+            "range": [0, 6],
+            "width": 77.333333
+          }
+        ],
+        "width": 77.333333
+      }
+    },
+    {
+      "key": "initialSize3b",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 6],
+            "width": 69.0
+          }
+        ],
+        "width": 69.0
+      }
+    },
+    {
+      "key": "initialSize3s",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 6],
+            "width": 69.0
+          }
+        ],
+        "width": 69.0
+      }
+    },
+    {
+      "key": "initialSize3w",
+      "kind": "text",
+      "value": {
+        "height": 24.0,
+        "lines": [
+          {
+            "height": 24.0,
+            "range": [0, 6],
+            "width": 70.666667
+          }
+        ],
+        "width": 70.666667
+      }
+    },
+    {
+      "key": "initialSize4b",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 59.666667
+          }
+        ],
+        "width": 59.666667
+      }
+    },
+    {
+      "key": "initialSize4s",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 59.666667
+          }
+        ],
+        "width": 59.666667
+      }
+    },
+    {
+      "key": "initialSize4w",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 61.0
+          }
+        ],
+        "width": 61.0
+      }
+    },
+    {
+      "key": "initialSize5b",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 59.666667
+          }
+        ],
+        "width": 59.666667
+      }
+    },
+    {
+      "key": "initialSize5s",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 59.666667
+          }
+        ],
+        "width": 59.666667
+      }
+    },
+    {
+      "key": "initialSize5w",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 6],
+            "width": 61.0
+          }
+        ],
+        "width": 61.0
+      }
+    },
+    {
+      "key": "initialSize6b",
+      "kind": "text",
+      "value": {
+        "height": 19.333333,
+        "lines": [
+          {
+            "height": 19.333333,
+            "range": [0, 6],
+            "width": 56.666667
+          }
+        ],
+        "width": 56.666667
+      }
+    },
+    {
+      "key": "initialSize6s",
+      "kind": "text",
+      "value": {
+        "height": 19.333333,
+        "lines": [
+          {
+            "height": 19.333333,
+            "range": [0, 6],
+            "width": 56.666667
+          }
+        ],
+        "width": 56.666667
+      }
+    },
+    {
+      "key": "initialSize6w",
+      "kind": "text",
+      "value": {
+        "height": 19.333333,
+        "lines": [
+          {
+            "height": 19.333333,
+            "range": [0, 6],
+            "width": 58.0
+          }
+        ],
+        "width": 58.0
+      }
+    },
+    {
+      "key": "initialSize7b",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 6],
+            "width": 53.333333
+          }
+        ],
+        "width": 53.333333
+      }
+    },
+    {
+      "key": "initialSize7s",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 6],
+            "width": 53.333333
+          }
+        ],
+        "width": 53.333333
+      }
+    },
+    {
+      "key": "initialSize7w",
+      "kind": "text",
+      "value": {
+        "height": 18.0,
+        "lines": [
+          {
+            "height": 18.0,
+            "range": [0, 6],
+            "width": 54.666667
+          }
+        ],
+        "width": 54.666667
+      }
+    },
+    {
+      "key": "initialSize8b",
+      "kind": "text",
+      "value": {
+        "height": 15.666667,
+        "lines": [
+          {
+            "height": 15.666667,
+            "range": [0, 6],
+            "width": 47.0
+          }
+        ],
+        "width": 47.0
+      }
+    },
+    {
+      "key": "initialSize8s",
+      "kind": "text",
+      "value": {
+        "height": 15.666667,
+        "lines": [
+          {
+            "height": 15.666667,
+            "range": [0, 6],
+            "width": 47.0
+          }
+        ],
+        "width": 47.0
+      }
+    },
+    {
+      "key": "initialSize8w",
+      "kind": "text",
+      "value": {
+        "height": 15.666667,
+        "lines": [
+          {
+            "height": 15.666667,
+            "range": [0, 6],
+            "width": 48.333333
+          }
+        ],
+        "width": 48.333333
+      }
+    },
+    {
+      "key": "initialSize9b",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 6],
+            "width": 44.0
+          }
+        ],
+        "width": 44.0
+      }
+    },
+    {
+      "key": "initialSize9s",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 6],
+            "width": 44.0
+          }
+        ],
+        "width": 44.0
+      }
+    },
+    {
+      "key": "initialSize9w",
+      "kind": "text",
+      "value": {
+        "height": 14.333333,
+        "lines": [
+          {
+            "height": 14.333333,
+            "range": [0, 6],
+            "width": 45.0
+          }
+        ],
+        "width": 45.0
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "0SemiboldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0BoldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1SemiboldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1BoldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2SemiboldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2BoldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3BoldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4BoldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5BoldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6BoldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7BoldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8BoldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "9SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9BoldWidth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "10SemiboldWidth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10BoldWidth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d7cac851726d20213ac8ba352031f4fa6a522b00cfc4c46abc7bc190ce5a217"
+}
