@@ -27,7 +27,19 @@ class ScenarioTests(unittest.TestCase):
                          ["launch", "search", "country", "flag", "close", "back"])
         self.assertEqual(len(doc["fixtures"]), 3)
         self.assertNotIn("reactivate", doc["steps"][0])
-        self.assertEqual(doc["steps"][0]["wait"], {"type": "any", "labelPrefix": "Canada"})
+        self.assertEqual(doc["steps"][0]["wait"]["snapshot"]["fixtures"], [0])
+        self.assertTrue(doc["steps"][0]["wait"]["snapshot"]["match"])
+        for step in doc["steps"][1:]:
+            self.assertTrue(step["coordinate"])
+            self.assertTrue(step["wait"]["snapshot"]["changed"])
+
+    def test_snapshot_geometry_and_stability(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            executable = Path(tmp) / "snapshot-selection"
+            subprocess.run(["swiftc", str(ROOT / "oracle/OracleHost/Sources/AppScenario/SnapshotSelection.swift"),
+                            str(ROOT / "harness/tests/ScenarioSnapshotSelectionTests.swift"),
+                            "-o", str(executable)], check=True, timeout=60)
+            subprocess.run([str(executable)], check=True, timeout=10)
 
     def test_invalid_inputs(self):
         base = {"version": 1, "project": "Example.xcodeproj", "target": "Example",
@@ -46,6 +58,24 @@ class ScenarioTests(unittest.TestCase):
             reactivated = dict(base, steps=[dict(launch, reactivate=True)])
             scenario.write_text(json.dumps(reactivated))
             self.assertEqual(app_scenario.manifest(directory)[0], reactivated)
+            selector = {"width": [10, 100], "height": [15, 80], "region": [0, 0, 1, 1]}
+            snapshot = {"fixtures": [0], "changed": False, "match": [selector]}
+            structural = dict(launch, wait={"snapshot": snapshot})
+            tap = {"id": "tap", "action": "tap", "coordinate": [selector],
+                   "wait": {"snapshot": dict(snapshot, changed=True)}}
+            scenario.write_text(json.dumps(dict(base, steps=[structural, tap])))
+            self.assertEqual(app_scenario.manifest(directory)[0]["steps"], [structural, tap])
+            for invalid in (dict(snapshot, fixtures=[1]), dict(snapshot, fixtures=[True]),
+                            dict(snapshot, fixtures=[0, 0]), dict(snapshot, changed=True),
+                            dict(snapshot, match=[dict(selector, label="Canada")]),
+                            dict(snapshot, match=[dict(selector, region=[0, 0, 2, 1])]),
+                            dict(snapshot, match=[dict(selector, width=[100, 10])]),
+                            dict(snapshot, match=[dict(selector, height=[0, float("inf")])]),
+                            dict(snapshot, match=[dict(selector, point=[True, 1])]),
+                            dict(snapshot, match=[dict(selector, order="bottom")])):
+                scenario.write_text(json.dumps(dict(base, steps=[dict(launch, wait={"snapshot": invalid})])))
+                with self.assertRaises(ValueError):
+                    app_scenario.manifest(directory)
             for changed in (dict(base, version=True), dict(base, steps=[]),
                             dict(base, steps=[dict(launch, reactivate=1)]),
                             dict(base, steps=[launch, {"id": "tap", "action": "tap", "reactivate": True,
@@ -119,9 +149,9 @@ class ScenarioTests(unittest.TestCase):
             (exchange / "scene-state-1.txt").write_text("Scene states: foregroundActive")
             (exchange / "tree-0.json").write_text("{}")
             self.assertIn("(no window snapshot recorded)", app_scenario.failed_wait_snapshot(exchange))
-            child = {"class": "UILabel", "frame": [1, 2, 3, 4], "alpha": 0.5,
+            child = {"class": "UILabel", "frame": [1, 2, 3, 4], "rootFrame": [1, 2, 3, 4], "alpha": 0.5,
                      "isHidden": True, "text": {"string": "Canada\nOttawa"}, "children": []}
-            root = {"class": "<private>", "frame": [0, 0, 10, 20], "alpha": 1,
+            root = {"class": "<private>", "frame": [0, 0, 10, 20], "rootFrame": [0, 0, 10, 20], "alpha": 1,
                     "isHidden": False, "children": [child]}
             tree = {"schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
                     "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": root}]}
@@ -130,9 +160,12 @@ class ScenarioTests(unittest.TestCase):
             diagnostic = app_scenario.failure_diagnostics(exchange, set(), "Example", "[...]\nXcode output")
             self.assertTrue(diagnostic.endswith(
                 'In-process snapshot, step 1:\nScene states: foregroundActive\n'
-                '<private> frame=[0, 0, 10, 20] hidden=false alpha=1\n'
-                '  UILabel frame=[1, 2, 3, 4] hidden=true alpha=0.5 text="Canada\\nOttawa"\n'
+                '<private> frame=[0, 0, 10, 20] rootFrame=[0, 0, 10, 20] hidden=false alpha=1\n'
+                '  UILabel frame=[1, 2, 3, 4] rootFrame=[1, 2, 3, 4] hidden=true alpha=0.5 text="Canada\\nOttawa"\n'
                 '[...]\nXcode output'))
+            child["rootFrame"][0] = "NaN"
+            path.write_text(json.dumps(tree))
+            self.assertIn('rootFrame=["NaN", 2, 3, 4]', app_scenario.failed_wait_snapshot(exchange))
             path.unlink()
             path.symlink_to(exchange / "tree-0.json")
             with self.assertRaises(ValueError):
@@ -150,9 +183,11 @@ class ScenarioTests(unittest.TestCase):
             request = {"method": "GET", "url": "https://example.invalid/missing"}
             (exchange / "unmatched-a.json").write_text(json.dumps(request))
             labels = [{"class": "UILabel", "frame": [10, index * 40, 300, 40],
+                       "rootFrame": [10, index * 40, 300, 40],
                        "alpha": 1, "isHidden": False, "children": [],
                        "text": {"string": "Country row %d" % index}} for index in range(80)]
             window = {"class": "UIWindow", "frame": [0, 0, 390, 844], "alpha": 1,
+                      "rootFrame": [0, 0, 390, 844],
                       "isHidden": False, "children": labels}
             tree = {"schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
                     "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": window}]}
@@ -226,6 +261,10 @@ class ScenarioTests(unittest.TestCase):
                                    if obj.get("name") == "NashiScenario"
                                    and obj.get("isa") == "PBXNativeTarget")
                 test_config = objects[test_target["buildConfigurationList"]]["buildConfigurations"][0]
+                test_sources = next(objects[key] for key in test_target["buildPhases"]
+                                    if objects[key]["isa"] == "PBXSourcesBuildPhase")
+                self.assertEqual({Path(objects[objects[key]["fileRef"]]["path"]).name
+                                  for key in test_sources["files"]}, {"ScenarioTests.swift", "SnapshotSelection.swift"})
                 for key in ("debug", "release", test_config):
                     self.assertEqual(objects[key]["buildSettings"]["IPHONEOS_DEPLOYMENT_TARGET"],
                                      pin["runtime"]["version"])

@@ -2,6 +2,7 @@
 """App scenario version 1 (oracle/README.md)."""
 import argparse
 import json
+import math
 import os
 from pathlib import Path
 import plistlib
@@ -28,6 +29,35 @@ def manifest(directory):
                 and not ("label" in value and "labelPrefix" in value)
                 and all(isinstance(value[key], str) and value[key]
                         for key in ("label", "labelPrefix") if key in value))
+    def numbers(value, length, maximum):
+        return (isinstance(value, list) and len(value) == length
+                and all(type(n) in (int, float) and 0 <= n <= maximum and math.isfinite(n) for n in value))
+    def selector(value):
+        if not isinstance(value, dict) or not {"width", "height", "region"} <= value.keys() <= {
+                "width", "height", "region", "classes", "point", "order"}:
+            return False
+        if not all(numbers(value[key], 2, 10000) and value[key][0] <= value[key][1]
+                   for key in ("width", "height")):
+            return False
+        region = value["region"]
+        return (numbers(region, 4, 1) and region[0] <= region[2] and region[1] <= region[3]
+                and ("point" not in value or numbers(value["point"], 2, 1))
+                and ("order" not in value or value["order"] in ("top", "front"))
+                and ("classes" not in value or (isinstance(value["classes"], list)
+                     and 0 < len(value["classes"]) <= 16
+                     and all(isinstance(c, str) and c for c in value["classes"])
+                     and len(set(value["classes"])) == len(value["classes"]))))
+    def selectors(value):
+        return isinstance(value, list) and 0 < len(value) <= 8 and all(selector(s) for s in value)
+    def structural_wait(value):
+        if not isinstance(value, dict) or not {"fixtures", "changed"} <= value.keys() <= {
+                "fixtures", "changed", "match"}:
+            return False
+        fixtures = value["fixtures"]
+        return (type(value["changed"]) is bool and isinstance(fixtures, list)
+                and all(type(i) is int and 0 <= i < len(doc["fixtures"]) for i in fixtures)
+                and len(set(fixtures)) == len(fixtures)
+                and ("match" not in value or selectors(value["match"])))
     require(isinstance(doc, dict) and set(doc) == {"version", "project", "target", "fixtures", "steps"}
             and type(doc.get("version")) is int and doc["version"] == 1, "version or fields")
     require(isinstance(doc.get("project"), str) and doc["project"].endswith(".xcodeproj")
@@ -50,14 +80,21 @@ def manifest(directory):
         seen.add(step["id"])
         action = step.get("action")
         require(action == "launch" if index == 0 else action in ("tap", "type"), "action")
-        require(element(step.get("wait")), "wait element")
+        wait = step.get("wait")
+        require(element(wait) or (isinstance(wait, dict) and set(wait) == {"snapshot"}
+                and structural_wait(wait["snapshot"]) and (index > 0 or not wait["snapshot"]["changed"])), "wait")
         fields = {"id", "action", "wait"}
         if action == "launch" and "reactivate" in step:
             fields.add("reactivate")
             require(type(step["reactivate"]) is bool, "launch reactivation")
         if index:
-            fields.add("element")
-            require(element(step.get("element")), "action element")
+            require("element" in step or "coordinate" in step, "action target")
+            if "element" in step:
+                fields.add("element")
+                require(element(step["element"]), "action element")
+            if "coordinate" in step:
+                fields.add("coordinate")
+                require(selectors(step["coordinate"]), "action coordinate")
         if action == "type":
             fields.add("text")
             require(isinstance(step.get("text"), str) and step["text"], "typed text")
@@ -116,7 +153,8 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
                   sourceTree="BUILT_PRODUCTS_DIR")
     objects[root["productRefGroup"]]["children"].append(product)
     test_sources = add("PBXSourcesBuildPhase", buildActionMask=2147483647,
-                       files=[file(instrumentation / "ScenarioTests.swift", "sourcecode.swift")],
+                       files=[file(instrumentation / name, "sourcecode.swift") for name in
+                              ("ScenarioTests.swift", "SnapshotSelection.swift")],
                        runOnlyForDeploymentPostprocessing=0)
     frameworks = add("PBXFrameworksBuildPhase", buildActionMask=2147483647, files=[], runOnlyForDeploymentPostprocessing=0)
     config = add("XCBuildConfiguration", name="Debug", buildSettings={
@@ -234,15 +272,19 @@ def failed_wait_snapshot(exchange):
         return "\n".join(lines + ["(no window snapshot recorded)"]) + "\n"
     tree = run.strict_json(run.read_regular(str(path), "failed wait snapshot"), "failed wait snapshot")
     node = snapshot_value(tree)
+    def number(value):
+        return type(value) in (int, float) or value in ("NaN", "+Infinity", "-Infinity")
+    def rectangle(value):
+        return isinstance(value, list) and len(value) == 4 and all(number(n) for n in value)
     def visit(view, depth):
         if (not isinstance(view, dict) or not isinstance(view.get("class"), str)
                 or not isinstance(view.get("children"), list)
                 or type(view.get("isHidden")) is not bool
-                or type(view.get("alpha")) not in (int, float)
-                or not isinstance(view.get("frame"), list) or len(view["frame"]) != 4
-                or any(type(value) not in (int, float) for value in view["frame"])):
+                or not number(view.get("alpha"))
+                or not rectangle(view.get("frame")) or not rectangle(view.get("rootFrame"))):
             raise ValueError("invalid failed wait snapshot node")
         line = ("  " * depth + view["class"] + " frame=" + json.dumps(view["frame"])
+                + " rootFrame=" + json.dumps(view["rootFrame"])
                 + " hidden=" + json.dumps(view["isHidden"]) + " alpha=" + json.dumps(view["alpha"]))
         if "text" in view:
             text = view["text"]

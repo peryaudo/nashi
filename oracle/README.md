@@ -348,28 +348,62 @@ target name (`target`), and two arrays:
   `contentType`. The fixture protocol supplies a 200 response containing the
   file bytes. All listed fixtures must be served at least once.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
-  followed by `tap` or `type`), and a `wait` element query. Tap and type
-  specify an `element`, and type specifies nonempty `text`. Launch may specify
+  followed by `tap` or `type`), and a `wait` element query or snapshot wait.
+  Tap and type specify an `element` or `coordinate` (or both), and type
+  specifies nonempty `text`. Launch may specify
   Boolean `reactivate` to press Home after launch, wait for the app to enter
   the background, then activate the same app before waiting for its content.
   The Countries scenario launches directly. The oracle landing run reported
-  the country-list fixture served but only the environment controls in the
-  accessibility tree. A failed-wait capture provides the scene state and
-  window hierarchy needed to diagnose that observation.
+  the country-list fixture served, an active scene and two visible rows
+  in the in-process window snapshot, while the accessibility tree held
+  only the environment controls (DECISIONS.md, ADR-0261 amendment of
+  2026-12-20). Its waits therefore use snapshot structure.
   An element
   query has a `type` (`staticText`, `button`, `searchField`, `image`, or `any`),
   and optionally either a `label` identifying the element or a `labelPrefix`
   matching the start of its accessibility label. There are at most 30 steps.
+- A snapshot wait is `{"snapshot": {"fixtures": [0], "changed": false}}`.
+  `fixtures` contains unique zero-based indices of responses that must have
+  been served before sampling. `changed` requires a structure different from
+  the previous step's final capture and must be false for launch. Four
+  consecutive matching captures, separated by half a second, must have the
+  same class, rounded root-frame geometry, visibility, alpha (rounded to
+  hundredths) and child order. Optional `match` is an array of geometry
+  selectors, at least one of which must find a visible view at each capture.
+  Text and accessibility data do not participate in these waits.
+- A `coordinate` target is an array of geometry selectors tried in order.
+  If an element query is supplied, a hittable element takes precedence.
+  Each selector has inclusive `width` and `height` ranges in points and a
+  `region` of `[minX, minY, maxX, maxY]` in normalized window coordinates.
+  It matches a visible view whose `rootFrame` size and center satisfy those
+  ranges. An optional `classes` array restricts the recorded class names.
+  `order` defaults to `top` (topmost center, then leftmost, then largest
+  area). `front` searches in reverse snapshot traversal order, for a
+  presentation in front of the underlying content. `point` optionally gives
+  a normalized position within the matched frame, defaulting to its center.
+  There are at most eight selectors in an array, at most sixteen class names
+  per selector, and sizes range from zero to 10,000 points. Region and point
+  fractions range from zero to one.
+  The position must be within the window. The test converts it to an
+  XCUI coordinate and performs a real tap, followed by typing for `type`.
+  The Countries selectors use the sorted list and view sizes in the pinned
+  app's CountriesList, CountryCell, CountryDetails and ModalFlagView sources.
+  The exact later-step geometry still requires the live judge.
 
 The Mac runner copies the app source to its work directory, adds a UI-testing
 target and test-only recording and fixture sources to the copied Xcode project,
 and invokes xcodebuild test on the pinned simulator. The original app sources
 are unchanged. The test uses XCUIApplication for interaction and requests
 an in-process ProbeKit snapshot after the wait element appears and animations
-settle. The exchange directory holds request markers and atomic capture
-documents, one per step. See Apple's public documentation for the API
+settle, or samples until the snapshot wait succeeds. The exchange directory
+holds sequential sample requests (`sample-request-N`), scene state
+(`sample-scene-N.txt`) and atomic capture documents (`sample-tree-N.json`).
+The test publishes the most recent sample and scene state for each step as
+`tree-I.json` and `scene-state-I.txt`, including on failure. See Apple's public
+documentation for the API
 entry points:
 <https://developer.apple.com/documentation/xctest/xcuiapplication>,
+<https://developer.apple.com/documentation/xctest/xcuicoordinate>,
 <https://developer.apple.com/documentation/foundation/urlprotocol>,
 <https://developer.apple.com/documentation/foundation/urlsessionconfiguration/protocolclasses>.
 
@@ -399,7 +433,7 @@ If the snapshot wait itself expires, the test retries in diagnostic mode.
 Scene state is recorded separately for each step before writing its snapshot,
 so a capture that completes at the timeout boundary also has its scene state.
 The diagnostic records scene activation states and whether a key window
-exists, then lists the snapshot's views in tree order with class, frame,
+exists, then lists the snapshot's views in tree order with class, frame, root frame,
 hidden flag, alpha and recorded text. If no key window exists, the failure
 capture uses an available scene window. If no window can be captured,
 the diagnostic states that explicitly. Only the Xcode output is shortened.

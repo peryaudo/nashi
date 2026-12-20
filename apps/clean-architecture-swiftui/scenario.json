@@ -8,11 +8,29 @@
     {"method": "GET", "url": "https://flagcdn.com/w640/ca.jpg", "file": "fixtures/red.png", "contentType": "image/png"}
   ],
   "steps": [
-    {"id": "launch", "action": "launch", "wait": {"type": "any", "labelPrefix": "Canada"}},
-    {"id": "search", "action": "type", "element": {"type": "searchField"}, "text": "Canada", "wait": {"type": "any", "labelPrefix": "Canada"}},
-    {"id": "country", "action": "tap", "element": {"type": "any", "labelPrefix": "Canada"}, "wait": {"type": "any", "labelPrefix": "Ottawa"}},
-    {"id": "flag", "action": "tap", "element": {"type": "image"}, "wait": {"type": "button", "label": "Close"}},
-    {"id": "close", "action": "tap", "element": {"type": "button", "label": "Close"}, "wait": {"type": "any", "labelPrefix": "Ottawa"}},
-    {"id": "back", "action": "tap", "element": {"type": "button", "label": "Countries"}, "wait": {"type": "searchField"}}
+    {"id": "launch", "action": "launch", "wait": {"snapshot": {"fixtures": [0], "changed": false,
+      "match": [{"width": [200, 500], "height": [44, 100], "region": [0.2, 0.19, 0.8, 0.8]}]}}},
+    {"id": "search", "action": "type", "element": {"type": "searchField"}, "text": "Canada",
+      "coordinate": [
+        {"classes": ["UITextField", "UISearchBar"], "width": [120, 500], "height": [25, 80], "region": [0.2, 0.06, 0.8, 0.35]},
+        {"width": [200, 390], "height": [30, 45], "region": [0.2, 0.1, 0.8, 0.3], "order": "front"}
+      ], "wait": {"snapshot": {"fixtures": [0], "changed": true,
+      "match": [{"width": [200, 500], "height": [44, 100], "region": [0.2, 0.16, 0.8, 0.7]}]}}},
+    {"id": "country", "action": "tap", "coordinate": [
+        {"width": [200, 500], "height": [44, 100], "region": [0.2, 0.16, 0.8, 0.7]}
+      ], "wait": {"snapshot": {"fixtures": [1, 2], "changed": true}}},
+    {"id": "flag", "action": "tap", "coordinate": [
+        {"width": [118, 122], "height": [78, 82], "region": [0.2, 0.15, 0.8, 0.65]},
+        {"width": [200, 500], "height": [76, 130], "region": [0.2, 0.15, 0.8, 0.65]}
+      ], "wait": {"snapshot": {"fixtures": [2], "changed": true}}},
+    {"id": "close", "action": "tap", "element": {"type": "button", "label": "Close"}, "coordinate": [
+        {"classes": ["UINavigationBar"], "width": [260, 500], "height": [30, 100], "region": [0.2, 0.04, 0.8, 0.35], "point": [0.88, 0.5], "order": "front"},
+        {"width": [260, 500], "height": [34, 80], "region": [0.2, 0.04, 0.8, 0.35], "point": [0.88, 0.5], "order": "front"}
+      ], "wait": {"snapshot": {"fixtures": [1, 2], "changed": true}}},
+    {"id": "back", "action": "tap", "element": {"type": "button", "label": "Countries"}, "coordinate": [
+        {"classes": ["UINavigationBar"], "width": [260, 500], "height": [30, 100], "region": [0.2, 0.04, 0.8, 0.25], "point": [0.08, 0.5]},
+        {"width": [260, 500], "height": [34, 80], "region": [0.2, 0.04, 0.8, 0.25], "point": [0.08, 0.5]}
+      ], "wait": {"snapshot": {"fixtures": [0], "changed": true,
+      "match": [{"width": [200, 500], "height": [44, 100], "region": [0.2, 0.16, 0.8, 0.8]}]}}}
   ]
 }

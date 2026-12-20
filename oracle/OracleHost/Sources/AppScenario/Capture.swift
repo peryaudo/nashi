@@ -15,7 +15,7 @@ func nashiStartScenarioCapture() {
 
 @MainActor
 private func captureRequests(_ directory: URL, next: Int) {
-    let request = directory.appendingPathComponent("request-\(next)")
+    let request = directory.appendingPathComponent("sample-request-\(next)")
     let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
     let windows = scenes.flatMap(\.windows)
     var index = next
@@ -33,14 +33,14 @@ private func captureRequests(_ directory: URL, next: Int) {
                 }
             }.sorted()
             let status = "Scene states: \(states); windows: \(windows.count); key window: \(windows.contains(where: \.isKeyWindow))"
-            try Data(status.utf8).write(to: directory.appendingPathComponent("scene-state-\(next).txt"), options: .atomic)
+            try Data(status.utf8).write(to: directory.appendingPathComponent("sample-scene-\(next).txt"), options: .atomic)
             if let window = windows.first(where: \.isKeyWindow) ?? (diagnostic ? windows.first : nil) {
                 let names = try String(contentsOf: Bundle.main.bundleURL.appendingPathComponent("public-classes.txt"),
                                        encoding: .utf8).split(separator: "\n").map(String.init)
                 let recorder = Recorder(probeID: "App/Scenario/Step", publicClassNames: Set(names))
                 recorder.snapshotCurrent("tree", window)
                 try Data(recorder.resultJSON().utf8).write(
-                    to: directory.appendingPathComponent("tree-\(next).json"), options: .atomic)
+                    to: directory.appendingPathComponent("sample-tree-\(next).json"), options: .atomic)
                 index += 1
             }
         } catch {

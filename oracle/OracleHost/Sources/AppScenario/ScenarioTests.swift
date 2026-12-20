@@ -11,9 +11,24 @@ final class ScenarioTests: XCTestCase {
         let id: String
         let action: String
         let element: Element?
+        let coordinate: [SnapshotSelector]?
         let text: String?
         let reactivate: Bool?
-        let wait: Element
+        let wait: Wait
+    }
+    enum Wait: Decodable {
+        case element(Element)
+        case snapshot(SnapshotWait)
+
+        private enum CodingKeys: String, CodingKey { case snapshot }
+        init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            if container.contains(.snapshot) {
+                self = .snapshot(try container.decode(SnapshotWait.self, forKey: .snapshot))
+            } else {
+                self = .element(try Element(from: decoder))
+            }
+        }
     }
     struct Manifest: Decodable {
         let steps: [Step]
@@ -45,28 +60,52 @@ final class ScenarioTests: XCTestCase {
         let language = locale.split(whereSeparator: { $0 == "_" || $0 == "-" }).first ?? "en"
         app.launchEnvironment["TZ"] = try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_TZ"])
         app.launchArguments = ["-AppleLocale", locale, "-AppleLanguages", "(\(language))"]
+        var serial = 0
+        var previous: SnapshotNode.Structure?
         for (index, step) in manifest.steps.enumerated() {
             func captureState() throws {
                 try Data("\(step.id): \(app.state) (\(app.state.rawValue))\n".utf8).write(
                     to: directory.appendingPathComponent("app-state.txt"), options: .atomic)
             }
-            func requestSnapshot(timeout: TimeInterval) throws -> Bool {
-                try Data().write(to: directory.appendingPathComponent("request-\(index)"), options: .atomic)
-                let tree = directory.appendingPathComponent("tree-\(index).json")
+            func requestSnapshot(timeout: TimeInterval) throws -> SnapshotNode? {
+                try Data().write(to: directory.appendingPathComponent("sample-request-\(serial)"), options: .atomic)
+                let tree = directory.appendingPathComponent("sample-tree-\(serial).json")
+                let scene = directory.appendingPathComponent("sample-scene-\(serial).txt")
                 let deadline = Date().addingTimeInterval(timeout)
                 while !FileManager.default.fileExists(atPath: tree.path), Date() < deadline,
                       app.state != .notRunning {
                     Thread.sleep(forTimeInterval: 0.05)
                 }
-                return FileManager.default.fileExists(atPath: tree.path)
+                let hasTree = FileManager.default.fileExists(atPath: tree.path)
+                if hasTree || FileManager.default.fileExists(atPath: scene.path) {
+                    try Data(contentsOf: scene).write(to: directory.appendingPathComponent("scene-state-\(index).txt"), options: .atomic)
+                }
+                guard hasTree else { return nil }
+                let data = try Data(contentsOf: tree)
+                let decoder = JSONDecoder()
+                decoder.nonConformingFloatDecodingStrategy = .convertFromString(
+                    positiveInfinity: "+Infinity", negativeInfinity: "-Infinity", nan: "NaN")
+                let snapshot = try decoder.decode(SnapshotDocument.self, from: data).tree()
+                try data.write(to: directory.appendingPathComponent("tree-\(index).json"), options: .atomic)
+                serial += 1
+                return snapshot
             }
-            func failedWait() throws {
+            func failedWait(_ reason: String) throws {
                 try Data(String(index).utf8).write(
                     to: directory.appendingPathComponent("failed-wait.txt"), options: .atomic)
                 try captureState()
                 _ = try requestSnapshot(timeout: 5)
                 try captureState()
-                XCTFail("\(step.id): \(app.debugDescription)")
+                XCTFail("\(step.id): \(reason)\n\(app.debugDescription)")
+            }
+            func coordinateTarget(_ selectors: [SnapshotSelector]) throws -> CGPoint? {
+                let deadline = Date().addingTimeInterval(20)
+                while Date() < deadline, app.state == .runningForeground {
+                    guard let snapshot = try requestSnapshot(timeout: max(0, deadline.timeIntervalSinceNow)) else { break }
+                    if let point = snapshot.coordinate(matching: selectors) { return point }
+                    Thread.sleep(forTimeInterval: 0.5)
+                }
+                return nil
             }
             try captureState()
             switch step.action {
@@ -98,38 +137,62 @@ final class ScenarioTests: XCTestCase {
                     }
                 }
             case "tap", "type":
-                let target = element(try XCTUnwrap(step.element), in: app)
-                guard target.waitForExistence(timeout: 20) else {
-                    try failedWait()
+                let target = step.element.map { element($0, in: app) }
+                if let target, target.waitForExistence(timeout: step.coordinate == nil ? 20 : 2), target.isHittable {
+                    target.tap()
+                    if step.action == "type" {
+                        target.typeText(try XCTUnwrap(step.text))
+                    }
+                } else if let selectors = step.coordinate,
+                          let point = try coordinateTarget(selectors) {
+                    app.coordinate(withNormalizedOffset: CGVector(dx: point.x, dy: point.y)).tap()
+                    if step.action == "type" {
+                        app.typeText(try XCTUnwrap(step.text))
+                    }
+                } else {
+                    try failedWait("No hittable element or matching snapshot coordinate")
                     return
-                }
-                target.tap()
-                if step.action == "type" {
-                    target.typeText(try XCTUnwrap(step.text))
                 }
             default:
                 XCTFail("Unknown action \(step.action)")
                 return
             }
             try captureState()
-            guard element(step.wait, in: app).waitForExistence(timeout: 20) else {
-                try failedWait()
-                return
+            var captured: SnapshotNode?
+            switch step.wait {
+            case .element(let spec):
+                if element(spec, in: app).waitForExistence(timeout: 20) {
+                    Thread.sleep(forTimeInterval: 1)
+                    captured = try requestSnapshot(timeout: 20)
+                }
+            case .snapshot(let spec):
+                let deadline = Date().addingTimeInterval(30)
+                var stability = SnapshotStability()
+                while Date() < deadline, app.state == .runningForeground {
+                    let served = spec.fixtures.allSatisfy {
+                        FileManager.default.fileExists(atPath: directory.appendingPathComponent("served-\($0)").path)
+                    }
+                    guard let snapshot = try requestSnapshot(timeout: max(0, deadline.timeIntervalSinceNow)) else { break }
+                    let matched = spec.match.map { snapshot.coordinate(matching: $0) != nil } ?? true
+                    if stability.observe(snapshot, ready: served && matched, changedFrom: spec.changed ? previous : nil) {
+                        captured = snapshot
+                        break
+                    }
+                    Thread.sleep(forTimeInterval: 0.5)
+                }
             }
-            // Let UI animations settle before requesting the in-process UIKit snapshot.
-            Thread.sleep(forTimeInterval: 1)
-            let captured = try requestSnapshot(timeout: 20)
             try captureState()
-            guard captured else {
+            guard let captured else {
                 // The snapshot wait itself can fail if there is no key window.
                 // Retry in diagnostic mode, which also accepts other scene windows.
-                try failedWait()
+                try failedWait("Step wait expired before an accepted snapshot")
                 return
             }
             guard app.state == .runningForeground else {
                 XCTFail("\(step.id): app is no longer foreground")
                 return
             }
+            previous = captured.structure
         }
         app.terminate()
     }
