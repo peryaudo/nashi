@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIViewController/forwarding_disabled_initial",
+  "records": [
+    {
+      "key": "automatic",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "manual",
+      "kind": "value",
+      "value": ["willAppear", "isAppearing", "didAppear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31f0266329e24f1888f37a0c19976249223c2d5de5a8b92075b9090fd4168ff8"
+}

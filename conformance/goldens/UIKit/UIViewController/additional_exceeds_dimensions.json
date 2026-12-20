@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIViewController/additional_exceeds_dimensions",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [946.0, 422.0, 938.0, 442.0]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": [946.0, 422.0, 938.0, 442.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e406462f64b38250c675e9331ac099e74ef831c75eed32dcf19e68f2a5f0b508"
+}

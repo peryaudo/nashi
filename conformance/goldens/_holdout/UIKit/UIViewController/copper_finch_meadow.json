@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIViewController/copper_finch_meadow",
+  "records": [
+    {
+      "key": "initialRoot",
+      "kind": "value",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "initialWindow",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shiftedRoot",
+      "kind": "value",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shiftedWindow",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "narrowRoot",
+      "kind": "value",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "narrowWindow",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51edc8eb6e1a4a8cf63a55d607891c7b4723c82924592b509714f77859b1c346"
+}
