@@ -374,12 +374,20 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             view.didMoveToSuperview()
             view.refreshSafeArea()
             if newWindow != nil {
-                for controller in controllers where controller !== view.owningController {
-                    controller.childViewDidAttachThroughAncestor()
-                }
+                for controller in controllers { controller.childViewDidAttach() }
             }
         }
         setNeedsLayout()
+        // A23: a child moved within one window keeps its appearance, while
+        // both its old and new containers need a new layout pass.
+        if moved, !windowChanged, newWindow != nil,
+           let oldParent, let oldHost = oldParent.enclosingController,
+           let newHost = enclosingController, oldHost !== newHost,
+           !view.outermostViewControllers.isEmpty {
+            oldParent.setNeedsLayout()
+            newHost.scheduleContainerLayout()
+            oldHost.scheduleContainerLayout()
+        }
         didAddSubview(view)
         if moved {
             if previousTint != view.tintColor { view.notifyTintChange() }

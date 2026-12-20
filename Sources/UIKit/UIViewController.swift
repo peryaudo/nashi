@@ -28,11 +28,13 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     internal private(set) var appeared = false
     private var hasCompletedAppearance = false
     private var awaitingMove = false
+    private var awaitingRemoval = false
     private var pendingAttachmentAppearance: (moving: Bool, laidOut: Bool, forwarded: Bool)?
     private var attachmentAppearanceRoot = false
     private var appearanceStarting = false
     private var isAppearingSent = false
     private var pendingDetachmentAppearance: (moving: Bool, interrupted: Bool, movingIn: Bool)?
+    private weak var detachmentHost: UIViewController?
     private var attachmentGeneration = 0
     private var suspendedForwardedAppearance: Bool?
     private var needsLayoutAfterInterruptedChildAppearance = false
@@ -521,6 +523,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         let detachment = pendingDetachmentAppearance
         let movedOut = detachment?.moving == true
         pendingDetachmentAppearance = nil
+        detachmentHost = nil
         movingOut = movedOut
         viewDidDisappear(animated)
         movingOut = false
@@ -547,7 +550,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     }
     internal func forwardLayoutDescendants(_ animated: Bool, appearing: Bool, whileCurrent: () -> Bool = { true }) {
         let forwards = appearing && shouldAutomaticallyForwardAppearanceMethods
-        for child in containedViewControllers {
+        for child in containedViewControllers.reversed() {
             guard whileCurrent() else { return }
             if forwards {
                 guard !child.attachmentAppearanceRoot, child.appearanceStarting else { continue }
@@ -624,9 +627,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         guard pendingDetachmentAppearance != nil else { return }
         forwardDidDisappear(false)
     }
-    private func scheduleContainerLayout(_ host: UIViewController) {
-        RunLoop.main.perform { [weak host] in
-            MainActor.assumeIsolated { host?.viewIfLoaded?.layoutIfNeeded() }
+    internal func scheduleContainerLayout() {
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated { self?.viewIfLoaded?.layoutIfNeeded() }
         }
     }
     internal func childViewWillAttach(to destination: UIView) {
@@ -635,15 +638,15 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
               let parentView = parent.viewIfLoaded, destination.isDescendant(of: parentView) else { return }
         // A10: disabling automatic appearance forwarding leaves layout work intact.
         guard parent.shouldAutomaticallyForwardAppearanceMethods else {
-            if parent.appeared { scheduleContainerLayout(parent) }
+            if parent.appeared { parent.scheduleContainerLayout() }
             return
         }
         guard !presenting, !appeared, !appearanceStarting else { return }
-        // A19: a new attachment supersedes the deferred disappearance of an
-        // appearance that was interrupted before didAppear.
+        // A19/A23: reattachment to the same container supersedes a pending disappearance.
         let continuingMove = pendingDetachmentAppearance?.interrupted == true && pendingDetachmentAppearance?.movingIn == true
-        if pendingDetachmentAppearance?.interrupted == true {
+        if pendingDetachmentAppearance?.interrupted == true || detachmentHost === parent {
             pendingDetachmentAppearance = nil
+            detachmentHost = nil
         } else {
             finishDetachmentAppearance()
         }
@@ -670,9 +673,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             }
         }
     }
-    internal func childViewDidAttachThroughAncestor() {
-        // A22: after a settled disappearance, reinserting the wrapper gives
-        // the child its appearing phase as soon as it is in the window.
+    internal func childViewDidAttach() {
+        // A22/A23: reinserting a previously appeared child delivers its
+        // appearing phase as soon as it is in the window.
         guard hasCompletedAppearance, pendingAttachmentAppearance?.forwarded == false,
               viewIfLoaded?.window != nil else { return }
         sendIsAppearing(false)
@@ -688,11 +691,11 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     internal func childViewWillDetach(throughAncestor: Bool = false) {
         guard let host = viewIfLoaded?.superview?.enclosingController else { return }
         if appearance?.appearing == false {
-            scheduleContainerLayout(host)
+            host.scheduleContainerLayout()
             return
         }
         guard (parent ?? host).shouldAutomaticallyForwardAppearanceMethods else {
-            if host.appeared { scheduleContainerLayout(host) }
+            if host.appeared { host.scheduleContainerLayout() }
             return
         }
         guard !dismissing, appeared || appearanceStarting else { return }
@@ -709,8 +712,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
             forwardIsAppearing(false)
             guard attachmentGeneration == generation, appearanceStarting else { return }
         }
-        let moving = parent != nil && !throughAncestor
+        let moving = parent != nil && !throughAncestor && (awaitingRemoval || pendingAttachmentAppearance?.moving == true)
         pendingDetachmentAppearance = (moving, interrupted, pendingAttachmentAppearance?.moving == true)
+        detachmentHost = host
         movingOut = moving
         let generation = attachmentGeneration + 1
         forwardWillDisappear(false)
@@ -755,8 +759,11 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         for child in appearingChildren { child.finishManualAppearance(animated) }
     }
     open class var hierarchyInconsistencyException: NSExceptionName { NSExceptionName(rawValue: "UIViewControllerHierarchyInconsistency") }
-    open func willMove(toParent parent: UIViewController?) { /* D2–D3: containment delivers this subclass callback. */ }
-    open func didMove(toParent parent: UIViewController?) { awaitingMove = false }
+    open func willMove(toParent parent: UIViewController?) { awaitingRemoval = parent == nil }
+    open func didMove(toParent parent: UIViewController?) {
+        awaitingMove = false
+        awaitingRemoval = false
+    }
     open var presentingViewController: UIViewController? { presenter ?? container?.presentingViewController }
     open var presentedViewController: UIViewController? { presented ?? container?.presentedViewController }
     open var parent: UIViewController? { container }

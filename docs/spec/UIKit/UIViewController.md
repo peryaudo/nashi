@@ -172,6 +172,20 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   appearance and layout order, and its later wrapper removal gives the same disappearance order and flags
   (`wrapped_child_remove_after_initial_appearance`).
 
+- A23. Exchanging a settled child B for new C in one turn gives C's `viewWillAppear` during insertion and B's
+  `viewWillDisappear` during removal, with their respective moving flags true. If C is inserted first, A lays out,
+  C receives `viewIsAppearing`, layout, `viewDidAppear` and a second `didMove`, then B receives `viewDidDisappear` and a
+  second `didMove(toParent: nil)` (`settled_child_exchange_add_first`). If B is removed first, A lays out and C receives
+  `viewIsAppearing` and layout, then B's disappearance and second `didMove` complete before C's `viewDidAppear` and second
+  `didMove` (`settled_child_exchange_remove_first`). Removing only settled B's view and adding it back within the same
+  turn sends `viewWillDisappear` during removal, then `viewWillAppear` and `viewIsAppearing` during reinsertion
+  (`viewIsAppearing` after entering the window). A's layout pair and B's `viewDidAppear` follow; B receives neither
+  `viewDidDisappear`, a layout pair nor `didMove`, and none of the appearance callbacks has a moving flag
+  (`settled_child_view_reattach_immediate`). Moving M directly from settled K to settled L in the same window sends
+  `willMove(nil)`, `didMove(nil)`, `willMove(L)`, and explicit `didMove(L)` with no appearance callbacks. L lays out before K
+  and the final containment and attachment are with L. The initial appearance log in `settled_child_move_between_containers`
+  records `viewWillAppear` and `viewDidAppear` in A, K, M, L order. Its appearing and layout phases run in A, L, K, M order.
+
 ### Presentation styles and stored values
 
 - P1. In declaration order, `automatic` -2, `none` -1, `fullScreen` 0, `pageSheet` 1, `formSheet` 2, `currentContext` 3, `custom` 4,
@@ -621,8 +635,8 @@ The window has an explicit frame and is shown with the container as its root; th
   (`settled_child_move_between_containers`). This distinguishes appearance callbacks caused by a containment and superview
   change within one window from callbacks caused by entering or leaving that window. For all four probes record the initial
   appearance log, the subsequent containment, appearance, safe-area and layout callbacks with moving flags and markers around
-  each view operation, and membership and attachment after the exchange, reattachment or move has settled. The answers await
-  oracle observation.
+  each view operation, and membership and attachment after the exchange, reattachment or move has settled. Answered in A23
+  under "Recorded answers".
 
 ### Presentation styles
 
@@ -771,6 +785,12 @@ Answered, and kept as the description of the existing probes. Further questions 
   in its subtree; those controllers forward to their own children. Removal of an ancestor leaves the moving-out flag false.
   When a wrapper is reinserted after its child's settled appearance and disappearance, the target sends `viewIsAppearing`
   after entering the window and before returning from insertion.
+- A23: the target completes independent arrival and departure work in the order in which each was queued. A settled child
+  reinserted into the same container before disappearance completion cancels that deferred disappearance and receives its
+  appearing phase as soon as it reenters the window. Moving-out flags on direct removal reflect a pending containment removal
+  or interrupted moving-in appearance. A same-window transfer between containers leaves appearance intact and schedules
+  the destination's layout before the former container's. During initial appearance, the target forwards sibling layout
+  in reverse containment order, while the will- and did-appearance callbacks use containment order.
 - P24: the target revalidates the presentation slot, containment, window and original root after loading a full-screen or
   over-full-screen destination, preserving a competing presentation or replacement root. Detaching the original root's view after
   `present` returns does not cancel the queued presentation while its original container remains in the window. For `fullScreen`
@@ -823,6 +843,9 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - A18 does not measure insertion during an animated modal appearance or manual appearance. Use the same markers and
   callback records as A18 with those inputs.
+- A23 measures sibling layout order when the containment and view insertion orders agree. A root with two children added in
+  K, L order and their views attached in L, K order would distinguish reverse containment from reverse view order. Record all
+  three controllers' appearance and layout callbacks during the initial appearance.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
 - A16 measures root replacement after presentation has settled; A17 measures replacement from the presented controller's appearance

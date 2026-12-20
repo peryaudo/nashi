@@ -156,10 +156,10 @@ All nine retained compile probes of `UIEdgeInsets` pass against the C structure 
 
 ## Target diagnostics
 
-The latest `make conform FILTER=UIKit/UIViewController` reports 298/387 passing after matching the three
+The latest `make conform FILTER=UIKit/UIViewController` reports 302/391 passing after matching the three
 visible-container observations with forwarding disabled (A10), all five late child attachment observations (A18), all three
 interrupted child appearances (A19), all six view-only interruptions (A20), all four nested and wrapped child appearances
-(A21–A22), and all ten interrupted-presentation observations (P24). The 89 failures
+(A21–A22), all four settled child exchange and move observations (A23), and all ten interrupted-presentation observations (P24). The 89 failures
 are the 87 missing-type and protocol compile probes listed above, `present_then_dismiss_animated`, and
 `sheet_structure`. No other probe fails.
 
@@ -171,7 +171,8 @@ are the 87 missing-type and protocol compile probes listed above, `present_then_
 - All containment, appearance, rapid-root replacement, manual-subtree and reentrant presentation and dismissal
   probes pass except the immediate pair of animated calls named above. The three A10 visible-container probes with forwarding disabled pass. All five A18 probes of child attachment
   during initial appearance pass, as do all three A19 probes of interrupted child appearances, all six A20 view-only interruption
-  probes, all four A21–A22 probes of nested and wrapped child appearances, and all ten P24 probes of competing presentations,
+  probes, all four A21–A22 probes of nested and wrapped child appearances, all four A23 settled child exchange and move probes,
+  and all ten P24 probes of competing presentations,
   root replacement during loading and detachment after a presentation is queued.
 - All four `UIKitAppLaunchTests` pass, including the regression test of reentrant root replacement, child attachment and presentation
   loading. All five `UIKitPublicSymbolTests` pass.
