@@ -99,15 +99,15 @@ func probe_SwiftUI_Layout_hstack_spacing_after_spacer(_ r: Recorder) {
         }.measured("rectanglePair").frame(width: 160, height: 62)
         HStack {
             Spacer().measured("nestedA")
-            HStack { Color.blue.frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
+            HStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
         }.measured("nestedPair").frame(width: 160, height: 62)
         HStack {
             Spacer().measured("paddedA")
-            Color.green.measured("paddedBInner").padding(3).measured("paddedB")
+            Color(UIColor.green).measured("paddedBInner").padding(3).measured("paddedB")
         }.measured("paddedPair").frame(width: 160, height: 62)
         HStack {
             Spacer().measured("framedA")
-            Color.blue.frame(width: 13, height: 13).measured("framedB")
+            Color(UIColor.blue).frame(width: 13, height: 13).measured("framedB")
         }.measured("framedPair").frame(width: 160, height: 62)
         HStack {
             Spacer().measured("hiddenA")

@@ -88,5 +88,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Layout_autumn_acorn_basket(_ r: Recorder) {
-    observe(r, Color.blue.frame(width: 43, height: 31).measured("b").background(Color.red.frame(width: 21, height: 17).measured("a"), alignment: .bottomLeading).measured("combined"))
+    observe(r, Color(UIColor.blue).frame(width: 43, height: 31).measured("b").background(Color.red.frame(width: 21, height: 17).measured("a"), alignment: .bottomLeading).measured("combined"))
 }

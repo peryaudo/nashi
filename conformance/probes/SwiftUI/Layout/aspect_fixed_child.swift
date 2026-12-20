@@ -89,6 +89,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Layout_aspect_fixed_child(_ r: Recorder) {
     for (index, value) in [ContentMode.fit, .fill].enumerated() {
-        observe(r, Color.blue.frame(width: 43, height: 31).measured("b").aspectRatio(2, contentMode: value).measured("ratio").frame(width: 90, height: 70), label: "case" + String(index))
+        observe(r, Color(UIColor.blue).frame(width: 43, height: 31).measured("b").aspectRatio(2, contentMode: value).measured("ratio").frame(width: 90, height: 70), label: "case" + String(index))
     }
 }

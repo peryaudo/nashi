@@ -90,6 +90,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_orchard_path_markers(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 32, height: 17).measured("a")
-        Color.blue.frame(width: 59, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 59, height: 31).measured("b")
     }.measured("stack"))
 }

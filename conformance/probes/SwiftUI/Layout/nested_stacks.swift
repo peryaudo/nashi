@@ -92,11 +92,11 @@ func probe_SwiftUI_Layout_nested_stacks(_ r: Recorder) {
         HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Spacer().measured("spacer1")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("row1")
         HStack {
         Spacer(minLength: 4).measured("spacer2")
-        Color.green.frame(width: 55, height: 22).measured("c")
+        Color(UIColor.green).frame(width: 55, height: 22).measured("c")
     }.measured("row2")
     }.measured("stack").frame(width: 180, height: 140))
 }

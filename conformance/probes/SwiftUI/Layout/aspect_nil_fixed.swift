@@ -88,5 +88,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Layout_aspect_nil_fixed(_ r: Recorder) {
-    observe(r, Color.blue.frame(width: 43, height: 31).measured("b").aspectRatio(nil, contentMode: .fit).measured("ratio").frame(width: 130, height: 70))
+    observe(r, Color(UIColor.blue).frame(width: 43, height: 31).measured("b").aspectRatio(nil, contentMode: .fit).measured("ratio").frame(width: 130, height: 70))
 }

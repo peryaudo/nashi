@@ -99,7 +99,7 @@ func probe_SwiftUI_Layout_background_preference_order(_ r: Recorder) {
     let view = Color.red.frame(width: 65, height: 39).measured("front")
         .preference(key: Ordered.self, value: ["front"])
         .background {
-            Color.blue.measured("back").preference(key: Ordered.self, value: ["back"])
+            Color(UIColor.blue).measured("back").preference(key: Ordered.self, value: ["back"])
         }.measured("combined").onPreferenceChange(Ordered.self) { values = $0 }
     observe(r, view)
     r.record("order", values)

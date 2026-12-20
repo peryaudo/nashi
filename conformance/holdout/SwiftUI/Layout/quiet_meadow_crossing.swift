@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_quiet_meadow_crossing(_ r: Recorder) {
     observe(r, HStack {
         Color.red.measured("a")
-        Color.blue.measured("b")
+        Color(UIColor.blue).measured("b")
         Rectangle().measured("c")
     }.measured("stack").frame(width: 211, height: 71))
 }

@@ -90,6 +90,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_frame_maximum_siblings(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a").frame(maxWidth: .infinity, alignment: .leading).measured("left")
-        Color.blue.frame(width: 43, height: 31).measured("b").frame(maxWidth: .infinity, alignment: .trailing).measured("right")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b").frame(maxWidth: .infinity, alignment: .trailing).measured("right")
     }.measured("stack").frame(width: 180, height: 70))
 }

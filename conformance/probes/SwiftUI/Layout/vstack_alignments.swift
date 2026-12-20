@@ -91,7 +91,7 @@ func probe_SwiftUI_Layout_vstack_alignments(_ r: Recorder) {
     for (index, value) in [HorizontalAlignment.leading, .center, .trailing].enumerated() {
         observe(r, VStack(alignment: value) {
         Color.red.frame(width: 21, height: 17).measured("a")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack"), label: "case" + String(index))
     }
 }

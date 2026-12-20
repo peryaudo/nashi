@@ -89,8 +89,8 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Layout_grouped_children(_ r: Recorder) {
     observe(r, HStack {
-        Group { Color.red.frame(width: 21, height: 17).measured("a"); Color.blue.frame(width: 43, height: 31).measured("b") }
-        ForEach(0..<2) { index in Color.green.frame(width: 12, height: 19).measured("iter" + String(index)) }
+        Group { Color.red.frame(width: 21, height: 17).measured("a"); Color(UIColor.blue).frame(width: 43, height: 31).measured("b") }
+        ForEach(0..<2) { index in Color(UIColor.green).frame(width: 12, height: 19).measured("iter" + String(index)) }
         if true { Rectangle().frame(width: 15, height: 25).measured("conditional") }
     }.measured("stack"))
 }

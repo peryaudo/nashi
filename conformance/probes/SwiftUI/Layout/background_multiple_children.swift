@@ -89,6 +89,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Layout_background_multiple_children(_ r: Recorder) {
     for (index, value) in [Alignment.center, .leading].enumerated() {
-        observe(r, Color.blue.frame(width: 43, height: 31).measured("b").background(alignment: value) { Color.red.frame(width: 21, height: 17).measured("a"); Rectangle().frame(width: 18, height: 38).measured("c") }.measured("combined"), label: "case" + String(index))
+        observe(r, Color(UIColor.blue).frame(width: 43, height: 31).measured("b").background(alignment: value) { Color.red.frame(width: 21, height: 17).measured("a"); Rectangle().frame(width: 18, height: 38).measured("c") }.measured("combined"), label: "case" + String(index))
     }
 }

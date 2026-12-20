@@ -90,39 +90,39 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_hstack_spacing_after_padded(_ r: Recorder) {
     observe(r, VStack(spacing: 0) {
         HStack {
-            Color.green.measured("colorAInner").padding(3).measured("colorA")
+            Color(UIColor.green).measured("colorAInner").padding(3).measured("colorA")
             Color.red.measured("colorB")
         }.measured("colorPair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("rectangleAInner").padding(3).measured("rectangleA")
+            Color(UIColor.green).measured("rectangleAInner").padding(3).measured("rectangleA")
             Rectangle().measured("rectangleB")
         }.measured("rectanglePair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("nestedAInner").padding(3).measured("nestedA")
-            HStack { Color.blue.frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
+            Color(UIColor.green).measured("nestedAInner").padding(3).measured("nestedA")
+            HStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
         }.measured("nestedPair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("paddedAInner").padding(3).measured("paddedA")
-            Color.green.measured("paddedBInner").padding(3).measured("paddedB")
+            Color(UIColor.green).measured("paddedAInner").padding(3).measured("paddedA")
+            Color(UIColor.green).measured("paddedBInner").padding(3).measured("paddedB")
         }.measured("paddedPair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("framedAInner").padding(3).measured("framedA")
-            Color.blue.frame(width: 13, height: 13).measured("framedB")
+            Color(UIColor.green).measured("framedAInner").padding(3).measured("framedA")
+            Color(UIColor.blue).frame(width: 13, height: 13).measured("framedB")
         }.measured("framedPair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("hiddenAInner").padding(3).measured("hiddenA")
+            Color(UIColor.green).measured("hiddenAInner").padding(3).measured("hiddenA")
             Color.red.hidden().measured("hiddenB")
         }.measured("hiddenPair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("readerAInner").padding(3).measured("readerA")
+            Color(UIColor.green).measured("readerAInner").padding(3).measured("readerA")
             Marker(name: "readerB")
         }.measured("readerPair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("layeredAInner").padding(3).measured("layeredA")
+            Color(UIColor.green).measured("layeredAInner").padding(3).measured("layeredA")
             ZStack { Color.red.measured("layeredBInner") }.measured("layeredB")
         }.measured("layeredPair").frame(width: 160, height: 62)
         HStack {
-            Color.green.measured("spacerAInner").padding(3).measured("spacerA")
+            Color(UIColor.green).measured("spacerAInner").padding(3).measured("spacerA")
             Spacer().measured("spacerB")
         }.measured("spacerPair").frame(width: 160, height: 62)
     }.measured("matrix"))

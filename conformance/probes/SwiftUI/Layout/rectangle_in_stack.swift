@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_rectangle_in_stack(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Rectangle().measured("rect")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack"))
 }

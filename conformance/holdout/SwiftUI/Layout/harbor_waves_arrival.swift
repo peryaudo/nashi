@@ -88,5 +88,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Layout_harbor_waves_arrival(_ r: Recorder) {
-    observe(r, Color.blue.frame(width: 43, height: 31).measured("b").frame(width: 16, height: 19, alignment: .bottomTrailing).measured("frame"))
+    observe(r, Color(UIColor.blue).frame(width: 43, height: 31).measured("b").frame(width: 16, height: 19, alignment: .bottomTrailing).measured("frame"))
 }

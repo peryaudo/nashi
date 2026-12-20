@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_padding_sibling_spacing(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
-        Color.blue.frame(width: 43, height: 31).measured("b").padding(.leading, 12).measured("padded")
-        Color.green.frame(width: 26, height: 19).measured("c")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b").padding(.leading, 12).measured("padded")
+        Color(UIColor.green).frame(width: 26, height: 19).measured("c")
     }.measured("stack"))
 }

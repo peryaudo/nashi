@@ -99,15 +99,15 @@ func probe_SwiftUI_Layout_vstack_spacing_after_rectangle(_ r: Recorder) {
         }.measured("rectanglePair").frame(width: 36, height: 180)
         VStack {
             Rectangle().measured("nestedA")
-            VStack { Color.blue.frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
         }.measured("nestedPair").frame(width: 36, height: 180)
         VStack {
             Rectangle().measured("paddedA")
-            Color.green.measured("paddedBInner").padding(3).measured("paddedB")
+            Color(UIColor.green).measured("paddedBInner").padding(3).measured("paddedB")
         }.measured("paddedPair").frame(width: 36, height: 180)
         VStack {
             Rectangle().measured("framedA")
-            Color.blue.frame(width: 13, height: 13).measured("framedB")
+            Color(UIColor.blue).frame(width: 13, height: 13).measured("framedB")
         }.measured("framedPair").frame(width: 36, height: 180)
         VStack {
             Rectangle().measured("hiddenA")

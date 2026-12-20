@@ -92,7 +92,7 @@ func probe_SwiftUI_Layout_spacer_squeezed(_ r: Recorder) {
         observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Spacer(minLength: value).measured("spacer")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack").frame(width: 80, height: 45).measured("parent"), label: "case" + String(index))
     }
 }

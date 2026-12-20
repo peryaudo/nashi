@@ -95,7 +95,7 @@ private struct Root: View {
         return VStack {
             Counted(journal: journal, name: "first", content: Color.red.frame(width: 35, height: 25)).measured("a")
             if step == 1 {
-                Counted(journal: journal, name: "inserted", content: Color.green.frame(width: 17, height: 42)).measured("inserted")
+                Counted(journal: journal, name: "inserted", content: Color(UIColor.green).frame(width: 17, height: 42)).measured("inserted")
             }
             Counted(journal: journal, name: "last", content: Rectangle().frame(width: 50, height: 51)).measured("b")
         }.measured("stack")

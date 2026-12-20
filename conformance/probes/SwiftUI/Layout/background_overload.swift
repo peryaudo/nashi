@@ -9,6 +9,6 @@ func probe_SwiftUI_Layout_background_overload(_ r: Recorder) {
     func sameType<A, B>(_ first: A, _ second: B) -> Bool {
         ObjectIdentifier(type(of: first)) == ObjectIdentifier(type(of: second))
     }
-    r.record("sameAsStyle", sameType(Color.blue.background(Color.red), Color.blue.background(Color.red, ignoresSafeAreaEdges: .all)))
-    r.record("sameAsView", sameType(Color.blue.background(Color.red), Color.blue.background(Color.red, alignment: .center)))
+    r.record("sameAsStyle", sameType(Color(UIColor.blue).background(Color.red), Color(UIColor.blue).background(Color.red, ignoresSafeAreaEdges: .all)))
+    r.record("sameAsView", sameType(Color(UIColor.blue).background(Color.red), Color(UIColor.blue).background(Color.red, alignment: .center)))
 }

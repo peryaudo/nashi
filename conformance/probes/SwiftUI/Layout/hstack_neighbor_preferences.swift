@@ -91,9 +91,9 @@ func probe_SwiftUI_Layout_hstack_neighbor_preferences(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Rectangle().frame(width: 21, height: 17).measured("rect")
-        Color.green.frame(width: 21, height: 17).padding(3).measured("padded")
+        Color(UIColor.green).frame(width: 21, height: 17).padding(3).measured("padded")
         Color.red.frame(width: 21, height: 17).hidden().measured("hidden")
-        ZStack { Color.blue.frame(width: 43, height: 31).measured("b") }.measured("layered")
+        ZStack { Color(UIColor.blue).frame(width: 43, height: 31).measured("b") }.measured("layered")
         Marker(name: "reader").frame(width: 21, height: 17).measured("framedReader")
     }.measured("stack"))
 }

@@ -90,6 +90,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_padding_composition(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a").padding(3).measured("first").padding(7).measured("twice")
-        Color.blue.frame(width: 43, height: 31).measured("b").padding(10).measured("once")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b").padding(10).measured("once")
     }.measured("stack"))
 }

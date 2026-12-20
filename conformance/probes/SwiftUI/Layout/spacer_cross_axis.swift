@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_spacer_cross_axis(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Spacer().measured("spacer")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack").frame(width: 90, height: 170))
 }

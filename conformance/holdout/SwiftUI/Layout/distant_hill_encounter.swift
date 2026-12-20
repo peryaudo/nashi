@@ -90,6 +90,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_distant_hill_encounter(_ r: Recorder) {
     observe(r, VStack(alignment: .trailing) {
         Color.red.frame(width: 21, height: 29).measured("a")
-        Color.blue.frame(width: 43, height: 35).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 35).measured("b")
     }.measured("stack"))
 }

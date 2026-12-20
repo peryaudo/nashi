@@ -90,6 +90,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_misty_valley_farm(_ r: Recorder) {
     observe(r, ZStack(alignment: .bottomTrailing) {
         Color.red.frame(width: 21, height: 17).measured("a")
-        Color.blue.frame(width: 43, height: 12).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 12).measured("b")
     }.measured("stack"))
 }

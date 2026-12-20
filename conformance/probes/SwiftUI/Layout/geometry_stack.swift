@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_geometry_stack(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         GeometryReader { _ in Rectangle().measured("child") }.measured("reader")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack"), fit: CGSize(width: 100, height: CGFloat.infinity))
 }

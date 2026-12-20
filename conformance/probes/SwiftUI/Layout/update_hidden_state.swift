@@ -92,7 +92,7 @@ private struct Stateful: View {
     @State private var number = 0
     var body: some View {
         journal.counts["hiddenBody", default: 0] += 1
-        return Color.blue.frame(width: CGFloat(21 + number), height: CGFloat(30 + input))
+        return Color(UIColor.blue).frame(width: CGFloat(21 + number), height: CGFloat(30 + input))
             .measured("inside").onPreferenceChange(Frames.self) { _ in
                 if number == 0 { number = 9 }
             }

@@ -91,8 +91,8 @@ func probe_SwiftUI_Layout_hstack_empty_children(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         EmptyView()
-        if false { Color.green }
-        ForEach(0..<0) { _ in Color.green }
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        if false { Color(UIColor.green) }
+        ForEach(0..<0) { _ in Color(UIColor.green) }
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack"))
 }

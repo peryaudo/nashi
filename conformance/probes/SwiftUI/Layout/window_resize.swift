@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_window_resize(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Rectangle().measured("flex")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack"), resize: CGSize(width: 320, height: 620))
 }

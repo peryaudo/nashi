@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_frame_overflow_alignments(_ r: Recorder) {
     for (index, value) in [Alignment.topLeading, .top, .topTrailing, .leading, .center, .trailing, .bottomLeading, .bottom, .bottomTrailing].enumerated() {
         observe(r, HStack {
-        Color.blue.frame(width: 43, height: 31).measured("b").frame(width: 14, height: 11, alignment: value).measured("frame")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b").frame(width: 14, height: 11, alignment: value).measured("frame")
         Color.red.frame(width: 21, height: 17).measured("a")
     }.measured("stack"), label: "case" + String(index))
     }

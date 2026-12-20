@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_spacer_default_sides(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Spacer().measured("spacer")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack").frame(width: 120, height: 55))
 }

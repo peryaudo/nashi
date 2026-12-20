@@ -88,5 +88,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Layout_prairie_breeze_whistle(_ r: Recorder) {
-    observe(r, GeometryReader { _ in Color.blue.frame(width: 43, height: 31).measured("b") }.measured("reader"))
+    observe(r, GeometryReader { _ in Color(UIColor.blue).frame(width: 43, height: 31).measured("b") }.measured("reader"))
 }

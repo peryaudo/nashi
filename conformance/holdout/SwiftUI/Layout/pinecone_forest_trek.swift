@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_pinecone_forest_trek(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         EmptyView()
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack"))
 }

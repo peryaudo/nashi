@@ -90,39 +90,39 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_vstack_spacing_after_nested(_ r: Recorder) {
     observe(r, HStack(spacing: 0) {
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("colorAInner"); Spacer(minLength: 0).measured("colorASpacer") }.measured("colorA")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("colorAInner"); Spacer(minLength: 0).measured("colorASpacer") }.measured("colorA")
             Color.red.measured("colorB")
         }.measured("colorPair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("rectangleAInner"); Spacer(minLength: 0).measured("rectangleASpacer") }.measured("rectangleA")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("rectangleAInner"); Spacer(minLength: 0).measured("rectangleASpacer") }.measured("rectangleA")
             Rectangle().measured("rectangleB")
         }.measured("rectanglePair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("nestedAInner"); Spacer(minLength: 0).measured("nestedASpacer") }.measured("nestedA")
-            VStack { Color.blue.frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("nestedAInner"); Spacer(minLength: 0).measured("nestedASpacer") }.measured("nestedA")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("nestedBInner"); Spacer(minLength: 0).measured("nestedBSpacer") }.measured("nestedB")
         }.measured("nestedPair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("paddedAInner"); Spacer(minLength: 0).measured("paddedASpacer") }.measured("paddedA")
-            Color.green.measured("paddedBInner").padding(3).measured("paddedB")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("paddedAInner"); Spacer(minLength: 0).measured("paddedASpacer") }.measured("paddedA")
+            Color(UIColor.green).measured("paddedBInner").padding(3).measured("paddedB")
         }.measured("paddedPair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("framedAInner"); Spacer(minLength: 0).measured("framedASpacer") }.measured("framedA")
-            Color.blue.frame(width: 13, height: 13).measured("framedB")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("framedAInner"); Spacer(minLength: 0).measured("framedASpacer") }.measured("framedA")
+            Color(UIColor.blue).frame(width: 13, height: 13).measured("framedB")
         }.measured("framedPair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("hiddenAInner"); Spacer(minLength: 0).measured("hiddenASpacer") }.measured("hiddenA")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("hiddenAInner"); Spacer(minLength: 0).measured("hiddenASpacer") }.measured("hiddenA")
             Color.red.hidden().measured("hiddenB")
         }.measured("hiddenPair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("readerAInner"); Spacer(minLength: 0).measured("readerASpacer") }.measured("readerA")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("readerAInner"); Spacer(minLength: 0).measured("readerASpacer") }.measured("readerA")
             Marker(name: "readerB")
         }.measured("readerPair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("layeredAInner"); Spacer(minLength: 0).measured("layeredASpacer") }.measured("layeredA")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("layeredAInner"); Spacer(minLength: 0).measured("layeredASpacer") }.measured("layeredA")
             ZStack { Color.red.measured("layeredBInner") }.measured("layeredB")
         }.measured("layeredPair").frame(width: 36, height: 180)
         VStack {
-            VStack { Color.blue.frame(width: 8, height: 11).measured("spacerAInner"); Spacer(minLength: 0).measured("spacerASpacer") }.measured("spacerA")
+            VStack { Color(UIColor.blue).frame(width: 8, height: 11).measured("spacerAInner"); Spacer(minLength: 0).measured("spacerASpacer") }.measured("spacerA")
             Spacer().measured("spacerB")
         }.measured("spacerPair").frame(width: 36, height: 180)
     }.measured("matrix"))

@@ -267,7 +267,7 @@ Padding probes vary edges, lengths, insets, composition and proposal size. Fixed
 
 The holdout samples the public mounted behaviors with other inputs, including default and explicit stack spacing, alignment, empty children, flexible shares, spacers, padding, fixed and maximum frames, backgrounds, hidden children, aspect ratios, safe area, geometry placement and state-driven changes. Sources are under the area's protected holdout directory.
 
-The oracle has not run. All the unspecified answers remain open until a golden answers them. The flexible frame with every argument nil is described as invalid in D18; it is outside ordinary use and has no runtime probe. The gaps file records the other points left out by the goal.
+The initial oracle run is summarized below. The repaired Color and aspect-ratio probes and the two follow-up spacer probes await fresh oracle observations. The flexible frame with every argument nil is described as invalid in D18; it is outside ordinary use and has no runtime probe. The gaps file records the other points left out by the goal.
 
 ## Recorded by this area
 
@@ -293,7 +293,8 @@ Names below are public probes in SwiftUI/Layout.
 - T1–T5: safe_area_edges, safe_area_fixed_edges, safe_area_stack_edge, safe_area_padding, safe_area_frame_inside, safe_area_frame_outside, safe_area_regions record extension only at contacted safe edges and fixed views remaining centered at their original size. D25 does not describe the recorded fixed-size behavior.
 - U: update_spacing, update_alignment and update_padding record an initial refresh of the body of a child containing a frame on its first changed input revision. update_frame and update_aspect_ratio record no initial refresh for a plain Rectangle child.
 
-## Not probed
+## Follow-up probes awaiting oracle observation
 
-- The size of a ZStack containing only a Spacer, compared with one that has a fixed sibling, would settle the isolated spacer sizing rule.
-- A stack including a flexible bounded frame and several unequal spacer minima would distinguish allocation of remaining space after the bounded frame from equal shares among all children.
+- `spacer_layered_alone` records the global frames of a ZStack containing only a Spacer and its child, plus the fitted sizes for a 160 by 90 proposal and an unbounded proposal. These observations complement `spacer_layered`, which has a fixed sibling.
+- `spacer_bounded_flexible_shares` measures three spacers with minima 8, 45 and 17 alongside a flexible rectangle bounded to widths 25 through 70. The 150 and 260 point stack proposals distinguish allocation of the remaining space from equal shares among all children.
+- Color setup uses the documented `Color.init(_:)` from `UIColor` in place of the missing Color constants, and the three aspect ratios in each affected probe have an explicit `[CGFloat]` type. The layout questions and recorded quantities are unchanged.

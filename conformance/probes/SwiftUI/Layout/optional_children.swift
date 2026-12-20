@@ -88,17 +88,17 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Layout_optional_children(_ r: Recorder) {
-    let optional: Color? = .green
+    let optional: Color? = Color(UIColor.green)
     observe(r, VStack {
         HStack {
             Color.red.frame(width: 20, height: 27).measured("a")
             optional?.frame(width: 24, height: 21).measured("b")
-            Color.blue.frame(width: 37, height: 19).measured("c")
+            Color(UIColor.blue).frame(width: 37, height: 19).measured("c")
         }.measured("optionalStack")
         HStack {
             Color.red.frame(width: 20, height: 27).measured("directA")
-            Color.green.frame(width: 24, height: 21).measured("directB")
-            Color.blue.frame(width: 37, height: 19).measured("directC")
+            Color(UIColor.green).frame(width: 24, height: 21).measured("directB")
+            Color(UIColor.blue).frame(width: 37, height: 19).measured("directC")
         }.measured("directStack")
     }.measured("outer"))
 }

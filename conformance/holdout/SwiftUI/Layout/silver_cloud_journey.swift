@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_silver_cloud_journey(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
-        Color.blue.frame(width: 43, height: 31).measured("b").hidden().measured("hidden")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b").hidden().measured("hidden")
         Rectangle().frame(width: 17, height: 23).measured("c")
     }.measured("stack"))
 }

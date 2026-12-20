@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_vstack_overflow(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 31, height: 27).measured("a")
         Rectangle().measured("flex")
-        Color.blue.frame(width: 21, height: 39).measured("b")
+        Color(UIColor.blue).frame(width: 21, height: 39).measured("b")
     }.measured("stack").frame(width: 60, height: 42).measured("parent"))
 }

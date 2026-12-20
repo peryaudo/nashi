@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_hstack_overflow(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
-        Color.green.measured("flex")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.green).measured("flex")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack").frame(width: 40, height: 50).measured("parent"))
 }

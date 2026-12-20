@@ -88,7 +88,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Layout_aspect_fit_wide(_ r: Recorder) {
-    for (index, value) in [CGFloat(2), 0.5, 4.0 / 3].enumerated() {
+    for (index, value) in ([2, 0.5, 4.0 / 3] as [CGFloat]).enumerated() {
         observe(r, Rectangle().measured("child").aspectRatio(value, contentMode: .fit).measured("ratio").frame(width: 150, height: 60).measured("offer"), label: "case" + String(index))
     }
 }

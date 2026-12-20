@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_vstack_default_spacing(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 21, height: 17).measured("a")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
         Rectangle().frame(width: 27, height: 24).measured("c")
     }.measured("stack"))
 }

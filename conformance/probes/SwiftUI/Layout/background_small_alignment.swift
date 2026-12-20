@@ -89,6 +89,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 @MainActor
 func probe_SwiftUI_Layout_background_small_alignment(_ r: Recorder) {
     for (index, value) in [Alignment.topLeading, .top, .topTrailing, .leading, .center, .trailing, .bottomLeading, .bottom, .bottomTrailing].enumerated() {
-        observe(r, Color.blue.frame(width: 43, height: 31).measured("b").background(Color.red.frame(width: 21, height: 17).measured("a"), alignment: value).measured("combined"), label: "case" + String(index))
+        observe(r, Color(UIColor.blue).frame(width: 43, height: 31).measured("b").background(Color.red.frame(width: 21, height: 17).measured("a"), alignment: value).measured("combined"), label: "case" + String(index))
     }
 }

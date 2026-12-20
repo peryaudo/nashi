@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_hstack_mixed_shares(_ r: Recorder) {
     observe(r, HStack {
         Color.red.measured("a")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
         Rectangle().measured("c")
     }.measured("stack"))
 }

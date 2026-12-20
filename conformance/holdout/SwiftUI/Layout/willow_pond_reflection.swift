@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_willow_pond_reflection(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 21, height: 17).measured("a")
         Spacer(minLength: 16).measured("spacer")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("stack").frame(width: 73, height: 193))
 }

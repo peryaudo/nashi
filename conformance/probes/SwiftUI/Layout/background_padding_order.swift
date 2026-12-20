@@ -91,7 +91,7 @@ func probe_SwiftUI_Layout_background_padding_order(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
             .background { Marker(name: "before") }.padding(9).measured("paddedA")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
             .padding(9).measured("paddedB").background { Marker(name: "after") }
     }.measured("stack"))
 }

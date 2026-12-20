@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_vstack_fractional_children(_ r: Recorder) {
     observe(r, VStack(spacing: 1.0 / 7) {
         Color.red.frame(width: 23.0 / 7, height: 23.0 / 7).measured("a")
-        Color.blue.frame(width: 29.0 / 7, height: 29.0 / 7).measured("b")
-        Color.green.frame(width: 31.0 / 7, height: 31.0 / 7).measured("c")
+        Color(UIColor.blue).frame(width: 29.0 / 7, height: 29.0 / 7).measured("b")
+        Color(UIColor.green).frame(width: 31.0 / 7, height: 31.0 / 7).measured("c")
     }.measured("stack"))
 }

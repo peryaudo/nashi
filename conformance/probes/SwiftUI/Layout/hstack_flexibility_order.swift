@@ -90,7 +90,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_hstack_flexibility_order(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(minWidth: 10, maxWidth: 70).measured("a")
-        Color.blue.frame(minWidth: 35, maxWidth: 60).measured("b")
-        Color.green.frame(minWidth: 20, maxWidth: 90).measured("c")
+        Color(UIColor.blue).frame(minWidth: 35, maxWidth: 60).measured("b")
+        Color(UIColor.green).frame(minWidth: 20, maxWidth: 90).measured("c")
     }.measured("stack").frame(width: 170, height: 50))
 }

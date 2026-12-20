@@ -88,5 +88,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 
 @MainActor
 func probe_SwiftUI_Layout_background_style_safe_area(_ r: Recorder) {
-    observe(r, Rectangle().measured("front").background(Color.blue, ignoresSafeAreaEdges: .all).measured("combined"))
+    observe(r, Rectangle().measured("front").background(Color(UIColor.blue), ignoresSafeAreaEdges: .all).measured("combined"))
 }

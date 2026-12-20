@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_vstack_flexible_shares(_ r: Recorder) {
     observe(r, VStack {
         Color.red.measured("a")
         Rectangle().measured("b")
-        Color.blue.measured("c")
+        Color(UIColor.blue).measured("c")
     }.measured("stack"))
 }

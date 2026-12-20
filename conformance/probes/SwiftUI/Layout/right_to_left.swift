@@ -91,9 +91,9 @@ func probe_SwiftUI_Layout_right_to_left(_ r: Recorder) {
     observe(r, VStack(alignment: .leading) {
         HStack {
         Color.red.frame(width: 21, height: 17).measured("a")
-        Color.blue.frame(width: 43, height: 31).measured("b")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b")
     }.measured("row")
-        Color.green.frame(width: 20, height: 13).measured("inner").padding(.leading, 11).measured("padded")
-        ZStack(alignment: .leading) { Color.red.frame(width: 21, height: 17).measured("zinner"); Color.blue.frame(width: 43, height: 31).measured("zouter") }.measured("z")
+        Color(UIColor.green).frame(width: 20, height: 13).measured("inner").padding(.leading, 11).measured("padded")
+        ZStack(alignment: .leading) { Color.red.frame(width: 21, height: 17).measured("zinner"); Color(UIColor.blue).frame(width: 43, height: 31).measured("zouter") }.measured("z")
     }.measured("stack").environment(\.layoutDirection, .rightToLeft))
 }

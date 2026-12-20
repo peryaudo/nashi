@@ -90,6 +90,6 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 func probe_SwiftUI_Layout_frame_padding_order(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 21, height: 17).measured("a").frame(width: 60, height: 50).measured("frameA").padding(8).measured("padA")
-        Color.blue.frame(width: 43, height: 31).measured("b").padding(8).measured("padB").frame(width: 60, height: 50).measured("frameB")
+        Color(UIColor.blue).frame(width: 43, height: 31).measured("b").padding(8).measured("padB").frame(width: 60, height: 50).measured("frameB")
     }.measured("stack"))
 }

@@ -91,6 +91,6 @@ func probe_SwiftUI_Layout_safe_area_stack_edge(_ r: Recorder) {
     observe(r, VStack {
         Color.red.measured("a").ignoresSafeArea(edges: .top).measured("ignored")
         Rectangle().measured("b")
-        Color.blue.measured("c").ignoresSafeArea(edges: .top).measured("notAtEdge")
+        Color(UIColor.blue).measured("c").ignoresSafeArea(edges: .top).measured("notAtEdge")
     }.measured("stack"))
 }
