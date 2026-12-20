@@ -1,0 +1,201 @@
+{
+  "probe": "SwiftData/Store/delete_child_after_reparent",
+  "records": [
+    {
+      "key": "initial.parentCounts",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "initial.containsChild",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "initial.containsKept",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "initial.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "initial.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "initial.listed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "moved.parentCounts",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "moved.containsChild",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "moved.containsKept",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "moved.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "moved.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "moved.changes",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "moved.arrays",
+      "kind": "value",
+      "value": [0, 3, 0]
+    },
+    {
+      "key": "moved.listed",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "movedReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.parentCounts",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "deleted.containsChild",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "deleted.containsKept",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "deleted.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.deleted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.changes",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "deleted.arrays",
+      "kind": "value",
+      "value": [0, 3, 1]
+    },
+    {
+      "key": "deleted.listed",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.parentCounts",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "afterSave.containsChild",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSave.containsKept",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "afterSave.attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSave.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSave.changes",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "afterSave.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "afterSave.listed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "storedParentNames",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [2]
+      ]
+    },
+    {
+      "key": "storedChildren",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": ["second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "725df1655f0225394287b386d046a7ff68f050ca2665ed7583f1fdc887d1095d"
+}

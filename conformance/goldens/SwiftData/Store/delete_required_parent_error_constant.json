@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftData/Store/delete_required_parent_error_constant",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "saveErrorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "matchingConstants",
+      "kind": "value",
+      "value": ["modelValidationFailure"]
+    },
+    {
+      "key": "afterSave",
+      "kind": "value",
+      "value": [true, true, false, true]
+    },
+    {
+      "key": "storedParentCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "storedChildCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "817721cd5bbc7ab4c1c0fbf68566310138b0c0a7c666ac68cc08aaa774025529"
+}

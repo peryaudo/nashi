@@ -1,0 +1,116 @@
+{
+  "probe": "SwiftData/Store/unique_replacement_required_parent",
+  "records": [
+    {
+      "key": "beforeSave.first.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeSave.first.identity",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "beforeSave.first.labels",
+      "kind": "value",
+      "value": ["original"]
+    },
+    {
+      "key": "beforeSave.second.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "beforeSave.second.identity",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "beforeSave.second.labels",
+      "kind": "value",
+      "value": ["incoming"]
+    },
+    {
+      "key": "beforeSave.childParents",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "beforeSave.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "afterSave.first.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterSave.first.identity",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "afterSave.first.labels",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterSave.second.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterSave.second.identity",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "afterSave.second.labels",
+      "kind": "value",
+      "value": ["incoming"]
+    },
+    {
+      "key": "afterSave.childParents",
+      "kind": "value",
+      "value": ["second", "second"]
+    },
+    {
+      "key": "afterSave.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "storedParentNames",
+      "kind": "value",
+      "value": ["first", "second"]
+    },
+    {
+      "key": "storedParentMembers",
+      "kind": "value",
+      "value": [
+        [],
+        ["incoming"]
+      ]
+    },
+    {
+      "key": "storedLabels",
+      "kind": "value",
+      "value": ["incoming"]
+    },
+    {
+      "key": "storedParents",
+      "kind": "value",
+      "value": ["second"]
+    },
+    {
+      "key": "storedIdentity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8429bcc4de8a91ca69249661d76abeb4456a3615dfc27fc23461a3e0dc54f0b"
+}

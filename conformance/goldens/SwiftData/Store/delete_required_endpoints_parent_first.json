@@ -1,0 +1,168 @@
+{
+  "probe": "SwiftData/Store/delete_required_endpoints_parent_first",
+  "records": [
+    {
+      "key": "initial.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "initial.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "initial.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "initial.deletedListed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "initial.parentMembers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial.containsChild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstDeletion.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "firstDeletion.deleted",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "firstDeletion.changes",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "firstDeletion.arrays",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "firstDeletion.deletedListed",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "firstDeletion.parentMembers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstDeletion.containsChild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bothDeleted.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bothDeleted.deleted",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bothDeleted.changes",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "bothDeleted.arrays",
+      "kind": "value",
+      "value": [0, 0, 2]
+    },
+    {
+      "key": "bothDeleted.deletedListed",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "bothDeleted.parentMembers",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bothDeleted.containsChild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.attached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSave.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSave.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "afterSave.arrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "afterSave.deletedListed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSave.parentMembers",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterSave.containsChild",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "storedParentCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "storedChildCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "storedMembershipCounts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7673b12d7e4df1b662039b6740a9ebdbe8d6d26e64db0088dd765191bba8ee58"
+}
