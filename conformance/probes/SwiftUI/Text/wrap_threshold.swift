@@ -120,10 +120,10 @@ private func withFace(_ r: Recorder, _ observe: () -> Void) {
 func probe_SwiftUI_Text_wrap_threshold(_ r: Recorder) {
     withFace(r) {
         observe(r, VStack(spacing: 0) {
-            Text(verbatim: "abc def").measured("line0").frame(width: 139.67).measured("0")
-            Text(verbatim: "abc def").measured("line1").frame(width: 140).measured("1")
-            Text(verbatim: "abc def").measured("line2").frame(width: 140.33).measured("2")
-            Text(verbatim: "abc def").measured("line3").frame(width: 70).measured("3")
+            Text(verbatim: "abc def").measured("line0").frame(width: 69.67).measured("0")
+            Text(verbatim: "abc def").measured("line1").frame(width: 70).measured("1")
+            Text(verbatim: "abc def").measured("line2").frame(width: 70.33).measured("2")
+            Text(verbatim: "abc def").measured("line3").frame(width: 60).measured("3")
         }
             .font(.custom("BIZUDGothic-Regular", fixedSize: 20)))
     }

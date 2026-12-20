@@ -88,29 +88,31 @@ private func observe<V: View>(_ r: Recorder, _ root: V, label: String = "initial
 }
 
 @MainActor
-private func withFace(_ r: Recorder, _ observe: () -> Void) {
-    let name = "BIZUDGothic-Regular"
+private func withFaces(_ r: Recorder, _ observe: () -> Void) {
     let manager = FileManager.default
-    var url = Bundle.main.url(forResource: name, withExtension: "ttf")
-    if url == nil {
-        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
-        for _ in 0..<32 {
-            let candidate = directory.appendingPathComponent("conformance/fonts/" + name + ".ttf")
-            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
-            let parent = directory.deletingLastPathComponent()
-            if parent == directory { break }
-            directory = parent
-        }
-    }
-    guard let url else { r.record("testFontAvailable", false); return }
-    let registered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    var registered: [URL] = []
     defer {
         #if canImport(Darwin)
-        if registered { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
+        for url in registered { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
         #endif
     }
-    guard UIFont(name: name, size: 20)?.fontName == name else {
-        r.record("testFontAvailable", false); return
+    for (file, name) in [("LiberationSans-Regular", "LiberationSans"), ("LiberationSans-Bold", "LiberationSans-Bold")] {
+        var url = Bundle.main.url(forResource: file, withExtension: "ttf")
+        if url == nil {
+            var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+            for _ in 0..<32 {
+                let candidate = directory.appendingPathComponent("conformance/fonts/" + file + ".ttf")
+                if manager.fileExists(atPath: candidate.path) { url = candidate; break }
+                let parent = directory.deletingLastPathComponent()
+                if parent == directory { break }
+                directory = parent
+            }
+        }
+        guard let url else { r.record("testFontAvailable", false); return }
+        if CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) { registered.append(url) }
+        guard UIFont(name: name, size: 20)?.fontName == name else {
+            r.record("testFontAvailable", false); return
+        }
     }
     r.record("testFontAvailable", true)
     observe()
@@ -118,12 +120,12 @@ private func withFace(_ r: Recorder, _ observe: () -> Void) {
 
 @MainActor
 func probe_SwiftUI_Text_custom_bold(_ r: Recorder) {
-    withFace(r) {
+    withFaces(r) {
         observe(r, VStack(spacing: 0) {
-            Text(verbatim: "abc def").measured("0")
-            Text(verbatim: "abc def").bold().measured("1")
-            Text(verbatim: "abc def").fontWeight(.bold).measured("2")
-        }
-            .font(.custom("BIZUDGothic-Regular", fixedSize: 20)))
+            Text(verbatim: "Wide sample").measured("regular")
+            Text(verbatim: "Wide sample").bold().measured("emphasized")
+            Text(verbatim: "Wide sample").fontWeight(.bold).measured("weight")
+            Text(verbatim: "Wide sample").font(.custom("LiberationSans-Bold", fixedSize: 20)).measured("boldFace")
+        }.font(.custom("LiberationSans", fixedSize: 20)))
     }
 }
