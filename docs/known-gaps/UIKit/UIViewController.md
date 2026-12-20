@@ -156,8 +156,8 @@ The compile probes waiting for these types are named below (the
   pass. The full area run builds in two attempts and reports 88 compile failures,
   all in the groups of missing types listed above. The 19 recorder crashes are resolved,
   and all twelve probes of nonfinite additional insets pass. The latest judge reports
-  241/331 passing. Both newly recorded probes, `did_move_without_view` and
-  `compile_immutable_value_fields`, pass. The 90 failures consist of the 88 missing-type compile probes,
+  243/333 passing. `did_move_without_view`, `compile_immutable_value_fields`,
+  `dismiss_stack_fullscreen_a` and `dismiss_stack_fullscreen_b` pass. The 90 failures consist of the 88 missing-type compile probes,
   `present_then_dismiss_animated` (incomplete oracle recording), and `sheet_structure` (private adaptive presentation views).
 - All public safe-area and root geometry probes pass, including `window_vertical_overlap`, the eight fixed-bottom sweeps and the four
   window-top sweeps. Both rapid-root probes and both manual-subtree probes also pass.

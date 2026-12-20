@@ -121,7 +121,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if previous != layer.bounds {
                 retainSafeAreaInsets(viewportSizeChanged: previous.size != layer.bounds.size)
                 setNeedsLayout()
+            } else {
+                retainSafeAreaInsets()
             }
+            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var center: CGPoint {
@@ -129,6 +132,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set {
             layer.position = newValue
             retainSafeAreaInsets()
+            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var transform: CGAffineTransform {
@@ -136,6 +140,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set {
             layer.setAffineTransform(newValue)
             retainSafeAreaInsets()
+            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var transform3D: CATransform3D {
@@ -143,6 +148,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set {
             layer.transform = newValue
             retainSafeAreaInsets()
+            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var anchorPoint: CGPoint {
@@ -150,6 +156,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set {
             layer.anchorPoint = newValue
             retainSafeAreaInsets()
+            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var clipsToBounds: Bool {

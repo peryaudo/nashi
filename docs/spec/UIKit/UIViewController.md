@@ -110,6 +110,12 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - P14. `dismiss` on A with the stack A, B, C (`fullScreen` B, `overFullScreen` C): C and B `viewWillDisappear` > A `viewWillAppear`, `viewIsAppearing` > C `viewDidDisappear` > A
   `viewDidAppear` > B `viewDidDisappear` > completion, and all references are cleared (`dismiss_stack_a`). On B only C goes
   (`dismiss_stack_b`).
+  With both presentations `fullScreen`, only C is attached before dismissal. Dismissing on A sends C `viewWillDisappear`, B
+  `viewWillAppear`, B `viewIsAppearing`, B `viewWillDisappear`, A `viewWillAppear`, A `viewIsAppearing`, B `viewDidDisappear`,
+  C `viewDidDisappear`, A `viewDidAppear`, then completion. Only A is attached afterward and all presentation references are nil
+  (`dismiss_stack_fullscreen_a`). Dismissing on B sends C `viewWillDisappear`, B `viewWillAppear`, B `viewIsAppearing`, B
+  `viewDidAppear`, C `viewDidDisappear`, then completion. Only B is attached afterward, and B's presentation of C is cleared
+  (`dismiss_stack_fullscreen_b`).
 - P15. A second controller presented on A is ignored: not loaded, not referenced, no completion (`present_second`). Presenting B again
   while it is presented returns and sends nothing (`present_again_while_presented`).
 - P16. The completion runs, with no callback (`dismiss_unpresented`).
@@ -164,6 +170,8 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   An explicit layout after attaching the child's view gives the parent's layout pair, then the child's `viewIsAppearing` and layout pair.
   No `viewDidAppear` is recorded before the subsequent additional-inset assignments and explicit layout, which gives a layout pair for each controller.
 - I8. The numbers for a rotated view and a shifted bounds origin are in `transformed_safe_area`.
+  Both geometry changes in that probe precede attachment. The target recomputes the safe area after each geometry setter, applying
+  the same coordinate conversion as for a frame assignment (I6).
 
 ### Edge insets values
 
@@ -504,6 +512,9 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
+- I8 for geometry changes after attachment: start with a child controller view crossing the top unsafe strip and a nested subview.
+  Move its center, change its bounds origin and size, rotate its affine and 3D transforms, and change its anchor point in separate
+  cases. Read both views' insets and the view and controller safe-area callbacks immediately after each setter and after layout.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate

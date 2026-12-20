@@ -216,33 +216,44 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     descendants.append(controller)
                     next = controller.presented
                 }
-                for controller in descendants.reversed() {
+                // P14: uncover each full-screen presenter, even if its appearance is
+                // immediately interrupted by the rest of the dismissal.
+                var interrupted: [UIViewController] = []
+                var disappearing: [UIViewController] = []
+                for controller in descendants.reversed() + [target] {
                     controller.dismissing = true
-                    controller.forwardWillDisappear(flag)
+                    if controller.appeared || interrupted.contains(where: { $0 === controller }) {
+                        controller.forwardWillDisappear(flag)
+                        disappearing.append(controller)
+                    }
+                    if controller.modalPresentationStyle == .fullScreen, let presenter = controller.presenter {
+                        presenter.forwardWillAppear(flag)
+                        presenter.previousSuperview?.addSubview(presenter.view)
+                        presenter.forwardIsAppearing(flag)
+                        if presenter !== source { interrupted.append(presenter) }
+                    }
                 }
-                target.forwardWillDisappear(flag)
-                if full {
-                    source.forwardWillAppear(flag)
-                    source.previousSuperview?.addSubview(source.view)
-                    source.forwardIsAppearing(flag)
-                }
-                target.modalContainer?.removeFromSuperview()
-                target.view.removeFromSuperview()
-                target.modalContainer = nil
-                for controller in descendants.reversed() {
+                for controller in [target] + descendants.reversed() {
                     controller.modalContainer?.removeFromSuperview()
                     controller.view.removeFromSuperview()
                     controller.modalContainer = nil
+                }
+                @MainActor func finish(_ controller: UIViewController) {
                     controller.presenter?.presented = nil
                     controller.presenter = nil
-                    controller.forwardDidDisappear(flag)
+                    if disappearing.contains(where: { $0 === controller }) {
+                        controller.forwardDidDisappear(flag)
+                    }
                     controller.dismissing = false
+                }
+                for controller in interrupted { finish(controller) }
+                for controller in descendants.reversed() where !interrupted.contains(where: { $0 === controller }) {
+                    finish(controller)
                 }
                 source.presented = nil
                 target.presenter = nil
                 if full { source.forwardDidAppear(flag) }
-                target.forwardDidDisappear(flag)
-                target.dismissing = false
+                if !interrupted.contains(where: { $0 === target }) { finish(target) }
                 completion?()
             }
         }
