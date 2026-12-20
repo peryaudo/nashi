@@ -22,6 +22,8 @@ public struct Declaration: Codable, Equatable, Sendable {
     public var enclosing: String
     /// False for declarations omitted by the default compiler symbol graph.
     public var graphVisible: Bool = true
+    /// True when a body consists solely of a call to nashiUnimplemented.
+    public var traps: Bool = false
 }
 
 /// A body of a public member that does nothing, or gives one literal, and says nothing about it.
@@ -58,7 +60,7 @@ public struct FileReport: Codable, Equatable, Sendable {
 
 public struct Report: Codable, Equatable, Sendable {
     /// The version of the format tools/swift-decls/README.md states.
-    public var format = 4
+    public var format = 5
     public var files: [FileReport] = []
 }
 
@@ -304,10 +306,29 @@ struct Walker {
         }
     }
 
-    mutating func record(_ name: String, _ kind: String, _ token: TokenSyntax, _ context: Context, _ decl: DeclSyntax) {
+    func traps(_ items: CodeBlockItemListSyntax) -> Bool {
+        guard items.count == 1, let item = items.first else { return false }
+        let expression = item.item.as(ReturnStmtSyntax.self)?.expression ?? item.item.as(ExprSyntax.self)
+        guard let call = expression?.as(FunctionCallExprSyntax.self) else { return false }
+        if let reference = call.calledExpression.as(DeclReferenceExprSyntax.self) {
+            return reference.baseName.text == "nashiUnimplemented"
+        }
+        return call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName.text == "nashiUnimplemented"
+    }
+
+    func traps(_ block: AccessorBlockSyntax?) -> Bool {
+        guard let block else { return false }
+        switch block.accessors {
+        case .getter(let items): return traps(items)
+        case .accessors(let list): return list.contains { $0.body.map { traps($0.statements) } ?? false }
+        @unknown default: return false
+        }
+    }
+
+    mutating func record(_ name: String, _ kind: String, _ token: TokenSyntax, _ context: Context, _ decl: DeclSyntax, traps: Bool = false) {
         declarations.append(Declaration(name: (context.path + [name]).joined(separator: "."), kind: kind, line: line(token),
                                         enclosing: context.path.joined(separator: "."),
-                                        graphVisible: context.graphVisible && !graphHiddenName(name) && !graphHiddenDeclaration(decl)))
+                                        graphVisible: context.graphVisible && !graphHiddenName(name) && !graphHiddenDeclaration(decl), traps: traps))
     }
 
     mutating func decl(_ decl: DeclSyntax, in context: Context) {
@@ -346,7 +367,7 @@ struct Walker {
             // An operator's parameters have no argument labels.
             let isOperator = f.name.tokenKind != .identifier(f.name.text)
             let name = unquoted(f.name.text) + labels(f.signature.parameterClause.parameters.map { isOperator ? "_" : $0.firstName.text })
-            record(name, "func", f.name, context, decl)
+            record(name, "func", f.name, context, decl, traps: f.body.map { traps($0.statements) } ?? false)
             if let body = f.body {
                 check(body: body.statements, between: body.leftBrace, body.rightBrace, name: qualified(name, context), at: f.name,
                       sourced: sourced(Syntax(decl)))
@@ -354,12 +375,12 @@ struct Walker {
         } else if let i = decl.as(InitializerDeclSyntax.self) {
             guard context.isPublic(access(i.modifiers)) else { return }
             let name = "init" + labels(i.signature.parameterClause.parameters.map { $0.firstName.text })
-            record(name, "init", i.initKeyword, context, decl)
+            record(name, "init", i.initKeyword, context, decl, traps: i.body.map { traps($0.statements) } ?? false)
         } else if let s = decl.as(SubscriptDeclSyntax.self) {
             guard context.isPublic(access(s.modifiers)) else { return }
             // A subscript's parameter has an argument label only when it is written with two names.
             let name = "subscript" + labels(s.parameterClause.parameters.map { $0.secondName == nil ? "_" : $0.firstName.text })
-            record(name, "subscript", s.subscriptKeyword, context, decl)
+            record(name, "subscript", s.subscriptKeyword, context, decl, traps: traps(s.accessorBlock))
             if let block = s.accessorBlock {
                 check(accessors: block, name: qualified(name, context), at: s.subscriptKeyword, sourced: sourced(Syntax(decl)))
             }
@@ -368,7 +389,7 @@ struct Walker {
             for binding in v.bindings {
                 let names = identifiers(binding.pattern)
                 for token in names {
-                    record(unquoted(token.text), "var", token, context, decl)
+                    record(unquoted(token.text), "var", token, context, decl, traps: traps(binding.accessorBlock))
                 }
                 if let block = binding.accessorBlock, names.count == 1 {
                     check(accessors: block, name: qualified(unquoted(names[0].text), context), at: names[0], sourced: sourced(Syntax(decl)))

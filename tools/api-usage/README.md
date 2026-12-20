@@ -175,14 +175,15 @@ regression backlog entry and clean-run tag are installed as usual.
 
 Writes `docs/first-app.md` atomically. The default app is
 `apps/clean-architecture-swiftui/src`; its production package targets and the products
-of their direct package dependencies are selected from `swift package dump-package`.
+of direct package dependencies of all app targets are selected from `swift package dump-package`.
 `swift package describe --type json` supplies the selected source files.
 The dependency checkout directory defaults to `apps/clean-architecture-swiftui/packages`,
 with one subdirectory per dependency name, using the lowercase checkout names
 from `tools/clone-apps`. Explicitly supplied checkouts may also use the manifest's
 package spelling. Run against the desired pinned checkouts;
 the tool records their current Git revisions, and does not fetch or resolve packages.
-Test targets are outside this report. The executable `swift-decls` must already be built.
+Test target sources are outside this report, but pinned library products used by app tests
+are included. The executable `swift-decls` must already be built.
 
 The internal `run --source-tallies <source-directory> [<relative-source>...]` command writes the version 1
 JSON above, one `apps` entry per Swift file named by its relative path. It resolves
@@ -315,9 +316,16 @@ excluded from framework counts. SwiftSyntax cannot determine receiver types,
 resolve overloads, or discover the exports of frameworks whose inventory is absent. Some
 local members and standard-library references can occur among unresolved rows.
 `swift-decls` supplies public source declaration names, including inactive branches, using the
-[version 4 declaration report](../swift-decls/README.md).
+[version 5 declaration report](../swift-decls/README.md).
 A passing public compile probe from a listed target area is target evidence,
 including TypeIndex compile probes. A host pass is reported independently. `some` means only some matching entries qualify;
 `no entry` means there is no compile probe specified. Missing inventories are expected
 for modules still awaiting their first inventory items. Counts describe reference rows,
 not distinct overloads.
+
+Each reference row names the contributing source files and their counts. The trap column
+reports every candidate symbol: yes if all matching source declarations have a direct
+`nashiUnimplemented` body, some if only some do, no if none do, and unknown if no source
+declaration matches. Any trapping accessor counts. The closing table lists distinct
+candidate symbols with at least one trapping declaration by module. This is a source-body
+inventory, so compile witnesses alone cannot establish trap status.

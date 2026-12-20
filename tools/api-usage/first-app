@@ -63,12 +63,20 @@ def scan(package, target, described):
     data = command([HERE / "run", "--source-tallies", str(source), *selection])
     if data["version"] != 1 or type(data["apps"]) is not list or not data["apps"]:
         raise coverage.Unusable(f"invalid source tally for {source}")
+    seen = set()
     for file in data["apps"]:
         properties = file.get("propertyTypes") if type(file) is dict else None
         if (type(properties) is not dict or any(type(name) is not str or not name or type(values) is not list
                 or not values or any(type(value) is not str or not value for value in values)
                 or len(set(values)) != len(values) for name, values in properties.items())):
             raise coverage.Unusable(f"invalid property type tally for {source}")
+        name = file.get("name")
+        if type(name) is not str or name not in selection or name in seen:
+            raise coverage.Unusable(f"invalid or duplicate source tally path for {source}")
+        seen.add(name)
+        file["source"] = str((source / name).relative_to(package.parent))
+    if seen != set(selection):
+        raise coverage.Unusable(f"missing source tallies for {source}")
     return data["apps"]
 
 
@@ -86,7 +94,7 @@ def inputs(app, packages):
     targets = [target for target in app_manifest["targets"] if target["type"] == "regular"]
     if not targets:
         raise coverage.Unusable("app manifest has no production target")
-    product_dependencies = {tuple(dep["product"][:2]) for target in targets
+    product_dependencies = {tuple(dep["product"][:2]) for target in app_manifest["targets"]
                             for dep in target["dependencies"] if "product" in dep}
     described = package_sources(app)
     files = [file for target in targets for file in scan(app, target, described)]
@@ -111,7 +119,10 @@ def inputs(app, packages):
             raise coverage.Unusable(f"{checkout} has missing product targets")
         external.update(names | {product, package})
         described = package_sources(checkout)
-        files.extend(file for target in selected for file in scan(checkout, target, described))
+        for target in selected:
+            for file in scan(checkout, target, described):
+                file["source"] = str(Path(packages.name) / file["source"])
+                files.append(file)
         descriptions.append(f"{package}/{product}" + revision(checkout))
     external.update(target["name"] for target in targets)
     return files, external, descriptions
@@ -121,13 +132,19 @@ def declared(root, module):
     files = coverage.source_files(root, ("Sources", module))
     paths = [Path(root).joinpath(*parts) for parts in files if parts[-1].endswith(".swift")]
     if not paths:
-        return set()
+        return {}
     data = command([ROOT / ".build/debug/swift-decls", *paths])
-    # tools/swift-decls/README.md, version 4. This report counts source declarations,
+    # tools/swift-decls/README.md, version 5. This report counts source declarations,
     # including those omitted by the compiler's symbol graph.
-    if data["format"] != 4 or [item["path"] for item in data["files"]] != list(map(str, paths)):
+    if data["format"] != 5 or [item["path"] for item in data["files"]] != list(map(str, paths)):
         raise coverage.Unusable(f"invalid declaration report for {module}")
-    return {entry["name"] for file in data["files"] for entry in file["declarations"]}
+    statuses = defaultdict(set)
+    for file in data["files"]:
+        for entry in file["declarations"]:
+            if type(entry["traps"]) is not bool or type(entry["name"]) is not str or not entry["name"]:
+                raise coverage.Unusable(f"invalid declaration in {file['path']}")
+            statuses[entry["name"]].add(entry["traps"])
+    return dict(statuses)
 
 
 def contains_labels(documented, written):
@@ -461,6 +478,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     why, verdicts, on_target, observed = current_verdicts(root, verdict_paths, public, target_areas)
     counts = Counter()
     scopes = defaultdict(set)
+    reference_files = defaultdict(Counter)
     own = defaultdict(list)
     property_types = defaultdict(set)
     for file in files:
@@ -473,6 +491,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
         for kind in ("types", "members"):
             for name, count in file[kind].items():
                 counts[name, kind] += count
+                reference_files[name, kind][file["source"]] += count
                 imports = set(file["imports"]) - external
                 scopes[name, kind].update(imports)
     known_types = set().union(*(set(index[0]) for index in indices.values()))
@@ -497,7 +516,9 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 oracle_results[reference].add(entry["resultType"])
     rows = defaultdict(list)
     planned_counts = Counter()
+    trapping_symbols = defaultdict(set)
     for (written, kind), count in sorted(counts.items()):
+        sources = ", ".join(f"{path} ({n})" for path, n in sorted(reference_files[written, kind].items()))
         implicit_untyped = written.startswith("!")
         expected_type = written.startswith("=")
         attribute_context = written.startswith("&")
@@ -756,7 +777,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 evidence.append(origin + ": " + receiver)
             if scope:
                 evidence.append("imports: " + ", ".join(sorted(scope)))
-            rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence)))
+            rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence), "unknown", sources))
             continue
         for module, qualified, matches in candidates:
             # The app is built for iOS: an overload that only other platforms have is none of its.
@@ -805,7 +826,16 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                     planned_counts[module] += 1
             if alias_notes:
                 detail += "; " + "; ".join(alias_notes)
-            rows[module].append((name, kind, count, status, checked, detail))
+            trap_statuses = []
+            for symbol in sorted(names):
+                bodies = declarations[module].get(symbol, set())
+                trap = ("yes" if bodies == {True} else "some" if True in bodies else
+                        "no" if bodies == {False} else "unknown")
+                trap_statuses.append(f"{symbol}: {trap}")
+                if True in bodies:
+                    trapping_symbols[module].add(symbol)
+            rows[module].append((name, kind, count, status, checked, detail,
+                                 "; ".join(trap_statuses), sources))
     lines = ["# First app framework references", "", "Generated by `tools/api-usage/first-app`.",
              "", "| Module | Reference rows | References | Declared (yes) | Compile probe passes (yes) | Planned ownership rows |",
              "|---|---:|---:|---:|---:|---:|"]
@@ -829,13 +859,21 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                   "Documented aliases with equal type identity are counted with their underlying type for unqualified references.",
                   "Planned ownership is provisional project scope awaiting official documentation review.",
                   "Rows with genuinely ambiguous ownership are listed once under Unresolved, outside module counts.",
+                  "Trap status describes public source bodies: yes, no, some (mixed overloads or branches),",
+                  "or unknown (no matching source declaration). Any trapping accessor counts.",
+                  "Files list source-relative paths and reference counts, including package checkouts.",
                   "See `tools/api-usage/README.md` for limitations."])
     cell = report["cell"]
     for module, group in sorted(rows.items()):
-        lines.extend(["", f"## {module}", "", "| Reference | Kind | Count | Declared | Compile probe passes | Candidates |",
-                      "|---|---|---:|---|---|---|"])
+        lines.extend(["", f"## {module}", "", "| Reference | Kind | Count | Declared | Compile probe passes | Candidates | Traps | Files |",
+                      "|---|---|---:|---|---|---|---|---|"])
         for row in group:
             lines.append("| " + " | ".join(cell(str(value)) for value in row) + " |")
+    lines.extend(["", "## Symbols with trapping declarations", "",
+                  "| Module | Symbol |", "|---|---|"])
+    for module, symbols in sorted(trapping_symbols.items()):
+        for symbol in sorted(symbols):
+            lines.append(f"| {cell(module)} | {cell(symbol)} |")
     return "\n".join(lines) + "\n"
 
 

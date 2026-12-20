@@ -88,8 +88,20 @@ class UsageCoverage(unittest.TestCase):
         self.put("Sources/Kit/Extension.swift", "extension Value { public var count: Int { 1 } }\n")
         declared = runpy.run_path(str(TOOL.with_name("first-app")))["declared"]
         self.assertEqual(declared(self.root, "Kit"), {
-            "Value", "Value.visible()", "Value._underscored()", "Value.unavailable()", "Value.count",
+            name: {False} for name in ("Value", "Value.visible()", "Value._underscored()", "Value.unavailable()", "Value.count")
         })
+
+    def first_app_reference_columns(self, markdown):
+        lines = []
+        for line in markdown.splitlines():
+            cells = line.split(" | ")
+            if len(cells) == 8 and cells[1] in ("types", "members"):
+                self.assertTrue(cells[6])
+                self.assertTrue(cells[7].endswith(" |"))
+                self.assertIn(".swift (", cells[7])
+                line = " | ".join(cells[:6]) + " |"
+            lines.append(line)
+        return "\n".join(lines) + "\n"
 
     def test_first_app_resolves_extension_properties_and_call_results(self):
         self.docs(symbol("Value", "struct"), symbol("Returned", "struct"),
@@ -158,7 +170,7 @@ func show(error: ExternalError) { _ = error.description }
         result = run([TOOL.with_name("first-app"), "--root", self.root,
                       "--app", self.root / "app", "--packages", self.root / "packages"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        report = (self.root / "docs/first-app.md").read_text()
+        report = self.first_app_reference_columns((self.root / "docs/first-app.md").read_text())
         # Only an overload that the documentation gives to other platforms and not to iOS is left out.
         self.assertIn("| .load(_:) | members | 1 | yes | yes | Value.load(_:) (written receiver root: Value) |\n", report)
         self.assertIn("| .save(_:) | members | 1 | some | some | Value.save(_:)", report)
@@ -218,7 +230,7 @@ func read(items: Set<Item>, components: Components) {
         result = run([TOOL.with_name("first-app"), "--root", self.root,
                       "--app", self.root / "app", "--packages", self.root / "packages"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        report = (self.root / "docs/first-app.md").read_text()
+        report = self.first_app_reference_columns((self.root / "docs/first-app.md").read_text())
         section = report.split("## Kit\n", 1)[1].split("## Unresolved\n", 1)[0]
         self.assertIn("| Value.init(_:) | members | 1 | yes | yes | Value.init(_:) |\n", section)
         self.assertIn("| .init(_:) | members | 1 | yes | yes | Value.init(_:) (written receiver root: Value) |\n", section)
@@ -280,7 +292,7 @@ func draw(value: Value) {
         result = run([TOOL.with_name("first-app"), "--root", self.root,
                       "--app", self.root / "app", "--packages", self.root / "packages"])
         self.assertEqual(result.returncode, 0, result.stderr)
-        report = (self.root / "docs/first-app.md").read_text()
+        report = self.first_app_reference_columns((self.root / "docs/first-app.md").read_text())
         self.assertIn("| Value.Nested.init(_:) | members | 1 | yes | yes | Value.Nested.init(_:) |\n", report)
         self.assertIn("| .delay(_:) | members | 1 | yes | yes | Value.delay(_:) (documented receiver result: Value.factory()) |\n", report)
         self.assertIn("| .medium | members | 1 | yes | yes | Style.medium (documented argument type: Style) |\n", report)
@@ -306,7 +318,7 @@ func draw(value: Value) {
                   symbol("callback()", "function", compileProbe=None),
                   symbol("localCallback()", "function", compileProbe=None),
                   symbol("AliasValue", "typealias", declaration="typealias AliasValue = Other.AliasValue", compileProbe=None))
-        self.put("Sources/Kit/Value.swift", "public struct OtherValue {}\n")
+        self.put("Sources/Kit/Value.swift", "public struct OtherValue {}\npublic extension Value { init() { nashiUnimplemented(\"Value.init()\") } }\n")
         self.put("app/Package.swift", """// swift-tools-version: 6.1
 import PackageDescription
 let package = Package(name: "Fixture", dependencies: [
@@ -463,7 +475,8 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
                    "--app", self.root / "app", "--packages", self.root / "packages"]
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
-        report = output.read_text()
+        full_report = output.read_text()
+        report = self.first_app_reference_columns(full_report)
         self.assertIn("| Kit | 17 | 41 | 3 | 2 | 0 |\n", report)
         self.assertIn("| NewKit | 17 | 24 | 3 | 3 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
@@ -517,6 +530,20 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
                          "Value.appExtension()", "Value.appProperty", "Value.LocalNested"):
             self.assertNotIn("| " + app_name + " |", report)
         self.assertIn("| OtherValue | types | 2 | yes | no entry | OtherValue |\n", report)
+        self.assertIn("| Value.init() | members | 2 | yes | yes | Value.init() | Value.init(): yes | app/Sources/Fixture/App.swift (2) |\n", full_report)
+        self.assertIn("| OtherValue | types | 2 | yes | no entry | OtherValue | OtherValue: no | app/Sources/Fixture/App.swift (1), packages/dependency/Sources/Dependency/Dependency.swift (1) |\n", full_report)
+        self.assertTrue(full_report.endswith("| Kit | Value.init() |\n"))
+        manifest = self.root / "app/Package.swift"
+        production_manifest = manifest.read_text()
+        manifest.write_text(production_manifest.replace(
+            'dependencies: [.product(name: "Dependency", package: "Dependency")], exclude:',
+            'dependencies: [], exclude:').replace(
+            'dependencies: ["Fixture"])',
+            'dependencies: ["Fixture", .product(name: "Dependency", package: "Dependency")])'))
+        result = run(command)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(output.read_text(), full_report)
+        manifest.write_text(production_manifest)
         self.assertIn("| Value.init() | members | 2 | yes | yes | Value.init() |\n", report)
         self.assertIn("| Value.missing | members | 1 | no | no entry | Value.missing |\n", report)
         self.assertNotIn("Excluded", report)
@@ -528,7 +555,8 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
             "target_areas": ["HostKit/Target"]}))
         result = run(command + ["--verdicts", verdict_path])
         self.assertEqual(result.returncode, 0, result.stderr)
-        report = output.read_text()
+        full_report = output.read_text()
+        report = self.first_app_reference_columns(full_report)
         self.assertIn(f"| HostKit.HostType | types | 1 | unknown | yes | HostType (oracle compiles: {host_probe}) |\n", report)
         self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | yes | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | no | no | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
@@ -537,12 +565,12 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command + ["--verdicts", verdict_path, "--verdicts", verdict_path])
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn("duplicate current verdicts", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
         golden_paths[member_probe].unlink()
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn(f"{member_probe}: missing or unusable oracle golden", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
         golden_paths[member_probe].write_text(json.dumps(golden_documents[member_probe]))
         related = compile_map["entries"][0]["related"]
         related.append(related[0])
@@ -550,41 +578,41 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn(f"{type_probe}: invalid or duplicate related compile reference", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
         related.pop()
         compile_map["entries"].append(compile_map["entries"][0])
         map_path.write_text(json.dumps(compile_map))
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn(f"duplicate first-app compile probe {type_probe}", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
         compile_map["entries"].pop()
         saved_entry = compile_map["entries"].pop()
         map_path.write_text(json.dumps(compile_map))
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn(f"unmapped first-app ownership probes: {multiple_two}", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
         compile_map["entries"].append(saved_entry)
         map_path.write_text(json.dumps(compile_map))
         ownership_path.unlink()
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn("docs/first-app-ownership.json is missing", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
         ownership["groups"][0]["roots"].append("PlannedType")
         self.put("docs/first-app-ownership.json", json.dumps(ownership))
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn("duplicate ownership name NewKit.PlannedType", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
         ownership["groups"][0]["roots"].pop()
         self.put("docs/first-app-ownership.json", json.dumps(ownership))
         self.put("packages/dependency/Sources/Dependency/Dependency.swift", "let = {\n")
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
         self.assertIn("untallied sources", result.stderr)
-        self.assertEqual(output.read_text(), report)
+        self.assertEqual(output.read_text(), full_report)
 
     def test_markdown_report_all_modules_prefix_shares_and_causes(self):
         self.docs(symbol("Value", "struct"), symbol("Value.stub", "property", compileProbe=None),

@@ -227,6 +227,30 @@ final class SwiftDeclsTests: XCTestCase {
                    "S.g: returns a literal", "S.h: returns a literal"])
     }
 
+    func testTrappingDeclarationBodies() throws {
+        let report = try SwiftDeclsCore.scan([("fixture.swift", """
+            public struct S {
+                public init() { nashiUnimplemented("S.init()") }
+                public func f() -> Int { return nashiUnimplemented("S.f()") }
+                public var g: Int { nashiUnimplemented("S.g") }
+                public var h: Int {
+                    get { 1 }
+                    set { nashiUnimplemented("S.h") }
+                }
+                public subscript(i: Int) -> Int { nashiUnimplemented("S.subscript") }
+                public func implemented() -> Int { 1 }
+                public func conditional(_ flag: Bool) {
+                    if flag { nashiUnimplemented("conditional") }
+                }
+                public var text: String { "nashiUnimplemented" }
+            }
+            """)])
+        XCTAssertEqual(report.files[0].declarations.filter(\.traps).map(\.name),
+                       ["S.init()", "S.f()", "S.g", "S.h", "S.subscript(_:)"])
+        XCTAssertEqual(report.files[0].declarations.filter { !$0.traps }.map(\.name),
+                       ["S", "S.implemented()", "S.conditional(_:)", "S.text"])
+    }
+
     func testBodiesThatDoSomethingOrSaySomethingAreNotStubs() throws {
         XCTAssertEqual(try stubs("""
             public struct S {
@@ -323,7 +347,7 @@ final class SwiftDeclsTests: XCTestCase {
         }
         let answer = try SwiftDeclsCore.run([directory + "/good.swift"])
         let report = try JSONDecoder().decode(Report.self, from: Data(answer.utf8))
-        XCTAssertEqual(report.format, 4)
+        XCTAssertEqual(report.format, 5)
         XCTAssertEqual(report.files.map(\.path), [directory + "/good.swift"])
         XCTAssertEqual(report.files[0].declarations.map(\.name), ["f()"])
     }

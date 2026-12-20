@@ -13,17 +13,21 @@ directory, a FIFO), a file that is not UTF-8, or one the parser reports syntax e
 run with exit status 1 and one line on standard error; a wrong command line exits 2. On success
 the answer is one JSON object on standard output, exit status 0.
 
-## Format, version 4
+## Format, version 5
 
 ```
-{"format": 4, "files": [<file>...]}            one <file> per argument, in the order given
+{"format": 5, "files": [<file>...]}            one <file> per argument, in the order given
 <file>        {"path", "declarations", "stubs", "inheritance", "comments", "unremovedAppleLanguages"}
-declaration   {"name", "kind", "line", "enclosing", "graphVisible"}
+declaration   {"name", "kind", "line", "enclosing", "graphVisible", "traps"}
 stub          {"name", "what", "line"}
 inheritance   {"type", "inherits", "line"}
 comment       {"kind", "line", "endLine", "text"}
 unremovedAppleLanguages   [<line>...]
 ```
+
+Version 5 adds the Boolean `traps` to each declaration. It is true when a function, initializer,
+subscript or property accessor body consists solely of a direct `nashiUnimplemented` call
+(optionally returned). Any such accessor marks its declaration.
 
 Version 4 adds `graphVisible` for the direct-entry rule of check 5 of `tools/lint-integrity`.
 
