@@ -57,13 +57,12 @@ func probe_CoreText_LineMeasure_registration_error_details(_ r: Recorder) {
         r.record(key + ".hasError", error != nil)
         if let error {
             let value = error.takeRetainedValue()
-            #if canImport(Darwin)
-            r.record(key + ".domain", CFErrorGetDomain(value) as String)
-            r.record(key + ".code", CFErrorGetCode(value))
-            #else
-            r.record(key + ".domain", value.domain)
-            r.record(key + ".code", value.code)
-            #endif
+            if let cocoaError = value as? NSError {
+                r.record(key + ".domain", cocoaError.domain)
+                r.record(key + ".code", cocoaError.code)
+            } else {
+                r.record(key + ".bridgedError", false)
+            }
         }
         #if canImport(Darwin)
         if success { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }

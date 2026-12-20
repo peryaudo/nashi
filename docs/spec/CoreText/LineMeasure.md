@@ -171,9 +171,9 @@ Fonts
 - U4. Registration: the result for a file registered for the first time, for one registered before (the BIZ files are, through the
   app), for a path without a file, for a file that is no font; and whether the error pointer was filled each time.
   For each of the last three cases, which error domain and code are returned, and whether the codes distinguish the causes.
-  `registration_error_details` observes both fields of the error object ([CFE],
-  [CFErrorGetDomain](https://developer.apple.com/documentation/corefoundation/cferrorgetdomain(_:)),
-  [CFErrorGetCode](https://developer.apple.com/documentation/corefoundation/cferrorgetcode(_:))).
+  `registration_error_details` observes both fields of the error object through the documented toll-free bridge
+  from `CFError` to `NSError` ([CFE], [NSError](https://developer.apple.com/documentation/foundation/nserror)).
+  Failure of that bridge is recorded explicitly.
 - U5. Size 0 reads back as 12, or as 0 with the metrics of 12. Fractional sizes (12.5) are kept.
 - U6. Equality and hash of two fonts created with the same name and size, with another size, with another face.
   Likewise of two lines, framesetters and frames from the same string: by value, or by identity.
