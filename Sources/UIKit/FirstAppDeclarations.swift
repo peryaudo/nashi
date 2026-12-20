@@ -3,7 +3,7 @@
 // Declaration-only surface from docs/spec/UIKit/FirstAppInventory.md,
 // UIImage.md and UIGraphicsImageRenderer.md. Runtime behavior belongs to those areas.
 import Foundation
-@_spi(NashiImplementation) import CoreGraphics
+import CoreGraphics
 internal import NashiRuntime
 
 @frozen public enum UIBackgroundFetchResult: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
@@ -96,6 +96,10 @@ open class UIGraphicsImageRendererFormat: UIGraphicsRendererFormat {
     }
 }
 
+// Internal Swift ABI entry point defined in CoreGraphics/BitmapContext.swift.
+@_silgen_name("_NashiEnableHierarchyCompositing")
+private func nashiEnableHierarchyCompositing(_ context: CGContext)
+
 @objc(UIGraphicsImageRenderer)
 open class UIGraphicsImageRenderer: UIGraphicsRenderer {
     private let size: CGSize
@@ -122,7 +126,7 @@ open class UIGraphicsImageRenderer: UIGraphicsRenderer {
                                      bitmapInfo: (opaque ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue) else {
             nashiUnimplemented("UIGraphicsImageRenderer.image(actions:) bitmap")
         }
-        bitmap.nashiHierarchyCompositing = true
+        nashiEnableHierarchyCompositing(bitmap)
         bitmap.translateBy(x: 0, y: height)
         bitmap.scaleBy(x: scale, y: -scale)
         let previous = Self.currentBitmap

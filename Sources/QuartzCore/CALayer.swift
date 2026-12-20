@@ -561,8 +561,8 @@ open class CALayer: NSObject, NSSecureCoding {
         }
     }
 
-    @_spi(NashiImplementation) public var nashiGaussianBlur: CGFloat = 0
-    @_spi(NashiImplementation) public var nashiBlurOpaque = false
+    fileprivate var nashiGaussianBlur: CGFloat = 0
+    fileprivate var nashiBlurOpaque = false
 
     private func renderBlur(in ctx: CGContext) {
         // EnvironmentTraits B7: a separable Gaussian in premultiplied sRGB.
@@ -662,4 +662,12 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         if translucent { ctx.endTransparencyLayer() }
     }
+}
+
+// Internal Swift ABI entry point for SwiftUI's blur groups.
+@_silgen_name("_NashiSetLayerGaussianBlur")
+@usableFromInline
+internal func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool) {
+    layer.nashiGaussianBlur = radius
+    layer.nashiBlurOpaque = opaque
 }

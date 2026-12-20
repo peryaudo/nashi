@@ -5,7 +5,7 @@ import Foundation
 import Observation
 import UIKit
 import CoreGraphics
-@_spi(NashiImplementation) import QuartzCore
+import QuartzCore
 import Combine
 internal import NashiRuntime
 
@@ -1054,6 +1054,10 @@ extension GeometryReader: LayoutView {
     }
 }
 
+// Internal Swift ABI entry point defined in QuartzCore/CALayer.swift.
+@_silgen_name("_NashiSetLayerGaussianBlur")
+private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ opaque: Bool)
+
 @MainActor internal final class ViewEngine {
     weak var host: HostingView?
     weak var controller: UIViewController?
@@ -1467,8 +1471,7 @@ extension GeometryReader: LayoutView {
             group.addSublayer(layer)
             layer.frame = local
         }
-        group.nashiGaussianBlur = radius
-        group.nashiBlurOpaque = opaque
+        nashiSetLayerGaussianBlur(group, radius, opaque)
         destination.layer.addSublayer(group)
         colorLayers.replaceSubrange(start..., with: [group])
         return preferences

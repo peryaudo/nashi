@@ -253,7 +253,7 @@ public final class CGContext: Hashable {
     }
 
     // Hierarchy rendering composites colours before rounding to the output byte.
-    @_spi(NashiImplementation) public var nashiHierarchyCompositing = false
+    fileprivate var nashiHierarchyCompositing = false
 
     private func compositeHierarchyFill(_ coverage: [UInt8]) {
         let alpha = CGFloat(Float16(state.colorAlpha)) * state.alpha
@@ -1081,4 +1081,11 @@ public extension CGContext {
                        bitmapInfo: bitmapInfo, provider: provider, decode: nil,
                        shouldInterpolate: true, intent: .defaultIntent)
     }
+}
+
+// Internal Swift ABI entry point for UIKit's image renderer.
+@_silgen_name("_NashiEnableHierarchyCompositing")
+@usableFromInline
+internal func nashiEnableHierarchyCompositing(_ context: CGContext) {
+    context.nashiHierarchyCompositing = true
 }
