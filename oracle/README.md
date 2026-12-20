@@ -349,7 +349,15 @@ target name (`target`), and two arrays:
   file bytes. All listed fixtures must be served at least once.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
   followed by `tap` or `type`), and a `wait` element query. Tap and type
-  specify an `element`, and type specifies nonempty `text`. An element
+  specify an `element`, and type specifies nonempty `text`. Launch may specify
+  Boolean `reactivate` to press Home after launch, wait for the app to enter
+  the background, then activate the same app before waiting for its content.
+  The Countries app blurs its content until its scene activation handler sets
+  the active state (`RootViewModifier.swift` and `SystemEventsHandler.swift`).
+  The oracle landing run reported the country-list fixture served but only
+  the environment controls in the accessibility tree. The scenario requests
+  reactivation to exercise the normal scene lifecycle.
+  An element
   query has a `type` (`staticText`, `button`, `searchField`, `image`, or `any`),
   and optionally either a `label` identifying the element or a `labelPrefix`
   matching the start of its accessibility label. There are at most 30 steps.

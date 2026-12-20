@@ -22,6 +22,7 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual([step["id"] for step in doc["steps"]],
                          ["launch", "search", "country", "flag", "close", "back"])
         self.assertEqual(len(doc["fixtures"]), 3)
+        self.assertIs(doc["steps"][0]["reactivate"], True)
         self.assertEqual(doc["steps"][0]["wait"], {"type": "any", "labelPrefix": "Canada"})
 
     def test_invalid_inputs(self):
@@ -37,7 +38,14 @@ class ScenarioTests(unittest.TestCase):
             scenario = directory / "scenario.json"
             scenario.write_text(json.dumps(base))
             self.assertEqual(app_scenario.manifest(directory)[0], base)
+            launch = base["steps"][0]
+            reactivated = dict(base, steps=[dict(launch, reactivate=True)])
+            scenario.write_text(json.dumps(reactivated))
+            self.assertEqual(app_scenario.manifest(directory)[0], reactivated)
             for changed in (dict(base, version=True), dict(base, steps=[]),
+                            dict(base, steps=[dict(launch, reactivate=1)]),
+                            dict(base, steps=[launch, {"id": "tap", "action": "tap", "reactivate": True,
+                                                       "element": {"type": "button"}, "wait": {"type": "button"}}]),
                             dict(base, fixtures=base["fixtures"] * 2),
                             dict(base, steps=[{"id": "launch", "action": "launch",
                                                "wait": {"type": "any", "label": "Canada", "labelPrefix": "Can"}}])):
@@ -97,6 +105,12 @@ class ScenarioTests(unittest.TestCase):
             (exchange / "unmatched-a.json").write_text('{}')
             with self.assertRaises(ValueError):
                 app_scenario.unmatched_requests(exchange)
+
+    def test_failed_live_result_excerpt_preserves_both_ends(self):
+        short = "App state: launch: runningForeground"
+        self.assertEqual(failure_excerpt(short), short)
+        long = short + "\n" + "x" * 20000 + "\nServed fixtures: []"
+        self.assertEqual(failure_excerpt(long), long[:4000] + "\n[...]\n" + long[-14000:])
 
     def test_build_uses_probe_kit_deployment_and_work_directory_caches(self):
         pin = {"runtime": {"version": "26.2"}, "locale": "en_US", "timezone": "UTC"}
@@ -173,7 +187,17 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual(project_file.read_bytes(), original)
 
 
+def failure_excerpt(text):
+    # tools/check retains the final 20,000 characters of the command output.
+    # Keep its copy of the state and the final Xcode diagnostic within that limit.
+    if len(text) <= 18000:
+        return text
+    return text[:4000] + "\n[...]\n" + text[-14000:]
+
+
 def live():
+    diagnostic = ROOT / ".build/oracle-app-scenario-live-failure.txt"
+    diagnostic.unlink(missing_ok=True)
     clone = subprocess.run([str(ROOT / "tools/clone-apps"), "clean-architecture-swiftui"], cwd=ROOT)
     if clone.returncode:
         return clone.returncode
@@ -181,7 +205,11 @@ def live():
                            "--app", "clean-architecture-swiftui", "--checkout-daemon", "--timeout", "21600"],
                           cwd=ROOT, capture_output=True, text=True, timeout=21660)
     if done.returncode:
-        print(done.stdout + done.stderr)
+        output = done.stdout + done.stderr
+        diagnostic.parent.mkdir(parents=True, exist_ok=True)
+        diagnostic.write_text(output, encoding="utf-8")
+        print("Complete oracle app-scenario failure: " + str(diagnostic))
+        print(failure_excerpt(output))
         return done.returncode
     result = json.loads(done.stdout)
     test = unittest.TestCase()

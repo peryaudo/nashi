@@ -52,6 +52,9 @@ def manifest(directory):
         require(action == "launch" if index == 0 else action in ("tap", "type"), "action")
         require(element(step.get("wait")), "wait element")
         fields = {"id", "action", "wait"}
+        if action == "launch" and "reactivate" in step:
+            fields.add("reactivate")
+            require(type(step["reactivate"]) is bool, "launch reactivation")
         if index:
             fields.add("element")
             require(element(step.get("element")), "action element")

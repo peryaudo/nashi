@@ -12,6 +12,7 @@ final class ScenarioTests: XCTestCase {
         let action: String
         let element: Element?
         let text: String?
+        let reactivate: Bool?
         let wait: Element
     }
     struct Manifest: Decodable {
@@ -53,6 +54,31 @@ final class ScenarioTests: XCTestCase {
             switch step.action {
             case "launch":
                 app.launch()
+                if step.reactivate == true {
+                    guard app.state == .runningForeground else {
+                        try captureState()
+                        XCTFail("\(step.id): app did not launch into the foreground")
+                        return
+                    }
+                    XCUIDevice.shared.press(.home)
+                    let deadline = Date().addingTimeInterval(10)
+                    var state = app.state
+                    while state == .runningForeground, Date() < deadline {
+                        Thread.sleep(forTimeInterval: 0.05)
+                        state = app.state
+                    }
+                    guard state == .runningBackground || state == .runningBackgroundSuspended else {
+                        try captureState()
+                        XCTFail("\(step.id): app did not enter the background")
+                        return
+                    }
+                    app.activate()
+                    guard app.state == .runningForeground else {
+                        try captureState()
+                        XCTFail("\(step.id): app did not return to the foreground")
+                        return
+                    }
+                }
             case "tap", "type":
                 let target = element(try XCTUnwrap(step.element), in: app)
                 guard target.waitForExistence(timeout: 20) else {

@@ -8,7 +8,7 @@
     {"method": "GET", "url": "https://flagcdn.com/w640/ca.jpg", "file": "fixtures/red.png", "contentType": "image/png"}
   ],
   "steps": [
-    {"id": "launch", "action": "launch", "wait": {"type": "any", "labelPrefix": "Canada"}},
+    {"id": "launch", "action": "launch", "reactivate": true, "wait": {"type": "any", "labelPrefix": "Canada"}},
     {"id": "search", "action": "type", "element": {"type": "searchField"}, "text": "Canada", "wait": {"type": "any", "labelPrefix": "Canada"}},
     {"id": "country", "action": "tap", "element": {"type": "any", "labelPrefix": "Canada"}, "wait": {"type": "any", "labelPrefix": "Ottawa"}},
     {"id": "flag", "action": "tap", "element": {"type": "image"}, "wait": {"type": "button", "label": "Close"}},
