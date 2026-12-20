@@ -44,3 +44,26 @@ listed here once the probes have been judged; the estimate is in `docs/spec/UIKi
 The compile probes `compile_UIFont_TextStyle_metrics` and
 `compile_UIFont_Weight_symbolWeight` wait for `UIFontMetrics` and
 `UIImage.SymbolWeight`, respectively.
+
+## Public judge results
+
+The Nashi-target judge reports 170/194 PASS, 4 FAIL and 20 TRAP.
+
+The two missing-type compile probes above are the two compile failures.
+The following probes trap because UIKit is built before CoreText in
+`tools/build`; UIKit cannot use the existing CoreText registered-font
+registry and HarfBuzz shaper. A build-order and shared-font-backend item
+is required before implementing named fonts and string measurement:
+
+- `body_weight_comparison`, `bold_weight_comparison`, `headline_weight_comparison`
+- `descriptor_bold_body`, `descriptor_bold_headline`, `descriptor_bold_title1`
+- `named_descriptor_bold`, `named_equality`, `named_face_bold`, `named_face_regular`, `named_lookup`
+- `named_measure_bold_plain`, `named_measure_bold_spaces`, `named_measure_regular_plain`, `named_measure_regular_spaces`
+- `named_metrics_bold_fractional`, `named_metrics_bold_larger`, `named_metrics_regular_fractional`, `named_metrics_regular_larger`
+- `named_resize`
+
+`system_metrics_fractional` and `system_metrics_large` fail at x-height.
+The regular-weight factor at 17 does not predict the optical-size changes
+at 19, 20, 28, 34 and 100. The optical-size rule needs more observation.
+
+See [SystemFont](SystemFont.md) for the 42 measurement traps.

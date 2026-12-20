@@ -2,8 +2,7 @@
 # UIKit/UIFontTextStyles
 
 Spec memo for `UIFont`: the fonts of the text styles, the system font by size and weight, its bold variants, fonts by name, and
-the metrics a font reports. Statements under "Documented behavior" are own-words summaries of the cited pages. The oracle has not
-run for this area; the only oracle answers here are those of `UIKit/SystemFontMetrics`, recorded earlier.
+the metrics a font reports. Statements under "Documented behavior" are own-words summaries of the cited pages. The oracle has run for this area and SystemFont. The earlier UIKit/SystemFontMetrics observations also apply.
 
 ## Sources
 
@@ -143,57 +142,62 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - The content size of the device stays as it is. Nothing is recorded that names the system font's face, except the truth of a
   comparison.
 
-## Unspecified: confirm with a probe
+## Oracle answers from the area
 
-Constants
-- S1. The raw value of all 13 text styles, recorded whole as text: no rule gives them. `init(rawValue:)` with an unknown
-  text keeps it, and the style made from the raw value of `body` equals `body`.
-- S2. The raw values of the 9 weights and of the 4 widths, recorded whole as bits: no rule gives them. The order by `<` follows the raw
-  value, or the order of the names.
-- S3. The four size constants, recorded whole. The raw value of `NSAttributedString.Key.font`: `NSFont`, as `kCTFontAttributeName`
-  has, or another text. The raw values of `traitBold` and `traitItalic`.
+- S1: `style_raw_values` records all 13 strings with prefix UICTFontTextStyle.
+  Large title ends in Title0 and subheadline in Subhead. `style_raw_roundtrip`
+  preserves unknown strings and matches body.
+- S2: `weight_raw_values` and `width_raw_values` record the full domains as
+  single-precision constants widened to CGFloat. `weight_ordering` and
+  `width_ordering` show ascending raw-value order and custom raw value 0.125.
+- S3: `size_constants` records label 17, button 18, small system 12 and system
+  14. `attribute_key` records NSFont. `symbolic_trait_values` records bold 2
+  and italic 1.
+- S4: The thirteen `preferred_*` metric records give the complete default-style
+  domain. The companion `preferred_nil_*` records show equality with the
+  nil-traits factory. Leading depends on style and may be negative.
+- S5–S6: `system_metrics_small`, `system_metrics_fractional`,
+  `system_metrics_large` and `system_weight_metrics` confirm the ascent,
+  descent and line-height factors at their recorded sizes and weights. Leading
+  is zero for those system factories. Cap height is size times 1443/2048.
+  X-height changes with both size and weight. For example regular at 17 has
+  1078 design units per 2048, while regular at 100 has 1040. The complete
+  named-weight domain at 17 is recorded by `system_weight_metrics`. The
+  default system factory equals regular in `system_default_weight`.
+- S7–S9: `bold_weight_comparison` and `headline_weight_comparison` record
+  width equality with semibold only. The bold factory is unequal to every
+  weighted factory. `body_weight_comparison` records width equality with
+  regular only. `descriptor_bold_body`, `descriptor_bold_headline` and
+  `descriptor_bold_title1` record a nonnil bold descriptor, the original
+  size when size is zero, and size 20 when specified. Headline already has
+  the bold trait. The title1 bold descriptor agrees in the recorded width
+  with bold rather than semibold. The two replacement faces cannot express
+  all the distinct widths compared by these probes.
+- S10–S13: The `named_metrics_*` records show fractional BIZ metrics and
+  line height equal to point size. `named_lookup` records case-insensitive
+  PostScript, full and family name matches and nil for unknown or empty names.
+  `named_face_regular`, `named_face_bold` and `named_descriptor_bold` record
+  the family and face names and successful bold descriptor conversion.
+  `named_measure_*` record unrounded widths, trailing spaces included, a
+  nonzero height for empty text and two line heights for two lines.
+- S14–S15: `named_equality`, `system_equality` and `preferred_equality`
+  record characteristic-based equality and equal hashes. `named_resize`,
+  `preferred_resize` and `bold_resize` record copy equality and equality
+  of resized fonts. Preferred body leading scales with its original size
+  in the recorded resize. Preferred lineHeight excludes leading, even
+  when leading is nonzero, qualifying D11.
 
-Text styles
-- S4. `preferredFont(forTextStyle:)` for all 13 styles, recorded whole: point size, ascender, descender, line height, leading, cap
-  height, x-height. The seven of O1 equal the recorded values if the device stands at `.large`, or differ if it does not. The same
-  with nil traits: equal to the font without the argument, or not.
-
-System font
-- S5. `systemFont(ofSize:)` at 9, 10, 11, 12.5, 17, 19, 20, 28, 34 and 100: the seven metrics. Linear in the size with the factors of "Oracle
-  answers" and unrounded, or with a step at some size. The default weight is regular: equal as an object to
-  `systemFont(ofSize:weight:)` with `.regular`, or not.
-- S6. The seven metrics at 17 for each of the 9 weights: equal for all, or changing with the weight.
-- S7. `boldSystemFont(ofSize: 17)` against `systemFont(ofSize: 17, weight:)` for each of the 9 weights: which one is equal as an
-  object, and which one gives the same width for "Population: 123,456,789". Bold, semibold, or none.
-- S8. The same comparison for `headline` and for `body`, by width only: a text-style font may be unequal as an object although
-  its widths agree.
-- S9. The bold variant by D14, for `body`, `title1` and `headline`: the descriptor is nil or not; size 0 keeps the point size of the style, or gives
-  another; a size of 20 wins over it; the traits of the result contain `traitBold`; the vertical metrics equal those of
-  the style, or not. Its widths equal those of `systemFont` at that size in semibold, in bold, or in neither. For `headline`, whether
-  `symbolicTraits` contains `traitBold` before the change. `traitBold` assigned to a font that is bold already changes nothing, or
-  the weight.
-
-Fonts by name (BIZ UDGothic, exactly)
-- S10. Both faces at 12.5, 13, 17 and 20: the seven metrics. CoreText gives at 20 an ascent of 17.59765625 and a descent of 2.40234375
-  with leading 0 (LineMeasure, U1). `UIFont` gives the same numbers with the descender negative, or rounded ones. The line height is the sum,
-  20 at 20, or the rounded-up extent of one line, 21 (LineMeasure, U28). At 12.5 and 13 the sum equals the size and a
-  rounded value does not at 12.5.
-- S11. `init(name:size:)` with the PostScript name, the family name, the full name, the PostScript name in lower case, an unknown name and
-  the empty name: nil, or a font, by its `fontName` where that is one of the test faces. CoreText always gives a font
-  (LineMeasure, D1), so nil for the unknown name tells the two apart.
-- S12. `fontName` and `familyName` of both faces. The bold variant of the regular face by D14: the bold face, nil, or
-  the regular face again.
-- S13. `size(withAttributes:)` with both faces at 12.5, 13 and 20: the width is the unrounded sum of the advances, or rounded up. The height is
-  `lineHeight`, or CoreText's suggested height. For "Countries", the empty string, "ab   " with its trailing spaces counted or not,
-  and "aa\nbb", whose height is two line heights or two baseline steps and an extent.
-
-Objects
-- S14. Two fonts of the same name and size, two of the same style, and two of the same system size and weight: equal, with equal hashes.
-  Unequal where the size, the face or the weight differs. Record equality, not identity, since D1 leaves the reuse of objects open.
-- S15. `withSize(_:)` from 20 to 13 for a BIZ face, for `body` and for a bold system font: equal to the font made at 13 directly, by `==` and
-  by all metrics. `copy()` equals the font.
+The default-style table and named-weight ratios in the implementation come
+from these public records. The ratios observed at 17 are used provisionally
+for other system sizes. This does not establish the optical-sizing rule.
 
 ## Not probed
+
+- The optical-size rule for system x-height, especially sizes between 19 and
+  34, and how resizing a font preserves its optical design. Record x-height
+  across sizes and all weights, including custom raw weights, and compare
+  a resized font with a directly created one of the same characteristics.
+- `preferredFont(forTextStyle:)` with an unknown style.
 
 - Sizes of 0 and below, NaN and infinity in the factories and in `init(name:size:)`: the pages ask for a size above 0. Inputs that would settle
   them: `systemFont(ofSize: 0)` and `UIFont(name: "BIZUDGothic-Regular", size: -1)`, each in a probe of its own.

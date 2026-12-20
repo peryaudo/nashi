@@ -7,20 +7,49 @@ internal import NashiRuntime
 
 @objc(UIFont)
 open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
+    internal let size: CGFloat
+    internal let weight: Weight
+    internal let style: TextStyle?
+    internal let boldFactory: Bool
+
+    private init(size: CGFloat, weight: Weight, style: TextStyle? = nil, boldFactory: Bool = false) {
+        precondition(size.isFinite && size > 0 && weight.rawValue.isFinite)
+        self.size = size
+        self.weight = weight
+        self.style = style
+        self.boldFactory = boldFactory
+        super.init()
+    }
+
     public init?(name fontName: String, size fontSize: CGFloat) { nashiUnimplemented("UIFont.init(name:size:)") }
-    public init(descriptor: UIFontDescriptor, size pointSize: CGFloat) { nashiUnimplemented("UIFont.init(descriptor:size:)") }
+    public convenience init(descriptor: UIFontDescriptor, size pointSize: CGFloat) {
+        precondition(pointSize.isFinite && pointSize >= 0)
+        let font = descriptor.font
+        self.init(size: pointSize > 0 ? pointSize : font.pointSize,
+                  weight: font.weight, style: font.style, boldFactory: font.boldFactory)
+    }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIFont.init(coder:)") }
 
-    open class func preferredFont(forTextStyle style: UIFont.TextStyle) -> UIFont { nashiUnimplemented("UIFont.preferredFont(forTextStyle:)") }
+    open class func preferredFont(forTextStyle style: UIFont.TextStyle) -> UIFont {
+        guard let metrics = style.metricsAtDefaultSize else { nashiUnimplemented("UIFont.preferredFont(forTextStyle:)") }
+        return system(size: metrics.size, weight: style == .headline || style == .extraLargeTitle2 ? .semibold : .regular, style: style)
+    }
     open class func preferredFont(
         forTextStyle style: UIFont.TextStyle, compatibleWith traitCollection: UITraitCollection?
-    ) -> UIFont { nashiUnimplemented("UIFont.preferredFont(forTextStyle:compatibleWith:)") }
-    open class func systemFont(ofSize fontSize: CGFloat) -> UIFont { nashiUnimplemented("UIFont.systemFont(ofSize:)") }
-    open class func systemFont(ofSize fontSize: CGFloat, weight: UIFont.Weight) -> UIFont { nashiUnimplemented("UIFont.systemFont(ofSize:weight:)") }
+    ) -> UIFont {
+        guard traitCollection == nil else { nashiUnimplemented("UIFont.preferredFont(forTextStyle:compatibleWith:)") }
+        return preferredFont(forTextStyle: style)
+    }
+    open class func systemFont(ofSize fontSize: CGFloat) -> UIFont { systemFont(ofSize: fontSize, weight: .regular) }
+    open class func systemFont(ofSize fontSize: CGFloat, weight: UIFont.Weight) -> UIFont { system(size: fontSize, weight: weight) }
     open class func systemFont(
         ofSize fontSize: CGFloat, weight: UIFont.Weight, width: UIFont.Width
     ) -> UIFont { nashiUnimplemented("UIFont.systemFont(ofSize:weight:width:)") }
-    open class func boldSystemFont(ofSize fontSize: CGFloat) -> UIFont { nashiUnimplemented("UIFont.boldSystemFont(ofSize:)") }
+    open class func boldSystemFont(ofSize fontSize: CGFloat) -> UIFont { system(size: fontSize, weight: .semibold, boldFactory: true) }
+
+    internal static func system(size: CGFloat, weight: Weight, style: TextStyle? = nil, boldFactory: Bool = false) -> UIFont {
+        UIFont(size: size, weight: weight, style: style, boldFactory: boldFactory)
+    }
     open class func italicSystemFont(ofSize fontSize: CGFloat) -> UIFont { nashiUnimplemented("UIFont.italicSystemFont(ofSize:)") }
     open class func monospacedSystemFont(ofSize fontSize: CGFloat, weight: UIFont.Weight) -> UIFont {
         nashiUnimplemented("UIFont.monospacedSystemFont(ofSize:weight:)")
@@ -28,86 +57,138 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open class func monospacedDigitSystemFont(ofSize fontSize: CGFloat, weight: UIFont.Weight) -> UIFont {
         nashiUnimplemented("UIFont.monospacedDigitSystemFont(ofSize:weight:)")
     }
-    open func withSize(_ fontSize: CGFloat) -> UIFont { nashiUnimplemented("UIFont.withSize(_:)") }
+    open func withSize(_ fontSize: CGFloat) -> UIFont {
+        precondition(fontSize.isFinite && fontSize > 0)
+        return UIFont(size: fontSize, weight: weight, style: style, boldFactory: boldFactory)
+    }
 
     open class var familyNames: [String] { nashiUnimplemented("UIFont.familyNames") }
     open class func fontNames(forFamilyName familyName: String) -> [String] { nashiUnimplemented("UIFont.fontNames(forFamilyName:)") }
     open var familyName: String { nashiUnimplemented("UIFont.familyName") }
     open var fontName: String { nashiUnimplemented("UIFont.fontName") }
 
-    open var pointSize: CGFloat { nashiUnimplemented("UIFont.pointSize") }
-    open var ascender: CGFloat { nashiUnimplemented("UIFont.ascender") }
-    open var descender: CGFloat { nashiUnimplemented("UIFont.descender") }
-    open var leading: CGFloat { nashiUnimplemented("UIFont.leading") }
-    open var capHeight: CGFloat { nashiUnimplemented("UIFont.capHeight") }
-    open var xHeight: CGFloat { nashiUnimplemented("UIFont.xHeight") }
-    open var lineHeight: CGFloat { nashiUnimplemented("UIFont.lineHeight") }
+    open var pointSize: CGFloat { size }
+    open var ascender: CGFloat { pointSize * 1950 / 2048 }
+    open var descender: CGFloat { -pointSize * 494 / 2048 }
+    open var leading: CGFloat {
+        guard let metrics = style?.metricsAtDefaultSize else { return 0 }
+        return metrics.leading * pointSize / metrics.size
+    }
+    open var capHeight: CGFloat { pointSize * 1443 / 2048 }
+    open var xHeight: CGFloat {
+        // The complete default-style domain is measured. System-font optical
+        // sizing across arbitrary sizes and weights needs further observation.
+        if let metrics = style?.metricsAtDefaultSize {
+            return pointSize * metrics.xUnits / 2048
+        }
+        return pointSize * weight.xUnitsAtDefaultSize / 2048
+    }
+    open var lineHeight: CGFloat { ascender - descender }
 
-    open class var labelFontSize: CGFloat { nashiUnimplemented("UIFont.labelFontSize") }
-    open class var buttonFontSize: CGFloat { nashiUnimplemented("UIFont.buttonFontSize") }
-    open class var smallSystemFontSize: CGFloat { nashiUnimplemented("UIFont.smallSystemFontSize") }
-    open class var systemFontSize: CGFloat { nashiUnimplemented("UIFont.systemFontSize") }
-    open var fontDescriptor: UIFontDescriptor { nashiUnimplemented("UIFont.fontDescriptor") }
+    open class var labelFontSize: CGFloat { 17 }
+    open class var buttonFontSize: CGFloat { 18 }
+    open class var smallSystemFontSize: CGFloat { 12 }
+    open class var systemFontSize: CGFloat { 14 }
+    open var fontDescriptor: UIFontDescriptor { UIFontDescriptor(font: self) }
 
     open class var supportsSecureCoding: Bool { nashiUnimplemented("UIFont.supportsSecureCoding") }
     open func encode(with coder: NSCoder) { nashiUnimplemented("UIFont.encode(with:)") }
-    open func copy(with zone: NSZone? = nil) -> Any { nashiUnimplemented("UIFont.copy(with:)") }
-    open override func isEqual(_ object: Any?) -> Bool { nashiUnimplemented("UIFont.isEqual(_:)") }
-    open override var hash: Int { nashiUnimplemented("UIFont.hash") }
+    open func copy(with zone: NSZone? = nil) -> Any { self }
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? UIFont else { return false }
+        return size == other.size && weight == other.weight && style == other.style && boldFactory == other.boldFactory
+    }
+    open override var hash: Int {
+        var hasher = Hasher()
+        hasher.combine(size)
+        hasher.combine(weight)
+        hasher.combine(style)
+        hasher.combine(boldFactory)
+        return hasher.finalize()
+    }
 }
 
 extension UIFont {
     public struct TextStyle: RawRepresentable, Hashable, Sendable {
-        public init(rawValue: String) { nashiUnimplemented("UIFont.TextStyle.init(rawValue:)") }
-        public var rawValue: String { nashiUnimplemented("UIFont.TextStyle.rawValue") }
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public let rawValue: String
 
-        public static var extraLargeTitle: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.extraLargeTitle") }
-        public static var extraLargeTitle2: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.extraLargeTitle2") }
-        public static var largeTitle: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.largeTitle") }
-        public static var title1: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.title1") }
-        public static var title2: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.title2") }
-        public static var title3: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.title3") }
-        public static var headline: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.headline") }
-        public static var subheadline: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.subheadline") }
-        public static var body: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.body") }
-        public static var callout: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.callout") }
-        public static var footnote: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.footnote") }
-        public static var caption1: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.caption1") }
-        public static var caption2: UIFont.TextStyle { nashiUnimplemented("UIFont.TextStyle.caption2") }
+        public static var extraLargeTitle: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleExtraLargeTitle") }
+        public static var extraLargeTitle2: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleExtraLargeTitle2") }
+        public static var largeTitle: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleTitle0") }
+        public static var title1: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleTitle1") }
+        public static var title2: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleTitle2") }
+        public static var title3: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleTitle3") }
+        public static var headline: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleHeadline") }
+        public static var subheadline: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleSubhead") }
+        public static var body: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleBody") }
+        public static var callout: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleCallout") }
+        public static var footnote: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleFootnote") }
+        public static var caption1: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleCaption1") }
+        public static var caption2: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleCaption2") }
+        // Complete default-style domain, from preferred_* public records.
+        internal var metricsAtDefaultSize: (size: CGFloat, leading: CGFloat, xUnits: CGFloat)? {
+            switch self {
+            case .largeTitle: return (34, 0.425781, 1040)
+            case .title1: return (28, 0.585937, 1040)
+            case .title2: return (22, 1.746094, 1058)
+            case .title3: return (20, 1.132813, 1069)
+            case .headline: return (17, 1.712891, 1093)
+            case .subheadline: return (15, 2.099609, 1078)
+            case .body: return (17, 1.712891, 1078)
+            case .callout: return (16, 1.90625, 1078)
+            case .footnote: return (13, 2.486328, 1078)
+            case .caption1: return (12, 1.679687, 1078)
+            case .caption2: return (11, -0.126953, 1078)
+            case .extraLargeTitle: return (36, -0.960937, 1072)
+            case .extraLargeTitle2: return (28, 0.585937, 1072)
+            default: return nil
+            }
+        }
+
     }
 
     @frozen public struct Weight: RawRepresentable, Hashable, Comparable, Sendable, BitwiseCopyable {
-        public init(_ rawValue: CGFloat) { nashiUnimplemented("UIFont.Weight.init(_:)") }
-        public init(rawValue: CGFloat) { nashiUnimplemented("UIFont.Weight.init(rawValue:)") }
-        public var rawValue: CGFloat { nashiUnimplemented("UIFont.Weight.rawValue") }
-        public static func < (lhs: UIFont.Weight, rhs: UIFont.Weight) -> Bool { nashiUnimplemented("UIFont.Weight.<(_:_:)") }
+        public init(_ rawValue: CGFloat) { self.rawValue = rawValue }
+        public init(rawValue: CGFloat) { self.rawValue = rawValue }
+        public let rawValue: CGFloat
+        public static func < (lhs: UIFont.Weight, rhs: UIFont.Weight) -> Bool { lhs.rawValue < rhs.rawValue }
 
-        public static var ultraLight: UIFont.Weight { nashiUnimplemented("UIFont.Weight.ultraLight") }
-        public static var thin: UIFont.Weight { nashiUnimplemented("UIFont.Weight.thin") }
-        public static var light: UIFont.Weight { nashiUnimplemented("UIFont.Weight.light") }
-        public static var regular: UIFont.Weight { nashiUnimplemented("UIFont.Weight.regular") }
-        public static var medium: UIFont.Weight { nashiUnimplemented("UIFont.Weight.medium") }
-        public static var semibold: UIFont.Weight { nashiUnimplemented("UIFont.Weight.semibold") }
-        public static var bold: UIFont.Weight { nashiUnimplemented("UIFont.Weight.bold") }
-        public static var heavy: UIFont.Weight { nashiUnimplemented("UIFont.Weight.heavy") }
-        public static var black: UIFont.Weight { nashiUnimplemented("UIFont.Weight.black") }
+        public static var ultraLight: UIFont.Weight { Weight(CGFloat(Float(-0.8))) }
+        public static var thin: UIFont.Weight { Weight(CGFloat(Float(-0.6))) }
+        public static var light: UIFont.Weight { Weight(CGFloat(Float(-0.4))) }
+        public static var regular: UIFont.Weight { Weight(CGFloat(Float(0))) }
+        public static var medium: UIFont.Weight { Weight(CGFloat(Float(0.23))) }
+        public static var semibold: UIFont.Weight { Weight(CGFloat(Float(0.3))) }
+        public static var bold: UIFont.Weight { Weight(CGFloat(Float(0.4))) }
+        public static var heavy: UIFont.Weight { Weight(CGFloat(Float(0.56))) }
+        public static var black: UIFont.Weight { Weight(CGFloat(Float(0.62))) }
+        internal var xUnitsAtDefaultSize: CGFloat {
+            let metrics: [(Weight, CGFloat)] = [
+                (.ultraLight, 1076), (.thin, 1077), (.light, 1077),
+                (.regular, 1078), (.medium, 1086), (.semibold, 1093),
+                (.bold, 1101), (.heavy, 1113), (.black, 1124),
+            ]
+            return metrics.min { abs($0.0.rawValue - rawValue) < abs($1.0.rawValue - rawValue) }!.1
+        }
+
     }
 
     @frozen public struct Width: RawRepresentable, Hashable, Comparable, Sendable, BitwiseCopyable {
-        public init(_ rawValue: CGFloat) { nashiUnimplemented("UIFont.Width.init(_:)") }
-        public init(rawValue: CGFloat) { nashiUnimplemented("UIFont.Width.init(rawValue:)") }
-        public var rawValue: CGFloat { nashiUnimplemented("UIFont.Width.rawValue") }
-        public static func < (lhs: UIFont.Width, rhs: UIFont.Width) -> Bool { nashiUnimplemented("UIFont.Width.<(_:_:)") }
+        public init(_ rawValue: CGFloat) { self.rawValue = rawValue }
+        public init(rawValue: CGFloat) { self.rawValue = rawValue }
+        public let rawValue: CGFloat
+        public static func < (lhs: UIFont.Width, rhs: UIFont.Width) -> Bool { lhs.rawValue < rhs.rawValue }
 
-        public static var compressed: UIFont.Width { nashiUnimplemented("UIFont.Width.compressed") }
-        public static var condensed: UIFont.Width { nashiUnimplemented("UIFont.Width.condensed") }
-        public static var standard: UIFont.Width { nashiUnimplemented("UIFont.Width.standard") }
-        public static var expanded: UIFont.Width { nashiUnimplemented("UIFont.Width.expanded") }
+        public static var compressed: UIFont.Width { Width(CGFloat(Float(-0.3))) }
+        public static var condensed: UIFont.Width { Width(CGFloat(Float(-0.2))) }
+        public static var standard: UIFont.Width { Width(CGFloat(Float(0))) }
+        public static var expanded: UIFont.Width { Width(CGFloat(Float(0.2))) }
     }
 }
 
 extension NSAttributedString.Key {
-    public static var font: NSAttributedString.Key { nashiUnimplemented("NSAttributedString.Key.font") }
+    public static var font: NSAttributedString.Key { NSAttributedString.Key("NSFont") }
 }
 
 extension NSString {

@@ -8,22 +8,30 @@ internal import NashiRuntime
 
 @objc(UIFontDescriptor)
 open class UIFontDescriptor: NSObject, @unchecked Sendable {
-    private init(unavailable: Void) { nashiUnimplemented("UIFontDescriptor.init") }
+    internal let font: UIFont
 
-    open var pointSize: CGFloat { nashiUnimplemented("UIFontDescriptor.pointSize") }
-    open var postscriptName: String { nashiUnimplemented("UIFontDescriptor.postscriptName") }
-    open var symbolicTraits: UIFontDescriptor.SymbolicTraits { nashiUnimplemented("UIFontDescriptor.symbolicTraits") }
+    internal init(font: UIFont) {
+        self.font = font
+        super.init()
+    }
+
+    open var pointSize: CGFloat { font.pointSize }
+    open var postscriptName: String { font.fontName }
+    open var symbolicTraits: UIFontDescriptor.SymbolicTraits { font.weight >= .semibold ? .traitBold : [] }
     open func withSymbolicTraits(_ symbolicTraits: UIFontDescriptor.SymbolicTraits) -> UIFontDescriptor? {
-        nashiUnimplemented("UIFontDescriptor.withSymbolicTraits(_:)")
+        guard symbolicTraits.subtracting(.traitBold).isEmpty else { return nil }
+        let bold = symbolicTraits.contains(.traitBold)
+        if bold == (font.weight >= .semibold) { return self }
+        return UIFontDescriptor(font: UIFont.system(size: font.pointSize, weight: bold ? .semibold : .regular, style: font.style))
     }
 }
 
 extension UIFontDescriptor {
     @frozen public struct SymbolicTraits: OptionSet, Sendable, BitwiseCopyable {
-        public init(rawValue: UInt32) { nashiUnimplemented("UIFontDescriptor.SymbolicTraits.init(rawValue:)") }
-        public var rawValue: UInt32 { nashiUnimplemented("UIFontDescriptor.SymbolicTraits.rawValue") }
+        public init(rawValue: UInt32) { self.rawValue = rawValue }
+        public let rawValue: UInt32
 
-        public static var traitItalic: SymbolicTraits { nashiUnimplemented("UIFontDescriptor.SymbolicTraits.traitItalic") }
-        public static var traitBold: SymbolicTraits { nashiUnimplemented("UIFontDescriptor.SymbolicTraits.traitBold") }
+        public static var traitItalic: SymbolicTraits { SymbolicTraits(rawValue: 1) }
+        public static var traitBold: SymbolicTraits { SymbolicTraits(rawValue: 2) }
     }
 }
