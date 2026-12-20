@@ -2867,7 +2867,7 @@ extension Slider: LayoutView {
 
 extension Picker: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker automatic style") }
+        guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker.body") }
         let options = engine.build(content, node: node.child(0), environment: environment, revision: revision).options
         let selectedValue = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
         let tags = options.map { option -> SelectionValue? in
