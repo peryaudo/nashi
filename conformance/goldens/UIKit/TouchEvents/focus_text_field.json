@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/TouchEvents/focus_text_field",
+  "records": [
+    {
+      "key": "detachedEligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "detachedFocused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "windowIsKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attachedEligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeAcquisition",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterAcquisition",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resignationEligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterResignation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removedEligible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedFocused",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f5c556b7ce439f2f95ca78ffc6561bd22040d02f0c267e7ef8e22374ea18872"
+}
