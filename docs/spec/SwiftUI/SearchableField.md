@@ -123,7 +123,7 @@ What the at-rest cases need of these, from the goldens cited under "Oracle answe
 - With `refreshable` on the list the tree holds one `UIRefreshControl`, and exactly one scroll view returns it from `refreshControl`, at the frame R3 cites; with
   `refreshable` on a fixed-size view neither exists. So `UIScrollView.refreshControl` must be readable, and the refresh region of the target must be that control.
 - Unspecified: confirm with a probe — `isRefreshing` of that control at rest: `false` (as the documentation's meaning implies with no refresh triggered) or `true`.
-  The public `refreshable_idle_flag` walk reads it at rest; oracle answer pending.
+  The oracle golden for `refreshable_idle_flag` records `[false]`: one control whose `isRefreshing` is false at rest.
 - Unspecified: confirm with a probe — the raw values of `UISearchBar.Style` cases: `0, 1, 2` in declaration order, or other. `UIKit/UISearchBar/Style_raw_values` records all three; oracle answer pending.
 
 ## How to observe
