@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenter_current",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fa23f63309ad7b23ace0ff4761679edfecce13530e7e31376c70c47e7a01f58"
+}

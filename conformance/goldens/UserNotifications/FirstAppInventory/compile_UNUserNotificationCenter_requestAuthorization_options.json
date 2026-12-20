@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_UNUserNotificationCenter_requestAuthorization_options",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f77dbebf02f85658bf7855db407478e17812ea227cf0cd87bc5d437f58cb88c"
+}

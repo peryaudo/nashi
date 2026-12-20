@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_UNAuthorizationStatus_ephemeral",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9b06d8a123303e596257dbfd93d5119718843e589b6c9d4abab6ed4dc5b5629"
+}

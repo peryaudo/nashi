@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_UNNotificationSettings_authorizationStatus",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cedc13a245f930effb5bd395a8f9a411dbadc14766fd4199a9c325b34f63bbb0"
+}

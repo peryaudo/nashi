@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_conformances_UNAuthorizationStatus",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3320d68da0422ec65a7fb56eeaaf7389ac98e74e566b908b9699388bfd733168"
+}
