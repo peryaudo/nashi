@@ -4,8 +4,8 @@ import Glibc
 
 // Drawing-independent geometry. Angles and winding are in the path's own
 // coordinate system. The public API layer can choose its own element ordering.
-@_spi(NashiImplementation) public struct PathCore {
-    public enum Element: Hashable {
+struct PathCore {
+    enum Element: Hashable {
         case move(CGPoint)
         case line(CGPoint)
         case quad(control: CGPoint, end: CGPoint)
@@ -24,7 +24,7 @@ import Glibc
         }
     }
 
-    public enum FillRule { case winding, evenOdd }
+    enum FillRule { case winding, evenOdd }
 
     struct Polyline {
         var points: [CGPoint]
@@ -33,15 +33,13 @@ import Glibc
 
     var elements: [Element] = []
 
-    public init(elements: [Element] = []) { self.elements = elements }
-
     func applying(_ transform: CGAffineTransform) -> PathCore {
         PathCore(elements: elements.map { $0.applying(transform) })
     }
 
     // Invalid coordinates are retained in path values, but cannot contribute
     // coverage. Keep independent finite contours available for drawing.
-    public var finiteContours: PathCore {
+    var finiteContours: PathCore {
         var result = PathCore()
         var contour: [Element] = []
         var valid = true
@@ -193,7 +191,7 @@ import Glibc
     }
 
     var controlBounds: CGRect { bounds(tight: false) }
-    public var curveBounds: CGRect { bounds(tight: true) }
+    var curveBounds: CGRect { bounds(tight: true) }
 
     private func bounds(tight: Bool) -> CGRect {
         var result = CGRect.null
@@ -216,7 +214,7 @@ import Glibc
         }
     }
 
-    public func contains(_ point: CGPoint, rule: FillRule) -> Bool {
+    func contains(_ point: CGPoint, rule: FillRule) -> Bool {
         guard point.x.isFinite && point.y.isFinite else { return false }
         var winding = 0
         for subpath in subpaths {
@@ -348,4 +346,32 @@ private struct Bezier {
         }
         return result
     }
+}
+
+// Nashi-owned Swift ABI bridge for SwiftUI's element-backed paths. The
+// command identifiers are 0 move, 1 line, 2 quadratic, 3 cubic, and 4 close.
+// Points are in control-point-first order with the endpoint last.
+private func pathCore(from commands: [(UInt8, [CGPoint])]) -> PathCore {
+    PathCore(elements: commands.map { kind, points in
+        switch (kind, points.count) {
+        case (0, 1): return .move(points[0])
+        case (1, 1): return .line(points[0])
+        case (2, 2): return .quad(control: points[0], end: points[1])
+        case (3, 3): return .cubic(control1: points[0], control2: points[1], end: points[2])
+        case (4, 0): return .close
+        default: preconditionFailure("Invalid Nashi path command")
+        }
+    })
+}
+
+@_silgen_name("_NashiSwiftUIPathBounds")
+@usableFromInline
+internal func nashiSwiftUIPathBounds(_ commands: [(UInt8, [CGPoint])]) -> CGRect {
+    pathCore(from: commands).finiteContours.curveBounds
+}
+
+@_silgen_name("_NashiSwiftUIPathContains")
+@usableFromInline
+internal func nashiSwiftUIPathContains(_ commands: [(UInt8, [CGPoint])], _ point: CGPoint, _ evenOdd: Bool) -> Bool {
+    pathCore(from: commands).finiteContours.contains(point, rule: evenOdd ? .evenOdd : .winding)
 }

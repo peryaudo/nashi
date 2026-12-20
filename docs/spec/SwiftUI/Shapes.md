@@ -22,6 +22,7 @@ The first app and its package `EnvironmentOverrides` use these calls ([first-app
 `RoundedRectangle(cornerRadius:)` with `inset(by:)` and then `fill(_:)`, `Rectangle().hidden()`, and a type of its own that conforms to `Shape`.
 
 `Path` holds its elements itself on the target. No member of this area may need a `CGPath` there. `Path.init(_:)` for a `CGPath` is declared and stays a trap.
+Bounds and hit testing share Core Graphics’ internal path geometry through a Nashi-owned Swift ABI bridge. The bridge carries command tags and point arrays, with controls preceding the endpoint, and declares no public path geometry types.
 
 ## Sources
 

@@ -1,22 +1,35 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Foundation
-@_spi(NashiImplementation) import CoreGraphics
+import CoreGraphics
+
+// Internal Swift ABI entry points defined in CoreGraphics/PathCore.swift.
+@_silgen_name("_NashiSwiftUIPathBounds")
+private func nashiSwiftUIPathBounds(_ commands: [(UInt8, [CGPoint])]) -> CGRect
+
+@_silgen_name("_NashiSwiftUIPathContains")
+private func nashiSwiftUIPathContains(_ commands: [(UInt8, [CGPoint])], _ point: CGPoint, _ evenOdd: Bool) -> Bool
 
 extension Path {
-    internal var core: PathCore {
-        PathCore(elements: elements.map {
+    private var geometryCommands: [(UInt8, [CGPoint])] {
+        elements.map {
             switch $0 {
-            case .move(let p): .move(p)
-            case .line(let p): .line(p)
-            case .quadCurve(let p, let c): .quad(control: c, end: p)
-            case .curve(let p, let a, let b): .cubic(control1: a, control2: b, end: p)
-            case .closeSubpath: .close
+            case .move(let p): (0, [p])
+            case .line(let p): (1, [p])
+            case .quadCurve(let p, let c): (2, [c, p])
+            case .curve(let p, let a, let b): (3, [a, b, p])
+            case .closeSubpath: (4, [])
             }
-        })
+        }
     }
 
-    public var boundingRect: CGRect { rectangleBounds ?? roundedBounds ?? core.finiteContours.curveBounds }
+    public var boundingRect: CGRect {
+        rectangleBounds ?? roundedBounds ?? nashiSwiftUIPathBounds(geometryCommands)
+    }
+
+    internal func containsForHitTesting(_ point: CGPoint, evenOdd: Bool) -> Bool {
+        nashiSwiftUIPathContains(geometryCommands, point, evenOdd)
+    }
 
     public var currentPoint: CGPoint? {
         if let rectangleBounds { return rectangleBounds.origin }

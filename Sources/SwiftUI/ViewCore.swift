@@ -4,7 +4,7 @@
 import Foundation
 import Observation
 import UIKit
-@_spi(NashiImplementation) import CoreGraphics
+import CoreGraphics
 import QuartzCore
 import Combine
 internal import NashiRuntime
@@ -1044,9 +1044,9 @@ extension GeometryReader: LayoutView {
         let path: Path
         let evenOdd: Bool
         func contains(_ point: CGPoint) -> Bool {
-            rect.contains(point) && path.core.finiteContours.contains(
+            rect.contains(point) && path.containsForHitTesting(
                 CGPoint(x: point.x - rect.minX, y: point.y - rect.minY),
-                rule: evenOdd ? .evenOdd : .winding)
+                evenOdd: evenOdd)
         }
     }
     fileprivate struct TapRegion {
