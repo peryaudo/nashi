@@ -162,13 +162,18 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - V1. When `body` is first evaluated: in `init(rootView:)`, on loading the view, on entering the window, or at layout. Record the count after each.
 - V2. The number of evaluations for the first appearance of a root with one child.
 - V3. After one state change: evaluations of the view that reads it, its parent, and a child whose stored values are unchanged.
-- V4. Whether setting a state to an equal value evaluates again, for an `Equatable` type and for one that is not.
+- V4. Whether setting a state to an equal value evaluates again, for an `Equatable` type and for one that is not,
+  including a non-Equatable enum whose case changes with an unchanged payload.
 - V5. Whether changing a state that `body` does not read evaluates it, also where only `$state` is passed to a child.
+  Compare state read in a deferred `GeometryReader` closure and a projected binding read in a `ForEach` closure,
+  counting the owner and each closure separately after changes.
 - V6. Whether several changes in one turn give one evaluation, also for two states.
 - V7. Whether the evaluation happens inside the assignment, at `layoutIfNeeded()`, or in a later turn (D14).
 - V8. A child with a stored value that changed and one with equal values, under a re-evaluated parent: which are evaluated. Also a child that
   holds a closure, and one that holds a reference.
 - V9. Whether `update()` of a custom `DynamicProperty` runs once for each evaluation, and its order with `body`.
+  With nested `@State` and `@Environment`, record the values seen in `update()` and `body` after a nested state write
+  and an inherited environment change, and whether the state persists.
 
 ### Structure and identity
 
@@ -183,6 +188,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - S8. `id(_:)` with an equal and with a changed value: state and evaluations.
 - S9. Whether assigning `rootView` a value of the same type keeps the state, and what it evaluates.
 - S10. A modifier on a `Group` of two: the number of evaluations of the modifier's `body` (two if it applies to each member, D5).
+  Compare subsequent evaluations when only its content changes, only its stored input changes, or neither changes
+  under an updated parent, and whether state inside the modifier persists across those steps.
 - S11. The number, frames and background of the UIKit views under the hosting view for `EmptyView`, `Color.red` and two colors.
 
 ### State and bindings
@@ -190,6 +197,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - B1. Reading and writing a `@State` value of a view that was never mounted: which value is read after the write.
 - B2. The initial value after the parent passes a different one to a child that is already there (D9 says it is ignored).
 - B3. How often the getter and the setter closures of a `Binding` run for one read and one write, in and out of `body`.
+  For a mounted binding backed by an ordinary object, compare a changed write and an equal write to discover
+  whether the binding itself invalidates the dependent view.
 - B4. Writing through `Binding.constant`: the value read afterwards.
 - B5. Writing to a member through `dynamicMember`: the number of sets on the base, and the evaluations.
 - B6. Writing nil, and a value, through the optional projection of a binding to a value; writing an `AnyHashable` of another type through the hashable
@@ -201,6 +210,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - E1. Evaluations after an environment value changes, for a view that reads it, one that does not, and one that reads another key.
 - E2. Whether setting an equal value evaluates the readers, for a type that is `Equatable` and one that is not.
 - E3. `@Environment` read on a view that is not mounted: the default or something else.
+  For an optional-valued custom key with a non-nil default, compare a sibling reading the default and one
+  receiving explicit nil, then a new value and nil again.
 - E4. Which of two nested modifiers for one key the view sees (D18 says the inner), and what `transformEnvironment` inside and outside of them gets.
 - E5. The defaults of a new `EnvironmentValues()` for `colorScheme`, `layoutDirection`, `locale`, `sizeCategory` and `accessibilityEnabled`, and the same
   values in a mounted view.
@@ -210,24 +221,28 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 ### Preferences and geometry
 
 - P1. Whether `onPreferenceChange` is called at the first appearance, also when the value equals the default, and whether before or after `layoutIfNeeded()` returns.
+  In particular, observe an optional preference whose initial value and default are nil, followed by a value
+  and a return to nil.
 - P2. The order and number of `reduce` calls for three siblings, and whether a sibling without a value takes part.
 - P3. Two `preference` modifiers for one key on one view: which value reaches the parent.
 - P4. Whether `EmptyView().preference(...)` gives a value.
 - P5. The origin of `.global` when the hosting view is at (20, 30) in the window: the window's or the hosting view's.
 - P6. How often the content closure of a `GeometryReader` runs at first appearance and after a size change; the sizes it sees.
+- P7. Geometry conversion to a named coordinate space with no view giving that name, compared to global and
+  local frames for a hosting view placed away from the window origin.
 
 ### Hosting controller
 
 - H1. Whether `init(rootView:)` loads the view, and whether `sizeThatFits(in:)` does.
 - H2. `sizeThatFits(in:)` of `Color.red` and of `EmptyView` for the proposals (100, 50), (0, 0) and greatest finite magnitude.
+  Record finite, zero, fully unbounded and height-unbounded proposals for roots with several children (`TupleView`,
+  `Group`, `ForEach`, and a custom view) and a `GeometryReader` to distinguish implicit vertical spacing and flexible
+  size behavior. Record negative infinity in both dimensions and in the height alone for color, empty and geometry roots.
 - H3. The background color and opacity of the hosting view.
 - H4. Evaluations when the window is hidden or the view removed, and a state is changed meanwhile.
 - H5. A state change while the hosting controller is a child of another controller.
 
 ## Not probed
-
-- Hosting size proposals containing negative infinity. The added infinite proposals use positive infinity; record the returned size and whether the controller loads.
-- Geometry conversion to a named coordinate space with no view giving that name: record the frame compared with global and local coordinates.
 
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
