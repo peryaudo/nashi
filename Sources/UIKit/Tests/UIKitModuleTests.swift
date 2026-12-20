@@ -1020,6 +1020,7 @@ final class UIKitTouchDeliveryTests: XCTestCase {
             }
             @MainActor final class Action: NSObject {
                 var count = 0
+                @objc func tappedWithoutArgument() { count += 1 }
                 @objc func tapped(_ recognizer: UITapGestureRecognizer) {
                     precondition(recognizer.state == .recognized)
                     precondition(recognizer.location(in: nil) == CGPoint(x: 15, y: 15))
@@ -1063,7 +1064,7 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 window.isHidden = false
                 let receiver = Receiver(frame: CGRect(x: 10, y: 10, width: 40, height: 40))
                 window.addSubview(receiver)
-                let front = UIView(frame: receiver.frame)
+                let front = Receiver(frame: receiver.frame)
                 front.isHidden = true
                 window.addSubview(front)
                 let app = App()
@@ -1082,6 +1083,11 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 receiver.phases = []
                 app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
                 precondition(receiver.phases == [.began, .ended])
+                front.alpha = 1
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(front.phases == [.began, .ended] && receiver.phases.isEmpty)
+                front.isHidden = true
                 let inner = UIView(frame: receiver.bounds)
                 receiver.addSubview(inner)
                 receiver.expectedHit = inner
@@ -1093,12 +1099,15 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 let action = Action()
                 let rec = UITapGestureRecognizer(target: action, action: #selector(Action.tapped(_:)))
                 rec.addTarget(action, action: #selector(Action.tapped(_:)))
+                let secondAction = Action()
+                rec.addTarget(secondAction, action: #selector(Action.tappedWithoutArgument))
                 receiver.addGestureRecognizer(rec)
                 receiver.phases = []
                 app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
                 precondition(receiver.phases == [.began, .cancelled])
+                precondition(action.count == 0 && secondAction.count == 0)
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
-                precondition(action.count == 1 && rec.state == .possible)
+                precondition(action.count == 1 && secondAction.count == 1 && rec.state == .possible)
                 rec.cancelsTouchesInView = false
                 receiver.phases = []
                 app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
@@ -1126,7 +1135,15 @@ final class UIKitTouchDeliveryTests: XCTestCase {
                 app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
                 precondition(receiver.phases.isEmpty)
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
-                precondition(action.count == 3)
+                precondition(action.count == 3 && secondAction.count == 3)
+                rec.delaysTouchesBegan = false
+                receiver.addSubview(inner)
+                receiver.expectedHit = inner
+                receiver.phases = []
+                app.injectTap(at: CGPoint(x: 15, y: 15), in: window)
+                precondition(receiver.phases == [.began, .cancelled])
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(action.count == 4 && secondAction.count == 4)
             }
             MainActor.assumeIsolated { verify() }
             """
