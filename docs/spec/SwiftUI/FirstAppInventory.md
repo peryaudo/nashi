@@ -210,7 +210,9 @@ an entry that names another. They are not changed. The new ones, by family:
   records that `ModifiedContent<Text, M>` compiles as a `View`, so the page's `DynamicViewContent`
   restriction is contradicted for that input. The inventory uses `Content : View`.
 - U7. `Optional : View` has no constraint on [Optional]. The golden `compile_conformances_Optional`
-  records that `Optional<Text>` compiles as a `View`. Whether `Optional<Int>` is refused stays open.
+  records that `Optional<Text>` compiles as a `View`. The new `compile_constraints_Optional_View`
+  records acceptance for an unconstrained generic wrapped type, a generic `Wrapped : View`,
+  `Optional<Int>` and `Optional<Text>`.
 - U8. The type of `ContentSizeCategory.allCases`: [CI] gives the associated type only. The existing golden shows
   that the member exists, not its type.
 - U9. The result builder methods with a parameter pack in `SceneBuilder`, and whether a `ToolbarContentBuilder`
@@ -231,6 +233,42 @@ an entry that names another. They are not changed. The new ones, by family:
 - U15. Check unconstrained `T` in `TupleView<T> : View` and unconstrained `Data` in
   `NavigationStack<Data, Text> : View`, and record any additional constraints the compiler requires.
 
+## Generic constraint witnesses
+
+The `compile_constraints_*` probes record the compiler's static overload choice. A local overload
+accepts any metatype and returns false. The more constrained overload requires the protocol under
+test and returns true. The compiler resolves the call at the point where the static type and
+generic conditions are known. This permits a single successful compile probe to record an
+insufficient constraint as false, without an intentionally ill-formed source or a runtime cast.
+No SwiftUI value is initialized or used. These are compile witnesses with boolean results, in
+addition to the earlier positive `compiles` witnesses.
+
+- U12: `compile_constraints_Binding_Sequence`, `compile_constraints_Binding_Collection`,
+  `compile_constraints_Binding_BidirectionalCollection` and
+  `compile_constraints_Binding_RandomAccessCollection` record the individual protocol's acceptance
+  under unconstrained, sequence, collection, bidirectional, random-access, mutable,
+  mutable-bidirectional and mutable-random-access generic conditions. The concrete types are an
+  array, range, set, type-erased sequence and integer.
+- U13: `compile_constraints_State_Sendable`, `compile_constraints_Environment_Sendable`
+  and `compile_constraints_Binding_Sendable` record acceptance under unconstrained,
+  sendable and sendable-metatype generic conditions, with concrete integer and mutable reference
+  types. The matching `_SendableMetatype` probes test that protocol on its own. The oracle compiles
+  these with Swift 6 language mode, which enables strict concurrency checking. The reference class
+  has mutable stored state and no sendability declaration. The constrained overloads use ordinary
+  imports and have no unchecked or preconcurrency annotations.
+- U14: `compile_constraints_ToolbarItem_Identifiable` and
+  `compile_constraints_ToolbarItem_ToolbarContent` test unconstrained ID, generic hashable ID,
+  concrete Int and Void separately.
+- U15: `compile_constraints_TupleView_View` and `compile_constraints_NavigationStack_View`
+  test unconstrained generic arguments alongside concrete types. The navigation helper retains
+  only the root's documented View constraint.
+- U7: `compile_constraints_Optional_View` compares unconstrained and View-constrained generic
+  Wrapped as well as Int and Text.
+
+The goldens for these witnesses must establish the conditions before the provisional entries
+can be treated as verified. A false result means the compiler did not select the constrained
+overload for that static type; it is not the text of a diagnostic from an ill-formed program.
+
 ## Pinned compiler observations
 
 Oracle request `001797744654796-f1a3c6fb` returned six build errors.
@@ -247,7 +285,7 @@ Oracle request `001797744654796-f1a3c6fb` returned six build errors.
   toolbar content result. The diagnostic rejects annotating the body as the concrete item type.
   The repaired conformer uses `some ToolbarContent`.
 
-The six repaired probes need a fresh oracle result.
+The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired probes.
 
 ## Not probed
 
@@ -255,7 +293,6 @@ The six repaired probes need a fresh oracle result.
   the area that implements the type.
 - The type in U8: assigning `allCases` to a constant typed `[ContentSizeCategory]`, and recording its elements in
   order, would settle it. `SwiftUI/EnvironmentTypes` needs both.
-- Whether `Optional<Int>` is no `View` (U7): a probe that is meant not to compile.
 - Underscored names the declarations mention and that have no page: see
   [the gaps file](../../known-gaps/SwiftUI/FirstAppInventory.md).
 - `#colorLiteral`, which the report lists as unresolved: an argument of `Color.init(_:)` there. Compiling
