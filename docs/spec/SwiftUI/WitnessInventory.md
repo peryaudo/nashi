@@ -203,9 +203,14 @@ trap until their owning areas implement SwiftUI rendering.
 
 ## Group associated type lookup follow-up
 
-The Scene and ToolbarContent cases of U1 query `T.Body` through `T: Scene` and
-`T: ToolbarContent`, respectively, instantiated with the same Group
-specializations as before. This measures the associated type of the selected
-protocol conformance and retains the `isNever` observation. The existing
-protocol associated type entries are `Scene.Body` and `ToolbarContent.Body` in
-`api-docs/SwiftUI.json`. The revised probes require fresh oracle answers.
+The original `body_kind_Group_Scene` and `body_kind_Group_ToolbarContent`
+oracle goldens establish that direct lookup of `Body` on
+`Group<WindowGroup<Text>>` and `Group<ToolbarItem<Void, Text>>` compiles and
+records `isNever: true`. The original direct lookup probes are restored.
+Separate public probes `body_kind_Group_Scene_generic` and
+`body_kind_Group_ToolbarContent_generic` measure `T.Body` through `T: Scene`
+and `T: ToolbarContent`, respectively, with the same specializations. The
+previous oracle answers for the generic forms also recorded `isNever: true`.
+The existing protocol associated type entries are `Scene.Body` and
+`ToolbarContent.Body` in `api-docs/SwiftUI.json`. Both forms require fresh
+oracle answers after this repair.
