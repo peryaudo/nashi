@@ -23,6 +23,7 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M11 First app first: declarations (ADR-0261)
 
+- [ ] app FirstApp/Compiles -- `tools/clone-apps clean-architecture-swiftui && ./nashi build apps/clean-architecture-swiftui/src` exits 0 and leaves the executable of the app.
 
 ## M6 First app first: images (ADR-0261)
 
@@ -62,8 +63,8 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M14 First app first: the scenario (ADR-0261)
 
-- [ ] app FirstApp/FirstScreen after=harness/app-scenario-run,FirstApp/Compiles,SwiftUI/AppScene,SwiftUI/NavigationStack,SwiftData/Query,NashiHost/NetworkStub,UserNotifications/Center -- `tools/app-scenario clean-architecture-swiftui --steps 0` exits 0: the app launches and the tree of its first screen matches the oracle's.
-- [ ] app FirstApp/Scenario after=FirstApp/FirstScreen,SwiftUI/Searchable,SwiftUI/Sheet,harness/oracle-app-scenario-steps -- `tools/app-scenario clean-architecture-swiftui` exits 0: the tree after every step of the scenario matches the oracle's.
+- [ ] app FirstApp/FirstScreen after=harness/app-scenario-run,FirstApp/Compiles,SwiftUI/AppScene,SwiftUI/NavigationStack,SwiftData/Query,NashiHost/NetworkStub,UserNotifications/Center -- `tools/clone-apps clean-architecture-swiftui && tools/app-scenario clean-architecture-swiftui --steps 0` exits 0: the app launches and the tree of its first screen matches the oracle's.
+- [ ] app FirstApp/Scenario after=FirstApp/FirstScreen,SwiftUI/Searchable,SwiftUI/Sheet,harness/oracle-app-scenario-steps -- `tools/clone-apps clean-architecture-swiftui && tools/app-scenario clean-architecture-swiftui` exits 0: the tree after every step of the scenario matches the oracle's.
 
 ## M6 CoreGraphics and ImageIO (started behind M5, ADR-0255; lines the first app does not need)
 
