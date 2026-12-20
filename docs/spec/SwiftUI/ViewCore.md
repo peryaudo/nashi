@@ -266,6 +266,9 @@ no late evaluation was recorded in these probes.
 - V5. Whether changing a state that `body` does not read evaluates it, also where only `$state` is passed to a child.
   Compare state read in a deferred `GeometryReader` closure and a projected binding read in a `ForEach` closure,
   counting the owner and each closure separately after changes.
+  Repeat these reads with the deferred view stored in a custom container and with a modifier wrapping its content alongside a sibling.
+  Count the owner, wrapper, modifier and deferred closures separately after two changes
+  (`geometry_deferred_container`, `geometry_deferred_modifier`, `foreach_deferred_container`, `foreach_deferred_modifier`).
   Also compare a deferred environment read conditional on GeometryReader width (E1).
   Compare changes to state and environment values after the latest body evaluation stops reading them,
   then resumes reading them. Also compare a mounted State write from a background queue followed by run-loop turns.
@@ -293,6 +296,8 @@ no late evaluation was recorded in these probes.
   then passed from stored arrays, and subsequently changing the ignored field twice and the compared field once (`child_array_custom_equality`).
   Compare stored dictionary and set inputs with custom element equality across repeated equal rebuilds, ignored-field changes and a compared-field change.
   Record their displayed elements in sorted order (`child_dictionary_set_custom_equality`).
+  Compare an Equatable class payload rebuilt on each parent evaluation, the same stored instance passed on unchanged, and a custom Equatable struct
+  with a String field across equal rebuilds, two ignored-field changes and a compared-field change (`child_reference_custom_equality`).
   Compare concrete class metatype and `Any.Type` inputs across unrelated parent updates and changes of the represented class
   (`child_metatype_inputs`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
@@ -419,7 +424,8 @@ The first three points and color values lie outside the bound of this area (see 
 
 - The synchronous preference feedback limit, if any, above 301 evaluations. Record counts immediately after layout and after later turns for longer bounded feedback sequences.
 
-- Custom Equatable payloads whose first assignment is equal in every field, then a changed ignored field, as well as payloads with reference-valued fields. Record writes, body values and counts across repeated changes to distinguish when semantic comparison begins.
+- Direct State and Environment custom Equatable payloads with reference-valued fields, and their first equal assignment followed by ignored-field changes.
+  Record writes, body values and counts across repeated changes to distinguish when semantic comparison begins. Stored child inputs and arrays have separate probes above.
 
 - A non-Equatable CustomReflectable value whose custom mirror omits a field when used as an environment value or a view input. The State case has a public probe.
 
