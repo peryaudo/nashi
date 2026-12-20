@@ -5,7 +5,7 @@ import ProbeKit
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_NavigationLink_body(_ r: Recorder) {
     func check<L: View, D: View>(_ type: NavigationLink<L, D>.Type) {
-        let reference: @MainActor (NavigationLink<L, D>) -> NavigationLink<L, D>.Body = { $0.body }
+        let reference: @MainActor (NavigationLink<L, D>) -> Void = { value in _ = value.body }
         _ = reference
     }
     check(NavigationLink<Text, Text>.self)

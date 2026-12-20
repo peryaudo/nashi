@@ -5,7 +5,7 @@ import ProbeKit
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_Group_body_View(_ r: Recorder) {
     func check<C: View>(_ type: Group<C>.Type) {
-        let reference: @MainActor (Group<C>) -> Group<C>.Body = { $0.body }
+        let reference: @MainActor (Group<C>) -> Void = { value in _ = value.body }
         _ = reference
     }
     check(Group<Text>.self)

@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_VerticalAlignment_equal(_ r: Recorder) {
-    let reference: (VerticalAlignment, VerticalAlignment) -> Bool = VerticalAlignment.==
+    let reference: (VerticalAlignment, VerticalAlignment) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

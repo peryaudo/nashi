@@ -2,13 +2,14 @@
 import SwiftUI
 import ProbeKit
 
-private nonisolated func reference(_ value: Image) -> Image.Body {
-    value.body
+@MainActor
+private func reference<V: View>(_ value: V) {
+    _ = value.body
 }
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_nonisolated_Image(_ r: Recorder) {
-    let read: (Image) -> Image.Body = reference
+    let read: @MainActor (Image) -> Void = { reference($0) }
     _ = read
     r.record("compiles", true)
 }

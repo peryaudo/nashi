@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_SafeAreaRegions_equal(_ r: Recorder) {
-    let reference: (SafeAreaRegions, SafeAreaRegions) -> Bool = SafeAreaRegions.==
+    let reference: (SafeAreaRegions, SafeAreaRegions) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

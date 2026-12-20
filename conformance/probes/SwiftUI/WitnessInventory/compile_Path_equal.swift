@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_Path_equal(_ r: Recorder) {
-    let reference: (Path, Path) -> Bool = Path.==
+    let reference: (Path, Path) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

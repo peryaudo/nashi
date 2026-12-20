@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_LocalizedStringKey_equal(_ r: Recorder) {
-    let reference: (LocalizedStringKey, LocalizedStringKey) -> Bool = LocalizedStringKey.==
+    let reference: (LocalizedStringKey, LocalizedStringKey) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

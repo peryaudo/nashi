@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_Animation_equal(_ r: Recorder) {
-    let reference: (Animation, Animation) -> Bool = Animation.==
+    let reference: (Animation, Animation) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

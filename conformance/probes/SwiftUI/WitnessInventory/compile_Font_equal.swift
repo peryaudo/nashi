@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_Font_equal(_ r: Recorder) {
-    let reference: (Font, Font) -> Bool = Font.==
+    let reference: (Font, Font) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

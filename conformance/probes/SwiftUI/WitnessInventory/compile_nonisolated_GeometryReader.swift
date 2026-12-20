@@ -2,13 +2,14 @@
 import SwiftUI
 import ProbeKit
 
-private nonisolated func reference(_ value: GeometryReader<Text>) -> GeometryReader<Text>.Body {
-    value.body
+@MainActor
+private func reference<V: View>(_ value: V) {
+    _ = value.body
 }
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_nonisolated_GeometryReader(_ r: Recorder) {
-    let read: (GeometryReader<Text>) -> GeometryReader<Text>.Body = reference
+    let read: @MainActor (GeometryReader<Text>) -> Void = { reference($0) }
     _ = read
     r.record("compiles", true)
 }

@@ -2,13 +2,13 @@
 import SwiftUI
 import ProbeKit
 
-private nonisolated func reference(_ value: Toggle<Text>) -> Toggle<Text>.Body {
-    value.body
+private nonisolated func reference(_ value: Toggle<Text>) {
+    _ = value.body
 }
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_nonisolated_Toggle(_ r: Recorder) {
-    let read: (Toggle<Text>) -> Toggle<Text>.Body = reference
+    let read: (Toggle<Text>) -> Void = reference
     _ = read
     r.record("compiles", true)
 }

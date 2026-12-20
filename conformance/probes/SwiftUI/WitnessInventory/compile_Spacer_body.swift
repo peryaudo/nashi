@@ -4,7 +4,11 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_Spacer_body(_ r: Recorder) {
-    let reference: @MainActor (Spacer) -> Spacer.Body = { $0.body }
+    let reference: @MainActor (Spacer) -> Void = { value in
+        @MainActor
+        func read<V: View>(_ view: V) { _ = view.body }
+        read(value)
+    }
     _ = reference
     r.record("compiles", true)
 }

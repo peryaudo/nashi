@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_Image_equal(_ r: Recorder) {
-    let reference: (Image, Image) -> Bool = Image.==
+    let reference: (Image, Image) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

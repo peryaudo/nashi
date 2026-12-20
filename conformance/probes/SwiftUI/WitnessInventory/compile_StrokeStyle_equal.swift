@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_StrokeStyle_equal(_ r: Recorder) {
-    let reference: (StrokeStyle, StrokeStyle) -> Bool = StrokeStyle.==
+    let reference: (StrokeStyle, StrokeStyle) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

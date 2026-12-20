@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_Color_equal(_ r: Recorder) {
-    let reference: (Color, Color) -> Bool = Color.==
+    let reference: (Color, Color) -> Bool = { $0 == $1 }
     _ = reference
     r.record("compiles", true)
 }

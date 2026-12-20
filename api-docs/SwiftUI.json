@@ -10215,26 +10215,6 @@
       "note": "The member has no page under Animation; the page is that of the Hashable requirement. Availability is that of the entry Animation:Hashable."
     },
     {
-      "name": "AnyView.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: AnyView.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_AnyView_body",
-      "note": "The member has no page under AnyView; the page is that of the View requirement. Availability is that of the entry AnyView:View."
-    },
-    {
       "name": "Button.body",
       "kind": "property",
       "declaration": "@MainActor @preconcurrency var body: Button<Label>.Body { get }",
@@ -10274,26 +10254,6 @@
       "compileProbe": "SwiftUI/WitnessInventory/compile_Color_equal"
     },
     {
-      "name": "Color.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Color.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Color",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Color_body",
-      "note": "The member has no page under Color; the page is that of the View requirement. Availability is that of the entry Color:View."
-    },
-    {
       "name": "Color.description",
       "kind": "property",
       "declaration": "var description: String { get }",
@@ -10330,26 +10290,6 @@
       "url": "https://developer.apple.com/documentation/swiftui/color/hash(into:)",
       "area": "SwiftUI/Color",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Color_hash_into"
-    },
-    {
-      "name": "Divider.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Divider.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Layout",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Divider_body",
-      "note": "The member has no page under Divider; the page is that of the View requirement. Availability is that of the entry Divider:View."
     },
     {
       "name": "Edge.==(_:_:)",
@@ -10432,26 +10372,6 @@
       "note": "The member has no page under EdgeInsets; the page is that of the Equatable requirement. Availability is that of the entry EdgeInsets:Equatable."
     },
     {
-      "name": "EmptyView.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: EmptyView.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_EmptyView_body",
-      "note": "The member has no page under EmptyView; the page is that of the View requirement. Availability is that of the entry EmptyView:View."
-    },
-    {
       "name": "EnvironmentValues.description",
       "kind": "property",
       "declaration": "var description: String { get }",
@@ -10469,26 +10389,6 @@
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/description",
       "area": "SwiftUI/ViewCore",
       "compileProbe": "SwiftUI/WitnessInventory/compile_EnvironmentValues_description"
-    },
-    {
-      "name": "EquatableView.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: EquatableView<Content>.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Updates",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_EquatableView_body",
-      "note": "The member has no page under EquatableView; the page is that of the View requirement. Availability is that of the entry EquatableView:View."
     },
     {
       "name": "FillStyle.==(_:_:)",
@@ -10612,26 +10512,6 @@
       "note": "The member has no page under ForEach; the page is that of the View requirement. Availability and condition are those of the entry ForEach:View."
     },
     {
-      "name": "GeometryReader.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: GeometryReader<Content>.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_GeometryReader_body",
-      "note": "The member has no page under GeometryReader; the page is that of the View requirement. Availability is that of the entry GeometryReader:View."
-    },
-    {
       "name": "Group.body",
       "kind": "property",
       "declaration": "@MainActor @preconcurrency var body: Group<Content>.Body { get }",
@@ -10715,26 +10595,6 @@
       "note": "The member has no page under HorizontalAlignment; the page is that of the Equatable requirement. Availability is that of the entry HorizontalAlignment:Equatable."
     },
     {
-      "name": "HStack.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: HStack<Content>.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Layout",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_HStack_body",
-      "note": "The member has no page under HStack; the page is that of the View requirement. Availability is that of the entry HStack:View."
-    },
-    {
       "name": "Image.==(_:_:)",
       "kind": "operator",
       "declaration": "static func == (lhs: Image, rhs: Image) -> Bool",
@@ -10753,26 +10613,6 @@
       "area": "SwiftUI/Controls",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Image_equal",
       "note": "The member has no page under Image; the page is that of the Equatable requirement. Availability is that of the entry Image:Equatable."
-    },
-    {
-      "name": "Image.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Image.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Controls",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Image_body",
-      "note": "The member has no page under Image; the page is that of the View requirement. Availability is that of the entry Image:View."
     },
     {
       "name": "List.body",
@@ -11154,27 +10994,6 @@
       "note": "The member has no page under SafeAreaRegions; the page is that of the Equatable requirement. Availability is that of the entry SafeAreaRegions:Equatable."
     },
     {
-      "name": "Section.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Section<Parent, Content, Footer>.Body { get }",
-      "where": "Parent : View, Content : View, Footer : View",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/List",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Section_body",
-      "note": "The member has no page under Section; the page is that of the View requirement. Availability and condition are those of the entry Section:View."
-    },
-    {
       "name": "Shape.body",
       "kind": "property",
       "declaration": "nonisolated var body: _ShapeView<Self, ForegroundStyle> { get }",
@@ -11212,26 +11031,6 @@
       "area": "SwiftUI/SelectionControls",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Slider_body",
       "note": "The member has no page under Slider; the page is that of the View requirement. Availability is that of the entry Slider:View."
-    },
-    {
-      "name": "Spacer.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Spacer.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Layout",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Spacer_body",
-      "note": "The member has no page under Spacer; the page is that of the View requirement. Availability is that of the entry Spacer:View."
     },
     {
       "name": "StrokeStyle.==(_:_:)",
@@ -11274,26 +11073,6 @@
       "note": "The member has no page under Text; the page is that of the Equatable requirement. Availability is that of the entry Text:Equatable."
     },
     {
-      "name": "Text.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: Text.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Text",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_Text_body",
-      "note": "The member has no page under Text; the page is that of the View requirement. Availability is that of the entry Text:View."
-    },
-    {
       "name": "Toggle.body",
       "kind": "property",
       "declaration": "@MainActor @preconcurrency var body: Toggle<Label>.Body { get }",
@@ -11312,46 +11091,6 @@
       "area": "SwiftUI/SelectionControls",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Toggle_body",
       "note": "The member has no page under Toggle; the page is that of the View requirement. Availability is that of the entry Toggle:View."
-    },
-    {
-      "name": "ToolbarItem.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: ToolbarItem<ID, Content>.Body { get }",
-      "requirementOf": "ToolbarContent",
-      "availability": {
-        "iOS": "14.0",
-        "iPadOS": "14.0",
-        "macCatalyst": "14.0",
-        "macOS": "11.0",
-        "tvOS": "14.0",
-        "visionOS": "1.0",
-        "watchOS": "7.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/toolbarcontent/body-swift.property",
-      "area": "SwiftUI/NavigationStack",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_ToolbarItem_body",
-      "note": "The member has no page under ToolbarItem; the page is that of the ToolbarContent requirement. Availability is that of the entry ToolbarItem:ToolbarContent."
-    },
-    {
-      "name": "TupleView.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: TupleView<T>.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_TupleView_body",
-      "note": "The member has no page under TupleView; the page is that of the View requirement. Availability is that of the entry TupleView:View."
     },
     {
       "name": "VerticalAlignment.==(_:_:)",
@@ -11374,26 +11113,6 @@
       "note": "The member has no page under VerticalAlignment; the page is that of the Equatable requirement. Availability is that of the entry VerticalAlignment:Equatable."
     },
     {
-      "name": "VStack.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: VStack<Content>.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Layout",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_VStack_body",
-      "note": "The member has no page under VStack; the page is that of the View requirement. Availability is that of the entry VStack:View."
-    },
-    {
       "name": "WindowGroup.body",
       "kind": "property",
       "declaration": "@MainActor @preconcurrency var body: WindowGroup<Content>.Body { get }",
@@ -11412,26 +11131,6 @@
       "area": "SwiftUI/AppScene",
       "compileProbe": "SwiftUI/WitnessInventory/compile_WindowGroup_body",
       "note": "The member has no page under WindowGroup; the page is that of the Scene requirement. Availability is that of the entry WindowGroup:Scene."
-    },
-    {
-      "name": "ZStack.body",
-      "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: ZStack<Content>.Body { get }",
-      "requirementOf": "View",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.15",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Layout",
-      "compileProbe": "SwiftUI/WitnessInventory/compile_ZStack_body",
-      "note": "The member has no page under ZStack; the page is that of the View requirement. Availability is that of the entry ZStack:View."
     },
     {
       "name": "Never.body",

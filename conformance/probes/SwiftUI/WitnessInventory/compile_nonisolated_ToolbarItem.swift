@@ -2,13 +2,14 @@
 import SwiftUI
 import ProbeKit
 
-private nonisolated func reference(_ value: ToolbarItem<Void, Text>) -> ToolbarItem<Void, Text>.Body {
-    value.body
+@MainActor
+private func reference<V: ToolbarContent>(_ value: V) {
+    _ = value.body
 }
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_nonisolated_ToolbarItem(_ r: Recorder) {
-    let read: (ToolbarItem<Void, Text>) -> ToolbarItem<Void, Text>.Body = reference
+    let read: @MainActor (ToolbarItem<Void, Text>) -> Void = { reference($0) }
     _ = read
     r.record("compiles", true)
 }

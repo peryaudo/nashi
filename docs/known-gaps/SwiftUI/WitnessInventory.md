@@ -7,8 +7,23 @@ None for lack of a listed conformance: the pages of all the conforming types wer
 and list each conformance the 67 names need. They are tabled in
 [the memo](../../spec/SwiftUI/WitnessInventory.md).
 
-None is recorded for a compile probe that does not build on the oracle; the oracle had not run when this
-file was written.
+The first oracle run (001797751549355-6005ab82) rejected direct access to `body` on
+`AnyView`, `Divider`, `EmptyView`, `EquatableView`, `GeometryReader`, `HStack`, `Image`,
+`Section`, `Spacer`, `Text`, `ToolbarItem`, `TupleView`, `VStack` and `ZStack` with
+"value of type ... has no member 'body'". Their type pages list the conformances but no
+member pages. The corresponding inventory entries were removed. Repaired compile probes
+check access through the documented protocol requirement, which does not establish a public
+concrete witness.
+
+`Color.body` likewise has no member page. The direct access resolved to the ShapeStyle
+default with result `_ShapeView<Rectangle, Color>`, while the compiler reported `Color.Body`
+as `Never`. The entry was removed because that default is not the View witness.
+
+For `Button`, `NavigationLink`, `NavigationStack`, `Picker`, `ProgressView`, `Slider`,
+`Toggle` and `WindowGroup`, the isolation attempts produced main-actor warnings. The
+compiler also rejected the opaque-result conversions in these attempts. The probes now
+discard the getter result inside an unevaluated reference, leaving the isolation question
+to the next oracle compilation.
 
 ## A result type without a documentation page
 

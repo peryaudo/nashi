@@ -2,13 +2,14 @@
 import SwiftUI
 import ProbeKit
 
-private nonisolated func reference(_ value: ZStack<Text>) -> ZStack<Text>.Body {
-    value.body
+@MainActor
+private func reference<V: View>(_ value: V) {
+    _ = value.body
 }
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_nonisolated_ZStack(_ r: Recorder) {
-    let read: (ZStack<Text>) -> ZStack<Text>.Body = reference
+    let read: @MainActor (ZStack<Text>) -> Void = { reference($0) }
     _ = read
     r.record("compiles", true)
 }

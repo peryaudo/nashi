@@ -2,13 +2,13 @@
 import SwiftUI
 import ProbeKit
 
-private nonisolated func reference(_ value: Group<ToolbarItem<Void, Text>>) -> Group<ToolbarItem<Void, Text>>.Body {
-    value.body
+private nonisolated func reference(_ value: Group<ToolbarItem<Void, Text>>) {
+    _ = value.body
 }
 
 @MainActor
 func probe_SwiftUI_WitnessInventory_compile_nonisolated_Group_ToolbarContent(_ r: Recorder) {
-    let read: (Group<ToolbarItem<Void, Text>>) -> Group<ToolbarItem<Void, Text>>.Body = reference
+    let read: (Group<ToolbarItem<Void, Text>>) -> Void = reference
     _ = read
     r.record("compiles", true)
 }

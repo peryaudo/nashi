@@ -8,7 +8,7 @@ Spec memo for the public members by which the SwiftUI types of
 It is a baseline item (PROMPT.md §7.6): it records declarations and their compile probes, writes nothing
 under `Sources/`, and specifies no behavior.
 
-Result: the documentation supports all 67 names. They have 69 entries, since `Group.body` has one for each
+Initial documentation result: the documentation supports all 67 names. They had 69 entries, since `Group.body` has one for each
 of its three conditional conformances. Seven names have a page of their own; the other 60 are entered
 with the page of the requirement (PROMPT.md §7.5 rule 5).
 
@@ -112,9 +112,17 @@ declares the member itself or takes a default implementation, as `OptionSet` typ
 
 No probe reads `body` at run time.
 
+The first oracle compilation rejected 15 concrete body witnesses. See the area's known-gaps
+file for the diagnostics and the entries removed. The repaired probes for those types access
+the protocol requirement generically, and do not establish a public concrete getter. Other
+rejected body probes now discard the result within the unused closure to avoid ambiguities
+in the spelling of associated types and compiler failures involving opaque result conversions.
+
 The public probes use separate metatype observations for U1, including each conditional `Group`
 conformance, and for U3. U4 records the reflected body type names together for the three supplied
-shapes and a probe-defined shape. U2 has separate compile-only probes so that an isolation diagnostic
+shapes and a probe-defined shape. The original reflected-name observation was quarantined for
+inconsistent results and discarded; the replacement uses descriptive type names and a nonprivate
+probe-defined shape. U2 has separate compile-only probes so that an isolation diagnostic
 does not obscure whether the witness itself has the expected signature on the main actor. A compiler
 warning or error about isolation in U2 must be interpreted separately from the witness inventory.
 
