@@ -6,6 +6,7 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_FirstAppInventory_compile_UIWindow_Level_normal(_ r: Recorder) {
-    let _: UIWindow.Level = UIWindow.Level.normal
+    let reference = { () -> UIWindow.Level in UIWindow.Level.normal }
+    _ = reference
     r.record("compiles", true)
 }

@@ -6,6 +6,7 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_FirstAppInventory_compile_UISceneSession_Role_windowApplication(_ r: Recorder) {
-    let _: UISceneSession.Role = UISceneSession.Role.windowApplication
+    let reference = { () -> UISceneSession.Role in UISceneSession.Role.windowApplication }
+    _ = reference
     r.record("compiles", true)
 }

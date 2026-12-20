@@ -6,6 +6,7 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_FirstAppInventory_compile_UIApplication_OpenExternalURLOptionsKey_eventAttribution(_ r: Recorder) {
-    let _: UIApplication.OpenExternalURLOptionsKey = UIApplication.OpenExternalURLOptionsKey.eventAttribution
+    let reference = { () -> UIApplication.OpenExternalURLOptionsKey in UIApplication.OpenExternalURLOptionsKey.eventAttribution }
+    _ = reference
     r.record("compiles", true)
 }
