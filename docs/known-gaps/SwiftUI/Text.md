@@ -60,6 +60,7 @@ The set of probes of the item is closed. The public goldens do not settle the fo
 - The fallback face for an unknown font name.
 - `Bool` interpolation in a locale other than English, and a `Character` of several scalars.
 - `specifier:` for `Bool` and `Character`.
+- Body evaluation for a view storing a Text value across unrelated parent updates that preserve its text and inherited environment. Inputs: two successive unrelated state changes with equal Text inputs; record the child's body counts.
 - Markdown in a looked-up string or key: whether it is styled in the measured size.
 
 ## Public probe results and remaining gaps

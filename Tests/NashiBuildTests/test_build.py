@@ -1110,8 +1110,8 @@ import CoreGraphics
             compiled = subprocess.run(
                 [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
                  "-module-name", "SwiftUI", "-parse-as-library", *flags["swiftc_flags"],
-                 str(module_sources / "SwiftUI.swift"), str(module_sources / "ViewCore.swift"),
-                 str(module_sources / "TextLayout.swift"), str(source), *flags["link_flags"],
+                 *(str(path) for path in sorted(module_sources.glob("*.swift")) if path.is_file()),
+                 str(source), *flags["link_flags"],
                  "-o", str(executable)], capture_output=True, text=True, timeout=120)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
             run = subprocess.run([executable], capture_output=True, text=True, timeout=10)

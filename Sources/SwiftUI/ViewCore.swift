@@ -801,6 +801,10 @@ private protocol InitialInputRefresh {
     var requiresInitialRefresh: Bool { get }
 }
 
+extension Text: InitialInputRefresh {
+    fileprivate var requiresInitialRefresh: Bool { true }
+}
+
 internal nonisolated struct EnvironmentValueView<Content: View, Value>: View, LayoutView, InitialInputRefresh {
     let content: Content
     let keyPath: WritableKeyPath<EnvironmentValues, Value>
