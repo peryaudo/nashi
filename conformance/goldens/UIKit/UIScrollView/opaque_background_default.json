@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/opaque_background_default",
+  "records": [
+    {
+      "key": "solid",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "translucent",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc149dce6c7a36d743c27bf7996cd86292acd172d47bbca12c68ffe46a109581"
+}

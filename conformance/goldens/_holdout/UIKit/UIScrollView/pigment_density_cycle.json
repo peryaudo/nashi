@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/pigment_density_cycle",
+  "records": [
+    {
+      "key": "solid",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "translucent",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4125192aaa1a107a0d045097bd7619eba2f70dbd784b6fe9069a735d12fd3f8"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/opaque_default",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6932d04195ec9397796b651f6f37924e081bb996da110d20b33727a77ae0135a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/opaque_assignment",
+  "records": [
+    {
+      "key": "afterFalse",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterTrue",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47bbfb7cde22f387023bb9a8a37a1894fa6f301460435700607708d58cbae637"
+}
