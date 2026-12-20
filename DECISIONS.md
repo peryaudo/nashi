@@ -1494,6 +1494,8 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 
 ## ADR-0265 — Foundation predicate macro host integration
 
+- Purpose: Enable the first app’s Swift predicate expressions on the Nashi target using Apple’s pinned macro implementation and host plugin server.
+
 Use the official Swift 6.4.3 toolchain's FoundationMacros library through its
 swift-plugin-server. The Nashi compiler supports `-external-plugin-path`, and a
 comparison predicate type-checked with this configuration against the target's
