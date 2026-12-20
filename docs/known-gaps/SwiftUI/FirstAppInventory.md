@@ -2,7 +2,7 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 176 probes wait for
+module in the filtered probe build, so these 180 probes wait for
 harness/first-app-modules and SwiftUI/FirstAppDeclarations.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
@@ -15,8 +15,10 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_Alignment_bottomTrailing`
 - `compile_ownership_member_Alignment_leading`
 - `compile_ownership_member_Alignment_trailing`
+- `compile_ownership_member_Animation_delay`
 - `compile_ownership_member_Animation_easeInOut_duration`
 - `compile_ownership_member_Animation_linear_duration`
+- `compile_ownership_member_Animation_linear_duration_typed`
 - `compile_ownership_member_Button_init_action_label`
 - `compile_ownership_member_CircularProgressViewStyle_init`
 - `compile_ownership_member_ColorScheme_dark`
@@ -51,7 +53,9 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_Font_title`
 - `compile_ownership_member_ForEach_init_identifiable`
 - `compile_ownership_member_ForEach_init`
+- `compile_ownership_member_GeometryProxy_size`
 - `compile_ownership_member_GeometryReader_init_content`
+- `compile_ownership_member_GeometryReader_init_content_typed`
 - `compile_ownership_member_Group_init`
 - `compile_ownership_member_GroupedListStyle_init`
 - `compile_ownership_member_HStack_init`

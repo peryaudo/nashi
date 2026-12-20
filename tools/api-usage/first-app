@@ -590,11 +590,12 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             if root_name in types or root_name in declarations[module]:
                 owners[module] = "receiver type inventory or declaration"
             exact = contextual_witnesses.get(module, ()) or oracle_probes.get((module, qualified), ())
+            direct_witness = ()
             if separator:
                 receiver_member = receiver.removeprefix(module + ".") + name
                 direct_witness = oracle_probes.get((module, receiver_member), ())
                 if direct_witness:
-                    exact = direct_witness
+                    exact = list({entry["probe"]: entry for entry in (*contextual_witnesses.get(module, ()), *direct_witness)}.values())
                 elif labels is None and not deep and not generated_owner:
                     exact = tuple(entry for entry in exact if entry["symbol"] == receiver_member)
                 direct_matches = entries.get(receiver_member, []) or usage["match_member_call"](receiver_member, functions, methods)
@@ -607,8 +608,13 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 # The mapping is an explicit witness for the written call, including re-exported names.
                 witnesses[module] = exact
             matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
+            if direct_witness:
+                # The typed witness identifies the member even when its declaring
+                # type differs from the receiver (for example an inherited getter).
+                matches = [item for symbol in {entry["symbol"] for entry in direct_witness}
+                           for item in entries.get(symbol, ())]
             documented_member = member_hints.get(stem.removeprefix("."), {}).get(module, "").startswith("documented ownership:")
-            if name.startswith(".") and not matches and qualified not in declarations[module] and (module in scope or module in owners or documented_member):
+            if name.startswith(".") and not direct_witness and not matches and qualified not in declarations[module] and (module in scope or module in owners or documented_member):
                 member_stem, member_labels = usage["call_parts"](name[1:])
                 suffix_matches = suffixes[module].get(member_stem, ())
                 matches = [entry for documented, entry in suffix_matches if member_labels == documented]

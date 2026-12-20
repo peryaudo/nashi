@@ -199,7 +199,8 @@ func read(items: Set<Item>, components: Components) {
                   symbol("Container", "struct"), symbol("Metric", "struct"),
                   symbol("Metric.width", "property"), symbol("Proxy", "struct"),
                   symbol("Window", "struct"), symbol("Window.frame", "property"),
-                  symbol("Level", "struct"), symbol("Level.rawValue", "property"))
+                  symbol("Level", "struct"), symbol("Level.rawValue", "property"),
+                  symbol("OtherLevel.newRaw", "property"))
         self.put("docs/first-app-ownership.json", json.dumps({"version": 2, "groups": [], "aliases": []}))
         probe = "Kit/FirstAppInventory/compile_ownership_contexts"
         source = "// Fixture typed closure and getter result witnesses\n"
@@ -212,7 +213,8 @@ func read(items: Set<Item>, components: Components) {
              "related": [
                  {"reference": "Proxy.size", "symbol": "Proxy.size", "resultType": "Metric"},
                  {"reference": "Value.windows", "symbol": "Value.windows", "resultType": "Array<Window>"},
-                 {"reference": "Window.level", "symbol": "Window.level", "resultType": "Level"}]}]}))
+                 {"reference": "Window.level", "symbol": "Window.level", "resultType": "Level"},
+                 {"reference": "Level.newRaw", "symbol": "Level.newRaw"}]}]}))
         self.put("app/Package.swift", """// swift-tools-version: 6.1
 import PackageDescription
 let package = Package(name: "Fixture", targets: [.target(name: "Fixture")])
@@ -227,6 +229,7 @@ let container = Container(content: { proxy in proxy.size.width })
 func draw(value: Value) {
     value.windows.sorted(by: { $0.level.rawValue < $1.level.rawValue }).forEach { window in
         _ = window.frame
+        _ = window.level.newRaw
     }
 }
 """)
@@ -242,6 +245,8 @@ func draw(value: Value) {
         self.assertIn("| .width | members | 1 | yes | yes | Metric.width (oracle receiver result: Container.init(content:).&lt;closure0:0&gt;.size) |\n", report)
         self.assertIn("| .rawValue | members | 2 | yes | yes | Level.rawValue (oracle receiver result: Value.windows.&lt;element&gt;.level) |\n", report)
         self.assertIn("| .frame | members | 1 | yes | yes | Window.frame (oracle receiver result: Value.windows.sorted(by:).&lt;element&gt;) |\n", report)
+        self.assertIn(f"| .newRaw | members | 1 | no | no | Level.newRaw (oracle receiver result: Value.windows.sorted(by:).&lt;element&gt;.level) (oracle compiles: {probe}) (receiver candidate) |\n", report)
+        self.assertNotIn("OtherLevel.newRaw", report)
 
     def test_first_app_report_reads_production_and_dependency_sources(self):
         self.docs(symbol("Value", "struct"), symbol("Value.init()", "init"),

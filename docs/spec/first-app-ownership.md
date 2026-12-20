@@ -201,18 +201,29 @@ for the `first(where:)` predicate and its bound result. The existing
 establish those members' declaration and compile status.
 
 The matching written `Schema.Version` annotation in the app's `extension Schema`
-qualifies the `Version(1, 0, 0)` constructor. Its type is established by the
-SwiftData `compile_ownership_type_Schema_Version` witness. The constructor's
-independent compile observation is still needed. The dependency's explicitly
-written `GeometryReader(content:)` closure, `Animation.linear(duration:)` result,
-and `UIApplication.shared.windows` collection chain retain their contexts in the
-source tally. Typed compile witnesses are still needed for the geometry closure
-parameter and its `size` result, the animation factory result and `delay` call,
-the windows collection and window-level result, and the window frame and level
-raw value reads. The `UIImpactFeedbackGenerator.init(style:)` constructor context
-also now distinguishes its `.medium` argument from the content-size references;
-its typed argument witness and the notification feedback `.success` and `.error`
-argument witnesses are pending.
+qualifies the `Version(1, 0, 0)` constructor. The SwiftData `compile_ownership_member_Schema_Version_init`
+golden records successful compilation of that initializer. The SwiftUI
+`compile_ownership_member_GeometryReader_init_content_typed` and
+`compile_ownership_member_GeometryProxy_size` goldens establish the typed
+GeometryProxy closure parameter and CGSize property result. The latter allows
+`proxy.size.width` to use the existing CoreGraphics `CGSize.width` inventory and
+target compile probe. `compile_ownership_member_Animation_linear_duration_typed`
+and `compile_ownership_member_Animation_delay` establish the Animation result
+of the factory and delay call.
+
+The UIKit `compile_ownership_member_UIApplication_windows`,
+`compile_ownership_member_UIWindow_windowLevel_typed` and
+`compile_ownership_member_UIWindow_Level_rawValue` goldens establish a UIWindow
+collection, the UIWindow.Level result, and its CGFloat raw value. The typed
+`compile_ownership_member_UIWindow_frame` witness establishes the window frame
+reference. `docs/spec/UIKit/UIView.md` specifies UIWindow's UIView superclass;
+`UIKit/UIView/compile_UIView_frame` passes on the target and supplies the inherited
+UIView.frame declaration and compile evidence. The separate UIKit ownership
+witness fails in the Linux build that lacks the UIKit module.
+The qualified feedback enum case witnesses and typed constructor or notification
+feedback calls in `UIKit/FirstAppInventory` all compiled on the oracle. Their
+contextual entries distinguish the `.medium`, `.success` and `.error` arguments
+from other same-spelled members in the app.
 
 ## Not probed
 
@@ -240,8 +251,8 @@ or receiver returned false. See `docs/spec/Foundation/String.md`.
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/176 PASS` for SwiftUI (including the State initializer and Font title witnesses), `0/24 PASS`
-for SwiftData, `0/19 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
+The filtered Linux conform judges reported `0/180 PASS` for SwiftUI, `0/25 PASS`
+for SwiftData, `0/29 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.
