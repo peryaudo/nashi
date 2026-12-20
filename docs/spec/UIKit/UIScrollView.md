@@ -433,3 +433,28 @@ remain separate.
   The documented callback rule D16 applies to geometry changes, while
   the oracle probes above establish their timing for center, parent movement,
   reparenting and first show.
+
+## Nested safe-area and pending hierarchy probes awaiting oracle answers
+
+- S18–S19 and D15: `safe_area_nested_plain_automatic`,
+  `safe_area_nested_plain_never`, `safe_area_nested_scroll_automatic` and
+  `safe_area_nested_scroll_never` observe a child at the outer scroll view's
+  content origin. The outer view fills a shown window and has tall content.
+  Each records the outer offset and the child's safe-area insets at entry,
+  at offset zero, at offset (0, 100), and at the bottom of the outer content
+  including any adjusted bottom inset, both immediately and after layout.
+  The nested scroll variants also record the inner adjusted insets, offset,
+  and callback log, with each callback recording the three inner values.
+  These distinguish clipping or inset coverage by the outer scroll view
+  from computing the child's insets from its screen rectangle.
+- D15 and S18–S19: The `safe_area_pending_*` probes start with a laid-out
+  plain or scroll child at the origin of a parent either overlapping the
+  top excluded region or wholly inside it. The parent moves from one
+  position to the other without layout. The child is then removed, or
+  attached to a parent in a second shown window whose geometry matches
+  the original established position. The probes record the child safe
+  area before the move, immediately afterward, after removal or transfer,
+  and after layout. Scroll variants also record adjusted insets and offset
+  and log the corresponding callback values throughout the transition.
+  They distinguish retention of the last laid-out inset from recomputation
+  at detachment and reveal any intermediate callbacks on window transfer.
