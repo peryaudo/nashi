@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftData/FirstAppInventory
 
-All 57 public witnesses have oracle goldens. The completed Query declaration
-run reported 57/57 PASS, including the initializer, macro, wrapped value,
+All 58 public witnesses have oracle goldens. The completed Query declaration
+run reported 58/58 PASS, including the key-path and sort-descriptor initializer, macro, wrapped value,
 type and conformance witnesses. There are no remaining failing public probes
 in this area. Runtime store and query behavior remains deferred to the owning
 areas.

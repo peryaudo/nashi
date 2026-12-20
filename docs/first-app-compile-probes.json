@@ -28,6 +28,7 @@
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelContext_fetch", "reference": ".fetch(_:)", "symbol": "ModelContext.fetch(_:)"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelContext_insert", "reference": ".insert(_:)", "symbol": "ModelContext.insert(_:)"},
     {"probe": "SwiftData/FirstAppInventory/compile_Query_init_sort_key_path", "reference": "Query.init(filter:sort:)", "symbol": "Query.init(filter:sort:order:transaction:)"},
+    {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_Query_init", "reference": "Query.init(filter:sort:)", "symbol": "Query.init(filter:sort:transaction:)"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_Schema_Version_init", "reference": "Schema.Version.init(_:_:_:)", "symbol": "Schema.Version.init(_:_:_:)"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_Schema_init", "reference": "Schema.init(_:version:)", "symbol": "Schema.init(_:version:)"},
     {"probe": "SwiftData/FirstAppInventory/compile_ownership_member_mainContext", "reference": ".mainContext", "symbol": "ModelContainer.mainContext"},

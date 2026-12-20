@@ -371,5 +371,10 @@ this overload, and `compile_Query_init_sort_key_path` checks the written app cal
 with a String model property and a `#Predicate` expression, as well as the
 signature with all four arguments supplied. Both references are type-checked
 without being invoked. The first-app compile mapping now links this witness
-and overload to the app's initializer reference. Oracle and target verification
-of the new witness remain pending.
+and overload to the app's initializer reference, alongside the retained
+sort-descriptor witness. The new oracle golden records `compiles: true`.
+The initializer is declared with the documented generic constraint and
+defaults and traps through `nashiUnimplemented` until the Query area implements
+fetching. The witness does not execute the initializer.
+
+The target inventory run with the key-path overload reported 58/58 PASS.

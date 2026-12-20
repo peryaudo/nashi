@@ -14,6 +14,12 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
         nashiUnimplemented("Query.init(filter:sort:transaction:)")
     }
 
+    public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>,
+                       order: SortOrder = .forward, transaction: Transaction? = nil)
+        where Result == [Element], Value: Comparable {
+        nashiUnimplemented("Query.init(filter:sort:order:transaction:)")
+    }
+
     public var wrappedValue: Result {
         nashiUnimplemented("Query.wrappedValue")
     }
