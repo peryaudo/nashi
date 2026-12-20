@@ -609,6 +609,20 @@ The window has an explicit frame and is shown with the container as its root; th
   the joint callbacks of A and B with moving flags, markers before and after each view operation, and the wrapper and child
   attachment and containment at each settlement. This distinguishes appearance driven by changes in window membership of
   descendants from behavior that depends on direct subview insertion or removal. Answered in A21 and A22 under "Recorded answers".
+- A23. With A and its child B already visible and settled, exchange B for a new child C using the containment steps of D4,
+  all in one turn. Insert C before removing B (`settled_child_exchange_add_first`), then in a separate probe remove B before
+  inserting C (`settled_child_exchange_remove_first`). Record the joint callback log to distinguish independent appearance
+  completions from the outgoing controller's disappearance completing before the incoming controller's appearance.
+  In a third probe remove only settled B's view and immediately put it back, keeping B in A's `children`
+  (`settled_child_view_reattach_immediate`). Unlike A19 and A20 the initial appearance has completed, so this measures
+  whether reattachment cancels the pending disappearance or completes it before beginning a new appearance.
+  In a fourth probe, visible A has sibling containers K and L, and K contains M. After all have appeared, perform
+  `L.addChild(M)`, `L.view.addSubview(M.view)` and `M.didMove(toParent: L)` in one turn, without separately removing M's view
+  (`settled_child_move_between_containers`). This distinguishes appearance callbacks caused by a containment and superview
+  change within one window from callbacks caused by entering or leaving that window. For all four probes record the initial
+  appearance log, the subsequent containment, appearance, safe-area and layout callbacks with moving flags and markers around
+  each view operation, and membership and attachment after the exchange, reattachment or move has settled. The answers await
+  oracle observation.
 
 ### Presentation styles
 
