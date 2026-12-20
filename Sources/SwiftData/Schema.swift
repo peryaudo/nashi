@@ -12,6 +12,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
             queue.removeFirst()
             guard visited.insert(ObjectIdentifier(type)).inserted else { continue }
             let entity = Entity(String(describing: type))
+            modelTypes[entity.name] = type
             entity.propertyOrder = type.schemaMetadata.map(\.name)
             for item in type.schemaMetadata {
                 let valueType = Swift.type(of: item.keypath).valueType
@@ -76,6 +77,8 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
     public convenience init(versionedSchema: any VersionedSchema.Type) {
         nashiUnimplemented("Schema.init(versionedSchema:)")
     }
+
+    internal var modelTypes: [String: any PersistentModel.Type] = [:]
 
     public private(set) var entities: [Schema.Entity] = []
 

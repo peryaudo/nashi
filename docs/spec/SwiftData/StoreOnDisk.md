@@ -3,8 +3,7 @@
 
 The store of SwiftData in a file: a `ModelContainer` whose `ModelConfiguration` is not in memory only and
 that has no migration plan. [SwiftData/Store](Store.md) specifies the schema, the context, fetching,
-uniqueness, relationships and rollback; this memo adds what depends on the file. No oracle observation of
-this area exists yet.
+uniqueness, relationships and rollback; this memo adds what depends on the file. The public oracle observations are summarized below.
 
 ## Sources
 
@@ -216,7 +215,6 @@ whatever they show. The set closes after the second review round of the item.
 
 ## Not probed
 
-- All of S1 to S16: no golden exists yet. The inputs that would settle each are given above.
 - Opening a store under the default name on the oracle, and an empty array of configurations there. A probe that
   makes such a container, records the configuration's name and last path component, and removes the files at
   its end would settle both; the item gives every probe a name of its own instead.
@@ -224,7 +222,7 @@ whatever they show. The set closes after the second review round of the item.
   container's count after a fixed number of run loop turns, would show it; the timing may vary.
 - Two processes that hold one file at the same time, and the data after a process is killed during a save.
 
-## Probe coverage awaiting oracle
+## Public oracle coverage
 
 The public sources in `conformance/probes/SwiftData/StoreOnDisk/` exercise the following questions.
 The compile probe checks the first-app initializer expression without opening a default store. The
@@ -243,10 +241,55 @@ existing declarations and their owning compile probes remain in the Store and Fi
 | S13 | Changed type order, schema version, added or removed entity and optional property added to the same entity name |
 | S14–S16 | Removed store and new store identity, ordinary value kinds and floating-point classification, model actor save and reopen |
 
-The holdout set in `conformance/holdout/` covers sorted and limited fetches, unsaved changes and rollback,
-relationship membership and moves, unique replacement, sequential writers and a removed store, with
-other inputs. All of these behaviors have public probes. No observation in either set is credited as
-oracle evidence until a golden is produced.
+## Recorded answers
+
+The following observations are from the named public goldens in `conformance/goldens/SwiftData/StoreOnDisk/`.
+
+- S1 (`configuration_generated_urls`): nil is "default"; every name gets the suffix
+  ".store", including an empty name and an already suffixed name. The parent is Library/Application Support
+  under the home directory, with or without a schema or group setting. The URL is a file URL, not a directory,
+  and equals the identifier.
+- S2 (`configuration_explicit_urls`): the supplied URL is unchanged, the default name is "default", and
+  the configuration is on disk and writable.
+- S3 (`configuration_equality`): differing name, URL or storage mode causes inequality; equal arguments agree.
+- S4 (`file_creation`): initialization of the configuration creates no file; opening the container
+  creates the file and the count is zero. The configuration is present and the file exists before and after save.
+- S5 (`reopen_fetch`): the sorted fetch returns 1, 2, 3, the filtered and limited fetch returns label
+  "3", and the count is three.
+- S6 (`unsaved_changes`, `rollback_reopen`, `saved_changes`, `throwing_transaction`,
+  `failed_save_reopen`): unsaved and rolled back changes leave the original rows. Saved changes reopen
+  as changed and pending labels; a throwing transaction preserves the before row. The validation case
+  actually saves, leaves no pending changes, and reopens with one owner and zero targets.
+- S7 (`relationship_roundtrip`, `relationship_move_reopen`, `relationship_delete_reopen`,
+  `unpaired_relationship_reopen`, `many_to_many_reopen`, `unique_reopen`, `unique_collision_reopen`):
+  inverse membership and object identity survive reopen; an added child persists, moving and removing
+  children changes their parents, deleting a parent nullifies its child, unpaired and many-to-many
+  membership survives. The unique replacement keeps the new label but compares unequal to the old
+  identifier; collision leaves one row with the first label.
+- S8 (`two_open_containers`): a second container reads the first's saved row; a held value remains old
+  until the second fetch, then updates. The first subsequently reads the second's addition.
+- S9 (`read_only_missing`, `read_only_existing`): a missing read-only file gives
+  loadIssueModelContainer and creates nothing. An existing file opens, but save gives Cocoa error 513,
+  leaves pending changes and preserves the saved contents.
+- S10 (`two_configurations`, `duplicate_configuration_name`, `duplicate_configuration_same_schema`,
+  `mixed_configurations`): distinct names and schemas yield separate files and saved rows. Repeated
+  names with different schemas open, whereas the same schema and name gives duplicateConfiguration.
+  The mixed-storage probe gives Cocoa error 513, with no actual mixed-storage save or reopen recorded. Its setup attempts to remove the in-memory URL.
+- S11 (`explicit_missing_parent`, `explicit_directory_url`, `invalid_slash_name`,
+  `long_configuration_name`): missing parent directories are created. Existing directory URLs give
+  loadIssueModelContainer; slash names and overlong names give their respective configuration errors.
+- S12 (`damaged_file`, `empty_file`): damaged contents are preserved and opening gives
+  loadIssueModelContainer. A zero-byte file opens empty and is changed. D4 requires rejection on target.
+- S13 (`schema_reordered`, `schema_added_entity`, `schema_added_property`, `schema_version`, `schema_unrelated`):
+  reordering entities, adding an entity or optional property and changing only the version open and retain the recorded rows;
+  the unrelated schema also opens. D4 requires rejection of different schema contents.
+- S5 (`reopen_identifiers`): registered lookup before fetch is false; the four comparison results
+  are false, true, true, false; four distinct rows remain after another insertion.
+- S14 (`remove_store_reopen`): removing the file gives an empty store and a different store identifier.
+- S16 (`model_actor_reopen`): the actor saves without error and its label reopens.
+- S15 (`value_kinds_reopen`, `floating_point_boundaries`): ordinary values compare equal,
+  negative zero reopens as positive zero, infinities retain their signs, and NaN reopens as zero.
+  D8 requires preserving signed zero and NaN on target.
 
 ## Ended the process
 

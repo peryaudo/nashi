@@ -34,6 +34,69 @@ class BuildTests(unittest.TestCase):
         (package / "Package.swift").write_text(manifest)
         return package
 
+    def test_swiftdata_disk_cross_process(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-swiftdata-") as scratch:
+            scratch = Path(scratch)
+            executable = scratch / "disk-app"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"], str(HERE / "SwiftDataDiskApp.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+
+            def run(mode, directory, succeeds=True):
+                directory.mkdir(exist_ok=True)
+                result = subprocess.run([executable, mode], cwd=scratch,
+                                        env=dict(os.environ, NASHI_DATA_CONTAINER=str(directory)),
+                                        capture_output=True, text=True, timeout=10)
+                if succeeds:
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                else:
+                    self.assertNotEqual(result.returncode, 0)
+                return result.stdout
+
+            original = scratch / "original"
+            identifier = run("write", original)
+            self.assertEqual(run("read", original), identifier)
+            run("empty", scratch / "fresh")
+            run("implicit", scratch / "implicit")
+            store = original / "Library/Application Support/default.store"
+            saved = store.read_bytes()
+            run("different", original, succeeds=False)
+            self.assertEqual(store.read_bytes(), saved)
+            blocked = scratch / "blocked"
+            blocked.mkdir()
+            (blocked / "Library").write_text("not a directory")
+            run("write", blocked, succeeds=False)
+            store.parent.chmod(0o500)
+            try:
+                run("saveFailure", original)
+                self.assertEqual(store.read_bytes(), saved)
+            finally:
+                store.parent.chmod(0o700)
+
+            envelope = json.loads(saved)
+            altered_envelope = dict(envelope)
+            encoded_payload = envelope["payload"]
+            altered_envelope["payload"] = ("A" if encoded_payload[0] != "A" else "B") + encoded_payload[1:]
+            altered = json.dumps(altered_envelope, sort_keys=True, separators=(",", ":")).encode()
+            payload = json.loads(base64.b64decode(envelope["payload"]))
+            payload["version"] += 1
+            modified = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+            checksum = 14695981039346656037
+            for byte in modified:
+                checksum = ((checksum ^ byte) * 1099511628211) & ((1 << 64) - 1)
+            unknown_version = json.dumps({"payload": base64.b64encode(modified).decode(), "checksum": checksum},
+                                         sort_keys=True, separators=(",", ":")).encode()
+            for invalid in (b"", saved[:len(saved) // 2], altered, unknown_version):
+                store.write_bytes(invalid)
+                run("read", original, succeeds=False)
+                self.assertEqual(store.read_bytes(), invalid)
+            store.write_bytes(saved)
+            self.assertEqual(run("read", original), identifier)
+
     def test_network_fixtures(self):
         with tempfile.TemporaryDirectory(prefix="nashi-network-") as scratch:
             scratch = Path(scratch)

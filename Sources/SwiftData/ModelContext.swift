@@ -131,6 +131,7 @@ public class ModelContext: Equatable {
 
     private func fetchModels<T>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
         try container.lock.withLock {
+            try container.refreshDisk()
             visited.removeAll()
             defer { visited.removeAll() }
             let offset = descriptor.fetchOffset ?? 0
@@ -220,8 +221,11 @@ public class ModelContext: Equatable {
         }
     }
 
-    private func validateConfiguration(for model: any PersistentModel) {
+    private func validateConfiguration(for model: any PersistentModel) throws {
         let name = model.persistentModelID.entityName
+        if container.diskStores.contains(where: { $0.contains(name) && !$0.configuration.allowsSave }) {
+            throw NSError(domain: NSCocoaErrorDomain, code: 513)
+        }
         guard container.schema.entitiesByName[name] != nil,
               container.configurations.contains(where: {
                   $0.allowsSave && ($0.schema == nil || $0.schema?.entitiesByName[name] != nil)
@@ -494,6 +498,7 @@ public class ModelContext: Equatable {
 
     private func stage(_ model: any PersistentModel) throws {
         let state = model.memory
+        let onDisk = container.diskStores.contains { $0.contains(state.identifier.entityName) }
         if let previous = container.record(for: state.identifier) {
             // A changed model saves its held attributes. An inverse-only update
             // refreshes them from the store along with untouched relationships.
@@ -502,10 +507,10 @@ public class ModelContext: Equatable {
                 state.values[key] = value
             }
             try discardMissingMergeReferences(of: model)
-            container.storeRecord(MemoryRecord(model))
+            container.storeRecord(MemoryRecord(model, preserveSignedZero: onDisk))
         } else if state.inserted && state.identifier.storeIdentifier == nil {
             try discardMissingMergeReferences(of: model)
-            container.storeRecord(MemoryRecord(model))
+            container.storeRecord(MemoryRecord(model, preserveSignedZero: onDisk))
         } else {
             // A stale registration or an explicitly reinserted permanent identifier
             // whose record was deleted has no stored row to update.
@@ -658,12 +663,13 @@ public class ModelContext: Equatable {
 
     private func commit() throws {
         try container.lock.withLock {
+            try container.refreshDisk()
             failedInsertions.removeAll()
             failedRequiredReferences.removeAll()
             visited.removeAll()
             defer { visited.removeAll() }
             for model in insertedModelsArray + modelsToUpdate + deletedModelsArray {
-                validateConfiguration(for: model)
+                try validateConfiguration(for: model)
             }
             let restoreStore = container.savepoint()
             let originalRegistrations = registered
@@ -751,7 +757,7 @@ public class ModelContext: Equatable {
                 if state.identifier.storeIdentifier == nil,
                    let record = container.record(for: state.identifier) {
                     container.nextIdentifier += 1
-                    state.identifier = PersistentIdentifier(token: state.identifier.token, storeIdentifier: container.storeID,
+                    state.identifier = PersistentIdentifier(token: state.identifier.token, storeIdentifier: container.identifier(for: state.identifier.entityName),
                                                             entityName: state.identifier.entityName, savedOrder: container.nextIdentifier)
                     container.storeRecord(record.replacingIdentifier(state.identifier))
                 }
@@ -763,6 +769,7 @@ public class ModelContext: Equatable {
                 state.unresolvedRequiredInverses.removeAll()
                 state.deferredInverseRepairs.removeAll()
             }
+            try container.persistDisk()
             committed = true
             for snapshot in rolledBackInsertions where container.record(for: snapshot.persistentModelID) == nil {
                 detach(snapshot)
@@ -1015,7 +1022,7 @@ internal struct MemoryRecord {
     let relationshipTokens: [AnyKeyPath: [UUID]]
     var hasRelationships: Bool { !relationshipTokens.isEmpty }
 
-    init(_ model: any PersistentModel) {
+    init(_ model: any PersistentModel, preserveSignedZero: Bool = false) {
         identifier = model.persistentModelID
         type = Swift.type(of: model)
         var captured = model.memory.values
@@ -1028,14 +1035,14 @@ internal struct MemoryRecord {
             }
         }
         relationshipTokens = tokens
-        values = captured.mapValues { value in
+        values = preserveSignedZero ? captured : captured.mapValues { value in
             if let number = value as? Double, number == 0 { return Double.zero }
             if let number = value as? Float, number == 0 { return Float.zero }
             return value
         }
     }
 
-    private init(identifier: PersistentIdentifier, type: any PersistentModel.Type,
+    internal init(identifier: PersistentIdentifier, type: any PersistentModel.Type,
                  values: [AnyKeyPath: Any], relationshipTokens: [AnyKeyPath: [UUID]]) {
         self.identifier = identifier
         self.type = type

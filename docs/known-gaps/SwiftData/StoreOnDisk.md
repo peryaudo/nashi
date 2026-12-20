@@ -20,8 +20,8 @@ The other gaps of [SwiftData/Store](Store.md) apply to a store on disk as well.
 
 ## Not verified against the oracle
 
-- **A later process reads what an earlier one saved.** Probes run within one process. Unit tests on the
-  target are to show it; no statement is made that it matches the oracle.
+- **A later process reads what an earlier one saved.** Probes run within one process. The cross-process unit test on the
+  target passes; no statement is made that it matches the oracle.
 - **The file's inner format** is Nashi's own. Apple's software is not claimed to read it, nor Nashi to read a
   file of Apple's.
 - Opening the store under the default name, and an empty array of configurations (memo, "Not probed").
@@ -34,3 +34,25 @@ The other gaps of [SwiftData/Store](Store.md) apply to a store on disk as well.
   (memo, S1 and S11).
 - The errors for a damaged file, another schema, a read-only store and a repeated name (memo, S9, S10, S12 and
   S13): the pages of the `SwiftDataError` constants give no description.
+
+## Differences from public oracle goldens
+
+- `empty_file`: the oracle records count 0 and unchanged false. Nashi records a
+  loadIssueModelContainer error and unchanged true to preserve damage detection (D4).
+- `schema_added_entity`: the oracle records others [] and rows ["saved"]. Nashi rejects the changed schema
+  with loadIssueModelContainer (D4).
+- `schema_added_property`: the oracle records the same entity name, codes [3] and notesNil [true].
+  Nashi records the same entity name followed by loadIssueModelContainer (D4).
+- `schema_unrelated`: the oracle records others [2]. Nashi rejects the changed schema with
+  loadIssueModelContainer (D4).
+- `duplicate_configuration_name`: the oracle records sameURL true, opened true, configurationCount 2 and
+  files [true, true]. Nashi records sameURL true followed by duplicateConfiguration to avoid overwriting another schema.
+- `mixed_configurations`: the oracle records Cocoa error 513; the target records CocoaError code 512 during cleanup of the in-memory URL. Neither golden nor target records the mixed-storage save and reopen.
+- `reopen_identifiers`: the oracle records comparison results [false, true, true, false].
+  Nashi records [true, true, true, true], retaining permanent identifiers across reopen (D6).
+- `value_kinds_reopen`, `floating_point_boundaries`: the oracle normalizes negative zero and NaN.
+  Nashi's disk format preserves these values (D8). The target records negativeZero true, and in the boundary probe code 3 is NaN and code 0 is negative.
+- `unique_reopen`: both record labels ["new"]; the oracle records original [false] and the target records
+  original [true], retaining the saved row's identifier through the existing unique merge.
+- Required relationships that form cycles cannot be reconstructed from a file by the current model
+  initializer, which requires initialized nonoptional relationship values (saving throws).

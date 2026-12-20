@@ -11,7 +11,7 @@ public protocol DataStoreConfiguration: Hashable {
 public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConvertible, Identifiable, Sendable {
     public var id: URL { url }
     public static func == (lhs: ModelConfiguration, rhs: ModelConfiguration) -> Bool {
-        lhs.name == rhs.name && lhs.schema == rhs.schema && lhs.isStoredInMemoryOnly == rhs.isStoredInMemoryOnly && lhs.allowsSave == rhs.allowsSave
+        lhs.name == rhs.name && lhs.schema == rhs.schema && lhs.isStoredInMemoryOnly == rhs.isStoredInMemoryOnly && lhs.allowsSave == rhs.allowsSave && lhs.url == rhs.url
     }
 
     public func hash(into hasher: inout Hasher) {
@@ -19,6 +19,7 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
         hasher.combine(schema)
         hasher.combine(isStoredInMemoryOnly)
         hasher.combine(allowsSave)
+        hasher.combine(url)
     }
 
     public private(set) var name: String = "default"
@@ -31,6 +32,9 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
         groupContainer: ModelConfiguration.GroupContainer = .automatic,
         cloudKitDatabase: ModelConfiguration.CloudKitDatabase = .automatic
     ) {
+        if !isStoredInMemoryOnly && (groupContainer.identifier != nil || cloudKitDatabase.identifier != nil) {
+            nashiUnimplemented("ModelConfiguration.init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)")
+        }
         self.name = name ?? "default"
         self.schema = schema
         self.isStoredInMemoryOnly = isStoredInMemoryOnly
@@ -58,13 +62,16 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
         allowsSave: Bool = true,
         cloudKitDatabase: ModelConfiguration.CloudKitDatabase = .automatic
     ) {
-        nashiUnimplemented("ModelConfiguration.init(_:schema:url:allowsSave:cloudKitDatabase:)")
+        self.init(name, schema: schema, allowsSave: allowsSave, cloudKitDatabase: cloudKitDatabase)
+        explicitURL = url
     }
 
     public var url: URL {
-        guard isStoredInMemoryOnly else { nashiUnimplemented("ModelConfiguration.url") }
-        return URL(fileURLWithPath: "/dev/null")
+        if isStoredInMemoryOnly { return URL(fileURLWithPath: "/dev/null") }
+        return explicitURL ?? URL.applicationSupportDirectory.appendingPathComponent(name.decomposedStringWithCanonicalMapping + ".store", isDirectory: false)
     }
+
+    internal var explicitURL: URL?
 
     public private(set) var allowsSave: Bool = true
 
@@ -117,6 +124,7 @@ public struct ModelConfiguration: DataStoreConfiguration, CustomDebugStringConve
 
 public class ModelContainer: Equatable, @unchecked Sendable {
     internal let storeID = UUID().uuidString
+    internal var diskStores: [DiskStore] = []
     internal var nextIdentifier: UInt64 = 0
     internal let lock = NSRecursiveLock()
     internal private(set) var records: [MemoryRecord] = []
@@ -164,8 +172,9 @@ public class ModelContainer: Equatable, @unchecked Sendable {
         migrationPlan: (any SchemaMigrationPlan.Type)? = nil,
         configurations: [ModelConfiguration]
     ) throws {
-        guard migrationPlan == nil, !configurations.isEmpty, configurations.allSatisfy(\.isStoredInMemoryOnly) else { nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)") }
-        guard configurations.allSatisfy(\.allowsSave) else { throw SwiftDataError.loadIssueModelContainer }
+        guard migrationPlan == nil else { nashiUnimplemented("ModelContainer.init(for:migrationPlan:configurations:)") }
+        let configurations = configurations.isEmpty ? [ModelConfiguration(schema: givenSchema)] : configurations
+        guard configurations.allSatisfy({ !$0.isStoredInMemoryOnly || $0.allowsSave }) else { throw SwiftDataError.loadIssueModelContainer }
         for entity in givenSchema.entities {
             for relation in entity.relationships {
                 guard (relation.minimumModelCount ?? 0) == 0, (relation.maximumModelCount ?? 0) == 0 else {
@@ -176,6 +185,60 @@ public class ModelContainer: Equatable, @unchecked Sendable {
         self.schema = givenSchema
         self.configurations = Set(configurations)
         self.migrationPlan = migrationPlan
+        var urls = Set<URL>()
+        var assignedEntities = Set<String>()
+        for config in configurations where !config.isStoredInMemoryOnly {
+            guard urls.insert(config.url.standardizedFileURL).inserted else { throw SwiftDataError.duplicateConfiguration }
+            let entities = Set((config.schema ?? givenSchema).entitiesByName.keys)
+            guard entities.isSubset(of: Set(givenSchema.entitiesByName.keys)) else {
+                throw SwiftDataError.configurationSchemaNotFoundInContainerSchema
+            }
+            guard assignedEntities.isDisjoint(with: entities) else { throw SwiftDataError.duplicateConfiguration }
+            assignedEntities.formUnion(entities)
+            diskStores.append(try DiskStore(config, schema: givenSchema))
+        }
+        try refreshDisk()
+    }
+
+    internal func refreshDisk() throws {
+        guard !diskStores.isEmpty else { return }
+        var loaded: [MemoryRecord] = []
+        for store in diskStores {
+            let snapshot = try store.read()
+            loaded += snapshot.records
+            for deleted in snapshot.deleted { deletedRecords[deleted.identifier.token] = deleted }
+            nextIdentifier = max(nextIdentifier, snapshot.order)
+            store.identifier = snapshot.identifier
+        }
+        records.removeAll { record in diskStores.contains { $0.contains(record.identifier.entityName) } }
+        recordIndices = Dictionary(uniqueKeysWithValues: records.enumerated().map { ($0.element.identifier.token, $0.offset) })
+        for record in loaded { storeRecord(record) }
+    }
+
+    internal func persistDisk() throws {
+        let writable = diskStores.filter { $0.configuration.allowsSave }
+        let updates = try writable.map { store in
+            (store, try store.encode(records.filter { store.contains($0.identifier.entityName) },
+                                    deleted: deletedRecords.values.filter { store.contains($0.identifier.entityName) },
+                                    order: nextIdentifier),
+             try Data(contentsOf: store.configuration.url))
+        }
+        var completed = 0
+        do {
+            for (store, data, _) in updates {
+                try data.write(to: store.configuration.url, options: .atomic)
+                completed += 1
+            }
+        } catch {
+            for (store, _, old) in updates.prefix(completed) {
+                try old.write(to: store.configuration.url, options: .atomic)
+            }
+            throw error
+        }
+    }
+
+    internal func identifier(for entity: String) -> String {
+        diskStores.first { $0.contains(entity) }?.identifier ?? storeID
     }
 
     public convenience init(for givenSchema: Schema, configurations: [any DataStoreConfiguration]) throws {

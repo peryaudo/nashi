@@ -159,3 +159,4 @@ SwiftUI/SystemFont
 SwiftData/Query
 SwiftUI/Controls
 SwiftUI/Appearance
+SwiftData/StoreOnDisk
