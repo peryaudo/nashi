@@ -56,3 +56,34 @@ unidentified initializer and the String-valued ID witness, with no entry for the
 identified initializer itself. Further collection witnesses, including the
 limited-offset and offset-based index-forming overloads supplied by standard-library defaults,
 are outside this declaration item's coverage.
+
+### Explicit protocol witnesses reported by landing lint
+
+The prelanding `tools/lint-integrity` check reports missing per-member inventory
+entries for the following explicit conformance witnesses. Their conformances
+have inventory entries and the public conformance probes establish that the
+types meet them. The witness bodies trap until their owning areas implement
+them. The declaration goal leaves further inventory entries and probes to the
+owning areas.
+
+- `body`: `AnyView`, `Button`, `Color`, `Divider`, `EmptyView`,
+  `EquatableView`, `ForEach`, `GeometryReader`, `Group`, `HStack`, `Image`,
+  `List`, `ModifiedContent`, `NavigationLink`, `NavigationStack`, `Never`,
+  `Optional`, `Path`, `Picker`, `ProgressView`, `Rectangle`, `RoundedRectangle`,
+  `Section`, `Shape`, `Slider`, `Spacer`, `Text`, `Toggle`, `ToolbarItem`,
+  `TupleView`, `VStack`, `WindowGroup`, `ZStack`.
+- `==(_:_:)`: `Alignment`, `Animation`, `Color`, `Edge`, `Edge.Set`,
+  `EdgeInsets`, `FillStyle`, `Font`, `Font.Weight`, `HorizontalAlignment`,
+  `Image`, `LocalizedStringKey`, `NavigationPath`, `Path`, `SafeAreaRegions`,
+  `StrokeStyle`, `Text`, `VerticalAlignment`.
+- `hash(into:)`: `Animation`, `Color`, `Edge`, `Font`, `Font.Weight`.
+- `description`: `Animation`, `Color`, `EnvironmentValues`, `Path`.
+- `Animation.debugDescription`, `Animation.customMirror`.
+- `path(in:)`: `Path`, `Rectangle`, `RoundedRectangle`.
+- `inset(by:)`: `Rectangle`, `RoundedRectangle`.
+
+The members are required to preserve the inventoried conformances with trapping
+bodies. Removing them would either break the conformances or introduce synthesized
+behavior for framework values whose behavior has yet to be implemented. The item
+excludes adding the missing witness entries. The landing lint currently requires
+those entries despite the item's exclusion, so it prevents landing.
