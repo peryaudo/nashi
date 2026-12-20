@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_UIApplication_open_options_completionHandler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51ef274be45282552c00a11b3dd1f90cc22dca398bee25553eb184132c0f1642"
+}
