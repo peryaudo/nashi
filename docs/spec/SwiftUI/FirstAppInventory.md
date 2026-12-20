@@ -92,12 +92,13 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/<Type>`, one unlisted area per type ([AppScene](AppScene.md), "Which area the entries are under") | `Scene`, `SceneBuilder`, `WindowGroup`, `UIApplicationDelegateAdaptor` |
 | `SwiftUI/EnvironmentTypes` | `ColorScheme`, `LayoutDirection`, `ContentSizeCategory` |
 | `SwiftUI/Color` | `Color`, `ShapeStyle` |
-| `SwiftUI/Shapes` | `Shape`, `InsettableShape`, `RoundedRectangle`, `RoundedCornerStyle`, `Path`, `StrokeStyle`, `FillStyle`, `Animatable` |
+| `SwiftUI/Shapes` | `StrokeStyle`, `FillStyle`, `RoundedCornerStyle` |
+| `SwiftUI/<Type>`, one unlisted area per type ([Shapes](Shapes.md), "Which area the entries are under") | `Shape`, `InsettableShape`, `RoundedRectangle`, `Path` with its `Element`, `Animatable` |
 | `SwiftUI/Animation`, unlisted ([Appearance](Appearance.md), "Declarations") | `Animation`, `withAnimation(_:_:)`, `Transaction` |
 | `SwiftUI/SelectionControls` | `Picker` and its style, `Slider`, `Toggle` |
 | `SwiftUI/Previews` | `PreviewProvider`, the two `Preview` macros, `PreviewLayout`, `PreviewTrait`, `Preview.ViewTraits` |
 
-The last six have no line in `BACKLOG.md` (`EnvironmentTypes`, `Color`, `Shapes`,
+These five have no line in `BACKLOG.md` (`EnvironmentTypes`, `Color`,
 `Animation`, `SelectionControls`, `Previews`); the planner gives them one or merges them.
 
 ## How a reference of the report maps to a declaration

@@ -406,7 +406,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/animatable",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Animatable",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Animatable",
       "membersTranscribed": false
     },
@@ -3406,7 +3406,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/fillstyle",
       "area": "SwiftUI/Shapes",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_FillStyle",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "FillStyle:BitwiseCopyable",
@@ -4547,7 +4547,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insettableshape",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/InsettableShape",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_InsettableShape",
       "membersTranscribed": false
     },
@@ -4566,7 +4566,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insettableshape/inset(by:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/InsettableShape",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_InsettableShape"
     },
     {
@@ -4584,7 +4584,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insettableshape/insetshape",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/InsettableShape",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_InsettableShape"
     },
     {
@@ -5447,7 +5447,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Path",
       "membersTranscribed": false
     },
@@ -5466,7 +5466,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5484,7 +5484,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5502,7 +5502,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5520,7 +5520,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5538,7 +5538,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5556,7 +5556,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5574,7 +5574,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5592,7 +5592,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Path"
     },
     {
@@ -5610,7 +5610,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path/init()",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Path_init"
     },
     {
@@ -5628,7 +5628,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path/init(_:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Path_init_callback"
     },
     {
@@ -5646,7 +5646,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path/init(_:)-3n5fl",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Path_init_cgPath"
     },
     {
@@ -5664,7 +5664,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path/init(_:)-912s7",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Path_init_rect"
     },
     {
@@ -5682,7 +5682,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path/addrect(_:transform:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Path_addRect"
     },
     {
@@ -5700,7 +5700,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path/addroundedrect(in:cornersize:style:transform:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Path_addRoundedRect"
     },
     {
@@ -6351,7 +6351,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_RoundedRectangle",
       "membersTranscribed": false
     },
@@ -6370,7 +6370,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_RoundedRectangle"
     },
     {
@@ -6388,7 +6388,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_RoundedRectangle"
     },
     {
@@ -6406,7 +6406,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_RoundedRectangle"
     },
     {
@@ -6424,7 +6424,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_RoundedRectangle"
     },
     {
@@ -6442,7 +6442,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_RoundedRectangle"
     },
     {
@@ -6460,7 +6460,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_RoundedRectangle"
     },
     {
@@ -6478,7 +6478,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle/init(cornerradius:style:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_RoundedRectangle_init_cornerRadius"
     },
     {
@@ -6996,7 +6996,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shape",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Shape",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Shape",
       "membersTranscribed": false
     },
@@ -7015,7 +7015,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shape/path(in:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Shape",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_requirements_Shape"
     },
     {
@@ -7033,7 +7033,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shape/fill(_:style:)-5fwbj",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Shape",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_fill"
     },
     {
@@ -7051,7 +7051,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shape/stroke(_:style:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Shape",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_stroke"
     },
     {
@@ -7493,7 +7493,7 @@
       "url": "https://developer.apple.com/documentation/swiftui/strokestyle",
       "area": "SwiftUI/Shapes",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_StrokeStyle",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "StrokeStyle:Animatable",
@@ -10901,7 +10901,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Path_equal",
       "note": "The member has no page under Path; the page is that of the Equatable requirement. Availability is that of the entry Path:Equatable."
     },
@@ -10921,7 +10921,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Path_body",
       "note": "The member has no page under Path; the page is that of the View requirement. Availability is that of the entry Path:View."
     },
@@ -10941,7 +10941,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/path/description",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Path_description"
     },
     {
@@ -10960,7 +10960,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shape/path(in:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Path",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Path_path_in",
       "note": "The member has no page under Path; the page is that of the Shape requirement. Availability is that of the entry Path:Shape."
     },
@@ -11080,7 +11080,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/WitnessInventory/compile_RoundedRectangle_body",
       "note": "The member has no page under RoundedRectangle; the page is that of the View requirement. Availability is that of the entry RoundedRectangle:View."
     },
@@ -11100,7 +11100,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/insettableshape/inset(by:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/WitnessInventory/compile_RoundedRectangle_inset_by",
       "note": "The member has no page under RoundedRectangle; the page is that of the InsettableShape requirement. Availability is that of the entry RoundedRectangle:InsettableShape."
     },
@@ -11120,7 +11120,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/shape/path(in:)",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/RoundedRectangle",
       "compileProbe": "SwiftUI/WitnessInventory/compile_RoundedRectangle_path_in",
       "note": "The member has no page under RoundedRectangle; the page is that of the Shape requirement. Availability is that of the entry RoundedRectangle:Shape."
     },
@@ -11160,7 +11160,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/body-44706",
-      "area": "SwiftUI/Shapes",
+      "area": "SwiftUI/Shape",
       "compileProbe": "SwiftUI/WitnessInventory/compile_Shape_body",
       "note": "The page is the default implementation of View.body for shapes. Its result type has no page of its own; the compile probe names it as Body."
     },
@@ -13991,6 +13991,477 @@
       "area": "SwiftUI/Section",
       "compileProbe": "SwiftUI/List/compile_section_string",
       "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
+    },
+    {
+      "name": "Path.boundingRect",
+      "kind": "property",
+      "declaration": "var boundingRect: CGRect { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/boundingrect",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_members"
+    },
+    {
+      "name": "Path.currentPoint",
+      "kind": "property",
+      "declaration": "var currentPoint: CGPoint? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/currentpoint",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_members"
+    },
+    {
+      "name": "Path.isEmpty",
+      "kind": "property",
+      "declaration": "var isEmpty: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/isempty",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_members"
+    },
+    {
+      "name": "Path.forEach(_:)",
+      "kind": "method",
+      "declaration": "func forEach(_ body: (Path.Element) -> Void)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/foreach(_:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_members"
+    },
+    {
+      "name": "Path.init(_:)",
+      "kind": "init",
+      "declaration": "init?(_ description: String)",
+      "requirementOf": "LosslessStringConvertible",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/losslessstringconvertible/init(_:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_members",
+      "note": "The member has no page under Path; the page is that of the LosslessStringConvertible requirement. Availability is that of the entry Path:LosslessStringConvertible."
+    },
+    {
+      "name": "Path.Element",
+      "kind": "enum",
+      "declaration": "@frozen enum Element",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element",
+      "membersTranscribed": true
+    },
+    {
+      "name": "Path.Element:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Path.Element : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Path.Element : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Path.Element : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Path.Element : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element.closeSubpath",
+      "kind": "case",
+      "declaration": "case closeSubpath",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element/closesubpath",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element.curve(to:control1:control2:)",
+      "kind": "case",
+      "declaration": "case curve(to: CGPoint, control1: CGPoint, control2: CGPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element/curve(to:control1:control2:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element.line(to:)",
+      "kind": "case",
+      "declaration": "case line(to: CGPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element/line(to:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element.move(to:)",
+      "kind": "case",
+      "declaration": "case move(to: CGPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element/move(to:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "Path.Element.quadCurve(to:control:)",
+      "kind": "case",
+      "declaration": "case quadCurve(to: CGPoint, control: CGPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/element/quadcurve(to:control:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_element"
+    },
+    {
+      "name": "StrokeStyle.lineWidth",
+      "kind": "property",
+      "declaration": "var lineWidth: CGFloat",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/strokestyle/linewidth",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_stroke_style_members"
+    },
+    {
+      "name": "StrokeStyle.lineCap",
+      "kind": "property",
+      "declaration": "var lineCap: CGLineCap",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/strokestyle/linecap",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_stroke_style_members"
+    },
+    {
+      "name": "StrokeStyle.lineJoin",
+      "kind": "property",
+      "declaration": "var lineJoin: CGLineJoin",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/strokestyle/linejoin",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_stroke_style_members"
+    },
+    {
+      "name": "StrokeStyle.miterLimit",
+      "kind": "property",
+      "declaration": "var miterLimit: CGFloat",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/strokestyle/miterlimit",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_stroke_style_members"
+    },
+    {
+      "name": "StrokeStyle.dash",
+      "kind": "property",
+      "declaration": "var dash: [CGFloat]",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/strokestyle/dash",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_stroke_style_members"
+    },
+    {
+      "name": "StrokeStyle.dashPhase",
+      "kind": "property",
+      "declaration": "var dashPhase: CGFloat",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/strokestyle/dashphase",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_stroke_style_members"
+    },
+    {
+      "name": "FillStyle.isEOFilled",
+      "kind": "property",
+      "declaration": "var isEOFilled: Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/fillstyle/iseofilled",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_fill_style_members"
+    },
+    {
+      "name": "FillStyle.isAntialiased",
+      "kind": "property",
+      "declaration": "var isAntialiased: Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/fillstyle/isantialiased",
+      "area": "SwiftUI/Shapes",
+      "compileProbe": "SwiftUI/Shapes/compile_fill_style_members"
+    },
+    {
+      "name": "RoundedRectangle.init(cornerSize:style:)",
+      "kind": "init",
+      "declaration": "init(cornerSize: CGSize, style: RoundedCornerStyle = .continuous)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle/init(cornersize:style:)",
+      "area": "SwiftUI/RoundedRectangle",
+      "compileProbe": "SwiftUI/Shapes/compile_rounded_rectangle_members"
+    },
+    {
+      "name": "RoundedRectangle.cornerSize",
+      "kind": "property",
+      "declaration": "var cornerSize: CGSize",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle/cornersize",
+      "area": "SwiftUI/RoundedRectangle",
+      "compileProbe": "SwiftUI/Shapes/compile_rounded_rectangle_members"
+    },
+    {
+      "name": "RoundedRectangle.style",
+      "kind": "property",
+      "declaration": "var style: RoundedCornerStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/roundedrectangle/style",
+      "area": "SwiftUI/RoundedRectangle",
+      "compileProbe": "SwiftUI/Shapes/compile_rounded_rectangle_members"
     }
   ]
 }

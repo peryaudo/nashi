@@ -332,6 +332,8 @@ public struct EnvironmentValues: CustomStringConvertible {
 
 @frozen public struct FillStyle: BitwiseCopyable, Equatable, Sendable {
     public init(eoFill: Bool = false, antialiased: Bool = true) { nashiUnimplemented("FillStyle.init(eoFill:antialiased:)") }
+    public var isEOFilled: Bool { get { nashiUnimplemented("FillStyle.isEOFilled") } set { nashiUnimplemented("FillStyle.isEOFilled") } }
+    public var isAntialiased: Bool { get { nashiUnimplemented("FillStyle.isAntialiased") } set { nashiUnimplemented("FillStyle.isAntialiased") } }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("FillStyle.==") }
 }
 
@@ -601,6 +603,18 @@ public protocol NavigationViewStyle {}
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Path.==") }
     public nonisolated var description: String { nashiUnimplemented("Path.description") }
     public init?(_ description: String) { nashiUnimplemented("Path.init(_:)") }
+    public var boundingRect: CGRect { nashiUnimplemented("Path.boundingRect") }
+    public var currentPoint: CGPoint? { nashiUnimplemented("Path.currentPoint") }
+    public var isEmpty: Bool { nashiUnimplemented("Path.isEmpty") }
+    public func forEach(_ body: (Path.Element) -> Void) { nashiUnimplemented("Path.forEach(_:)") }
+
+    @frozen public enum Element: BitwiseCopyable, Equatable, Sendable {
+        case move(to: CGPoint)
+        case line(to: CGPoint)
+        case quadCurve(to: CGPoint, control: CGPoint)
+        case curve(to: CGPoint, control1: CGPoint, control2: CGPoint)
+        case closeSubpath
+    }
 }
 
 public nonisolated struct Picker<Label, SelectionValue, Content>: View where Label : View, SelectionValue : Hashable, Content : View {
@@ -647,6 +661,9 @@ public enum RoundedCornerStyle: Equatable, Hashable, Sendable {
 
 @frozen public nonisolated struct RoundedRectangle: InsettableShape, Sendable {
     public init(cornerRadius: CGFloat, style: RoundedCornerStyle = .continuous) { nashiUnimplemented("RoundedRectangle.init(cornerRadius:style:)") }
+    public init(cornerSize: CGSize, style: RoundedCornerStyle = .continuous) { nashiUnimplemented("RoundedRectangle.init(cornerSize:style:)") }
+    public var cornerSize: CGSize { get { nashiUnimplemented("RoundedRectangle.cornerSize") } set { nashiUnimplemented("RoundedRectangle.cornerSize") } }
+    public var style: RoundedCornerStyle { get { nashiUnimplemented("RoundedRectangle.style") } set { nashiUnimplemented("RoundedRectangle.style") } }
     public nonisolated var body: EmptyView { return nashiUnimplemented("RoundedRectangle.body", returning: EmptyView.self) }
     public nonisolated func path(in rect: CGRect) -> Path { nashiUnimplemented("RoundedRectangle.path(in:)") }
     public nonisolated func inset(by amount: CGFloat) -> some InsettableShape { return nashiUnimplemented("RoundedRectangle.inset(by:)", returning: Rectangle.self) }
@@ -723,6 +740,12 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 
 @frozen public struct StrokeStyle: Animatable, Equatable, Sendable {
     public init(lineWidth: CGFloat = 1, lineCap: CGLineCap = .butt, lineJoin: CGLineJoin = .miter, miterLimit: CGFloat = 10, dash: [CGFloat] = [], dashPhase: CGFloat = 0) { nashiUnimplemented("StrokeStyle.init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)") }
+    public var lineWidth: CGFloat { get { nashiUnimplemented("StrokeStyle.lineWidth") } set { nashiUnimplemented("StrokeStyle.lineWidth") } }
+    public var lineCap: CGLineCap { get { nashiUnimplemented("StrokeStyle.lineCap") } set { nashiUnimplemented("StrokeStyle.lineCap") } }
+    public var lineJoin: CGLineJoin { get { nashiUnimplemented("StrokeStyle.lineJoin") } set { nashiUnimplemented("StrokeStyle.lineJoin") } }
+    public var miterLimit: CGFloat { get { nashiUnimplemented("StrokeStyle.miterLimit") } set { nashiUnimplemented("StrokeStyle.miterLimit") } }
+    public var dash: [CGFloat] { get { nashiUnimplemented("StrokeStyle.dash") } set { nashiUnimplemented("StrokeStyle.dash") } }
+    public var dashPhase: CGFloat { get { nashiUnimplemented("StrokeStyle.dashPhase") } set { nashiUnimplemented("StrokeStyle.dashPhase") } }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("StrokeStyle.==") }
 }
 
