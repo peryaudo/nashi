@@ -223,6 +223,15 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - H2: `hosting_size_wrapped_group` records zero-proposal heights of 8 and 16 for a wrapped pair and beside another flexible child, and unbounded heights of 28 and 46. In `wrapped_group_member_frames`, the wrapped pair and a sibling each receive the same flexible height per leaf, with two 8-point gaps. In `group_wrapping_modifier`, a wrapper containing the content placeholder and another view allocates two equal slots; the pair inside the placeholder then divides its own slot.
 - V7, P1: `body_repeated_state_writes` records one body, one attempted write and delivery of the original value across the sampled turns. `preference_repeated_state_writes` records 51 body evaluations and deliveries during the first layout before its 50-write limit stops further feedback. `preference_feedback_three_hundred` records all 301 evaluations and deliveries in the first layout, with no changes during the subsequent turns. These observations establish a lower bound only. The target retains a synchronous feedback work budget of 1024 passes and schedules further requested layout; the budget is a target safety limit.
 - E5: `environment_default_locale_and_traits` records an empty, non-current locale for a standalone EnvironmentValues, current locale in the hosting view, and a mounted dark scheme and an opaque black hosting background when the window's interface style is overridden. Forcing right-to-left semantics on the hosting view leaves the mounted layout direction left-to-right. UIKit's trait setup types are still undeclared on the target.
+- V8: `child_reordered_padded_payloads` records the fields of four Equatable structures of a Bool and a String, two of them with a UInt16 between. With the Bool first there is
+  an alignment gap between fields (String at offset 8, UInt16 at 2); with the String first (Bool at 16, or UInt16 at 16 and Bool at 18) the only padding is
+  after the last field, where the size (17, 19) is below the stride (24). Children whose input has the inner gap evaluate once more at the first unrelated
+  parent update, whether the value is reused or rebuilt, and not at the next two. Children whose input has only trailing padding stay at one evaluation
+  through all three. A changed Bool and a changed String then evaluate each rebuilt child once each, and no reused child.
+- V4: `state_reordered_padded_payloads` records the same split for State. The first equal assignment evaluates the body once more for the two structures with
+  the inner gap and not for the two with trailing padding only, whether the assigned value is the reused initial value or a rebuilt one. Two further equal
+  assignments evaluate nothing. Each actual change evaluates once. The State reads its assigned value at once in every step, and the evaluation
+  comes at layout, not in the assignment. So the extra refresh belongs to State writes as much as to stored child inputs.
 
 ### Answers for the ordinary cases
 
@@ -246,12 +255,18 @@ no late evaluation was recorded in these probes.
   twice per pass: once when the binding is made, once for the child's read. One write runs the setter once and the getter not at all, and the next layout
   evaluates both bodies once.
 - B4: `binding_constant_write`: writes through a constant binding, or through its projection, are dropped without ending the process.
+- D16: `binding_unwrap` and `binding_unwrap_boundary`: the failable projection is nil for a base holding nil. Otherwise it reads the value and writes
+  through to the base; an empty string counts as a value.
 - E1: `environment_dependency`: when the value changes, the view that reads the key is evaluated once; a view that reads another key and one that
   reads none are not. An equal assignment evaluates nothing.
 - E2: `environment_nonequatable_equal`: the same holds for a non-`Equatable` structure with one stored integer. A changed field evaluates the reader once,
   an equal one not.
 - E4: `environment_nesting`: of two `environment` modifiers for one key the inner one wins. `transformEnvironment` inside an `environment` modifier
   changes the value that modifier set. Placed outside of it, it has no effect on the view, since the inner modifier sets the value again.
+- E4: `environment_values_copy`: `EnvironmentValues` has value semantics; setting a key in a copy changes neither the original nor another key.
+- P2: `preference_siblings`: a sibling without a value leaves no trace in the combined value, which is delivered once, in view order, during layout.
+- D23: `coordinate_spaces`: `isGlobal` and `isLocal` are true for their own case only; named spaces are equal when their names are, and the two
+  protocol structures convert to `.global` and `.local`.
 - H5: `hosting_child_state`: in a hosting controller that is the child of another controller, the first layout evaluates once and a state
   change once more, with the new value.
 
@@ -310,8 +325,6 @@ no late evaluation was recorded in these probes.
   with a String field across equal rebuilds, two ignored-field changes and a compared-field change (`child_reference_custom_equality`).
   Compare reused and rebuilt Equatable inputs with a Bool field followed by a short String across unrelated parent changes and independent changes
   of the Bool and String (`child_bool_string_payload`).
-  Its public golden records both children at count 1 initially and count 2 after the first unrelated update, then still count 2 after two further
-  unrelated updates. The rebuilt child reaches count 4 after the Bool and String changes, while the reused child stays at count 2.
   Compare equivalent field orders with internal and trailing alignment gaps, including layouts containing an additional UInt16 field. Record size,
   stride, alignment, field offsets and separate body counts for reused and rebuilt values (`child_reordered_padded_payloads`).
   Compare concrete class metatype and `Any.Type` inputs across unrelated parent updates and changes of the represented class
@@ -439,7 +452,7 @@ no late evaluation was recorded in these probes.
 
 ## Not probed
 
-The first three points and color values lie outside the bound of this area (see Scope); they are kept for the work that takes them up.
+The set of probes of this area is closed. These points are kept for `SwiftUI/ViewCoreRemainder` and, for colors, `SwiftUI/Color`.
 
 - The synchronous preference feedback limit, if any, above 301 evaluations. Record counts immediately after layout and after later turns for longer bounded feedback sequences.
 
@@ -450,7 +463,9 @@ The first three points and color values lie outside the bound of this area (see 
 
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
-- A reused nontrivial Equatable stored view input with field order changed to alter its internal alignment gaps, and padded values with other reference fields. Compare first and subsequent unrelated parent updates and actual field changes to determine the scope of the first refresh observed in `child_bool_string_payload`. Also compare the first equal State write of the reused value and an equal rebuilt value, followed by actual changes, recording immediate reads and body counts.
+- Equatable values with an inner alignment gap and no String: integers only, or a class reference, as child input, State and environment value. Compare
+  the first equal update with later ones. The recorded cases all hold a short String, so they do not tell whether the gap alone causes the first refresh.
+- The same for an environment value that holds a Bool followed by a String: whether the first equal assignment evaluates the reader.
 - Color value semantics and resolution are assigned to SwiftUI/Color, which owns Color.red, Color's Equatable conformance,
   and Color.init(_: UIColor) in api-docs. That area must compare Color.red with both Color(UIColor.red) and
   Color(UIColor.systemRed), and document and probe a public color resolution API for light and dark appearance.
@@ -528,4 +543,7 @@ The target retains Environment storage by mounted slot, so a cached deferred clo
 
 Environment storage checks inherited assignments at each visit, including when a declaring view is below a cached intermediate body. When assignments differ, the key-path comparison uses a shared default lookup for the old and new values so a computed default is not mistaken for an assignment. The engine refreshes the installed environment reader once for a function value or a default reference whose identity changes at lookup. An environment assignment stores its key path and value as fields and retains the assigned environment while its input and inherited assignments stay unchanged. Transform modifiers store the key path and supplied transform separately, and ForEach stores the identification key path. The first input refresh applies to stored ForEach content and to environment-modified or transformed content declaring an environment property, as observed above. A modifier's content placeholder retains the identity of its mounted modifier across evaluations, and modifier inputs use the same comparison as view inputs. Stored functions and enum fields with function payloads use their Swift value representations before reflection can reabstract the function. The first input comparison of such non-Equatable enums compares their stored representation, and later comparisons can descend into the associated payload if the representation differs. This accounts for the initial extra evaluation of the indirect callback case and its subsequent stability. A closure-based binding has a retained location identity shared by copies, projections and mounting. Evaluation and layout contexts are scoped to the executing thread and restored on return. Root measurement and rendering establish their own owner and layout mode, so tasks cannot inherit a geometry overlay or evaluation read cache.
 
-The transform node evaluates the installation and initial transform on copies of the inherited environment, and caches its output until its input revision, inherited assignments or dependencies change. Representation comparison traverses the Swift field offsets of aggregates and compares the stored fields without reading their inter-field padding. For the first view input comparison, a nontrivial Equatable aggregate with an alignment gap refreshes once, matching the observed Bool-and-String input; later comparisons use its declared equality. A State write compares its stored fields without this view-input refresh.
+The transform node evaluates the installation and initial transform on copies of the inherited environment, and caches its output until its input revision, inherited assignments or dependencies change. Representation comparison traverses the Swift field offsets of aggregates and compares the stored fields without reading their inter-field padding. For the first view input comparison, a nontrivial Equatable aggregate with an alignment gap refreshes once, matching the observed Bool-and-String input; later comparisons use its declared equality. Padding after the last field is no such gap.
+
+The first write to a State has to follow the same rule: `state_reordered_padded_payloads` records one refresh on the first equal assignment of a value with an
+inner gap, reused or rebuilt, and none for trailing padding. A State write that compares only the stored fields, without this refresh, does not match.

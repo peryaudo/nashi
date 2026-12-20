@@ -40,6 +40,15 @@ current public probe results on this branch (see "Public conformance").
 Not known, for that later work: after how many passes the oracle ends a feedback loop, if it does, and by which rule an unchangeable dynamic property counts
 as changed once.
 
+## Open points that need a further probe
+
+The set of probes is closed, so these stay open for `SwiftUI/ViewCoreRemainder`. The inputs that would settle them are in the memo, section "Not probed".
+
+- Whether the one extra evaluation at the first equal update, recorded for a Bool followed by a String as child input and as State
+  (`child_reordered_padded_payloads`, `state_reordered_padded_payloads`), comes from the inner alignment gap alone, and whether an environment value shows it.
+- When comparison by declared equality begins for a directly stored State or Environment value that holds a class reference.
+- Whether a custom mirror that hides a field affects the comparison of an environment value or a child input.
+
 ## Members of this area's types without an entry
 
 - `ForEach`: the initializers from a `Binding` to a collection, with edit actions, from sections and from subviews, and those for tables, tabs, maps, charts
@@ -72,6 +81,9 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target judge after the latest review fixes reported 232/233 PASS for SwiftUI/ViewCore. The only failing public probe,
+The branch holds 235 public probes. `child_reordered_padded_payloads` and `state_reordered_padded_payloads` were recorded by the oracle after the last target
+run and have no target result yet.
+
+The last target run reported 232/233 PASS for SwiftUI/ViewCore. The only public probe that failed in it,
 `environment_default_locale_and_traits`, has a build error for the missing UIKit properties `UIWindow.overrideUserInterfaceStyle`
 and `UIView.semanticContentAttribute`. It awaits the corresponding UIKit trait APIs and lies outside this item's goal.
