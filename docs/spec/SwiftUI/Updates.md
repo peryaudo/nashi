@@ -190,8 +190,6 @@ Questions and their original inputs are retained below. Observed answers used by
 - `onReceive` with a publisher that sends from a background queue. The inputs that would settle it: a subject sent to from a `DispatchQueue`; record whether the
   action's thread is the main one, whether the process goes on, and the value shown after further turns.
 - A publisher that completes: whether a later change of the publisher in `body` subscribes again.
-- An already-mounted appearance modifier whose content switches between zero and nonzero visible children without removing the modifier itself. Record appearance and disappearance counts and the frame keys at each switch.
-- A publisher sent to from another update action during layout. Record the delivery order and whether state set by that delivery is rendered before layout returns.
 - `onAppear` and `onDisappear` when the hosting controller is covered, its window is hidden, or it is taken out of the window.
 
 ## Probe coverage before the oracle run
@@ -204,9 +202,9 @@ probes cover the other declared signatures. The content replacement probe observ
 
 | Questions | Public observations |
 |---|---|
-| U1–U6 | `appear_mount_order`, `appear_nested_order`, `appear_two_actions`, `appear_writes_state`, `appear_group_and_empty`, `appear_foreach_members`, `appear_dynamic_collection`, `appear_identity`, `disappear_replacement`, `appearance_nil_actions` |
+| U1–U6 | `appear_mount_order`, `appear_nested_order`, `appear_two_actions`, `appear_writes_state`, `appear_group_and_empty`, `appear_foreach_members`, `appear_dynamic_collection`, `appear_identity`, `disappear_replacement`, `appearance_nil_actions`, `disappear_multiple_members`, `appearance_empty_group_transitions` |
 | U7–U13 | `change_initial_false`, `change_initial_order`, `change_captures`, `change_coalescing`, `change_clamps`, `change_writes_other`, `change_external_inputs`, `change_custom_equality`, `change_order`, `change_parent_child_order` |
-| U14–U16 | `receive_current_value`, `receive_passthrough_mount`, `receive_state_assignments`, `receive_stored_publisher`, `receive_rebuilt_publisher`, `receive_changed_publisher` |
+| U14–U16 | `receive_current_value`, `receive_passthrough_mount`, `receive_state_assignments`, `receive_stored_publisher`, `receive_rebuilt_publisher`, `receive_changed_publisher`, `receive_from_update_actions` |
 | U17–U19 | `task_started_by_appearance`, `task_external_writes`, `task_external_yield`, `task_detached_result`, `task_write_after_removal` |
 | U20–U25 | `equatable_wrapped_inputs`, `equatable_plain_inputs`, `equatable_direct_wrapper`, `equatable_comparison_baseline`, `equatable_environment_update`, `equatable_value_fields`, `equatable_string_fields`, `equatable_content_replacement`, `equatable_wrapped_unchanged_stateful`, `equatable_wrapped_unchanged_stateless`, `equatable_plain_unchanged_stateful`, `equatable_plain_unchanged_stateless` |
 | U26–U30 | `environmental_resolution_inputs`, `environmental_modifier_scope`, `environmental_equal_result` |
@@ -271,3 +269,17 @@ update records one call to equality and no child body evaluation. This also appl
 to children holding State. The target compares the stored fields on the first
 input comparison, using the initial inputs of mounted dynamic properties rather
 than their storage identities.
+
+## Second review additions
+
+- U6: `disappear_multiple_members` removes two nonadjacent IDs in one update and then removes
+  the collection containing the three remaining members. The ordered action log distinguishes
+  sibling disappearance order and the collection action's position relative to member actions.
+- U4–U6: `appearance_empty_group_transitions` retains the appearance modifier while its conditional
+  content goes from empty to visible to empty to visible. It records both actions, evaluation
+  counts and frame keys at each step.
+- U14–U16: `receive_from_update_actions` sends a value in `onAppear` and subsequent values in
+  `onChange`. The ordered log brackets each send and records delivery and evaluation; frame
+  preferences distinguish the displayed state before and after layout.
+
+The oracle answers for these three additions are pending.
