@@ -82,15 +82,7 @@ public protocol Animatable {}
         // The synchronous binding API requires callers to honor the isolation of its closures.
         let read = unsafeBitCast(get, to: (@Sendable () -> Value).self)
         let write = unsafeBitCast(set, to: (@Sendable (Value) -> Void).self)
-        let dependencies = BindingDependencies()
-        dependencies.record()
-        self.init(read: {
-            dependencies.record()
-            return read()
-        }, write: { value in
-            dependencies.invalidate()
-            write(value)
-        }, initial: read())
+        self.init(read: read, write: write, initial: read())
     }
     public var wrappedValue: Value { get { read() } nonmutating set { write(newValue) } }
     public var projectedValue: Binding<Value> { self }
@@ -266,8 +258,11 @@ public struct EnvironmentValues: CustomStringConvertible {
     public var locale: Locale = .current
     public var sizeCategory: ContentSizeCategory = .large
     public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
-        get { values[ObjectIdentifier(key)] as? K.Value ?? K.defaultValue }
-        set { values[ObjectIdentifier(key)] = newValue }
+        get {
+            guard let stored = values[ObjectIdentifier(key)] else { return K.defaultValue }
+            return stored as! K.Value
+        }
+        set { values[ObjectIdentifier(key)] = newValue as Any }
     }
     public nonisolated var description: String {
         "EnvironmentValues(accessibilityEnabled: \(accessibilityEnabled), colorScheme: \(colorScheme), layoutDirection: \(layoutDirection), locale: \(locale), sizeCategory: \(sizeCategory), customValues: \(values))"
@@ -605,11 +600,7 @@ public struct ToolbarItemPlacement {
     @MainActor @preconcurrency public init?(coder aDecoder: NSCoder, rootView: Content) { nashiUnimplemented("UIHostingController.init(coder:rootView:)") }
     // ViewCore H1 and H2: size proposals do not load the hosting view.
     @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize {
-        func fitted(_ dimension: CGFloat) -> CGFloat {
-            if !dimension.isFinite || dimension == .greatestFiniteMagnitude { return 10 }
-            return max(0, dimension)
-        }
-        return CGSize(width: fitted(size.width), height: fitted(size.height))
+        ViewEngine().sizeThatFits(rootView, proposal: size)
     }
     @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView) }
     @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); view.setNeedsLayout() }
@@ -649,7 +640,7 @@ public struct ToolbarItemPlacement {
 }
 
 public nonisolated struct _ViewModifier_Content<Modifier: ViewModifier>: View {
-    internal let value: any View
+    internal let owner: WeakNode
     @_spi(NashiImplementation) public var body: Never { return nashiUnimplemented("_ViewModifier_Content.body") }
 }
 

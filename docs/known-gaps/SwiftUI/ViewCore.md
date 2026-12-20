@@ -48,4 +48,6 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target judge reported 131/131 PASS for SwiftUI/ViewCore after the follow-up implementation. No public probes of this area remain failing.
+The target judge reported 160/161 PASS for SwiftUI/ViewCore following the review fixes.
+
+- `environment_optional_default` records correct default and explicit optional override values on the target. The oracle additionally evaluates the unchanged default sibling once on the first nil-to-non-nil override transition, and does not evaluate it on the return to nil. The target leaves that sibling's body cached. This count needs a further oracle observation of repeated transitions and an initially non-nil override before a general invalidation rule can be implemented.

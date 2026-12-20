@@ -157,6 +157,16 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - H3: `hosting_background` records an opaque white hosting view.
 - H4: `hosting_hidden_state` records one evaluation on initial layout, no additional evaluation when hiding the window, and one evaluation with the updated value during layout while the window is still hidden. Becoming visible again does not add an evaluation.
 
+- V4: `state_enum_case_change` records another body evaluation for a different enum case with the same payload, and no evaluation for a repeated assignment of the same case and payload.
+- V5: `geometry_deferred_state` records one owner and one closure evaluation initially, then one of each per changed state. `foreach_deferred_binding` records two content closure calls per element initially and one subsequently for each state change, together with one owner body evaluation per step.
+- V9: `dynamic_property_nested_fields` records two custom updates at initial mount and one per later evaluation. Both update and body see the mounted state and inherited environment; the state survives an environment change.
+- S10: `modifier_update_inputs` records no modifier body evaluation when just the wrapped content changes, one when the modifier's own state or stored input changes, and persistence of modifier state.
+- B3: `binding_plain_object_mounted` records one getter during binding construction and one during the initial mounted body, although that body reads the binding twice. The changed and equal writes each call the setter without a new getter or body evaluation.
+- E3: `environment_optional_default` records a non-nil default for an unset key, explicit nil for an overriding key, then the assigned non-nil override and a return to nil. The default sibling evaluates again on the first transition only.
+- P1: `preference_optional_initial_nil` records an initial callback with nil, followed by the non-nil value and another nil callback.
+- P7: `geometry_unknown_named_space` records the same frame for an unknown name as for global coordinates.
+- H2: the negative-infinity sizing probes for Color, EmptyView and GeometryReader record zero for negative infinity independently per dimension. The tuple, group, collection and custom root sizing probes record a minimum height equal to their inter-child spacing and an unbounded height combining 10 points per flexible child and 8 points per gap. Three-child finite proposals return 50 for 50 and 120.333333 for 120. This is consistent with distributing proposals in single precision and aligning the final result upward to the screen pixel grid. All these queries leave the controller unloaded.
+
 ### Evaluation of `body`
 
 - V1. When `body` is first evaluated: in `init(rootView:)`, on loading the view, on entering the window, or at layout. Record the count after each.
@@ -244,6 +254,13 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 
 ## Not probed
 
+- A non-Equatable CustomReflectable value whose custom mirror omits a field. Change the hidden field in State, an environment value or a view input and record the stored value and body counts.
+- AnyView switching between different view types with the same unqualified name and the same state storage type. Record whether the new type starts with fresh state and whether switching back restores the old state.
+- An optional preference key with a non-nil default: record first delivery when no preference is supplied, then an explicit nil override.
+- An optional environment key read by a default sibling and a scoped override sibling. Vary the initial override (nil or non-nil), change it repeatedly between nil and non-nil, and compare with a non-optional key. Record when the unchanged default reader re-evaluates.
+- Composed DynamicProperty with a single nested State or Environment field, or further nesting: record each actual update mutation and the first body read to distinguish the initial installation and evaluation updates.
+- Test more finite sizing proposals with fractional dimensions, including multi-child roots with differing counts and nested groups, to determine pixel alignment and intermediate precision. Also record custom root body counts when measuring before loading.
+
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
 - Changes of state from another thread; [State] says this is safe. A write from a background queue, followed by turns of the run loop, would show when the
@@ -290,3 +307,6 @@ The probes record initial and late counts and use bounded run-loop turns for mou
   distinguish separate state storage from shared storage, with counts and frames after each step.
 
 The target prepares dynamic properties on a copy of the input view using writable field key paths from the official Swift standard library reflection SPI ([ReflectionMirror.swift](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/ReflectionMirror.swift)). Each node owns its mounted state location. This preserves value semantics when a view input is reused.
+
+
+The target uses the raw Swift reflection operations from the official Swift standard library ([ReflectionMirror.swift](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/ReflectionMirror.swift), [OutputStream.swift](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/OutputStream.swift)) to compare enum case identities and stored fields independently of CustomReflectable. Dynamic properties are prepared recursively on copied view values with a storage slot identified by the complete field path. AnyView uses metatype identity to distinguish the erased content. Optional environment and preference storage distinguish missing entries from explicit nil. Mounted binding reads share a snapshot during each body evaluation, while writes delegate to the supplied setter and do not independently invalidate bodies.
