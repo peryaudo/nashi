@@ -7186,7 +7186,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/spacer/minlength",
-      "area": "SwiftUI/Layout"
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/Layout/compile_Spacer_minLength"
     },
     {
       "name": "StackNavigationViewStyle",
@@ -9255,7 +9256,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/padding(_:)",
-      "area": "SwiftUI/View"
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Layout/compile_View_padding_insets"
     },
     {
       "name": "View.pickerStyle(_:)",
@@ -10018,7 +10020,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/topleading",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Alignment.top",
@@ -10035,7 +10038,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/top",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Alignment.topTrailing",
@@ -10052,7 +10056,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/toptrailing",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Alignment.bottomLeading",
@@ -10069,7 +10074,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/bottomleading",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Alignment.bottom",
@@ -10086,7 +10092,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/bottom",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Alignment.horizontal",
@@ -10103,7 +10110,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/horizontal",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Alignment.vertical",
@@ -10120,7 +10128,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/vertical",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Alignment.init(horizontal:vertical:)",
@@ -10137,7 +10146,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/alignment/init(horizontal:vertical:)",
-      "area": "SwiftUI/Alignment"
+      "area": "SwiftUI/Alignment",
+      "compileProbe": "SwiftUI/Layout/compile_Alignment_members"
     },
     {
       "name": "Animation.==(_:_:)",
@@ -10411,7 +10421,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/edgeinsets/init(top:leading:bottom:trailing:)",
-      "area": "SwiftUI/EdgeInsets"
+      "area": "SwiftUI/EdgeInsets",
+      "compileProbe": "SwiftUI/Layout/compile_EdgeInsets_members"
     },
     {
       "name": "EdgeInsets.top",
@@ -10428,7 +10439,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/edgeinsets/top",
-      "area": "SwiftUI/EdgeInsets"
+      "area": "SwiftUI/EdgeInsets",
+      "compileProbe": "SwiftUI/Layout/compile_EdgeInsets_members"
     },
     {
       "name": "EdgeInsets.leading",
@@ -10445,7 +10457,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/edgeinsets/leading",
-      "area": "SwiftUI/EdgeInsets"
+      "area": "SwiftUI/EdgeInsets",
+      "compileProbe": "SwiftUI/Layout/compile_EdgeInsets_members"
     },
     {
       "name": "EdgeInsets.bottom",
@@ -10462,7 +10475,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/edgeinsets/bottom",
-      "area": "SwiftUI/EdgeInsets"
+      "area": "SwiftUI/EdgeInsets",
+      "compileProbe": "SwiftUI/Layout/compile_EdgeInsets_members"
     },
     {
       "name": "EdgeInsets.trailing",
@@ -10479,7 +10493,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/edgeinsets/trailing",
-      "area": "SwiftUI/EdgeInsets"
+      "area": "SwiftUI/EdgeInsets",
+      "compileProbe": "SwiftUI/Layout/compile_EdgeInsets_members"
     },
     {
       "name": "EnvironmentValues.description",
@@ -10635,7 +10650,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/horizontalalignment/trailing",
-      "area": "SwiftUI/HorizontalAlignment"
+      "area": "SwiftUI/HorizontalAlignment",
+      "compileProbe": "SwiftUI/Layout/compile_HorizontalAlignment_trailing"
     },
     {
       "name": "Image.==(_:_:)",
@@ -11170,7 +11186,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticalalignment/top",
-      "area": "SwiftUI/VerticalAlignment"
+      "area": "SwiftUI/VerticalAlignment",
+      "compileProbe": "SwiftUI/Layout/compile_VerticalAlignment_edges"
     },
     {
       "name": "VerticalAlignment.bottom",
@@ -11187,7 +11204,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/verticalalignment/bottom",
-      "area": "SwiftUI/VerticalAlignment"
+      "area": "SwiftUI/VerticalAlignment",
+      "compileProbe": "SwiftUI/Layout/compile_VerticalAlignment_edges"
     },
     {
       "name": "WindowGroup.body",
@@ -11960,7 +11978,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/edge/set/vertical",
-      "area": "SwiftUI/Edge"
+      "area": "SwiftUI/Edge",
+      "compileProbe": "SwiftUI/Layout/compile_Edge_Set_members"
     },
     {
       "name": "Edge.Set.init(_:)",
@@ -11977,7 +11996,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/edge/set/init(_:)",
-      "area": "SwiftUI/Edge"
+      "area": "SwiftUI/Edge",
+      "compileProbe": "SwiftUI/Layout/compile_Edge_Set_members"
     },
     {
       "name": "SafeAreaRegions.RawValue",
@@ -12014,7 +12034,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/safearearegions/container",
-      "area": "SwiftUI/Layout"
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/Layout/compile_SafeAreaRegions_members"
     },
     {
       "name": "SafeAreaRegions.keyboard",
@@ -12031,7 +12052,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/safearearegions/keyboard",
-      "area": "SwiftUI/Layout"
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/Layout/compile_SafeAreaRegions_members"
     },
     {
       "name": "Edge.AllCases",
