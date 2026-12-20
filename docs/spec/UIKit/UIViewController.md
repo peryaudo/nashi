@@ -476,6 +476,12 @@ The presenting controller A is the root of a visible key window of the screen's 
   `safe_area_after_anchor_point`). Record both views' insets before the change, immediately after it and after layout.
   Record the child view, controller and nested view safe-area callbacks at the setter and layout boundaries, including any
   callbacks caused by reading the insets themselves. This distinguishes recomputation in the setter from recomputation on read or layout.
+  To measure the lifetime of retained safe-area geometry, repeat the attached affine transform and anchor-point cases, each followed
+  by layout and then a separate center, bounds or additional-insets assignment. The six public probes are
+  `safe_area_transform_then_center`, `safe_area_transform_then_bounds`, `safe_area_transform_then_additional`,
+  `safe_area_anchor_then_center`, `safe_area_anchor_then_bounds` and `safe_area_anchor_then_additional`.
+  Observe both views' insets and all three safe-area callbacks at the same boundaries for each of the two mutations. This distinguishes
+  a later setter that recomputes the geometry from one that applies its change using the retained safe-area footprint.
 - I9. `safeAreaInsets` of the view of a controller presented `fullScreen`, not animated, at the end.
 
 ### Edge insets values
@@ -531,9 +537,6 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
-- I8 measures each geometry mutation separately. The lifetime of the retained safe-area geometry after an affine transform or
-  anchor change is unmeasured when a later center, bounds or additional-insets assignment occurs. The target refreshes the
-  footprint on a subsequent center or bounds change and applies additional insets to the retained footprint.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
