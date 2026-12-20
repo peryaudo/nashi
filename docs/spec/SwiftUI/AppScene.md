@@ -131,9 +131,9 @@ None of these is an oracle answer. They hold until a record contradicts them.
 - C6. With several window groups in `body`, the first in source order gives the window.
 - C7. At launch, two adaptors, or a scene of a kind that has no implementation, end the process with a message. They never start
   an app without a window.
-- C8. The running app mounts its dynamic properties on a node that shares the hosting view's engine. State read by the app body or its window content factory invalidates that node. The window's root content is refreshed in its existing hosting controller, preserving mounted view state. State read only through a mounted child binding can invalidate the child directly (D4 and [ViewCore](ViewCore.md)).
+- C8. The running app and each custom scene on the selected window path mount their dynamic properties on persistent, distinct nodes sharing the hosting view's engine. State read in a body or the content factory invalidates its reader and owner. Invalidation of a node on this path reevaluates the path and refreshes the existing hosting controller's root content, preserving mounted state on the path and in the view hierarchy. State read only through a mounted child binding can invalidate the child directly (D4 and [ViewCore](ViewCore.md)). The target installs the same root locale as the mounted hosting view (ViewCore E5) from the first app and scene evaluation. These evaluation and environment choices for apps and scenes are not oracle observations.
 
-Unit tests hold the target to the order above, C1 to C6 and C8. The launched-state test writes through a child binding and an app closure, reads those values back, and checks the updated content and rendered layer in the key window. They are no record of the oracle.
+Unit tests hold the target to the order above, C1 to C6 and C8. The launched-state tests write through child bindings and app and scene closures, read those values back, and check the updated content and rendered layer in the key window. The custom-scene test also checks independent state in two nested scenes and their mounted locale. They are no record of the oracle.
 
 ## Questions for the oracle
 

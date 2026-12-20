@@ -918,9 +918,9 @@ extension GeometryReader: LayoutView {
         return CGSize(width: aligned(fitted(contentProposal(proposal.width, inset: horizontal), ideal: 10) + horizontal), height: aligned(total + vertical))
     }
 
-    func rootEnvironment() -> EnvironmentValues {
+    func rootEnvironment(mounted: Bool = false) -> EnvironmentValues {
         var environment = EnvironmentValues()
-        if host?.window != nil { environment.locale = .current }
+        if mounted || host?.window != nil { environment.locale = .current }
         return environment
     }
 

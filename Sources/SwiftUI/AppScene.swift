@@ -44,13 +44,39 @@ internal import NashiRuntime
 private final class DefaultAppDelegate: NSObject, UIApplicationDelegate {}
 
 @MainActor internal protocol LaunchScene {
-    @MainActor func firstContent() -> (any View)?
+    @MainActor func firstContent(in evaluation: SceneEvaluation, node: ViewNode) -> (any View)?
 }
 
-@MainActor internal func sceneContent<S: Scene>(_ scene: S) -> (any View)? {
-    if let primitive = scene as? any LaunchScene { return primitive.firstContent() }
-    guard S.Body.self != Never.self else { return nil }
-    return sceneContent(scene.body)
+@MainActor internal struct SceneEvaluation {
+    let engine: ViewEngine
+    let environment: EnvironmentValues
+
+    func content<S: Scene>(of scene: S, parent: ViewNode) -> (any View)? {
+        let node = parent.child(ObjectIdentifier(S.self))
+        node.resetVisits()
+        defer {
+            node.finishVisits()
+            node.finishEvaluation()
+        }
+        let initial = node.inputRevision < 0
+        node.inputRevision = engine.nextRevision()
+        if let primitive = scene as? any LaunchScene {
+            node.dirty = false
+            return EvaluationContext.evaluate(on: node) {
+                primitive.firstContent(in: self, node: node)
+            }
+        }
+        guard S.Body.self != Never.self else { return nil }
+        let mounted = engine.prepare(scene, node: node, environment: environment, inputChanged: !initial)
+        node.dirty = false
+        return EvaluationContext.evaluate(on: node) {
+            content(of: engine.updated(mounted, initial: initial).body, parent: node)
+        }
+    }
+}
+
+@MainActor private extension ViewNode {
+    var sceneTreeDirty: Bool { dirty || children.values.contains { $0.sceneTreeDirty } }
 }
 
 internal nonisolated struct SceneList<each Content: Scene>: Scene, LaunchScene {
@@ -63,20 +89,22 @@ internal nonisolated struct SceneList<each Content: Scene>: Scene, LaunchScene {
     }
 
     var body: Never { nashiUnimplemented("SceneList.body") }
-    @MainActor func firstContent() -> (any View)? {
+    @MainActor func firstContent(in evaluation: SceneEvaluation, node: ViewNode) -> (any View)? {
         guard let first = content.first else { return nil }
-        return sceneContent(first)
+        return evaluation.content(of: first, parent: node)
     }
 }
 
 extension WindowGroup: LaunchScene {
-    @MainActor func firstContent() -> (any View)? {
+    @MainActor func firstContent(in evaluation: SceneEvaluation, node: ViewNode) -> (any View)? {
         makeContent()
     }
 }
 
 extension Group: LaunchScene where Content: Scene {
-    @MainActor func firstContent() -> (any View)? { sceneContent(content) }
+    @MainActor func firstContent(in evaluation: SceneEvaluation, node: ViewNode) -> (any View)? {
+        evaluation.content(of: content, parent: node)
+    }
 }
 
 @MainActor private final class AppLaunch<Application: App> {
@@ -89,14 +117,18 @@ extension Group: LaunchScene where Content: Scene {
 
     private func evaluateContent() -> any View {
         let initial = !installed
-        let mounted = engine.prepare(app, node: node, environment: engine.rootEnvironment(), inputChanged: false)
+        let environment = engine.rootEnvironment(mounted: true)
+        let evaluation = SceneEvaluation(engine: engine, environment: environment)
+        node.resetVisits()
+        let mounted = engine.prepare(app, node: node, environment: environment, inputChanged: false)
         installed = true
         node.dirty = false
         let content = EvaluationContext.atRoot {
             EvaluationContext.evaluate(on: node) {
-                sceneContent(engine.updated(mounted, initial: initial).body)
+                evaluation.content(of: engine.updated(mounted, initial: initial).body, parent: node)
             }
         }
+        node.finishVisits()
         node.finishEvaluation()
         guard let content else { preconditionFailure("App has no supported window scene") }
         return content
@@ -105,7 +137,7 @@ extension Group: LaunchScene where Content: Scene {
     private func makeController<Content: View>(_ content: Content) -> UIViewController {
         let controller = UIHostingController(rootView: content, engine: engine)
         engine.refreshRoot = { [weak self, weak controller] in
-            guard let self, let controller, self.node.dirty else { return }
+            guard let self, let controller, self.node.sceneTreeDirty else { return }
             guard let content = self.evaluateContent() as? Content else {
                 preconditionFailure("App changed the window content type")
             }

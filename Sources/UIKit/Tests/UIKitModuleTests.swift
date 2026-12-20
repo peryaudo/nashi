@@ -1346,6 +1346,107 @@ final class UIKitAppLaunchTests: XCTestCase {
 
 // Target-only documented sequence from SceneLifecycle.md D7–D17.
 final class SwiftUIAppSceneTests: XCTestCase {
+    func testCustomSceneStateWritesUpdateTheHostedContent() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import Foundation
+
+            @MainActor enum Trace {
+                static var rendered: [[Int]] = []
+                static var assign: (() -> Void)?
+
+                static func observe(outerSnapshot: Int, innerSnapshot: Int, outer: Binding<Int>, inner: Binding<Int>) {
+                    let values = [outerSnapshot, innerSnapshot, outer.wrappedValue, inner.wrappedValue]
+                    guard rendered.last != values else { return }
+                    rendered.append(values)
+                    switch values {
+                    case [0, 10, 0, 10]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                outer.wrappedValue = 1
+                                precondition(outer.wrappedValue == 1 && inner.wrappedValue == 10)
+                            }
+                        }
+                    case [1, 10, 1, 10]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                inner.wrappedValue = 11
+                                precondition(inner.wrappedValue == 11 && outer.wrappedValue == 1)
+                            }
+                        }
+                    case [1, 11, 1, 11]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                assign!()
+                                precondition(inner.wrappedValue == 12 && outer.wrappedValue == 1)
+                            }
+                        }
+                    case [1, 12, 1, 12]:
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                precondition(rendered == [[0, 10, 0, 10], [1, 10, 1, 10], [1, 11, 1, 11], [1, 12, 1, 12]])
+                                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                                let controller = scene.keyWindow!.rootViewController as! UIHostingController<Child>
+                                precondition(controller.rootView.outerSnapshot == 1 && controller.rootView.innerSnapshot == 12)
+                                precondition(controller.rootView.outer == 1 && controller.rootView.inner == 12)
+                                precondition(controller.view.layer.sublayers?.last?.backgroundColor == UIColor.white.cgColor)
+                                print("SwiftUI scene state verified")
+                                exit(0)
+                            }
+                        }
+                    default: preconditionFailure("Unexpected scene state: \(values)")
+                    }
+                }
+            }
+
+            struct Child: View {
+                @Binding var outer: Int
+                @Binding var inner: Int
+                let outerSnapshot: Int
+                let innerSnapshot: Int
+                var body: some View {
+                    let _ = Trace.observe(outerSnapshot: outerSnapshot, innerSnapshot: innerSnapshot, outer: $outer, inner: $inner)
+                    Color(innerSnapshot == 12 ? UIColor.white : UIColor.clear)
+                }
+            }
+
+            struct InnerScene: Scene {
+                @State var count = 10
+                @Environment(\.locale) var locale
+                @Binding var outer: Int
+                let outerSnapshot: Int
+                var body: some Scene {
+                    let _ = precondition(locale == .current)
+                    let snapshot = count
+                    let _ = Trace.assign = { count = 12 }
+                    WindowGroup { Child(outer: $outer, inner: $count, outerSnapshot: outerSnapshot, innerSnapshot: snapshot) }
+                }
+            }
+
+            struct OuterScene: Scene {
+                @State var count = 0
+                @Environment(\.locale) var locale
+                var body: some Scene {
+                    let _ = precondition(locale == .current)
+                    let snapshot = count
+                    Group { InnerScene(outer: $count, outerSnapshot: snapshot) }
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene { OuterScene() }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-scene-state", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "SwiftUI scene state verified\n")
+    }
+
     func testAppStateWritesUpdateTheHostedContent() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

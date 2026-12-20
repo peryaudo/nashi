@@ -48,7 +48,7 @@ finding that asks for its oracle record.
 - The class of the window's root controller (Q13). The views of one SwiftUI app's key window are recorded in
   `apps/clean-architecture-swiftui/recorded-trees.json`; no record exists for the window of a minimal app.
 - Which of several window groups gets the window (Q14).
-- The evaluation and invalidation order after a binding or closure changes state owned by a launched app (C8). The target keeps the hosting controller and refreshes its content, with a standalone target test.
+- The evaluation and invalidation order after a binding or closure changes state owned by a launched app or custom scene, and the initial environment of those nodes (C8). The target keeps the hosting controller and refreshes its content, with standalone target tests.
 
 ## Re-entrant use
 
