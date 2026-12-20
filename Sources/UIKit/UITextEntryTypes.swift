@@ -146,18 +146,37 @@ open class UITextField: UIControl, UIKeyInput {
     }
 
     open var placeholder: String?
-    open var delegate: (any UITextFieldDelegate)? {
-        get { nashiUnimplemented("UITextField.delegate") }
-        set { nashiUnimplemented("UITextField.delegate") }
+    open weak var delegate: (any UITextFieldDelegate)?
+    private var storedText = ""
+    private var cursor = 0
+
+    private func singleLine(_ text: String) -> String {
+        String(text.map { $0.isNewline ? " " : $0 })
     }
     open var text: String? {
-        get { nashiUnimplemented("UITextField.text") }
-        set { nashiUnimplemented("UITextField.text") }
+        get { storedText }
+        set {
+            storedText = singleLine(newValue ?? "")
+            cursor = isFirstResponder ? storedText.count : 0
+        }
     }
-
-    open var hasText: Bool { nashiUnimplemented("UITextField.hasText") }
-    open func insertText(_ text: String) { nashiUnimplemented("UITextField.insertText(_:)") }
-    open func deleteBackward() { nashiUnimplemented("UITextField.deleteBackward()") }
+    open override var canBecomeFirstResponder: Bool {
+        delegate?.textFieldShouldBeginEditing?(self) ?? true
+    }
+    open var hasText: Bool { !storedText.isEmpty }
+    open func insertText(_ text: String) {
+        let insertion = singleLine(text)
+        let index = storedText.index(storedText.startIndex, offsetBy: cursor)
+        let prefix = String(storedText[..<index]) + insertion
+        storedText = prefix + storedText[index...]
+        cursor = min(prefix.count, storedText.count)
+    }
+    open func deleteBackward() {
+        guard cursor > 0 else { return }
+        let index = storedText.index(storedText.startIndex, offsetBy: cursor)
+        storedText.remove(at: storedText.index(before: index))
+        cursor = min(cursor - 1, storedText.count)
+    }
 }
 
 @MainActor

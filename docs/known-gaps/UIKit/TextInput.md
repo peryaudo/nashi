@@ -7,7 +7,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 - The editing state of `UITextField`: `isEditing`, the delegate's begin/end/should-change/return/clear messages, the
   `.editingDidBegin`, `.editingChanged`, `.editingDidEnd` and `.editingDidEndOnExit` control events, and
-  `UITextField.textDidBeginEditingNotification` and its siblings. `UITextFieldDelegate` is declared and never called.
+  `UITextField.textDidBeginEditingNotification` and its siblings. The delegate is consulted for acquisition eligibility.
 - Focus by tapping a field (memo D12, U12): the target delivers no touch to a field's control tracking.
 - `attributedText`, `placeholder`, `font`, `textColor`, `textAlignment`, `clearButtonMode`, `clearsOnBeginEditing` and the
   overlay views are not declared.
@@ -15,7 +15,7 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 ## Selection
 
 - `UITextInput`, `UITextPosition`, `UITextRange`, `selectedTextRange`, marked text and the cursor. `insertText(_:)` and
-  `deleteBackward()` act on a field without a settable selection; where they act in non-empty text is memo U7.
+  `deleteBackward()` act on a field without a settable selection; the insertion position follows memo U7.
 
 ## Keyboards
 
@@ -35,6 +35,12 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 ## Not established
 
-Memo U1 to U11: query counts and order during acquisition and removal, focus across windows and in hidden or non-key
-windows, non-view responders, insertion position, deletion of other grapheme clusters and line breaks. Where the target
-must answer these to work, its answer is a target choice and not an oracle result.
+The memo's Not probed section records remaining focus and cursor edge cases. The public `focus_field_eligibility` probe requires `UIControl.isEnabled`, which has no API inventory entry or member compile probe yet. Disabled-field eligibility awaits those declarations.
+
+## Public probe build configuration
+
+`make conform FILTER=UIKit/TextInput` reported 0/16 PASS (16 FAIL), all with `no such module 'UIKit'`. The same built target passed 213/213 TouchEvents probes. The new area's judge must provide UIKit before these probes can verify its implementation:
+
+- `compile_field_initializer`, `compile_responder_overrides`
+- `focus_across_windows`, `focus_after_refusing_removal`, `focus_field_eligibility`, `focus_hidden_view`, `focus_move_between_windows`, `focus_non_view_responder`, `focus_removal_callback_order`, `focus_repeat_queries`, `focus_transfer_queries`, `focus_window_visibility`
+- `key_input_cluster_deletion`, `key_input_focused_field`, `key_input_insertion_position`, `key_input_line_breaks`

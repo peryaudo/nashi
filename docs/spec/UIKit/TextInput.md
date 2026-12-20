@@ -127,45 +127,32 @@ The probe views are app subclasses of `UIView` adopting `UIKeyInput` whose `canB
 The `key_input_*` probes never put the field in a window or focus it: on the oracle, the `UIKeyInput` methods of a
 `UITextField` edit `text` without focus.
 
-## Unspecified: confirm with a probe
+## Follow-up oracle answers
 
-Each item names the open answers and the probe that separates them.
+The goldens in `conformance/goldens/UIKit/TextInput/` give these answers to the earlier unspecified questions.
 
-- U1. Whether a candidate's acquisition calls the incumbent's `resignFirstResponder()` or `canResignFirstResponder` when
-  the candidate itself refuses (O9), and how many times each eligibility property is queried per acquisition. Answers: the
-  candidate is asked first and the incumbent not at all / the incumbent is asked and its refusal is undone / other.
-  Probe: count the incumbent's resignation calls and queries and the candidate's `canBecomeFirstResponder` queries in O8
-  and O9.
-- U2. Whether a repeated `becomeFirstResponder()` on the current first responder (O1) queries `canBecomeFirstResponder`
-  or calls its own `resignFirstResponder()`; and whether it answers false when the view's eligibility turned false after
-  focusing. Probe: counters, then flip the eligibility and call again.
-- U3. In O10 with a refusing view, where the two queries and two calls happen relative to `willMove(toWindow:)` and
-  `didMoveToWindow()`, and whether each call queries once. Probe: append to one log from those callbacks and from the
-  counted members.
-- U4. What `isFirstResponder` of a detached view that kept focus (O10 refusing) does when another view of the window
-  then acquires: whether the detached view is asked to resign, and both views' flags and the answer. Probe: after the
-  refusing removal, acquire with a second willing view in the window.
-- U5. Focus across windows: whether each window keeps its own first responder. Probe: focus a view in window A, make
-  window B key and focus a view in B, record both flags; also move a focused view from A to B.
-- U6. Acquisition in a hidden window, a non-key window, by a hidden view, or by a `UIResponder` that is not a view
-  (override `canBecomeFirstResponder` true): answers true or false. Probe: record `becomeFirstResponder()` and
-  `isFirstResponder` for each.
-- U7. Where `insertText(_:)` inserts into a non-empty field whose text was set by `text` and never focused: at the end or
-  at the start. Probe: `text = "ab"`, `insertText("c")`, record `text` (`"abc"` / `"cab"`).
-- U8. Which unit `deleteBackward()` removes for other clusters: a precomposed versus combining `é` (`"e\u{301}"`), a flag
-  of two regional indicators, `"\r\n"`, a skin-tone emoji. Answers: the whole cluster / the last scalar / the last UTF-16
-  unit. Probe: insert each and record `text` and `text.unicodeScalars.count` after one deletion.
-- U9. What `insertText(_:)` and `text` do with line breaks in a field (`"a\nb"`, `"\r"`): kept, removed, replaced by a
-  space, or the insertion ignored. Probe: record `text` and its scalar values.
-- U10. Whether `insertText(_:)`/`deleteBackward()` send `.editingChanged`, post `UITextField.textDidChangeNotification`
-  or ask the delegate's `textField(_:shouldChangeCharactersIn:replacementString:)`, focused and unfocused. Probe: count
-  each. Not needed by the item; named under editing interaction in the gaps file.
-- U11. A field's `canBecomeFirstResponder` and acquisition when `isEnabled` is false, when hidden, or when the delegate's
-  `textFieldShouldBeginEditing(_:)` answers false. Probe: record both for each case.
-- U12. Whether a tap on a field makes it first responder in the target's delivery (D12), at which touch phase. Needs an
-  injected tap on the oracle (the TouchEvents gaps file explains why no in-app probe can deliver one).
+- U1 `focus_transfer_queries`: initial acquisition and successful transfer each query the candidate five times. Candidate refusal queries it once and does not ask the incumbent. Incumbent refusal queries the candidate once, calls resignation once and queries resignation eligibility once. Successful transfer also calls resignation and queries its eligibility once each.
+- U2 `focus_repeat_queries`: repeat acquisition returns true with no eligibility queries or resignation calls, even after eligibility becomes false.
+- U3 `focus_removal_callback_order`: refusing removal logs resign, canResign, resign, canResign, willDetach, didDetach in order.
+- U4 `focus_after_refusing_removal`: acquisition by another view succeeds, the detached incumbent loses focus without further resignation calls or eligibility queries.
+- U5 `focus_across_windows`: both windows retain independent focus across key-window changes. `focus_move_between_windows`: a focused view moved to a shown second window retains focus.
+- U6 `focus_window_visibility`: acquisition fails in a hidden window and succeeds in a shown non-key window. `focus_hidden_view`: a hidden view in a shown window acquires. `focus_non_view_responder`: a plain eligible responder without a window fails to acquire.
+- U7 `key_input_insertion_position`: assigning `ab` to a detached field and inserting `c` gives `cab`. `key_input_focused_field`: inserting `ab` then `c` into a focused empty field gives `abc`; deleting gives `ab` and focus remains.
+- U8 `key_input_cluster_deletion`: deleting the last cluster of a string beginning with `a` followed by precomposed or decomposed é, a flag, CRLF or skin-tone emoji leaves `a` with one scalar in each case.
+- U9 `key_input_line_breaks`: both assignment and insertion of LF in `a\nb` give `a b`; CR alone gives one space.
+- U11 `focus_field_eligibility`: a disabled field and a field whose delegate refuses beginning editing each report false eligibility and acquisition. A hidden enabled field reports true for both and becomes focused.
+
+## Unspecified
+
+- U10: editing events, notifications and change delegate calls during insertion and deletion. Count each for a focused and detached field. Editing interaction remains in the gaps file.
+- U12: automatic focus on a real tap and its callback phase requires injected oracle touch delivery.
 
 ## Not probed
+
+- A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder reentrantly. Record callback order, results and both responders' flags. The target checks eligibility on every query and checks window ownership before installing focus.
+- Moving a focused view to a window already containing a first responder. Record both flags and resignation calls. The target retains the previous focus ownership when the new window already has an incumbent.
+- Insertion and deletion after assigning text while focused, or inserting strings that join grapheme clusters at the insertion boundary. Record the resulting strings and cursor-relative edits. The target tracks the insertion position in grapheme clusters and places it at the end on assignment while focused.
+- Assignment and insertion of other Unicode newline characters and CRLF as text. Record scalar values; the target replaces each newline cluster with a space.
 
 - Typing through the system keyboard or a hardware keyboard into a focused field; the own-source scenario of
   `harness/tests/minimal_scenario.py` (TouchEvents memo) is the only route, through XCUITest. It would settle which text
@@ -185,7 +172,7 @@ hidden views and non-view responders, insertion position, grapheme deletion, lin
 Direct key input into a focused field also records the resulting text and whether focus survives editing.
 The existing TouchEvents probes cover ordinary acquisition, resignation, refusal, transfer and removal and direct
 key input on detached fields. U10 is outside the editing interaction scope of this item. U12 requires injected touch
-delivery and remains in the gaps file. The new probes await oracle answers.
+delivery and remains in the gaps file. The follow-up goldens record the answers above.
 
 ## Holdout coverage
 

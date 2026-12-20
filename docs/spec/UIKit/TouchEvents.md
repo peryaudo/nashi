@@ -316,7 +316,7 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q1 (boundary follow-up). `button_mask_boundary_minimum`, `button_mask_boundary_63`, `button_mask_boundary_64`, `button_mask_boundary_65` and `button_mask_boundary_maximum` each record a raw mask of zero. This excludes the full-width signed-`Int` shift rule, which produces nonzero masks for 63 and 64. `button_mask_intermediate_values` records each mask from 4 through 62, all equal to 2 raised to the button number minus one. The target gives these recorded masks. The records cover -1, 0 to 65, `Int.min` and `Int.max` only. What the numbers between the observed values give (66 to `Int.max` - 1, and `Int.min` + 1 to -2), and so the supported range as a rule, is not established; the gaps file names it and `UIKit/ButtonMaskRange` takes it.
 - Q3 and Q4 (recording follow-up). Fresh goldens for `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults` and `touch_initial` record the same zero coordinates through arrays of two `Double` values.
 
-- Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus, with no first responder installed, the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. The focused case is deferred to UIKit/TextInput. The `application_send_nil_target_focused` golden records that the focused responder handles the shared selector once, its sender branch receives no calls, and the sender-only selector returns false with no calls to the sender parent. Focus remains acquired after both dispatches.
+- Q11 (responder sender follow-up). `application_send_nil_target_sender` records a successful nil-target dispatch for both responder senders in a shown window. For the plain view the parent receives exactly one action and the other view receives none. For the sender that handles the selector, the sender receives exactly one and the parent receives none. Thus, with no first responder installed, the recorded nil-target search starts with the responder sender itself and follows `next` when needed, supplementing D29. The `application_send_nil_target_focused` golden records that the focused responder handles the shared selector once, its sender branch receives no calls, and the sender-only selector returns false with no calls to the sender parent. Focus remains acquired after both dispatches.
 
 ## Not probed
 
@@ -354,10 +354,9 @@ visibility and opacity eligibility, recognizer construction, required tap counts
 attachment and replacement, idle recognizer state during attachment and enabling changes,
 and direct responder forwarding. Each has a public counterpart.
 
-## First-responder focus and key input (deferred to UIKit/TextInput)
+## First-responder focus and key input
 
-These public observations are retained for the subsequent implementation. The target lacks the
-first-responder APIs and declares `UIKeyInput` and `UITextField` without behavior ([KeyboardNotifications](KeyboardNotifications.md)).
+The first-responder and direct key-input implementation and follow-up observations are described in [TextInput](TextInput.md).
 
 Public API references for the focus contract are
 [UIResponder](https://developer.apple.com/documentation/uikit/uiresponder),
@@ -419,7 +418,7 @@ implementing `UIKeyInput`. The app acquires focus after showing the window and c
 child view to green on successful acquisition. The launch and tap trees have no byte bars. The
 subsequent type step taps the input view and sends `café` through XCUITest. The view appends the
 actual received text and displays each UTF-8 byte as a public blue view whose width is the byte
-value plus one, in order. The text-input scenario comparison is deferred to UIKit/TextInput. The launch judge uses the minimal app without the input view.
+value plus one, in order. The text-input scenario comparison remains to be verified. The launch judge uses the minimal app without the input view.
 
 `key_input_insert`, `key_input_empty_delete` and `key_input_unicode_delete` exercise the documented
 [UIKeyInput](https://developer.apple.com/documentation/uikit/uikeyinput) methods on a system text
@@ -434,6 +433,6 @@ on initialization, after assigning nil over a nonempty string, after an empty in
 resetting to nil and deleting. Inserting `é` after another nil assignment records `é` and true.
 Selection and cursor-relative edits remain
 unobserved.
-These direct calls do not establish external keyboard delivery. The deferred text-input scenario addresses that question.
+These direct calls do not establish external keyboard delivery. The text-input scenario addresses that question.
 
-The deferred probe list is in `docs/known-gaps/UIKit/TouchEvents.md`.
+The TouchEvents public judge passed all 213 probes after the TextInput implementation.

@@ -88,14 +88,12 @@ input returns a failure diagnostic using the same response header.
 `nashi tap x,y` and `nashi type text` select the session as observation commands
 do. The explicit NashiHost server can supply tap and text providers returning
 whether delivery succeeded. UIKit handles a tap in the key window through
-its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit rejects
-text requests with `session has no text input provider`.
-`UIKit/TextInput` will supply first-responder focus and key input, including
-`UIKeyInput` and `UITextField`. Its public oracle observations are retained in
-`docs/spec/UIKit/TouchEvents.md`.
+its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit delivers text to the key window’s focused `UIKeyInput` via `insertText(_:)`.
+Without such a provider it rejects the request with `session has no text input provider`.
+Focus and direct editing observations are in `docs/spec/UIKit/TextInput.md`.
 
 The live minimal-app scenario records the launch through XCUITest and compares
 its tree with the Linux target. The explicit NashiHost provider replay test
 checks that the tap and Unicode text requests reach a running host app. The
 UIKit launch fixture test checks that a text request fails with the diagnostic
-above. UIKit focus, editing, and external text delivery await `UIKit/TextInput`.
+above. External keyboard delivery on the oracle still requires scenario verification.

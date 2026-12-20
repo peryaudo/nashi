@@ -30,8 +30,13 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         guard window.bounds.contains(point) else { return .failure("tap lies outside the key window") }
         UIApplication.shared.injectTap(at: point, in: window)
         return .success([])
-    case .type:
-        return .failure("session has no text input provider")
+    case .type(let text):
+        guard let responder = UIWindow.keyWindow?.focusedResponder,
+              let input = responder as? any UIKeyInput else {
+            return .failure("session has no text input provider")
+        }
+        input.insertText(text)
+        return .success([])
     @unknown default:
         return .failure("unknown session request")
     }

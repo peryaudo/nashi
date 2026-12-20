@@ -30,11 +30,48 @@ open class UIResponder: NSObject {
     open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesCancelled(touches, with: event) } }
 
     // First responder: docs/spec/UIKit/TextInput.md.
-    open var canBecomeFirstResponder: Bool { nashiUnimplemented("UIResponder.canBecomeFirstResponder") }
-    open var canResignFirstResponder: Bool { nashiUnimplemented("UIResponder.canResignFirstResponder") }
-    open var isFirstResponder: Bool { nashiUnimplemented("UIResponder.isFirstResponder") }
-    open func becomeFirstResponder() -> Bool { nashiUnimplemented("UIResponder.becomeFirstResponder()") }
-    open func resignFirstResponder() -> Bool { nashiUnimplemented("UIResponder.resignFirstResponder()") }
+    private weak var focusOwner: UIWindow?
+    private var focusWindow: UIWindow? {
+        if let window = self as? UIWindow { return window }
+        if let view = self as? UIView { return view.window }
+        if let controller = self as? UIViewController { return controller.viewIfLoaded?.window }
+        return nil
+    }
+    open var canBecomeFirstResponder: Bool { false }
+    open var canResignFirstResponder: Bool { true }
+    open var isFirstResponder: Bool { focusOwner?.focusedResponder === self }
+    open func becomeFirstResponder() -> Bool {
+        if isFirstResponder { return true }
+        guard let window = focusWindow, !window.isHidden,
+              canBecomeFirstResponder, focusWindow === window else { return false }
+        if isFirstResponder { return true }
+        if let previous = window.focusedResponder, previous.focusWindow === window {
+            guard previous.resignFirstResponder(), focusWindow === window else { return false }
+        }
+        // TextInput U1: successful acquisition queries eligibility five times in total.
+        for _ in 0..<4 {
+            guard canBecomeFirstResponder, focusWindow === window else { return false }
+        }
+        guard window.focusedResponder == nil || window.focusedResponder === self ||
+              window.focusedResponder?.focusWindow !== window else { return false }
+        window.focusedResponder = self
+        focusOwner = window
+        return true
+    }
+    open func resignFirstResponder() -> Bool {
+        guard let window = focusOwner, window.focusedResponder === self,
+              canResignFirstResponder, window.focusedResponder === self else { return false }
+        window.focusedResponder = nil
+        focusOwner = nil
+        return true
+    }
+    fileprivate func moveFocus(to window: UIWindow) {
+        guard let previous = focusOwner, previous.focusedResponder === self, previous !== window else { return }
+        guard window.focusedResponder == nil else { return }
+        previous.focusedResponder = nil
+        window.focusedResponder = self
+        focusOwner = window
+    }
 }
 
 @MainActor
@@ -242,6 +279,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             retainedSafeAreaFrame = nil
             retainsSafeAreaInsets = false
         }
+        if let newWindow {
+            moveFocus(to: newWindow)
+            owningController?.moveFocus(to: newWindow)
+        }
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
         establishedScrollInsetGeometry = nil
@@ -374,6 +415,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let previousTint = view.tintColor
         let controllers = moved && windowChanged ? view.outermostViewControllers : []
         if moved {
+            if windowChanged, newWindow == nil { view.relinquishFocusForRemoval() }
             if windowChanged, view.window != nil {
                 for controller in controllers {
                     controller.childViewWillDetach(throughAncestor: controller !== view.owningController)
@@ -461,10 +503,20 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         cachedSubviews = nil
         setNeedsLayout()
     }
+    private func relinquishFocusForRemoval() {
+        if let responder = window?.focusedResponder,
+           let focusedView = (responder as? UIView) ?? (responder as? UIViewController)?.viewIfLoaded,
+           focusedView.isDescendant(of: self) {
+            if !responder.resignFirstResponder(), responder.isFirstResponder {
+                _ = responder.resignFirstResponder()
+            }
+        }
+    }
     open func removeFromSuperview() {
         guard let parent = superview else { return }
         let hadWindow = window != nil
         if hadWindow {
+            relinquishFocusForRemoval()
             for controller in outermostViewControllers {
                 controller.childViewWillDetach(throughAncestor: controller !== owningController)
             }
@@ -992,6 +1044,7 @@ open class UIWindow: UIView {
     }
 
     internal private(set) static weak var keyWindow: UIWindow?
+    internal weak var focusedResponder: UIResponder?
     private var controller: UIViewController?
     private var presentedController: UIViewController?
     private var presentationContainer: UIView?

@@ -24,7 +24,7 @@ Every body ends in `nashiUnimplemented`. They have compile probes and no value p
   `UITextSpellCheckingType`, `UITextInlinePredictionType`, `UITextSmartQuotesType`, `UITextSmartDashesType`, `UITextSmartInsertDeleteType`,
   `UIWritingToolsBehavior`, `UITextMathExpressionCompletionType` and `UITextField.DidEndEditingReason`: the cases exist; `init(rawValue:)`,
   `rawValue`, `UIKeyboardType.alphabet` and `UIKeyboardAppearance.alert` trap, since no page gives the numbers.
-- `UITextInputTraits`, `UIKeyInput` and `UITextFieldDelegate`: a class can adopt them; nothing on the target calls their members.
+- `UITextInputTraits`: a class can adopt it; the trait properties remain unimplemented. `UIKeyInput` and the field delegate’s acquisition eligibility are implemented by [TextInput](TextInput.md).
 
 ## Not declared
 
@@ -35,7 +35,7 @@ Every body ends in `nashiUnimplemented`. They have compile probes and no value p
 - The traits as members of the two classes: `UITextField` and `UITextView` adopt the protocol, whose properties are optional, and declare
   none of them, so setting `keyboardType` on a field does not build.
 - The remaining members of `UIControl`, `UITextField` and `UITextView`, and their other conformances, `UITextInput` among them.
-- The first-responder members of `UIResponder`: see [TouchEvents](TouchEvents.md).
+- Focus and direct key-input behavior are covered by [TextInput](TextInput.md).
 
 ## Outside the area
 
