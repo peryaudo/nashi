@@ -204,3 +204,18 @@ wait for the SwiftUI declarations.
 The filtered target run of this area reports 26 PASS and 22 FAIL. The remaining compile
 witnesses and the prerequisites they need are listed in
 [Known gaps](../../known-gaps/SwiftData/FirstAppInventory.md).
+
+### First-app declaration goal dependencies
+
+The declaration goal also requires the first-app report to count the Query initializer and the
+first-app sources to type-check. The SwiftUI API inventory in this revision is empty and its
+module source declares neither `Transaction` nor `DynamicProperty`. Completing the initializer
+and its conformance therefore requires the SwiftUI declaration item first.
+
+The model files `Country.swift`, `CountryCurrency.swift`, `CountryDetails.swift` and the actor
+in `Repositories/Database/ModelContainer.swift` need the `Model` and `ModelActor` macro expansions
+for type-checking. The target compiler diagnosed the missing `NashiSwiftDataMacros` plugin in the
+inventory witnesses. `SwiftData/Macros` is currently ordered after `SwiftData/FirstAppDeclarations`
+in the backlog. The plugin and its build integration are prerequisites to this part of the goal.
+Completing the current goal requires changing that dependency order or moving the app type-check
+requirement to the plugin item.
