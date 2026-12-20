@@ -255,24 +255,28 @@ annotations. They contain no values from the expanded models or actors. The
 filtered target run reported 44 PASS and 5 FAIL, including passes for all seven
 macro witnesses. The five remaining Query witnesses are in the gaps file.
 
+### Additional macro witnesses awaiting oracle
+
+- `compile_constraints_Model` records overload selection under each independent
+  `PersistentModel`, `Observable`, `Hashable`, `Identifiable` and `Sendable`
+  constraint on a mutable model with a stored and transient property.
+- `compile_constraints_ModelContainer_Sendable` records whether the constrained
+  `Sendable` overload is selected for `ModelContainer`.
+  `compile_ModelActor_shared_container` checks the ordinary Swift 6 function
+  that initializes a model actor from its container parameter and subsequently
+  reads the container's configurations. The function is compiled without
+  opening a store.
+- `model_observation_notifications` records separate callback counts for a
+  changed tracked String attribute, an equal assignment and a changed transient
+  String attribute. Each case installs its own tracking on a fresh unsaved
+  model. The callback count is read immediately after the setter returns.
+  See [Observation tracking](https://developer.apple.com/documentation/observation/withobservationtracking(_:onchange:)).
+  The holdout covers these same notification cases with other property inputs.
+
 ### Not probed (macros)
 
-- A mutable model with stored and transient properties passed to generic
-  `PersistentModel`, `Observable`, `Hashable`, `Identifiable` and `Sendable`
-  constraints separately. Record which constraints compile in Swift 6 mode.
-- Whether a transient property participates in observation: use
-  `withObservationTracking` on a normal attribute and a transient attribute
-  separately, change each, and record callback counts.
 - Equality and hashing of distinct unsaved model instances, and of one instance
   before and after insertion and saving.
-- Whether `ModelContainer` satisfies `Sendable`, and whether an ordinary,
-  already-shared container can be passed to the synthesized actor initializer
-  in Swift 6 mode. Compile a generic `Sendable` constraint on `ModelContainer`
-  and an ordinary function that constructs the actor and uses the container
-  again.
 - The actor's initializer, executor and context on a container configured for
   memory only. Record whether the context's container is the same instance and
   whether repeated actor context reads yield the same object.
-- Whether assigning an equal value to a tracked property notifies observers:
-  track a `String` attribute, assign its existing value, and record the callback
-  count. Until this is measured, model setters notify on each assignment.

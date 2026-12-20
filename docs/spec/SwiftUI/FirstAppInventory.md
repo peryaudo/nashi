@@ -311,12 +311,15 @@ list. The closure and traits have their documented types, and no preview code
 is executed by the headless target. The first-app inventory compile witnesses
 `compile_ownership_macro_Preview` and `compile_ownership_member_Preview_fixedLayout`
 record acceptance of the plain and trait forms on the oracle. Both filtered
-public runs currently fail at `import SwiftUI` on the host runner. The target
-integration test `testFirstAppMacrosExpandAndCompileOnTarget` compiled and ran
+public runs currently fail at `import SwiftUI` on the host runner. Route these
+witnesses to the target when the Text declaration prerequisite is available,
+as recorded in [the Preview gaps file](../../known-gaps/SwiftUI/Previews.md).
+The target integration test `testFirstAppMacrosExpandAndCompileOnTarget` compiled and ran
 with both macro forms, including a preview body that would trap if executed.
 
 The preview signature needs `View` and `ViewBuilder`. The minimal view-core
 witnesses for `EmptyView` and `Never` use `View.body`'s documented requirement.
 Their body implementations trap until view-core behavior is implemented. The
-conformance goldens for these types do not record `Body`'s exact type. A compile
-witness assigning each `Body.self` to `Never.Type` would establish it.
+conformance goldens for these types do not record `Body`'s exact type.
+The new `compile_EmptyView_Body` and `compile_Never_Body` witnesses each assign
+the associated type's metatype to `Never.Type`. Their oracle results are pending.

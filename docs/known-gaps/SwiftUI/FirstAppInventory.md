@@ -426,3 +426,9 @@ Together with the 180 ownership and 198 inventory witnesses, they bring the area
 - `compile_constraints_ToolbarItem_Identifiable`
 - `compile_constraints_ToolbarItem_ToolbarContent`
 - `compile_constraints_TupleView_View`
+
+## Body metatype witnesses
+
+The public witnesses `compile_EmptyView_Body` and `compile_Never_Body` require
+the SwiftUI module on the target runner, like the other inventory compile probes.
+Their oracle goldens are pending.
