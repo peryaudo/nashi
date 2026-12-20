@@ -150,6 +150,29 @@ class DriverTest(unittest.TestCase):
         self.assertConflict(lines("# a", "#", "# b", "#", "A/a"), lines("# a", "#", "# b", "#", "A/a", "A/b"),
                             lines("#", "# a", "# b", "#", "A/a"), "theirs moved lines the base holds")
 
+    # Empty lines
+
+    def test_an_append_after_an_empty_line_is_no_conflict(self):
+        base = lines("# H", "", "A/a", "", "A/b", "", "A/c")
+        self.assertMerges(base, lines("# H", "", "A/a", "A/x", "", "A/b", "", "A/c"), base + lines("", "A/y"),
+                          lines("# H", "", "A/a", "A/x", "", "A/b", "", "A/c", "A/y"))
+        self.assertMerges(base, base + lines("", "A/x"), base + lines("A/y"), base + lines("", "A/x", "A/y"))
+        self.assertMerges(base, base + lines("", "A/x"), base + lines("", "", "A/y"), base + lines("", "A/x", "A/y"))
+
+    def test_a_line_stays_in_its_group_when_the_empty_lines_differ(self):
+        base = lines("A/a", "", "A/b", "", "A/c")
+        self.assertMerges(base, base + lines("A/x"), lines("A/a", "A/y", "", "A/b", "", "", "A/c"),
+                          lines("A/a", "A/y", "", "A/b", "", "A/c", "A/x"))
+        self.assertMerges(base, base + lines("A/x"), lines("A/a", "A/c"), lines("A/a", "", "", "A/c", "A/x"))
+
+    def test_a_line_stays_in_its_group_beside_a_line_ours_put_first_in_the_next(self):
+        self.assertMerges(lines("A/a", "", "A/b", "", "A/c"), lines("A/a", "", "A/x", "A/b", "", "A/c"),
+                          lines("A/a", "A/y", "", "A/b", "", "A/c"), lines("A/a", "A/y", "", "A/x", "A/b", "", "A/c"))
+
+    def test_theirs_moving_lines_is_a_conflict_whatever_the_empty_lines(self):
+        self.assertConflict(lines("a", "", "b", "", "c"), lines("a", "", "b", "", "c", "x"), lines("b", "a", "", "", "", "c"),
+                            "theirs moved lines the base holds")
+
     # Order
 
     def test_theirs_moving_lines_is_a_conflict(self):

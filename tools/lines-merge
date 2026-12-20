@@ -24,6 +24,10 @@ A line ours added stays where ours put it. A line held more than once (a bare `#
 is followed by its occurrence: the line theirs added after the k-th `#` of theirs goes after the
 k-th `#` of the result.
 
+An empty line only sets entries apart. When the sides hold different numbers of them, the result
+has the empty lines of ours, and a line theirs added after an empty one goes after the line before
+that. So an empty line is never a conflict.
+
 What this rule cannot decide is a conflict, and the driver then merges nothing:
   theirs moved lines the base holds, and ours does not hold them in that order (the result follows
   ours' order and would drop the move; so the base's order is kept unless ours moved them); the
@@ -61,6 +65,7 @@ import sys
 import tempfile
 
 DRIVER = "nashi-lines"
+EMPTY = b"\n"
 
 
 class Malformed(Exception):
@@ -120,6 +125,11 @@ def merge(base, ours, theirs):
         return theirs, []
     count = {role: collections.Counter(side) for role, side in (("base", base), ("ours", ours), ("theirs", theirs))}
     conflicts = []
+    # Empty lines are spacing: where their numbers differ, ours has its way and theirs' are passed over.
+    uneven = len({c[EMPTY] for c in count.values()}) > 1
+    if uneven:
+        base, theirs = ([line for line in side if line != EMPTY] for side in (base, theirs))
+        count["base"], count["theirs"] = collections.Counter(base), collections.Counter(theirs)
     repeated = [line for line in dict.fromkeys(base + ours + theirs) if max(c[line] for c in count.values()) > 1]
     for line in repeated:
         if count["theirs"][line] != count["base"][line]:
@@ -133,7 +143,7 @@ def merge(base, ours, theirs):
         return None, conflicts
     removed = {line for line in base if single(line) and count["theirs"][line] == 0}
     result = [line for line in ours if line not in removed]
-    added_by_ours = {line for line in ours if count["base"][line] == 0}
+    added_by_ours = {line for line in ours if count["base"][line] == 0 and line != EMPTY}
     anchor = None
     seen = collections.Counter()
     for line in theirs:
@@ -147,8 +157,11 @@ def merge(base, ours, theirs):
             else:
                 return None, ["theirs added the line %s after the line %s, which ours holds %d times and theirs %d" % (
                     shown_line(line), shown_line(anchor[0]), count["ours"][anchor[0]], count["theirs"][anchor[0]])]
-            while at < len(result) and result[at] in added_by_ours:
-                at += 1
+            after = at
+            while after < len(result) and (result[after] in added_by_ours or uneven and result[after] == EMPTY):
+                after += 1
+                if result[after - 1] != EMPTY:
+                    at = after
             result.insert(at, line)
         if not single(line):
             anchor = (line, seen[line])
