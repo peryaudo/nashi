@@ -1,0 +1,203 @@
+{
+  "probe": "SwiftData/Store/relationship_required_one_to_one_replace",
+  "records": [
+    {
+      "key": "initial.ownerPartners",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "initial.partnerOwners",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "initial.ownerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "initial.partnerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "initial.listed",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "initial.attached",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "replaced.ownerPartners",
+      "kind": "value",
+      "value": [20, null]
+    },
+    {
+      "key": "replaced.partnerOwners",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "replaced.ownerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "replaced.partnerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [true, false]
+      ]
+    },
+    {
+      "key": "replaced.changes",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "replaced.listed",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "replaced.attached",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "saveErrorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "saveErrorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "saveErrorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "validation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.ownerPartners",
+      "kind": "value",
+      "value": [20, null]
+    },
+    {
+      "key": "afterSave.partnerOwners",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "afterSave.ownerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "afterSave.partnerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [true, false]
+      ]
+    },
+    {
+      "key": "afterSave.changes",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "afterSave.listed",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "afterSave.attached",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "storedOwnerIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "storedOwnerPartners",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "storedOwnerPartnerIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "storedPartnerCodes",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "storedPartnerIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "storedPartnerOwners",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "storedPartnerOwnerIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "110f848e72c6d9c51159f22eef4e9a3f44e2a859a1a53d061a4f93f54903a618"
+}

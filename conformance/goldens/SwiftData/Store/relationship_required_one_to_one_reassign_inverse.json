@@ -1,0 +1,229 @@
+{
+  "probe": "SwiftData/Store/relationship_required_one_to_one_reassign_inverse",
+  "records": [
+    {
+      "key": "initial.ownerPartners",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "initial.partnerOwners",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "initial.ownerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "initial.partnerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "initial.listed",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "initial.attached",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "replaced.ownerPartners",
+      "kind": "value",
+      "value": [20, null]
+    },
+    {
+      "key": "replaced.partnerOwners",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "replaced.ownerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "replaced.partnerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [true, false]
+      ]
+    },
+    {
+      "key": "replaced.changes",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "replaced.listed",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "replaced.attached",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "reassigned.ownerPartners",
+      "kind": "value",
+      "value": [null, 10]
+    },
+    {
+      "key": "reassigned.partnerOwners",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "reassigned.ownerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [false, false],
+        [true, false]
+      ]
+    },
+    {
+      "key": "reassigned.partnerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    },
+    {
+      "key": "reassigned.changes",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "reassigned.listed",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "reassigned.attached",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.ownerPartners",
+      "kind": "value",
+      "value": [20, 10]
+    },
+    {
+      "key": "afterSave.partnerOwners",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "afterSave.ownerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    },
+    {
+      "key": "afterSave.partnerRelationIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    },
+    {
+      "key": "afterSave.changes",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "afterSave.listed",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "afterSave.attached",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "storedOwnerIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "storedOwnerPartners",
+      "kind": "value",
+      "value": [20, 10]
+    },
+    {
+      "key": "storedOwnerPartnerIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    },
+    {
+      "key": "storedPartnerCodes",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "storedPartnerIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "storedPartnerOwners",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "storedPartnerOwnerIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c796cb7991af04d209a5a28c0b2030aa28de2913d867aa557d069a08858e9fa"
+}
