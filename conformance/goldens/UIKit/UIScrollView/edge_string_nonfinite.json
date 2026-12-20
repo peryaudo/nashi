@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_string_nonfinite",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["{nan, inf, -inf, 4}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b6bcbd6ad54fea9ea6bd6d24235b8f1c5c792220f913abaa0c4a64cce639c0"
+}

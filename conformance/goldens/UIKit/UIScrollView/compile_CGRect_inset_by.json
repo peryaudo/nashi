@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_CGRect_inset_by",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a22f12be61e736acf89f110a047c8c9c37195a247f4b3873421f0c023dac136"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "UIKit/UIScrollView/scientific_caption_samples",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["4008000000000000", "c079000000000000", "3fd0000000000000", "3f7cac083126e979"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "090c6e63b3f309b95437ab03502b1b6da8ab6405bcfcb7087af5883b7b308668"
+}

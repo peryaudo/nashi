@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_string_precision",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["{0.33333333333333331, 0.10000000000000001, 1234567.125, 9.9999999999999995e-08}", "{1e+20, -0.10000000000000001, -9.9999999999999995e-08, 0.33333333333333331}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af3608e3b6e565da5fd36197cc313af73771a4588b4ee405039870b30871ab7"
+}

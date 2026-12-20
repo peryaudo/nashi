@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_exact_width",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4044000000000000", "4037000000000000", "0", "4050800000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d536f8c7279f345a2f7a141cefbec93838e9bd779b4b39723128d504bbb8b5bb"
+}

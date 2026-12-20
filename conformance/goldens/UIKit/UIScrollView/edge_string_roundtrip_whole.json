@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIScrollView/edge_string_roundtrip_whole",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["4024000000000000", "4034000000000000", "403e000000000000", "4044000000000000"],
+        ["0", "8000000000000000", "bff8000000000000", "4000000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "543397ebaba9a3902d7ed7fc0611015c3c3b5111fd3c3442553acd245260089a"
+}

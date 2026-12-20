@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_excess_both",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4049000000000000", "4051800000000000", "c024000000000000", "c03e000000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b3e4220e1409f7fcd62db64ac5a0075114c7292379fa7607bb1f9af00c85656"
+}

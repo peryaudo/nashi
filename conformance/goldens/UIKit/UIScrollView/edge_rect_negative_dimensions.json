@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_negative_dimensions",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4031000000000000", "4037000000000000", "c05e000000000000", "c057800000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29da295e394f593ffa5208fd25fe0731891587622b898f119115795ad08a0af7"
+}

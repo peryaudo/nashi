@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_bad_delimiters",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["0", "0", "0", "0"],
+        ["3ff0000000000000", "4000000000000000", "4008000000000000", "4010000000000000"],
+        ["0", "0", "0", "0"],
+        ["0", "0", "0", "0"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "660f6f48c50e1d44d14f3262bd401f58d34f98b9996c616e643f0a1e3e2e6818"
+}

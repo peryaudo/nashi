@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_infinity",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["7ff0000000000000", "4037000000000000", "fff0000000000000", "4050800000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bfb0957c3a49f294c80e997a29e071d0f4d206ab591503d873b612ea1ba5c8a"
+}

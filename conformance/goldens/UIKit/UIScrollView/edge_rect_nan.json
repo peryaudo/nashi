@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_nan",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4031000000000000", "7ff8000000000000", "4054000000000000", "7ff8000000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "951b360d2d7c42084d9be53befdda6d95c6aa750b5d723d9c53a9c4289a62887"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_bad_field",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["3ff0000000000000", "4000000000000000", "0", "4010000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d30e672638d25d331e00b8f9b7d31359986b501cff0d2542bb0b3bc25ca13d"
+}

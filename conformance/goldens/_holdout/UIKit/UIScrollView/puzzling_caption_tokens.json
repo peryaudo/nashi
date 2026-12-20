@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIScrollView/puzzling_caption_tokens",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["4020000000000000", "4022000000000000", "0", "401c000000000000"],
+        ["4020000000000000", "4022000000000000", "4018000000000000", "401c000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab42d39e963f406b90ef788ab622297a5737ba4cee44428f51b81ab922fa8798"
+}

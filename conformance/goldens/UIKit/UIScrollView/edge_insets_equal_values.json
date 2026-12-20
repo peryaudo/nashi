@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_insets_equal_values",
+  "records": [
+    {
+      "key": "operator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "function",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead0abaac3bf95abe1db4f0770adb550ef289d5186e0547e86bf23c76771aabe"
+}

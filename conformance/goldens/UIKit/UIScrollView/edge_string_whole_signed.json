@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/edge_string_whole_signed",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["{10, 20, 30, 40}", "{0, -0, -1.5, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d02fcdee3bfae70ba74ad8ec4277f93976a28d7141683f7e68e25e005e372730"
+}

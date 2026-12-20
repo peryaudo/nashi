@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_bad_arity",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["0", "0", "0", "0"],
+        ["0", "0", "0", "0"],
+        ["0", "0", "0", "0"],
+        ["3ff0000000000000", "4000000000000000", "4008000000000000", "4010000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b17651de3f53d45e34b57395944d776cd697ed64f2f6c696f51d83dc685a16"
+}

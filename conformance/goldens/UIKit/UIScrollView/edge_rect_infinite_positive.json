@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_infinite_positive",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49695256adeab72dd982f292cc7ad4baba33fb3b17eae94abe24b5d4090f1bce"
+}

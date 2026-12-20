@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/decimal_caption_samples",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["{0.2857142857142857, 0.20000000000000001, 7654321.25, 1e-08}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "675deae8dc0abe1e2dc5be80797f9f60ebf8b069d8abee30a6fa74148904132e"
+}

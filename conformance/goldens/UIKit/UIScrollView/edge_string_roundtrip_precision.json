@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIScrollView/edge_string_roundtrip_precision",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["3fd5555555555555", "3fb999999999999a", "4132d68720000000", "3e7ad7f29abcaf48"],
+        ["4415af1d78b58c40", "bfb999999999999a", "be7ad7f29abcaf48", "3fd5555555555555"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0d371063ef65aef56e5e9b348acaff4ec838d307a10309e88ac24571f805097"
+}

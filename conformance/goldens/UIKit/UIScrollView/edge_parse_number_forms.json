@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIScrollView/edge_parse_number_forms",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["4059000000000000", "4000000000000000", "3fe0000000000000", "bfa47ae147ae147b"],
+        ["0", "0", "0", "4010000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7da5c3495fc4ed034861652ef7c82102d93a0657f34f737aac866021860e3972"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_rect_positive",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4031000000000000", "4037000000000000", "4054000000000000", "4050800000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e77edf8917b1a0d2e3ff5cc5fc916584a77a803c1978d5c80c110714e960bd3"
+}

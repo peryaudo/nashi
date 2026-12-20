@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_insets_field_mutation",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [1.0, -2.0, 3.5, 4.0]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": [-5.0, 6.25, 0.0, -8.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52b1b9745a2bb0f23f1982f9eeac5e49d209680815065b61b45f3c1be1bd5796"
+}

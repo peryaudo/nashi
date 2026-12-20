@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/reversed_canvas_margin",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["4034000000000000", "4032000000000000", "c055800000000000", "c055800000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a75641ced400bf3742a1799160bbfe9044c581ecb46e82055ca7ed1c994eea8b"
+}

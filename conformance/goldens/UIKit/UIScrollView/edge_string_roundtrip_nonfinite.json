@@ -1,0 +1,15 @@
+{
+  "probe": "UIKit/UIScrollView/edge_string_roundtrip_nonfinite",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [
+        ["0", "0", "0", "4010000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a464b3bf311444621ca6a5f891303f93e26d9179ce523c6fc52023ed4aec43e6"
+}

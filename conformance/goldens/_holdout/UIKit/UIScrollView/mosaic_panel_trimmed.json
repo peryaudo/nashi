@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/mosaic_panel_trimmed",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["402a000000000000", "4024000000000000", "4043800000000000", "4045800000000000"]
+    },
+    {
+      "key": "classification",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ba0c78719ecc8b0efa4d875ce15991beafd68f3416e78a8f4b18366a9498bc1"
+}
