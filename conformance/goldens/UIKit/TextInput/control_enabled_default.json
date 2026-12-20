@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextInput/control_enabled_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "554af765659825e4039c0e31b1a82931db73e1401e0c3788907e8232357ece1b"
+}

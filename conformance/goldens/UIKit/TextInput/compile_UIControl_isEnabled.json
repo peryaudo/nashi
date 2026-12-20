@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TextInput/compile_UIControl_isEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eff4136944a995efa3e606c22c16dae81f68d7fd84ae4735e2262321471930e6"
+}

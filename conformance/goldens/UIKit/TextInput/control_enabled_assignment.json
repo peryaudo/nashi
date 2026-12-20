@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TextInput/control_enabled_assignment",
+  "records": [
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reenabled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d2d30815da53c59473858dc567d5bbc5736dac038ce8e154d4d5b8152bab818"
+}
