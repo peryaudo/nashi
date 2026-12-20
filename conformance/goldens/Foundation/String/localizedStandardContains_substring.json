@@ -10,9 +10,14 @@
       "key": "outside",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f39a6f467a5f0b57069aeca99106884ee9d8b22c31d441b318b467db054708bd"
+  "source_sha256": "31b87cbd77ead3fbb2c6b4e6155f7f5bc81076b7cddce992eeda65dac8a1c49e"
 }
