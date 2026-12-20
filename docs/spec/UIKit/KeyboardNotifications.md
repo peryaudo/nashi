@@ -33,8 +33,7 @@ Read 2026-12-20, one page at a time, in their JSON form under
 
 - Each page shows a nonisolated, read-only constant of the class: `NSNotification.Name` for the six notifications, `String`
   for the five keys. They can be read off the main actor although `UIResponder` is isolated to it.
-- Swift source has no stored class constant, so the target declares read-only class properties that subclasses outside the
-  module cannot override.
+- Swift source has no stored `class let` declaration, so the target uses inherited, nonisolated `static let` constants.
 - None is deprecated. The four show and hide pages name their platforms without versions, so those entries have an empty
   `availability`. The frame-change names are from iOS 5.0, the frame keys from 3.2, the animation keys from 3.0 and the
   locality key from 9.0.
