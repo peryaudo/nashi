@@ -24,7 +24,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 
 The item covers views whose updates come to rest. The probes below go beyond that. They and their goldens stay as they are, may fail on the target, and
 get no further probes here; `SwiftUI/ViewCoreRemainder` in `BACKLOG.md` takes up the first, third and fourth subject. The target column gives the
-last report of the public probes on this branch (see "Public conformance"); it is not an oracle result.
+current public probe results on this branch (see "Public conformance").
 
 | Subject | Probe in `SwiftUI/ViewCore` | Oracle records | Target gives |
 |---|---|---|---|
@@ -72,4 +72,6 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target judge reported 196/197 PASS for SwiftUI/ViewCore after the review fixes, before the bound of the item was written; it has to be judged again on the rebased branch. The remaining public probe, `environment_default_locale_and_traits`, fails to compile pending UIKit UIUserInterfaceStyle and UISemanticContentAttribute and their corresponding view properties.
+The target judge on the current item branch reported 196/197 PASS for SwiftUI/ViewCore. The only failing public probe,
+`environment_default_locale_and_traits`, has a build error for the missing UIKit properties `UIWindow.overrideUserInterfaceStyle`
+and `UIView.semanticContentAttribute`. It awaits the corresponding UIKit trait APIs and lies outside this item's goal.
