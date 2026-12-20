@@ -1,21 +1,18 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Known gaps: SwiftData/FirstAppInventory
 
-All 56 public witnesses have oracle goldens. After the identity and property
-observer witnesses, the filtered target run reported 51 PASS and 5 FAIL.
-The remaining failures relate to the Query declarations deferred to
-`SwiftData/QueryDeclarations`.
+All 56 public witnesses have oracle goldens. The Query declaration run
+reported 53 PASS and 3 FAIL. The type and DynamicProperty conformance
+witnesses now pass.
 
 Probe IDs below are relative to this area.
 
-These witnesses wait for declarations in `SwiftUI/FirstAppDeclarations` and the
-associated declarations and macro expansion in `SwiftData/QueryDeclarations`:
-
-- `compile_ownership_type_Query` — `Query` type.
-- `compile_Query_init_transaction` — `SwiftUI.Transaction` and `Query`.
-- `compile_ownership_member_Query_init` — `SwiftUI.Transaction` and `Query`.
-- `compile_conformances_FirstApp` — `SwiftUI.DynamicProperty` and `Query`.
-- `compile_macro_Query` — `Query` type and query macro.
+- `compile_Query_init_transaction` and `compile_ownership_member_Query_init`
+  wait for the `SwiftUI.Transaction` declaration, which has no inventory
+  entry yet. The Query initializer's signature names that type.
+- `compile_macro_Query` waits for the Query initializer and the inventory
+  entry for `Query.wrappedValue`. The target compiler expands the macro's
+  accessor and peer but cannot type-check those references yet.
 
 The witnesses remain public, with their oracle goldens, and are not skipped.
 

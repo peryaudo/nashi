@@ -12,10 +12,12 @@ The UIKit `UIImage` signature is now available and its compile probe passes.
 - `compile_ownership_member_StrokeStyle_init_lineWidth` and
   `compile_ownership_member_stroke` wait for CoreGraphics' `CGLineCap` and
   `CGLineJoin`, both named by the documented initializer signature.
-- `compile_ownership_member_modelContainer` waits for the SwiftUI build dependency
-  on SwiftData. The target builds SwiftData after SwiftUI.
+- `compile_ownership_member_modelContainer` now has the documented `View`
+  extension in SwiftData, which is built after SwiftUI. The focused judge
+  reported 0/1 PASS because the witness's receiver `Text` lacks its `View`
+  conformance. It waits for that conformance.
 
-The dependent SwiftUI members remain undeclared until those dependencies are available.
+The stroke members remain undeclared until their signature dependencies are available.
 
 ## Body metatype witnesses
 
@@ -92,8 +94,8 @@ corresponding conformances are available.
 
 The refreshed first-app report counts 247 of 252 SwiftUI reference rows declared
 and 152 with passing compile evidence. Its five remaining rows are accounted
-for by these gaps. `.modelContainer(_:)` and `StrokeStyle.init(lineWidth:)`
-rows await the missing signature dependencies described above.
+for by these gaps. The `.modelContainer(_:)` witness awaits the `Text`
+conformance and `StrokeStyle.init(lineWidth:)` awaits the signature dependencies described above.
 `List.init(_:id:)` and the partially declared `List.init()` row await the
 `ForEach` conformance. `SwiftUI.Picker.init(_:selection:)` awaits the
 `Text` conformance.

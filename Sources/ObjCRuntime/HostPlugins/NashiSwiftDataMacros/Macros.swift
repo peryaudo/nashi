@@ -164,3 +164,36 @@ public struct ModelActorMacro: MemberMacro, ExtensionMacro {
         [try ExtensionDeclSyntax("extension \(type): SwiftData.ModelActor {}")]
     }
 }
+
+// The accessor and backing peer follow the Query() declaration and its public
+// compile witness in docs/spec/SwiftData/FirstAppInventory.md.
+public struct QueryMacro: AccessorMacro, PeerMacro {
+    private static func binding(in declaration: some DeclSyntaxProtocol) throws -> (TokenSyntax, ArrayTypeSyntax) {
+        guard let variable = declaration.as(VariableDeclSyntax.self),
+              variable.bindings.count == 1,
+              let binding = variable.bindings.first,
+              let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier,
+              let array = binding.typeAnnotation?.type.as(ArrayTypeSyntax.self) else {
+            throw MacroExpansionErrorMessage("@Query requires a named array property")
+        }
+        return (name, array)
+    }
+
+    public static func expansion(
+        of node: AttributeSyntax, providingAccessorsOf declaration: some DeclSyntaxProtocol,
+        in context: some MacroExpansionContext
+    ) throws -> [AccessorDeclSyntax] {
+        let (name, _) = try binding(in: declaration)
+        let storage = TokenSyntax.identifier("_" + name.text)
+        return ["get { \(storage).wrappedValue }"]
+    }
+
+    public static func expansion(
+        of node: AttributeSyntax, providingPeersOf declaration: some DeclSyntaxProtocol,
+        in context: some MacroExpansionContext
+    ) throws -> [DeclSyntax] {
+        let (name, array) = try binding(in: declaration)
+        let storage = TokenSyntax.identifier("_" + name.text)
+        return ["private var \(storage): SwiftData.Query<\(array.element), \(array)> = .init()"]
+    }
+}

@@ -323,3 +323,29 @@ recorded below. The revised target integration test passed.
 - The actor's initializer, executor and context on a container configured for
   memory only. Record whether the context's container is the same instance and
   whether repeated actor context reads yield the same object.
+
+## Query declaration integration
+
+`SwiftData` is built after `SwiftUI`, so its extension of `View` supplies
+`modelContainer(_:)` without making the SwiftUI module import SwiftData.
+The signature is the one in `api-docs/SwiftUI.json` and the public witness
+`SwiftUI/FirstAppInventory/compile_ownership_member_modelContainer`.
+The modifier traps until the Query area implements container injection.
+
+`Query` declares the main-actor type and its DynamicProperty conformance.
+The `Query()` plugin generates a peer with the leading underscore and an
+accessor that reads the peer's wrapped value, as required by the declaration
+and the backing-peer assignment in `compile_macro_Query`.
+The inventory still needs the SwiftUI Transaction type, the Query wrapped
+value, and the environment and scene integration signatures. The peer's
+initializer and accessor depend on those Query declarations. The public
+witnesses establish compile acceptance only.
+
+### Not probed (Query integration)
+
+- The type and actor isolation of `Query.wrappedValue`, referenced on
+  `Query<Model, [Model]>` inside a closure that is type checked without
+  executing it.
+- The environment key's type and whether it is writable, and the scene
+  modifier's signature. Compile references to `EnvironmentValues.modelContext`
+  and `Scene.modelContainer(_:)` with a `ModelContainer` parameter.
