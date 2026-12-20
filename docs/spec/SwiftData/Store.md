@@ -394,3 +394,31 @@ with positive limits (including the nearest offset of one).
   through the first save.
 - U15: `value_roundtrip` records value equality on fetch from a second
   context, with negative zero becoming positive zero.
+
+## Additional oracle questions from implementation review
+
+- U4: `compile_configuration_identifiable` checks the `Identifiable` requirement
+  and associated identifier type. `configuration_identifier` observes the
+  actual identifier type, name equality and equality across configurations
+  with equal arguments, a different name or different `allowsSave`.
+- U11: `compile_relationship_optional_model` and
+  `compile_relationship_set_model` independently check the two candidate
+  collection conformances, so a compiler rejection of one cannot obscure the
+  other. The existing array and optional-array case continues to compile-check
+  those forms.
+- U7b: `fetch_excluding_pending_identity` compares returned models with the
+  retained originals by object and identifier, observes context membership and
+  changed state, and reads the originals' values and pending state before and
+  after fetching with pending changes excluded.
+- U10: `read_only_container_error` isolates the initialization step and compares
+  the thrown error to each documented SwiftDataError constant available on the
+  oracle runtime.
+- U3: `entity_stored_property_order` records the unsorted names of four stored
+  properties whose declaration order differs from alphabetical order.
+- U7: `descriptor_negative_limit` and `descriptor_negative_offset` each assign
+  -1 and read it back without fetching. `fetch_negative_limit` and
+  `fetch_negative_offset` each use three saved models and change one parameter
+  to -1. The negative offset case uses a positive limit of two, isolating the
+  negative offset from the count-request restriction observed earlier.
+
+These new cases await oracle answers.
