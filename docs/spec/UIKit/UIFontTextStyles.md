@@ -299,7 +299,7 @@ M1-M3 probes and the named-font measurements of M4 pass.
 The public set records S1–S25. The `vertical_metrics_*` and
 `bold_vertical_metrics_*` probes isolate the four required metrics for each of the eight first-app styles,
 including availability and the bold trait for the descriptor variant. The `bold_factory_vertical_*` probes
-record the same metrics for the bold system factory at first-app sizes. The existing compile probes cover
+record the same metrics for the bold system factory independently at all seven first-app point sizes. The existing compile probes cover
 the declarations used here. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. All eight first-app styles and the explicit light and bold weights at 17 points have independent single-line
