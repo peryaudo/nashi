@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/compile_localizedStandardContains",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28e21bb3e2c8b12a894b91e2eb8994e52601a0794ec2b7325a463a6e6a73427b"
+}

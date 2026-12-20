@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/localizedStandardContains_empty",
+  "records": [
+    {
+      "key": "emptyNeedle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bothEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b882ffd97a2ce46449c84f8a56d9ab758f95afdf03035ecdef964123a3e6f1d"
+}

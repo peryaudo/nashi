@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/localizedStandardContains_case_accent",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "831a6a59f4fee6f7ced1cbf2e4fd3adcfb84edb15904085f235b1d8686a5fc0d"
+}

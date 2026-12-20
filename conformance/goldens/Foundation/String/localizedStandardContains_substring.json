@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/localizedStandardContains_substring",
+  "records": [
+    {
+      "key": "match",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f39a6f467a5f0b57069aeca99106884ee9d8b22c31d441b318b467db054708bd"
+}
