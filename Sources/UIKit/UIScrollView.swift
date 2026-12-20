@@ -266,6 +266,8 @@ open class UIScrollView: UIView {
     open func flashScrollIndicators() { nashiUnimplemented("UIScrollView.flashScrollIndicators()") }
     open func withScrollIndicatorsShown(forContentOffsetChanges changes: () -> Void) { nashiUnimplemented("UIScrollView.withScrollIndicatorsShown(forContentOffsetChanges:)") }
     open func scrollRectToVisible(_ rect: CGRect, animated: Bool) { nashiUnimplemented("UIScrollView.scrollRectToVisible(_:animated:)") }
+    open var directionalPressGestureRecognizer: UIGestureRecognizer { nashiUnimplemented("UIScrollView.directionalPressGestureRecognizer") }
+    open func touchesShouldBegin(_ touches: Set<UITouch>, with event: UIEvent?, in view: UIView) -> Bool { nashiUnimplemented("UIScrollView.touchesShouldBegin(_:with:in:)") }
     open func touchesShouldCancel(in view: UIView) -> Bool { nashiUnimplemented("UIScrollView.touchesShouldCancel(in:)") }
     open var canCancelContentTouches: Bool {
         get { nashiUnimplemented("UIScrollView.canCancelContentTouches") }

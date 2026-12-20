@@ -3,7 +3,6 @@
 // Declarations of docs/spec/UIKit/UIScrollView.md, "Edge insets".
 import Foundation
 import CoreGraphics
-internal import NashiRuntime
 
 import NashiUIKitTypes
 
@@ -32,10 +31,25 @@ extension UIEdgeInsets: @retroactive Equatable, @retroactive Codable {
 public func UIEdgeInsetsEqualToEdgeInsets(_ insets1: UIEdgeInsets, _ insets2: UIEdgeInsets) -> Bool { insets1 == insets2 }
 
 extension CGRect {
-    public func inset(by insets: UIEdgeInsets) -> CGRect { nashiUnimplemented("CGRect.inset(by:)") }
+    public func inset(by insets: UIEdgeInsets) -> CGRect {
+        CGRect(x: origin.x + insets.left, y: origin.y + insets.top,
+               width: size.width - insets.left - insets.right,
+               height: size.height - insets.top - insets.bottom)
+    }
 }
 
 extension NSCoder {
-    public class func string(for insets: UIEdgeInsets) -> String { nashiUnimplemented("NSCoder.string(for:)") }
-    public class func uiEdgeInsets(for string: String) -> UIEdgeInsets { nashiUnimplemented("NSCoder.uiEdgeInsets(for:)") }
+    public class func string(for insets: UIEdgeInsets) -> String {
+        let fields = [insets.top, insets.left, insets.bottom, insets.right]
+        return "{" + fields.map { String(format: "%.17g", Double($0)) }.joined(separator: ", ") + "}"
+    }
+
+    public class func uiEdgeInsets(for string: String) -> UIEdgeInsets {
+        let text = string.drop(while: { $0.isWhitespace })
+        guard text.first == "{", let end = text.firstIndex(of: "}") else { return .zero }
+        let fields = text[text.index(after: text.startIndex)..<end].split(separator: ",", omittingEmptySubsequences: false)
+        guard fields.count >= 4 else { return .zero }
+        let values = fields.prefix(4).map { CGFloat((String($0) as NSString).doubleValue) }
+        return UIEdgeInsets(top: values[0], left: values[1], bottom: values[2], right: values[3])
+    }
 }

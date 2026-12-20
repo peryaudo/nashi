@@ -3,7 +3,7 @@
 
 Spec memo for `UIScrollView` as a view whose bounds origin is the content offset: content size, offset and insets, and
 the programmatic change of the offset. Statements under "Documented behavior" are own-words summaries of the cited pages.
-Oracle answers for S1–S24 are recorded below; S25–S27 are open.
+Oracle answers for S1–S27 are recorded below.
 
 ## Sources
 
@@ -269,7 +269,7 @@ For S26–S27, the probes record exact strings and parsed fields as bits, includ
 The holdout samples size and offset storage,
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
 programmatic movement, hierarchy snapshots, rectangle insetting, numeric formatting and text parsing with alternate inputs.
-Public goldens have been collected for S1–S24.
+Public goldens have been collected for S1–S27.
 Animated end-state probes bound run-loop driving to less than one second as required by R19.
 
 ## Ended the process
@@ -299,9 +299,16 @@ remain separate.
 - S23: The snapshots show unmodified child frames. The offset snapshots include two transparent indicator subtrees, absent in the zero, inset and small-content snapshots without offset changes. The additional results are below.
 - S24: `size_nan`, `size_infinity`, `inset_nan` and `inset_infinity` retain the assigned nonfinite values. Nonfinite offsets terminate the process as described above.
 
-## Awaiting oracle
+## Edge inset function oracle answers
 
-- S25–S27 and the new compile probes await oracle goldens.
+- S25: `edge_rect_positive`, `edge_rect_negative` and `edge_rect_negative_dimensions` move the stored origin by left and top and subtract the opposite fields from the stored sizes. `edge_rect_exact_width`, `edge_rect_excess_width` and `edge_rect_excess_both` retain zero and negative sizes. `edge_rect_null_positive` computes negative sizes even for the null rectangle, and `edge_rect_infinite_positive` retains the infinite rectangle's components. `edge_rect_nan` and `edge_rect_infinity` propagate the nonfinite field through the corresponding origin and size.
+- S26: `edge_string_whole_signed`, `edge_string_precision` and `edge_string_nonfinite` record braces, comma-space separators and numbers consistent with 17 significant digits in general decimal format, including signed zero, lowercase exponent and lowercase nonfinite spellings.
+- S27: `edge_parse_spacing` accepts spaces around braces and numbers. `edge_parse_number_forms` accepts signed decimal fractions and exponents, and replaces nonfinite spellings with zero. `edge_parse_bad_field` replaces an unrecognized field with zero while preserving the other fields. `edge_parse_bad_arity` requires at least four fields and ignores a fifth. `edge_parse_bad_delimiters` requires the opening and closing braces and comma separators, rejects the nested rectangle form shown, and ignores trailing text after the closing brace. These acceptances go beyond D23's documented well-formed input. The three `edge_string_roundtrip_*` probes preserve finite bits, including negative zero, and replace nonfinite spellings with zero.
+
+### Not probed
+
+- `NSCoder.uiEdgeInsets(for:)` is not established for empty individual fields, numeric prefixes followed by letters, leading text before the opening brace, or decimal exponents that overflow (for example `{1,,3,4}`, `{1x,2,3,4}`, `prefix {1,2,3,4}`, `{1e999,2,3,4}`). The implementation requires the initial brace after whitespace and uses the existing NSString numeric conversion for each field.
+- `CGRect.inset(by:)` arithmetic order for fractional fields causing rounding differences is unmeasured. A rectangle of width 1 with a left field of 1e16 and right field of -1e16 would distinguish sequential subtraction from subtraction of the sum.
 
 ## Follow-up oracle answers
 

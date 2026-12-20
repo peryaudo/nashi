@@ -11,7 +11,8 @@ cites.
 
 - Dragging: `isScrollEnabled`, `isDirectionalLockEnabled`, `isPagingEnabled`, `scrollsToTop`, `isTracking`, `isDragging`,
   `bouncesHorizontally`, `bouncesVertically`,
-  `transfersHorizontalScrollingToParent`, `transfersVerticalScrollingToParent`, `touchesShouldCancel(in:)`,
+  `transfersHorizontalScrollingToParent`, `transfersVerticalScrollingToParent`, `touchesShouldBegin(_:with:in:)`,
+  `directionalPressGestureRecognizer`, `touchesShouldCancel(in:)`,
   `canCancelContentTouches`, `delaysContentTouches`, `keyboardDismissMode`, `allowsKeyboardScrolling`. Bouncing is part of it.
 - Deceleration: `isDecelerating`, `decelerationRate`.
 - Zooming: `zoomScale`, `setZoomScale(_:animated:)`, `zoom(to:animated:)`, `minimumZoomScale`, `maximumZoomScale`,
@@ -35,8 +36,7 @@ The target has no declaration of a type in the signature, so the compile probes 
 | `UILayoutGuide` | `frameLayoutGuide`, `contentLayoutGuide` |
 | `UIScrollEdgeEffect` | `topEdgeEffect`, `leftEdgeEffect`, `bottomEdgeEffect`, `rightEdgeEffect` |
 | `UIRefreshControl` | `refreshControl` |
-| `UITouch`, `UIEvent` | `touchesShouldBegin(_:with:in:)` |
-| the gesture recognizers | `panGestureRecognizer`, `pinchGestureRecognizer`, `directionalPressGestureRecognizer` |
+| `UIPanGestureRecognizer`, `UIPinchGestureRecognizer` | `panGestureRecognizer`, `pinchGestureRecognizer` |
 
 The conformances that share the compile probe `compile_protocols_UIScrollView` are to protocols that the target does not
 declare in full, so that probe fails there too.
@@ -62,13 +62,13 @@ the simulator takes, are not reproduced.
 
 ## Public probe results
 
-The final target judge reported 284/298 passing. The following compile probes wait for types outside this area:
+The final target judge reported 317/329 passing. The following compile probes wait for types outside this area:
 `compile_UIScrollView_bottomEdgeEffect`, `compile_UIScrollView_contentLayoutGuide`,
-`compile_UIScrollView_directionalPressGestureRecognizer`, `compile_UIScrollView_frameLayoutGuide`,
+`compile_UIScrollView_frameLayoutGuide`,
 `compile_UIScrollView_leftEdgeEffect`, `compile_UIScrollView_panGestureRecognizer`,
 `compile_UIScrollView_pinchGestureRecognizer`, `compile_UIScrollView_refreshControl`,
 `compile_UIScrollView_rightEdgeEffect`, `compile_UIScrollView_topEdgeEffect`,
-`compile_UIScrollView_touchesShouldBegin_with_in`, and `compile_protocols_UIScrollView`.
+and `compile_protocols_UIScrollView`.
 
 `animated_immediate_window` observes the offset before the simulator's animation finishes.
 `animated_interrupt_property` assigns an offset while the simulator is still animating and
