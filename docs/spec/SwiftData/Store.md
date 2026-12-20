@@ -868,3 +868,23 @@ locally removed required child from a concurrent saved child absent from
 the held snapshot. A save with a local removal and a concurrent addition
 or removal would settle which validation error is reported and which
 pending and committed values are retained.
+
+## Required inverse validation during concurrent membership changes
+
+`context_required_remove_after_append` holds the same saved parent and two
+children with required inverses in two contexts. One context removes an
+existing child from the array while the other appends a third child. The
+append commits first and the removing context then attempts to save its
+pending removal. `context_required_remove_before_append` reverses the first
+two save attempts and retries the removal after the append. Both cases record
+each save outcome, NSError domain and code, comparison with the model
+validation failure constant, held membership and pending flags, and stored
+membership and required references from a fresh context.
+
+`context_required_remove_after_remote_move` and
+`context_required_remove_after_remote_delete` instead commit a legal move
+or deletion of the same child from the second context before attempting to
+save the first context's pending removal. They compare the same error and
+pending state observations with the committed memberships and relationships.
+Membership is recorded by identifier equality to avoid reading a deleted
+child's attributes. These additional cases await oracle goldens.
