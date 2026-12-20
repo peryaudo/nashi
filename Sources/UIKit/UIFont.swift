@@ -29,7 +29,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     public convenience init?(name fontName: String, size fontSize: CGFloat) {
         guard let face = FontRegistry.shared.lookup(fontName) else { return nil }
         self.init(size: fontSize < 0 ? 12 : fontSize,
-                  weight: face.subfamily.lowercased() == "bold" ? .bold : .regular, face: face, isSystem: false)
+                  weight: face.subfamily.lowercased().contains("bold") ? .bold : .regular, face: face, isSystem: false)
     }
     public convenience init(descriptor: UIFontDescriptor, size pointSize: CGFloat) {
         let font = descriptor.font
@@ -40,13 +40,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     open class func preferredFont(forTextStyle style: UIFont.TextStyle) -> UIFont {
         guard let metrics = style.metricsAtDefaultSize else { return system(size: 12, weight: .regular, style: style) }
-        let weight: Weight
-        switch style {
-        case .extraLargeTitle, .extraLargeTitle2: weight = .bold
-        case .headline: weight = .semibold
-        default: weight = .regular
-        }
-        return system(size: metrics.size, weight: weight, style: style)
+        return system(size: metrics.size, weight: style.baseWeight, style: style)
     }
     open class func preferredFont(
         forTextStyle style: UIFont.TextStyle, compatibleWith traitCollection: UITraitCollection?
@@ -94,6 +88,9 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         var result: UIFontDescriptor.SymbolicTraits = []
         if weight >= .semibold { result.insert(.traitBold) }
         if face.subfamily.lowercased().contains("italic") { result.insert(.traitItalic) }
+        if !isSystem && face.hasFixedLatinAdvance {
+            result.insert(UIFontDescriptor.SymbolicTraits(rawValue: 1 << 10))
+        }
         return result
     }
 
@@ -101,16 +98,20 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         let bold = requested.contains(.traitBold)
         let italic = requested.contains(.traitItalic)
         if !isSystem {
-            guard !italic else { nashiUnimplemented("UIFontDescriptor.withSymbolicTraits(_:)") }
-            if bold == traits.contains(.traitBold) { return self }
-            guard let variant = FontRegistry.shared.variant(of: face, bold: bold) else { return nil }
+            if bold == traits.contains(.traitBold) && italic == traits.contains(.traitItalic) { return self }
+            guard let variant = FontRegistry.shared.variant(of: face, bold: bold, italic: italic) else { return nil }
             return UIFont(size: size, weight: bold ? .bold : .regular, face: variant, isSystem: false)
         }
 
         let newWeight: Weight
         if let style {
-            // S21: preferred styles retain their base weight when traits
-            // are cleared, and their explicit bold variant is style-specific.
+            // S23: both caption styles retain an existing combined
+            // bold/italic face on an empty request.
+            if (style == .caption1 || style == .caption2),
+               requested.isEmpty, traits.contains([.traitBold, .traitItalic]) {
+                return self
+            }
+            // Preferred styles select their base weight when bold is not requested.
             if bold {
                 switch style {
                 case .extraLargeTitle, .extraLargeTitle2: newWeight = .black
@@ -118,7 +119,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
                 default: newWeight = .semibold
                 }
             } else {
-                newWeight = weight
+                newWeight = style.baseWeight
             }
         } else if bold {
             // S21: a weighted face other than regular keeps its weight.
@@ -232,6 +233,14 @@ extension UIFont {
         public static var footnote: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleFootnote") }
         public static var caption1: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleCaption1") }
         public static var caption2: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleCaption2") }
+        internal var baseWeight: Weight {
+            switch self {
+            case .extraLargeTitle, .extraLargeTitle2: return .bold
+            case .headline: return .semibold
+            default: return .regular
+            }
+        }
+
         // Complete default-style domain, from preferred_* public records.
         internal var metricsAtDefaultSize: (size: CGFloat, leading: CGFloat)? {
             switch self {

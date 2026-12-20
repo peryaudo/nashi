@@ -65,6 +65,21 @@ public final class FontFace: @unchecked Sendable {
         return hb_font_get_nominal_glyph(font, scalar, &glyph) != 0 && glyph != 0
     }
 
+    // The printable ASCII repertoire of a fixed-width face has a single
+    // design advance. This also recognizes dual-width fonts with full-width
+    // ideographs and half-width Latin glyphs.
+    public var hasFixedLatinAdvance: Bool {
+        var advance: hb_position_t?
+        for scalar in UInt32(0x20)...UInt32(0x7e) {
+            var glyph: hb_codepoint_t = 0
+            guard hb_font_get_nominal_glyph(font, scalar, &glyph) != 0, glyph != 0 else { return false }
+            let width = hb_font_get_glyph_h_advance(font, glyph)
+            guard width > 0, advance == nil || advance == width else { return false }
+            advance = width
+        }
+        return true
+    }
+
     private func supportsScalar(_ scalar: Unicode.Scalar) -> Bool {
         // Tabs and other control characters need layout beyond glyph shaping.
         guard scalar.properties.generalCategory != .control else { return false }
@@ -141,12 +156,15 @@ public final class FontRegistry: @unchecked Sendable {
         return nil
     }
 
-    public func variant(of face: FontFace, bold: Bool) -> FontFace? {
+    public func variant(of face: FontFace, bold: Bool, italic: Bool) -> FontFace? {
         lock.lock()
         defer { lock.unlock() }
-        return faces.values.first {
-            $0.family == face.family && ($0.subfamily.lowercased() == "bold") == bold
-        }
+        return faces.values.filter {
+            let subfamily = $0.subfamily.lowercased()
+            return $0.family == face.family
+                && subfamily.contains("bold") == bold
+                && subfamily.contains("italic") == italic
+        }.sorted { $0.postScript < $1.postScript }.first
     }
 
     public func match(_ name: String) -> FontFace {

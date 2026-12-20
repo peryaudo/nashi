@@ -200,10 +200,9 @@ Residual differences are recorded in the gaps file.
 
 ## Not probed
 
-- Consecutive symbolic-trait conversions and combined bold-and-italic
-  requests, for example requesting bold on body and then clearing it,
-  or requesting both simultaneously. The named-font italic request and
-  other symbolic-trait bits also need their own observations.
+- Requests with symbolic-trait bits other than the observed bold and
+  italic flags, and named-face trait conversion with registered italic
+  alternatives (the oracle's BIZ fixtures have no italic face).
 
 - The exact optical-size mapping between the observed design-unit steps,
   and weight mapping between named weights. An authoritative rule, or
@@ -351,38 +350,50 @@ comparison tolerance has been changed.
   family for the observed italic conversions.
 
   Requests with trait bits outside bold and italic are unimplemented.
-  Named-font italic and combined-trait conversion, and successive system
-  descriptor conversions, are open in S23.
+  S23 establishes named-face and successive system descriptor conversions.
 
 
 ## Residual optical rounding and successive trait conversions
 
-- S22. The existing x-height samples constrain the optical-size and weight
-  model but leave one-design-unit rounding differences. The public
-  `optical_units_*` probes sample every named weight in 1/32-point steps
-  within a quarter point of 18, 19.25, 20.5 and 26 points. The
-  `optical_custom_units_*` and `optical_custom_fine_*` probes vary the raw
-  weight on either side of 0.125 and 0.35 in increments of 0.001 and
-  0.0001, at the recorded optical sizes. They record both the x-height
-  and x-height divided by the returned point size times 2048. These
-  observations distinguish a design-unit step from a smooth value, and
-  test how the weight and optical-size rounding interact. A rule that
-  accounts for both grids is still to be established by oracle evidence.
-- S23. For registered BIZ UDGothic regular and bold, the italic-only
-  and combined bold-and-italic requests can return nil, return the
-  original face, choose the other registered face or return another font.
-  Each named probe records descriptor availability and raw symbolic
-  traits, the resulting face name and raw traits, and all seven metrics
-  at descriptor size zero. Both test files are registered and verified
-  using the established LineMeasure procedure.
+- S22. The `optical_units_*` public goldens record integer normalized
+  design units at every sampled 1/32-point position. Regular at 17.84375
+  gives 1077 units and at 17.875 gives 1076; semibold instead records
+  1091 throughout the 17.75–18.25 window. The
+  `optical_custom_units_*` and `optical_custom_fine_*` records likewise
+  show integer steps in weight. At 17 points raw weight 0.122 gives
+  1082 units and 0.123 gives 1083. At 18 points the recorded fine
+  interval from 0.1242 to 0.1258 is constant at 1081. These transitions
+  further constrain the rounding but do not establish the underlying
+  continuous optical curve and weight transformation. The S16 model
+  remains a piecewise approximation, with its actual residuals in the
+  gaps file. No sampled step positions are stored in the implementation.
 
-  The `style_chain_*` probes apply bold then italic, italic then bold,
-  and both traits then the empty set to every preferred text style.
-  Every step records availability, descriptor and resulting font traits,
-  and seven metrics. The first-app styles additionally apply the same
-  requests directly to each intermediate descriptor through
-  `style_descriptor_chain_*`. The ordinary, bold and heavy weighted
-  system factories exercise both paths. This distinguishes whether a
-  conversion's weight/trait history survives in the descriptor or in a
-  font reconstructed from it, or whether the last request alone
-  determines the result. No system-face name or text width is recorded.
+- S23. The four `named_descriptor_*_italic` records show that the
+  registered BIZ regular and bold faces report raw trait values 1024
+  and 1026, respectively, and return nil for the italic-only and
+  combined bold-and-italic requests. The target derives the fixed-width
+  trait bit from the fixed advance over the printable ASCII repertoire
+  of the font. Named conversions look for the requested bold and
+  italic face in the registered family and return nil when unavailable.
+
+  The `style_chain_*` and `style_descriptor_chain_*` records show that
+  the second request selects the preferred style's base weight when
+  bold is omitted, restoring regular for body after a bold conversion,
+  bold for the extra-large titles after a black conversion, and
+  semibold for headline. The caption1 and caption2 combined-to-empty
+  conversions instead retain both traits and the semibold weight.
+  These observations hold for direct intermediate-descriptor conversion
+  and font reconstruction paths at the recorded styles.
+
+  The combined requests return bold and italic on the reconstructed
+  system fonts at the same weights as their explicit bold conversions.
+  The intermediate descriptor normally reports 16387, except footnote,
+  subheadline and largeTitle report 1. The
+  largeTitle italic-only exception of S21 remains. These raw flags are
+  distinct from the resulting font's flags. The ordinary system, bold
+  system and weighted-heavy factory chains return regular on an
+  italic-only request or after clearing combined traits, and
+  subsequently select semibold for an explicit bold request from
+  regular. They report the intermediate bit 14 throughout the recorded
+  conversions. The implementation applies the same conversion rules
+  to either descriptor path.

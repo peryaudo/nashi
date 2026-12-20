@@ -26,10 +26,20 @@ open class UIFontDescriptor: NSObject, @unchecked Sendable {
         }
         guard let variant = font.withTraits(symbolicTraits) else { return nil }
         var traits = variant.traits
-        // S21: the intermediate system descriptor carries bit 14,
-        // except for the large-title italic conversion.
-        if font.isSystem && !(font.style == .largeTitle && symbolicTraits == .traitItalic) {
-            traits.formUnion(SymbolicTraits(rawValue: 1 << 14))
+        // S21/S23: an intermediate system descriptor normally carries
+        // bit 14. The complete style domain also records these exceptions.
+        if font.isSystem {
+            let combined: SymbolicTraits = [.traitBold, .traitItalic]
+            switch (font.style, symbolicTraits) {
+            case (.largeTitle, .traitItalic):
+                traits = .traitItalic
+            case (.largeTitle, combined),
+                 (.footnote, combined),
+                 (.subheadline, combined):
+                traits = .traitItalic
+            default:
+                traits.formUnion(SymbolicTraits(rawValue: 1 << 14))
+            }
         }
         return UIFontDescriptor(font: variant, convertedTraits: traits)
     }
