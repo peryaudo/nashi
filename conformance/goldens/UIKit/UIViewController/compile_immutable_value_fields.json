@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_immutable_value_fields",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff352573168c409dc7fc8b6e4e77df55b3c8aee8e5adf06b35a56c5862fcb68e"
+}

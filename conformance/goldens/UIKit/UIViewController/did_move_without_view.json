@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIViewController/did_move_without_view",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["will"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["will", "did"]
+    },
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "301e1ae2d0cce4144e16d8fb5d5ce06c5bad4f68621c0d5f7ddb4da57d3363fa"
+}

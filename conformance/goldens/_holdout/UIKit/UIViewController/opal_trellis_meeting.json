@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIViewController/opal_trellis_meeting",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["will"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["will", "did"]
+    },
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39c9d66df606ff9652f32373ca272568d55d08fd8995b1fe2845a76c398a39d5"
+}
