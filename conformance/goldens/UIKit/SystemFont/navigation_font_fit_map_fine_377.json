@@ -2,6 +2,11 @@
   "probe": "UIKit/SystemFont/navigation_font_fit_map_fine_377",
   "records": [
     {
+      "key": "calibrationAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "actualBarWidth",
       "kind": "geometry",
       "value": 377.0
@@ -67,6 +72,156 @@
       }
     },
     {
+      "key": "calibratedBack.symbolicTraits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calibratedBack.descriptorPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "calibratedBack.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [true, true, false, false]
+    },
+    {
+      "key": "calibratedBack.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "calibratedBack.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 30],
+            "width": 237.312812
+          }
+        ],
+        "width": 237.312812
+      }
+    },
+    {
+      "key": "calibratedBack.frameSize",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 30],
+            "width": 237.333333
+          }
+        ],
+        "width": 237.333333
+      }
+    },
+    {
+      "key": "calibratedBack.origin",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 0],
+            "width": 50.333333
+          }
+        ],
+        "width": 50.333333
+      }
+    },
+    {
+      "key": "calibratedBack.metrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "calibratedBack.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "calibratedButtonSize",
+      "kind": "text",
+      "value": {
+        "height": 44.0,
+        "lines": [
+          {
+            "height": 44.0,
+            "range": [0, 0],
+            "width": 288.666667
+          }
+        ],
+        "width": 288.666667
+      }
+    },
+    {
+      "key": "calibratedInline.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 3],
+            "width": 34.470595
+          }
+        ],
+        "width": 34.470595
+      }
+    },
+    {
+      "key": "calibratedInline.symbolicTraits",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calibratedInline.descriptorPointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "calibratedInline.sameDescriptorTraitsAsWeights",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "calibratedInline.sameFontAsWeights",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "inlineLabelCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
       "key": "inlineLabel0.symbolicTraits",
       "kind": "value",
       "value": 2
@@ -117,29 +272,9 @@
       }
     },
     {
-      "key": "backLabelCount",
+      "key": "buttonFound",
       "kind": "value",
-      "value": 0
-    },
-    {
-      "key": "inlineLabelCount",
-      "kind": "value",
-      "value": 1
-    },
-    {
-      "key": "combinedButtonSize",
-      "kind": "text",
-      "value": {
-        "height": 44.0,
-        "lines": [
-          {
-            "height": 44.0,
-            "range": [0, 0],
-            "width": 44.0
-          }
-        ],
-        "width": 44.0
-      }
+      "value": true
     },
     {
       "key": "combinedButtonOrigin",
@@ -155,9 +290,44 @@
         ],
         "width": 16.0
       }
+    },
+    {
+      "key": "requiredTotalWidth",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 379.137262
+          }
+        ],
+        "width": 379.137262
+      }
+    },
+    {
+      "key": "labelCountMatchesFitBudget",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonWidthMatchesFitBudget",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buttonHeight",
+      "kind": "geometry",
+      "value": 44.0
+    },
+    {
+      "key": "shownBackLabelMatchesCalibration",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "59aaeb54d54104f02e91077b4709d1dabe5f579edae488cabe706e9813c06369"
+  "source_sha256": "18df46d46a2710195ad5e34a4c6add682c1ff0a8092d4fa9bafe85c2cac1f825"
 }
