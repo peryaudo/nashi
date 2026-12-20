@@ -1,0 +1,205 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/ViewCore
+
+Spec memo for the core of SwiftUI: how a view's `body` is evaluated and evaluated again, builders, identity, state,
+bindings, the environment, the preferences and geometry that the probes read, and the hosting controller.
+Declarations and their conformances are in [FirstAppInventory](FirstAppInventory.md),
+[SignatureTypesInventory](SignatureTypesInventory.md) and [WitnessInventory](WitnessInventory.md), with the compile goldens
+they cite; this memo adds behavior. What is left out is in [the gaps file](../../known-gaps/SwiftUI/ViewCore.md).
+
+No probe of this area has run. Everything under "Documented behavior" is an own-words summary of the cited page; nothing here is
+an oracle answer except the `body_kind_*` goldens named under "Declarations".
+
+## Sources
+
+Read 2026-12-20, one page at a time, at most one per second. `S` stands for `https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [View] [body] | S/view, S/view/body-8kl5o |
+| [VM] [VM.body] | S/viewmodifier, S/viewmodifier/body(content:) |
+| [VB] [if] [either] | S/viewbuilder, S/viewbuilder/buildif(_:), S/viewbuilder/buildeither(first:) |
+| [Empty] [Any] [Tuple] | S/emptyview, S/anyview, S/tupleview |
+| [MC] | S/modifiedcontent, S/modifiedcontent/init(content:modifier:) |
+| [Group] | S/group, S/group/init(content:) |
+| [FE] [FE.id] [FE.range] | S/foreach, S/foreach/init(_:content:)-6if9a, S/foreach/init(_:content:)-ktgx |
+| [State] [State.init] [State.nil] | S/state, S/state/init(wrappedvalue:), S/state/init() |
+| [managing] | S/managing-user-interface-state |
+| [Binding] [B.value] [B.getset] | S/binding, S/binding/wrappedvalue, S/binding/init(get:set:) |
+| [B.optional] [B.unwrap] [B.hashable] | S/binding/init(_:)-6krsi, S/binding/init(_:)-5z9t9, S/binding/init(_:) |
+| [DP] | S/dynamicproperty, S/dynamicproperty/update() |
+| [Env] [EV] [EK] | S/environment, S/environmentvalues, S/environmentkey |
+| [env] [transformEnv] [Entry] | S/view/environment(_:_:), S/view/transformenvironment(_:transform:), S/entry() |
+| [PK] [PK.default] [PK.reduce] [PK.nil] | S/preferencekey, S/preferencekey/defaultvalue, S/preferencekey/reduce(value:nextvalue:), S/preferencekey/defaultvalue-23qgw |
+| [pref] [onPref] | S/view/preference(key:value:), S/view/onpreferencechange(_:perform:) |
+| [GR] [GP] [frame] | S/geometryreader, S/geometryproxy, S/geometryproxy/frame(in:) and -4d7dw |
+| [CS] [CSP] | S/coordinatespace, S/coordinatespaceprotocol, with their members and the two structures |
+| [id] | S/view/id(_:) |
+| [HC] | S/uihostingcontroller, with the member pages that the entries cite |
+| [W10022] | https://developer.apple.com/videos/play/wwdc2021/10022/ (transcript, "Demystify SwiftUI") |
+
+The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2): they write `ContentBuilder` for `ViewBuilder`,
+and make `@State` a macro from Xcode 27 [State]. The pinned form, the property wrapper and `ViewBuilder`, is the one specified.
+
+## Documented behavior
+
+### Views and modifiers
+
+- D1. A custom view gives its content in `body`, made of built-in views and other custom views [View] [body].
+- D2. A modifier wraps the view it is called on in another view [View]. In `body(content:)` of a `ViewModifier` the argument stands for
+  the view being modified [VM.body].
+- D3. `ModifiedContent` of a view and a view modifier is a view [MC].
+- D4. `EmptyView` has no content [Empty].
+- D5. `Group` collects views without affecting their layout; a modifier on the group applies to every member and not to the
+  group as one [Group].
+- D6. A condition without `else` gives optional content, present only while the condition is true [if]. A condition with two branches, and a
+  `switch`, go through `buildEither` [either].
+- D7. When the type of view inside an `AnyView` changes, the old hierarchy is destroyed and a new one is made [Any].
+
+### Identity
+
+- D8. Every view has an identity, given explicitly or by its type and place in the hierarchy. The two branches of a condition have different
+  identities even where they hold the same type of view [W10022].
+- D9. State storage is made with the initial value when an identity first appears, kept while the identity lasts, and
+  made afresh from the initial value when the identity changes [W10022]. Each place in the hierarchy has its own [State.init].
+- D10. `ForEach` identifies a view by the element's `id`, or by the key path given. An element whose `id` changes
+  loses its state [FE.id]. With a `Range<Int>` the offset is the identity and only the first value of the range is read [FE.range] [W10022].
+- D11. When the value given to `id(_:)` changes, the view's identity, and so its state, is reset [id].
+
+### State, bindings and evaluation
+
+- D12. When state changes, SwiftUI updates the parts of the hierarchy that depend on it [State] [managing]. State, bindings and
+  environment values form dependencies; a change invalidates only the dependent views [W10022].
+- D13. The projected value of a state is a binding to its storage [State]. `State.init()` starts at nil [State.nil].
+- D14. Through a binding the new value can be read at once, while views are updated later [B.value].
+- D15. `constant(_:)` gives a binding whose value does not change [Binding]. The getter and setter form calls the closures [B.getset].
+- D16. `Binding` projects to an optional [B.optional] and to `AnyHashable` [B.hashable]. The failable form gives nil when
+  the base holds nil; its binding unwraps by force, so reading it after the base became nil ends the process [B.unwrap].
+- D17. `DynamicProperty.update()` is called before `body` is evaluated [DP].
+
+### Environment
+
+- D18. `environment(_:_:)` sets a value for the modified view and its descendants, down to where another such modifier sets the same
+  value [EV] [env]. `transformEnvironment` changes the inherited value with a closure [transformEnv].
+- D19. A key's `defaultValue` is read where nothing is set [EK]. A property on `EnvironmentValues` reads and writes through the
+  subscript; `@Entry` makes the key and the property [EK] [Entry].
+- D20. `@Environment` reads a value and cannot set it. When the value changes, the parts of the view that depend on it are updated [Env].
+
+### Preferences and geometry, as far as the probes use them
+
+- D21. A view without an explicit value produces the key's default. Values of siblings are combined with `reduce`, in the order of the view
+  tree [PK.default] [PK.reduce]. Reducing with the default must leave the value unchanged [PK.default]. A value type that can
+  be nil has nil as default [PK.nil].
+- D22. `onPreferenceChange` calls its action with the new value when the value changes [onPref].
+- D23. `GeometryReader` gives its content the container's size and coordinate space, and offers its parent a flexible size [GR].
+  `frame(in:)` is the container's bounds converted to the given space [frame]. `.global` is the space at the root of the view
+  hierarchy, `.local` that of the view [CSP].
+
+### Hosting controller
+
+- D24. `UIHostingController` is a `UIViewController` that manages a SwiftUI hierarchy; `rootView` can be replaced later [HC].
+- D25. The default `init(coder:)` raises an exception. A subclass overrides it and calls `init(coder:rootView:)` [HC].
+- D26. A subclass that overrides an appearance callback must call `super` [HC]. The class is therefore declared `open`.
+- D27. `sizeThatFits(in:)` gives the size that fits the root view best for a proposal [HC].
+
+## Declarations
+
+- `View` conformances added here: `AnyView`, `ForEach`, `GeometryReader`, `Group`, `Optional`, `TupleView`, and `Color` as the leaf that
+  frames can be recorded with. Each needs a public `body` in Swift. The goldens
+  `SwiftUI/WitnessInventory/body_kind_<Type>` (`body_kind_Group_View` for `Group`) record that `Body` is `Never`, so the
+  witness is `var body: Never`. The pinned compiler rejects `body` as a direct member of these types; the target accepts it. That
+  difference is in the gaps file.
+- `buildEither` returns `AnyView` and `ViewModifier.Content` is `AnyView` on the target, because the types of the oracle have no
+  page. This must not show in behavior: the two branches keep different identities (D8) and the content keeps its identity.
+- The constraints of `State.init()`, `ForEach.init(_: Range<Int>, content:)` and the static members of `CoordinateSpaceProtocol` are not
+  in the declarations on the pages. They are what the stated use needs; the compile probes confirm them.
+- `frame(in: CoordinateSpace)` is deprecated only from 27.3. On the target it is disfavored, so that `.global` resolves to the protocol form.
+- The overrides that [HC] lists and this area needs have entries with their own pages. `viewDidLoad()` and `viewDidLayoutSubviews()` are not on
+  the page. An override that adds nothing still has to call `super`.
+
+## How to observe
+
+- Put the hosting controller in a window as root, as the probes of `UIKit/UIViewController` do, and wait with
+  `ProbeRunLoop`. Counts of `body` come from a counter that `body` increments. They are recorded after each step, and once more after further
+  turns, so that a late evaluation shows.
+- State is changed from outside by a binding or closure that the view stores into a probe object during `body`.
+- Frames are collected by a `GeometryReader` around `Color.clear` with `preference(key:value:)`, read by `onPreferenceChange` at
+  the root. The stacks, `frame`, `padding`, `Text` and `background` belong to later areas and trap; do not use them.
+- `r.snapshot` records private class names as `"<private>"`. Record the number and frames of the views that the hosting view holds.
+
+## Unspecified: confirm with a probe
+
+### Evaluation of `body`
+
+- V1. When `body` is first evaluated: in `init(rootView:)`, on loading the view, on entering the window, or at layout. Record the count after each.
+- V2. The number of evaluations for the first appearance of a root with one child.
+- V3. After one state change: evaluations of the view that reads it, its parent, and a child whose stored values are unchanged.
+- V4. Whether setting a state to an equal value evaluates again, for an `Equatable` type and for one that is not.
+- V5. Whether changing a state that `body` does not read evaluates it, also where only `$state` is passed to a child.
+- V6. Whether several changes in one turn give one evaluation, also for two states.
+- V7. Whether the evaluation happens inside the assignment, at `layoutIfNeeded()`, or in a later turn (D14).
+- V8. A child with a stored value that changed and one with equal values, under a re-evaluated parent: which are evaluated. Also a child that
+  holds a closure, and one that holds a reference.
+- V9. Whether `update()` of a custom `DynamicProperty` runs once for each evaluation, and its order with `body`.
+
+### Structure and identity
+
+- S1. Where the children of a root with several views go (`TupleView`, `Group`, `ForEach` with no container): their global frames. A
+  vertical stack, with or without spacing, and an overlay give different frames.
+- S2. The global frame of a single flexible root, with the safe area of the device's window and in a controller given a size without a window.
+- S3. Whether `EmptyView`, a false `if` and an empty `ForEach` take any space or spacing among siblings.
+- S4. State after switching a branch away and back (D9), for `if`/`else`, for `switch` with three cases, and for an optional.
+- S5. `ForEach` after insertion, removal, reordering and a changed `id`: the state, the frame and the evaluations of each element.
+- S6. `ForEach` with two elements of one `id`: the number of views, and which state each shows.
+- S7. `AnyView` with the same wrapped type and with another type: is the state kept.
+- S8. `id(_:)` with an equal and with a changed value: state and evaluations.
+- S9. Whether assigning `rootView` a value of the same type keeps the state, and what it evaluates.
+- S10. A modifier on a `Group` of two: the number of evaluations of the modifier's `body` (two if it applies to each member, D5).
+- S11. The number, frames and background of the UIKit views under the hosting view for `EmptyView`, `Color.red` and two colors.
+
+### State and bindings
+
+- B1. Reading and writing a `@State` value of a view that was never mounted: which value is read after the write.
+- B2. The initial value after the parent passes a different one to a child that is already there (D9 says it is ignored).
+- B3. How often the getter and the setter closures of a `Binding` run for one read and one write, in and out of `body`.
+- B4. Writing through `Binding.constant`: the value read afterwards.
+- B5. Writing to a member through `dynamicMember`: the number of sets on the base, and the evaluations.
+- B6. Writing nil, and a value, through the optional projection of a binding to a value; writing an `AnyHashable` of another type through the hashable
+  one. Either may be ignored or end the process; put each in a probe of its own.
+- B7. Indices, elements and element writes of a `Binding` to an array.
+
+### Environment
+
+- E1. Evaluations after an environment value changes, for a view that reads it, one that does not, and one that reads another key.
+- E2. Whether setting an equal value evaluates the readers, for a type that is `Equatable` and one that is not.
+- E3. `@Environment` read on a view that is not mounted: the default or something else.
+- E4. Which of two nested modifiers for one key the view sees (D18 says the inner), and what `transformEnvironment` inside and outside of them gets.
+- E5. The defaults of a new `EnvironmentValues()` for `colorScheme`, `layoutDirection`, `locale`, `sizeCategory` and `accessibilityEnabled`, and the same
+  values in a mounted view.
+- E6. How often `defaultValue` is read when it is a computed property.
+- E7. `description` of an empty value and after a custom key is set. Record the text whole; if it names private types, record only whether it is empty.
+
+### Preferences and geometry
+
+- P1. Whether `onPreferenceChange` is called at the first appearance, also when the value equals the default, and whether before or after `layoutIfNeeded()` returns.
+- P2. The order and number of `reduce` calls for three siblings, and whether a sibling without a value takes part.
+- P3. Two `preference` modifiers for one key on one view: which value reaches the parent.
+- P4. Whether `EmptyView().preference(...)` gives a value.
+- P5. The origin of `.global` when the hosting view is at (20, 30) in the window: the window's or the hosting view's.
+- P6. How often the content closure of a `GeometryReader` runs at first appearance and after a size change; the sizes it sees.
+
+### Hosting controller
+
+- H1. Whether `init(rootView:)` loads the view, and whether `sizeThatFits(in:)` does.
+- H2. `sizeThatFits(in:)` of `Color.red` and of `EmptyView` for the proposals (100, 50), (0, 0) and greatest finite magnitude.
+- H3. The background color and opacity of the hosting view.
+- H4. Evaluations when the window is hidden or the view removed, and a state is changed meanwhile.
+- H5. A state change while the hosting controller is a child of another controller.
+
+## Not probed
+
+- `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
+- `init(coder:)` of the hosting controller (D25): the page says that it raises.
+- Changes of state from another thread; [State] says this is safe. A write from a background queue, followed by turns of the run loop, would show when the
+  view follows.
+- A `Range<Int>` that changes (D10): W10022 calls this an error. A range growing from 2 to 4 would show the number of views.

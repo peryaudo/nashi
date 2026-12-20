@@ -11998,6 +11998,1052 @@
       "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Transaction",
       "membersTranscribed": false
+    },
+    {
+      "name": "AnyView.init(_:)",
+      "kind": "init",
+      "declaration": "nonisolated init<V>(_ view: V) where V : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anyview/init(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_AnyView_init"
+    },
+    {
+      "name": "AnyView.init(erasing:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init<V>(erasing view: V) where V : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/anyview/init(erasing:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_AnyView_init_erasing"
+    },
+    {
+      "name": "TupleView.init(_:)",
+      "kind": "init",
+      "declaration": "nonisolated init(_ value: T)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tupleview/init(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_TupleView_init"
+    },
+    {
+      "name": "TupleView.value",
+      "kind": "property",
+      "declaration": "var value: T",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/tupleview/value",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_TupleView_value"
+    },
+    {
+      "name": "ModifiedContent.init(content:modifier:)",
+      "kind": "init",
+      "declaration": "nonisolated init(content: Content, modifier: Modifier)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/init(content:modifier:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_ModifiedContent_init"
+    },
+    {
+      "name": "ModifiedContent.content",
+      "kind": "property",
+      "declaration": "var content: Content",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/content",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_ModifiedContent_content"
+    },
+    {
+      "name": "ModifiedContent.modifier",
+      "kind": "property",
+      "declaration": "var modifier: Modifier",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/modifiedcontent/modifier",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_ModifiedContent_modifier"
+    },
+    {
+      "name": "ForEach.data",
+      "kind": "property",
+      "declaration": "var data: Data",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/foreach/data",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_ForEach_data"
+    },
+    {
+      "name": "ForEach.content",
+      "kind": "property",
+      "declaration": "var content: (Data.Element) -> Content",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/foreach/content",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_ForEach_content"
+    },
+    {
+      "name": "ForEach.init(_:content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content)",
+      "where": "Data == Range<Int>, ID == Int, Content : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/foreach/init(_:content:)-ktgx",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_ForEach_init_range",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have, and shows no constraint in the declaration; the constraint is that of the sibling overloads for a range and of the identifiable overload."
+    },
+    {
+      "name": "State.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "where": "Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/state/init()",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_State_init",
+      "note": "The page states the nil initial value; the constraint is what that value needs."
+    },
+    {
+      "name": "Binding.init(projectedValue:)",
+      "kind": "init",
+      "declaration": "@export(implementation) init(projectedValue: Binding<Value>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/binding/init(projectedvalue:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_projectedValue"
+    },
+    {
+      "name": "Binding.init(_:)",
+      "kind": "init",
+      "declaration": "init<V>(_ base: Binding<V>) where Value == V?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/binding/init(_:)-6krsi",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_optional"
+    },
+    {
+      "name": "Binding.init(_:)",
+      "kind": "init",
+      "declaration": "init?(_ base: Binding<Value?>)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/binding/init(_:)-5z9t9",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_unwrapping"
+    },
+    {
+      "name": "Binding.init(_:)",
+      "kind": "init",
+      "declaration": "init<V>(_ base: Binding<V>) where Value == AnyHashable, V : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/binding/init(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_Binding_init_anyHashable"
+    },
+    {
+      "name": "PreferenceKey.defaultValue",
+      "kind": "property",
+      "declaration": "static var defaultValue: Self.Value { get }",
+      "where": "Self.Value : ExpressibleByNilLiteral",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/preferencekey/defaultvalue-23qgw",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_PreferenceKey_defaultValue_nil"
+    },
+    {
+      "name": "GeometryProxy.frame(in:)",
+      "kind": "method",
+      "declaration": "func frame(in coordinateSpace: some CoordinateSpaceProtocol) -> CGRect",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/geometryproxy/frame(in:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_GeometryProxy_frame_protocol"
+    },
+    {
+      "name": "GeometryProxy.frame(in:)",
+      "kind": "method",
+      "declaration": "func frame(in coordinateSpace: CoordinateSpace) -> CGRect",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/geometryproxy/frame(in:)-4d7dw",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_GeometryProxy_frame_enum"
+    },
+    {
+      "name": "CoordinateSpace",
+      "kind": "enum",
+      "declaration": "enum CoordinateSpace",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_type_CoordinateSpace"
+    },
+    {
+      "name": "CoordinateSpace:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CoordinateSpace : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_conformances_CoordinateSpace"
+    },
+    {
+      "name": "CoordinateSpace:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CoordinateSpace : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_conformances_CoordinateSpace"
+    },
+    {
+      "name": "CoordinateSpace.global",
+      "kind": "case",
+      "declaration": "case global",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace/global",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_cases_CoordinateSpace"
+    },
+    {
+      "name": "CoordinateSpace.local",
+      "kind": "case",
+      "declaration": "case local",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace/local",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_cases_CoordinateSpace"
+    },
+    {
+      "name": "CoordinateSpace.named(_:)",
+      "kind": "case",
+      "declaration": "case named(AnyHashable)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace/named(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_cases_CoordinateSpace"
+    },
+    {
+      "name": "CoordinateSpace.isGlobal",
+      "kind": "property",
+      "declaration": "var isGlobal: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace/isglobal",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_CoordinateSpace_isGlobal"
+    },
+    {
+      "name": "CoordinateSpace.isLocal",
+      "kind": "property",
+      "declaration": "var isLocal: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespace/islocal",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_CoordinateSpace_isLocal"
+    },
+    {
+      "name": "CoordinateSpaceProtocol",
+      "kind": "protocol",
+      "declaration": "protocol CoordinateSpaceProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_type_CoordinateSpaceProtocol",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CoordinateSpaceProtocol.coordinateSpace",
+      "kind": "property",
+      "declaration": "var coordinateSpace: CoordinateSpace { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/coordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_requirements_CoordinateSpaceProtocol"
+    },
+    {
+      "name": "CoordinateSpaceProtocol.global",
+      "kind": "property",
+      "declaration": "static var global: GlobalCoordinateSpace { get }",
+      "where": "Self == GlobalCoordinateSpace",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/global",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_CoordinateSpaceProtocol_global",
+      "note": "The constraint is not on the page; a leading-dot use such as frame(in: .global) needs it."
+    },
+    {
+      "name": "GlobalCoordinateSpace",
+      "kind": "struct",
+      "declaration": "struct GlobalCoordinateSpace",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/globalcoordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_type_GlobalCoordinateSpace",
+      "membersTranscribed": true
+    },
+    {
+      "name": "GlobalCoordinateSpace:CoordinateSpaceProtocol",
+      "kind": "conformance",
+      "declaration": "extension GlobalCoordinateSpace : CoordinateSpaceProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/globalcoordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_conformances_GlobalCoordinateSpace"
+    },
+    {
+      "name": "GlobalCoordinateSpace.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/globalcoordinatespace/init()",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_GlobalCoordinateSpace_init"
+    },
+    {
+      "name": "GlobalCoordinateSpace.coordinateSpace",
+      "kind": "property",
+      "declaration": "var coordinateSpace: CoordinateSpace { get }",
+      "requirementOf": "CoordinateSpaceProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/coordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_GlobalCoordinateSpace_coordinateSpace",
+      "note": "The member has no page under the conforming type; the page is that of the requirement."
+    },
+    {
+      "name": "CoordinateSpaceProtocol.local",
+      "kind": "property",
+      "declaration": "static var local: LocalCoordinateSpace { get }",
+      "where": "Self == LocalCoordinateSpace",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/local",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_CoordinateSpaceProtocol_local",
+      "note": "The constraint is not on the page; a leading-dot use such as frame(in: .local) needs it."
+    },
+    {
+      "name": "LocalCoordinateSpace",
+      "kind": "struct",
+      "declaration": "struct LocalCoordinateSpace",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localcoordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_type_LocalCoordinateSpace",
+      "membersTranscribed": true
+    },
+    {
+      "name": "LocalCoordinateSpace:CoordinateSpaceProtocol",
+      "kind": "conformance",
+      "declaration": "extension LocalCoordinateSpace : CoordinateSpaceProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localcoordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_conformances_LocalCoordinateSpace"
+    },
+    {
+      "name": "LocalCoordinateSpace.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/localcoordinatespace/init()",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_LocalCoordinateSpace_init"
+    },
+    {
+      "name": "LocalCoordinateSpace.coordinateSpace",
+      "kind": "property",
+      "declaration": "var coordinateSpace: CoordinateSpace { get }",
+      "requirementOf": "CoordinateSpaceProtocol",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/coordinatespaceprotocol/coordinatespace",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_LocalCoordinateSpace_coordinateSpace",
+      "note": "The member has no page under the conforming type; the page is that of the requirement."
+    },
+    {
+      "name": "View.id(_:)",
+      "kind": "method",
+      "declaration": "nonisolated func id<ID>(_ id: ID) -> some View where ID : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/id(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_View_id"
+    },
+    {
+      "name": "View.transformEnvironment(_:transform:)",
+      "kind": "method",
+      "declaration": "nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/transformenvironment(_:transform:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_View_transformEnvironment"
+    },
+    {
+      "name": "UIHostingController.init(coder:rootView:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init?(coder aDecoder: NSCoder, rootView: Content)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/init(coder:rootview:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_init_coder_rootView"
+    },
+    {
+      "name": "UIHostingController.sizeThatFits(in:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func sizeThatFits(in size: CGSize) -> CGSize",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/sizethatfits(in:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_sizeThatFits"
+    },
+    {
+      "name": "UIHostingController.loadView()",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func loadView()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/loadview()",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_loadView"
+    },
+    {
+      "name": "UIHostingController.viewWillAppear(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func viewWillAppear(_ animated: Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewwillappear(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewWillAppear"
+    },
+    {
+      "name": "UIHostingController.viewDidAppear(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func viewDidAppear(_ animated: Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewdidappear(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewDidAppear"
+    },
+    {
+      "name": "UIHostingController.viewWillDisappear(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func viewWillDisappear(_ animated: Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewwilldisappear(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewWillDisappear"
+    },
+    {
+      "name": "UIHostingController.viewDidDisappear(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func viewDidDisappear(_ animated: Bool)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewdiddisappear(_:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewDidDisappear"
+    },
+    {
+      "name": "UIHostingController.viewWillLayoutSubviews()",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func viewWillLayoutSubviews()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/viewwilllayoutsubviews()",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_viewWillLayoutSubviews"
+    },
+    {
+      "name": "UIHostingController.willMove(toParent:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func willMove(toParent parent: UIViewController?)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/willmove(toparent:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_willMove"
+    },
+    {
+      "name": "UIHostingController.didMove(toParent:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency override dynamic func didMove(toParent parent: UIViewController?)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/uihostingcontroller/didmove(toparent:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/ViewCore/compile_UIHostingController_didMove"
+    },
+    {
+      "name": "AnyView.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/WitnessInventory/body_kind_AnyView",
+      "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives AnyView no directly accessible View witness of this name, so no probe reads it as a member."
+    },
+    {
+      "name": "TupleView.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/WitnessInventory/body_kind_TupleView",
+      "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives TupleView no directly accessible View witness of this name, so no probe reads it as a member."
+    },
+    {
+      "name": "GeometryReader.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/WitnessInventory/body_kind_GeometryReader",
+      "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives GeometryReader no directly accessible View witness of this name, so no probe reads it as a member."
+    },
+    {
+      "name": "Group.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "where": "Content : View",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/WitnessInventory/body_kind_Group_View",
+      "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives Group no directly accessible View witness of this name, so no probe reads it as a member."
+    },
+    {
+      "name": "ForEach.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "where": "Data : RandomAccessCollection, ID : Hashable, Content : View",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/WitnessInventory/body_kind_ForEach",
+      "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives ForEach no directly accessible View witness of this name, so no probe reads it as a member."
+    },
+    {
+      "name": "Optional.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "where": "Wrapped : View",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/WitnessInventory/body_kind_Optional",
+      "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives Optional no directly accessible View witness of this name, so no probe reads it as a member."
+    },
+    {
+      "name": "Color.body",
+      "kind": "property",
+      "declaration": "var body: Never { get }",
+      "requirementOf": "View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
+      "area": "SwiftUI/Color",
+      "compileProbe": "SwiftUI/WitnessInventory/body_kind_Color",
+      "note": "Witness of View.body, which Swift needs public on the target. The golden of the compile probe records that Body is Never. The pinned compiler gives Color no directly accessible View witness of this name, so no probe reads it as a member."
     }
   ]
 }
