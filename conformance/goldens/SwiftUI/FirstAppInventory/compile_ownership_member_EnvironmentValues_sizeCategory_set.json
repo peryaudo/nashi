@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_sizeCategory_set",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af284c25d45acc0a0e3fd22096e4e98dce6cfffab8b505300e4b807670d3da56"
+}

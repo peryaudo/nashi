@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_accessibilityEnabled",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7c57eca4548b8c378cdf0de127faea1fa5f6af4becbd0e9052f5381a36165d1"
+}

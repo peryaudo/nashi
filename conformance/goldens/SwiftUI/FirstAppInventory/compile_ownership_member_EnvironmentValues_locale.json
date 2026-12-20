@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_locale",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38cbc37ae1c852faeb7a0bba675ca03d7c7f4ca0c6424b46b9035e798dd42b38"
+}
