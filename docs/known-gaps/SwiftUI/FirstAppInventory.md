@@ -2,7 +2,8 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The target build succeeds. After applying the witness inventory, the public
-conformance judge reports 290/420 PASS (130 FAIL). All failing probes are
+conformance judge reports 291/421 PASS (130 FAIL), including the new
+`compile_View_modifier_unconstrained` witness. All failing probes are
 listed below and remain unskipped.
 The UIKit `UIImage` signature is now available and its compile probe passes.
 

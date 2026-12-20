@@ -213,6 +213,11 @@ an entry that names another. They are not changed. The new ones, by family:
   while `modifier(_:)` returns it for any view. The golden `compile_conformances_ModifiedContent`
   records that `ModifiedContent<Text, M>` compiles as a `View`, so the page's `DynamicViewContent`
   restriction is contradicted for that input. The inventory uses `Content : View`.
+  The [documented `View.modifier(_:)`](https://developer.apple.com/documentation/swiftui/view/modifier(_:))
+  signature has an unconstrained modifier parameter. The golden
+  `compile_View_modifier_unconstrained` records `compiles: true` for an unused generic
+  function accepting `V: View` and unconstrained `T` and returning `ModifiedContent<V, T>`
+  from `view.modifier(value)`. The target declares that unconstrained signature.
 - U7. Settled by `compile_constraints_Optional_View`: the constrained overload is selected for
   generic `Wrapped : View` and `Text`, but not unconstrained `Wrapped` or `Int`. The page omits the
   condition, which the inventory records as `Wrapped : View`.
@@ -318,13 +323,6 @@ The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired p
   would establish their content constraints.
 - `ViewBuilder.buildBlock(_:)` and `buildIf(_:)` with a non-View argument, such as
   `Int`, would establish whether their omitted constraints permit such content.
-- The [documented `View.modifier(_:)`](https://developer.apple.com/documentation/swiftui/view/modifier(_:))
-  signature leaves its generic modifier parameter unconstrained.
-  `compile_ownership_member_modifier` uses a `ViewModifier` conformer.
-  `compile_View_modifier_unconstrained` adds an unused generic function accepting
-  `V: View` and unconstrained `T`, returning `ModifiedContent<V, T>` from
-  `view.modifier(value)`. Oracle compilation will establish whether the compiler
-  accepts the documented unconstrained signature.
 - `PreviewTrait<Int>.fixedLayout(width:height:)` would establish whether the
   fixed-layout member is limited to `Preview.ViewTraits`.
 - The generic interpolation overloads with typed Int8, UInt, and other fixed-width
