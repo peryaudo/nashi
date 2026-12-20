@@ -190,27 +190,37 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - V3. After one state change: evaluations of the view that reads it, its parent, and a child whose stored values are unchanged.
 - V4. Whether setting a state to an equal value evaluates again, for an `Equatable` type and for one that is not,
   including a non-Equatable enum whose case changes with an unchanged payload.
+  For an Equatable value whose custom equality ignores a stored field, record the immediate value read after
+  the write and the subsequent body value and counts.
 - V5. Whether changing a state that `body` does not read evaluates it, also where only `$state` is passed to a child.
   Compare state read in a deferred `GeometryReader` closure and a projected binding read in a `ForEach` closure,
   counting the owner and each closure separately after changes.
+  Also compare a deferred environment read conditional on GeometryReader width (E1).
   Compare changes to state and environment values after the latest body evaluation stops reading them,
   then resumes reading them. Also compare a mounted State write from a background queue followed by run-loop turns.
 - V6. Whether several changes in one turn give one evaluation, also for two states.
+  For repeated writes from a body that reads its own state, compare the number of writes, evaluations and
+  delivered preferences when layout returns and after bounded run-loop turns. Cap writes at fifty.
 - V7. Whether the evaluation happens inside the assignment, at `layoutIfNeeded()`, or in a later turn (D14).
 - V8. A child with a stored value that changed and one with equal values, under a re-evaluated parent: which are evaluated. Also a child that
   holds a closure, and one that holds a reference.
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
   after an unrelated parent state change and after a change to the underlying state.
+  Compare an Equatable stored input with custom equality that ignores one field, and an Equatable child view
+  whose own equality ignores a changed input. Change the ignored field and the compared field independently.
 - V9. Whether `update()` of a custom `DynamicProperty` runs once for each evaluation, and its order with `body`.
   With nested `@State` and `@Environment`, record the values seen in `update()` and `body` after a nested state write
   and an inherited environment change, and whether the state persists.
   With a custom DynamicProperty nested in another custom DynamicProperty, record each inner and outer update's stored
   values and mutations, then the values seen by the body.
+  Compare a custom DynamicProperty stored in a let field and direct immutable fields of types State and Environment.
+  Read all values after a nested or direct state write and an inherited environment change.
 
 ### Structure and identity
 
 - S1. Where the children of a root with several views go (`TupleView`, `Group`, `ForEach` with no container): their global frames. A
   vertical stack, with or without spacing, and an overlay give different frames.
+  Compare the global frames of two and three direct children of a GeometryReader closure and three children in a Group in that closure.
 - S2. The global frame of a single flexible root, with the safe area of the device's window and in a controller given a size without a window.
 - S3. Whether `EmptyView`, a false `if` and an empty `ForEach` take any space or spacing among siblings.
 - S4. State after switching a branch away and back (D9), for `if`/`else`, for `switch` with three cases, and for an optional.
@@ -225,6 +235,7 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   Compare subsequent evaluations when only its content changes, only its stored input changes, or neither changes
   under an updated parent, and whether state inside the modifier persists across those steps. Compare removal and
   reinsertion of an optional containing the modifier (S4), including the modifier's delivered preference values.
+  Compare mounted member frames when a modifier wraps a Group of two colors in a custom view, alone and beside another child.
 - S11. The number, frames and background of the UIKit views under the hosting view for `EmptyView`, `Color.red` and two colors.
 
 ### State and bindings
@@ -243,7 +254,11 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 ### Environment
 
 - E1. Evaluations after an environment value changes, for a view that reads it, one that does not, and one that reads another key.
+  In a GeometryReader closure that reads an environment value only above a width threshold, change the value
+  below that threshold, resize above it, change the value again and record owner and closure counts and shown values (V5).
 - E2. Whether setting an equal value evaluates the readers, for a type that is `Equatable` and one that is not.
+  Construct an environment value with custom equality from two independent state fields, and compare changes
+  to the ignored field and compared field without relying on equality of the source state itself.
 - E3. `@Environment` read on a view that is not mounted: the default or something else.
   For an optional-valued custom key with a non-nil default, compare a sibling reading the default and one
   receiving explicit nil, then a new value and nil again.
@@ -251,6 +266,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - E4. Which of two nested modifiers for one key the view sees (D18 says the inner), and what `transformEnvironment` inside and outside of them gets.
 - E5. The defaults of a new `EnvironmentValues()` for `colorScheme`, `layoutDirection`, `locale`, `sizeCategory` and `accessibilityEnabled`, and the same
   values in a mounted view.
+  Compare bare and mounted locale values with Locale.current and test identifier emptiness. Compare default
+  mounted traits with a mount in a dark window whose hosting view has forced right-to-left semantics.
 - E6. How often `defaultValue` is read when it is a computed property.
 - E7. `description` of an empty value and after a custom key is set. Record the text whole; if it names private types, record only whether it is empty.
 
@@ -263,6 +280,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   Observe delivery when an optional subtree containing its own preference observer is removed and inserted again (S4).
   For nested observers, record each observer's sequence of values when the inner action writes state that changes
   the preference, with and without calling layoutIfNeeded() during the action. The logs are separate for each subscriber.
+  For an action that raises the state behind its preference on each delivery, record delivery and body counts
+  when layout returns and after bounded run-loop turns. Stop writing after fifty writes to bound the feedback.
 - P2. The order and number of `reduce` calls for three siblings, and whether a sibling without a value takes part.
 - P3. Two `preference` modifiers for one key on one view: which value reaches the parent.
 - P4. Whether `EmptyView().preference(...)` gives a value.
@@ -280,6 +299,8 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   size behavior. Record negative infinity in both dimensions and in the height alone for color, empty and geometry roots.
   In a mounted controller, measure finite and unbounded proposals after changing the number of children through state
   and after replacing rootView with a value that adds children. Record body counts before and after each measurement.
+  Measure a Group of two colors modified by a wrapping ViewModifier, both alone and beside a third child, for zero,
+  finite and unbounded proposals. A separate mounted probe wraps the colors in geometry readers to record member frames (S10).
 - H3. The background color and opacity of the hosting view.
 - H4. Evaluations when the window is hidden or the view removed, and a state is changed meanwhile.
 - H5. A state change while the hosting controller is a child of another controller.
@@ -304,8 +325,9 @@ The holdout samples public behaviors with other inputs: initial and subsequent s
 explicit and optional identity, sibling geometry, binding closure calls and collection writes, environment dependency,
 preference reduction, hosting size proposals, constant bindings and unmounted state.
 
-The standard environment probe sets the mounted locale explicitly to `en_US_POSIX`; it does not record the host's
-locale default. The environment description probe records emptiness because the description may include private names.
+The original standard environment probe sets the mounted locale explicitly to `en_US_POSIX`. The default locale
+and traits probe records only equality with Locale.current and identifier emptiness for the locale, avoiding a
+host-dependent identifier. The environment description probe records emptiness because the description may include private names.
 The probes record initial and late counts and use bounded run-loop turns for mounted changes. Their public goldens record the signatures and observed behavior.
 
 ## Ended the process
