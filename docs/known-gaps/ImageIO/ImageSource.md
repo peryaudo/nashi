@@ -15,6 +15,14 @@ compilation requires the missing CoreFoundation module, so no image or
 property sample is available to compare for these probes. The original
 records remain unchanged.
 
+The decode-on-target full-area rerun exited 2 after 200 build attempts
+in 1553 seconds. The judge reported 200 of 685 probes excluded so far,
+with the first failing build at `decode_gif.swift:4:13` (`no such module
+'CoreFoundation'`). This run produced no final pixel-comparison verdict.
+Six separate narrow runs then each reported 1/1 PASS: `decode_png`,
+`decode_png_provider`, `decode_jpeg`, `decode_jpeg_provider`, `source_png`
+and `source_jpeg`.
+
 For `decode_jpeg_cmyk`, the oracle records a 48 × 32 GenericCMYK image
 with 8-bit components and a 192-byte stride. The first drawn sRGB sample
 is (0.733333, 0.27451, 0.282353, 1). The target passes the separate
