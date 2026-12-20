@@ -61,7 +61,7 @@ the simulator takes, are not reproduced.
 
 ## Public probe results
 
-The final target judge reported 213/227 passing. The following compile probes wait for types outside this area:
+The final target judge reported 241/255 passing. The following compile probes wait for types outside this area:
 `compile_UIScrollView_bottomEdgeEffect`, `compile_UIScrollView_contentLayoutGuide`,
 `compile_UIScrollView_directionalPressGestureRecognizer`, `compile_UIScrollView_frameLayoutGuide`,
 `compile_UIScrollView_leftEdgeEffect`, `compile_UIScrollView_panGestureRecognizer`,

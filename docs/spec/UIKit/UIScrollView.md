@@ -99,7 +99,7 @@ Insets
 - D14. `automatic` always adjusts vertically for the content view of a controller shown by a navigation or tab bar
   controller, and adjusts horizontally where the scroll view scrolls horizontally and the safe area is not zero there
   [cases]. What it does outside such a controller is not said; see S16.
-- D15. The safe area insets of a view are zero while it is in no hierarchy or not visible [safe]. The simulator retains the previously established safe-area insets of a scroll view through detachment or hiding the view, parent or window, as observed in S18.
+- D15. The safe area insets of a view are zero while it is in no hierarchy or not visible [safe]. The simulator retains previously established safe-area insets through detachment and hiding for the plain views and scroll views observed in the answers below.
 - D16. `adjustedContentInsetDidChange()` is called on the scroll view when the adjusted insets change [didChange].
 
 Others that touch the goal
@@ -305,8 +305,11 @@ remain separate.
   `adjusted_hide_parent` record the same safe-area insets, adjusted insets
   and offset (20, 35) after each transition and after layout. These observed
   retention rules contradict D15's general statement about a view without
-  a visible hierarchy. The model retains the last established inset when
-  the window is unavailable and recomputes it when the view has a shown window.
+  a visible hierarchy for the scroll views tested. The subsequent plain-view
+  probes establish the same retention behavior. The model establishes the
+  cached inset on attachment, the view's own geometry changes and layout,
+  and captures the current geometry before removing a subtree from its old
+  window. Reading the getter does not change the cached value.
 - S23: `snapshot_indicator_second_layout` shows identical leading/trailing
   geometry after the second layout. For fitting content the model uses
   trailing alignment and a minimum thumb length of 7 points, which is
@@ -317,30 +320,43 @@ remain separate.
   `snapshot_indicator_late_subview` shows ordinary insertion order: a child
   added after the indicators stays above them.
 
-## Further safe-area and indicator probes awaiting oracle answers
+## Late safe-area and indicator oracle answers
 
-- S18: `adjusted_size_after_entry_leading` and `adjusted_size_after_entry_nonleading`
-  start with an empty scroll view in a shown window, at its leading offset and with
-  an explicitly assigned nonleading offset, respectively. They record adjusted insets
-  and offset before setting a tall content size, immediately afterward and after layout.
-  `adjusted_size_after_entry_reduce` reduces tall content to fitting content.
-  `adjusted_vertical_bounce_after_entry`, `adjusted_horizontal_bounce_after_entry` and
-  `adjusted_always_after_entry` change the adjustment conditions with fitting content.
-  `adjusted_frame_safe_area_transition` moves and resizes a scroll view from inside
-  the safe area to fill the window, then returns it inside. Each records offset and
-  adjusted insets before and immediately after the transition and after layout.
-- D15: The `safe_area_view_*` and `safe_area_scroll_*` frame probes measure plain
-  views and scroll views partially overlapping either vertical safe-area boundary,
-  short views within either excluded region, and views extending outside either
-  vertical window edge. The plain-view removal and hiding probes vary whether the
-  property was read beforehand. `safe_area_view_parent_moved` records the child's
-  safe-area insets as its parent moves partially and wholly inside the safe area
-  and returns. These distinguish the geometric overlap and retention rules for
-  the two receiver types.
-- S23: `snapshot_indicator_inset_moves_empty` and `snapshot_indicator_window_entry`
-  record the hierarchy after automatic offset movement from an inset change on
-  an empty view and from entering a shown window with tall content.
-  `snapshot_indicator_bounds_origin` and `snapshot_indicator_equal_offset` record
-  the structure after assigning a bounds origin or reassigning the existing offset.
-  These observations distinguish indicator creation caused by geometry changes
-  from creation caused by an explicit offset assignment.
+- S18: `adjusted_size_after_entry_leading` shows that a tall content size set
+  after entry changes the adjusted insets to (62, 0, 34, 0) and the offset
+  to (0, -62) immediately. `adjusted_size_after_entry_nonleading` gives
+  (0, -27) from (20, 35): the leading inset delta moves the vertical offset
+  and the size change clamps the fitting horizontal axis. Reducing the
+  content size again gives (0, 0), as in `adjusted_size_after_entry_reduce`.
+  `adjusted_vertical_bounce_after_entry` and `adjusted_always_after_entry`
+  also move to (0, -62); horizontal bounce alone leaves zero insets and
+  offset. `adjusted_frame_safe_area_transition` records (0, -62) on moving
+  from inside the safe area to filling the window and (0, 0) on returning.
+  The automatic safe-area contribution changes move the offset by the
+  leading inset delta, before clamping for a changed size.
+- D15: The `safe_area_view_*` and `safe_area_scroll_*` frame probes agree
+  for the two receiver types. The top and bottom excluded regions are
+  limited to the pinned screen's 62 and 34 points, even when the frame
+  extends outside the window. The short views inside the excluded regions
+  record 52 or 24 points, greater than their own height, so the inset is
+  limited by the screen's excluded region and not by the view's size.
+  `safe_area_view_removed_prior_read` and
+  `safe_area_view_removed_no_prior_read` retain (62, 0, 34, 0) after
+  removal and layout. Both hiding probes do the same. These observations
+  contradict D15 for both receiver types. `safe_area_view_parent_moved`
+  records a child's top inset of 62, then 22, then zero, then 62 after
+  successive layouts. The values immediately before those layouts retain
+  the previous established inset. A read does not establish or refresh it.
+- S23: `snapshot_indicator_inset_moves_empty` and
+  `snapshot_indicator_window_entry` show both indicators after automatic
+  offset changes. `snapshot_indicator_bounds_origin` and
+  `snapshot_indicator_equal_offset` show no indicators after assigning
+  the bounds origin directly or assigning an unchanged offset.
+- The shown-window snapshot records a leading track position 65 on both
+  axes relative to its bounds origin, and lengths 653 vertically and
+  182 1/3 horizontally. Applying symmetric track padding of the top safe
+  inset, and reserving additional corner clearance only when the padding
+  is insufficient, is consistent with these measurements and the
+  detached snapshots. The same proportional thumb-sizing calculation
+  then uses the shortened track. Other nonzero safe-area configurations
+  are not probed.

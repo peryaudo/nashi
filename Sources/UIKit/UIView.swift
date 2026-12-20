@@ -31,7 +31,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var cachedSubviews: [UIView]?
     private weak var attachedWindow: UIWindow?
     private var hasAttachedWindow = false
-    private var lastSafeAreaInsets: UIEdgeInsets = .zero
+    private var establishedSafeAreaInsets: UIEdgeInsets = .zero
     private static var animationsEnabled = true
     // The layer owner is weak and has cleared when the parent begins teardown.
     private var releasingSuperview: Unmanaged<UIView>?
@@ -69,7 +69,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             willRemoveSubview(child)
             child.willMove(toSuperview: nil)
             let hadWindow = child.hasAttachedWindow
-            if hadWindow { child.willChangeWindow(nil) }
+            if hadWindow {
+                child.willChangeWindow(nil)
+                child.refreshRetainedSafeAreaInsets()
+            }
             child.layer.removeFromSuperlayer()
             cachedSubviews = nil
             child.updateWindow(nil)
@@ -85,6 +88,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let previousSize = layer.bounds.size
             layer.frame = newValue
             if previousSize != layer.bounds.size { setNeedsLayout() }
+            retainSafeAreaInsets()
         }
     }
     open var bounds: CGRect {
@@ -92,24 +96,39 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set {
             let previous = layer.bounds
             layer.bounds = newValue
-            if previous != layer.bounds { setNeedsLayout() }
+            if previous != layer.bounds {
+                setNeedsLayout()
+                retainSafeAreaInsets()
+            }
         }
     }
     open var center: CGPoint {
         get { layer.position }
-        set { layer.position = newValue }
+        set {
+            layer.position = newValue
+            retainSafeAreaInsets()
+        }
     }
     open var transform: CGAffineTransform {
         get { layer.affineTransform() }
-        set { layer.setAffineTransform(newValue) }
+        set {
+            layer.setAffineTransform(newValue)
+            retainSafeAreaInsets()
+        }
     }
     open var transform3D: CATransform3D {
         get { layer.transform }
-        set { layer.transform = newValue }
+        set {
+            layer.transform = newValue
+            retainSafeAreaInsets()
+        }
     }
     open var anchorPoint: CGPoint {
         get { layer.anchorPoint }
-        set { layer.anchorPoint = newValue }
+        set {
+            layer.anchorPoint = newValue
+            retainSafeAreaInsets()
+        }
     }
     open var clipsToBounds: Bool {
         get { layer.masksToBounds }
@@ -173,6 +192,19 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         willMove(toWindow: newWindow)
         for child in subviews { child.willChangeWindow(newWindow) }
     }
+    internal func retainSafeAreaInsets() {
+        guard let host = (self as? UIWindow) ?? window, host.hasBeenShown else { return }
+        // The pinned screen's inset, limited by the host's excluded regions.
+        let screenFrame = host.screen.bounds
+        let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+        establishedSafeAreaInsets = UIEdgeInsets(
+            top: min(62, max(0, screenFrame.minY + 62 - rect.minY)),
+            left: 0, bottom: min(34, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
+    }
+    fileprivate func refreshRetainedSafeAreaInsets() {
+        retainSafeAreaInsets()
+        for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
+    }
     internal func windowAttachmentDidChange() {}
     private func didChangeWindow() {
         for child in subviews { child.didChangeWindow() }
@@ -191,6 +223,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             oldParent?.willRemoveSubview(view)
             view.willMove(toSuperview: self)
         }
+        if windowChanged { view.refreshRetainedSafeAreaInsets() }
         var layers = layer.sublayers ?? []
         layers.removeAll { $0 === view.layer }
         let index = position(layers)
@@ -200,6 +233,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         cachedSubviews = nil
         if moved {
             view.updateWindow(newWindow)
+            view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
         }
@@ -254,7 +288,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let hadWindow = window != nil
         parent.willRemoveSubview(self)
         willMove(toSuperview: nil)
-        if hadWindow { willChangeWindow(nil) }
+        if hadWindow {
+            willChangeWindow(nil)
+            refreshRetainedSafeAreaInsets()
+        }
         layer.removeFromSuperlayer()
         updateWindow(nil)
         parent.cachedSubviews = nil
@@ -280,6 +317,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func setNeedsLayout() { layoutPending = true }
     open func layoutIfNeeded() {
+        retainSafeAreaInsets()
         if layoutPending {
             layoutPending = false
             layoutSubviews()
@@ -352,15 +390,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.preservesSuperviewLayoutMargins") }
     }
     open func layoutMarginsDidChange() { nashiUnimplemented("UIView.layoutMarginsDidChange()") }
-    open var safeAreaInsets: UIEdgeInsets {
-        guard let host = (self as? UIWindow) ?? window, host.hasBeenShown else { return lastSafeAreaInsets }
-        // Pinned screen safe area, UIScrollView/adjusted_window_small.
-        let screenFrame = host.screen.bounds
-        let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
-        lastSafeAreaInsets = UIEdgeInsets(top: min(rect.height, max(0, screenFrame.minY + 62 - rect.minY)),
-                                          left: 0, bottom: min(rect.height, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
-        return lastSafeAreaInsets
-    }
+    open var safeAreaInsets: UIEdgeInsets { establishedSafeAreaInsets }
     open func safeAreaInsetsDidChange() { nashiUnimplemented("UIView.safeAreaInsetsDidChange()") }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
@@ -645,6 +675,7 @@ open class UIWindow: UIView {
                 }
             } else {
                 hasBeenShown = true
+                refreshRetainedSafeAreaInsets()
                 presentRoot()
             }
         }

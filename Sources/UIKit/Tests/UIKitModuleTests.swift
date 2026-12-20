@@ -820,6 +820,63 @@ final class UIKitAppLaunchTests: XCTestCase {
         }
     }
 
+    // Retained scroll-view insets must be determined by hierarchy and geometry,
+    // independent of whether a client has read the safe-area property.
+    func testSafeAreaRetentionDoesNotDependOnReading() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+
+            @main
+            struct SafeAreaTest {
+                @MainActor static func main() {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    window.isHidden = false
+                    let parent = UIView(frame: window.bounds)
+                    window.addSubview(parent)
+
+                    let readPlain = UIView(frame: parent.bounds)
+                    let unreadPlain = UIView(frame: parent.bounds)
+                    parent.addSubview(readPlain)
+                    parent.addSubview(unreadPlain)
+                    let plainInset = readPlain.safeAreaInsets
+                    precondition(plainInset != .zero)
+                    readPlain.removeFromSuperview()
+                    unreadPlain.removeFromSuperview()
+                    precondition(readPlain.safeAreaInsets == plainInset)
+                    precondition(unreadPlain.safeAreaInsets == plainInset)
+
+                    let readScroll = UIScrollView(frame: parent.bounds)
+                    let unreadScroll = UIScrollView(frame: parent.bounds)
+                    for scroll in [readScroll, unreadScroll] {
+                        scroll.contentSize = CGSize(width: 600, height: 900)
+                        parent.addSubview(scroll)
+                    }
+                    let original = readScroll.safeAreaInsets
+                    precondition(original != .zero)
+                    parent.frame.origin.y += 20
+                    window.layoutIfNeeded()
+                    let moved = readScroll.safeAreaInsets
+                    precondition(moved != original)
+                    parent.frame.origin.y = 0
+
+                    readScroll.removeFromSuperview()
+                    unreadScroll.removeFromSuperview()
+                    precondition(readScroll.safeAreaInsets == original)
+                    precondition(unreadScroll.safeAreaInsets == original)
+                    precondition(readScroll.adjustedContentInset == unreadScroll.adjustedContentInset)
+                }
+            }
+            """
+        let compiled = try build.compile(source, name: "safe-area-retention", with: build.flags, parseAsLibrary: true)
+        guard compiled.ended.silentSuccess else {
+            XCTFail(compiled.ended.everything)
+            return
+        }
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testReentrantRootReplacementStopsStalePresentation() throws {
         let build = try ModuleBuild.made()
         let source = """
