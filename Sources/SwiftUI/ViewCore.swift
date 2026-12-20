@@ -62,16 +62,20 @@ private func sameRepresentation<T>(_ lhs: T, _ rhs: T) -> Bool {
     }
 }
 
-private protocol ArrayInput {
+private protocol StorageComparedCollection {
     func sameStorage(as other: Any) -> Bool
 }
 
-extension Array: ArrayInput {
-    fileprivate func sameStorage(as other: Any) -> Bool {
+private extension StorageComparedCollection {
+    func sameStorage(as other: Any) -> Bool {
         guard let other = other as? Self else { return false }
         return sameRepresentation(self, other)
     }
 }
+
+extension Array: StorageComparedCollection {}
+extension Dictionary: StorageComparedCollection {}
+extension Set: StorageComparedCollection {}
 
 // Compare stored function representations before reflection can reabstract them.
 private func functionFields<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> [Int: Bool] {
@@ -126,7 +130,7 @@ internal func equalEnvironmentValue<Value>(_ lhs: Value, _ rhs: Value, structura
     if isFunction(Value.self) || (!(lhs is any Equatable) && hasFunctionPayload(lhs)) {
         if sameRepresentation(lhs, rhs) { return true }
     }
-    return equal(lhs, rhs, structural: structural, firstInputComparison: structural)
+    return equal(lhs, rhs, structural: structural)
 }
 
 private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputComparison: Bool = false) -> Bool {
@@ -145,9 +149,9 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputC
         func compare<T: Equatable>(_ lhs: T) -> Bool { (rhs as? T) == lhs }
         semanticEqual = compare(comparable)
         if !structural || !semanticEqual { return semanticEqual }
-        // An array's first input comparison also distinguishes its stored representation.
-        if firstInputComparison, let array = lhs as? any ArrayInput {
-            return array.sameStorage(as: rhs)
+        // Stored collection inputs distinguish their representation on the first comparison.
+        if firstInputComparison, let collection = lhs as? any StorageComparedCollection {
+            return collection.sameStorage(as: rhs)
         }
         // Collections use their declared equality after the first input comparison.
         if lhs is any BinaryInteger || lhs is any BinaryFloatingPoint || lhs is Bool
