@@ -8,15 +8,16 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 ## Linux baseline
 
 2026-12-19: `make conform FILTER=UIKit/UIImageView` exited 2 and reported
-`UIKit/UIImageView: public 0/120 PASS (120 FAIL)` and
-`conform: 0/120 PASS (120 FAIL); not everything passes`.
+`UIKit/UIImageView: public 0/126 PASS (126 FAIL)` and
+`conform: 0/126 PASS (126 FAIL); not everything passes`.
 The compiler diagnostic is `no such module 'UIKit'`. There were no TRAP or NO_GOLDEN results.
-The later area item owes all 120 public probes when UIKit and its image, view, layer and
+The later area item owes all 126 public probes when UIKit and its image, view, layer and
 rendering prerequisites are available. Each probe below has result FAIL.
 
 - `alignment_samples`
 - `alpha_compositing_false`
 - `alpha_compositing_true`
+- `animated_distinct_frame_values`
 - `animated_image_in_window`
 - `animated_image_values`
 - `animation_change_array`
@@ -26,8 +27,10 @@ rendering prerequisites are available. Each probe below has result FAIL.
 - `animation_change_repeat`
 - `animation_duration_values`
 - `animation_model_pixels`
+- `animation_size_selection`
 - `animation_sizes`
 - `animation_start_stop`
+- `aspect_fill_square_overflow`
 - `assigned_identity`
 - `cap_samples_center`
 - `cap_samples_scaleAspectFit`
@@ -65,10 +68,12 @@ rendering prerequisites are available. Each probe below has result FAIL.
 - `content_modes_layer`
 - `contents_identity_changes`
 - `contents_scale`
+- `contents_scale_reversed`
 - `defaults`
 - `draw_override`
 - `duration_infinity`
 - `duration_nan`
+- `duration_negative_infinity`
 - `fitting_proposals`
 - `hierarchy_tint_highlight`
 - `highlight_fallback`
@@ -129,6 +134,7 @@ rendering prerequisites are available. Each probe below has result FAIL.
 - `user_interaction_values`
 - `values_animationImages`
 - `values_highlightedAnimationImages`
+- `window_animation_array_states`
 - `window_highlight_layer`
 - `window_layer_replacement`
 - `window_modes_0_3`
@@ -159,6 +165,8 @@ types of the Symbols framework.
 
 ## Not observed
 
-- The course of an animation over time (which frame shows when). Only the properties and `isAnimating` are
-  recorded.
+- On-screen playback of an animated UIImage, including whether it begins automatically and
+  which frame shows when. The public probes record the image and view properties,
+  `isAnimating` and, for identical frames, model layer contents. These observations leave
+  on-screen playback undecided.
 - State restoration, accessibility traits and Interface Builder attributes, which the class page describes.

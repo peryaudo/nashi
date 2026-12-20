@@ -311,6 +311,13 @@ Sizes
   fitting size.
 - Q8. `animation_sizes`: [A,H] with no still image and [A] with H both give intrinsic and fitting
   sizes 32×16 before and during animation. Frame stays zero and 24×40 respectively.
+  `animation_size_selection`: sizes use the first image of a nonempty animationImages array,
+  then the first image of a nonempty highlightedAnimationImages array, then the still image
+  selection of Q7. This priority is unchanged by isHighlighted or starting and stopping.
+  Reversing [A,H] to [H,A] changes the size from 32×16 to 24×40 in either array.
+  Case 5, ordinary [] and highlighted [B] with B at scale 1, gives 64×32 even when
+  unhighlighted. With both arrays empty and no still image, intrinsic is (-1,-1) and
+  fitting is (0,0). The initial frame is unchanged throughout these cases.
   `mode_sizes`: all thirteen modes and the symbol configuration applied to A give 32×16.
 - Q9. `resize_to_fit` shows image assignment leaves the frame unchanged.
   `constraints_resize`: leading and top pinned in a detached container, A replaced by H,
@@ -324,6 +331,9 @@ Layer and placement
   contents and opaque true, retaining N's center.
 - Q11. `contents_scale`: setting view scale 1 before A or B yields layer scale 1 or 2 respectively.
   Setting view scale 2 afterwards yields 2 for both; clearing and reassigning restores image scale.
+  `contents_scale_reversed`: setting view scale 2 on the empty view gives layer scale 2;
+  assigning A changes it to 1 and assigning B gives 2. Setting view scale 1 afterwards
+  gives layer scale 1 for both. Clearing and reassigning restores A's 1 and B's 2.
   All readings are unchanged after display and turn. `shown_window_layer` gives scale 2 for B
   in a window.
 - Q12. `content_modes_layer` and the three `window_modes_*` goldens cover the full table above.
@@ -336,7 +346,11 @@ Layer and placement
   redraw on a fresh view with resize gravity and B's point rather than pixel dimensions.
 - Q14. `overflow_clipping`: for center, topLeft and bottomRight in the smaller view, the four
   tested image cells are visible without clipping; with clipping, only interior sampled cells
-  survive. Aspect fill gives identical samples in both clipping states for the tested aspect ratio.
+  survive. Aspect fill gives identical samples in both clipping states for equal image and
+  view aspect ratios. `aspect_fill_square_overflow`: A in a 16×16 view draws overflow
+  on both sides with clipping disabled. Enabling clipping clears the red and orange exterior
+  samples while preserving the green and gray interior samples. Both farther exterior points
+  remain clear in either state.
 - Q15. `manual_gravity`: setting gravity topRight after center changes contentMode to raw 12
   (bottomRight); replacing A with H preserves topRight.
 - Q16. `contents_identity_changes`: contents remain present and identical across the mode
@@ -395,12 +409,19 @@ Animation properties
 - Q32. `values_animationImages`, `values_highlightedAnimationImages`: [A,H,A] retains all
   three identities, [] reads as count zero, nil reads as nil.
 - Q33. `animation_duration_values`, `repeat_values`: 2.5,0,-1 duration and 3,0,-1 repeat
-  read back unchanged; setting images does not change the duration. `duration_nan` and
-  `duration_infinity` record NaN and positive infinity successfully.
+  read back unchanged; setting images does not change the duration. `duration_nan`,
+  `duration_infinity` and `duration_negative_infinity` record NaN, positive infinity
+  and negative infinity respectively, all successfully.
 - Q34. `animation_start_stop`: two, one and empty arrays all read false,true,true,false
   across stop,start,start,stop. Nil array with still image stays false.
   `highlighted_animation`: highlighted-only array starts only when highlighted.
   `shown_window_animation`: starting also reports true in a shown window and after a turn.
+  `window_animation_array_states`: all ten cases initially and after an initial stop read
+  false. Cases 3 (both nil) and 4 (highlighted-only array, unhighlighted) stay false
+  throughout. Cases 0–2 (ordinary two, one and empty arrays), 5–7 (highlighted two,
+  one and empty arrays while highlighted), and 8–9 (both arrays present, highlighted)
+  read true after start, after a turn and after a repeated start, then false after stop
+  and the final turn. An empty highlighted array starts while highlighted.
 - Q35. `animation_change_array`, `animation_change_duration`, `animation_change_repeat`,
   `animation_change_highlight`: each tested change stops animation.
   `animation_change_image`: replacing image leaves it running. `shown_window_animation`:
@@ -412,7 +433,15 @@ Animation properties
   assignment, image identity is preserved, array nil, duration 0, isAnimating false.
   Intrinsic and fitting sizes 32×16, frame 32×16 on initialization and zero on assignment
   to a zero-frame view. In the shown window the contents are 32×16 and match the frame CGImage
-  immediately and after a turn. These observations contradict D2 and D21 for these inputs.
+  immediately and after a turn. `animated_distinct_frame_values`: animated UIImage
+  created from A and T retains both frames and their CGImages by identity, in order.
+  The UIImage duration is 1 for input 1 and 0.066667 for input 0. On both initialization
+  and assignment, detached, shown and after a turn, the view retains the animated UIImage
+  by identity, reads isAnimating false, both animation arrays nil, duration and repeat
+  count zero. Intrinsic and fitting sizes stay 32×16, with frame size 32×16 for initialization
+  and 96×80 for assignment to that frame. The view's property readings differ from the
+  array assignment described in D21. Whether the animated UIImage plays on screen as D2
+  describes is outside these observations of properties and model contents.
 
 Structure
 - Q38. `snapshot_ordinary`, `snapshot_empty`, `snapshot_highlight`, `snapshot_tinted`,
@@ -423,22 +452,6 @@ Structure
 - Q39. `shown_window_layer`: shown window at the turn retains zero subviews and sublayers,
   and the same structural snapshot as ordinary.
 - Q40. `draw_override`: zero calls before and after explicit invalidation/display.
-
-## Additional observations awaiting the oracle
-
-- Q8. `animation_size_selection` reverses frame order and varies ordinary and highlighted arrays,
-  including empty and nil arrays, with and without a still image. It reads intrinsic and fitting
-  sizes before, during and after animation.
-- Q11. `contents_scale_reversed` sets the view scale to 2 before assigning A and B, and to 1
-  afterwards. It records the layer row immediately, after display and after a run-loop turn.
-- Q14. `aspect_fill_square_overflow` places A in a 16×16 view and samples both sides outside
-  the bounds with clipping on and off, along with interior and exterior background points.
-- Q33. `duration_negative_infinity` isolates assignment and readback of negative infinity.
-- Q34. `window_animation_array_states` observes the shown-window array configurations with
-  stop before start, repeated start, stop and run-loop turns.
-- Q37. `animated_distinct_frame_values` uses A and T, recording the animated UIImage's images
-  by identity and duration and the view's animation properties detached and shown. The course
-  of playback over time remains outside the value-only scope.
 
 ## Probe coverage
 
@@ -458,12 +471,13 @@ for image replacement, mode changes and highlights, both detached and shown. The
 restore window visibility. The hierarchy capture additionally observes tint and highlight without
 relying solely on the layer renderer.
 
-The public compile and behavior goldens are committed for the simulator, including the revised
-Q11 and Q37 observations. The Linux baseline remains outstanding as an implementation obligation.
+The public compile and behavior goldens are committed for the simulator, including the
+additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The Linux baseline remains
+outstanding as an implementation obligation.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
-and display, and after a run-loop turn for each scale and image assignment. Q37 additionally
-has a shown-window probe for both initialization and assignment of an animated image, including
-the image identity, animation array identities, duration, running state and layer row immediately
-and after display and a run-loop turn. Both duration inputs use identical frames to avoid sampling
-an animation phase selected by elapsed time.
+and display, and after a run-loop turn for each scale and image assignment in both scale orders.
+Q37 includes a shown-window probe reading the image identity, animation arrays, duration,
+running state and layer row for identical frames. The distinct-frame probe additionally verifies
+the animated UIImage's frame identities and duration and reads the view's values detached,
+shown and after a turn. Neither probe measures on-screen playback over time.
