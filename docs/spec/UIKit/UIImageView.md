@@ -524,11 +524,17 @@ U33 and the center and placement observations in Q17.
   for the reduction filter. Its weights and treatment of image edges remain unsettled.
   The target reports an unimplemented rendering operation for interpolated reduction.
 
+### Additional reduction probes awaiting the oracle
+
+- Q13, `reduction_impulse_integral` and `reduction_impulse_fractional`: a 32×32 opaque
+  black bitmap with one white column is reduced to 8×8 and 11×11, respectively. Each
+  probe sweeps the white column through every source offset from 0 through 31, for both
+  `shouldInterpolate` values. It records every pixel in the middle destination row,
+  including the first and last pixel centers. Together these rows measure the response
+  to each individual source column across the destination, separating the weights and
+  edge handling that the periodic input of `reduction_filtering` cannot distinguish.
+
 ### Not probed
 
-- The kernel used for interpolated reduction: a single opaque white column amid black
-  columns, moved across the source at each integer offset, with complete destination
-  row samples for 4:1 and a fractional reduction and with the column at the edges.
-  The periodic source of `reduction_filtering` cannot isolate individual kernel weights.
 - A resizable image in a view smaller than its caps, or caps on an oriented image.
   The sampled rectangles of Q17 use an upright image and nonoverlapping caps.
