@@ -36,6 +36,10 @@ private func storedChild(_ value: Any, at index: Int) -> (label: String?, value:
 
 private func equal(_ lhs: Any, _ rhs: Any) -> Bool {
     guard type(of: lhs) == type(of: rhs) else { return false }
+    if let lhs = lhs as? Color, let rhs = rhs as? Color {
+        if let left = lhs.color, let right = rhs.color { return left.isEqual(right) }
+        return lhs.color == nil && rhs.color == nil
+    }
     if let lhs = lhs as? any MountProperty { return lhs.sameInput(as: rhs) }
     if let lhs = lhs as? any Equatable {
         func compare<T: Equatable>(_ lhs: T) -> Bool { (rhs as? T) == lhs }
@@ -92,6 +96,32 @@ internal final class BindingReadScope: @unchecked Sendable {
 
     func remove(_ key: ObjectIdentifier) {
         lock.withLock { _ = values.removeValue(forKey: key) }
+    }
+}
+
+internal struct BindingIndex: Equatable {
+    private let value: Any
+    private let compare: (Any) -> Bool
+    init<I: Equatable>(_ value: I) {
+        self.value = value
+        self.compare = { ($0 as? I) == value }
+    }
+    static func == (lhs: Self, rhs: Self) -> Bool { lhs.compare(rhs.value) }
+}
+
+internal enum BindingProjection: Equatable {
+    case member(AnyKeyPath)
+    case index(BindingIndex)
+    case optional, unwrapped, hashable
+}
+
+@usableFromInline internal struct BindingLocation: Equatable {
+    let root: ObjectIdentifier?
+    var path: [BindingProjection] = []
+    func projected(_ component: BindingProjection) -> Self {
+        var copy = self
+        copy.path.append(component)
+        return copy
     }
 }
 
@@ -196,9 +226,16 @@ internal protocol MountProperty {
 }
 
 extension Binding: MountProperty {
-    internal func sameInput(as other: Any) -> Bool { false }
+    internal func sameInput(as other: Any) -> Bool {
+        guard let other = other as? Binding<Value>, let location, location == other.location else { return false }
+        return equal(initial, other.initial)
+    }
 
     @MainActor internal mutating func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
+        if inputChanged, let location, location.root == nil,
+           node.refreshedConstants.insert(slot).inserted {
+            node.dirty = true
+        }
         let getter = read, setter = write
         let identity = BindingReadIdentity()
         self = Binding(read: {
@@ -211,7 +248,7 @@ extension Binding: MountProperty {
             EvaluationContext.bindingReads?.remove(key)
             setter($0)
             EvaluationContext.bindingReads?.remove(key)
-        }, initial: initial)
+        }, initial: initial, location: location)
     }
 }
 
@@ -245,6 +282,8 @@ extension Environment: MountProperty {
 @MainActor internal final class ViewNode {
     var states: [[Int]: Any] = [:]
     var environments: [[Int]: Any] = [:]
+    var refreshedConstants: Set<[Int]> = []
+    var constantRangeData: Any?
     var dirty = true
     weak var engine: ViewEngine?
     var previous: (any View)?
@@ -254,7 +293,6 @@ extension Environment: MountProperty {
     var children: [AnyHashable: ViewNode] = [:]
     var visited: Set<AnyHashable> = []
     var preference: Any?
-    var hasDeliveredPreference = false
     fileprivate var childViews: [Child]?
     var geometry: CGRect?
     var modifierContent: (any View)?
@@ -295,11 +333,13 @@ fileprivate struct Child {
 
 @MainActor private protocol ContainerView {
     func children() -> [Child]
+    func children(in node: ViewNode) -> [Child]
     var discoversChildrenBeforeLayout: Bool { get }
 }
 
 private extension ContainerView {
     var discoversChildrenBeforeLayout: Bool { false }
+    func children(in node: ViewNode) -> [Child] { children() }
 }
 
 extension AnyView: ContainerView {
@@ -326,6 +366,12 @@ extension ForEach: ContainerView where Content: View {
     @MainActor fileprivate func children() -> [Child] {
         data.map { element in Child(key: identify(element), view: content(element)) }
     }
+    @MainActor fileprivate func children(in node: ViewNode) -> [Child] {
+        guard constantRange else { return children() }
+        if node.constantRangeData == nil { node.constantRangeData = data }
+        let original = node.constantRangeData as! Data
+        return original.map { element in Child(key: identify(element), view: content(element)) }
+    }
     @MainActor fileprivate var discoversChildrenBeforeLayout: Bool { true }
 }
 
@@ -338,6 +384,7 @@ internal nonisolated struct IdentityView<Content: View, ID: Hashable>: View, Con
 
 private struct PreferenceValue {
     var value: Any
+    var individualValues: [Any]? = nil
     let reduce: (Any, Any) -> Any
 }
 private typealias Preferences = [ObjectIdentifier: PreferenceValue]
@@ -356,8 +403,13 @@ private func merge(_ target: inout Preferences, _ source: Preferences) {
     for (key, value) in source {
         if var old = target[key] {
             old.value = old.reduce(old.value, value.value)
+            old.individualValues = nil
             target[key] = old
-        } else { target[key] = value }
+        } else {
+            var aggregated = value
+            aggregated.individualValues = nil
+            target[key] = aggregated
+        }
     }
 }
 
@@ -415,9 +467,13 @@ internal nonisolated struct PreferenceView<Content: View, Key: PreferenceKey>: V
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var result = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         let finish = result.finish
+        let count = max(1, result.count)
         result.finish = { preferences in
             var preferences = finish(preferences)
-            preferences[ObjectIdentifier(Key.self)] = PreferenceValue(value: value) { lhs, rhs in
+            var combined = value
+            for _ in 1..<count { Key.reduce(value: &combined, nextValue: { value }) }
+            let members = count > 1 ? Array(repeating: value as Any, count: count) : nil
+            preferences[ObjectIdentifier(Key.self)] = PreferenceValue(value: combined, individualValues: members) { lhs, rhs in
                 var lhs = lhs as! Key.Value
                 Key.reduce(value: &lhs, nextValue: { rhs as! Key.Value })
                 return lhs
@@ -436,16 +492,18 @@ internal nonisolated struct PreferenceObserver<Content: View, Key: PreferenceKey
         let finish = result.finish
         result.finish = { preferences in
             let preferences = finish(preferences)
-            let value: Key.Value
+            let values: [Key.Value]
             if let preference = preferences[ObjectIdentifier(Key.self)] {
-                value = preference.value as! Key.Value
+                values = preference.individualValues?.map { $0 as! Key.Value } ?? [preference.value as! Key.Value]
             } else {
-                value = Key.defaultValue
+                values = [Key.defaultValue]
             }
-            if !node.hasDeliveredPreference || (node.preference! as! Key.Value) != value {
-                node.preference = value as Any
-                node.hasDeliveredPreference = true
-                action(value)
+            let previous = node.preference as? [Key.Value] ?? []
+            node.preference = values
+            for (index, value) in values.enumerated() {
+                if index >= previous.count || previous[index] != value {
+                    engine.enqueuePreference { action(value) }
+                }
             }
             return preferences
         }
@@ -480,7 +538,15 @@ extension GeometryReader: LayoutView {
     var rootRevision = 0
     func nextRevision() -> Int { revision += 1; return revision }
     private var layoutScheduled = false
+    private var rendering = false
+    private var renderRequested = false
+    private var requestedFrame: CGRect?
+    private var preferenceActions: [() -> Void] = []
+
+    func enqueuePreference(_ action: @escaping () -> Void) { preferenceActions.append(action) }
+
     func invalidate() {
+        if rendering { renderRequested = true }
         host?.setNeedsLayout()
         guard !layoutScheduled else { return }
         layoutScheduled = true
@@ -493,14 +559,21 @@ extension GeometryReader: LayoutView {
         }
     }
     func sizeThatFits(_ view: any View, proposal: CGSize) -> CGSize {
-        defer { finish(root) }
+        defer { finish(root, measuring: true) }
         let layout = build(view, node: root, environment: EnvironmentValues(), revision: rootRevision)
+        let insets = host?.safeAreaInsets ?? .zero
+        let horizontal = insets.left + insets.right
+        let vertical = insets.top + insets.bottom
+        func contentProposal(_ dimension: CGFloat, inset: CGFloat) -> CGFloat {
+            if !dimension.isFinite || dimension == .greatestFiniteMagnitude { return dimension }
+            return max(0, dimension - inset)
+        }
         let spacing = CGFloat(max(0, layout.count - 1)) * 8
         func fitted(_ dimension: CGFloat, ideal: CGFloat, minimum: CGFloat = 0) -> CGFloat {
             if dimension.isNaN || dimension == .infinity || dimension == .greatestFiniteMagnitude { return ideal }
             return max(minimum, dimension)
         }
-        let height = fitted(proposal.height, ideal: CGFloat(max(1, layout.count)) * 10 + spacing, minimum: spacing)
+        let height = fitted(contentProposal(proposal.height, inset: vertical), ideal: CGFloat(max(1, layout.count)) * 10 + spacing, minimum: spacing)
         // Distribute the remaining space among the remaining children in order.
         var remaining = height - spacing
         var total: CGFloat = 0
@@ -514,37 +587,45 @@ extension GeometryReader: LayoutView {
         func aligned(_ dimension: CGFloat) -> CGFloat {
             dimension <= .greatestFiniteMagnitude * pixel ? (dimension / pixel).rounded(.up) * pixel : dimension
         }
-        return CGSize(width: aligned(fitted(proposal.width, ideal: 10)), height: aligned(total))
+        return CGSize(width: aligned(fitted(contentProposal(proposal.width, inset: horizontal), ideal: 10) + horizontal), height: aligned(total + vertical))
     }
 
     func render(_ view: any View, in rect: CGRect) {
-        for layer in colorLayers { layer.removeFromSuperlayer() }
-        colorLayers.removeAll()
-        _ = build(view, node: root, environment: EnvironmentValues(), revision: rootRevision).render(in: rect)
-        finish(root)
+        if rendering {
+            renderRequested = true
+            requestedFrame = rect
+            return
+        }
+        rendering = true
+        defer { rendering = false }
+        var currentView = view
+        var currentFrame = rect
+        repeat {
+            renderRequested = false
+            requestedFrame = nil
+            for layer in colorLayers { layer.removeFromSuperlayer() }
+            colorLayers.removeAll()
+            _ = build(currentView, node: root, environment: EnvironmentValues(), revision: rootRevision).render(in: currentFrame)
+            finish(root)
+            let actions = preferenceActions
+            preferenceActions.removeAll()
+            for action in actions { action() }
+            if renderRequested {
+                currentView = host?.root ?? currentView
+                currentFrame = requestedFrame ?? currentFrame
+            }
+        } while renderRequested
     }
-    private func finish(_ node: ViewNode) {
+
+    private func finish(_ node: ViewNode, measuring: Bool = false) {
+        // A measurement never runs the geometry content closure and cannot retire its mounted children.
+        if measuring && node.geometry != nil { return }
         node.finishVisits()
-        for child in node.children.values { finish(child) }
+        for child in node.children.values { finish(child, measuring: measuring) }
     }
+
     fileprivate func build(_ view: any View, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         node.resetVisits()
-        if view is EmptyView { return ViewLayout() }
-        if let color = view as? Color {
-            return ViewLayout(count: 1, draw: { rect in
-                if let host = self.host {
-                    let layer = CALayer()
-                    layer.frame = host.convert(rect, from: host.window)
-                    layer.backgroundColor = color.color.cgColor
-                    host.layer.addSublayer(layer)
-                    self.colorLayers.append(layer)
-                }
-                return [:]
-            })
-        }
-        if let special = view as? any LayoutView {
-            return special.layout(engine: self, node: node, environment: environment, revision: revision)
-        }
         if let container = view as? any ContainerView {
             if node.dirty || node.childViews == nil || node.inputRevision != revision {
                 node.dirty = false
@@ -555,9 +636,9 @@ extension GeometryReader: LayoutView {
                     EvaluationContext.evaluate(on: node) {
                         if initial && container.discoversChildrenBeforeLayout {
                             // A dynamically identified collection first discovers its child identities.
-                            for child in container.children() { _ = node.child(child.key) }
+                            for child in container.children(in: node) { _ = node.child(child.key) }
                         }
-                        return container.children()
+                        return container.children(in: node)
                     }
                 }
             }
@@ -577,6 +658,27 @@ extension GeometryReader: LayoutView {
                 }
                 return preferences
             })
+        }
+        if view is EmptyView { return ViewLayout() }
+        if let color = view as? Color {
+            return ViewLayout(count: 1, draw: { rect in
+                if let host = self.host {
+                    let layer: CALayer
+                    if let resolved = color.color {
+                        layer = CALayer()
+                        layer.backgroundColor = resolved.cgColor
+                    } else {
+                        layer = UnresolvedRedLayer()
+                    }
+                    layer.frame = host.convert(rect, from: host.window)
+                    host.layer.addSublayer(layer)
+                    self.colorLayers.append(layer)
+                }
+                return [:]
+            })
+        }
+        if let special = view as? any LayoutView {
+            return special.layout(engine: self, node: node, environment: environment, revision: revision)
         }
         return buildBody(view, node: node, environment: environment, revision: revision)
     }
@@ -660,10 +762,18 @@ extension GeometryReader: LayoutView {
     }
 }
 
+private final class UnresolvedRedLayer: CALayer {
+    override var backgroundColor: CGColor? {
+        get { nashiUnimplemented("Color.red resolution") }
+        set { nashiUnimplemented("Color.red resolution") }
+    }
+}
+
 @MainActor internal final class HostingView: UIView {
-    let engine = ViewEngine()
+    let engine: ViewEngine
     var root: any View { didSet { engine.rootRevision = engine.nextRevision(); engine.invalidate() } }
-    init(root: any View) {
+    init(root: any View, engine: ViewEngine) {
+        self.engine = engine
         self.root = root
         super.init(frame: UIScreen.main.bounds)
         backgroundColor = .white

@@ -70,11 +70,13 @@ public protocol Animatable {}
     @usableFromInline internal let read: () -> Value
     @usableFromInline internal let write: (Value) -> Void
     @usableFromInline internal let initial: Value
+    @usableFromInline internal let location: BindingLocation?
 
-    internal init(read: @escaping () -> Value, write: @escaping (Value) -> Void, initial: Value) {
+    internal init(read: @escaping () -> Value, write: @escaping (Value) -> Void, initial: Value, location: BindingLocation? = nil) {
         self.read = read
         self.write = write
         self.initial = initial
+        self.location = location
     }
 
     // ViewCore B3: construction reads the value once, independently of later accesses.
@@ -91,23 +93,23 @@ public protocol Animatable {}
             var value = read()
             value[keyPath: keyPath] = $0
             write(value)
-        }, initial: initial[keyPath: keyPath])
+        }, initial: initial[keyPath: keyPath], location: location?.projected(.member(keyPath)))
     }
     public init(projectedValue: Binding<Value>) { self = projectedValue }
     // ViewCore B6: a nil projected write sends the previous value to the base setter.
     public init<V>(_ base: Binding<V>) where Value == V? {
-        self.init(read: { base.read() }, write: { base.write($0 ?? base.read()) }, initial: base.initial)
+        self.init(read: { base.read() }, write: { base.write($0 ?? base.read()) }, initial: base.initial, location: base.location?.projected(.optional))
     }
     public init?(_ base: Binding<Value?>) {
         guard let initial = base.read() else { return nil }
-        self.init(read: { base.read()! }, write: { base.write($0) }, initial: initial)
+        self.init(read: { base.read()! }, write: { base.write($0) }, initial: initial, location: base.location?.projected(.unwrapped))
     }
     // ViewCore B6: a value of the wrong underlying type fails the cast.
     public init<V>(_ base: Binding<V>) where Value == AnyHashable, V : Hashable {
-        self.init(read: { AnyHashable(base.read()) }, write: { base.write($0.base as! V) }, initial: AnyHashable(base.initial))
+        self.init(read: { AnyHashable(base.read()) }, write: { base.write($0.base as! V) }, initial: AnyHashable(base.initial), location: base.location?.projected(.hashable))
     }
     public static func constant(_ value: Value) -> Binding<Value> {
-        Binding(read: { value }, write: { _ in }, initial: value)
+        Binding(read: { value }, write: { _ in }, initial: value, location: BindingLocation(root: nil))
     }
 }
 
@@ -121,12 +123,19 @@ public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
 }
 
 @frozen public nonisolated struct Color: CustomStringConvertible, Equatable, Hashable, ShapeStyle, Sendable {
-    @usableFromInline internal let color: UIColor
+    @usableFromInline internal let color: UIColor?
     public init(_ color: UIColor) { self.color = color }
+    private init(semanticRed: Void) { color = nil }
     public static var clear: Color { Color(.clear) }
-    public static var red: Color { Color(.red) }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { lhs.color.isEqual(rhs.color) }
-    public nonisolated func hash(into hasher: inout Hasher) { hasher.combine(color.hash) }
+    public static var red: Color { Color(semanticRed: ()) }
+    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        guard let left = lhs.color, let right = rhs.color else { nashiUnimplemented("Color.== (semantic red)") }
+        return left.isEqual(right)
+    }
+    public nonisolated func hash(into hasher: inout Hasher) {
+        guard let color else { nashiUnimplemented("Color.hash(into:) (semantic red)") }
+        hasher.combine(color.hash)
+    }
     public nonisolated var description: String { nashiUnimplemented("Color.description") }
 }
 
@@ -298,6 +307,7 @@ public struct EnvironmentValues: CustomStringConvertible {
 
 public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable {
     internal let identify: (Data.Element) -> ID
+    internal let constantRange: Bool
     public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) where Data.Element : Identifiable, ID == Data.Element.ID, Content : View {
         self.init(data, id: \.id, content: content)
     }
@@ -305,9 +315,13 @@ public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID
         self.data = data
         self.content = content
         self.identify = { $0[keyPath: id] }
+        self.constantRange = false
     }
     public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int, Content : View {
-        self.init(data, id: \.self, content: content)
+        self.data = data
+        self.content = content
+        self.identify = { $0 }
+        self.constantRange = true
     }
     public var data: Data
     public var content: (Data.Element) -> Content
@@ -533,7 +547,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     public init(wrappedValue value: Value) { storage = StateStorage(value) }
     public var wrappedValue: Value { get { storage.read() } nonmutating set { storage.write(newValue) } }
     public var projectedValue: Binding<Value> {
-        Binding(read: storage.read, write: storage.write, initial: storage.value)
+        Binding(read: storage.read, write: storage.write, initial: storage.value, location: BindingLocation(root: ObjectIdentifier(storage)))
     }
 }
 
@@ -592,22 +606,22 @@ public struct ToolbarItemPlacement {
 }
 
 @MainActor @preconcurrency open class UIHostingController<Content>: UIViewController where Content : View {
-    private let measurementEngine = ViewEngine()
+    private let engine = ViewEngine()
     @MainActor @preconcurrency public init(rootView: Content) {
         self.rootView = rootView
         super.init(nibName: nil, bundle: nil)
     }
     @MainActor @preconcurrency public required dynamic init?(coder aDecoder: NSCoder) { nashiUnimplemented("UIHostingController.init(coder:)") }
     @MainActor @preconcurrency public var rootView: Content { didSet {
-        measurementEngine.rootRevision = measurementEngine.nextRevision()
         if let host = viewIfLoaded as? HostingView { host.root = rootView; host.setNeedsLayout() }
+        else { engine.rootRevision = engine.nextRevision() }
     } }
     @MainActor @preconcurrency public init?(coder aDecoder: NSCoder, rootView: Content) { nashiUnimplemented("UIHostingController.init(coder:rootView:)") }
     // ViewCore H1 and H2: size proposals do not load the hosting view.
     @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize {
-        measurementEngine.sizeThatFits(rootView, proposal: size)
+        engine.sizeThatFits(rootView, proposal: size)
     }
-    @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView) }
+    @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView, engine: engine) }
     @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); view.setNeedsLayout() }
     @MainActor @preconcurrency open override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated) }
     @MainActor @preconcurrency open override func viewWillDisappear(_ animated: Bool) { super.viewWillDisappear(animated) }
@@ -809,7 +823,7 @@ extension Binding: Sequence, Collection where Value: MutableCollection {
     public var startIndex: Value.Index { wrappedValue.startIndex }
     public var endIndex: Value.Index { wrappedValue.endIndex }
     public var indices: Value.Indices { wrappedValue.indices }
-    public subscript(position: Value.Index) -> Binding<Value.Element> { Binding<Value.Element>(read: { read()[position] }, write: { var value = read(); value[position] = $0; write(value) }, initial: read()[position]) }
+    public subscript(position: Value.Index) -> Binding<Value.Element> { Binding<Value.Element>(read: { read()[position] }, write: { var value = read(); value[position] = $0; write(value) }, initial: read()[position], location: location?.projected(.index(BindingIndex(position)))) }
     public func formIndex(after i: inout Value.Index) { wrappedValue.formIndex(after: &i) }
     public func makeIterator() -> Iterator { IndexingIterator(_elements: self) }
     public func index(after i: Value.Index) -> Value.Index { wrappedValue.index(after: i) }

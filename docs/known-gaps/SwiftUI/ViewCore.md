@@ -15,7 +15,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 
 - `UIHostingController.init(coder:rootView:)` is declared and awaits UIKit's coder initialization, which currently traps.
 - Color value semantics and resolution await SwiftUI/Color, including `Color.description`, equality of `Color.red`
-  with `Color(UIColor.red)` and `Color(UIColor.systemRed)`, and resolved components in light and dark appearance.
+  with `Color(UIColor.red)` and `Color(UIColor.systemRed)`, and resolved components in light and dark appearance. Semantic red remains a flexible leaf for structural layout; equality/hash involving semantic red and actual resolution of its color layer trap until that area supplies the behavior.
 
 ## Members of this area's types without an entry
 
@@ -49,4 +49,4 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target judge reported 171/171 PASS for SwiftUI/ViewCore after the follow-up oracle observations. No public probes of this area remain failing.
+The target judge reported 182/182 PASS for SwiftUI/ViewCore after the review fixes. No public probes of this area remain failing.
