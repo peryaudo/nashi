@@ -262,6 +262,27 @@ public class ModelContext: Equatable {
         }
     }
 
+    private func restorePendingRequiredMemberships() {
+        // Fetch can refresh an inverse-only array from the store, but the
+        // newly inserted child's required reference still belongs to this save.
+        for child in insertedModelsArray where !child.memory.deleted {
+            for (key, value) in child.memory.values {
+                guard Swift.type(of: key).valueType is any PersistentModel.Type,
+                      let parent = value as? any PersistentModel,
+                      parent.memory.context === self, !parent.memory.deleted,
+                      let inverse = inverseProperty(for: key, owner: Swift.type(of: child), target: Swift.type(of: parent)),
+                      parent.memory.implicitMemberships.contains(inverse.keypath),
+                      let reference = Swift.type(of: inverse.keypath).valueType as? any ModelReference.Type,
+                      reference.multiple,
+                      let membership = parent.memory.values[inverse.keypath] else { continue }
+                let members = referencedModels(membership)
+                if !members.contains(where: { $0 === child }) {
+                    parent.memory.values[inverse.keypath] = reference.make(members + [child])
+                }
+            }
+        }
+    }
+
     private struct MembershipChanges {
         var relationships: [UUID: [AnyKeyPath: [UUID]]] = [:]
         var refreshMemberships: [UUID: Set<AnyKeyPath>] = [:]
@@ -643,9 +664,6 @@ public class ModelContext: Equatable {
             for model in insertedModelsArray + modelsToUpdate + deletedModelsArray {
                 validateConfiguration(for: model)
             }
-            let deletions = deletedModelsArray
-            let repairs = pendingInverseRepairs()
-            let membershipChanges = try validateRequiredRelationships(deletions, repairs: repairs)
             let restoreStore = container.savepoint()
             let originalRegistrations = registered
             let originalIndex = registeredByToken
@@ -662,6 +680,10 @@ public class ModelContext: Equatable {
                     registeredByToken = originalIndex
                 }
             }
+            restorePendingRequiredMemberships()
+            let deletions = deletedModelsArray
+            let repairs = pendingInverseRepairs()
+            let membershipChanges = try validateRequiredRelationships(deletions, repairs: repairs)
             for repair in repairs {
                 if let reference = Swift.type(of: repair.key).valueType as? any ModelReference.Type {
                     repair.owner.memory.write(repair.key, reference.make([repair.partner]), owner: repair.owner)
