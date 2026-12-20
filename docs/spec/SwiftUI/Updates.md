@@ -192,3 +192,27 @@ Each is unspecified: confirm with a probe.
   action's thread is the main one, whether the process goes on, and the value shown after further turns.
 - A publisher that completes: whether a later change of the publisher in `body` subscribes again.
 - `onAppear` and `onDisappear` when the hosting controller is covered, its window is hidden, or it is taken out of the window.
+
+## Probe coverage before the oracle run
+
+The public observations below use the mounted hosting controller, ordered events, body counts,
+geometry preferences and structural snapshots. The compile probes check the new signatures for
+`EquatableView` and the zero-argument overload of `onChange`; the existing inventory compile
+probes cover the other declared signatures. The content replacement probe observes an unmounted
+`EquatableView` value.
+
+| Questions | Public observations |
+|---|---|
+| U1–U6 | `appear_mount_order`, `appear_nested_order`, `appear_two_actions`, `appear_writes_state`, `appear_group_and_empty`, `appear_foreach_members`, `appear_identity`, `disappear_replacement`, `appearance_nil_actions` |
+| U7–U13 | `change_initial_false`, `change_initial_order`, `change_captures`, `change_coalescing`, `change_clamps`, `change_writes_other`, `change_external_inputs`, `change_custom_equality`, `change_order`, `change_parent_child_order` |
+| U14–U16 | `receive_current_value`, `receive_passthrough_mount`, `receive_state_assignments`, `receive_stored_publisher`, `receive_rebuilt_publisher`, `receive_changed_publisher` |
+| U17–U19 | `task_started_by_appearance`, `task_external_writes`, `task_external_yield`, `task_detached_result`, `task_write_after_removal` |
+| U20–U25 | `equatable_wrapped_inputs`, `equatable_plain_inputs`, `equatable_direct_wrapper`, `equatable_comparison_baseline`, `equatable_environment_update`, `equatable_value_fields`, `equatable_string_fields`, `equatable_content_replacement` |
+| U26–U30 | `environmental_resolution_inputs`, `environmental_modifier_scope`, `environmental_equal_result` |
+| U31–U34 | `modifier_receive_state`, `modifier_state_separate_instances`, `modifier_state_environment`, `modifier_state_binding` |
+
+The holdout set in this area exercises appearance and conditional replacement, capturing a second
+value in change closures, bounded change feedback and coalescing, publisher delivery batches,
+external task writes, equality-filtered updates, environmental resolution and stateful modifiers.
+These are alternate inputs to the respective public observations above. No oracle answer is
+available yet.
