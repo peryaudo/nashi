@@ -2,7 +2,7 @@
 import SwiftUI
 import ProbeKit
 
-private struct InventoryToolbar: ToolbarContent { var body: ToolbarItem<Void, Text> { ToolbarItem { Text("Item") } } }
+private struct InventoryToolbar: ToolbarContent { var body: some ToolbarContent { ToolbarItem { Text("Item") } } }
 
 @MainActor
 func probe_SwiftUI_FirstAppInventory_compile_requirements_ToolbarContent(_ r: Recorder) {

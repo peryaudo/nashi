@@ -202,8 +202,9 @@ entry and nothing is specified of them.
 
 ## Probes named by the inventory
 
-`api-docs/SwiftUI.json` names these 198 further compile probes. They wait for their goldens, and on
-Linux for SwiftUI/FirstAppDeclarations, like the ones above.
+The inventory has 198 further compile probes. They wait on Linux for SwiftUI/FirstAppDeclarations,
+like the ones above. Oracle request `001797744654796-f1a3c6fb` supplied goldens for 192 of them.
+The six repaired probes described in the spec memo await a fresh oracle result.
 
 - `compile_Alignment_center`
 - `compile_Animation_default`

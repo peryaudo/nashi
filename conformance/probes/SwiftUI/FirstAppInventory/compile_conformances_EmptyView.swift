@@ -11,10 +11,8 @@ func probe_SwiftUI_FirstAppInventory_compile_conformances_EmptyView(_ r: Recorde
         require1(EmptyView.self)
         func require2<T: SendableMetatype>(_ type: T.Type) {}
         require2(EmptyView.self)
-        func require3<T: ToolbarContent>(_ type: T.Type) {}
+        func require3<T: View>(_ type: T.Type) {}
         require3(EmptyView.self)
-        func require4<T: View>(_ type: T.Type) {}
-        require4(EmptyView.self)
     }
     _ = compile
     r.record("compiles", true)

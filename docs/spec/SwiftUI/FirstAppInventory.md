@@ -76,7 +76,7 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 
 | Area | Types |
 |---|---|
-| `SwiftUI/ViewCore` | `View`, `ViewModifier`, `ViewBuilder` (`ContentBuilder`), `EmptyView` (`EmptyContent`), `AnyView`, `TupleView`, `ModifiedContent`, `Group`, `ForEach`, `State`, `Binding`, `Environment`, `DynamicProperty`, `EnvironmentValues`, `EnvironmentKey`, `Entry`, `PreferenceKey`, `GeometryReader`, `GeometryProxy`, `UIHostingController` |
+| `SwiftUI/ViewCore` | `View`, `ViewModifier`, `ViewBuilder`, `EmptyView`, `AnyView`, `TupleView`, `ModifiedContent`, `Group`, `ForEach`, `State`, `Binding`, `Environment`, `DynamicProperty`, `EnvironmentValues`, `EnvironmentKey`, `Entry`, `PreferenceKey`, `GeometryReader`, `GeometryProxy`, `UIHostingController` |
 | `SwiftUI/Updates` | `EnvironmentalModifier`, `EquatableView` |
 | `SwiftUI/Layout` | the stacks, `Spacer`, `Divider`, `Rectangle`, the alignments, `Edge`, `EdgeInsets`, `ContentMode`, `SafeAreaRegions` |
 | `SwiftUI/Text` | `Text`, `LocalizedStringKey`, `TextAlignment`, `Font` |
@@ -128,9 +128,9 @@ app reaches them through SwiftUI.
 
 - `View`, `ViewModifier`, `App`, `Scene`, `ToolbarContent`, `ProgressViewStyle` and `PreviewProvider` are
   isolated to the main actor; the modifiers of `View` are `nonisolated`, except `modelContainer(_:)`.
-- `ContentBuilder` is an alias of `ViewBuilder` [CB], and `EmptyContent` of `EmptyView` [EC]. The pages write
-  the new names in attributes and results. An entry keeps its page's spelling; Nashi may write either side
-  of an alias.
+- The current pages give `ContentBuilder` as an alias of `ViewBuilder` [CB], and `EmptyContent` of
+  `EmptyView` [EC]. The pinned compiler rejects both alias names (oracle result below). The inventory uses
+  the older builder spellings and the accepted `EmptyView` result of `ViewBuilder.buildBlock()`.
 - `ViewBuilder` has methods for no content, one content, a pack, the two branches of a condition, an
   optional and limited availability, and [index] lists none for an expression [VB].
 - `EnvironmentalModifier` refines `ViewModifier` with `Body == Never`; a constrained `body(content:)` covers
@@ -164,9 +164,8 @@ an entry that names another. They are not changed. The new ones, by family:
 
 ## Unspecified: confirm with a probe
 
-- U1. Whether the pinned SDK has the names `ContentBuilder` and `EmptyContent`. Each has a probe of its own
-  (`compile_ContentBuilder_typealias`, `compile_type_EmptyContent`), and no other probe writes them, so a
-  diagnostic settles that name alone.
+- U1. Settled by the oracle: the pinned SDK reports both `ContentBuilder` and `EmptyContent` out of scope.
+  The repaired probes use `ViewBuilder` and `EmptyView` respectively.
 - U2. The result of `ViewBuilder.buildBlock()` there: annotate `EmptyView`, which also holds if U1 says
   that the alias exists.
 - U3. The result of `ViewBuilder.buildBlock(_:)` for two views: annotate `TupleView<(Text, Text)>`. A
@@ -188,6 +187,24 @@ an entry that names another. They are not changed. The new ones, by family:
   typed `@Sendable () -> Int` and `@Sendable (Int) -> Void`, which every spelling accepts.
 - U11. Whether the conformances the pages give without a version (an entry then has that of its type) are all
   in the pinned SDK; the type's conformance probe names the missing one in its diagnostic.
+
+## Pinned compiler observations
+
+Oracle request `001797744654796-f1a3c6fb` returned six build errors.
+
+- The two current-page aliases `ContentBuilder` and `EmptyContent` are unavailable through SwiftUI.
+  Their entries are removed. The declarations use `ViewBuilder` for view content and
+  `ToolbarContentBuilder` for toolbar content. The repaired probes exercise the older names.
+- The compiler rejects `EmptyView : ToolbarContent` and
+  `ForEach<[Int], Int, ToolbarItem<Void, Text>> : ToolbarContent`. Those conformance entries are
+  removed from the pinned inventory. The corresponding probes retain the other conformances.
+- A generic call of `App.init()` requires main-actor isolation, as the declaration already states.
+  The probe's generic helper is explicitly main-actor isolated.
+- A `ToolbarContent.body` returning a toolbar item through the inherited builder produces an opaque
+  toolbar content result. The diagnostic rejects annotating the body as the concrete item type.
+  The repaired conformer uses `some ToolbarContent`.
+
+The six repaired probes need a fresh oracle result.
 
 ## Not probed
 

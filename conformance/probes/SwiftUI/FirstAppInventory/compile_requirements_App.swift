@@ -9,7 +9,7 @@ private struct InventoryApp: App { init() {}
 @MainActor
 func probe_SwiftUI_FirstAppInventory_compile_requirements_App(_ r: Recorder) {
     let compile = {
-        func check<T: App>(_ type: T.Type) { _ = T.Body.self; _ = T.init() }
+        @MainActor func check<T: App>(_ type: T.Type) { _ = T.Body.self; _ = T.init() }
         check(InventoryApp.self)
     }
     _ = compile
