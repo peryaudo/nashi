@@ -480,10 +480,6 @@ No public golden for this area records a process ending.
   initializer accepts such values (U1), but constructing an image with one and reading its size
   and orientation is not recorded. The target retains the supplied orientation and uses unswapped
   dimensions for an unrecognized value.
-- The data decoding and Exif probes include drawing samples obtained through the renderer. Separate
-  attribute and CGImage format/identity records without drawing would judge construction even
-  while renderer and UIImage drawing are pending.
-
 - `resizableImage(withCapInsets:)`: the probes of U33–U41 stand as they are and this area adds no
   further one. They do not settle the following; the inputs named are what would.
   - Placement of the caps in a scaled destination, where image scale and context scale differ: U37
@@ -528,6 +524,12 @@ drawing in renderer and pushed contexts, all 28 blend modes, rendering and
 tint, caps and alignment, encoding, renderer format and equality. The
 observations above incorporate the revised interior sample points and
 alpha-only context attempt. Remaining questions are listed under Not probed.
+
+Construction-only companions (suffix `_construction`) of the six `decode_*` probes,
+the ten `jpeg_exif_*` probes, and the three truncated or trailing-data probes of U8
+use the same encoded inputs. They record successful initialization, point size, scale,
+orientation, CGImage presence, stored dimensions and format without drawing. Their
+oracle observations are pending. The existing drawing probes retain their records.
 
 The holdout set in `conformance/holdout/` for this area also covers the
 CGImage and data initializers, orientation, point and rectangle drawing,
