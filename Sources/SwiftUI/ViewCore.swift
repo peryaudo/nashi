@@ -63,7 +63,7 @@ private func sameRepresentation<T>(_ lhs: T, _ rhs: T) -> Bool {
 }
 
 // Compare stored function representations before reflection can reabstract them.
-private func functionFields<T>(_ lhs: T, _ rhs: Any) -> [Int: Bool] {
+private func functionFields<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> [Int: Bool] {
     guard let rhs = rhs as? T else { return [:] }
     var result: [Int: Bool] = [:]
     var index = 0
@@ -85,8 +85,12 @@ private func functionFields<T>(_ lhs: T, _ rhs: Any) -> [Int: Bool] {
                 let right = withUnsafePointer(to: rhs) {
                     UnsafeRawPointer($0).advanced(by: offset).assumingMemoryBound(to: F.self).pointee
                 }
-                if !(left is any Equatable) && hasFunctionPayload(left) && sameRepresentation(left, right) {
-                    result[index] = true
+                if !(left is any Equatable) && hasFunctionPayload(left) {
+                    if sameRepresentation(left, right) {
+                        result[index] = true
+                    } else if firstInputComparison {
+                        result[index] = false
+                    }
                 }
             }
             comparePayload(type)
@@ -101,9 +105,10 @@ private func equalFunction<T>(_ lhs: T, _ rhs: Any) -> Bool {
     return isFunction(T.self) && sameRepresentation(lhs, rhs)
 }
 
-private func equalEnumPayload<T>(_ lhs: T, _ rhs: Any) -> Bool {
-    guard let rhs = rhs as? T, !(lhs is any Equatable), hasFunctionPayload(lhs) else { return false }
-    return sameRepresentation(lhs, rhs)
+private func compareEnumPayload<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> Bool? {
+    guard let rhs = rhs as? T, !(lhs is any Equatable), hasFunctionPayload(lhs) else { return nil }
+    if sameRepresentation(lhs, rhs) { return true }
+    return firstInputComparison ? false : nil
 }
 
 internal func equalEnvironmentValue<Value>(_ lhs: Value, _ rhs: Value, structural: Bool = false) -> Bool {
@@ -140,13 +145,13 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputC
     case "e":
         guard let a = reflectionEnumCase(lhs), let b = reflectionEnumCase(rhs),
               String(validatingCString: a) == String(validatingCString: b) else { return false }
-        if equalEnumPayload(lhs, rhs) { return true }
+        if let same = compareEnumPayload(lhs, rhs, firstInputComparison: firstInputComparison) { return same }
     case "s", "t": break
     default: return semanticEqual || equalFunction(lhs, rhs)
     }
     let count = reflectionCount(lhs, type: type(of: lhs))
     guard count == reflectionCount(rhs, type: type(of: rhs)) else { return false }
-    let functions = style == "s" || style == "t" ? functionFields(lhs, rhs) : [:]
+    let functions = style == "s" || style == "t" ? functionFields(lhs, rhs, firstInputComparison: firstInputComparison) : [:]
     for index in 0..<count {
         if let same = functions[index] {
             guard same else { return false }
