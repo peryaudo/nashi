@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/FormControls/picker_ideal_two_short",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [0.0, 435.5, 402.0, 31.0, 402.0, 31.0]
+      }
+    },
+    {
+      "key": "ideal",
+      "kind": "geometry",
+      "value": [64.0, 127.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "591dd2bd57209ee4b22eaace16d8bff18c3371c99067785e966a77bf2c8daf5f"
+}

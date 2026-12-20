@@ -1,0 +1,27 @@
+{
+  "probe": "SwiftUI/FormControls/picker_ideal_five_long",
+  "records": [
+    {
+      "key": "phase0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "phase0Frames",
+      "kind": "geometry",
+      "value": {
+        "control": [0.0, 435.5, 402.0, 31.0, 402.0, 31.0]
+      }
+    },
+    {
+      "key": "ideal",
+      "kind": "geometry",
+      "value": [310.0, 127.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abebca29300a2836929bba3eb6bfc3e784cd2bb68d0c9cdd7954d3f259da3e62"
+}
