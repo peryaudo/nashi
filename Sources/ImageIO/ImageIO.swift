@@ -149,7 +149,15 @@ public func CGImageSourceUpdateData(_ source: CGImageSource, _ data: CFData, _ f
 }
 public func CGImageSourceGetType(_ source: CGImageSource) -> CFString? { source.type }
 public func CGImageSourceGetTypeID() -> CFTypeID { UInt(bitPattern: ObjectIdentifier(CGImageSource.self)) }
-public func CGImageSourceGetPrimaryImageIndex(_ source: CGImageSource) -> Int { 0 }
+public func CGImageSourceGetPrimaryImageIndex(_ source: CGImageSource) -> Int {
+    // [primary] and U8: the primary index is zero for these non-HEIF formats.
+    switch source.type {
+    case "public.png", "public.jpeg", "com.compuserve.gif", "org.webmproject.webp":
+        return 0
+    default:
+        nashiUnimplemented("CGImageSourceGetPrimaryImageIndex")
+    }
+}
 public func CGImageSourceGetCount(_ source: CGImageSource) -> Int {
     switch source.type {
     case "public.png": return PNGAnimation(source.data)?.frames.count ?? 1

@@ -434,6 +434,9 @@ dictionaries, layouts and sample values.
 
 - Memory use, decoding time, and when decoding happens: no public value shows it.
 - Images of thousands of pixels, and whether a decoder limits the size.
+- Primary index for a source with no recognized type (empty or unknown data). U8 and the
+  separate-default APNG observations record zero for recognized formats, and [primary]
+  specifies zero for non-HEIF formats. The target reports unimplemented for an unrecognized type.
 - ICC profiles other than sRGB, and the color conversion they need. A profile file with a free license
   and samples from a drawn image would settle the arithmetic. Embed sRGB and Display P3 profiles
   in otherwise identical PNG and JPEG inputs and record the decoded color space, provider samples
