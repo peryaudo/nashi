@@ -473,10 +473,16 @@ public enum LayoutDirection: CaseIterable, Equatable, Hashable, Sendable {
 public nonisolated struct List<SelectionValue, Content>: View where SelectionValue : Hashable, Content : View {
     public nonisolated init(@ViewBuilder content: () -> Content) where SelectionValue == Never { nashiUnimplemented("List.init(content:)") }
     public nonisolated init<Data, ID, RowContent>(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where SelectionValue == Never, Content == ForEach<Data, ID, RowContent>, Data: RandomAccessCollection, ID: Hashable, RowContent: View { nashiUnimplemented("List.init(_:id:rowContent:)") }
+    public nonisolated init<Data, RowContent>(_ data: Data, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where SelectionValue == Never, Content == ForEach<Data, Data.Element.ID, RowContent>, Data: RandomAccessCollection, RowContent: View, Data.Element: Identifiable { nashiUnimplemented("List.init(_:rowContent:)") }
+    public nonisolated init<RowContent>(_ data: Range<Int>, @ViewBuilder rowContent: @escaping (Int) -> RowContent) where SelectionValue == Never, Content == ForEach<Range<Int>, Int, RowContent>, RowContent: View { nashiUnimplemented("List.init(_:rowContent:)") }
     public nonisolated var body: some View { return nashiUnimplemented("List.body", returning: EmptyView.self) }
 }
 
 public protocol ListStyle {}
+
+extension ListStyle where Self == GroupedListStyle {
+    public static var grouped: GroupedListStyle { nashiUnimplemented("ListStyle.grouped") }
+}
 
 @frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringInterpolation {
     public struct StringInterpolation: StringInterpolationProtocol {
@@ -672,6 +678,10 @@ public struct SearchFieldPlacement: Sendable {
 
 public struct Section<Parent, Content, Footer> {
     public init(header: Parent, @ViewBuilder content: () -> Content) where Parent : View, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(header:content:)") }
+    public init(@ViewBuilder content: () -> Content) where Parent == EmptyView, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(content:)") }
+    public init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent) where Parent : View, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(content:header:)") }
+    public init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content) where Parent == Text, Content : View, Footer == EmptyView { nashiUnimplemented("Section.init(_:content:)") }
+    @_disfavoredOverload public init<S>(_ title: S, @ViewBuilder content: () -> Content) where Parent == Text, Content : View, Footer == EmptyView, S : StringProtocol { nashiUnimplemented("Section.init(_:content:)") }
 }
 
 public struct SegmentedPickerStyle: PickerStyle {

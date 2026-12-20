@@ -4747,7 +4747,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/list",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/ListType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_List",
       "membersTranscribed": false
     },
@@ -4766,7 +4766,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/list",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/ListType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_List"
     },
     {
@@ -4785,7 +4785,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/list/init(content:)",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/ListType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_List_init"
     },
     {
@@ -4804,7 +4804,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/list/init(_:id:rowcontent:)-4s0aj",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/ListType",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_List_init_id"
     },
     {
@@ -4822,7 +4822,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/liststyle",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/ListStyle",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_ListStyle",
       "membersTranscribed": false
     },
@@ -6878,7 +6878,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/Section",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_type_Section",
       "membersTranscribed": false
     },
@@ -6898,7 +6898,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/section",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/Section",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Section"
     },
     {
@@ -6926,7 +6926,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/swiftui/section/init(header:content:)",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/Section",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_Section_init_header"
     },
     {
@@ -10781,7 +10781,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/list/body",
-      "area": "SwiftUI/List",
+      "area": "SwiftUI/ListType",
       "compileProbe": "SwiftUI/WitnessInventory/compile_List_body"
     },
     {
@@ -13856,6 +13856,134 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/font(_:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Text/compile_text_members"
+    },
+    {
+      "name": "List.init(_:rowContent:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init<Data, RowContent>(_ data: Data, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where Content == ForEach<Data, Data.Element.ID, RowContent>, Data : RandomAccessCollection, RowContent : View, Data.Element : Identifiable",
+      "where": "SelectionValue == Never, Content : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/list/init(_:rowcontent:)-3vn6i",
+      "area": "SwiftUI/ListType"
+    },
+    {
+      "name": "List.init(_:rowContent:)",
+      "kind": "init",
+      "declaration": "@export(implementation) nonisolated init<RowContent>(_ data: Range<Int>, @ViewBuilder rowContent: @escaping (Int) -> RowContent) where Content == ForEach<Range<Int>, Int, RowContent>, RowContent : View",
+      "where": "SelectionValue == Never, Content : View",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/list/init(_:rowcontent:)-9jce2",
+      "area": "SwiftUI/ListType"
+    },
+    {
+      "name": "ListStyle.grouped",
+      "kind": "property",
+      "declaration": "@export(implementation) static var grouped: GroupedListStyle { get }",
+      "where": "Self == GroupedListStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/liststyle/grouped",
+      "area": "SwiftUI/ListStyle"
+    },
+    {
+      "name": "Section.init(content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) init(@ViewBuilder content: () -> Content)",
+      "where": "Parent == EmptyView, Content : View, Footer == EmptyView",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(content:)",
+      "area": "SwiftUI/Section",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
+    },
+    {
+      "name": "Section.init(content:header:)",
+      "kind": "init",
+      "declaration": "@export(implementation) init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Parent)",
+      "where": "Parent : View, Content : View, Footer == EmptyView",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(content:header:)",
+      "area": "SwiftUI/Section",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content or the header; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
+    },
+    {
+      "name": "Section.init(_:content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) init(_ titleKey: LocalizedStringKey, @ViewBuilder content: () -> Content)",
+      "where": "Parent == Text, Content : View, Footer == EmptyView",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(_:content:)",
+      "area": "SwiftUI/Section",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
+    },
+    {
+      "name": "Section.init(_:content:)",
+      "kind": "init",
+      "declaration": "@export(implementation) init<S>(_ title: S, @ViewBuilder content: () -> Content) where S : StringProtocol",
+      "where": "Parent == Text, Content : View, Footer == EmptyView",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/section/init(_:content:)-3saon",
+      "area": "SwiftUI/Section",
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have, and names no View constraint for the content; ViewBuilder needs it, as the pinned compiler showed for ForEach and Group."
     }
   ]
 }

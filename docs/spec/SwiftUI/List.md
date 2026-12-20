@@ -1,0 +1,199 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/List
+
+Spec memo for `List` over identified data and over static content, with `Section` headers and `ForEach`, in the default and the grouped style.
+Evaluation and identity are in [ViewCore](ViewCore.md), size and place in [Layout](Layout.md), a row's text in [Text](Text.md), scrolling in
+[UIScrollView](../UIKit/UIScrollView.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/List.md).
+
+The oracle has not run for this area. "Documented behavior" holds what the pages say, "Recorded by earlier items" what a recording shows, and everything else is a
+question.
+
+## Scope
+
+What must match is the global frame of each row and header, the scrolling container, the structural snapshot, and the `body` counts after each step, for views whose
+updates come to rest and for ordinary sizes. Feedback that does not come to rest, and non-finite or degenerate input, are outside the bound; the gaps file holds them. The
+set of probes closes after the second review round.
+
+## Sources
+
+Fetched 2026-12-20, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [List] [L.static] | S/list, S/list/init(content:) |
+| [L.data] [L.range] [L.id] | S/list/init(_:rowcontent:)-3vn6i, S/list/init(_:rowcontent:)-9jce2, S/list/init(_:id:rowcontent:)-4s0aj |
+| [lists] [display] | S/lists, S/displaying-data-in-lists |
+| [Section] [S.content] [S.header] | S/section, S/section/init(content:), S/section/init(content:header:) |
+| [S.key] [S.string] [S.old] | S/section/init(_:content:), S/section/init(_:content:)-3saon, S/section/init(header:content:) |
+| [FE] | S/foreach |
+| [LS] [listStyle] | S/liststyle, S/view/liststyle(_:) |
+| [auto] [Default] | S/liststyle/automatic, S/defaultliststyle |
+| [grouped] [Grouped] | S/liststyle/grouped, S/groupedliststyle |
+| [insetGrouped] | S/liststyle/insetgrouped |
+| [minRow] [minHeader] | S/environmentvalues/defaultminlistrowheight, S/environmentvalues/defaultminlistheaderheight |
+| [insets] [separator] [rowSpacing] [sectionSpacing] | S/view/listrowinsets(_:), S/view/listrowseparator(_:edges:), S/view/listrowspacing(_:), S/view/listsectionspacing(_:) |
+| [HIG] | https://developer.apple.com/design/human-interface-guidelines/lists-and-tables |
+| [W10160] | https://developer.apple.com/videos/play/wwdc2023/10160/ (transcript, "Demystify SwiftUI performance") |
+| [trees] | [docs/first-app-trees.md](../../first-app-trees.md), the oracle's recording of the first app's launch |
+
+The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2): they write `ContentBuilder` for `ViewBuilder`, and [S.old] is deprecated from 27.3, so it is
+current here.
+
+## Documented behavior
+
+### Rows
+
+- D1. A list shows its rows in one column, from top to bottom [List] [lists].
+- D2. `List { ... }` takes its rows from the views written in it [List]. Single views and `ForEach` may be mixed in any number and order [lists].
+- D3. `List(data) { ... }` has rows for the elements, identified by `Identifiable` or by the key path given [L.data] [L.id]. Its content is a `ForEach` over the same data, as the
+  constraint in the declaration says. The form for a range of integers is the same with the integer as id [L.range].
+- D4. The ids have to be unique [display]. Changes of the data, such as insertion, removal and a move, are matched by id [display].
+- D5. A `ForEach` in a list makes as many rows as it has elements times the views that each element gives [W10160]. An element whose content is an `HStack` is one row [W10160]; one whose
+  content is a false `if` gives none [FE].
+- D6. The list reads all ids of the data at once, and makes the rows on demand: those in the visible region and a buffer whose size the system chooses [W10160]. More come into
+  being while scrolling [W10160]. Where the number of views per element is not constant, all rows have to be built to learn the ids [W10160] [FE].
+- D7. The height of a row is that of its content with the row's insets, and at least `defaultMinListRowHeight` [minRow]. No page gives the value of either.
+- D8. Up to iOS 18 the content of a row could grow a little into its insets [insets]. The page names no later version, so on the pinned one the insets should be kept exactly (L3).
+- D9. On iOS a list in its default configuration draws a line between rows [display]. The style decides at which edges a line is drawn; the top edge is the typical one without [separator].
+
+### Scrolling
+
+- D10. A list scrolls when its rows do not fit [lists] [display]. Whether it is a scrolling container when they do fit is not said.
+
+### Sections
+
+- D11. `Section` groups content in a list, with a header if one is given [Section] [display]. A `ForEach` may make the sections and another the rows in each [display] [W10160].
+- D12. The header may be any view [S.header] [S.old], or is a `Text` made from a key [S.key] or a string [S.string]. Key and string differ as they do for `Text` ([Text](Text.md), D1 and D2); that a
+  key is looked up is said of the title [S.key].
+- D13. A header's least height is `defaultMinListHeaderHeight`; it is `nil` by default, and the system chooses then [minHeader].
+- D14. There is spacing between rows and between sections, each with a default of the system [rowSpacing] [sectionSpacing]. No page gives the values.
+
+### Styles
+
+- D15. `listStyle(_:)` sets the style of all lists in the view it is called on [listStyle] [List].
+- D16. With no style, SwiftUI picks one by the platform and by the kind of view the list is in [List]. `DefaultListStyle` is the platform's default [Default] [auto]. No page says which it is on iOS.
+- D17. The grouped style sets sections apart by larger headers and footers than the plain style has [grouped], and by more space [HIG]. `.grouped` and `GroupedListStyle()` are the same [Grouped].
+- D18. The inset grouped style has one background that runs behind a section, around both sides of its rows [insetGrouped]. The style itself is left out; the statement helps to read what the default looks like (L1).
+
+## Recorded by earlier items
+
+[trees] holds one list, at the launch of the first app: the default style, two rows, no section header, in a navigation stack with a large title and a search field, on a
+screen of 402 by 874 points. The recording gives frames and public class names only; which node is which is read from the frames here and is an inference.
+
+| Node | Frame | Class |
+|---|---|---|
+| the container | 0, 0, 402, 874 | private |
+| a background in it, far larger than the content | -16, -1580, 434, 3696 | private |
+| the two rows | 16, 168, 370, 90 and 16, 258, 370, 90 | private |
+| in each row, two children of the row's frame | as the row | private, the first with one `UIView` in it, the second with one private child |
+| the line between the rows | 48, 257, 322, 1 | private |
+| the vertical indicator | 396, 739, 3, 46 | private, with one `UIView` in it |
+
+So in that setting the rows are 16 points from both sides and touch each other, the line lies over the last point of the upper row, from 32 points inside its leading edge to 16 inside its trailing
+edge, and the first row begins where the region of the bar and the title ends. The public classes below the list are `UIView` and, in the effects at the top and bottom edge, `UIImageView`; every other class is
+private. The edge effects (frames with heights 170.8 and 140.8) belong to the bars of that app and need not exist for a list alone.
+
+Not shown there: headers, the grouped style, rows that scroll, a list without navigation, and whether the container is a `UIScrollView` (L10).
+
+## Declarations
+
+- Declared before: `List.init(content:)`, `List.init(_:id:rowContent:)`, `List.body`, `Section.init(header:content:)`, `GroupedListStyle`, `ListStyle`, `View.listStyle(_:)`.
+- Added with entries: `List.init(_:rowContent:)` for identifiable data and for a range; `Section.init(content:)`, `init(content:header:)` and the two `init(_:content:)` for a key and a string;
+  `ListStyle.grouped`. They have no compile probe yet.
+- The pages of the `Section` initializers name only `Parent` and `Footer` in their constraints. `Content : View`, and `Parent : View` for a header closure, are added, since the pinned `ViewBuilder` requires
+  them, as the goldens for `ForEach` and `Group` show ([FirstAppInventory](FirstAppInventory.md)). To be confirmed (C1).
+- The string form of `Section.init(_:content:)` is marked as disfavored on the target, as `Text.init(_:)` is, so that a literal makes a key. That a literal does so in Apple's SDK is C2.
+
+### Which area the entries are under
+
+`SwiftUI/List` keeps the entries of `GroupedListStyle`, which is whole. The types that are not transcribed whole go to areas that are not targets:
+
+| Area | Entries |
+|---|---|
+| `SwiftUI/ListType` | `List`. Its own name would be `SwiftUI/List`, which is the target area of this item, so it has another, as `Text` has |
+| `SwiftUI/Section` | `Section` |
+| `SwiftUI/ListStyle` | `ListStyle` |
+
+`listStyle(_:)` is under `SwiftUI/View`, and `ForEach` under `SwiftUI/ForEach`, as before.
+
+## How to observe
+
+- Mount in a hosting controller in a window, as the probes of ViewCore, Layout and Controls do. Put a `GeometryReader` in the background of each row's content and of each header, and collect the frames by a
+  preference keyed by id. The content's frame is not the row's: the row's background and insets show in the snapshot and in the differences between neighbors.
+- Do preferences leave the list at all? Settle this first, with one row (L2). If they do not, write the frame into an object of the probe from inside the row, and say so here.
+- Use content of fixed size, such as a color in a frame, so that no system font enters. A flexible color (`Color` without a frame) with a fixed height shows the width a row offers. For text use the test font by
+  `Font.custom(_:fixedSize:)` ([Text](Text.md), "How to observe"). What depends on the system font, such as a header made from a title, goes under the tolerance of `SystemFont/`.
+- Reach the container with public API only: walk `subviews` from the hosting view and test `as? UIScrollView`. Record how many there are, then `frame`, `contentSize`, `contentOffset`,
+  `contentInset` and `adjustedContentInset`. Scroll by `setContentOffset(_:animated: false)` on it. Do not name a private class and do not call a method found by name. `UICollectionView` and
+  `UITableView` are not declared on the target, so a probe that names them does not build there.
+- Wait with `ProbeRunLoop` until the changes have ended: an update of the data may animate. Record frames and counts after it has come to rest.
+- Keep rows few enough to fit on the screen unless the question is about scrolling, so that the buffer of D6 does not enter the counts.
+
+## Unspecified: confirm with a probe
+
+### Compilation
+
+- C1. Whether the `Section` initializers accept content that is no `View`; expected: rejected, by the builder.
+- C2. Which overload `Section("a") { ... }` takes: the key or the string. A key that a table translates, if the probe can give one, or the same comparison as for `Text`.
+- C3. `.listStyle(.grouped)` and `.listStyle(GroupedListStyle())` both compile.
+
+### Rows in the default style
+
+- L1. The frames of the content of three fixed rows (40 by 20, 100 by 60, 40 by 44) in a list without navigation: the leading edge, the height of each row, the first row's top. Candidates for the leading edge: 16 (a plain list), 32 (an
+  inset group with 16 inside), or 36. For the top: the safe area's edge, or a gap below it such as 35.
+- L2. Whether a preference set in a row, and one set in a header, reaches a reader outside the list, and whether the values of several rows are combined in row order.
+- L3. The least height of a row (a content of 10 points): 44, or 52, or the content with its insets. From which content height the row grows, and the insets above and below it then.
+- L4. The width offered to a flexible content, and the place of a narrower one: leading, centered. Of a content of a fixed width wider than the row.
+- L5. The height a row offers: content that is flexible in height, such as a `Color` without a frame: the least height, the ideal size with insets, or more.
+- L6. Content of several views in one row: `HStack` and `VStack` as one row each, and a custom view whose `body` is a tuple of two: one row or two. Likewise `Group` of two, and an element of `ForEach` with two views (D5: two rows).
+- L7. `EmptyView`, a false `if` and an empty `ForEach` among rows: no row, or one of the least height. An `EmptyView` in an element of a `ForEach` likewise.
+- L8. Two rows of which one has a frame whose height is no whole number of pixels: whether the row's height is rounded to the pixel, and how.
+- L9. `List(data)`, `List(data, id:)`, `List(range)` and `List { ForEach(data) }` of the same rows: equal frames, counts and snapshot, or not.
+
+### The container
+
+- L10. Whether the snapshot of a list holds a `UIScrollView` by `as?`, how many, and at which depth. The frame: the whole screen as in [trees], or the region inside the safe area.
+- L11. `contentSize` for a list that fits and for one that does not; `contentInset`, `adjustedContentInset` and `contentOffset` at rest. Which of the space above the first row and below the last is content and which is inset.
+- L12. The size of a list in a smaller frame, in a `VStack` beside a fixed and beside a flexible view, and its ideal size where nothing bounds it (`sizeThatFits(in:)` of the hosting controller): all of the space, or the content's height.
+- L13. The frames of rows after `setContentOffset` by 100 points: moved by it, or stale until the next layout. Which rows exist after scrolling to the end and back, for 100 rows of 44 points.
+- L14. How many row bodies are evaluated at mounting for 100 rows: all, the visible ones, or the visible ones and how many more. The buffer is no documented number, so record the count and the set of ids.
+- L15. The structural snapshot for one row and for three: the number of views, their frames, the order of rows and lines, and what is there for an empty list. What lies between the hosting view and the container.
+- L16. The lines between rows as the snapshot shows them: the frame of each, with content that begins further right (a color after a spacer, and a text), and none after the last row.
+
+### Sections
+
+- S1. Two sections with headers of fixed height (20 and 60) and two rows each, in the default style: the frames of headers and rows; the distance from a section's last row to the next header, and from a header to its first row.
+- S2. The least height of a header (content of 5 points), and its insets: equal to those of a row or not. The leading edge of a header against that of the rows' content.
+- S3. Sections without a header: the distance between them, and whether an `EmptyView` as header gives the same as no header.
+- S4. Rows outside any section before, between and after sections: a section of their own, with the spacing of S3, or part of a neighbor.
+- S5. An empty section, with and without a header: whether it takes height.
+- S6. `Section(header:content:)`, `Section(content:header:)`, and a title against a `Text` as header: equal frames, and equal `\.font` read inside the header. Whether the header's environment has a font, a text case or
+  a foreground of its own: read what is declared.
+- S7. A header while its section scrolls: whether it stays at the top (as in a plain list) or scrolls away. In both styles.
+- S8. Sections made by a `ForEach`, with a nested `ForEach`, against the same written out: equal frames and snapshot.
+- S9. A section inside a section, and a `Section` outside a list, in a `VStack`: its header and rows as plain children in order, or nothing of the header.
+- S10. A header of two views, and a custom view whose `body` is a `Section` in a list: recognized as a section, or one row.
+
+### The grouped style
+
+- G1. Every frame of L1, L3, L4, S1 and S3 again with `.grouped`: whether rows reach from side to side, the leading edge of the content (16 or 20), the top gap and the distance between sections.
+- G2. The style set on a container of two lists, and an inner style against an outer one: the inner one wins, as for other environment settings, or not.
+- G3. The container's `contentSize`, insets and snapshot against the default style, and the lines at the top and bottom of a section, which the default does not show in [trees].
+- G4. A change of the style by state is left out, since the type of the view changes with it.
+
+### Updates
+
+- U1. `body` counts of the owner, of each row and of a header at mounting: 1 for each, or more from a measuring pass.
+- U2. The owner's state changes but no row's input does: which rows are evaluated. With rows that are custom views with a plain `Int`, so that the rule of ViewCore predicts none.
+- U3. One element's value changes with its id kept: the frames and the counts, where the row keeps its height and where it grows. The rows below move.
+- U4. Insertion at the front, in the middle and at the end, removal, and reversal of the order: the frames, the counts of each row, and whether the `@State` of a row stays with its id.
+- U5. A row whose own state changes its height: whether the rows below move, and who is evaluated.
+- U6. A section added or removed by a condition, and a header whose input changes.
+- U7. The `@State` of a row scrolled out of sight and back, in a list of 100 rows: kept or new. Likewise how often `onAppear` and `onDisappear` are called for it.
+- U8. The content offset after an insertion above the visible rows: kept as a number, or the visible row kept in place.
+- U9. The order in which `onAppear` of the owner and of the rows is called at mounting.
+
+## Not probed
+
+Nothing has been probed yet; all questions above are open. The order of use: L2, then L1, L3, L10 and S1, on which the others rest. The probe author lists here what is left out, with the inputs that would settle it.
