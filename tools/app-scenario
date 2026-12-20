@@ -218,7 +218,7 @@ def replay(app, limit, *, nashi=ROOT / "nashi"):
     if not 1 <= count <= len(manifest["steps"]):
         raise ValueError("--steps must be between 0 and the number of steps after launch")
     pin_data = (ROOT / "oracle/ORACLE_ENV.json").read_bytes()
-    steps = recording(app / "recording.json", manifest, data, pin_data, count)
+    steps = recording(app / "recorded-trees.json", manifest, data, pin_data, count)
     source = directory(app / "src")
     pin = compare.loads(pin_data.decode())
     locale = pin["locale"]

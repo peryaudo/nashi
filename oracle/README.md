@@ -480,8 +480,9 @@ inventory was generated.
 ### Linux replay
 
 `tools/app-scenario <name> [--steps <n>]` consumes a successful version 1
-app-scenario response saved verbatim as `apps/<name>/recording.json` by the
-oracle-requesting flow. The recording may cover a prefix of the manifest.
+app-scenario response saved verbatim as `apps/<name>/recorded-trees.json`.
+For the first app, this is the committed response described above. The recording
+may cover a prefix of the manifest.
 Replay validates the manifest and pinned environment digests and requires the
 selected step IDs in order. The replay count excludes launch, so `--steps 0`
 requires a recording of launch (oracle `--steps 1`), and omitting the option

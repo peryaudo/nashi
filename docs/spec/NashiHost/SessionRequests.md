@@ -79,16 +79,14 @@ input returns a failure diagnostic using the same response header.
 `nashi tap x,y` and `nashi type text` select the session as observation commands
 do. The explicit NashiHost server can supply tap and text providers returning
 whether delivery succeeded. UIKit handles a tap in the key window through
-its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit delivers text through `UIKeyInput.insertText(_:)` on the key window's actual first responder.
-A session without a focused input returns a failure diagnostic. The target's direct focus and editing
-behavior is established by the public `UIKit/TouchEvents` goldens; selector resolution and more general
-editing behavior are owed by the later input and controls work.
+its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit rejects
+text requests with `session has no text input provider`.
+`UIKit/TextInput` will supply first-responder focus and key input, including
+`UIKeyInput` and `UITextField`. Its public oracle observations are retained in
+`docs/spec/UIKit/TouchEvents.md`.
 
-The focus contract is in `docs/spec/UIKit/TouchEvents.md`. The live minimal-app scenario records
-launch, tap and Unicode typing through XCUITest and compares the resulting trees with the target.
-The app's custom input view represents the received UTF-8 bytes with public view geometry, so the
-judge checks the exact received text as well as the tree comparison. The target-only test verifies
-that typing reaches that focused responder. A session snapshot containing a `UITextField` fails with
-a diagnostic until its font and accessibility APIs can supply the required observations. A separate
-target test checks that text can still be delivered to the field. The landing judge determines the
-interaction match.
+The live minimal-app scenario records the launch through XCUITest and compares
+its tree with the Linux target. The explicit NashiHost provider replay test
+checks that the tap and Unicode text requests reach a running host app. The
+UIKit launch fixture test checks that a text request fails with the diagnostic
+above. UIKit focus, editing, and external text delivery await `UIKit/TextInput`.

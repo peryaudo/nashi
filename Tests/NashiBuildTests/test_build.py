@@ -394,7 +394,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                       "scenario_sha256": hashlib.sha256(data).hexdigest(),
                       "oracle_env_sha256": oracle["oracle_env_sha256"], "unmatched_requests": [],
                       "steps": [{"id": "launch", "tree": oracle["tree"]}]}
-            recording = app / "recording.json"
+            recording = app / "recorded-trees.json"
             recording.write_text(json.dumps(report))
             with redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(runner["replay"](app, 0), 0)
@@ -510,7 +510,7 @@ while true {{ try server.serveNextRequest(timeoutMilliseconds: -1) }}
                       "scenario_sha256": hashlib.sha256(data).hexdigest(),
                       "oracle_env_sha256": hashlib.sha256((REPOSITORY / "oracle/ORACLE_ENV.json").read_bytes()).hexdigest(),
                       "unmatched_requests": [], "steps": expected}
-            (app / "recording.json").write_text(json.dumps(report))
+            (app / "recorded-trees.json").write_text(json.dumps(report))
             with redirect_stdout(io.StringIO()) as output:
                 self.assertEqual(runner["replay"](app, None), 0)
             self.assertEqual(output.getvalue(), "launch: PASS\ntap: PASS\ntype: PASS\n")

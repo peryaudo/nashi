@@ -3,8 +3,9 @@
 """Scenario format and live contract (oracle/README.md)."""
 import json
 import io
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 import plistlib
+import runpy
 from pathlib import Path
 import subprocess
 import sys
@@ -135,7 +136,7 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(argv[0], str(root / "tools/app-scenario"))
                 self.assertEqual(argv[2:], ["--steps", "0"])
                 app = root / "apps" / argv[1]
-                self.assertEqual((app / "recording.json").read_text(), recording)
+                self.assertEqual((app / "recorded-trees.json").read_text(), recording)
                 return subprocess.CompletedProcess(argv, 1, "launch: FAIL\n", "")
 
             with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=captured) as request, \
@@ -159,6 +160,26 @@ class ScenarioTests(unittest.TestCase):
                     patch.object(subprocess, "run") as compared, redirect_stdout(io.StringIO()):
                 self.assertEqual(compare_live_minimal(diagnostic), 6)
                 compared.assert_not_called()
+
+    def test_committed_recording_is_accepted_for_launch_replay(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        app = ROOT / first_app_trees.APP
+        source = app / "src"
+
+        def directory(path):
+            # The pinned app clone is not needed to validate its committed recording.
+            if path == source:
+                return path
+            return runner["directory"](path)
+
+        with patch.dict(runner["replay"].__globals__, {"directory": directory}), \
+                patch.object(sys, "argv", ["app-scenario", app.name, "--steps", "0"]), \
+                patch.object(subprocess, "run", return_value=subprocess.CompletedProcess([], 37, "")) as build, \
+                redirect_stderr(io.StringIO()) as error:
+            self.assertEqual(runner["main"](), 1)
+            self.assertEqual(error.getvalue(), "app-scenario: nashi build failed (exit 37)\n")
+            build.assert_called_once()
+            self.assertEqual(build.call_args.args[0], [str(ROOT / "nashi"), "build", str(source)])
 
     def test_manifest_and_fixtures(self):
         doc, _ = app_scenario.manifest(ROOT / "apps/clean-architecture-swiftui")
@@ -572,7 +593,7 @@ def compare_live_minimal(diagnostic):
             diagnostic.write_text(captured.stdout, encoding="utf-8")
             print(f"Oracle launch: {error}")
             return 1
-        (app / "recording.json").write_text(captured.stdout, encoding="utf-8")
+        (app / "recorded-trees.json").write_text(captured.stdout, encoding="utf-8")
         result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name, "--steps", "0"], cwd=ROOT,
                                 capture_output=True, text=True, timeout=300)
         print(result.stdout, end="")
