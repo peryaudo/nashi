@@ -249,13 +249,6 @@ When a candidate asks while another responder of the same window is first respon
 
 - A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder
   reentrantly: record the call log, the answers and both responders' `isFirstResponder`.
-- A key-input control acquiring without an incumbent or with an unwilling incumbent: record eligibility reads and
-  resignation order. For a key-input non-control view, record the order of reads in successful transfer.
-- Read a field's `canResignFirstResponder` with an unwilling end-editing delegate, then disable the focused field;
-  record delegate queries, resignation eligibility reads, resignation calls and remaining focus.
-- Attempt acquisition by an eligible view controller of an attached view; record acquisition and focus.
-- Insert a scalar at the start of unfocused text whose first cluster can join the new scalar (for example, a leading
-  combining mark), then insert or delete again; record text scalars and whether deletion removes the joined cluster.
 - Typing through the system or a hardware keyboard into a focused field (only via the XCUITest route of
   `harness/tests/minimal_scenario.py`, see the TouchEvents memo): log each `insertText(_:)` argument per typed key.
 - `attributedText` after `text` is set (D11), and the field's display of the text.
@@ -285,3 +278,11 @@ Further public cases with oracle goldens:
 The additional holdout coverage in this area samples transparent-view acquisition, detached field delegate
 eligibility, removal and reattachment with willing resignation, separator normalization, and unfocused
 cursor operations with other inputs. These cases await oracle observation along with the public cases.
+
+
+Further public cases awaiting oracle observation:
+
+- R2: `focus_attached_controller` records whether an eligible view controller whose view is attached to a shown window can acquire focus.
+- R4: `focus_control_candidate_refusal` counts eligibility reads by a key-input control when no incumbent exists and when an incumbent refuses. `focus_view_candidate_order` records eligibility reads of a key-input view relative to entry into and return from the incumbent's successful resignation.
+- R5: `focus_disable_refusing_field` records resignation eligibility and delegate calls before and after disabling a focused field whose delegate refuses to end editing, together with the focus and resignation calls made by disabling.
+- R9: `key_input_leading_combining_mark` records scalars when a base scalar is inserted before an initial combining mark, followed by deletion and another insertion to locate the resulting insertion point.
