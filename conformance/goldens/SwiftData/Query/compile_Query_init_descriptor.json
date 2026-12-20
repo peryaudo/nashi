@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Query/compile_Query_init_descriptor",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6939b13c7add332fe38209ede0114bfd5782de4deb26a893479250afd6f1d49"
+}

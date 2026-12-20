@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Query/compile_Query_modelContext",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28df4a612e24a0a6e788b4324bafcbb9d6264882308a118f45801157edf89fef"
+}

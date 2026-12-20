@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Query/compile_Query_init_animation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7080f17a110eeddcf9e9ea4b89905983004cfc3cd706e06a1a311288684510dd"
+}

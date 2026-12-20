@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Query/compile_Query_fetchError",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e1d83449421c0926fa4f2baa454382aa91dfa5b4d673d01df0d3e1f909154ab"
+}

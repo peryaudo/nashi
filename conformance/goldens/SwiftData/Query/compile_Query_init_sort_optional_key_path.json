@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Query/compile_Query_init_sort_optional_key_path",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de441302bd270a6bacf78c33c36932f2b64cfc4093a795e0ec3673a21329d526"
+}

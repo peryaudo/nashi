@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Query/compile_conformances_Query",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d234b7ef3086237eb24c95cf33502ad94ca262528fba052e619533a58d399d23"
+}
