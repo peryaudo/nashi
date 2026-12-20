@@ -424,24 +424,21 @@ Structure
   and the same structural snapshot as ordinary.
 - Q40. `draw_override`: zero calls before and after explicit invalidation/display.
 
-## Not probed
+## Additional observations awaiting the oracle
 
-- Size selection among multiple animation frames is only observed with A first and H second.
-  Reverse their order and vary highlighted animation arrays to establish which frame supplies
-  intrinsic and fitting sizes, including empty arrays.
-- Q11's scale sequence covers setting 1 before assignment and 2 afterwards. Setting 2 before
-  a scale-1 image and changing a scale-2 image's view scale to 1 afterwards would distinguish
-  assignment from a redundant scale set in the other direction.
-- Q14 tests aspect fill with equal image and view aspect ratios. Use a 16×16 view with A,
-  sampling cells outside the view on each side with clipping on and off, to measure aspect
-  fill overflow when the ratios differ.
-- Q33 tests positive infinity and NaN as stored duration values, but no negative infinity.
-  Record its setter and getter independently.
-- Q34 tests the full array-state matrix detached, and a nonempty ordinary array in a window.
-  The other shown-window array cases are unmeasured.
-- Q37 uses identical animation frames. Distinct frames and the animated UIImage's own
-  images and duration would distinguish whether automatic playback is absent for genuinely
-  varying frames. Time-dependent playback is outside this item's value-only scope.
+- Q8. `animation_size_selection` reverses frame order and varies ordinary and highlighted arrays,
+  including empty and nil arrays, with and without a still image. It reads intrinsic and fitting
+  sizes before, during and after animation.
+- Q11. `contents_scale_reversed` sets the view scale to 2 before assigning A and B, and to 1
+  afterwards. It records the layer row immediately, after display and after a run-loop turn.
+- Q14. `aspect_fill_square_overflow` places A in a 16×16 view and samples both sides outside
+  the bounds with clipping on and off, along with interior and exterior background points.
+- Q33. `duration_negative_infinity` isolates assignment and readback of negative infinity.
+- Q34. `window_animation_array_states` observes the shown-window array configurations with
+  stop before start, repeated start, stop and run-loop turns.
+- Q37. `animated_distinct_frame_values` uses A and T, recording the animated UIImage's images
+  by identity and duration and the view's animation properties detached and shown. The course
+  of playback over time remains outside the value-only scope.
 
 ## Probe coverage
 
