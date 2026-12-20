@@ -39,6 +39,20 @@ for animated PNG rather than returning only FileSize. The
 `properties_png_sequence_*` and `sequence_loop_png_*` probes listed below
 await the container and frame property dictionaries as well as CoreFoundation.
 
+Embedded ICC color management remains deferred. The PNG decoder detects
+an iCCP chunk and the JPEG decoder examines ICC APP2 segments using the
+existing codec libraries. RGB profiles recognizable as sRGB from their
+matrix and transfer-curve tags retain the sRGB color space; other embedded
+profiles cause `CGImageSourceCreateImageAtIndex` to report an unimplemented
+diagnostic. This also rejects profiles that require LUT transforms or
+cannot be identified. The memo's Not probed entry describes the needed
+color-space and drawn-sample observations for other ICC profiles.
+Local codec checks with a generated sRGB profile and a modified primary
+matrix confirmed acceptance and rejection respectively in both PNG and
+JPEG. The target build and separate runs of `decode_png`, `decode_jpeg`,
+`decode_png_gray`, `decode_jpeg_gray`, `decode_jpeg_cmyk_provider` and
+`apng_separate_default_three` passed after the ICC guard.
+
 For `decode_jpeg_cmyk`, the oracle records a 48 × 32 GenericCMYK image
 with 8-bit components and a 192-byte stride. The first drawn sRGB sample
 is (0.733333, 0.27451, 0.282353, 1). The target passes the separate
@@ -219,6 +233,28 @@ The remaining controlled rows fail exact comparison:
   inverse transform differs by a byte near rounding boundaries; the
   single-frequency fixtures do not establish the intermediate rounding
   rule for arbitrary combinations.
+
+The fourteen individual reruns at the decode-on-target review each
+reported 0/1 PASS. The judge's first differing provider byte for each
+probe is below. Row and byte offsets are zero-based and omit stride
+padding; the grayscale coefficient probes record native-resolution `rows`.
+
+| Probe | Factor | Row | Byte | Oracle | Target |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `subsample_jpeg_alternating_even_rows` | 2 | 0 | 8 | 124 | 123 |
+| `subsample_jpeg_alternating_odd_rows` | 2 | 0 | 8 | 124 | 123 |
+| `subsample_jpeg_gradient_even_rows` | 1 | 2 | 32 | 65 | 66 |
+| `subsample_jpeg_gradient_odd_rows` | 1 | 0 | 12 | 23 | 22 |
+| `subsample_jpeg_impulse_even_rows` | 1 | 1 | 20 | 1 | 0 |
+| `subsample_jpeg_impulse_odd_rows` | 1 | 1 | 20 | 1 | 0 |
+| `subsample_png_alternating_even_rows` | 16 | 0 | 0 | 130 | 128 |
+| `subsample_png_alternating_odd_rows` | 2 | 9 | 1 | 127 | 128 |
+| `subsample_png_gradient_even_rows` | 2 | 2 | 42 | 118 | 117 |
+| `subsample_png_gradient_odd_rows` | 2 | 7 | 18 | 105 | 106 |
+| `jpeg_gray_ac_half_dc` | 1 | 0 | 59 | 122 | 121 |
+| `jpeg_gray_ac_large` | 1 | 0 | 8 | 106 | 105 |
+| `jpeg_gray_ac_negative` | 1 | 0 | 38 | 130 | 129 |
+| `jpeg_gray_ac_positive` | 1 | 0 | 33 | 130 | 129 |
 
 `jpeg_cmyk_conversion_ramps` traps in
 `CGColor.converted(to:intent:options:)`, and `jpeg_cmyk_drawn_ramps`

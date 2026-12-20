@@ -435,7 +435,10 @@ dictionaries, layouts and sample values.
 - Memory use, decoding time, and when decoding happens: no public value shows it.
 - Images of thousands of pixels, and whether a decoder limits the size.
 - ICC profiles other than sRGB, and the color conversion they need. A profile file with a free license
-  and samples from a drawn image would settle the arithmetic.
+  and samples from a drawn image would settle the arithmetic. Embed sRGB and Display P3 profiles
+  in otherwise identical PNG and JPEG inputs and record the decoded color space, provider samples
+  and drawn sRGB samples. The target presently recognizes the sRGB matrix and transfer curves and
+  reports unimplemented for embedded profiles it cannot identify as sRGB.
 - JPEG with 12 bits or arithmetic coding, lossless JPEG.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.

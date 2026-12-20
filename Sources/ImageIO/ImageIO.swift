@@ -237,6 +237,9 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
         default: return Int32(0)
         }
     }
+    if decoded.unsupported_profile != 0 {
+        nashiUnimplemented("CGImageSourceCreateImageAtIndex")
+    }
     guard success != 0 else { return nil }
     defer { nashi_source_free(decoded.pixels) }
     if type == "public.png" && nashi_png_subsample(&decoded, factor) == 0 { return nil }
