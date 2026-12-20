@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UINavigationController/large_unknown_before_negative",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "rootIsTop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "navigationViewLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootViewLoaded",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49c5402ff4e555408c059ef31029e68eaf0be474b38be1dc4463c94c095a8919"
+}
