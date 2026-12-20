@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TouchEvents/responder_forwarding_chain_touch",
+  "records": [
+    {
+      "key": "nilEventCalls",
+      "kind": "value",
+      "value": ["view", "controller", "window"]
+    },
+    {
+      "key": "nilEventCounts",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "nilEventTouchMatches",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "nilEventMatches",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "eventCalls",
+      "kind": "value",
+      "value": ["view", "controller", "window"]
+    },
+    {
+      "key": "eventCounts",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "eventTouchMatches",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "eventMatches",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5332a27777d0ce9c7961fd302263c7e17c1336386a88caef43c0cc0d008dceb7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/application_send_nil_target_delegate",
+  "records": [
+    {
+      "key": "delegateIsNext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acd83406aeeb171da4cfe77b2a2b9bdb76ae6487332892f936850326e4f8b0b1"
+}
