@@ -1,0 +1,293 @@
+{
+  "probe": "SwiftUI/ViewCore/geometry_deferred_environment_width",
+  "records": [
+    {
+      "key": "counts0",
+      "kind": "value",
+      "value": {
+        "closure": 1,
+        "owner": 1,
+        "parent": 1
+      }
+    },
+    {
+      "key": "values0",
+      "kind": "value",
+      "value": {
+        "closure": -1,
+        "owner": 0,
+        "parent": 17
+      }
+    },
+    {
+      "key": "frames0",
+      "kind": "value",
+      "value": {
+        "-1": [20.0, 62.0, 120.0, 153.0]
+      }
+    },
+    {
+      "key": "tree0",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 120.0, 180.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [20.0, 35.0, 120.0, 180.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 120.0, 180.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 125.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [20.0, 35.0, 120.0, 180.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateCounts0",
+      "kind": "value",
+      "value": {
+        "closure": 1,
+        "owner": 1,
+        "parent": 1
+      }
+    },
+    {
+      "key": "counts1",
+      "kind": "value",
+      "value": {
+        "closure": 2,
+        "owner": 2,
+        "parent": 2
+      }
+    },
+    {
+      "key": "values1",
+      "kind": "value",
+      "value": {
+        "closure": -1,
+        "owner": 0,
+        "parent": 23
+      }
+    },
+    {
+      "key": "frames1",
+      "kind": "value",
+      "value": {
+        "-1": [20.0, 62.0, 120.0, 153.0]
+      }
+    },
+    {
+      "key": "tree1",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 120.0, 180.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [20.0, 35.0, 120.0, 180.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 120.0, 180.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 125.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [20.0, 35.0, 120.0, 180.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateCounts1",
+      "kind": "value",
+      "value": {
+        "closure": 2,
+        "owner": 2,
+        "parent": 2
+      }
+    },
+    {
+      "key": "counts2",
+      "kind": "value",
+      "value": {
+        "closure": 3,
+        "owner": 2,
+        "parent": 2
+      }
+    },
+    {
+      "key": "values2",
+      "kind": "value",
+      "value": {
+        "closure": 23,
+        "owner": 0,
+        "parent": 23
+      }
+    },
+    {
+      "key": "frames2",
+      "kind": "value",
+      "value": {
+        "23": [20.0, 62.0, 250.0, 153.0]
+      }
+    },
+    {
+      "key": "tree2",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 250.0, 180.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [20.0, 35.0, 250.0, 180.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 250.0, 180.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [145.0, 125.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [20.0, 35.0, 250.0, 180.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateCounts2",
+      "kind": "value",
+      "value": {
+        "closure": 3,
+        "owner": 2,
+        "parent": 2
+      }
+    },
+    {
+      "key": "counts3",
+      "kind": "value",
+      "value": {
+        "closure": 4,
+        "owner": 3,
+        "parent": 3
+      }
+    },
+    {
+      "key": "values3",
+      "kind": "value",
+      "value": {
+        "closure": 29,
+        "owner": 0,
+        "parent": 29
+      }
+    },
+    {
+      "key": "frames3",
+      "kind": "value",
+      "value": {
+        "29": [20.0, 62.0, 250.0, 153.0]
+      }
+    },
+    {
+      "key": "tree3",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 250.0, 180.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [20.0, 35.0, 250.0, 180.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 250.0, 180.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [145.0, 125.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [20.0, 35.0, 250.0, 180.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateCounts3",
+      "kind": "value",
+      "value": {
+        "closure": 4,
+        "owner": 3,
+        "parent": 3
+      }
+    },
+    {
+      "key": "counts4",
+      "kind": "value",
+      "value": {
+        "closure": 5,
+        "owner": 3,
+        "parent": 3
+      }
+    },
+    {
+      "key": "values4",
+      "kind": "value",
+      "value": {
+        "closure": -1,
+        "owner": 0,
+        "parent": 29
+      }
+    },
+    {
+      "key": "frames4",
+      "kind": "value",
+      "value": {
+        "-1": [20.0, 62.0, 120.0, 153.0]
+      }
+    },
+    {
+      "key": "tree4",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 120.0, 180.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [20.0, 35.0, 120.0, 180.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 120.0, 180.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 125.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [20.0, 35.0, 120.0, 180.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateCounts4",
+      "kind": "value",
+      "value": {
+        "closure": 5,
+        "owner": 3,
+        "parent": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "032b9c61bb9b9d678268184c1b8f31f110228792fd916d6168b99fbee2b51415"
+}

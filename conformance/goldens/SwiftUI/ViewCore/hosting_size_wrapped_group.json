@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_wrapped_group",
+  "records": [
+    {
+      "key": "alone0",
+      "kind": "value",
+      "value": [0.0, 8.0]
+    },
+    {
+      "key": "beside0",
+      "kind": "value",
+      "value": [0.0, 16.0]
+    },
+    {
+      "key": "loaded0",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "alone1",
+      "kind": "value",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "beside1",
+      "kind": "value",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "loaded1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "alone2",
+      "kind": "value",
+      "value": [10.0, 28.0]
+    },
+    {
+      "key": "beside2",
+      "kind": "value",
+      "value": [10.0, 46.0]
+    },
+    {
+      "key": "loaded2",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a9ccdc0de0a4390515cfe289eaabb31744c1d0d00c67b17ca73dc3e681acef8"
+}

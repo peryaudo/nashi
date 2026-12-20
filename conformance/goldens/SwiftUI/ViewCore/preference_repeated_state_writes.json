@@ -1,0 +1,181 @@
+{
+  "probe": "SwiftUI/ViewCore/preference_repeated_state_writes",
+  "records": [
+    {
+      "key": "attachBodyCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attachBodyValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachDeliveryCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attachDeliveries",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attachWrites",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "layoutBodyCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "layoutBodyValues",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "layoutDeliveryCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "layoutDeliveries",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "layoutWrites",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "turn0BodyCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "turn0BodyValues",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "turn0DeliveryCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "turn0Deliveries",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "turn0Writes",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "turn1BodyCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "turn1BodyValues",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "turn1DeliveryCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "turn1Deliveries",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "turn1Writes",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "turn2BodyCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "turn2BodyValues",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "turn2DeliveryCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "turn2Deliveries",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "turn2Writes",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "afterSnapshotBodyCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "afterSnapshotBodyValues",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "afterSnapshotDeliveryCount",
+      "kind": "value",
+      "value": 51
+    },
+    {
+      "key": "afterSnapshotDeliveries",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51]
+    },
+    {
+      "key": "afterSnapshotWrites",
+      "kind": "value",
+      "value": 50
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05552a6597eb85c0911bd32260cbf4c36a8ea8a3257943679a09c69b2f2ed289"
+}
