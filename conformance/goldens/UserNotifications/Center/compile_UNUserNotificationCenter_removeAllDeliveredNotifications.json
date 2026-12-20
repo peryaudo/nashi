@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNUserNotificationCenter_removeAllDeliveredNotifications",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "929aca0837cef99c6c8855cbc656c214f2639a4854fcc37a994457a19e97b60b"
+}

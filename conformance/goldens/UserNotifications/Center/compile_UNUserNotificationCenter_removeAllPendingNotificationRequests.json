@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNUserNotificationCenter_removeAllPendingNotificationRequests",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90791cff0a525d773132a0d25f362271fc0c9268274f3ca56d0532147acec764"
+}

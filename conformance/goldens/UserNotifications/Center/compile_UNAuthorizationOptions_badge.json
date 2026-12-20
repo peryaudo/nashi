@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNAuthorizationOptions_badge",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ecf824ac0ada291ccca12b4e1f51a437effe1cd1f5faadf12c23d4443a7ccf9"
+}

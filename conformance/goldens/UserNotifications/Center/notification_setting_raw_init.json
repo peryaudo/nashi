@@ -1,0 +1,88 @@
+{
+  "probe": "UserNotifications/Center/notification_setting_raw_init",
+  "records": [
+    {
+      "key": "case_-1",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "case_0",
+      "kind": "value",
+      "value": "notSupported"
+    },
+    {
+      "key": "raw_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case_1",
+      "kind": "value",
+      "value": "disabled"
+    },
+    {
+      "key": "raw_1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "case_2",
+      "kind": "value",
+      "value": "enabled"
+    },
+    {
+      "key": "raw_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "case_3",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "case_4",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "case_5",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "case_10",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_10",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d14eee45fc7dd95b703d83c5aea1b6c7a4b103c28796cb22139193f330529494"
+}

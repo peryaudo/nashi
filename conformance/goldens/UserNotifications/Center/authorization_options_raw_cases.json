@@ -1,0 +1,53 @@
+{
+  "probe": "UserNotifications/Center/authorization_options_raw_cases",
+  "records": [
+    {
+      "key": "badge",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sound",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "alert",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "carPlay",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "criticalAlert",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "providesAppNotificationSettings",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "provisional",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "announcement",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "timeSensitive",
+      "kind": "value",
+      "value": 256
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75571df0f2cc9022668881bcb3ec768198570c91a87563ec7fd34d51da684ac5"
+}

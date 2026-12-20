@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/Center/two_fetches_agree",
+  "records": [
+    {
+      "key": "authorizationStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "identity_equality_hash",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "543a8ce0a98ee8abbe5be837cd68fa8b0937450ccc07e9fbfca266fb7469ab57"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_type_UNShowPreviewsSetting",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5f60f49a2f7b2b7be194a5f3e37c9347ef2eb9321b445eda88bccd66eb6ecc9"
+}

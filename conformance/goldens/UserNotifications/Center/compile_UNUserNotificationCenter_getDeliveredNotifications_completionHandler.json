@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNUserNotificationCenter_getDeliveredNotifications_completionHandler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c68c2f29c8b512069b9c986cf6ada4b9d44f7c277450ebc7cb911b5f25526435"
+}

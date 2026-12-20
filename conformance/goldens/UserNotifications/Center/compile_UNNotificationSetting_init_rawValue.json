@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNNotificationSetting_init_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa8ce4595bc243bd48aab6dad101b0ec5a512c7221e170e430d0a3becd871920"
+}

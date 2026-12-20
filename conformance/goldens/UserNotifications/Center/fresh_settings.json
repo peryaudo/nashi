@@ -1,0 +1,130 @@
+{
+  "probe": "UserNotifications/Center/fresh_settings",
+  "records": [
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "authorizationStatus",
+      "kind": "value",
+      "value": {
+        "case": "notDetermined",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "alertSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "alertStyle",
+      "kind": "value",
+      "value": {
+        "case": "none",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "announcementSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "badgeSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "carPlaySetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "criticalAlertSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "directMessagesSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "lockScreenSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "notificationCenterSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "providesAppNotificationSettings",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scheduledDeliverySetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "showPreviewsSetting",
+      "kind": "value",
+      "value": {
+        "case": "always",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "soundSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    },
+    {
+      "key": "timeSensitiveSetting",
+      "kind": "value",
+      "value": {
+        "case": "notSupported",
+        "rawValue": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "946e887ebe4ae0756683aba7f647e7c4f53edc8faedff2a59d21499f354bdc62"
+}

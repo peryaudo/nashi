@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNAuthorizationOptions_providesAppNotificationSettings",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7c3cff26c9f1c4e18bf50c4ea67fa726454aee60e33c39471e12d15a340a6a0"
+}

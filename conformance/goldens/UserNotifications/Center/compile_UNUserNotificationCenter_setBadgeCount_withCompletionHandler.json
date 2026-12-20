@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNUserNotificationCenter_setBadgeCount_withCompletionHandler",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bff391b6093ff3a05ba47a4c78433bdd80627db047a96b2575b4fcf5ed0ac2c2"
+}

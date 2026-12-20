@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/delegate_assignment",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee1d11d52b3ead91348383b3df17387f1507e6b493e29184a888da677fefcc87"
+}

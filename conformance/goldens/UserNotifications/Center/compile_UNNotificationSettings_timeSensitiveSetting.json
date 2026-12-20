@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNNotificationSettings_timeSensitiveSetting",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb387bded09de7db5b00f13f6dc05ae49eeb675cadac3ad5ec7814ea7dbebf45"
+}

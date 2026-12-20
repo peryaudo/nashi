@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/authorization_status_raw_cases",
+  "records": [
+    {
+      "key": "raw_values",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e682c7385df7c3d77294a2428c3353587956e371037614f28445e67bab771fc7"
+}

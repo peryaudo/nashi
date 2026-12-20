@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/delegate_clear",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "492b502357d10bc971dd35dbc17cf4b212d4d4328d8ddcfdd79fae3e67195785"
+}

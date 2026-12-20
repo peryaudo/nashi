@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/alert_style_raw_cases",
+  "records": [
+    {
+      "key": "raw_values",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b20a08fadcfbe5990c50f0be9009bd6b9555c7f5493aeb0c9392e831b1c9948e"
+}

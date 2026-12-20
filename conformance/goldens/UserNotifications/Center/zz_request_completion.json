@@ -1,0 +1,43 @@
+{
+  "probe": "UserNotifications/Center/zz_request_completion",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "answered",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "granted",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "settingsAnswered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68a74eb5c67b0810d418759d23a5c17d880f5123ad7d3b45541c44705e561a21"
+}

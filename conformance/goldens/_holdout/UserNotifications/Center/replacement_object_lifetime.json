@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/Center/replacement_object_lifetime",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0e623ad09270b3320f2bf1a82fcd8e0022a5c85d2a1abec52dcaa9d9402c46e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNAuthorizationOptions_announcement",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60d0a5747d71cc20ca2fa22c24ce2d7c54ec6f90fcc38a257c4e43da2c9e0fae"
+}

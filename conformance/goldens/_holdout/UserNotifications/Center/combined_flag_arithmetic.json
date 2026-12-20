@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/Center/combined_flag_arithmetic",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "unknown_bits",
+      "kind": "value",
+      "value": 18446744073709551614
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cf2da81547df2fbbbc60a30f7c2f14da2a32863eeef17d648e67c3a4cee74da"
+}

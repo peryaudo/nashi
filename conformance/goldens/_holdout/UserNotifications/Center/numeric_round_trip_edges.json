@@ -1,0 +1,68 @@
+{
+  "probe": "UserNotifications/Center/numeric_round_trip_edges",
+  "records": [
+    {
+      "key": "status_-2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "setting_-2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "style_-2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "previews_-2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "status_6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "setting_6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "style_6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "previews_6",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "status_11",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "setting_11",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "style_11",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "previews_11",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "008490bc0a73de214e0123c2c6a38728e17c07929814be6684e9169bbe73f5f4"
+}

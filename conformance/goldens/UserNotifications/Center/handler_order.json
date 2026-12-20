@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/handler_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "388b3364901b0caa298720f3d4d284fce99e48fcab7444188e15813ab8df6202"
+}

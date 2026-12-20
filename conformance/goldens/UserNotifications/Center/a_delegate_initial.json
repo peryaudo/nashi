@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/a_delegate_initial",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a92218f56930f229cbd2e24a2a0254e26b01eb08be2b7a58cf7d2d3805b05e51"
+}

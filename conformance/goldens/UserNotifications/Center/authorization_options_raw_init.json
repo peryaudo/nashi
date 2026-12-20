@@ -1,0 +1,28 @@
+{
+  "probe": "UserNotifications/Center/authorization_options_raw_init",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 18446744073709551615
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cd6dadb796796d2d34944128d5d75e949438e50de935701db01c7ed3f0fee5a"
+}

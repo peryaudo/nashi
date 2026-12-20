@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNAuthorizationOptions_timeSensitive",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81d4820c3b908b4a7252151aac12309a89dd35ad36302b5b0eabba517227b2e0"
+}

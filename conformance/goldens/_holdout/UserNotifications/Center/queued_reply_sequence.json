@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/queued_reply_sequence",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c85ca9d8cefb56ab67a93b3eff506d10bd4ed129574071588b809b1e08c4538e"
+}

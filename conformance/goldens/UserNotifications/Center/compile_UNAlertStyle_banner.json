@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNAlertStyle_banner",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0731362378d0e1565ebfd9a778ebc86d3bc3d3143292e89e9ba4f534fa4abb36"
+}

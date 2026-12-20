@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/Center/alternate_receiver_reference",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "480ca15ae1f118d5f203fd8d1d76b389537c8ba49d6e7747dfd55a11a6118370"
+}

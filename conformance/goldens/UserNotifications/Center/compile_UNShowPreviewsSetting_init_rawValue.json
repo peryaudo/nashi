@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNShowPreviewsSetting_init_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c9f2adcc99c165bdbfd9da92833a06483dd2c5a5cdcc2db68092f38757e194d"
+}

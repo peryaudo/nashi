@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNAlertStyle_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d23baf15c3b2f7a9d681f27095e6c2793ded5a0941073b1512706724e7b53e7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/current_background",
+  "records": [
+    {
+      "key": "identity_and_equality",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f84c012091bb213cb1dafe33c3262649fef0044a6c9cefa24c332d4952881c"
+}

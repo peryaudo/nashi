@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/Center/compile_UNUserNotificationCenterDelegate_openSettingsFor",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5cceeff1d8eec4e3d3fe7063be33dfe6e2c36901dda5437404933a6fff331a0"
+}

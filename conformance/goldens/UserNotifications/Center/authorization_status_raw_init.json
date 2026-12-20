@@ -1,0 +1,88 @@
+{
+  "probe": "UserNotifications/Center/authorization_status_raw_init",
+  "records": [
+    {
+      "key": "case_-1",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "case_0",
+      "kind": "value",
+      "value": "notDetermined"
+    },
+    {
+      "key": "raw_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case_1",
+      "kind": "value",
+      "value": "denied"
+    },
+    {
+      "key": "raw_1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "case_2",
+      "kind": "value",
+      "value": "authorized"
+    },
+    {
+      "key": "raw_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "case_3",
+      "kind": "value",
+      "value": "provisional"
+    },
+    {
+      "key": "raw_3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "case_4",
+      "kind": "value",
+      "value": "ephemeral"
+    },
+    {
+      "key": "raw_4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "case_5",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "case_10",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_10",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "312b22162167445ed43f24c497bb924c350436a7b8badcd354c1da934e6538da"
+}

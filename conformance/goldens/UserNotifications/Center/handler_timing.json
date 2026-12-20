@@ -1,0 +1,18 @@
+{
+  "probe": "UserNotifications/Center/handler_timing",
+  "records": [
+    {
+      "key": "beforeReturn",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mainThread",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af5fe87a4a41442baf34af5dbef499dd67fddd67c161d75f874c5d049eacb63"
+}

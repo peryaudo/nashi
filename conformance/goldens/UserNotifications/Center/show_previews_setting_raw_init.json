@@ -1,0 +1,88 @@
+{
+  "probe": "UserNotifications/Center/show_previews_setting_raw_init",
+  "records": [
+    {
+      "key": "case_-1",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "case_0",
+      "kind": "value",
+      "value": "always"
+    },
+    {
+      "key": "raw_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case_1",
+      "kind": "value",
+      "value": "whenAuthenticated"
+    },
+    {
+      "key": "raw_1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "case_2",
+      "kind": "value",
+      "value": "never"
+    },
+    {
+      "key": "raw_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "case_3",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "case_4",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "case_5",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "case_10",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_10",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72cd81ca491eb55c434fc893ef61de1f77bddd7835323f3c2b7c140cd288db3b"
+}

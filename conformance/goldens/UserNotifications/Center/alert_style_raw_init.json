@@ -1,0 +1,88 @@
+{
+  "probe": "UserNotifications/Center/alert_style_raw_init",
+  "records": [
+    {
+      "key": "case_-1",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "case_0",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "raw_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "case_1",
+      "kind": "value",
+      "value": "banner"
+    },
+    {
+      "key": "raw_1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "case_2",
+      "kind": "value",
+      "value": "alert"
+    },
+    {
+      "key": "raw_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "case_3",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "case_4",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_4",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "case_5",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "case_10",
+      "kind": "value",
+      "value": "unknown"
+    },
+    {
+      "key": "raw_10",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ba304fcc93e76a6760271e5f5e4642e6959b1a59b463e310329cf938143984"
+}
