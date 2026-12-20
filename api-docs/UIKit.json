@@ -12630,6 +12630,108 @@
       "compileProbe": "UIKit/UIImage/compile_UIImage_init_coder"
     },
     {
+      "name": "UIImage.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_NSCoding"
+    },
+    {
+      "name": "UIImage.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_NSSecureCoding"
+    },
+    {
+      "name": "UIImage.readableTypeIdentifiersForItemProvider",
+      "kind": "property",
+      "declaration": "class var readableTypeIdentifiersForItemProvider: [String] { get }",
+      "requirementOf": "NSItemProviderReading",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading/readabletypeidentifiersforitemprovider",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_NSItemProviderReading"
+    },
+    {
+      "name": "UIImage.object(withItemProviderData:typeIdentifier:)",
+      "kind": "method",
+      "declaration": "class func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self",
+      "requirementOf": "NSItemProviderReading",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderreading/object(withitemproviderdata:typeidentifier:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_NSItemProviderReading"
+    },
+    {
+      "name": "UIImage.writableTypeIdentifiersForItemProvider",
+      "kind": "property",
+      "declaration": "class var writableTypeIdentifiersForItemProvider: [String] { get }",
+      "requirementOf": "NSItemProviderWriting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/writabletypeidentifiersforitemprovider-swift.type.property",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_NSItemProviderWriting"
+    },
+    {
+      "name": "UIImage.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)",
+      "kind": "method",
+      "declaration": "func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress?",
+      "requirementOf": "NSItemProviderWriting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsitemproviderwriting/loaddata(withtypeidentifier:foritemprovidercompletionhandler:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_NSItemProviderWriting"
+    },
+    {
       "name": "UIImage:Copyable",
       "kind": "conformance",
       "declaration": "extension UIImage : Copyable",

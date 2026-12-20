@@ -8,7 +8,12 @@ internal import NashiRuntime
 
 // docs/spec/UIKit/UIImage.md, D1–D10 and U1–U10, U50–U52.
 @objc(UIImage)
-open class UIImage: NSObject, @unchecked Sendable {
+open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProviderWriting, @unchecked Sendable {
+    // Type references from the UIImage inventory; their own member inventories remain open.
+    open class Configuration: NSObject {}
+    open class SymbolConfiguration: Configuration {}
+    public enum DynamicRange {}
+
     @frozen public struct Orientation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int
         public init?(rawValue: Int) { self.rawValue = rawValue }
@@ -36,6 +41,53 @@ open class UIImage: NSObject, @unchecked Sendable {
         public static let tile = Self(rawValue: 0)!
         public static let stretch = Self(rawValue: 1)!
     }
+
+    // Other documented constructors and operations are outside the bitmap construction slice.
+    public init?(named name: String) { nashiUnimplemented("UIImage.init(named:)") }
+    public init?(named name: String, in bundle: Bundle?, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(named:in:compatibleWith:)") }
+    public init?(named name: String, in bundle: Bundle?, with configuration: Configuration?) { nashiUnimplemented("UIImage.init(named:in:with:)") }
+    public convenience init?(named name: String, in bundle: Bundle? = nil, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(named:in:variableValue:configuration:)") }
+    public required convenience init(imageLiteralResourceName name: String) { nashiUnimplemented("UIImage.init(imageLiteralResourceName:)") }
+    public init?(systemName name: String) { nashiUnimplemented("UIImage.init(systemName:)") }
+    public init?(systemName name: String, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(systemName:compatibleWith:)") }
+    public init?(systemName name: String, withConfiguration configuration: Configuration?) { nashiUnimplemented("UIImage.init(systemName:withConfiguration:)") }
+    public convenience init?(systemName name: String, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(systemName:variableValue:configuration:)") }
+    public init?(contentsOfFile path: String) { nashiUnimplemented("UIImage.init(contentsOfFile:)") }
+    public required init?(coder: NSCoder) { nashiUnimplemented("UIImage.init(coder:)") }
+    open class var supportsSecureCoding: Bool { nashiUnimplemented("UIImage.supportsSecureCoding") }
+    open func encode(with coder: NSCoder) { nashiUnimplemented("UIImage.encode(with:)") }
+    open class var readableTypeIdentifiersForItemProvider: [String] { nashiUnimplemented("UIImage.readableTypeIdentifiersForItemProvider") }
+    open class var writableTypeIdentifiersForItemProvider: [String] { nashiUnimplemented("UIImage.writableTypeIdentifiersForItemProvider") }
+    open class func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self { nashiUnimplemented("UIImage.object(withItemProviderData:typeIdentifier:)") }
+    open func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress? { nashiUnimplemented("UIImage.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)") }
+    open class func animatedImageNamed(_ name: String, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedImageNamed(_:duration:)") }
+    open class func animatedImage(with images: [UIImage], duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedImage(with:duration:)") }
+    open class func animatedResizableImageNamed(_ name: String, capInsets: UIEdgeInsets, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedResizableImageNamed(_:capInsets:duration:)") }
+    open class func animatedResizableImageNamed(_ name: String, capInsets: UIEdgeInsets, resizingMode: ResizingMode, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedResizableImageNamed(_:capInsets:resizingMode:duration:)") }
+    open func preparingForDisplay() -> UIImage? { nashiUnimplemented("UIImage.preparingForDisplay()") }
+    open func prepareForDisplay(completionHandler: @escaping @Sendable (UIImage?) -> Void) { nashiUnimplemented("UIImage.prepareForDisplay(completionHandler:)") }
+    open func byPreparingForDisplay() async -> UIImage? { nashiUnimplemented("UIImage.byPreparingForDisplay()") }
+    open func preparingThumbnail(of size: CGSize) -> UIImage? { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
+    open func prepareThumbnail(of size: CGSize, completionHandler: @escaping @Sendable (UIImage?) -> Void) { nashiUnimplemented("UIImage.prepareThumbnail(of:completionHandler:)") }
+    open func byPreparingThumbnail(ofSize size: CGSize) async -> UIImage? { nashiUnimplemented("UIImage.byPreparingThumbnail(ofSize:)") }
+    open func withConfiguration(_ configuration: Configuration) -> UIImage { nashiUnimplemented("UIImage.withConfiguration(_:)") }
+    open func applyingSymbolConfiguration(_ configuration: SymbolConfiguration) -> UIImage? { nashiUnimplemented("UIImage.applyingSymbolConfiguration(_:)") }
+    open func imageFlippedForRightToLeftLayoutDirection() -> UIImage { nashiUnimplemented("UIImage.imageFlippedForRightToLeftLayoutDirection()") }
+    open func imageWithoutBaseline() -> UIImage { nashiUnimplemented("UIImage.imageWithoutBaseline()") }
+    open func withBaselineOffset(fromBottom baselineOffset: CGFloat) -> UIImage { nashiUnimplemented("UIImage.withBaselineOffset(fromBottom:)") }
+    open class var add: UIImage { nashiUnimplemented("UIImage.add") }
+    open class var remove: UIImage { nashiUnimplemented("UIImage.remove") }
+    open class var actions: UIImage { nashiUnimplemented("UIImage.actions") }
+    open class var checkmark: UIImage { nashiUnimplemented("UIImage.checkmark") }
+    open class var strokedCheckmark: UIImage { nashiUnimplemented("UIImage.strokedCheckmark") }
+    open var configuration: Configuration? { nashiUnimplemented("UIImage.configuration") }
+    open var symbolConfiguration: SymbolConfiguration? { nashiUnimplemented("UIImage.symbolConfiguration") }
+    open var traitCollection: UITraitCollection { nashiUnimplemented("UIImage.traitCollection") }
+    open func imageRestrictedToStandardDynamicRange() -> UIImage { nashiUnimplemented("UIImage.imageRestrictedToStandardDynamicRange()") }
+    public func heicData() -> Data? { nashiUnimplemented("UIImage.heicData()") }
+    open func stretchableImage(withLeftCapWidth leftCapWidth: Int, topCapHeight: Int) -> UIImage { nashiUnimplemented("UIImage.stretchableImage(withLeftCapWidth:topCapHeight:)") }
+    open var leftCapWidth: Int { nashiUnimplemented("UIImage.leftCapWidth") }
+    open var topCapHeight: Int { nashiUnimplemented("UIImage.topCapHeight") }
 
     private let backing: CGImage?
     private let storedScale: CGFloat
@@ -163,3 +215,5 @@ open class UIImage: NSObject, @unchecked Sendable {
     public func pngData() -> Data? { nashiUnimplemented("UIImage.pngData()") }
     public func jpegData(compressionQuality: CGFloat) -> Data? { nashiUnimplemented("UIImage.jpegData(compressionQuality:)") }
 }
+
+public struct UIImageReader {}

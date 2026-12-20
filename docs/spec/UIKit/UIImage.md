@@ -56,7 +56,13 @@ member inventory and the enumerations `UIImage.Orientation`, `UIImage.RenderingM
   forms are documented on the completion-handler pages and have their own entries and probes.
   The class entry now has `membersTranscribed: true`. The nested `Configuration`, `SymbolConfiguration`
   and `DynamicRange` types and the related top-level `UIImageReader` have type references; their own
-  member inventories are outside this item's construction slice.
+  member inventories are outside this item's construction slice. The target declares these
+  type references and the class members whose signature types exist. NSCoding, NSSecureCoding
+  and the Foundation item-provider protocols have declaration-only witnesses; their required
+  member signatures are documented by the protocol entries in `api-docs/Foundation.json`. The
+  target judge passes 55 of the 64 additional compile probes. The nine that require CIImage,
+  ImageResource, UIImageAsset or the two UIKit protocols await those declarations, as listed
+  in the known gaps.
   Oracle request `001797767881306-45606a48` rejected the six alternate initializer spellings on [I]
   as renamed: the uppercase `CGImage` and `CIImage` labels are lowercase, and the two `inBundle`
   overloads use `in:compatibleWith:` and `in:with:`. The inventory keeps the current signatures;
@@ -547,7 +553,7 @@ No public golden for this area records a process ending.
 
 ## Probe coverage
 
-The 204 public goldens cover the compile references, enum raw-value domains,
+The 268 public goldens cover the compile references, enum raw-value domains,
 CGImage and independent PNG/JPEG inputs, bitmap attributes, orientation,
 drawing in renderer and pushed contexts, all 28 blend modes, rendering and
 tint, caps and alignment, encoding, renderer format and equality. The

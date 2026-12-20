@@ -4,8 +4,8 @@
 `UIKit/UIImage` covers images made at run time from a `CGImage` or from PNG and JPEG data. The
 members and conformances below are named on
 https://developer.apple.com/documentation/uikit/uiimage (read 2026-12-19 and 2026-12-20).
-The class inventory now has compile probes for these declarations, with their oracle observations
-pending. Their runtime behavior remains outside the M6 construction slice.
+The class inventory now has oracle goldens for these compile probes. Their runtime behavior
+remains outside the M6 construction slice.
 
 - Asset catalogs: `init(named:)`, `init(named:in:compatibleWith:)`, `init(named:in:with:)`,
   `init(imageLiteralResourceName:)`, `init(resource:)`, `imageAsset`. They need a compiled catalog in the
@@ -49,21 +49,23 @@ The two asynchronous preparation forms are also transcribed and probed. Oracle r
 `001797767881306-45606a48` rejected all six alternate initializer spellings as renamed. Their entries
 were removed and their probes repaired to reference the current initializer signatures directly.
 
-These public compile probes require other modules or types, whose declarations must be available
-on the target for the corresponding references to compile. If missing, the probes remain unskipped.
+These nine public compile probes remain failing because their signature types or protocols are
+missing. They remain unskipped and unedited.
 
-- `compile_UIImage_ciImage`, `compile_UIImage_init_ciImage`,
-  `compile_UIImage_init_ciImage_scale_orientation`, `compile_UIImage_init_CIImage_legacy`,
-  `compile_UIImage_init_CIImage_scale_orientation_legacy` require CoreImage's `CIImage`.
-- `compile_UIImage_init_resource` requires DeveloperToolsSupport's `ImageResource`.
-- `compile_UIImage_conforms_JournalingSuggestionAsset`: request `001797767881306-45606a48`
-  reported that the simulator SDK has no importable JournalingSuggestions module. The conformance
-  therefore has no current inventory entry. The repaired probe records whether the module is
-  available and checks the conformance only when available.
-- `compile_UIImage_imageAsset` requires `UIImageAsset`.
-- `compile_UIImage_conforms_NSItemProviderReading`, `compile_UIImage_conforms_NSItemProviderWriting`
-  and `compile_UIImage_conforms_UIItemProviderPresentationSizeProviding` require the corresponding
-  item-provider protocols.
+- `compile_UIImage_ciImage` — CoreImage's CIImage.
+- `compile_UIImage_init_ciImage` — CoreImage's CIImage.
+- `compile_UIImage_init_ciImage_scale_orientation` — CoreImage's CIImage.
+- `compile_UIImage_init_CIImage_legacy` — CoreImage's CIImage.
+- `compile_UIImage_init_CIImage_scale_orientation_legacy` — CoreImage's CIImage.
+- `compile_UIImage_init_resource` — DeveloperToolsSupport's ImageResource.
+- `compile_UIImage_imageAsset` — UIKit's UIImageAsset.
+- `compile_UIImage_conforms_UIItemProviderPresentationSizeProviding` — UIKit's presentation-size protocol.
+- `compile_UIImage_conforms_UIAccessibilityIdentification` — UIKit's accessibility identification protocol.
+
+The Foundation reading, writing and coding protocols are available, and UIImage declares their
+required witnesses. `compile_UIImage_conforms_JournalingSuggestionAsset` passes by recording the
+absence of the JournalingSuggestions module, also observed in oracle request
+`001797767881306-45606a48`. The conformance has no current inventory entry.
 
 `UIEdgeInsets` (https://developer.apple.com/documentation/uikit/uiedgeinsets), the type of `capInsets` and
 `alignmentRectInsets`, is owned by `UIKit/UIScrollView`, which transcribes and declares it.
@@ -73,7 +75,7 @@ on the target for the corresponding references to compile. If missing, the probe
 The target implements the construction and attribute APIs. Drawing, tinting, resizing and
 encoding await their later implementations. The remaining public probes below are unedited and
 unskipped. The target judge (`make conform FILTER=UIKit/UIImage`) reported
-`public 111/204 PASS (12 FAIL, 81 TRAP)`. The truncated JPEG probe now reaches
+`public 166/268 PASS (21 FAIL, 81 TRAP)`. The truncated JPEG probe now reaches
 the unimplemented renderer initializer, as do the other mixed decode/drawing probes.
 IDs are relative to `UIKit/UIImage/`.
 
