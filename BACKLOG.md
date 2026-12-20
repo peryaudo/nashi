@@ -37,7 +37,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M7 First app first: text (ADR-0261)
 
-- [ ] fix nashi/DefaultSystemFont -- Nashi brings a default system font: the Regular, Bold, Italic and Bold Italic files of Liberation Sans 2.1.5, unmodified, lie in `ThirdParty/liberation-fonts/` with their license file and have rows in `THIRD_PARTY_NOTICES.md` and `NOTICE` that `tools/license-check` accepts unchanged, and an app built by `nashi build` and started with no `NASHI_SYSTEM_FONT_` variable resolves each of the four faces of the system styles to these files, reached in a way the `nashi` script and `Sources/` carry and the item's ADR states; each `NASHI_SYSTEM_FONT_` variable that is set takes precedence for its face, and one that is set and names no usable font still ends the process with the message that names it, never a silent return to the default. Unit tests show the four faces without variables, the precedence of each variable, and the message. Nothing under `conformance/fonts`, no probe or golden and nothing under `tools/` or `harness/` changes: tests, probes and `tools/app-scenario` keep the font files they set now.
 
 
 ## M10 First app first: UIKit (ADR-0261)
