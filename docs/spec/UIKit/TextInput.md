@@ -172,3 +172,22 @@ Each item names the open answers and the probe that separates them.
   reaches `insertText(_:)` per typed key (whole string or per character) by logging each call's argument.
 - `attributedText` after `text` is set (D11), and the field's display of the text.
 - `inputView`, `inputAccessoryView`, `reloadInputViews()`, and the keyboard showing on acquisition (D1, D2).
+
+## Probe coverage
+
+The existing member and type compile probes in TouchEvents and KeyboardNotifications remain the compile probes
+referenced by `api-docs/UIKit.json`. TextInput additionally checks subclass override signatures for the five responder
+members and construction of a field with the inherited frame initializer.
+
+Public TextInput probes exercise U1–U9 and U11: transfer and repeat query counts, removal callback order, acquisition
+after refusing removal, key-window changes and movement between windows, acquisition in hidden or non-key windows,
+hidden views and non-view responders, insertion position, grapheme deletion, line breaks and field eligibility.
+Direct key input into a focused field also records the resulting text and whether focus survives editing.
+The existing TouchEvents probes cover ordinary acquisition, resignation, refusal, transfer and removal and direct
+key input on detached fields. U10 is outside the editing interaction scope of this item. U12 requires injected touch
+delivery and remains in the gaps file. The new probes await oracle answers.
+
+## Holdout coverage
+
+The protected sources under `conformance/holdout/` sample candidate refusal during focus transfer, insertion into
+non-empty text and deletion of extended grapheme clusters, each with a public counterpart using different inputs.
