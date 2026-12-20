@@ -17,6 +17,9 @@ An entry named here has no specified behavior: it is inventory.
 - `present_then_dismiss_animated`: its refreshed golden still stops inside the animated dismissal, even after completion-driven
   root setup and a 0.94-second dismissal bound. Both companion probes with a single animated leg pass on the target, but the
   oracle has not recorded the end of the pair with both legs animated.
+  The root setup and dismissal bounds already total 0.97 seconds, so a
+  longer wait cannot be given while preserving the one-second probe limit.
+  The completed pair with both callback arguments true remains unverified.
 
 ## Adaptivity
 
@@ -134,4 +137,5 @@ The compile probes waiting for these types are named below (the
   compile probes, `present_then_dismiss_animated`, `sheet_structure`, and `window_vertical_overlap`.
 - `window_below_top`, `window_horizontal_overlap`, and all eight integer-height sweep probes pass after implementing the measured
   root top threshold of 480 points. `window_vertical_overlap` still differs in the root bottom at height 600 and y 260 or 274,
-  and the window's top at height 790 and y 100. Those rules require further oracle observations described under Not probed in the memo.
+  and the window's top at height 790 and y 100. The new fixed-bottom and
+  window-top sweeps await oracle answers. See Not probed in the memo.

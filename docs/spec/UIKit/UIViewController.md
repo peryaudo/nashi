@@ -461,9 +461,17 @@ The presenting controller A is the root of a visible key window of the screen's 
 - The window's own top inset becomes 62 at height 790, y 100, despite the window starting below the top strip and its geometry matching
   the request (`window_vertical_overlap`). It was zero at height 774, whose bottom equals the screen bottom. Vary height between 774
   and 790 and vary the origin at fixed heights in that range to distinguish a height threshold from a screen-edge overlap rule.
+  The new `window_top_sweep_y{70,100,140}_774_790` probes record each
+  integer height at three fixed origins. `window_top_origin_sweep` varies
+  y at height 782 across the top strip and the screen-bottom crossing.
+  Each sample records both insets, frames and bounds. Oracle answers pending.
   The root bottom remains zero at height 600 and y 260 or 274 despite window bottom insets of 20 or 34. At height 760 or 774 and y 100,
   the root bottom equals the window bottom. Compare windows with equal bottom edges but different heights, and sweep heights between
   600 and 760, to establish when the root includes its window's bottom overlap.
+  The new `window_bottom_sweep_b{860,874}_<first>_<last>` probes sweep
+  every integer height in that interval at fixed bottom edges 860 and 874,
+  with x and width unchanged. Each records both insets, frames and bounds.
+  Oracle answers pending.
   The root's top threshold is established at integer heights 479 and 480 at two origins. Fractional heights around that boundary and
   small windows overlapping the top strip remain unmeasured.
 
@@ -471,10 +479,22 @@ The presenting controller A is the root of a visible key window of the screen's 
   controller's view in a visible window, each as a dangerous probe.
 - The two-animation immediate pair runs past the 0.94-second completion bound on the oracle even with completion-driven root setup.
   The one-animated-leg companion probes record the complete dismissal. The last callbacks and completion with both legs animated
-  remain unmeasured.
+  remain unmeasured. The two-animation sequence has failed to complete in
+  both the 0.88-second and the 0.94-second observation windows. The
+  latter already uses 0.97 seconds of bounded run-loop time including
+  initial appearance. Raising the bound further would leave insufficient
+  time for setup, teardown and recording under R19. The completed
+  single-animation pairs are the available observations for the two
+  corresponding callback sequences.
 - Replacing the root repeatedly before a run-loop turn, including A to B to C and A to B to nil, and manual appearance forwarding
   through a subtree after a container disables automatic forwarding. The target preserves each pending disappearance and forwards
-  manual transitions according to D10 and D11; the callback logs for these inputs have not been recorded.
+  manual transitions according to D10 and D11. The new
+  `root_rapid_replacement` and `root_rapid_removal` probes record the
+  interleaved callbacks, assignment markers and final attachment state.
+  `manual_forwarding_subtree` records manual forwarding to a child and
+  grandchild inside a visible container with forwarding disabled, and
+  `manual_transition_outer_disabled` records manual transitions on the
+  outer container itself. Both record subsequent layout. Oracle answers pending.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
