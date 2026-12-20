@@ -198,11 +198,6 @@ for other system sizes. This does not establish the optical-sizing rule.
   complete data for the actual discrete design domain, is needed.
 - The identity and characteristics of the unknown-style fallback at
   other sizes after descriptor conversion or resizing.
-- Nonpositive and nonfinite sizes in `withSize(_:)` and in descriptor
-  initialization (apart from the measured descriptor size zero), and
-  nonfinite raw weights passed to the weighted system factory. Separate
-  calls recording metrics or process termination would establish their
-  boundary behavior.
 
 - A value under `.font` that is not a `UIFont`, for example a `String`.
 - Text without `.font`: it needs Helvetica, which is no test font. `("ab" as NSString).size(withAttributes: nil)` would settle it.
@@ -210,7 +205,7 @@ for other system sizes. This does not establish the optical-sizing rule.
 
 ## Probe coverage
 
-The public set records S1–S18. The system-font width comparisons in S7–S9
+The public set records S1–S19. The system-font width comparisons in S7–S9
 record equality of measured widths, without recording the face of a system
 font. Each of the seven first-app styles has independent single-line
 measurements under `UIKit/SystemFont`, using the strings from the trial.
@@ -221,7 +216,9 @@ The holdout coverage samples system metrics at other sizes and weights,
 preferred-style metrics and nil-trait equivalence, named-font metrics,
 measurement and resizing, and single-line system-font text with other
 strings. Additional samples cover intermediate optical sizes, custom weights
-and resizing across the optical-size transition. Its full sources are under
+and resizing across the optical-size transition. Further samples exercise
+resize and descriptor-size boundaries and nonfinite system weights. Its full
+sources are under
 `conformance/holdout/`.
 
 
@@ -277,3 +274,19 @@ documented difference under the system-font goal. The current
 replacement choice permits no string-specific adjustments or
 golden-derived width correction. No existing width-equality check or
 comparison tolerance has been changed.
+
+
+## Further unspecified factory boundaries
+
+- S19. For `withSize(_:)` and `UIFont.init(descriptor:size:)`, are zero,
+  negative, NaN and signed infinite sizes treated like the system or
+  named factories, or do they preserve the original descriptor size or
+  terminate the process? Independent public probes use a weighted system
+  font, a preferred headline font and a registered BIZ UDGothic font as
+  the original. Each records the seven metrics, classifying nonfinite
+  outputs as strings, with one boundary call per probe. The descriptor
+  size-zero result can be compared with S9. Separate weighted system
+  factory probes at 17 and 28 points test raw weights of NaN and both
+  signs of infinity, distinguishing defaulting, endpoint selection and
+  other metric results. Each of these inputs could terminate the oracle
+  process. Its outcome must be observed before inferring a precondition.
