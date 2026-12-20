@@ -348,7 +348,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.preservesSuperviewLayoutMargins") }
     }
     open func layoutMarginsDidChange() { nashiUnimplemented("UIView.layoutMarginsDidChange()") }
-    open var safeAreaInsets: UIEdgeInsets { nashiUnimplemented("UIView.safeAreaInsets") }
+    open var safeAreaInsets: UIEdgeInsets {
+        guard let host = (self as? UIWindow) ?? window, !host.isHidden, !isHidden else { return .zero }
+        // Pinned screen safe area, UIScrollView/adjusted_window_small.
+        let screenFrame = host.screen.bounds
+        let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+        return UIEdgeInsets(top: min(rect.height, max(0, screenFrame.minY + 62 - rect.minY)),
+                            left: 0, bottom: min(rect.height, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
+    }
     open func safeAreaInsetsDidChange() { nashiUnimplemented("UIView.safeAreaInsetsDidChange()") }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }

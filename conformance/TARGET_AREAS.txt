@@ -97,6 +97,7 @@ UIKit/UIColor
 CoreGraphics/BitmapContext
 QuartzCore/CALayer
 QuartzCore/LayerRender
+UIKit/UIScrollView
 UIKit/UIView
 CoreGraphics/EdgeCoverage
 UIKit/SolidColorViews

@@ -5,29 +5,32 @@ import Foundation
 import CoreGraphics
 internal import NashiRuntime
 
-public struct UIEdgeInsets: Equatable, Codable, Sendable {
-    public var top: CGFloat {
-        get { nashiUnimplemented("UIEdgeInsets.top") }
-        set { nashiUnimplemented("UIEdgeInsets.top") }
+@frozen public struct UIEdgeInsets: Equatable, Codable, Sendable, BitwiseCopyable {
+    public var top: CGFloat
+    public var left: CGFloat
+    public var bottom: CGFloat
+    public var right: CGFloat
+    public static let zero = UIEdgeInsets()
+    public init() { self.init(top: 0, left: 0, bottom: 0, right: 0) }
+    public init(top: CGFloat, left: CGFloat, bottom: CGFloat, right: CGFloat) {
+        self.top = top
+        self.left = left
+        self.bottom = bottom
+        self.right = right
     }
-    public var left: CGFloat {
-        get { nashiUnimplemented("UIEdgeInsets.left") }
-        set { nashiUnimplemented("UIEdgeInsets.left") }
+    public init(from decoder: any Decoder) throws {
+        var container = try decoder.unkeyedContainer()
+        self.init(top: try container.decode(CGFloat.self), left: try container.decode(CGFloat.self),
+                  bottom: try container.decode(CGFloat.self), right: try container.decode(CGFloat.self))
     }
-    public var bottom: CGFloat {
-        get { nashiUnimplemented("UIEdgeInsets.bottom") }
-        set { nashiUnimplemented("UIEdgeInsets.bottom") }
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.unkeyedContainer()
+        try container.encode(top)
+        try container.encode(left)
+        try container.encode(bottom)
+        try container.encode(right)
     }
-    public var right: CGFloat {
-        get { nashiUnimplemented("UIEdgeInsets.right") }
-        set { nashiUnimplemented("UIEdgeInsets.right") }
-    }
-    public static var zero: UIEdgeInsets { nashiUnimplemented("UIEdgeInsets.zero") }
-    public init() { nashiUnimplemented("UIEdgeInsets.init()") }
-    public init(top: CGFloat, left: CGFloat, bottom: CGFloat, right: CGFloat) { nashiUnimplemented("UIEdgeInsets.init(top:left:bottom:right:)") }
-    public init(from decoder: any Decoder) throws { nashiUnimplemented("UIEdgeInsets.init(from:)") }
-    public func encode(to encoder: any Encoder) throws { nashiUnimplemented("UIEdgeInsets.encode(to:)") }
 }
 
 @available(swift, deprecated: 4.2, message: "Use == operator instead.")
-public func UIEdgeInsetsEqualToEdgeInsets(_ insets1: UIEdgeInsets, _ insets2: UIEdgeInsets) -> Bool { nashiUnimplemented("UIEdgeInsetsEqualToEdgeInsets(_:_:)") }
+public func UIEdgeInsetsEqualToEdgeInsets(_ insets1: UIEdgeInsets, _ insets2: UIEdgeInsets) -> Bool { insets1 == insets2 }

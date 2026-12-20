@@ -3,7 +3,7 @@
 
 Spec memo for `UIScrollView` as a view whose bounds origin is the content offset: content size, offset and insets, and
 the programmatic change of the offset. Statements under "Documented behavior" are own-words summaries of the cited pages.
-No oracle observation has been made yet; every S-number below is open.
+Oracle answers for S1–S24 are recorded below.
 
 ## Sources
 
@@ -229,7 +229,7 @@ Public probes exercise S1–S24, including the entire listed enum case domains, 
 layout and inset callbacks, window and detached adjustment, and structural snapshots. Compile probes
 cover the entries with a `compileProbe` in this area. The holdout samples size and offset storage,
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
-programmatic movement, and hierarchy snapshots with alternate inputs. The oracle has not run.
+programmatic movement, and hierarchy snapshots with alternate inputs. Public goldens have been collected.
 Animated end-state probes bound run-loop driving to less than one second as required by R19.
 
 ## Ended the process
@@ -242,3 +242,26 @@ coordinates for valid bounds geometry. Both crashed probes were discarded. Publi
 the state just before the setter and the offset and bounds for finite coordinates with the same
 other inputs, including a large finite coordinate. The nonfinite content size and inset probes
 remain separate.
+
+
+## Oracle answers
+
+- S1: `defaults_init` and `defaults_frame` show zero size, offset and insets, automatic adjustment, clipping and layer masking on, absent background, opaque, and no children.
+- S2: The five raw-value probes record sequential values starting at zero in their listed case order, and preserve unknown integer raw values. The rates are 0.998 and 0.99.
+- S3–S5: `offset_bounds`, `bounds_origin`, `bounds_whole`, `layer_bounds` and `offset_conversion` establish the shared bounds origin and unchanged child frame.
+- S6–S9: The offset property and method probes retain out-of-range offsets, even with bouncing disabled. `offset_precision` records 10.1 as 10 and 1/3 unchanged, consistent with alignment to the pinned screen scale. `size_shrink` and `size_shrink_layout` clamp to the smaller content extent and then zero on frame growth. `frame_resize` and `bounds_resize` preserve an in-range offset.
+- S10–S13: `animated_immediate_detached` records the final offset immediately. `animated_immediate_window` records the initial offset. The end-state probes record the requested offset, including beyond the content, and the last requested offset wins.
+- S14–S15: `inset_offset_empty` moves an empty view to the negative leading insets. `inset_offset_zero` and `inset_offset_nonzero` preserve the offset with content present. Both detached adjustment probes return the assigned insets.
+- S16–S17: The window adjustment probes record top 62 and bottom 34 for the full pinned screen, and zero inside the safe area. Automatic and scrollable axes add vertical safe area when content height exceeds bounds height, including by one point, or vertical bouncing is forced. Always adds the entire safe area.
+- S18–S19: `adjusted_entry_offset` moves to negative top on entry and zero on switching to never, then stays zero on switching back. `adjusted_callback_entry` records the adjusted inset and moved offset inside the callback. `adjusted_callback` records one callback per changed inset and none on identical values or behavior-only changes without safe area.
+- S20: `layout_changes` records layout for changed offset or bounds origin, but none for identical offset, size or inset changes in that setup.
+- S21–S22: `size_precision` and `size_storage` preserve size values. `edge_insets_coding` confirms the unkeyed representation. `edge_insets_equality` records field equality and `edge_insets_description` the imported struct spelling.
+- S23: The snapshots show unmodified child frames. The offset snapshots include two transparent indicator subtrees, absent in the zero, inset and small-content snapshots.
+- S24: `size_nan`, `size_infinity`, `inset_nan` and `inset_infinity` retain the assigned nonfinite values. Nonfinite offsets terminate the process as described above.
+
+## Not probed
+
+- Indicator geometry for intermediate viewport sizes, single-axis scrolling, offsets beyond the content, and nonzero insets. The snapshots establish the presence of indicator subtrees and their geometry in the recorded cases, but do not determine their general layout rule.
+- Fractional offsets surrounding a half-pixel boundary, including negative offsets and direct bounds origin changes, to determine alignment and tie behavior.
+- Size and frame changes with existing negative or beyond-end offsets, where the content grows rather than shrinks.
+- Changes to adjusted insets with an existing nonzero offset on window entry or subsequent window visibility changes.

@@ -18,25 +18,97 @@ open class UIScrollView: UIView {
         get { nashiUnimplemented("UIScrollView.delegate") }
         set { nashiUnimplemented("UIScrollView.delegate") }
     }
-    open var contentSize: CGSize {
-        get { nashiUnimplemented("UIScrollView.contentSize") }
-        set { nashiUnimplemented("UIScrollView.contentSize") }
+    public override init(frame: CGRect) {
+        super.init(frame: frame)
+        clipsToBounds = true
+    }
+    public required init?(coder: NSCoder) { nashiUnimplemented("UIScrollView.init(coder:)") }
+
+    private var opaque = true
+    open override var isOpaque: Bool {
+        get { opaque }
+        set { opaque = newValue }
+    }
+    open var contentSize: CGSize = .zero {
+        didSet {
+            if oldValue != contentSize { constrainOffset() }
+            updateAdjustedInset()
+        }
+    }
+    open override var frame: CGRect {
+        get { super.frame }
+        set {
+            let oldSize = bounds.size
+            super.frame = newValue
+            if oldSize != bounds.size { constrainOffset() }
+            updateAdjustedInset()
+        }
     }
     open var contentOffset: CGPoint {
-        get { nashiUnimplemented("UIScrollView.contentOffset") }
-        set { nashiUnimplemented("UIScrollView.contentOffset") }
+        get { bounds.origin }
+        set {
+            precondition(newValue.x.isFinite && newValue.y.isFinite)
+            let scale = UIScreen.main.scale
+            func aligned(_ value: CGFloat) -> CGFloat {
+                let pixels = value * scale
+                return pixels.isFinite ? pixels.rounded() / scale : value
+            }
+            bounds.origin = CGPoint(x: aligned(newValue.x), y: aligned(newValue.y))
+        }
     }
-    open func setContentOffset(_ contentOffset: CGPoint, animated: Bool) { nashiUnimplemented("UIScrollView.setContentOffset(_:animated:)") }
-    open var adjustedContentInset: UIEdgeInsets { nashiUnimplemented("UIScrollView.adjustedContentInset") }
-    open var contentInset: UIEdgeInsets {
-        get { nashiUnimplemented("UIScrollView.contentInset") }
-        set { nashiUnimplemented("UIScrollView.contentInset") }
+    private func constrainOffset() {
+        let inset = adjustedContentInset
+        var offset = contentOffset
+        if contentSize.width.isFinite && inset.left.isFinite && inset.right.isFinite {
+            offset.x = min(max(offset.x, -inset.left), max(-inset.left, contentSize.width - bounds.width + inset.right))
+        }
+        if contentSize.height.isFinite && inset.top.isFinite && inset.bottom.isFinite {
+            offset.y = min(max(offset.y, -inset.top), max(-inset.top, contentSize.height - bounds.height + inset.bottom))
+        }
+        if offset != contentOffset { contentOffset = offset }
     }
-    open var contentInsetAdjustmentBehavior: UIScrollView.ContentInsetAdjustmentBehavior {
-        get { nashiUnimplemented("UIScrollView.contentInsetAdjustmentBehavior") }
-        set { nashiUnimplemented("UIScrollView.contentInsetAdjustmentBehavior") }
+    open func setContentOffset(_ contentOffset: CGPoint, animated: Bool) {
+        self.contentOffset = contentOffset
     }
-    open func adjustedContentInsetDidChange() { nashiUnimplemented("UIScrollView.adjustedContentInsetDidChange()") }
+    open var adjustedContentInset: UIEdgeInsets {
+        let safe = safeAreaInsets
+        let vertical = contentInsetAdjustmentBehavior == .always ||
+            (contentInsetAdjustmentBehavior != .never && (contentSize.height > bounds.height || alwaysBounceVertical))
+        let horizontal = contentInsetAdjustmentBehavior == .always ||
+            (contentInsetAdjustmentBehavior != .never && (contentSize.width > bounds.width || alwaysBounceHorizontal))
+        return UIEdgeInsets(top: contentInset.top + (vertical ? safe.top : 0),
+                            left: contentInset.left + (horizontal ? safe.left : 0),
+                            bottom: contentInset.bottom + (vertical ? safe.bottom : 0),
+                            right: contentInset.right + (horizontal ? safe.right : 0))
+    }
+    private var previousAdjustedInset: UIEdgeInsets = .zero
+    private var hasEnteredVisibleWindow = false
+    private func updateAdjustedInset(followLeadingEdge: Bool = false) {
+        let adjusted = adjustedContentInset
+        let previous = previousAdjustedInset
+        guard adjusted != previous else { return }
+        previousAdjustedInset = adjusted
+        var offset = contentOffset
+        if followLeadingEdge {
+            if offset.x == -previous.left && adjusted.left.isFinite { offset.x = -adjusted.left }
+            if offset.y == -previous.top && adjusted.top.isFinite { offset.y = -adjusted.top }
+        }
+        if offset != contentOffset { contentOffset = offset }
+        adjustedContentInsetDidChange()
+    }
+    open var contentInset: UIEdgeInsets = .zero {
+        didSet { updateAdjustedInset(followLeadingEdge: contentSize == .zero) }
+    }
+    open var contentInsetAdjustmentBehavior: UIScrollView.ContentInsetAdjustmentBehavior = .automatic {
+        didSet { updateAdjustedInset(followLeadingEdge: contentInsetAdjustmentBehavior == .never) }
+    }
+    open func adjustedContentInsetDidChange() {} // Default callback, memo D16.
+    open override func layoutSubviews() {
+        super.layoutSubviews()
+        let visible = window?.isHidden == false
+        updateAdjustedInset(followLeadingEdge: visible && !hasEnteredVisibleWindow)
+        hasEnteredVisibleWindow = visible
+    }
     open var isScrollEnabled: Bool {
         get { nashiUnimplemented("UIScrollView.isScrollEnabled") }
         set { nashiUnimplemented("UIScrollView.isScrollEnabled") }
@@ -53,10 +125,7 @@ open class UIScrollView: UIView {
         get { nashiUnimplemented("UIScrollView.scrollsToTop") }
         set { nashiUnimplemented("UIScrollView.scrollsToTop") }
     }
-    open var bounces: Bool {
-        get { nashiUnimplemented("UIScrollView.bounces") }
-        set { nashiUnimplemented("UIScrollView.bounces") }
-    }
+    open var bounces: Bool = true
     open var bouncesHorizontally: Bool {
         get { nashiUnimplemented("UIScrollView.bouncesHorizontally") }
         set { nashiUnimplemented("UIScrollView.bouncesHorizontally") }
@@ -65,14 +134,8 @@ open class UIScrollView: UIView {
         get { nashiUnimplemented("UIScrollView.bouncesVertically") }
         set { nashiUnimplemented("UIScrollView.bouncesVertically") }
     }
-    open var alwaysBounceVertical: Bool {
-        get { nashiUnimplemented("UIScrollView.alwaysBounceVertical") }
-        set { nashiUnimplemented("UIScrollView.alwaysBounceVertical") }
-    }
-    open var alwaysBounceHorizontal: Bool {
-        get { nashiUnimplemented("UIScrollView.alwaysBounceHorizontal") }
-        set { nashiUnimplemented("UIScrollView.alwaysBounceHorizontal") }
-    }
+    open var alwaysBounceVertical: Bool = false { didSet { updateAdjustedInset() } }
+    open var alwaysBounceHorizontal: Bool = false { didSet { updateAdjustedInset() } }
     open var isTracking: Bool { nashiUnimplemented("UIScrollView.isTracking") }
     open var isDragging: Bool { nashiUnimplemented("UIScrollView.isDragging") }
     open var isDecelerating: Bool { nashiUnimplemented("UIScrollView.isDecelerating") }
@@ -168,44 +231,48 @@ open class UIScrollView: UIView {
         set { nashiUnimplemented("UIScrollView.allowsKeyboardScrolling") }
     }
 
-    public enum ContentInsetAdjustmentBehavior: RawRepresentable, Hashable, Sendable {
-        case always
-        case automatic
-        case never
-        case scrollableAxes
-        public init?(rawValue: Int) { nashiUnimplemented("UIScrollView.ContentInsetAdjustmentBehavior.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIScrollView.ContentInsetAdjustmentBehavior.rawValue") }
+    @frozen public struct ContentInsetAdjustmentBehavior: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        private init(value: Int) { rawValue = value }
+        public static var automatic: ContentInsetAdjustmentBehavior { ContentInsetAdjustmentBehavior(value: 0) }
+        public static var scrollableAxes: ContentInsetAdjustmentBehavior { ContentInsetAdjustmentBehavior(value: 1) }
+        public static var never: ContentInsetAdjustmentBehavior { ContentInsetAdjustmentBehavior(value: 2) }
+        public static var always: ContentInsetAdjustmentBehavior { ContentInsetAdjustmentBehavior(value: 3) }
     }
 
-    public struct DecelerationRate: RawRepresentable, Hashable, Sendable {
-        public init(rawValue: CGFloat) { nashiUnimplemented("UIScrollView.DecelerationRate.init(rawValue:)") }
-        public var rawValue: CGFloat { nashiUnimplemented("UIScrollView.DecelerationRate.rawValue") }
-        public static var normal: UIScrollView.DecelerationRate { nashiUnimplemented("UIScrollView.DecelerationRate.normal") }
-        public static var fast: UIScrollView.DecelerationRate { nashiUnimplemented("UIScrollView.DecelerationRate.fast") }
+    @frozen public struct DecelerationRate: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public init(rawValue: CGFloat) { self.rawValue = rawValue }
+        public let rawValue: CGFloat
+        public static let normal = Self(rawValue: 0.998)
+        public static let fast = Self(rawValue: 0.99)
     }
 
-    public enum IndicatorStyle: RawRepresentable, Hashable, Sendable {
-        case `default`
-        case black
-        case white
-        public init?(rawValue: Int) { nashiUnimplemented("UIScrollView.IndicatorStyle.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIScrollView.IndicatorStyle.rawValue") }
+    @frozen public struct IndicatorStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        private init(value: Int) { rawValue = value }
+        public static var `default`: IndicatorStyle { IndicatorStyle(value: 0) }
+        public static var black: IndicatorStyle { IndicatorStyle(value: 1) }
+        public static var white: IndicatorStyle { IndicatorStyle(value: 2) }
     }
 
-    public enum KeyboardDismissMode: RawRepresentable, Hashable, Sendable {
-        case none
-        case onDrag
-        case interactive
-        case onDragWithAccessory
-        case interactiveWithAccessory
-        public init?(rawValue: Int) { nashiUnimplemented("UIScrollView.KeyboardDismissMode.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIScrollView.KeyboardDismissMode.rawValue") }
+    @frozen public struct KeyboardDismissMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        private init(value: Int) { rawValue = value }
+        public static var none: KeyboardDismissMode { KeyboardDismissMode(value: 0) }
+        public static var onDrag: KeyboardDismissMode { KeyboardDismissMode(value: 1) }
+        public static var interactive: KeyboardDismissMode { KeyboardDismissMode(value: 2) }
+        public static var onDragWithAccessory: KeyboardDismissMode { KeyboardDismissMode(value: 3) }
+        public static var interactiveWithAccessory: KeyboardDismissMode { KeyboardDismissMode(value: 4) }
     }
 
-    public enum IndexDisplayMode: RawRepresentable, Hashable, Sendable {
-        case automatic
-        case alwaysHidden
-        public init?(rawValue: Int) { nashiUnimplemented("UIScrollView.IndexDisplayMode.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIScrollView.IndexDisplayMode.rawValue") }
+    @frozen public struct IndexDisplayMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        private init(value: Int) { rawValue = value }
+        public static var automatic: IndexDisplayMode { IndexDisplayMode(value: 0) }
+        public static var alwaysHidden: IndexDisplayMode { IndexDisplayMode(value: 1) }
     }
 }
