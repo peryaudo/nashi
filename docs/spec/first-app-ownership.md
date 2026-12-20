@@ -177,9 +177,10 @@ returns `AnyPublisher`, and the documented `NotificationCenter.publisher(for:obj
 returns `NotificationCenter.Publisher`. Both types have documented `Publisher`
 conformances in the inventories. These result paths allow the report to attribute
 three subsequent `map` calls to Combine's `Publisher` member candidates. The app's
-`.font(.title)` argument remains unresolved pending a typed contextual witness for
-`SwiftUI.Font.title` in that call; `SwiftUI/FirstAppInventory/compile_ownership_member_font`
-only establishes the spelling with `.footnote`.
+`.font(.title)` argument now has two successful oracle witnesses: the qualified
+`Font.title` expression in `SwiftUI/FirstAppInventory/compile_ownership_member_Font_title`
+and the typed `Text.font(.title)` call in `SwiftUI/FirstAppInventory/compile_ownership_member_Text_font_title`.
+The latter supplies the exact contextual argument key for both app references.
 
 ## Not probed
 
@@ -207,7 +208,7 @@ or receiver returned false. See `docs/spec/Foundation/String.md`.
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/174 PASS` for SwiftUI (including the State initializer witness), `0/24 PASS`
+The filtered Linux conform judges reported `0/176 PASS` for SwiftUI (including the State initializer and Font title witnesses), `0/24 PASS`
 for SwiftData, `0/18 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
