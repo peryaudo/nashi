@@ -185,7 +185,7 @@ open class UINavigationController: UIViewController {
             previous?.viewIfLoaded?.removeFromSuperview()
             if removing {
                 if repositioning { previous?.detachNavigationChild() }
-                removedDisplayed = nil
+                if removedDisplayed === previous { removedDisplayed = nil }
             }
             layoutNavigation()
             if transition {

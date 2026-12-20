@@ -1822,12 +1822,65 @@ final class UIKitNavigationTests: XCTestCase {
             import Foundation
             final class MovingController: UIViewController {
                 var onMove: ((UIViewController?) -> Void)?
+                var onAppearance: (() -> Void)?
+                var onDisappearance: (() -> Void)?
+                var willDisappearMoving: [Bool] = []
+                var didDisappearMoving: [Bool] = []
+                var removalCompletions = 0
                 override func willMove(toParent parent: UIViewController?) {
                     super.willMove(toParent: parent)
                     let callback = onMove
                     onMove = nil
                     callback?(parent)
                 }
+                override func didMove(toParent parent: UIViewController?) {
+                    super.didMove(toParent: parent)
+                    if parent == nil { removalCompletions += 1 }
+                }
+                override func viewWillAppear(_ animated: Bool) {
+                    super.viewWillAppear(animated)
+                    let callback = onAppearance
+                    onAppearance = nil
+                    callback?()
+                }
+                override func viewWillDisappear(_ animated: Bool) {
+                    super.viewWillDisappear(animated)
+                    willDisappearMoving.append(isMovingFromParent)
+                    let callback = onDisappearance
+                    onDisappearance = nil
+                    callback?()
+                }
+                override func viewDidDisappear(_ animated: Bool) {
+                    super.viewDidDisappear(animated)
+                    didDisappearMoving.append(isMovingFromParent)
+                }
+            }
+            @MainActor func verifyNestedPop(fromOutgoing: Bool) {
+                let a = UIViewController()
+                let b = MovingController()
+                let c = MovingController()
+                let navigation = UINavigationController(rootViewController: a)
+                navigation.viewControllers = [a, b, c]
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                defer { window.isHidden = true; window.rootViewController = nil }
+                window.rootViewController = navigation
+                window.makeKeyAndVisible()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                let nestedPop: () -> Void = {
+                    precondition(navigation.popViewController(animated: false) === b)
+                }
+                if fromOutgoing { c.onDisappearance = nestedPop }
+                else { b.onAppearance = nestedPop }
+                precondition(navigation.popViewController(animated: false) === c)
+                window.layoutIfNeeded()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(navigation.viewControllers == [a])
+                precondition(navigation.children == [a])
+                precondition(a.parent === navigation && b.parent == nil && c.parent == nil)
+                precondition(a.view.superview != nil && b.viewIfLoaded?.superview == nil && c.viewIfLoaded?.superview == nil)
+                precondition(b.willDisappearMoving == [true] && b.didDisappearMoving == [true])
+                precondition(c.willDisappearMoving == [true] && c.didDisappearMoving == [true])
+                precondition(b.removalCompletions == 1 && c.removalCompletions == 1)
             }
             @MainActor func verify() {
                 let a = UIViewController()
@@ -1852,6 +1905,8 @@ final class UIKitNavigationTests: XCTestCase {
                 precondition(navigation.viewControllers == [a, b])
                 precondition(navigation.children == [a, b])
                 precondition(a.parent === navigation && b.parent === navigation && c.parent == nil)
+                verifyNestedPop(fromOutgoing: false)
+                verifyNestedPop(fromOutgoing: true)
             }
             MainActor.assumeIsolated { verify() }
             """
