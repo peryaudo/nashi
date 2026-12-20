@@ -974,3 +974,28 @@ third context. The goldens record the following.
 For these inputs the to-one value of the later save therefore decides, and
 every stored inverse follows it, including that of a parent the saving
 context did not touch.
+
+## Unique collisions with required and unpaired references
+
+The following U8 cases ask how a unique collision affects models that refer to
+an object merged away. All changes are made in one context, with a fresh context
+reading the committed state after the attempted save.
+
+- The `unique_unpaired_optional_*` and `unique_unpaired_required_*` cases
+  insert a new owner referring to an incoming target whose unique code matches
+  a saved target. Separate cases record save outcome and stored rows, held
+  reference identity, and stored reference identity. The schema's inverse name
+  is recorded to establish that these references are unpaired.
+- `unique_modify_required_children` and its reference cases change a saved
+  parent's unique code to match another saved parent. The changed parent has a
+  child with a required inverse. They observe save outcome, the surviving row
+  identifiers, membership and the child's reference in both contexts.
+- `unique_double_collision_required_children` and its reference cases insert a
+  parent whose two unique attributes match two distinct saved parents. Both
+  saved parents have required children, so either collision loser has a child.
+  They observe the same outcomes and references as the preceding case.
+
+Required references are read in separate cases from the save and row counts,
+so a terminating access can be distinguished from save failure. Reference
+observations compare identity without reading attributes of a possibly missing
+backing record. Oracle answers are pending.
