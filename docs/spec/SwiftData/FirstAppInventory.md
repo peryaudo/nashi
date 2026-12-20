@@ -329,7 +329,7 @@ recorded below. The revised target integration test passed.
 
 `SwiftData` is built after `SwiftUI`, so its extension of `View` supplies
 `modelContainer(_:)` without making the SwiftUI module import SwiftData.
-The signature is the one in `api-docs/SwiftUI.json` and the public witness
+The signature is the one in `api-docs/SwiftData.json` and the public witness
 `SwiftUI/FirstAppInventory/compile_ownership_member_modelContainer`.
 The modifier traps until the Query area implements container injection.
 
@@ -378,3 +378,10 @@ defaults and traps through `nashiUnimplemented` until the Query area implements
 fetching. The witness does not execute the initializer.
 
 The target inventory run with the key-path overload reported 58/58 PASS.
+
+The View and Scene container modifiers and EnvironmentValues context property
+are inventoried under `SwiftData/Query`, where their extension declarations
+are compiled. Their Apple reference pages are under SwiftUI and their compile
+witnesses remain in `SwiftUI/FirstAppInventory`. The Text receiver witness
+references the documented View extension, whose declaration also has an
+independent EmptyView witness.

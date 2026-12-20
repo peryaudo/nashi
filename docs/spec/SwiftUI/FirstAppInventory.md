@@ -634,3 +634,8 @@ SwiftUI. Their accessors and modifier bodies trap pending Query implementation.
 All four new witnesses passed in focused target runs. The full inventory
 judge reported 295/425 PASS (130 FAIL), compared with 291/421 PASS before the
 four additions. The original Text modifier witness remains a known gap.
+
+The three SwiftData-dependent extension signatures are recorded in
+`api-docs/SwiftData.json` under `SwiftData/Query`, with their original Apple
+reference URLs and SwiftUI compile witnesses. `Transaction` remains inventoried
+in SwiftUI.

@@ -1089,6 +1089,57 @@
       "url": "https://developer.apple.com/documentation/swiftdata/query/wrappedvalue",
       "area": "SwiftData/Query",
       "compileProbe": "SwiftData/FirstAppInventory/compile_Query_wrappedValue"
+    },
+    {
+      "name": "View.modelContainer(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContainer(_ container: ModelContainer) -> some View",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/modelcontainer(_:)",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_View_modelContainer_EmptyView"
+    },
+    {
+      "name": "EnvironmentValues.modelContext",
+      "kind": "property",
+      "declaration": "var modelContext: ModelContext { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/modelcontext",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_EnvironmentValues_modelContext"
+    },
+    {
+      "name": "Scene.modelContainer(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContainer(_ container: ModelContainer) -> some Scene",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontainer(_:)",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Scene_modelContainer"
     }
   ]
 }

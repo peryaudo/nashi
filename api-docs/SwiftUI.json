@@ -8805,23 +8805,6 @@
       "compileProbe": "SwiftUI/FirstAppInventory/compile_View_listStyle"
     },
     {
-      "name": "View.modelContainer(_:)",
-      "kind": "method",
-      "declaration": "@MainActor @preconcurrency func modelContainer(_ container: ModelContainer) -> some View",
-      "availability": {
-        "iOS": "17.0",
-        "iPadOS": "17.0",
-        "macCatalyst": "17.0",
-        "macOS": "14.0",
-        "tvOS": "17.0",
-        "watchOS": "10.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/view/modelcontainer(_:)",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_View_modelContainer_EmptyView"
-    },
-    {
       "name": "View.modifier(_:)",
       "kind": "method",
       "declaration": "nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T>",
@@ -11997,40 +11980,6 @@
       "area": "SwiftUI/Animation",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Transaction",
       "membersTranscribed": false
-    },
-    {
-      "name": "EnvironmentValues.modelContext",
-      "kind": "property",
-      "declaration": "var modelContext: ModelContext { get set }",
-      "availability": {
-        "iOS": "17.0",
-        "iPadOS": "17.0",
-        "macCatalyst": "17.0",
-        "macOS": "14.0",
-        "tvOS": "17.0",
-        "watchOS": "10.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/modelcontext",
-      "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_EnvironmentValues_modelContext"
-    },
-    {
-      "name": "Scene.modelContainer(_:)",
-      "kind": "method",
-      "declaration": "@MainActor @preconcurrency func modelContainer(_ container: ModelContainer) -> some Scene",
-      "availability": {
-        "iOS": "17.0",
-        "iPadOS": "17.0",
-        "macCatalyst": "17.0",
-        "macOS": "14.0",
-        "tvOS": "17.0",
-        "watchOS": "10.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontainer(_:)",
-      "area": "SwiftUI/AppScene",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_Scene_modelContainer"
     }
   ]
 }
