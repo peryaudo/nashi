@@ -62,7 +62,7 @@ def manifest(directory):
             and type(doc.get("version")) is int and doc["version"] == 1, "version or fields")
     require(isinstance(doc.get("project"), str) and doc["project"].endswith(".xcodeproj")
             and name(doc["project"][:-10]) and name(doc.get("target")), "project or target")
-    require(isinstance(doc.get("fixtures"), list) and 0 < len(doc["fixtures"]) <= 1024, "fixtures")
+    require(isinstance(doc.get("fixtures"), list) and len(doc["fixtures"]) <= 1024, "fixtures")
     seen = set()
     for fixture in doc["fixtures"]:
         require(isinstance(fixture, dict) and set(fixture) == {"method", "url", "file", "contentType"}, "fixture")

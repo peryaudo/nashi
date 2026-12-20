@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "harness"))
 from check_details import APP_SCENARIO_LIVE, failed_output
 from test_oracle_app_tree import load, snapshot_node
 import first_app_trees
+import minimal_scenario
 
 
 class ScenarioTests(unittest.TestCase):
@@ -63,6 +64,7 @@ class ScenarioTests(unittest.TestCase):
             (root / first_app_trees.APP).mkdir(parents=True)
             (root / first_app_trees.APP / 'scenario.json').write_bytes(manifest)
             with patch(__name__ + '.ROOT', root), patch.object(subprocess, 'run') as command, \
+                    patch(__name__ + '.compare_live_minimal', return_value=0) as compared, \
                     redirect_stdout(io.StringIO()):
                 command.side_effect = [subprocess.CompletedProcess([], 0),
                                        subprocess.CompletedProcess([], 0, raw, '')] * 3
@@ -74,8 +76,10 @@ class ScenarioTests(unittest.TestCase):
                 document.parent.mkdir()
                 document.write_text('stale inventory')
                 self.assertEqual(live(), 1)
+                compared.assert_not_called()
                 document.write_text(first_app_trees.render(report, manifest))
                 self.assertEqual(live(), 0)
+                compared.assert_called_once_with(root / '.build/oracle-app-scenario-live-failure.txt')
 
     def test_tree_inventory_rejects_invalid_inputs(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -93,6 +97,55 @@ class ScenarioTests(unittest.TestCase):
                 first_app_trees.render_file(link, ROOT)
             with self.assertRaisesRegex(ValueError, 'regular file'):
                 first_app_trees.render_file(root, ROOT)
+
+    def test_own_app_fixture_manifest_and_project(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Path(tmp)
+            expected = minimal_scenario.create(app)
+            manifest, _ = app_scenario.manifest(app)
+            self.assertEqual(manifest, expected)
+            self.assertEqual(manifest["fixtures"], [])
+            self.assertEqual([step["id"] for step in manifest["steps"]], ["launch", "tap"])
+            project = app / "src" / manifest["project"] / "project.pbxproj"
+            doc = plistlib.loads(project.read_bytes())
+            objects = doc["objects"]
+            target, = objects[doc["rootObject"]]["targets"]
+            self.assertEqual(objects[target]["name"], manifest["target"])
+            self.assertTrue((app / "src/Package.swift").is_file())
+            self.assertTrue((app / "src/Sources/MinimalApp/main.swift").is_file())
+            self.assertTrue((app / "src/OracleInfo.plist").is_file())
+            planned = subprocess.run([str(ROOT / "nashi"), "build", str(project.parent), "--plan", "--json"],
+                                     capture_output=True, text=True, timeout=10)
+            self.assertEqual(planned.returncode, 0, planned.stderr)
+            target, = json.loads(planned.stdout)["targets"]
+            self.assertEqual(target["sources"], ["Sources/MinimalApp/main.swift"])
+
+    def test_live_minimal_compares_exact_oracle_output_and_propagates_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "apps").mkdir()
+            diagnostic = root / "diagnostic.txt"
+            recording = '{"ok":true,"steps":[{"id":"launch"},{"id":"tap"}]}\n'
+            captured = subprocess.CompletedProcess([], 0, recording, "")
+
+            def replay(argv, **kwargs):
+                self.assertEqual(argv[0], str(root / "tools/app-scenario"))
+                app = root / "apps" / argv[1]
+                self.assertEqual((app / "recording.json").read_text(), recording)
+                return subprocess.CompletedProcess(argv, 1, "tap: FAIL\n", "")
+
+            with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=captured), \
+                    patch.object(subprocess, "run", side_effect=replay) as compared, redirect_stdout(io.StringIO()):
+                self.assertEqual(compare_live_minimal(diagnostic), 1)
+                compared.assert_called_once()
+            self.assertEqual(diagnostic.read_text(), recording + "\ntap: FAIL\n")
+            self.assertEqual(list((root / "apps").iterdir()), [])
+
+            unavailable = subprocess.CompletedProcess([], 6, '{"ok":false,"error":"unavailable"}', "")
+            with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=unavailable), \
+                    patch.object(subprocess, "run") as compared, redirect_stdout(io.StringIO()):
+                self.assertEqual(compare_live_minimal(diagnostic), 6)
+                compared.assert_not_called()
 
     def test_manifest_and_fixtures(self):
         doc, _ = app_scenario.manifest(ROOT / "apps/clean-architecture-swiftui")
@@ -480,6 +533,56 @@ class ScenarioTests(unittest.TestCase):
             self.assertEqual(project_file.read_bytes(), original)
 
 
+def request_live(app, *, steps=None):
+    args = [str(ROOT / "harness/oracle-request"), "--kind", "app-scenario", "--app", app,
+            "--checkout-daemon", "--timeout", "21600"]
+    if steps is not None:
+        args += ["--steps", str(steps)]
+    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=21660)
+
+
+def compare_live_minimal(diagnostic):
+    # The landing flow owns this invocation. The directory and recording are temporary,
+    # and the recording is written only from the successful oracle response.
+    with tempfile.TemporaryDirectory(prefix="minimal-scenario-", dir=ROOT / "apps") as scratch:
+        app = Path(scratch)
+        minimal_scenario.create(app)
+        captured = request_live(app.name)
+        if captured.returncode:
+            return failed_live(captured, diagnostic)
+        (app / "recording.json").write_text(captured.stdout, encoding="utf-8")
+        result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name], cwd=ROOT,
+                                capture_output=True, text=True, timeout=300)
+        print(result.stdout, end="")
+        if result.stderr:
+            print(result.stderr, end="")
+        if result.returncode:
+            diagnostic.parent.mkdir(parents=True, exist_ok=True)
+            diagnostic.write_text(captured.stdout + "\n" + result.stdout + result.stderr, encoding="utf-8")
+            print("Complete oracle app-scenario replay failure: " + str(diagnostic))
+            return result.returncode
+        print("oracle minimal app: launch and tap snapshots matched")
+        return 0
+
+
+def failed_live(done, diagnostic):
+    output = done.stdout + done.stderr
+    diagnostic.parent.mkdir(parents=True, exist_ok=True)
+    diagnostic.write_text(output, encoding="utf-8")
+    try:
+        result = json.loads(done.stdout)
+        if not isinstance(result, dict) or result.get("ok") is not False or not isinstance(result.get("error"), str):
+            raise ValueError("missing failure diagnostic")
+        print(result["error"])
+        if done.stderr:
+            print(done.stderr)
+    except ValueError as error:
+        print("Invalid oracle app-scenario failure response: " + str(error))
+        print(output)
+    print("Complete oracle app-scenario failure: " + str(diagnostic))
+    return done.returncode
+
+
 def live():
     diagnostic = ROOT / ".build/oracle-app-scenario-live-failure.txt"
     diagnostic.unlink(missing_ok=True)
@@ -488,25 +591,9 @@ def live():
     clone = subprocess.run([str(ROOT / "tools/clone-apps"), "clean-architecture-swiftui"], cwd=ROOT)
     if clone.returncode:
         return clone.returncode
-    done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-scenario",
-                           "--app", "clean-architecture-swiftui", "--steps", "1", "--checkout-daemon", "--timeout", "21600"],
-                          cwd=ROOT, capture_output=True, text=True, timeout=21660)
+    done = request_live("clean-architecture-swiftui", steps=1)
     if done.returncode:
-        output = done.stdout + done.stderr
-        diagnostic.parent.mkdir(parents=True, exist_ok=True)
-        diagnostic.write_text(output, encoding="utf-8")
-        try:
-            result = json.loads(done.stdout)
-            if not isinstance(result, dict) or result.get("ok") is not False or not isinstance(result.get("error"), str):
-                raise ValueError("missing failure diagnostic")
-            print(result["error"])
-            if done.stderr:
-                print(done.stderr)
-        except ValueError as error:
-            print("Invalid oracle app-scenario failure response: " + str(error))
-            print(output)
-        print("Complete oracle app-scenario failure: " + str(diagnostic))
-        return done.returncode
+        return failed_live(done, diagnostic)
     result = json.loads(done.stdout)
     test = unittest.TestCase()
     test.assertIs(result["ok"], True)
@@ -531,7 +618,7 @@ def live():
         print(live_inventory)
         return 1
     print("oracle app-scenario: launch snapshot validated")
-    return 0
+    return compare_live_minimal(diagnostic)
 
 
 if __name__ == "__main__":

@@ -349,7 +349,7 @@ target name (`target`), and two arrays:
 
 - `fixtures` entries have a unique pair of HTTP `method` and absolute
   `url`, a regular `file` directly under `fixtures/`, and a
-  `contentType`. The fixture protocol supplies a 200 response containing the
+  `contentType`. An empty array permits no fixture requests. The fixture protocol supplies a 200 response containing the
   file bytes. All listed fixtures must be served at least once for a full
   run. For a prefix, all fixtures remain available and only those required
   by the selected snapshot waits must be served.
@@ -453,8 +453,14 @@ The live judge prints the decoded failure diagnostic in full, and
 `tools/check` retains it using the rules in `harness/check-signature.md`.
 No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live` to validate the
-launch snapshot (one step). The ordinary
-test mode checks the fixture and scenario format without a Mac.
+launch snapshot (one step). After the Linux build succeeds, the same live judge
+also creates an own-source minimal UIKit app with a tap recognizer, records launch
+and tap through XCUITest, and gives the exact response to `tools/app-scenario`.
+The app changes its view's frame and color when the gesture fires, and the
+oracle waits for the changed geometry before comparing. The temporary app and
+recording are removed when the judge ends. Only the live judge can establish
+whether these interaction snapshots match. The ordinary test mode checks the
+fixture and scenario format without a Mac.
 
 The live judge retains its successful response at
 `.build/oracle-app-scenario-recorded-trees.json` in the item worktree.

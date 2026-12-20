@@ -87,7 +87,7 @@ class CheckOwners(unittest.TestCase):
     def test_scenario_changes_run_the_live_oracle_judge(self):
         judge = CHECK["APP_SCENARIO_LIVE"]
         for path in ("oracle/OracleHost/app_scenario.py", "oracle/OracleHost/Sources/AppScenario/Capture.swift",
-                     "apps/clean-architecture-swiftui/scenario.json"):
+                     "apps/clean-architecture-swiftui/scenario.json", "harness/tests/minimal_scenario.py", "tools/app-scenario"):
             self.assertEqual(CHECK["tool_tests"]([path], False).count(judge), 1)
         self.assertEqual(check_owner(judge), "implementer")
         validate({judge: []}, CHECK)
@@ -112,6 +112,7 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(commands.count(clone), 1)
         self.assertLess(commands.index(clone), commands.index(CHECK["API_USAGE"]))
         self.assertLess(commands.index(clone), commands.index(CHECK["APP_SCENARIO_LIVE"]))
+        self.assertLess(commands.index(CHECK["BUILD"]), commands.index(CHECK["APP_SCENARIO_LIVE"]))
         self.assertEqual(check_owner(clone), "implementer")
         validate({clone: []}, CHECK)
 

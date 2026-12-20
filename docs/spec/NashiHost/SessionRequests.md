@@ -83,3 +83,12 @@ its existing touch injection path (docs/spec/UIKit/TouchEvents.md). UIKit
 has no text-input responder implementation yet, so its session reports an
 unavailable text provider. Selector resolution, focus, and editing behavior
 are owed by the later input and controls work.
+
+The missing UIKit text path requires public `UIResponder` first-responder
+members and the `UIKeyInput` protocol. The current UIKit API records contain
+neither those members nor that protocol. A text request must identify the
+actual first responder and deliver text through its input API. A tap's hit view
+alone does not establish focus. The recorded interaction and focus contract
+must be supplied by the appropriate spec/probe and oracle app work before
+claiming that the UIKit path matches. The live minimal-app scenario records
+and compares a launch and a real tap, with no text-input assertion.

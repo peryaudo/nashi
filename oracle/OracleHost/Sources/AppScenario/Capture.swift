@@ -17,7 +17,11 @@ func nashiStartScenarioCapture() {
 private func captureRequests(_ directory: URL, next: Int) {
     let request = directory.appendingPathComponent("sample-request-\(next)")
     let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
-    let windows = scenes.flatMap(\.windows)
+    // As in the app-tree capture, the app delegate may own a legacy key window.
+    let sceneWindows = scenes.flatMap(\.windows)
+    let windows = sceneWindows + UIApplication.shared.windows.filter { window in
+        !sceneWindows.contains { $0 === window }
+    }
     var index = next
     if FileManager.default.fileExists(atPath: request.path) {
         do {

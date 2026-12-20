@@ -420,6 +420,41 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 self.assertEqual(runner["replay"](app, 0), 1)
             self.assertIn('tree[0].class: expected "DifferentWindow", got "UIWindow"', output.getvalue())
 
+    def test_minimal_oracle_scenario_fixture_changes_live_tree(self):
+        import sys
+        from unittest.mock import patch
+        with patch.object(sys, "path", [str(REPOSITORY / "harness/tests"), *sys.path]):
+            fixture = runpy.run_path(str(REPOSITORY / "harness/tests/minimal_scenario.py"))
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory(prefix="nashi-minimal-scenario-") as scratch:
+            app = Path(scratch)
+            scenario = fixture["create"](app)
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("build", app / "src")
+            session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json"))["session"]
+            pid = int((app / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                launch, tap = scenario["steps"]
+                before, ready = runner["capture"](command, launch["wait"], None)
+                self.assertTrue(ready)
+                point = runner["coordinate"](before, tap["coordinate"])
+                self.assertIsNotNone(point)
+                command("tap", f"{point[0]},{point[1]}")
+                after, ready = runner["capture"](command, tap["wait"], runner["structure"](before))
+                self.assertTrue(ready)
+                self.assertNotEqual(runner["structure"](before), runner["structure"](after))
+                changed = [node for node in runner["visible"](after) if node["frame"][2:] == [120, 40]]
+                self.assertEqual(len(changed), 1)
+                self.assertEqual(changed[0]["backgroundColor"], [0, 0, 1, 1])
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_app_scenario_text_reaches_live_host_provider(self):
         from contextlib import redirect_stdout
         import copy
