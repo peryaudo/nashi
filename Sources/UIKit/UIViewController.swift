@@ -146,6 +146,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         target.presenter = self
         target.presentationWindow = window
         target.presenting = true
+        target.dismissing = false
         target.loadViewIfNeeded()
         RunLoop.main.perform { [weak self, weak target] in
             MainActor.assumeIsolated {
@@ -243,10 +244,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     controller.presenter = nil
                 }
                 @MainActor func finish(_ controller: UIViewController) {
+                    controller.dismissing = true
                     if disappearing.contains(where: { $0 === controller }) {
                         controller.forwardDidDisappear(flag)
                     }
                     controller.dismissing = false
+                    controller.presenting = false
                 }
                 for controller in interrupted {
                     disconnect(controller)

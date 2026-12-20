@@ -57,6 +57,14 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   `viewDidDisappear` after C's layout and before C's `viewDidAppear` (`root_rapid_replacement`). In A-to-B-to-nil,
   B likewise receives `viewIsAppearing` before `viewWillDisappear`, and both disappearance completions follow the clear-return marker
   (`root_rapid_removal`).
+- A15. Replacing A with B while A's `viewWillDisappear` assigns C: the root still reads A on entry to the callback, then C on return
+  from the nested assignment. C loads and begins appearing first, followed by B before the outer assignment returns. The outer
+  assignment selects B and both B and C stay attached. B runs `viewIsAppearing` and layout, then C runs those and `viewDidAppear`,
+  followed by A `viewDidDisappear` and B `viewDidAppear` (`replace_root_from_will_disappear`).
+  If the nested assignment instead occurs in A's `viewDidDisappear`, B is the root on callback entry and C on return. B has already
+  received `viewIsAppearing` and layout. B `viewWillDisappear` precedes C's loading and `viewWillAppear`; after the nested assignment
+  returns B gets `viewDidDisappear`, then C receives `viewIsAppearing`, layout and `viewDidAppear`. Only C remains attached
+  and it is the final root (`replace_root_from_did_disappear`).
 - A10. With forwarding off, begin and end calls send the child the matching callbacks (`manual_forwarding`).
   `forwarding_disabled_initial` records no automatic callbacks during the container's appearance, and records
   `willAppear`, `isAppearing`, `didAppear` in the subsequent manual transition.
@@ -129,6 +137,11 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - P20. Dismissal with children M of B and K of A: B, M `viewWillDisappear` > A, K `viewWillAppear` > K, then A, `viewIsAppearing` > A, K
   `viewDidAppear` > B, M `viewDidDisappear` (`presentation_children`).
 - P22. Presented again, B keeps its view and gets no second loading, safe-area or layout callback (`representation`).
+- P23. Present B again from A's `viewDidAppear` during dismissal of full-screen B. The second presentation sets the references and
+  B's `isBeingPresented` immediately, with `isBeingDismissed` false on return from `present`. B's old `viewDidDisappear` then reads
+  both flags true, retaining the new presenter reference. In the dismissal completion both flags are false and the new presenter
+  reference remains. The second presentation's appearance and disappearance callbacks follow with both flags false, then its
+  completion. Both completions run, and B is attached and presented by A (`present_from_dismissal_callback`).
 - S1. The sheet begins 62 points below the top: B's view is 402 by 812 (`sheet_structure`).
 
 ### Safe area
@@ -523,9 +536,10 @@ The presenting controller A is the root of a visible key window of the screen's 
   frames and the time do not exist on the target.
 - Insets of the pinned device are a property of the screen (I1), not of a probe's window. A window elsewhere follows whatever rule I2 shows.
 - During dismissal the target clears each old presentation relationship once before its completion callbacks, preserving any new
-  presentation established by a callback. During root replacement it installs the new root and invalidates the old appearance generation
-  before sending the old root disappearance callbacks. It checks that generation before proceeding with the replacement or completing a
-  root appearance. The precise oracle behavior for nested changes from these callbacks is unmeasured.
+  presentation established by a callback (P23). During root replacement it invalidates the old appearance generation before sending
+  the old root disappearance callbacks. The root property retains the old controller until the new assignment is installed. A nested
+  assignment in `viewWillDisappear` and the outer assignment both finish their appearances (A15); an assignment in
+  `viewDidDisappear` interrupts the current appearance and completes its disappearance before the next appearance.
 
 ## Advice to the probe author
 

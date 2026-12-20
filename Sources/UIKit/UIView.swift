@@ -860,6 +860,7 @@ open class UIWindow: UIView {
     fileprivate var hasEstablishedSafeArea = false
     private var presentationGeneration = 0
     private var disappearingRoots: [UIViewController] = []
+    private var nestedRootAppearances: [UIViewController] = []
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
     @objc(initWithWindowScene:)
@@ -907,7 +908,6 @@ open class UIWindow: UIView {
             let interrupted = appearancePending && previous?.viewIfLoaded?.window === self
             appearancePending = false
             presentedController = nil
-            controller = newValue
             presentationGeneration += 1
             let generation = presentationGeneration
             if let previous {
@@ -918,10 +918,16 @@ open class UIWindow: UIView {
                     previous.viewIfLoaded?.removeFromSuperview()
                 }
             }
-            guard presentationGeneration == generation else {
-                if presentedController == nil { finishRootDisappearances() }
-                return
+            // A nested assignment during disappearance already installed its own root.
+            // Both attachments survive, and the outer assignment finishes last (A15).
+            if presentationGeneration != generation, let nested = presentedController {
+                if appearancePending { nestedRootAppearances.append(nested) }
+                presentationContainer = nil
+                contentContainer = nil
             }
+            appearancePending = false
+            presentedController = nil
+            controller = newValue
             if !isHidden, newValue != nil {
                 presentRoot()
             } else if interrupted {
@@ -1124,8 +1130,17 @@ open class UIWindow: UIView {
         controller.forwardLayoutDescendants(false, appearing: true)
         guard isPresenting(controller, generation) else { return }
         appearancePending = false
+        let nested = nestedRootAppearances
+        nestedRootAppearances.removeAll()
+        for root in nested {
+            root.forwardLayoutAppearance(false)
+            root.forwardDidAppear(false)
+        }
         finishRootDisappearances()
-        guard isPresenting(controller, generation) else { return }
+        guard isPresenting(controller, generation) else {
+            finishRootDisappearances()
+            return
+        }
         controller.forwardDidAppear(false)
     }
     open override func layoutSubviews() {
