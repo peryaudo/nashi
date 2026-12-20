@@ -140,6 +140,8 @@ of those members; nothing here is behavior to match, and each entry gets a compi
   declares it as a designated one, since it overrides the initializer of `NSObject`.
 - The appearance properties are `@NSCopying` on their pages and in their entries. The target's declarations leave the attribute out,
   since they are computed and store nothing; an implementation must copy on assignment.
+- The 39 compile probes for the seven types have oracle goldens and pass on the target. The 31 existing compile probes for
+  navigation members that name these types also now pass. These observations establish compilation only.
 
 ## Documented behavior
 
@@ -375,8 +377,11 @@ The coverage imbalance accounts for the rejection. The protected observations ar
 The item's goal preserves the gaps and their probes and goldens. Adding observations of unavailable
 types to the protected sample would duplicate excluded behavior to affect the pass-rate comparison. The original
 compile inventory and behavioral observations remain necessary for their later implementation. The comparison identified
-no additional in-scope behavior requiring correction. Resolution of the area-wide landing criterion needs a
-planner decision about the existing documented scope and the way its coverage is judged.
+no additional in-scope behavior requiring correction.
+
+After the declarations and their compile-probe goldens, the build succeeded and the public judge reported 347/360 PASS and
+13 FAIL. All twelve compile probes waiting for further types and `snapshot_pushed_back` remain as named in the gaps file.
+The public failure fraction is now 13/360. The landing judge must evaluate the new result.
 
 ## Ended the process
 

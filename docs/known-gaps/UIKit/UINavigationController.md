@@ -141,16 +141,14 @@ These twelve stay failing in this item: the types are not declared here.
 
 ## Public conformance
 
-The counts in this section were judged before the bar types above were declared. Of the 43 compile probes they count, 31 name only
-types that are now declared; the twelve listed above remain. No judge has run since.
+After declaring the seven bar types, `make build` completed with zero errors and warnings. The public navigation judge reported
+347/360 PASS and 13 FAIL. All 39 new compile probes and the 31 previously failing compile probes for the newly declared types pass.
+The remaining failures are the twelve compile probes named above and `snapshot_pushed_back`, all waiting for missing types.
+None of those thirteen is listed in `conformance/PASSING.txt`. The completed transition, scroll-subview, back-title replacement
+and other supported behavior probes pass.
 
-The latest navigation public judge reported 277/321 PASS and 44 FAIL. Every remaining failure waits for a missing type: 43 compile probes that waited for types and `snapshot_pushed_back` (UIImageView). The earlier `hits_wide_back` and `labels_embedded_newline` failures now pass with their revised public observations, and all of the completed transition and scroll-subview probes pass. The new `back_title_after_replacement` probe also passes.
-
-After the landing judge rejected the UIKit/UINavigationController area on its pass-rate comparison, a separate public rerun
-reported the same 277/321 PASS and 44 FAIL. The public failures remain the known gaps above. The landing output identifies no
-regression of a previously passing probe or specific additional public behavior to correct.
-The probe author's coverage diagnosis in the memo confirms that these permitted exclusions account for the rejection.
-The planner must resolve the area-wide landing criterion for this scope before the item can land.
+The earlier landing rejection used the earlier public result of 277/321 PASS and 44 FAIL. The new public result is ready for
+the landing judge's pass-rate comparison.
 
 The separate `UIKit/SystemFont` judge reported 122/137 PASS and 15 FAIL: the two navigation probes in the table above, and thirteen that
 `docs/known-gaps/UIKit/SystemFont.md` lists and that have nothing to do with the bar.
