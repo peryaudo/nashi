@@ -1,0 +1,61 @@
+{
+  "probe": "SwiftUI/Text/character_interpolation_values",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "japaneseControl": [161.0, 511.0, 80.0, 20.0, 80.0, 20.0],
+        "japaneseNumber": [146.0, 551.0, 110.0, 20.0, 110.0, 20.0],
+        "latinControl": [166.0, 491.0, 70.0, 20.0, 70.0, 20.0],
+        "latinNumber": [161.0, 531.0, 80.0, 20.0, 80.0, 20.0],
+        "translatedJapanese": [101.0, 351.0, 200.0, 20.0, 200.0, 20.0],
+        "translatedJapaneseControl": [101.0, 431.0, 200.0, 20.0, 200.0, 20.0],
+        "translatedJapaneseNumber": [86.0, 471.0, 230.0, 20.0, 230.0, 20.0],
+        "translatedLatin": [106.0, 331.0, 190.0, 20.0, 190.0, 20.0],
+        "translatedLatinControl": [106.0, 411.0, 190.0, 20.0, 190.0, 20.0],
+        "translatedLatinNumber": [101.0, 451.0, 200.0, 20.0, 200.0, 20.0],
+        "untranslatedJapanese": [161.0, 391.0, 80.0, 20.0, 80.0, 20.0],
+        "untranslatedLatin": [166.0, 371.0, 70.0, 20.0, 70.0, 20.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "515830caf0c7c4e130fa1d3a24366af56f5e7c6cae19caae4cb3496e7e912a5b"
+}
