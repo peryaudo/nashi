@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_conforms_Copyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bc291bc1dab386760b4631fe72a679cc6c820b4912b068f2250321fc5dea761"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_nil_callout",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06512e5959d50a31b679b5e7f141dd73ba8c8b33dd31d0e30758bd2db09d84b3"
+}

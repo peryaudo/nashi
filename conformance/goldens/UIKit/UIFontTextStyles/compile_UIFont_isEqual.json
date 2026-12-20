@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_isEqual",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d554d51f92505470a190a06b37bdb3741325a8f46a20dc0ac9ee7d3896230f61"
+}

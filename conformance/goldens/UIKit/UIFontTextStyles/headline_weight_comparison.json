@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/headline_weight_comparison",
+  "records": [
+    {
+      "key": "sameWidth",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b26be5bd4d1b505af1cf04bd5e47dc26e7ffbedc7570c309c3290d0583d51b63"
+}

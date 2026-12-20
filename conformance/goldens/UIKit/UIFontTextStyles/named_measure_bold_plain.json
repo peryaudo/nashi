@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_measure_bold_plain",
+  "records": [
+    {
+      "key": "12.5.0",
+      "kind": "value",
+      "value": [56.25, 12.5]
+    },
+    {
+      "key": "12.5.1",
+      "kind": "value",
+      "value": [0.0, 12.5]
+    },
+    {
+      "key": "13.0.0",
+      "kind": "value",
+      "value": [58.5, 13.0]
+    },
+    {
+      "key": "13.0.1",
+      "kind": "value",
+      "value": [0.0, 13.0]
+    },
+    {
+      "key": "20.0.0",
+      "kind": "value",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "20.0.1",
+      "kind": "value",
+      "value": [0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "343ba53fc16401def34e5522e92d912b95446e34a76b89df57b96f580f859c63"
+}

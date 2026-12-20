@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_nil_subheadline",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c45261c7058914bfa665a49294ef7476bcd38fe1c4f79a436665d33f61433347"
+}

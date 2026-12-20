@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_nil_largeTitle",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd2b8912c99c7f751ed95d2a5daefab9329bc7e77ec1bec895e84855a70a851a"
+}

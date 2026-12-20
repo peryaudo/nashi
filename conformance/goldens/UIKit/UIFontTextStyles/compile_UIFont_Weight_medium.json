@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_Weight_medium",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a93899ecfa5e128c5cb25cafcfbe27eff8fa8d915c2fb9d2115ecd5c4a2118d2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_xHeight",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "072916af4ae413c7396e8f43c6f84a771f176e206262b8835a3ae0728319961a"
+}

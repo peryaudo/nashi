@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/width_ordering",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [
+        [false, true, true, true],
+        [false, false, true, true],
+        [false, false, false, true],
+        [false, false, false, false]
+      ]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0.125
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "267761b8f1c86e3e031f75ee6fd5b53e21aab89d652f008b5ad305349114dc74"
+}

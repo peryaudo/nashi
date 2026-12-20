@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_raw_roundtrip",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": "Nashi.Unknown"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "333f311418bbe41248351bd9edf7b31c5cab14c0c0d08845bb2b2f6eeff1822a"
+}

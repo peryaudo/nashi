@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_conforms_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d44c4f21162fb1bf8ac745ae0fbd3fbde195af9ad7f79fccf9b46c87b19eea08"
+}

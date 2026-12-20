@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15d921acf2bbd1ec5dd1439c0b6a1dc0ef9021e269490f67a0c91e05d0740fa9"
+}

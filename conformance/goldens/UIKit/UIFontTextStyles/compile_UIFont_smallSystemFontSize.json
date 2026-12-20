@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_smallSystemFontSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80692eb6b312dad8db66ccfdf2c73daf2fc10ce5f9c67f1d0cc4dceb3b255797"
+}

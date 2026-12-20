@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/spring_tidal_pool",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [10.0, 8.798828, -1.201172, 10.0, 0.0, 7.651367, 5.410156]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a70495905951534c6f7525f0412ce9fb6f958e6a61de94c55ace7c367773af02"
+}

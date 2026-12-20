@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_extraLargeTitle2",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57504a6ac628b31e65c8b8f13a02fef5a5c1217b90477c973a985cfbabb216c8"
+}

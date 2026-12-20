@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_withSymbolicTraits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3827597192f90d1fcd174c2b029ee2ba279795c4d873741012675a49aa97658f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3263cc125f5f5eeb68522abe63a0530eb71934ac8ed92ed3c6b0a2faba19b8a6"
+}

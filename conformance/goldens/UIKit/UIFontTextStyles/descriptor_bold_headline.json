@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIFontTextStyles/descriptor_bold_headline",
+  "records": [
+    {
+      "key": "originalBold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "available",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0.metrics",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 1.712891, 11.978027, 9.072754]
+    },
+    {
+      "key": "0.0.bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.0.sameWidth",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "20.0.metrics",
+      "kind": "value",
+      "value": [20.0, 19.042969, -4.824219, 23.867188, 2.015165, 14.091797, 10.595703]
+    },
+    {
+      "key": "20.0.bold",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20.0.sameWidth",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "728da5c4b6887e2345371f35d2b56ec5c7a0e59685d3126e920c5fe2e1e01134"
+}

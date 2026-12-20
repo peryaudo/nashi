@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_measure_regular_plain",
+  "records": [
+    {
+      "key": "12.5.0",
+      "kind": "value",
+      "value": [56.25, 12.5]
+    },
+    {
+      "key": "12.5.1",
+      "kind": "value",
+      "value": [0.0, 12.5]
+    },
+    {
+      "key": "13.0.0",
+      "kind": "value",
+      "value": [58.5, 13.0]
+    },
+    {
+      "key": "13.0.1",
+      "kind": "value",
+      "value": [0.0, 13.0]
+    },
+    {
+      "key": "20.0.0",
+      "kind": "value",
+      "value": [90.0, 20.0]
+    },
+    {
+      "key": "20.0.1",
+      "kind": "value",
+      "value": [0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7a0924cb50af34d05310711142cdb7502978799a81b602b0dfb9b56304361f"
+}

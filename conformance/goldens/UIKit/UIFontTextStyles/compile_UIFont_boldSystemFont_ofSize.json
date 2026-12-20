@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_boldSystemFont_ofSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52d9560d5ba0a7eca00a238c324ac3aeb6e350804492ae4f02bf64f8d5f52c13"
+}

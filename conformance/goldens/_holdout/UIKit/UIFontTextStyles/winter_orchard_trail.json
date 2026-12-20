@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/winter_orchard_trail",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [8.0, 7.617188, -1.929688, 9.546875, 0.0, 5.636719, 4.269531]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "437ce62d3b67c180518ee0433934acc02b1362d9cbe59f8ab86ab8390a07fc43"
+}

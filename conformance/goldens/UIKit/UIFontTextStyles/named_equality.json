@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentFace",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentSize",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9037ad73c757eb2a3cdda5cf14eff371b571ca748b86df507614a0b3ab2a90b5"
+}

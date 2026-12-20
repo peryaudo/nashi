@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_postscriptName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47c3ba17f922d3404d6c8601419ceaebbb23752af59a39d0dc59041bed5a00c0"
+}

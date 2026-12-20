@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/attribute_key",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSFont"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c93970f2d0a8bb3194f31cdb35c527351ed649a1392559486872bd640efca75"
+}

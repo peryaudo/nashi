@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_largeTitle",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [34.0, 32.373047, -8.201172, 40.574219, 0.425781, 23.956055, 17.265625]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a507bec819cc76175e75e05cfff8447b8811e852fd01cb3bd963d4dbf9d7b8cc"
+}

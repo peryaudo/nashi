@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_TextStyle_body",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4a2f5db043dba2d55f5c8236df9c1326f5169fee94654a7b7cfc7c4e2eb8f0d"
+}

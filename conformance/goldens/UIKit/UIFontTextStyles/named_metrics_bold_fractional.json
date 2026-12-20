@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_metrics_bold_fractional",
+  "records": [
+    {
+      "key": "12.5",
+      "kind": "value",
+      "value": [12.5, 10.998535, -1.501465, 12.5, 0.0, 9.564209, 6.762695]
+    },
+    {
+      "key": "13.0",
+      "kind": "value",
+      "value": [13.0, 11.438477, -1.561523, 13.0, 0.0, 9.946777, 7.033203]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9df37efb58a3c21d0eebd291a63f19cebb9251ad9fc5da18348aceec6097a21"
+}

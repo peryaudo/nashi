@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/symbolic_trait_values",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": [2, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c21ea844eacb8613e42ec923fddf83df5aa83d72b035ece2c7a32f49ec203d1"
+}

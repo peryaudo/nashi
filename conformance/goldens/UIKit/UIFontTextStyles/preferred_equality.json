@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentStyle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38e2b80e003cdf829c90eab51734f916299267f4b5c03f5cfa704ed4cbb66fba"
+}

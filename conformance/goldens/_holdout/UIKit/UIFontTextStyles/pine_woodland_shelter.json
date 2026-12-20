@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/pine_woodland_shelter",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [16.0, 14.078125, -1.921875, 16.0, 0.0, 12.242188, 8.65625]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7769bd05593554e85697b27e35c2e16621ed75743c434b5041ba98ffa6ee1b8"
+}

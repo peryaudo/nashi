@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/rainy_cottage_window",
+  "records": [
+    {
+      "key": "14.5.0",
+      "kind": "value",
+      "value": [21.75, 14.5]
+    },
+    {
+      "key": "14.5.1",
+      "kind": "value",
+      "value": [29.0, 14.5]
+    },
+    {
+      "key": "18.0.0",
+      "kind": "value",
+      "value": [27.0, 18.0]
+    },
+    {
+      "key": "18.0.1",
+      "kind": "value",
+      "value": [36.0, 18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03e6756673eeec42ec82ff1da2cfe06ef64de5485024d0b822dd61ed5bd656bb"
+}

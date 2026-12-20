@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_metrics_fractional",
+  "records": [
+    {
+      "key": "12.5",
+      "kind": "value",
+      "value": [12.5, 11.901855, -3.015137, 14.916992, 0.0, 8.807373, 6.57959]
+    },
+    {
+      "key": "17.0",
+      "kind": "value",
+      "value": [17.0, 16.186523, -4.100586, 20.287109, 0.0, 11.978027, 8.948242]
+    },
+    {
+      "key": "19.0",
+      "kind": "value",
+      "value": [19.0, 18.09082, -4.583008, 22.673828, 0.0, 13.387207, 9.973145]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53dd3afd2e7fbf3d55eed238a3e076a3d51580b1cfa88c270eee6dad4113b9f6"
+}

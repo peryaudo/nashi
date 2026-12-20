@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/autumn_forest_road",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.0, 14.282227, -3.618164, 17.900391, 2.099609, 10.568848, 7.895508]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "142d672ddb641ecb3a021b3d78ecabb9ffbd8934990edb66468c759522ddbefa"
+}

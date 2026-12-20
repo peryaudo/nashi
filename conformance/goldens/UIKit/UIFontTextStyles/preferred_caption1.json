@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_caption1",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313, 1.679687, 8.455078, 6.316406]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771d6f3467ab8177e56e5ddc64158c06cb156d4111fa809df67be73aae540bca"
+}

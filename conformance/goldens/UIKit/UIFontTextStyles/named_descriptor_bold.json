@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_descriptor_bold",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5f9873c762382b34d3ce3e490a510b574f4c01534c9ee04160ab1eca20191d7"
+}

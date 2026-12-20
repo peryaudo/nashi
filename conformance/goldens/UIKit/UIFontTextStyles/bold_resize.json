@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_resize",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672, 0.0, 9.159668, 6.937988]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe4ee2e7acdbf463705715cf9b9162fdc925afc969d841302bd747c52aac786f"
+}

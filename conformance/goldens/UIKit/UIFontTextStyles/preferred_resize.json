@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_resize",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": 20.0
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672, 1.309858, 9.159668, 6.842773]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f75ae3e3dd54936d593f2eab3f50b3d8fd5c854edd50f02a7be275d3fa27b935"
+}

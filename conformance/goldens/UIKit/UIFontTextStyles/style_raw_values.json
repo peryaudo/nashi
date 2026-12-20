@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/style_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["UICTFontTextStyleTitle0", "UICTFontTextStyleTitle1", "UICTFontTextStyleTitle2", "UICTFontTextStyleTitle3", "UICTFontTextStyleHeadline", "UICTFontTextStyleSubhead", "UICTFontTextStyleBody", "UICTFontTextStyleCallout", "UICTFontTextStyleFootnote", "UICTFontTextStyleCaption1", "UICTFontTextStyleCaption2", "UICTFontTextStyleExtraLargeTitle", "UICTFontTextStyleExtraLargeTitle2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ac394143df146adaca32396b530cb1ace17e875aaa044dd92fc3bce5c6df532"
+}

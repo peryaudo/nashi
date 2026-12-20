@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_weight_comparison",
+  "records": [
+    {
+      "key": "sameWidth",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, false, false, false]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b79832d6942dc9d1d13f83f9a200aacd35d8a253bc825e0044e3078cb0a7eb58"
+}

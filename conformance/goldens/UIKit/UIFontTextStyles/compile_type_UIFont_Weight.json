@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_type_UIFont_Weight",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2526421a3f1af83f44390c8a4a4c39ff99d6ca67d82c6774d221cb48b17563e6"
+}

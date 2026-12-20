@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_monospacedDigitSystemFont_ofSize_weight",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42dec9156975e20c8cbed622436eac04953e4824c5e5fa29c71ac47e94d0dd0f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/system_default_weight",
+  "records": [
+    {
+      "key": "9.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "17.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "28.0",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fadbda29e3608652620bcbeef4ffa5d15cc86aa05aa9964244fb604dcb783454"
+}

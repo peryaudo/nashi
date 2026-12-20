@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_footnote",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 12.37793, -3.135742, 15.513672, 2.486328, 9.159668, 6.842773]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e37283e5fa867da31a78f9bf408e8113c61a34ae3ade2fc7d78047c1f4c26931"
+}

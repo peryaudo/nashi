@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_metrics_regular_larger",
+  "records": [
+    {
+      "key": "17.0",
+      "kind": "value",
+      "value": [17.0, 14.958008, -2.041992, 17.0, 0.0, 13.007324, 9.197266]
+    },
+    {
+      "key": "20.0",
+      "kind": "value",
+      "value": [20.0, 17.597656, -2.402344, 20.0, 0.0, 15.302734, 10.820313]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79c695cfb24f98112352643c32ab62f0796a18848eddff1254856b5c056566a1"
+}

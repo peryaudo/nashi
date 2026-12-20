@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_subheadline",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.0, 14.282227, -3.618164, 17.900391, 2.099609, 10.568848, 7.895508]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29fac436d7daa3c82d67c3f9b720a7ef1801d36a15f6dbb9c3e6592a6d9d7c76"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_callout",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [16.0, 15.234375, -3.859375, 19.09375, 1.90625, 11.273438, 8.421875]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5642425f0d227b4d8979decf1db5275acd7f287c572567593744529f28631ac9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/width_raw_values",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["bfd3333340000000", "bfc99999a0000000", "0", "3fc99999a0000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0049c82624a58248fb9d3020d2a34e5f2713e9ae3d375bf72c233e7db80acf2f"
+}

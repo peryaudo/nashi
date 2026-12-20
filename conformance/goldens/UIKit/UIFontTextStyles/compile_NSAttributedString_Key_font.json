@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_NSAttributedString_Key_font",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e32e3bf908110f2c5b92bf34158ae9e612eddeddec1ee8f9b4c24c331e6be07b"
+}

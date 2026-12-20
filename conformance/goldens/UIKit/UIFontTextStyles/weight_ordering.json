@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weight_ordering",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [
+        [false, true, true, true, true, true, true, true, true],
+        [false, false, true, true, true, true, true, true, true],
+        [false, false, false, true, true, true, true, true, true],
+        [false, false, false, false, true, true, true, true, true],
+        [false, false, false, false, false, true, true, true, true],
+        [false, false, false, false, false, false, true, true, true],
+        [false, false, false, false, false, false, false, true, true],
+        [false, false, false, false, false, false, false, false, true],
+        [false, false, false, false, false, false, false, false, false]
+      ]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0.125
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4624e1d87ef70c4029ed5ffcff88c3cc755be0511facf658a5fefd1df10ff5fd"
+}

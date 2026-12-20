@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/weight_raw_values",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["bfe99999a0000000", "bfe3333340000000", "bfd99999a0000000", "0", "3fcd70a3e0000000", "3fd3333340000000", "3fd99999a0000000", "3fe1eb8520000000", "3fe3d70a40000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aa4779af81431d77e2a38801f1dddbe7125a72ac63dd69d803a15324aef9c50"
+}

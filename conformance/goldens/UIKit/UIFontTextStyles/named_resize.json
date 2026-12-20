@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_resize",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [13.0, 11.438477, -1.561523, 13.0, 0.0, 9.946777, 7.033203]
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "168593153641b0d72cb26c62079f01f599b959d24478bac876cb54290fe61b9c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIFontTextStyles/silver_brook_path",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [22.0, 20.947266, -5.306641, 26.253906, 1.746094, 15.500977, 11.365234]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0da2432ccf674f092cdc5acef07e83e6ee28ae0b0100822a26abd762dfc4a7"
+}

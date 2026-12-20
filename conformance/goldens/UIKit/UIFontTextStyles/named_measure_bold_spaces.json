@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_measure_bold_spaces",
+  "records": [
+    {
+      "key": "12.5.0",
+      "kind": "value",
+      "value": [31.25, 12.5]
+    },
+    {
+      "key": "12.5.1",
+      "kind": "value",
+      "value": [12.5, 25.0]
+    },
+    {
+      "key": "13.0.0",
+      "kind": "value",
+      "value": [32.5, 13.0]
+    },
+    {
+      "key": "13.0.1",
+      "kind": "value",
+      "value": [13.0, 26.0]
+    },
+    {
+      "key": "20.0.0",
+      "kind": "value",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "20.0.1",
+      "kind": "value",
+      "value": [20.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f2b9d703bfaa79e96ceca030d78f37b7ba77aee2792dff3973e7e5c2c7f11c9"
+}

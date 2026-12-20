@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/cloudy_mountain_pass",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [18.5, 16.277832, -2.222168, 18.5, 0.0, 14.155029, 10.008789]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5d05d8b42f8055e0d64c6f90c2b870ad1af4cb0d83767f75f816b36036e0dd4"
+}

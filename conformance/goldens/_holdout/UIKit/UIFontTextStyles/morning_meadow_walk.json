@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/morning_meadow_walk",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [31.0, 29.516602, -7.477539, 36.994141, 0.0, 21.842285, 15.742188]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0054f451e25bb2a33c20959d3b1d11425b888f0ad43bbf1884c62f3eb6ee6da5"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_measure_regular_spaces",
+  "records": [
+    {
+      "key": "12.5.0",
+      "kind": "value",
+      "value": [31.25, 12.5]
+    },
+    {
+      "key": "12.5.1",
+      "kind": "value",
+      "value": [12.5, 25.0]
+    },
+    {
+      "key": "13.0.0",
+      "kind": "value",
+      "value": [32.5, 13.0]
+    },
+    {
+      "key": "13.0.1",
+      "kind": "value",
+      "value": [13.0, 26.0]
+    },
+    {
+      "key": "20.0.0",
+      "kind": "value",
+      "value": [50.0, 20.0]
+    },
+    {
+      "key": "20.0.1",
+      "kind": "value",
+      "value": [20.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0e0b4eee3678a298c952c80e0d26184a757557e629e7dfea705ea77033a0eae"
+}

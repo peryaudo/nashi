@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/quiet_river_crossing",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [14.0, 13.330078, -3.376953, 16.707031, 0.0, 9.864258, 7.369141]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40ec47875f148eff97254a5c8ed6902416c9ff988ed36713407b266efe02430d"
+}

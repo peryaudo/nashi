@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/preferred_title2",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [22.0, 20.947266, -5.306641, 26.253906, 1.746094, 15.500977, 11.365234]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16b89a4c64038d875c79570ce41256e7fed239dc36568f33f1df77103be08484"
+}

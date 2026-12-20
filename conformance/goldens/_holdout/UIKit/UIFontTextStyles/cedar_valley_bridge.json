@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/cedar_valley_bridge",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [15.5, 13.638184, -1.861816, 15.5, 0.0, 11.859619, 8.385742]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a2a16d2deddb4bbf197f63cd434ba9ff5ec08161960e4f7e1c8c70696409a49"
+}

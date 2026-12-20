@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/distant_harbor_lantern",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [23.0, 21.899414, -5.547852, 27.447266, 0.0, 16.205566, 12.140137]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1cd300e4572ed700a9c304fb8df4b9dbafdd3af3ff09acde678762d9ceab1db"
+}

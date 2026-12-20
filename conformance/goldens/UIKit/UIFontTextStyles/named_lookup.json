@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIFontTextStyles/named_lookup",
+  "records": [
+    {
+      "key": "BIZUDGothic-Regular",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZUDGothic-Bold",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "BIZ UDGothic",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "BIZ UDGothic Bold",
+      "kind": "value",
+      "value": "BIZUDGothic-Bold"
+    },
+    {
+      "key": "bizudgothic-regular",
+      "kind": "value",
+      "value": "BIZUDGothic-Regular"
+    },
+    {
+      "key": "Nashi.Unknown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46df3d906c821c2ac7bb18a9e75615e7e38f0ae8482b3cde3d6ffdb457ce3c03"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/golden_wheat_field",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [22.0, 19.357422, -2.642578, 22.0, 0.0, 16.833008, 11.902344]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c306f99f305fbcd42e122dd68eea85a199c4d8e0dd7195251a51cf1241959168"
+}

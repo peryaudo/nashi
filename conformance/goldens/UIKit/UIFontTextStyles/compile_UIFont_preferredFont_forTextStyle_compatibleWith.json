@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/compile_UIFont_preferredFont_forTextStyle_compatibleWith",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e1f569383997fdf97a5a1da06a65871b4a1267a0b459eb1f258ebf710278db6"
+}

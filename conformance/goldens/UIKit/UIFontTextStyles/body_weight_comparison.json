@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/body_weight_comparison",
+  "records": [
+    {
+      "key": "sameWidth",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad0a2ba165d81e08ce2ce708d9dad57aa1795550023172de5999b4163769214a"
+}
