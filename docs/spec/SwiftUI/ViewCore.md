@@ -268,6 +268,8 @@ no late evaluation was recorded in these probes.
   of the compared field. Record the immediate state reads and subsequent body values (`state_array_custom_equality`).
   Compare concrete class metatype and `Any.Type` state across repeated equal assignments and changes of the represented class
   (`state_metatype_values`).
+  Compare equal assignments of reused and rebuilt Bool/String values with reordered fields and different alignment gaps, recording immediate values,
+  first and subsequent body counts and changed-field controls (`state_reordered_padded_payloads`).
 - V5. Whether changing a state that `body` does not read evaluates it, also where only `$state` is passed to a child.
   Compare state read in a deferred `GeometryReader` closure and a projected binding read in a `ForEach` closure,
   counting the owner and each closure separately after changes.
@@ -308,6 +310,10 @@ no late evaluation was recorded in these probes.
   with a String field across equal rebuilds, two ignored-field changes and a compared-field change (`child_reference_custom_equality`).
   Compare reused and rebuilt Equatable inputs with a Bool field followed by a short String across unrelated parent changes and independent changes
   of the Bool and String (`child_bool_string_payload`).
+  Its public golden records both children at count 1 initially and count 2 after the first unrelated update, then still count 2 after two further
+  unrelated updates. The rebuilt child reaches count 4 after the Bool and String changes, while the reused child stays at count 2.
+  Compare equivalent field orders with internal and trailing alignment gaps, including layouts containing an additional UInt16 field. Record size,
+  stride, alignment, field offsets and separate body counts for reused and rebuilt values (`child_reordered_padded_payloads`).
   Compare concrete class metatype and `Any.Type` inputs across unrelated parent updates and changes of the represented class
   (`child_metatype_inputs`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
