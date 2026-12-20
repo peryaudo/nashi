@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/callout_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 19.09375,
+        "lines": [
+          {
+            "height": 19.09375,
+            "range": [0, 9],
+            "width": 71.679688
+          }
+        ],
+        "width": 71.679688
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea306b3b61f74f4c6f110d4ef99598666654c985fc85ae4c53d854b7f608b29"
+}

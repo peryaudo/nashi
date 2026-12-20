@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/footnote_nation",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 15.513672,
+        "lines": [
+          {
+            "height": 15.513672,
+            "range": [0, 13],
+            "width": 82.125977
+          }
+        ],
+        "width": 82.125977
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83bec19573294e0349a1653c8527bac262c6330c0562f4f0f983d90fff4ed324"
+}

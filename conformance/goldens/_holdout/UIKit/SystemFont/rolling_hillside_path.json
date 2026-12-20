@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/rolling_hillside_path",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 33.414063,
+        "lines": [
+          {
+            "height": 33.414063,
+            "range": [0, 13],
+            "width": 175.095703
+          }
+        ],
+        "width": 175.095703
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53ac68889a54db645242ac3fa86a8ec370678c236be2fd2b8f83a13cd1ab3210"
+}

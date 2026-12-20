@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/headline_country",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 9],
+            "width": 77.478603
+          }
+        ],
+        "width": 77.478603
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbd30ad5ee45f3875b768e3604f3f62453a4d7522d19aa0d3f0da26a5934e856"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/distant_sandy_dune",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 13.126953,
+        "lines": [
+          {
+            "height": 13.126953,
+            "range": [0, 4],
+            "width": 26.350586
+          }
+        ],
+        "width": 26.350586
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51c0226d9c07b4993f887face50861c81feb6c13b55ca5cdae650e5c1f34eaf9"
+}

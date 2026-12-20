@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/body_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 9],
+            "width": 75.263184
+          }
+        ],
+        "width": 75.263184
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efd3cb811a9b3f5b76990437f32abf4ced5a471e015271ee305c7cec40a98076"
+}

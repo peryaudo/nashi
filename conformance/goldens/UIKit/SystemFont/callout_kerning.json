@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/callout_kerning",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 19.09375,
+        "lines": [
+          {
+            "height": 19.09375,
+            "range": [0, 12],
+            "width": 86.90625
+          }
+        ],
+        "width": 86.90625
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f98baabb2f6b9baaf6bf219db8b15072e6caf6ec0fe4c102c87c7d9ed37581a1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/footnote_kerning",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 15.513672,
+        "lines": [
+          {
+            "height": 15.513672,
+            "range": [0, 12],
+            "width": 72.744141
+          }
+        ],
+        "width": 72.744141
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f911e01b82b3929a95dadce8c0ade210b240ac959a657af6de5a69bb0ba65d70"
+}

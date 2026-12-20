@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/body_kerning",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 12],
+            "width": 91.142578
+          }
+        ],
+        "width": 91.142578
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d97f0a43130a924332486781c16d3d385cdbe61cc93544da4944e6ccc55333d"
+}

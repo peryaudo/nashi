@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/rocky_coastal_trail",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 6],
+            "width": 48.111328
+          }
+        ],
+        "width": 48.111328
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39b1728e009cf919bbdf58074d7929d15dc2390002a795b2f894c62e58d16cd3"
+}

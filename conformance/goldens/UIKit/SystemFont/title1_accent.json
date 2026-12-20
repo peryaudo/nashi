@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/title1_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 33.414063,
+        "lines": [
+          {
+            "height": 33.414063,
+            "range": [0, 9],
+            "width": 119.041016
+          }
+        ],
+        "width": 119.041016
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3b16c28db0aab7c37077ecb885ef440443596967ce9dfe771cb2f2a82e7255a"
+}

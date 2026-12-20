@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/footnote_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 15.513672,
+        "lines": [
+          {
+            "height": 15.513672,
+            "range": [0, 9],
+            "width": 59.839355
+          }
+        ],
+        "width": 59.839355
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a35f5016f68819f6bfc1cac0bcce9486058a08dcb41ce060d1229bfb14a9b28"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/bright_summer_field",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 4],
+            "width": 35.311523
+          }
+        ],
+        "width": 35.311523
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdf6aa6c328a14b19e52a49cf9b283dce35840cdd805f55e41ee58dec15c098d"
+}

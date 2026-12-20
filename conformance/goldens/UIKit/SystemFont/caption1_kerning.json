@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/caption1_kerning",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 12],
+            "width": 67.992188
+          }
+        ],
+        "width": 67.992188
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67d8717bdbacaeb4d79e52f1678042853c69dbdfcf29956980629bf7d6c5ea5e"
+}

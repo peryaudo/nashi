@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/caption1_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 14.320313,
+        "lines": [
+          {
+            "height": 14.320313,
+            "range": [0, 9],
+            "width": 55.869141
+          }
+        ],
+        "width": 55.869141
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "428265e1dfb4d80811ceb252da36bec61d35805ded79018f29d88804a9dd9060"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/headline_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 9],
+            "width": 78.10979
+          }
+        ],
+        "width": 78.10979
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45932ed5c1e690ecbccf80e0f17da26ef02e636bae5ab27eefc0abc8a6b0cc82"
+}

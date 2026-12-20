@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/callout_wide",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 19.09375,
+        "lines": [
+          {
+            "height": 19.09375,
+            "range": [0, 7],
+            "width": 60.625
+          }
+        ],
+        "width": 60.625
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "315e44ac3fd7f8247129712c743503987b3bc46ba5902ad5cc05761634bfba68"
+}

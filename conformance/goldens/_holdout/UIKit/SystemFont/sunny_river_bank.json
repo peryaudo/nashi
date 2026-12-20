@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/sunny_river_bank",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 8],
+            "width": 70.01112
+          }
+        ],
+        "width": 70.01112
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d61964720ec0118abd5052f29fc6669331602fdd55fedd5fef12fd5a702a9bd"
+}

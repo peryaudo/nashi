@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/northern_lake_shore",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 8],
+            "width": 74.404014
+          }
+        ],
+        "width": 74.404014
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "287ad8f2d0621e524eec06f058b4a6d5cb86666f36a916874dfb3dbbef5d89a0"
+}

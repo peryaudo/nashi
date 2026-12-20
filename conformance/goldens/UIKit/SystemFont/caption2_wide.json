@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/caption2_wide",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 13.126953,
+        "lines": [
+          {
+            "height": 13.126953,
+            "range": [0, 7],
+            "width": 43.634766
+          }
+        ],
+        "width": 43.634766
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d65cee4554c89a56ae5802594901930c42bd7787b99486ceb335354e0718937e"
+}
