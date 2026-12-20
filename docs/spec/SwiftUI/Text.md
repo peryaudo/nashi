@@ -210,4 +210,6 @@ Use a test font at sizes whose line height is no whole number of pixels, such as
 
 ## Not probed
 
-Everything above, since no golden exists. The inputs are named with each question.
+No golden exists yet. The public probes cover the key and text equalities, primitive format-key candidates, locale and table selection, missing and empty content, percent and positional interpolation, explicit specifiers, the registered face, whitespace and line breaks, wrapping at widths, alignment, container placement, fitting, font styles and modifiers, and settled updates to content, locale, font, weight and alignment. The additional system-font area covers style and modifier measurements. The holdout set samples wrapping, whitespace, explicit lines, alignment, locale lookup, empty content, container frames, line rounding, content updates, horizontal competition, font defaults and font precedence with other inputs.
+
+Remaining observations include the compile acceptance of Bool and Character interpolation, exact default stack spacing for each style pair, and a comparison of unknown-name fallback to a system font at the same size. The oracle must verify all observations.
