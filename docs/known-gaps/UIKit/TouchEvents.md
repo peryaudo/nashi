@@ -65,3 +65,9 @@ by `gestureRecognizerShouldBegin(_:)`; which of several recognizers wins; how of
 Target choices for the unresolved delivery questions: one hit test at began, cancellation before the deferred action, clear the touch view after cancellation, ask the recognizer delegate before the owning view, and use eligible recognizers in hit-view-to-ancestor order, respecting stored failure requirements and delegate permission for simultaneous recognition. `UIKitTouchDeliveryTests.testInjectedTapDelivery` exercises the injected sequence on the target only and is not an oracle result.
 
 The package-only tap injection accepts a caller-supplied timestamp (zero by default). The host clock and real interaction transport still need integration. The target test uses a single window and instantaneous taps; interruption or removal during delivery, multiple taps, and the delegate failure-requirement callbacks are outside its assertions.
+
+## Public recordings pending probe repair
+
+`make conform FILTER=UIKit/TouchEvents` judged the target at 168/172 PASS. The four remaining probes stop in `ProbeKit/Recorder.swift` while recording a `CGPoint`: `recognizer_idle_locations`, `tap_defaults`, `tap_target_defaults`, and `touch_initial`. The target ProbeKit build excludes JSONGeometry.swift. Each point can instead be recorded as its two `Double` components in an array, retaining the same keys and observed coordinates. The probe author needs to make that change and obtain fresh goldens.
+
+The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` passed on the target. Its assertions are documentation-based and do not compare with an oracle.
