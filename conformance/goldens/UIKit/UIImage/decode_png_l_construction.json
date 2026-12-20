@@ -1,0 +1,50 @@
+{
+  "probe": "UIKit/UIImage/decode_png_l_construction",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [40.0, 24.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hasCGImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [40, 24]
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": {
+        "alpha": 0,
+        "bitmap": 0,
+        "bits": 8,
+        "model": 0,
+        "pixelBits": 8,
+        "space": "kCGColorSpaceGenericGrayGamma2_2"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ce1aeed7d88ffc50730451edfa2939da19a38a8adb3a47556a68dcb87eb54c"
+}

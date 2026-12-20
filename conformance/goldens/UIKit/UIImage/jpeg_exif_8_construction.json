@@ -1,0 +1,50 @@
+{
+  "probe": "UIKit/UIImage/jpeg_exif_8_construction",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [24.0, 40.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "orientation",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hasCGImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [40, 24]
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": {
+        "alpha": 5,
+        "bitmap": 5,
+        "bits": 8,
+        "model": 1,
+        "pixelBits": 32,
+        "space": "kCGColorSpaceSRGB"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e39ad3c3649c42f571b0c0c99e2745e21b9260fb2dd066b57f58d95b5b43081b"
+}
