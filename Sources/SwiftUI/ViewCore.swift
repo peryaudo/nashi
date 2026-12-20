@@ -3,7 +3,7 @@
 @_spi(Reflection) import Swift
 import Foundation
 import Observation
-@_spi(NashiImplementation) import UIKit
+import UIKit
 import CoreGraphics
 import QuartzCore
 import Combine
@@ -3058,6 +3058,15 @@ private struct NavigationScreenIdentity: Hashable {
 @MainActor private final class NavigationHostingContentView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {}
 
+// Internal Swift ABI entry points defined in UIKit's navigation implementation.
+@_silgen_name("_NashiMakeNavigationLabel")
+@MainActor
+private func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel
+
+@_silgen_name("_NashiMakeHostedNavigationController")
+@MainActor
+private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINavigationController
+
 @MainActor private final class NavigationHostingController: UIViewController {
     override func loadView() { view = NavigationHostingContentView(frame: .zero) }
 }
@@ -3089,7 +3098,7 @@ private struct NavigationScreenIdentity: Hashable {
         }
         updateLabels(self)
         if retainsEmptyTitle {
-            let label = UILabel(navigationFrame: .zero)
+            let label = nashiMakeNavigationLabel(.zero)
             label.font = .systemFont(ofSize: 17)
             label.isHidden = true
             addSubview(label)
@@ -3107,7 +3116,7 @@ private struct NavigationScreenIdentity: Hashable {
     var destinations: [NavigationScreenIdentity: (element: NavigationElement, owner: ObjectIdentifier?, revision: Int, view: any View)] = [:]
     weak var node: ViewNode?
     let bar = NavigationHostingBar(frame: .zero)
-    lazy var controller = UINavigationController(navigationBar: bar)
+    lazy var controller = nashiMakeHostedNavigationController(bar)
     var controllers: [AnyHashable: UIViewController] = [:]
     var preferences: [AnyHashable: Preferences] = [:]
     var didInstall = false

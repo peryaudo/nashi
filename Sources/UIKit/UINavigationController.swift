@@ -35,7 +35,7 @@ open class UINavigationController: UIViewController {
         bar = UINavigationBar(frame: .zero)
         super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)
     }
-    @_spi(NashiImplementation) public init(navigationBar: UINavigationBar) {
+    internal init(navigationBar: UINavigationBar) {
         bar = navigationBar
         super.init(nibName: nil, bundle: nil)
     }
@@ -274,6 +274,14 @@ open class UINavigationController: UIViewController {
         public init?(rawValue: Int) { self.rawValue = rawValue }
         public let rawValue: Int
     }
+}
+
+// Nashi-owned Swift ABI entry point for the hosted navigation bar in SwiftUI.
+@_silgen_name("_NashiMakeHostedNavigationController")
+@usableFromInline
+@MainActor
+internal func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINavigationController {
+    UINavigationController(navigationBar: bar)
 }
 
 @MainActor

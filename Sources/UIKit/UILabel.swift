@@ -12,11 +12,19 @@ internal import NashiRuntime
 open class UILabel: UIView {
     public override init(frame: CGRect) { nashiUnimplemented("UILabel.init(frame:)") }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
-    @_spi(NashiImplementation) public init(navigationFrame: CGRect) { super.init(frame: navigationFrame) }
+    internal init(navigationFrame: CGRect) { super.init(frame: navigationFrame) }
     open var text: String?
     private var storedFont = UIFont.systemFont(ofSize: 17)
     open var font: UIFont! {
         get { storedFont }
         set { storedFont = newValue ?? UIFont.systemFont(ofSize: 17) }
     }
+}
+
+// Nashi-owned Swift ABI entry point for the hosted navigation bar in SwiftUI.
+@_silgen_name("_NashiMakeNavigationLabel")
+@usableFromInline
+@MainActor
+internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
+    UILabel(navigationFrame: frame)
 }
