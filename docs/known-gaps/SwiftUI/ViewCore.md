@@ -72,6 +72,6 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The target judge after the latest follow-up fixes reported 213/214 PASS for SwiftUI/ViewCore. The only failing public probe,
+The target judge after the latest review fixes reported 215/216 PASS for SwiftUI/ViewCore. The only failing public probe,
 `environment_default_locale_and_traits`, has a build error for the missing UIKit properties `UIWindow.overrideUserInterfaceStyle`
 and `UIView.semanticContentAttribute`. It awaits the corresponding UIKit trait APIs and lies outside this item's goal.

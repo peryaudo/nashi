@@ -62,6 +62,17 @@ private func sameRepresentation<T>(_ lhs: T, _ rhs: T) -> Bool {
     }
 }
 
+private protocol ArrayInput {
+    func sameStorage(as other: Any) -> Bool
+}
+
+extension Array: ArrayInput {
+    fileprivate func sameStorage(as other: Any) -> Bool {
+        guard let other = other as? Self else { return false }
+        return sameRepresentation(self, other)
+    }
+}
+
 // Compare stored function representations before reflection can reabstract them.
 private func functionFields<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> [Int: Bool] {
     guard let rhs = rhs as? T else { return [:] }
@@ -115,11 +126,12 @@ internal func equalEnvironmentValue<Value>(_ lhs: Value, _ rhs: Value, structura
     if isFunction(Value.self) || (!(lhs is any Equatable) && hasFunctionPayload(lhs)) {
         if sameRepresentation(lhs, rhs) { return true }
     }
-    return equal(lhs, rhs, structural: structural)
+    return equal(lhs, rhs, structural: structural, firstInputComparison: structural)
 }
 
 private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputComparison: Bool = false) -> Bool {
     guard type(of: lhs) == type(of: rhs) else { return false }
+    if let lhs = lhs as? Any.Type, let rhs = rhs as? Any.Type { return lhs == rhs }
     if let lhs = lhs as? AnyKeyPath, let rhs = rhs as? AnyKeyPath { return lhs == rhs }
     if firstInputComparison, let assignment = lhs as? any InitialInputRefresh,
        assignment.requiresInitialRefresh { return false }
@@ -133,7 +145,11 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstInputC
         func compare<T: Equatable>(_ lhs: T) -> Bool { (rhs as? T) == lhs }
         semanticEqual = compare(comparable)
         if !structural || !semanticEqual { return semanticEqual }
-        // Scalar and collection values already provide their value comparison.
+        // An array's first input comparison also distinguishes its stored representation.
+        if firstInputComparison, let array = lhs as? any ArrayInput {
+            return array.sameStorage(as: rhs)
+        }
+        // Collections use their declared equality after the first input comparison.
         if lhs is any BinaryInteger || lhs is any BinaryFloatingPoint || lhs is Bool
             || lhs is any Collection || type(of: lhs) == AnyHashable.self || lhs is Locale {
             return true
@@ -342,7 +358,7 @@ internal protocol MountProperty {
         guard EvaluationContext.node == nil else { return }
         let targets = lock.withLock {
             guard node != nil else { return [ViewNode]() }
-            let changed = !equal(storedValue, value, structural: !hasCompared)
+            let changed = !equal(storedValue, value, structural: !hasCompared, firstInputComparison: !hasCompared)
             hasCompared = true
             storedValue = value
             guard changed else { return [ViewNode]() }
