@@ -33,15 +33,15 @@ most the probes of the first review round, which may fail on the target with the
 
 ## Open points
 
-The points in the memo under "Not probed" remain open. `unordered_results`, `remote_delete` and `saved_pending_ties` are quarantined and have no oracle golden, so their oracle answers are unavailable.
+The points in the memo under "Not probed" remain open. `unordered_results`, `remote_delete` and `saved_pending_ties` were discarded after quarantine for disagreeing oracle runs. Their membership replacements await oracle goldens.
 
 ## Public probe results on the target
 
 The area conformance run reported 49 passes, one failure and three quarantined probes.
 
 - `actor_insert`: the oracle records three cumulative body evaluations and `[[], ["actor"], ["actor"]]` immediately after the awaited writer finishes. The target records one evaluation and `[[]]` at that point. After subsequent run-loop turns the target records the same three evaluations and values as the oracle, with the actor reporting successful completion on both. Delivery of the background save to the hosting view is later on the target.
-- `remote_delete`: quarantined because three oracle runs disagreed. The probe records the cumulative body history at intermediate run-loop and layout phases. Observe the initial and settled query membership after deleting the saved matching row from a second context and saving there. Whether these observations agree across oracle runs is still to be verified.
-- `saved_pending_ties`: quarantined because three oracle runs disagreed. The probe records relative order between equal keys and cumulative body histories. Observe sorted membership of each result before and after save, for the key-path, optional key-path and descriptor-array queries in both directions and for the direct fetches. Tie order and intermediate reevaluation history remain unresolved.
-- `unordered_results`: quarantined because three oracle runs disagreed. The probe records the order of the unsorted query and its cumulative body history. Observe sorted membership before and after saving the three inserted models. The order of an unsorted query remains unspecified.
+- `remote_delete`: quarantined because three oracle runs disagreed. The original probe recorded the cumulative body history at intermediate run-loop and layout phases. Its replacement `remote_delete_membership` records initial and settled query membership after deleting the saved matching row from a second context and saving there. Whether these observations agree across oracle runs is still to be verified.
+- `saved_pending_ties`: quarantined because three oracle runs disagreed. The original probe recorded relative order between equal keys and cumulative body histories. Its replacement `saved_pending_membership` records sorted membership of each result before and after save, for the key-path, optional key-path and descriptor-array queries in both directions and for the direct fetches. Tie order and intermediate reevaluation history remain unresolved.
+- `unordered_results`: quarantined because three oracle runs disagreed. The original probe recorded the order of the unsorted query and its cumulative body history. Its replacement `unordered_membership` records sorted membership before and after saving the three inserted models. The order of an unsorted query remains unspecified.
 
-These three probes have no oracle golden or judged target comparison. Clearing their quarantine requires revised public observations and three agreeing simulator runs under §7.2.
+The three original probe IDs were removed using `tools/conform --discard`. The replacements have no oracle golden or judged target comparison yet. Three agreeing simulator runs under §7.2 are still required.
