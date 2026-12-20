@@ -5,7 +5,7 @@ Spec memo for `Query` and `@Query` in a view under `modelContainer(_:)`: the res
 evaluated again. The store is [Store](Store.md), evaluation and environment are [ViewCore](../SwiftUI/ViewCore.md), updates from
 outside a view are [Updates](../SwiftUI/Updates.md). What is left out is in [the gaps file](../../known-gaps/SwiftData/Query.md).
 
-No oracle run has been made for this area yet. Nothing below is an oracle answer unless a golden of another area is cited.
+The public oracle observations are summarized below.
 
 ## Scope
 
@@ -95,63 +95,35 @@ Read 2026-12-20, at most one page per second. `D` stands for `https://developer.
 - Give sort keys distinct values unless the case is about ties.
 - Do not record identifiers or private type names. Record identity as a Boolean comparison.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-Each names the open answers that the records have to tell apart.
+The following answers refer to the public goldens in `SwiftData/Query` by probe name.
 
-### Mounting and the context
-
-- Q1. Under `modelContainer(container)`: whether the environment's `modelContext`, and `_items.modelContext` read in `body`, are each `=== container.mainContext`;
-  whether the `container` of each is the one given; and `autosaveEnabled` of the context. Open answers: the main context, or another one.
-- Q2. The evaluations of `body` by the end of the first layout, with no stored model and with three: one with the results already there, or one with an
-  empty result and another with the models.
-- Q3. A container put on the root and another one below it: which models each query gives. An insert and a save in one: the evaluations of both views.
-- Q4. `environment(\.modelContext, other)` below `modelContainer(_:)`, where `other` is a second context of the same container that holds an
-  unsaved insert: whether the query shows it.
-
-### Results
-
-- Q5. No filter and no order: whether the results are in the order of insertion, for saved and for unsaved models, or unstable over runs.
-- Q6. A filter alone; a key path, forward and reverse; two descriptors with ties in the first; an optional key path with nil values: whether nil comes first or
-  last in each direction. Compare with `ModelContext.fetch` of the same filter and order.
-- Q7. Whether the results include unsaved inserts at mounting, and are the same objects (`===`) as the ones inserted.
-- Q8. `wrappedValue` of a query that is in no view: empty, or the process ends. `fetchError` in `body` of a mounted query that has fetched: nil.
-
-### Updates from the same context
-
-For each: the results and the count straight after the change, after turns without layout, and after layout.
-
-- Q9. Insert of a matching model, not saved. Open answers: shown after the next turn, shown only after a save, and evaluated once or twice.
-  Then `save()`: whether that evaluates `body` again without a change of the results.
-- Q10. Insert of a model that the filter leaves out: whether `body` is evaluated at all.
-- Q11. Three inserts in one turn: one evaluation or three. The same inside `transaction(block:)`.
-- Q12. Deletion of a shown model, before and after the save: when it leaves the results.
-- Q13. A changed property by which a model enters the filter, leaves it, or moves in the order: results and count, before and after a save.
-- Q14. A changed property of a shown model that is in neither filter nor order: with `body` reading it and with `body` reading only the number of results. The second
-  tells whether the query itself or only the observed property evaluates the view (D11). Also a write of an equal value.
-- Q15. `rollback()` after an unsaved insert that was shown, and after an unsaved deletion.
-- Q16. Insert and save of a model of another type in the same context: whether the view is evaluated.
-
-### Updates from another context, one writer at a time
-
-- Q17. Another context of the container inserts a matching model and saves, the view's context having no changes: whether the query shows it, after a turn or only after
-  a later change. The same for a changed property, a deletion, and an insert that the filter leaves out.
-- Q18. The same insert by a `@ModelActor` awaited from a `Task`, as the first app writes: whether results and view follow without a layout call.
-
-### Queries and views
-
-- Q19. Two queries in one view, of two filters on one type, and an insert that matches both: one evaluation or two, and whether any evaluation sees one
-  result changed and the other not. Then an insert that matches only one.
-- Q20. A parent state goes into the child's initializer, which builds the query with another filter: evaluations of the child, and whether its first evaluation
-  after the change has the new result. The same with another order, and with an unrelated parent update that builds an equal query: whether the child is evaluated.
-- Q21. After Q20, an insert that matches only the new filter, then one that matches only the old one.
-- Q22. The view is taken out by an `if`, a matching model is inserted, and the view is put back: the result of its first evaluation, and no evaluation
-  while it was out.
-- Q23. `onChange(of:initial:_:)` on the query's array, with an action that writes the array to a parent's state, as the first app writes: the calls and evaluations
-  until rest, after mounting and after an insert. It comes to rest since the written state is not an input of the query.
-- Q24. A view with `@Query` in a hosting controller without a container: whether it gives an empty result, or the process ends. Record of an end only
-  that it happened, with the mounting under an empty container as the bounding case.
-- Q25. The container replaced by another one through a parent state: the results of the next evaluation.
+- Q1: `context_identity` records the container's main context for both environment and query, with autosave on. This decides D7 in favor of [preserve].
+- Q2: `initial_empty` and `initial_populated` each evaluate once, with the final results already present.
+- Q3: `nested_containers` records independent results and two additional outer evaluations after insert and save, with no inner evaluation.
+- Q4: `environment_context_override` shows the override's pending insertion on the first evaluation and again on the next turn.
+- Q5: `unordered_results` is quarantined and has no golden.
+- Q6: `filter_only`, `key_path_forward`, `key_path_reverse`, and `descriptor_ties` show the requested filtering and ordering. `optional_forward` and `optional_reverse` place nil first and last respectively.
+- Q7: `pending_identity` shows the pending model on both initial evaluations, identical to the inserted object.
+- Q8: `unmounted_value` gives an empty array. `fetch_error_success` records nil errors on both initial evaluations.
+- Q9: `insert_matching` evaluates once after insertion and twice more after saving, with unchanged results on the latter evaluations.
+- Q10: `insert_excluded` evaluates once despite unchanged membership.
+- Q11: `insert_coalescing` evaluates once for three inserts, and `insert_transaction` evaluates twice for the transaction.
+- Q12: `delete_visible` removes the model before saving, with one evaluation at deletion and one at save.
+- Q13: `property_enters`, `property_leaves`, and `property_reorders` evaluate once with altered membership or ordering before save, then twice with the same results after save.
+- Q14: `property_read` and `property_equal` evaluate twice after the write and twice after save. `property_unread` evaluates once after each.
+- Q15: `rollback_insert` and `rollback_delete` each show the pending change on the next turn and reverse it on rollback with one more evaluation.
+- Q16: `other_model_insert` evaluates twice after insertion and save of the other model type, with unchanged results.
+- Q17: `remote_insert`, `remote_property`, and `remote_excluded` show two evaluations after remote save with the updated results. `remote_delete` is quarantined and has no golden.
+- Q18: `actor_insert` shows the saved model with two additional evaluations already by the time the awaited writer completes.
+- Q19: `two_queries` evaluates once per insert, with both results current on each evaluation.
+- Q20: `rebuild_equal`, `rebuild_filter`, and `rebuild_order` each evaluate once after reconstruction with the new result already present.
+- Q21: `rebuild_membership` evaluates once per subsequent insert, even when the rebuilt filter excludes it. Its pending matching insertion precedes the saved model with an equal sort key.
+- Q22: `remount` records no evaluation while removed and one with the latest results on remount.
+- Q23: `on_change_parent_state` records three initial query-view evaluations and two parent-output evaluations, then two and one more respectively after insertion.
+- Q24: `without_container` records an empty result in one evaluation.
+- Q25: `replace_container` records two evaluations with the replacement container's data.
 
 ### Compile probes
 
@@ -171,6 +143,8 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
 
 ## Not probed
 
+- The identity, schema and autosave setting of the default context without an installed container. A view without a container reading both environment and query contexts would settle these. The target uses an empty in-memory context.
+
 - A fetch that fails, for D4: no way is known to make a query's fetch fail with an in-memory store without ending the process. The input that would settle
   it is a mounted query whose fetch throws, then one that succeeds.
 - The moments of autosave beyond what Q9 shows: an insert with autosave on and records of `hasChanges` after turns, after a layout and after the window is hidden.
@@ -180,4 +154,4 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
 
 The first public set observes Q1–Q25. The hosting-controller probes record the cumulative body log and count at first layout, after turns, and after layout and further turns. The action that copies a query's array into parent state also records its calls separately. The context-identity case leaves the container's default autosave setting in place without writing data. Except for that case, store-backed probes disable autosave and save explicitly where needed. The two unmounted cases ask whether the call or mount ends the process; the empty mounted container provides the bounding case.
 
-The holdout set samples the same behaviors with different data: initial populated results, reverse ordering, filter-only results, matching insertion, visible deletion, entry into a filter after a property change, rollback of insertion, a saved insertion from another context, a rebuilt sort order, and simultaneous updates to two queries in one view. See `conformance/holdout/` for that set. No oracle results have been recorded yet.
+The holdout set samples the same behaviors with different data: initial populated results, reverse ordering, filter-only results, matching insertion, visible deletion, entry into a filter after a property change, rollback of insertion, a saved insertion from another context, a rebuilt sort order, and simultaneous updates to two queries in one view. See `conformance/holdout/` for that set. The public results above are drawn from the recorded goldens.

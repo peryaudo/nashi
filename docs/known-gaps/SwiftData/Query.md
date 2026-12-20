@@ -7,8 +7,8 @@ The area covers `Query` with a filter and a sort order in a view under `modelCon
 
 - **Animation:** the initializers with `animation`, and a `transaction` other than nil. The effect of either on the update of the view is
   not covered.
-- **Dynamic descriptors:** `Query.init(_:transaction:)` and `init(_:animation:)`, which take a `FetchDescriptor` with its limit, offset, prefetching and
-  pending-changes options. A query built again with another filter or order is covered.
+- **Dynamic descriptors:** `Query.init(_:animation:)` traps. The transaction form uses the store fetch descriptor, but the update behavior for limit, offset, prefetching and pending-changes options is outside the probe coverage. A query built again with another filter or order is covered.
+- `Scene.modelContainer(_:)` traps.
 
 ## Not declared
 
@@ -33,4 +33,4 @@ most the probes of the first review round, which may fail on the target with the
 
 ## Open points
 
-The questions in the memo under "Unspecified" until the oracle has answered them, and the points under "Not probed".
+The points in the memo under "Not probed" remain open. `unordered_results` and `remote_delete` are quarantined and have no oracle golden, so their oracle answers are unavailable.

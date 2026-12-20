@@ -473,6 +473,7 @@ internal class MemoryState {
     }
 
     func write(_ key: AnyKeyPath, _ incoming: Any, owner: any PersistentModel, markDirty: Bool = true) {
+        defer { if let context { QueryChange.post(context) } }
         unresolvedRollbackReferences.remove(key)
         let value: Any
         if let type = Swift.type(of: key).valueType as? any ModelReference.Type,

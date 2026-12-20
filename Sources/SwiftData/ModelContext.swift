@@ -777,6 +777,7 @@ public class ModelContext: Equatable {
 
     public func insert<T>(_ model: T) where T: PersistentModel {
         insertModel(model)
+        QueryChange.post(self)
     }
 
     public func transaction(block: () throws -> Void) throws {
@@ -858,6 +859,7 @@ public class ModelContext: Equatable {
     public func delete<T>(_ model: T) where T: PersistentModel {
         if model.memory.context !== self { return }
         model.memory.deleted = true
+        QueryChange.post(self)
     }
 
     public func delete<T>(
@@ -869,7 +871,11 @@ public class ModelContext: Equatable {
     }
 
     public func save() throws {
+        let changed = hasChanges
+        let repeats = deletedModelsArray.isEmpty ? 2 : 1
+        let updatesOnly = insertedModelsArray.isEmpty && deletedModelsArray.isEmpty
         try commit()
+        if changed { QueryChange.post(self, repeats: repeats, committed: true, updatesOnly: updatesOnly) }
     }
 
     public func rollback() {
@@ -900,6 +906,7 @@ public class ModelContext: Equatable {
                 register(snapshot)
             }
         }
+        QueryChange.post(self)
     }
 
     public func processPendingChanges() {

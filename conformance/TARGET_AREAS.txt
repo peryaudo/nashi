@@ -156,3 +156,4 @@ SwiftUI/AppScene
 UIKit/UIImageView
 SwiftUI/Text
 SwiftUI/SystemFont
+SwiftData/Query

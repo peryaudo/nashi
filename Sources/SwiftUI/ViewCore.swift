@@ -2,6 +2,7 @@
 
 @_spi(Reflection) import Swift
 import Foundation
+import Observation
 import UIKit
 import CoreGraphics
 import QuartzCore
@@ -169,6 +170,7 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompar
         return lhs.color == nil && rhs.color == nil
     }
     if let lhs = lhs as? any MountProperty { return lhs.sameInput(as: rhs) }
+    if let lhs = lhs as? any ExternalMountProperty { return lhs.sameInput(as: rhs) }
     var semanticEqual = false
     // The first comparison of Equatable view inputs compares their fields, including
     // dynamic properties by their inputs rather than the identity of their storage.
@@ -341,6 +343,17 @@ private func containsEnvironmentFields<V>(_ value: V) -> Bool {
         return !contains
     }
     return contains
+}
+
+// Integration point for dynamic properties implemented in other Nashi modules.
+@_spi(NashiImplementation) public protocol ExternalMountProperty: DynamicProperty {
+    @MainActor mutating func mount(environment: EnvironmentValues, storage: inout Any?, initialRender: Bool,
+                                  invalidate: @escaping @Sendable () -> Void, refresh: () -> Void)
+    func sameInput(as other: Any) -> Bool
+}
+
+@_spi(NashiImplementation) public protocol ExternalMountStorage {
+    func observedChange()
 }
 
 internal protocol MountProperty {
@@ -520,6 +533,7 @@ extension Environment: MountProperty {
 
 @MainActor internal final class ViewNode {
     var states: [[Int]: Any] = [:]
+    var externalProperties: [[Int]: Any] = [:]
     var environments: [[Int]: Any] = [:]
     var refreshedConstants: Set<[Int]> = []
     var constantRangeData: Any?
@@ -559,6 +573,19 @@ extension Environment: MountProperty {
             needsInstallationRefresh = false
             dirty = true
             engine?.invalidate()
+        }
+    }
+    nonisolated func invalidateObservedProperty() {
+        if Thread.isMainThread {
+            MainActor.assumeIsolated {
+                for storage in externalProperties.values {
+                    (storage as? any ExternalMountStorage)?.observedChange()
+                }
+                needsInstallationRefresh = true
+                invalidate()
+            }
+        } else {
+            RunLoop.main.perform { [weak self] in self?.invalidateObservedProperty() }
         }
     }
     nonisolated func invalidate() {
@@ -933,6 +960,7 @@ extension GeometryReader: LayoutView {
     func nextRevision() -> Int { revision += 1; return revision }
     private var layoutScheduled = false
     private var rendering = false
+    private var hasRendered = false
     private var renderRequested = false
     private var requestedFrame: CGRect?
     private var preferenceActions: [() -> Void] = []
@@ -1018,7 +1046,7 @@ extension GeometryReader: LayoutView {
             return
         }
         rendering = true
-        defer { rendering = false }
+        defer { rendering = false; hasRendered = true }
         var currentView = view
         var currentFrame = rect
         // Keep synchronous feedback bounded so a nonconverging layout can yield.
@@ -1202,13 +1230,21 @@ extension GeometryReader: LayoutView {
                 property.mount(on: node, slot: fieldPath, environment: environment, inputChanged: inputChanged)
                 return property as! any DynamicProperty
             }
+            if var property = value as? any ExternalMountProperty {
+                var storage = node.externalProperties[fieldPath]
+                property.mount(environment: environment, storage: &storage, initialRender: !hasRendered, invalidate: { [weak node] in
+                    node?.invalidate()
+                }, refresh: { node.needsInstallationRefresh = true; node.dirty = true })
+                node.externalProperties[fieldPath] = storage
+                return property
+            }
             return prepare(value, node: node, environment: environment, inputChanged: inputChanged, path: fieldPath)
         }
     }
 
     func updated<V>(_ input: V, initial: Bool = false) -> V {
         transformProperties(input) { value, _ in
-            var property: any DynamicProperty = value is any MountProperty ? value : updated(value, initial: initial)
+            var property: any DynamicProperty = value is any MountProperty || value is any ExternalMountProperty ? value : updated(value, initial: initial)
             // An environment-containing property gets an installation update on a copy.
             if initial && containsEnvironmentFields(property) {
                 var installation = property
@@ -1230,7 +1266,13 @@ extension GeometryReader: LayoutView {
             node.dirty = false
             let initial = node.previous == nil
             node.previous = evaluatedInput
-            node.body = EvaluationContext.evaluate(on: node) { updated(mounted, initial: initial).body }
+            node.body = EvaluationContext.evaluate(on: node) {
+                let prepared = updated(mounted, initial: initial)
+                if node.externalProperties.isEmpty { return prepared.body }
+                return withObservationTracking { prepared.body } onChange: { [weak node] in
+                    node?.invalidateObservedProperty()
+                }
+            }
             node.finishEvaluation()
         }
         node.inputRevision = revision
