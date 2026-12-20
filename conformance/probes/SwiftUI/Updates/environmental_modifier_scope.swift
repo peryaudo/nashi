@@ -128,10 +128,17 @@ private extension EnvironmentValues {
         set { self[OtherKey.self] = newValue }
     }
 }
-private nonisolated struct Resolved: ViewModifier {
+private struct Resolved: ViewModifier {
     let journal: Journal
     let input: Int
-    @State private var stored = 0
+    @State private var stored: Int
+
+    nonisolated init(journal: Journal, input: Int) {
+        self.journal = journal
+        self.input = input
+        self._stored = State(wrappedValue: 0)
+    }
+
     func body(content: Content) -> some View {
         journal.body("resolved", input)
         journal.writes["stored"] = { stored = $0 }
