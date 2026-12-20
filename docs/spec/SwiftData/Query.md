@@ -103,7 +103,7 @@ The following answers refer to the public goldens in `SwiftData/Query` by probe 
 - Q2: `initial_empty` and `initial_populated` each evaluate once, with the final results already present.
 - Q3: `nested_containers` records independent results and two additional outer evaluations after insert and save, with no inner evaluation.
 - Q4: `environment_context_override` shows the override's pending insertion on the first evaluation and again on the next turn.
-- Q5: Three oracle runs of `unordered_results` disagreed. It was discarded and replaced by `unordered_membership`, which records sorted membership before and after save. The replacement awaits an oracle answer.
+- Q5: Three oracle runs of `unordered_results` disagreed. It was discarded and replaced by `unordered_membership`, which records sorted membership before and after save. The golden for `unordered_membership` records all three inserted models (sorted labels `1`, `2`, `3`) both before save and after settling.
 - Q6: `filter_only`, `key_path_forward`, `key_path_reverse`, and `descriptor_ties` show the requested filtering and ordering. `optional_forward` and `optional_reverse` place nil first and last respectively.
 - Q7: `pending_identity` shows the pending model on both initial evaluations, identical to the inserted object.
 - Q8: `unmounted_value` gives an empty array. `fetch_error_success` records nil errors on both initial evaluations.
@@ -115,7 +115,7 @@ The following answers refer to the public goldens in `SwiftData/Query` by probe 
 - Q14: `property_read` and `property_equal` evaluate twice after the write and twice after save. `property_unread` evaluates once after each.
 - Q15: `rollback_insert` and `rollback_delete` each show the pending change on the next turn and reverse it on rollback with one more evaluation.
 - Q16: `other_model_insert` evaluates twice after insertion and save of the other model type, with unchanged results.
-- Q17: `remote_insert`, `remote_property`, and `remote_excluded` show two evaluations after remote save with the updated results. `remote_delete` was discarded after three disagreeing oracle runs. `remote_delete_membership` records initial and settled membership after the other context deletes and saves, and awaits an oracle answer.
+- Q17: `remote_insert`, `remote_property`, and `remote_excluded` show two evaluations after remote save with the updated results. `remote_delete` was discarded after three disagreeing oracle runs. `remote_delete_membership` records initial and settled membership after the other context deletes and saves, and its golden records `["original"]` initially and an empty result after settling.
 - Q18: `actor_insert` shows the saved model with two additional evaluations already by the time the awaited writer completes.
 - Q19: `two_queries` evaluates once per insert, with both results current on each evaluation.
 - Q20: `rebuild_equal`, `rebuild_filter`, and `rebuild_order` each evaluate once after reconstruction with the new result already present.
@@ -157,5 +157,5 @@ The holdout set samples the same behaviors with different data: initial populate
 ## First review observations
 
 - `string_key_path_order` extends Q6. Key-path queries use Swift string ordering for the recorded mixed-case, accented and embedded-number keys, in both directions. The nil optional key precedes all others forward and follows them in reverse. The corresponding default `SortDescriptor` fetch instead records natural collation (for example, `item 2` precedes `item 10` forward). Query key-path sorting therefore differs from the corresponding fetch sort descriptor.
-- `saved_pending_ties` extends Q6 and Q21 with one saved and one pending equal sort key in both directions and optional and descriptor-array forms, before and after saving. Three oracle runs disagreed, so the probe was discarded. Its replacement, `saved_pending_membership`, records sorted membership in all six query forms and both direct fetch directions before and after save. The replacement awaits an oracle answer. Tie order beyond Q21 and intermediate evaluation history remain open.
+- `saved_pending_ties` extends Q6 and Q21 with one saved and one pending equal sort key in both directions and optional and descriptor-array forms, before and after saving. Three oracle runs disagreed, so the probe was discarded. Its replacement, `saved_pending_membership`, records sorted membership in all six query forms and both direct fetch directions before and after save. The golden for `saved_pending_membership` records both models (`pending` and `saved`, sorted by label) in every query and direct fetch before save and after settling. Tie order beyond Q21 and intermediate evaluation history remain open.
 - `default_context_facts` settles the default-context facts in Q24. The oracle did not record identity with the fallback container's main context or its save timing.
