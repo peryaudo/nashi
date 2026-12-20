@@ -212,7 +212,7 @@ public enum ContentSizeCategory: CaseIterable, Equatable, Hashable, Sendable {
 }
 
 public nonisolated struct Divider {
-    public nonisolated init() { nashiUnimplemented("Divider.init()") }
+    public nonisolated init() {}
 }
 
 @frozen public struct Transaction {}
@@ -635,15 +635,17 @@ public protocol NavigationViewStyle {}
 }
 
 public nonisolated struct Picker<Label, SelectionValue, Content>: View where Label : View, SelectionValue : Hashable, Content : View {
-    public nonisolated init(_ titleKey: LocalizedStringKey, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where Label == Text { nashiUnimplemented("Picker.init(_:selection:content:)") }
-    public nonisolated init<S>(_ title: S, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where Label == Text, S: StringProtocol { nashiUnimplemented("Picker.init(_:selection:content:)") }
+    public nonisolated init(_ titleKey: LocalizedStringKey, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where Label == Text { self.selection = selection; self.content = content() }
+    public nonisolated init<S>(_ title: S, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where Label == Text, S: StringProtocol { self.selection = selection; self.content = content() }
+    internal let selection: Binding<SelectionValue>
+    internal let content: Content
     public var body: some View { return nashiUnimplemented("Picker.body", returning: EmptyView.self) }
 }
 
 public protocol PickerStyle {}
 
 extension PickerStyle where Self == SegmentedPickerStyle {
-    public static var segmented: SegmentedPickerStyle { nashiUnimplemented("PickerStyle.segmented") }
+    public static var segmented: SegmentedPickerStyle { SegmentedPickerStyle() }
 }
 
 public protocol PreferenceKey {
@@ -733,7 +735,7 @@ public struct Section<Parent, Content, Footer> {
 }
 
 public struct SegmentedPickerStyle: PickerStyle {
-    public init() { nashiUnimplemented("SegmentedPickerStyle.init()") }
+    public init() {}
 }
 
 public nonisolated protocol Shape: Sendable, Animatable, View {
@@ -743,8 +745,28 @@ public nonisolated protocol Shape: Sendable, Animatable, View {
 public protocol ShapeStyle : Sendable {}
 
 public nonisolated struct Slider<Label, ValueLabel>: View where Label : View, ValueLabel : View {
-    public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V> = 0...1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { nashiUnimplemented("Slider.init(value:in:onEditingChanged:)") }
-    public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { nashiUnimplemented("Slider.init(value:in:step:onEditingChanged:)") }
+    public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V> = 0...1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { self.init(value: value, in: bounds, step: nil, onEditingChanged: onEditingChanged) }
+    public nonisolated init<V>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride = 1, onEditingChanged: @escaping (Bool) -> Void = { _ in }) where V : BinaryFloatingPoint, V.Stride : BinaryFloatingPoint, Label == EmptyView, ValueLabel == EmptyView { self.init(value: value, in: bounds, step: Optional(step), onEditingChanged: onEditingChanged) }
+    private nonisolated init<V: BinaryFloatingPoint>(value: Binding<V>, in bounds: ClosedRange<V>, step: V.Stride?, onEditingChanged: @escaping (Bool) -> Void) where V.Stride: BinaryFloatingPoint {
+        let lower = Double(bounds.lowerBound), upper = Double(bounds.upperBound)
+        readFraction = {
+            let fraction = (Double(value.wrappedValue) - lower) / (upper - lower)
+            return fraction.isNaN ? 0 : min(1, max(0, fraction))
+        }
+        writeFraction = { fraction in
+            var result = lower + fraction * (upper - lower)
+            if let step, step.isFinite, step > 0 {
+                let increment = Double(step)
+                result = lower + ((result - lower) / increment).rounded() * increment
+            }
+            guard result.isFinite else { return }
+            value.wrappedValue = V(min(upper, max(lower, result)))
+        }
+        editing = onEditingChanged
+    }
+    internal let readFraction: () -> Double
+    internal let writeFraction: (Double) -> Void
+    internal let editing: (Bool) -> Void
     public var body: some View { return nashiUnimplemented("Slider.body", returning: EmptyView.self) }
 }
 
@@ -833,7 +855,9 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 }
 
 public nonisolated struct Toggle<Label>: View where Label : View {
-    public nonisolated init(isOn: Binding<Bool>, @ViewBuilder label: () -> Label) { nashiUnimplemented("Toggle.init(isOn:label:)") }
+    public nonisolated init(isOn: Binding<Bool>, @ViewBuilder label: () -> Label) { self.isOn = isOn; self.label = label() }
+    internal let isOn: Binding<Bool>
+    internal let label: Label
     public var body: some View { return nashiUnimplemented("Toggle.body", returning: EmptyView.self) }
 }
 
@@ -1005,7 +1029,7 @@ public extension View {
     nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { LayoutModifierView(content: self, operation: .padding(EdgeInsets(top: edges.contains(.top) ? length ?? 16 : 0, leading: edges.contains(.leading) ? length ?? 16 : 0, bottom: edges.contains(.bottom) ? length ?? 16 : 0, trailing: edges.contains(.trailing) ? length ?? 16 : 0))) }
     nonisolated func padding(_ length: CGFloat) -> some View { padding(.all, length) }
     nonisolated func padding(_ insets: EdgeInsets) -> some View { LayoutModifierView(content: self, operation: .padding(insets)) }
-    nonisolated func pickerStyle<S>(_ style: S) -> some View where S : PickerStyle { nashiUnimplemented("View.pickerStyle(_:)") }
+    nonisolated func pickerStyle<S>(_ style: S) -> some View where S : PickerStyle { PickerStyleLayoutView(content: self, style: style) }
     nonisolated func preference<K>(key: K.Type = K.self, value: K.Value) -> some View where K : PreferenceKey { PreferenceView<Self, K>(content: self, value: value) }
     nonisolated func previewLayout(_ value: PreviewLayout) -> some View { nashiUnimplemented("View.previewLayout(_:)") }
     nonisolated func progressViewStyle<S>(_ style: S) -> some View where S : ProgressViewStyle { ProgressStyleLayoutView(content: self, style: style) }
@@ -1013,7 +1037,7 @@ public extension View {
     nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)") }
     nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, keyPath: keyPath, transform: transform, closureOwner: EvaluationContext.closureOwner) }
-    nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable { nashiUnimplemented("View.tag(_:includeOptional:)") }
+    nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable { TagLayoutView(content: self, tag: tag, includeOptional: includeOptional) }
     nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { nashiUnimplemented("View.toolbar(content:)") }
 }
 

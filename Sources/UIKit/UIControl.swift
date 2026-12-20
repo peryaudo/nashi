@@ -9,43 +9,37 @@ internal import NashiRuntime
 @MainActor
 @objc(UIControl)
 open class UIControl: UIView {
-    public override init(frame: CGRect) { nashiUnimplemented("UIControl.init(frame:)") }
+    public override init(frame: CGRect) { super.init(frame: frame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIControl.init(coder:)") }
 }
 
 @MainActor
 @objc(UISwitch)
 open class UISwitch: UIControl {
-    open var isOn: Bool {
-        get { nashiUnimplemented("UISwitch.isOn") }
-        set { nashiUnimplemented("UISwitch.isOn") }
-    }
+    open var isOn = false
+
 }
 
 @MainActor
 @objc(UISlider)
 open class UISlider: UIControl {
+    private var storedValue: Float = 0
     open var value: Float {
-        get { nashiUnimplemented("UISlider.value") }
-        set { nashiUnimplemented("UISlider.value") }
+        get { storedValue }
+        set { storedValue = newValue.isNaN ? minimumValue : min(maximumValue, max(minimumValue, newValue)) }
     }
-    open var minimumValue: Float {
-        get { nashiUnimplemented("UISlider.minimumValue") }
-        set { nashiUnimplemented("UISlider.minimumValue") }
-    }
-    open var maximumValue: Float {
-        get { nashiUnimplemented("UISlider.maximumValue") }
-        set { nashiUnimplemented("UISlider.maximumValue") }
-    }
+    open var minimumValue: Float = 0 { didSet { value = storedValue } }
+    open var maximumValue: Float = 1 { didSet { value = storedValue } }
+
 }
 
 @MainActor
 @objc(UISegmentedControl)
 open class UISegmentedControl: UIControl {
-    open var selectedSegmentIndex: Int {
-        get { nashiUnimplemented("UISegmentedControl.selectedSegmentIndex") }
-        set { nashiUnimplemented("UISegmentedControl.selectedSegmentIndex") }
+    open var selectedSegmentIndex = -1
+    @_spi(NashiImplementation) public var segmentTitles: [String] = []
+    open var numberOfSegments: Int { segmentTitles.count }
+    open func titleForSegment(at segment: Int) -> String? {
+        segmentTitles.indices.contains(segment) ? segmentTitles[segment] : nil
     }
-    open var numberOfSegments: Int { nashiUnimplemented("UISegmentedControl.numberOfSegments") }
-    open func titleForSegment(at segment: Int) -> String? { nashiUnimplemented("UISegmentedControl.titleForSegment(at:)") }
 }

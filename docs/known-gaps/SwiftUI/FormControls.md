@@ -32,7 +32,7 @@ The memo's section "Not probed: changes by a touch" says what is documented of t
 - `labelsHidden()`, `controlSize(_:)`, `View.disabled(_:)` (declared), and the place of these controls in a `Form`, a `List`, a menu or a toolbar.
 - `tag` read by another container, such as `TabView` or the selection of a `List`.
 - Accessibility: the label, value and traits of each control, and the change by VoiceOver.
-- `UIControl` (declared), `UISwitch`, `UISlider`, `UISegmentedControl`: the memo's members read what SwiftUI shows. Creating one in app code is declared and traps. Target and action, tracking, state,
+- `UIControl`, `UISwitch`, `UISlider`, `UISegmentedControl`: the memo's members read what SwiftUI shows. Coder initialization is declared and traps. Target and action, tracking, state,
   `setOn(_:animated:)`, `setValue(_:animated:)`, the methods that insert segments, and everything for the appearance have no declaration.
 
 The entries of the types that are not transcribed whole are under `SwiftUI/<Type>` and `UIKit/<Type>`, which are not target areas, with `membersTranscribed` false. What is missing stays so until these areas are queued.
@@ -46,4 +46,10 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## Open against the oracle
 
-No golden exists yet. The public probes that differ on the target are named here with what each side gives.
+The public probes have oracle goldens. The touch test is `testHostedFormControlBindingsByTouch` in UIKitModuleTests. Its results are target-only.
+
+The area judge reported 32 of 59 passing. The remaining probes have these differences:
+
+- `composition_tree`, `composition_live_tree`: the oracle records three switch descendants and a null switch tint, whereas the target has no UIKit switch descendants and inherits the default tint. The target draws its controls with layers and has no equivalent internal UIKit hierarchy. The full snapshots differ, including their color and corner-radius fields; public control values and the composed layout are independently exercised.
+- `picker_ideal_size`: the oracle records an unbounded width of 186 points; the target measures 182 points with the target's font. The sizing rule for segment titles and inset is not established for other titles by this recording.
+- `divider_custom_axis`, `divider_horizontal_spacing`, `divider_tree`, `divider_vertical_spacing`, `picker_duplicate_tags`, `picker_horizontal_spacing`, `picker_implicit_ids`, `picker_missing_tag`, `picker_option_changes`, `picker_optional_tag`, `picker_optional_tag_disabled`, `picker_selection_changes`, `picker_vertical_spacing`, `picker_wrong_tag_type`, `slider_horizontal_spacing`, `slider_outside_range`, `slider_range_change`, `slider_range_values`, `slider_vertical_spacing`, `toggle_horizontal_spacing`, `toggle_multiple_children`, `toggle_reinsertion`, `toggle_state_changes`, `toggle_vertical_spacing`: the oracle compiled and produced the recordings, but the target cannot compile the setup's `Color.blue`. This member is outside the declared Color surface. The probe can use `Color(UIColor.blue)` for its fixed-color neighbor.

@@ -1676,6 +1676,58 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    func testHostedFormControlBindingsByTouch() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            @MainActor func verify() {
+                final class Model: @unchecked Sendable {
+                    var toggle = false
+                    var slider = 0.0
+                    var selection = 1
+                    var editing: [Bool] = []
+                }
+                let model = Model()
+                let host = UIHostingController(rootView: VStack {
+                    Toggle(isOn: Binding(get: { model.toggle }, set: { model.toggle = $0 })) { Text("Toggle") }
+                    Slider(value: Binding(get: { model.slider }, set: { model.slider = $0 }), in: 0...1, onEditingChanged: { model.editing.append($0) })
+                    Picker("Choice", selection: Binding(get: { model.selection }, set: { model.selection = $0 })) {
+                        Text("One").tag(1)
+                        Text("Two").tag(2)
+                    }.pickerStyle(.segmented)
+                }.frame(width: 240))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                let control = host.view.subviews.compactMap { $0 as? UISwitch }.first!
+                UIApplication.shared.injectTap(at: control.convert(CGPoint(x: control.bounds.midX, y: control.bounds.midY), to: window), in: window)
+                precondition(model.toggle)
+                window.layoutIfNeeded()
+                let slider = host.view.subviews.compactMap { $0 as? UISlider }.first!
+                let start = slider.convert(CGPoint(x: 18.5, y: slider.bounds.midY), to: window)
+                let middle = slider.convert(CGPoint(x: slider.bounds.midX, y: slider.bounds.midY), to: window)
+                let end = slider.convert(CGPoint(x: slider.bounds.maxX - 18.5, y: slider.bounds.midY), to: window)
+                UIApplication.shared.injectDrag(points: [start, middle, end], in: window)
+                precondition(model.slider == 1 && model.editing == [true, false])
+                window.layoutIfNeeded()
+                let picker = host.view.subviews.compactMap { $0 as? UISegmentedControl }.first!
+                UIApplication.shared.injectTap(at: picker.convert(CGPoint(x: picker.bounds.width * 0.75, y: picker.bounds.midY), to: window), in: window)
+                precondition(model.selection == 2)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-form-control-touch", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testHostedControlTapActions() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

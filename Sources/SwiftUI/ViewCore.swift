@@ -3,7 +3,7 @@
 @_spi(Reflection) import Swift
 import Foundation
 import Observation
-import UIKit
+@_spi(NashiImplementation) import UIKit
 import CoreGraphics
 import QuartzCore
 import Combine
@@ -783,6 +783,7 @@ private struct TextSpacing {
 
 @MainActor private struct ViewLayout {
     var count = 0
+    var options: [PickerOption] = []
     var isModifierOutput = false
     var sizing: ((CGSize) -> CGSize)? = nil
     var members: [ViewLayout]? = nil
@@ -1049,6 +1050,8 @@ extension GeometryReader: LayoutView {
                 evenOdd: evenOdd)
         }
     }
+    private var formViews: [UIView] = []
+    fileprivate var dragRegions: [FormDragRegion] = []
     fileprivate struct TapRegion {
         let node: ObjectIdentifier
         let rect: CGRect
@@ -1174,7 +1177,10 @@ extension GeometryReader: LayoutView {
             indicatorViews.removeAll()
             for container in listContainers { container.removeFromSuperview() }
             listContainers.removeAll()
+            for view in formViews { view.removeFromSuperview() }
+            formViews.removeAll()
             tapRegions.removeAll()
+            dragRegions.removeAll()
             _ = EvaluationContext.atRoot {
                 let environment = rootEnvironment()
                 let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
@@ -1235,7 +1241,7 @@ extension GeometryReader: LayoutView {
             let children = node.childViews!.map { child in
                 let position = updatePosition
                 let childNode = node.child(child.key)
-                let layout: ViewLayout
+                var layout: ViewLayout
                 if isDiscoveringListRows, stackAxis.value == nil, !EvaluationContext.overlaysContent.value, singleListRow(child.view) {
                     let revision = node.bodyRevision
                     let deferred = ListDeferredRow(node: childNode) {
@@ -1244,6 +1250,11 @@ extension GeometryReader: LayoutView {
                     layout = ViewLayout(count: 1, rowIdentity: ObjectIdentifier(childNode), deferredRow: deferred)
                 } else {
                     layout = build(child.view, node: childNode, environment: environment, revision: node.bodyRevision)
+                }
+                if container.discoversChildrenBeforeLayout {
+                    for index in layout.options.indices where layout.options[index].tag == nil {
+                        layout.options[index].tag = child.key.base
+                    }
                 }
                 siblingActions.append(takeUpdates(from: position))
                 return layout
@@ -1263,9 +1274,10 @@ extension GeometryReader: LayoutView {
                 var layout = stackLayout(visible.flatMap { $0.members ?? [$0] }, axis: overlays ? nil : false, spacing: nil, alignment: .center, environment: environment)
                 layout.members = visible.flatMap { $0.members ?? [$0] }
                 if isBuildingList { layout.listEntries = visible.flatMap(\.rows) }
+                layout.options = visible.flatMap(\.options)
                 return layout
             }
-            return ViewLayout(count: count, members: visible.flatMap { $0.members ?? [$0] }, listEntries: isBuildingList ? visible.flatMap(\.rows) : nil, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect in
+            return ViewLayout(count: count, options: visible.flatMap(\.options), members: visible.flatMap { $0.members ?? [$0] }, listEntries: isBuildingList ? visible.flatMap(\.rows) : nil, measuredLeaves: measuredLeaves, minimum: minimum, ideal: ideal, draw: { rect in
                 if overlays {
                     var preferences: Preferences = [:]
                     for child in children { merge(&preferences, child.render(in: rect)) }
@@ -1286,7 +1298,7 @@ extension GeometryReader: LayoutView {
         if let text = view as? Text {
             let content = text.resolvedContent(in: environment)
             let resolved = text.resolvedFont(in: environment)
-            return ViewLayout(count: 1, sizing: {
+            return ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
             }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale))
@@ -1333,6 +1345,14 @@ extension GeometryReader: LayoutView {
         let alpha = Float(opacity.isNaN ? 0 : min(1, max(0, opacity)))
         for layer in colorLayers.dropFirst(start) { layer.opacity *= alpha }
         return preferences
+    }
+
+    fileprivate func drawControl(_ control: UIView, in rect: CGRect) {
+        guard !HiddenLayout.active, let host else { return }
+        control.frame = host.convert(rect, from: host.window)
+        control.isUserInteractionEnabled = false
+        host.addSubview(control)
+        formViews.append(control)
     }
 
     fileprivate func drawColor(_ color: UIColor, in rect: CGRect) {
@@ -1496,14 +1516,31 @@ private final class UnresolvedBlurLayer: CALayer {
     }
     required init?(coder: NSCoder) { nashiUnimplemented("HostingView.init(coder:)") }
     private var pressed: ViewEngine.TapRegion?
+    private var dragging: FormDragRegion?
     private var lastTap: (ObjectIdentifier, TimeInterval, Int)?
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         guard let touch = touches.first else { return }
         let point = touch.location(in: window)
+        dragging = engine.dragRegions.first { $0.thumb.contains(point) }
+        if let dragging { dragging.editing(true); return }
         pressed = engine.tapRegions.first { $0.contains(point) }
     }
-    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { pressed = nil }
+    override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if let dragging, let touch = touches.first { dragging.move(touch.location(in: window)) }
+    }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
+        pressed = nil
+        let previous = dragging
+        dragging = nil
+        previous?.editing(false)
+    }
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if let active = dragging {
+            dragging = nil
+            if let touch = touches.first { active.move(touch.location(in: window)) }
+            active.editing(false)
+            return
+        }
         let previous = pressed
         pressed = nil
         guard let touch = touches.first, let previous,
@@ -1622,11 +1659,11 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             }
             return ViewLayout(count: child.count, sizing: { child.size(proposed($0)) }, draw: child.render)
         case .hidden:
-            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
+            return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
                 HiddenLayout.$active.withValue(true) { child.render(in: rect) }
             })
         case let .safe(regions, edges):
-            return ViewLayout(count: child.count, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
+            return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
                 guard regions.contains(.container), let host = engine.host, let window = host.window else { return child.render(in: rect) }
                 let bounds = host.convert(host.bounds, to: window)
                 let safe = host.safeAreaInsets
@@ -1665,7 +1702,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
             }
         }
         func layered(_ base: ViewLayout) -> ViewLayout {
-            ViewLayout(count: base.count, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
+            ViewLayout(count: base.count, options: base.options, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
                 let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
                 if inFront {
                     var preferences = base.render(in: rect)
@@ -1681,6 +1718,7 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
             let decorated = members.map(layered)
             var result = stackLayout(decorated, axis: stackAxis.value, spacing: nil, alignment: .center, environment: environment)
             result.members = decorated
+            result.options = decorated.flatMap(\.options)
             return result
         }
         return layered(child)
@@ -1721,6 +1759,10 @@ private enum HiddenLayout {
 }
 
 private enum stackAxis {
+    @TaskLocal static var value: Bool? = nil
+}
+
+private enum dividerAxis {
     @TaskLocal static var value: Bool? = nil
 }
 
@@ -1822,19 +1864,25 @@ private enum stackAxis {
 
 extension VStack: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = stackAxis.$value.withValue(false) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        let child = dividerAxis.$value.withValue(false) {
+            stackAxis.$value.withValue(false) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        }
         return stackLayout(child.members ?? [child], axis: false, spacing: spacing, alignment: Alignment(horizontal: alignment, vertical: .center), environment: environment)
     }
 }
 extension HStack: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = stackAxis.$value.withValue(true) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        let child = dividerAxis.$value.withValue(true) {
+            stackAxis.$value.withValue(true) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        }
         return stackLayout(child.members ?? [child], axis: true, spacing: spacing, alignment: Alignment(horizontal: .center, vertical: alignment), environment: environment)
     }
 }
 extension ZStack: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let child = stackAxis.$value.withValue(nil) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        let child = dividerAxis.$value.withValue(nil) {
+            stackAxis.$value.withValue(nil) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+        }
         return stackLayout(child.members ?? [child], axis: nil, spacing: nil, alignment: alignment, environment: environment)
     }
 }
@@ -2653,5 +2701,182 @@ internal nonisolated struct ContentShapeLayoutView<Content: View, S: Shape>: Vie
         var result = wrap(child)
         result.members = child.members?.map(wrap)
         return result
+    }
+}
+
+// Form control measurements are from the FormControls layout probes.
+private struct PickerOption {
+    let title: String
+    var tag: Any? = nil
+    var includeOptional = true
+}
+
+private protocol PickerOptional {
+    static var wrappedType: Any.Type { get }
+}
+extension Optional: PickerOptional {
+    fileprivate static var wrappedType: Any.Type { Wrapped.self }
+}
+
+private enum SegmentedStyleScope {
+    @TaskLocal static var active = false
+}
+
+internal nonisolated struct PickerStyleLayoutView<Content: View, Style: PickerStyle>: View, LayoutView {
+    let content: Content
+    let style: Style
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        SegmentedStyleScope.$active.withValue(style is SegmentedPickerStyle) {
+            engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        }
+    }
+}
+
+internal nonisolated struct TagLayoutView<Content: View, Tag: Hashable>: View, LayoutView {
+    let content: Content
+    let tag: Tag
+    let includeOptional: Bool
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var result = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        for index in result.options.indices {
+            result.options[index].tag = tag as Any
+            result.options[index].includeOptional = includeOptional
+        }
+        return result
+    }
+}
+
+private func formWidth(_ offer: CGFloat, ideal: CGFloat) -> CGFloat {
+    offer.isNaN || offer == .greatestFiniteMagnitude ? ideal : max(0, offer)
+}
+
+extension Divider: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let vertical = dividerAxis.value == true
+        let pixel = 1 / UIScreen.main.scale
+        return ViewLayout(count: 1, sizing: { offer in
+            vertical ? CGSize(width: pixel, height: idealDimension(offer.height)) : CGSize(width: idealDimension(offer.width), height: pixel)
+        }, draw: { rect in
+            engine.drawColor(.gray, in: rect)
+            return [:]
+        })
+    }
+}
+
+extension Toggle: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let value = EvaluationContext.evaluate(on: node) { isOn.wrappedValue }
+        var label = engine.build(label, node: node.child(0), environment: environment, revision: revision)
+        if let members = label.members {
+            label = stackLayout(members, axis: false, spacing: nil, alignment: .leading, environment: environment)
+        }
+        let reserved: CGFloat = 69
+        func labelSize(_ offer: CGSize) -> CGSize {
+            label.size(CGSize(width: offer.width.isNaN ? .nan : max(0, offer.width - reserved), height: offer.height))
+        }
+        return ViewLayout(count: 1, sizing: { offer in
+            let measured = labelSize(offer)
+            return CGSize(width: max(reserved + measured.width, formWidth(offer.width, ideal: 0)), height: max(28, measured.height))
+        }, draw: { rect in
+            let size = labelSize(rect.size)
+            let labelRect = placed(size, in: rect, alignment: .leading, environment: environment)
+            guard !HiddenLayout.active else { return label.render(in: labelRect) }
+            let slot = placed(CGSize(width: 61, height: 28), in: rect, alignment: .trailing, environment: environment)
+            let controlRect = CGRect(origin: slot.origin, size: CGSize(width: 63, height: 28))
+            let control = UISwitch(frame: .zero)
+            control.isOn = value
+            let track = CALayer()
+            track.frame = CGRect(origin: .zero, size: controlRect.size)
+            track.backgroundColor = (value ? UIColor.green : UIColor.gray).cgColor
+            track.cornerRadius = 14
+            let thumb = CALayer()
+            thumb.frame = CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24)
+            thumb.backgroundColor = UIColor.white.cgColor
+            thumb.cornerRadius = 12
+            control.layer.addSublayer(track)
+            control.layer.addSublayer(thumb)
+            engine.drawControl(control, in: controlRect)
+            engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: controlRect, count: 1, action: .button {
+                isOn.wrappedValue.toggle()
+                engine.invalidate()
+            }))
+            return label.render(in: labelRect)
+        })
+    }
+}
+
+private struct FormDragRegion {
+    let thumb: CGRect
+    let editing: (Bool) -> Void
+    let move: (CGPoint) -> Void
+}
+
+extension Slider: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
+        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect in
+            guard !HiddenLayout.active else { return [:] }
+            let slider = UISlider(frame: .zero)
+            slider.value = Float(fraction)
+            engine.drawControl(slider, in: rect)
+            let inset = min(18.5, rect.width / 2)
+            let travel = max(0, rect.width - 2 * inset)
+            let center = rect.minX + inset + travel * fraction
+            let thumb = CGRect(x: center - inset, y: rect.midY - 12, width: inset * 2, height: 24)
+            engine.drawColor(.gray, in: CGRect(x: rect.minX, y: rect.midY - 2, width: rect.width, height: 4))
+            engine.drawColor(.white, in: thumb.insetBy(dx: 2, dy: 2))
+            engine.dragRegions.append(FormDragRegion(thumb: thumb, editing: editing, move: { point in
+                guard travel > 0 else { return }
+                writeFraction(min(1, max(0, (point.x - rect.minX - inset) / travel)))
+                engine.invalidate()
+            }))
+            return [:]
+        })
+    }
+}
+
+extension Picker: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        guard SegmentedStyleScope.active else { nashiUnimplemented("Picker automatic style") }
+        let options = engine.build(content, node: node.child(0), environment: environment, revision: revision).options
+        let selectedValue = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
+        let tags = options.map { option -> SelectionValue? in
+            guard let tag = option.tag else { return nil }
+            if type(of: tag) == SelectionValue.self { return tag as? SelectionValue }
+            guard option.includeOptional, let optional = SelectionValue.self as? any PickerOptional.Type,
+                  type(of: tag) == optional.wrappedType else { return nil }
+            return tag as? SelectionValue
+        }
+        let selected = tags.firstIndex { $0 == selectedValue } ?? -1
+        let font = Font.footnote.resolved()
+        let titleWidth = options.map { option in
+            Text.measure(option.title, font: font.font, face: font.face,
+                         proposal: CGSize(width: CGFloat.nan, height: CGFloat.nan), alignment: .center,
+                         direction: environment.layoutDirection).width
+        }.max() ?? 0
+        let ideal = titleWidth + 20
+        return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect in
+            guard !HiddenLayout.active else { return [:] }
+            let control = UISegmentedControl(frame: .zero)
+            control.segmentTitles = options.map(\.title)
+            control.selectedSegmentIndex = selected
+            control.backgroundColor = .gray
+            control.layer.cornerRadius = 16
+            engine.drawControl(control, in: rect)
+            guard !options.isEmpty else { return [:] }
+            let width = rect.width / CGFloat(options.count)
+            for index in options.indices {
+                let segment = CGRect(x: rect.minX + CGFloat(index) * width, y: rect.minY, width: width, height: rect.height)
+                if index == selected { engine.drawColor(.white, in: segment.insetBy(dx: 2, dy: 2)) }
+                engine.tapRegions.append(.init(node: ObjectIdentifier(node.child(index + 1)), rect: segment, count: 1, action: .button {
+                    guard let tag = tags[index], tag != selection.wrappedValue else { return }
+                    selection.wrappedValue = tag
+                    engine.invalidate()
+                }))
+            }
+            return [:]
+        })
     }
 }

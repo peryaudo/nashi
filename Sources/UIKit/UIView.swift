@@ -1121,6 +1121,12 @@ open class UIWindow: UIView {
                 event.beganDelivered = true
                 hit.touchesBegan([touch], with: event)
             }
+        case .moved:
+            if event.beganDelivered { touch.view?.touchesMoved([touch], with: event) }
+        case .cancelled:
+            if event.beganDelivered { touch.view?.touchesCancelled([touch], with: event) }
+            for recognizer in touch.recognizers ?? [] { recognizer.activeTouch = nil }
+            touch.hitView = nil
         case .ended:
             let hit = touch.view
             var eligible: [UIGestureRecognizer] = []

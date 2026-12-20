@@ -114,6 +114,24 @@ open class UIApplication: UIResponder {
         touch.currentPhase = .ended
         sendEvent(event)
     }
+    package func injectDrag(points: [CGPoint], in window: UIWindow) {
+        precondition(points.count >= 2 && points.allSatisfy { $0.x.isFinite && $0.y.isFinite })
+        let touch = UITouch()
+        touch.position = points[0]
+        touch.hitWindow = window
+        touch.count = 1
+        let event = UIEvent()
+        event.touch = touch
+        sendEvent(event)
+        for point in points.dropFirst().dropLast() {
+            touch.position = point
+            touch.currentPhase = .moved
+            sendEvent(event)
+        }
+        touch.position = points.last!
+        touch.currentPhase = .ended
+        sendEvent(event)
+    }
     open func sendAction(_ action: Selector, to target: Any?, from sender: Any?, for event: UIEvent?) -> Bool {
         let object: NSObject
         if let target {

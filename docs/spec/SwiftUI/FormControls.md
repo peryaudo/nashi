@@ -6,7 +6,7 @@ set on a container. Evaluation and bindings are in [ViewCore](ViewCore.md), size
 indicator in [Controls](Controls.md), and the delivery of a touch in [TouchEvents](../UIKit/TouchEvents.md). What is left out is in
 [the gaps file](../../known-gaps/SwiftUI/FormControls.md).
 
-The oracle has not run for this area. Every number below "Unspecified" is open.
+The public oracle run is recorded in `conformance/goldens/SwiftUI/FormControls`. The measured answers used by the implementation follow.
 
 ## Scope
 
@@ -141,7 +141,18 @@ The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as bef
 - Record the calls of a `Binding(get:set:)` setter in each probe of values: whether mounting alone writes.
 - Nothing public delivers a tap. Do not call `sendActions(for:)` or look for recognizers.
 
-## Unspecified: confirm with a probe
+## Oracle observations
+
+- E1, T2, S2, P1: `composition_tree` records a UISwitch of 63 by 28 points, a UISlider of 31 points in height, and a UISegmentedControl of 32 points in height within a 31-point layout. The tree contains UIKit children and private wrapper views.
+- E2, E5, T9: `toggle_state_changes` records no setter writes when mounted or changed by the program, constant control and label frames, and the new switch value. Its owner evaluates on a changed value but not an equal write. The label and sibling evaluate at the first change and are then reused.
+- T1, T3–T5: `toggle_flexible_label` reserves 69 points from the offered width; `toggle_narrow_offer` records a 69-point minimum with a zero-width flexible label. `toggle_ideal_size` adds 69 points to the fixed label's ideal width. `toggle_tall_label` and `toggle_empty_label` show a height of at least 28 points, or the height of a taller label. `toggle_multiple_children` records two label views stacked vertically with 8 points between their edges.
+- T8, S3, P3: `toggle_vertical_spacing`, `toggle_horizontal_spacing`, `picker_vertical_spacing`, `picker_horizontal_spacing`, `slider_range_values` record 8-point gaps to fixed color neighbors.
+- S1, S4–S5, S8: `slider_small_offer` records the offered width and 31-point height, and `slider_ideal_size` records zero ideal width. `slider_range_values` records UISlider values normalized into 0 through 1 regardless of the bound range, and `slider_outside_range` records clamping without a setter write. `slider_step_layout` records the same frame and normalized value for the stepped and continuous slider even between steps.
+- P1, P4–P6: `picker_small_offer` records a 90 by 31 point frame. `picker_duplicate_tags` records the first equal tag selected. `picker_optional_tag_disabled` records index -1 for both nil and a plain tag when optional promotion is disabled. `picker_implicit_ids` records selection by the ForEach id. `picker_option_content` records the three segment titles and only the custom option's body count, without an option frame.
+- V1, V3, V5, V7: `divider_root` records a horizontal divider one third point thick at scale 3, filling the offered width with an ideal width of 10 points. `divider_horizontal_spacing` and `divider_vertical_spacing` record 8-point gaps; `divider_tree` records no UIKit child.
+- C1 and C2: `composition_progress_style` records a 20 by 20 point progress indicator and the same control sizes as the individual layout probes.
+
+## Unspecified: remaining or additional cases
 
 ### All controls
 
@@ -211,6 +222,10 @@ The modifiers are under `SwiftUI/View`, `Divider` under `SwiftUI/Layout`, as bef
 - C1. A `VStack` with a toggle, a slider, a segmented picker, dividers and a circular progress view, in a frame of ordinary width with padding: all frames, and the values after the state changes each of the three.
 - C2. The progress view with `CircularProgressViewStyle()` set on that whole stack: the frames of the other controls are unchanged.
 
+## Not probed: segmented ideal width
+
+`picker_ideal_size` records 186 points for three options, with the longest title “Longer”. It does not establish the size contribution of each title, the margins, or the system font's effect on ideal width. A series of unbounded proposals with two and five options, with short equal titles and mixed title lengths, would distinguish content measurement, per-segment insets, and minimum segment width. The implementation measures titles with the target footnote font and allows margins; its width differs on the recorded case (see gaps).
+
 ## Not probed: changes by a touch
 
 The target decides these by the documentation, and where it is silent by the last column. Unit tests assert the documented column only.
@@ -242,4 +257,4 @@ A separate tree recording of the composed form follows the same state changes.
 The holdout samples the public behaviors of bounded layout, stack spacing,
 divider orientation, state writes, missing picker tags, and the composed progress
 style with alternate ordinary inputs. The holdout source coverage is under
-`conformance/holdout/`. Oracle observations are still pending.
+`conformance/holdout/`.
