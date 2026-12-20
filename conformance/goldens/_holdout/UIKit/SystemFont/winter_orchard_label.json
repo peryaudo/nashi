@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/winter_orchard_label",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 11],
+            "width": 98.459002
+          }
+        ],
+        "width": 98.459002
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "196ba2237e21cf5d8d6cabaf62d279972154ed75257fc38b21e3d4ab92c5d80b"
+}

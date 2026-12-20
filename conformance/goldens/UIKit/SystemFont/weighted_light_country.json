@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/weighted_light_country",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 9],
+            "width": 72.874877
+          }
+        ],
+        "width": 72.874877
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78ffddf0d83af95cb2acac2f3a19e911716bcba35a7fca4a3edb0531628f816d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/amber_valley_label",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 19],
+            "width": 165.098389
+          }
+        ],
+        "width": 165.098389
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b26974d02567e8ee71dab615f0dd70b44fcdd7c9a77c8b0f349405a5773a507"
+}

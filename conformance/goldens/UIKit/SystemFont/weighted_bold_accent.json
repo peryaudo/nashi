@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/weighted_bold_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 9],
+            "width": 79.758057
+          }
+        ],
+        "width": 79.758057
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a72415a6a7e3899907f5d2c243b54f4e554cde702b8f7eed7de3da0ae19d3931"
+}

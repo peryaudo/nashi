@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/weighted_light_kerning",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 12],
+            "width": 89.602481
+          }
+        ],
+        "width": 89.602481
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbef9ce758b6e1e7a5570a4426727fb08a3be36a47f4e772116d4c1e88330945"
+}

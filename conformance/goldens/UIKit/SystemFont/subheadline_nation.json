@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/subheadline_nation",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 13],
+            "width": 92.856445
+          }
+        ],
+        "width": 92.856445
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "749686ccd0ffa2c9bb378b3ff600d66110d821d5870fd5cc7a68d1cc24635c48"
+}

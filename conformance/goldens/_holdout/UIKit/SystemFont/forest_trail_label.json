@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/forest_trail_label",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 54.204102
+          }
+        ],
+        "width": 54.204102
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "987a523648927af622edcfa53335a2315f7414cba7e373b468dced0fbce0c9d2"
+}

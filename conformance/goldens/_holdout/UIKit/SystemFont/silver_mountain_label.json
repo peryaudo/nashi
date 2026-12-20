@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/silver_mountain_label",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 7],
+            "width": 55.751953
+          }
+        ],
+        "width": 55.751953
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ffdea971b42a78aaf90e3156e0f2b2d99db7d6c3da411bb6e9cda1a54a64d23"
+}

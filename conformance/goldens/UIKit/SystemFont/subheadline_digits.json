@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/subheadline_digits",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 23],
+            "width": 166.472168
+          }
+        ],
+        "width": 166.472168
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8d9b2e3c16db1e142b276552395b8c48e8fe38ae7913cabe2ca19036d5dd76a"
+}

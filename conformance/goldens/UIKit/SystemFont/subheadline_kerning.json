@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/subheadline_kerning",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 12],
+            "width": 82.177734
+          }
+        ],
+        "width": 82.177734
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d22565f34ff3b92956acab6f830fa63bb36676492ded61844f04a385630a9c2"
+}

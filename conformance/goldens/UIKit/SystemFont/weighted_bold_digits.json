@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/weighted_bold_digits",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 23],
+            "width": 200.575928
+          }
+        ],
+        "width": 200.575928
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f52c692b97386e9ca6296eabfdae359c60268234ace9684debd723284bd2f89"
+}

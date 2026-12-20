@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/garden_market_label",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 17.900391,
+        "lines": [
+          {
+            "height": 17.900391,
+            "range": [0, 13],
+            "width": 98.151855
+          }
+        ],
+        "width": 98.151855
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d1279ae5b2e7af6ce97b7d7d3ee92a3ec7f73c1525f705cc24be75fab179f01"
+}

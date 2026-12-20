@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/weighted_light_digits",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 23],
+            "width": 181.304474
+          }
+        ],
+        "width": 181.304474
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20cced9f8156032ad750c5b1571c13b4325f6ce7709ea9b46549fd2068efa235"
+}

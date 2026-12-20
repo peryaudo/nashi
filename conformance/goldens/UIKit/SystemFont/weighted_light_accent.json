@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/weighted_light_accent",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 9],
+            "width": 74.183285
+          }
+        ],
+        "width": 74.183285
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b34dff792aa7d0e990c1be49ccc353dbd1836713d6a5ccf6c038d10184e63a85"
+}

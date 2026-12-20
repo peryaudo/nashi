@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/SystemFont/weighted_bold_kerning",
+  "records": [
+    {
+      "key": "measure",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 12],
+            "width": 96.965576
+          }
+        ],
+        "width": 96.965576
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d0a6aeeaf2f8e9e2c3c6279b0facfe05d075cd1a5359adf6aab726d5dcfff77"
+}
