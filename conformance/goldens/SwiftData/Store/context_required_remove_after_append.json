@@ -1,0 +1,147 @@
+{
+  "probe": "SwiftData/Store/context_required_remove_after_append",
+  "records": [
+    {
+      "key": "initial.members",
+      "kind": "value",
+      "value": [
+        [10, 20],
+        [10, 20]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "initial.removingArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "initial.appendingArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "pending.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10, 20, 30]
+      ]
+    },
+    {
+      "key": "pending.changes",
+      "kind": "value",
+      "value": [true, true, true, true, true, false]
+    },
+    {
+      "key": "pending.removingArrays",
+      "kind": "value",
+      "value": [0, 2, 0]
+    },
+    {
+      "key": "pending.appendingArrays",
+      "kind": "value",
+      "value": [1, 1, 0]
+    },
+    {
+      "key": "appendSave.saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterAppendSave.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10, 20, 30]
+      ]
+    },
+    {
+      "key": "afterAppendSave.changes",
+      "kind": "value",
+      "value": [true, false, true, false, true, false]
+    },
+    {
+      "key": "afterAppendSave.removingArrays",
+      "kind": "value",
+      "value": [0, 2, 0]
+    },
+    {
+      "key": "afterAppendSave.appendingArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "removeSave.errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "removeSave.errorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "removeSave.errorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "removeSave.validation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterRemoveSave.members",
+      "kind": "value",
+      "value": [
+        [20],
+        [10, 20, 30]
+      ]
+    },
+    {
+      "key": "afterRemoveSave.changes",
+      "kind": "value",
+      "value": [true, false, true, false, true, false]
+    },
+    {
+      "key": "afterRemoveSave.removingArrays",
+      "kind": "value",
+      "value": [0, 2, 0]
+    },
+    {
+      "key": "afterRemoveSave.appendingArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "storedParentCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [10, 20, 30]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [10, 20, 30]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7f598e288ac427a3d7da78626fa07fa4a4dee175718686e61e277971c8e6107"
+}

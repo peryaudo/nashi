@@ -1,0 +1,180 @@
+{
+  "probe": "SwiftData/Store/context_required_remove_after_remote_delete",
+  "records": [
+    {
+      "key": "initial.localMembership",
+      "kind": "value",
+      "value": [
+        [true, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "initial.remoteMembership",
+      "kind": "value",
+      "value": [
+        [true, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "initial.changes",
+      "kind": "value",
+      "value": [false, false, false, false, false, false]
+    },
+    {
+      "key": "initial.localArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "initial.remoteArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "pending.localMembership",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "pending.remoteMembership",
+      "kind": "value",
+      "value": [
+        [true, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "pending.changes",
+      "kind": "value",
+      "value": [true, true, true, true, false, true]
+    },
+    {
+      "key": "pending.localArrays",
+      "kind": "value",
+      "value": [0, 2, 0]
+    },
+    {
+      "key": "pending.remoteArrays",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "remoteSave.saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterRemoteSave.localMembership",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "afterRemoteSave.remoteMembership",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "afterRemoteSave.changes",
+      "kind": "value",
+      "value": [true, false, true, true, false, false]
+    },
+    {
+      "key": "afterRemoteSave.localArrays",
+      "kind": "value",
+      "value": [0, 2, 0]
+    },
+    {
+      "key": "afterRemoteSave.remoteArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "localSave.errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "localSave.errorDomain",
+      "kind": "value",
+      "value": "SwiftData.SwiftDataError"
+    },
+    {
+      "key": "localSave.errorCode",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "localSave.validation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterLocalSave.localMembership",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "afterLocalSave.remoteMembership",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "afterLocalSave.changes",
+      "kind": "value",
+      "value": [true, false, true, true, false, false]
+    },
+    {
+      "key": "afterLocalSave.localArrays",
+      "kind": "value",
+      "value": [0, 2, 0]
+    },
+    {
+      "key": "afterLocalSave.remoteArrays",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "storedParentCodes",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [false, false]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": [1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcaf2a86c70728d24927ef031e99d56a95eda7127596282d6120573d5c717532"
+}
