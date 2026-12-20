@@ -14,6 +14,8 @@ func probe_UIKit_TouchEvents_touch_initial(_ r: Recorder) {
     r.record("view", touch.view != nil)
     r.record("window", touch.window != nil)
     r.record("recognizerCount", touch.gestureRecognizers?.count)
-    r.record("location", touch.location(in: nil))
-    r.record("previous", touch.previousLocation(in: nil))
+    let location = touch.location(in: nil)
+    r.record("location", [Double(location.x), Double(location.y)])
+    let previous = touch.previousLocation(in: nil)
+    r.record("previous", [Double(previous.x), Double(previous.y)])
 }

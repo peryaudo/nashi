@@ -22,5 +22,6 @@ func probe_UIKit_TouchEvents_tap_target_defaults(_ r: Recorder) {
     r.record("touches", g.numberOfTouches)
     r.record("name", g.name)
     r.record("delegate", g.delegate != nil)
-    r.record("location", g.location(in: nil))
+    let location = g.location(in: nil)
+    r.record("location", [Double(location.x), Double(location.y)])
 }

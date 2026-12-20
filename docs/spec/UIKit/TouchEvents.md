@@ -207,7 +207,7 @@ Without a delivered touch: values and types
   `UIGestureRecognizer.State`, and of `recognized` and `stylus`. No rule on the pages generates them; record each
   enumeration whole. `init(rawValue:)` for -1 and for the number after the largest: nil or a value without a name. The same for a
   number in a gap, if there is one. `ButtonMask`: the raw values of `primary`, `secondary`, `button(1)`, `button(2)` and
-  `button(3)`; `button(0)` and `button(-1)` as independent dangerous probes.
+  `button(3)`; `button(0)` and `button(-1)` as independent dangerous probes. The raw masks for `Int.min`, 63, 64, 65 and `Int.max` distinguish behavior at the integer and mask-width boundaries. Each of these inputs is probed separately.
 - Q2. Whether `recognizer.state = .failed` compiles with only `import UIKit`. A compile probe of the getter passes either way, so the
   setter needs a probe of its own; its diagnostic settles whether the public declaration keeps the setter.
 - Q3. A new `UITapGestureRecognizer()`, and one made with a target and an action: `state`, `view`, `isEnabled`, the three touch flags,
@@ -303,9 +303,12 @@ The two crashing probes were discarded using `tools/conform --discard`. The repl
 - Q10. `responder_forwarding_empty` and `responder_forwarding_chain` show no forwarding of empty sets, refining D21. `responder_forwarding_touch` records all four forwarded messages with the same touch and event.
 - Q11. `recognizer_attachment`, `recognizer_array_assignment`, `recognizer_retention`, `recognizer_target_lifetime`, `recognizer_delegate_lifetime`, `recognizer_view_should_begin` show strong view ownership, weak view, target and delegate links, transfer on add, assignment ignoring recognizers attached elsewhere, and true shouldBegin. `application_send_action`, `application_action_selector_availability` and `application_send_nil_target` show the three selector forms and false for the recorded nil-target case.
 
-## Not probed
+## Awaiting oracle results
 
-- `UIEvent.ButtonMask.button(_:)` at Int.min, 63, 64, 65 and Int.max; record the raw masks to establish the full integer boundary behavior.
+- Q1. The five independent `button_mask_boundary_*` probes record the raw mask at `Int.min`, 63, 64, 65 and `Int.max`.
+- Q3 and Q4. Location recordings now use arrays of two `Double` coordinates. The previous observations are cited above; fresh goldens must verify the recording format.
+
+## Not probed
 
 - Q12 to Q18: a test app of our own under a tap from outside, with the trees and the logs each question names, would settle them.
 - The limits of D44 (greatest duration, greatest movement, time between two taps): taps with a chosen duration, distance and pause,
