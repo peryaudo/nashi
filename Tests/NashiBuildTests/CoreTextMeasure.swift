@@ -127,6 +127,22 @@ func testUnsupported(_ mode: String) {
     case "otherAttribute":
         attributed.addAttribute(NSAttributedString.Key("NSKern"), value: 1, range: NSRange(location: 1, length: 1))
         _ = CTLineCreateWithAttributedString(attributed)
+    case "tabLine":
+        _ = CTLineCreateWithAttributedString(NSAttributedString(string: "A\tB", attributes: [key: font]))
+    case "tabFrame":
+        _ = CTFramesetterCreateWithAttributedString(NSAttributedString(string: "A\tB", attributes: [key: font]))
+    case "unmappedLine", "unmappedFrame", "narrowSpace":
+        let bundledURL = URL(fileURLWithPath: CommandLine.arguments[2])
+        precondition(CTFontManagerRegisterFontsForURL(bundledURL as CFURL, .process, nil))
+        let bundled = CTFontCreateWithName("BIZUDGothic-Regular", 20, nil)
+        precondition(CTFontCopyPostScriptName(bundled) == "BIZUDGothic-Regular")
+        let text = mode == "narrowSpace" ? "A\u{202F}B" : "A\u{1F600}B"
+        let unsupported = NSAttributedString(string: text, attributes: [key: bundled])
+        if mode == "unmappedFrame" {
+            _ = CTFramesetterCreateWithAttributedString(unsupported)
+        } else {
+            _ = CTLineCreateWithAttributedString(unsupported)
+        }
     case "ellipse":
         let setter = CTFramesetterCreateWithAttributedString(attributed)
         let ellipse = CGPath(ellipseIn: CGRect(x: 0, y: 0, width: 100, height: 100), transform: nil)

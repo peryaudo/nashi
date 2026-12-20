@@ -129,6 +129,11 @@ class BuildTests(unittest.TestCase):
             for mode, member in (("missingFont", "CTLineCreateWithAttributedString(_:)"),
                                  ("mixedFonts", "CTFramesetterCreateWithAttributedString(_:)"),
                                  ("otherAttribute", "CTLineCreateWithAttributedString(_:)"),
+                                 ("tabLine", "CTLineCreateWithAttributedString(_:)"),
+                                 ("tabFrame", "CTFramesetterCreateWithAttributedString(_:)"),
+                                 ("unmappedLine", "CTLineCreateWithAttributedString(_:)"),
+                                 ("unmappedFrame", "CTFramesetterCreateWithAttributedString(_:)"),
+                                 ("narrowSpace", "CTLineCreateWithAttributedString(_:)"),
                                  ("ellipse", "CTFramesetterCreateFrame(_:_:_:_:)")):
                 with self.subTest(mode=mode):
                     rejected = subprocess.run([*command, mode], cwd=scratch,

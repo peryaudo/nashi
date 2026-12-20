@@ -54,20 +54,47 @@ internal final class FontFace: @unchecked Sendable {
         return CGFloat(value)
     }
 
-    func measure(_ text: String) -> (CGFloat, Int) {
+    private func hasGlyph(_ scalar: UInt32) -> Bool {
+        var glyph: hb_codepoint_t = 0
+        return hb_font_get_nominal_glyph(font, scalar, &glyph) != 0 && glyph != 0
+    }
+
+    private func supportsScalar(_ scalar: Unicode.Scalar) -> Bool {
+        // Tabs and other control characters need layout beyond glyph shaping.
+        guard scalar.properties.generalCategory != .control else { return false }
+        if scalar.properties.isDefaultIgnorableCodePoint || hasGlyph(scalar.value) { return true }
+        // U45 records BIZ metrics for U+2011, which HarfBuzz can substitute from U+2010.
+        return scalar.value == 0x2011 && hasGlyph(0x2010)
+    }
+
+    func supports(_ text: String) -> Bool {
+        text.allSatisfy { character in
+            if character.isNewline || character.unicodeScalars.allSatisfy(supportsScalar) { return true }
+            // HarfBuzz can compose or decompose canonically equivalent glyphs.
+            let cluster = String(character)
+            return cluster.precomposedStringWithCanonicalMapping.unicodeScalars.allSatisfy(supportsScalar)
+                || cluster.decomposedStringWithCanonicalMapping.unicodeScalars.allSatisfy(supportsScalar)
+        }
+    }
+
+    func measure(_ text: String, member: String) -> (CGFloat, Int) {
+        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
         defer { hb_buffer_destroy(buffer) }
-        hb_buffer_add_utf8(buffer, text, -1, 0, -1)
+        hb_buffer_add_utf8(buffer, text, length, 0, length)
         hb_buffer_guess_segment_properties(buffer)
         hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
         hb_shape(font, buffer, nil, 0)
         var count: UInt32 = 0
-        let positions = hb_buffer_get_glyph_positions(buffer, &count)
+        let glyphs = hb_buffer_get_glyph_infos(buffer, &count)
+        guard count > 0 else { return (0, 0) }
+        guard let glyphs, let positions = hb_buffer_get_glyph_positions(buffer, nil) else {
+            nashiUnimplemented(member)
+        }
         var advance: CGFloat = 0
-        if let positions {
-            for index in 0..<Int(count) {
-                advance += CGFloat(positions[index].x_advance)
-            }
+        for index in 0..<Int(count) {
+            guard glyphs[index].codepoint != 0 else { nashiUnimplemented(member) }
+            advance += CGFloat(positions[index].x_advance)
         }
         return (advance, Int(count))
     }
@@ -94,8 +121,8 @@ public class CTFont: Hashable {
         hasher.combine(size)
     }
 
-    internal func measure(_ text: String) -> (CGFloat, Int) {
-        let (width, count) = face.measure(text)
+    internal func measure(_ text: String, member: String) -> (CGFloat, Int) {
+        let (width, count) = face.measure(text, member: member)
         return (width * scale, count)
     }
 }

@@ -298,6 +298,8 @@ using different strings and dimensions from the public probes.
   `CTFont`: no page allows them, and each may end the process. Inputs that would settle them: the range (12, 0)
   and (0, 12) in an 11-character string; a `String` under the font key.
 - The persistent and user scopes, which change the device beyond the process.
+- Other default-ignorable characters. A BIZ line at size 20 containing `aaa\u{2060}bbb` would settle the glyph count
+  and width for a word joiner; a frame of width 50 would settle its break behavior.
 
 ## How the public probes find the font
 
@@ -425,6 +427,12 @@ font fallback for U+202F is outside this item's single-font scope; no fallback f
 
 Nonempty attributed strings require a CTFont everywhere and a single equal font value throughout, with no other attributes.
 Missing fonts, mixed fonts and other attributes reach `nashiUnimplemented`; the empty string still has no metrics.
+Before measurement, the target checks the font's nominal glyph coverage, including canonical composition and decomposition.
+Tabs and other non-line-separator controls, and characters needing fallback, reach `nashiUnimplemented` at line or framesetter
+creation. The actual shaped glyphs are also checked for glyph zero. Line separators follow U15 and U23. The shaper removes
+default-ignorable characters, including U+200B and U+00AD (U22 and U41). U+2011 may use the font's U+2010 glyph,
+consistent with the BIZ metrics in U45. The target checks the font's coverage before HarfBuzz can synthesize a space for a
+missing character such as U+202F. Other default-ignorable inputs, for example U+2060 between Latin words, remain unobserved.
 Frame creation accepts the upright rectangle path and nil frame attributes. Nonrectangular paths and non-nil frame attributes
 reach `nashiUnimplemented`, as does a non-nil frame attributes argument to suggested-size measurement.
 
@@ -434,7 +442,9 @@ After the BIZ lookup repair and oracle refresh, `make conform FILTER=CoreText/Li
 After the review changes, five additional probes and the refreshed U+00A0 case of `break_nonbreaking_variants`,
 it reported 138/138 PASS. `Tests/NashiBuildTests/CoreTextMeasure.swift`, driven by
 `test_coretext_liberation_sans_measurement`, passed with explicit registration of the Liberation Sans regular face,
-including the P-space fitting-width regression and the unsupported layout diagnostics. The unchanged proportional-font public probes
+including the P-space fitting-width regression and the unsupported layout diagnostics. After adding glyph-coverage
+checks, all 138 public probes and the same target test passed, including the tab, unmapped emoji and U+202F rejection cases.
+The unchanged proportional-font public probes
 still record unavailability, so their passing results do not verify proportional measurement against the oracle.
 
 ## Remaining observation needs

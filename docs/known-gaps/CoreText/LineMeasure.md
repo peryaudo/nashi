@@ -35,7 +35,9 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
 - The type identifiers (`CTFontGetTypeID` and the like) and the functions of `CFArray`, `CFAttributedString` and
   `CFURL`.
 - **Scripts**: right-to-left and complex scripts, Japanese line breaking, vertical text, font fallback for
-  characters the font lacks, hyphenation, tabs.
+  characters the font lacks, hyphenation, tabs. Tabs and characters requiring fallback now reach `nashiUnimplemented`
+  during line or framesetter creation. The exceptions for line separators, zero-width default-ignorable characters and
+  the U+2011 hyphen substitution are described in the spec memo.
 
 ## Not verified against the oracle: proportional Latin fonts
 
@@ -73,7 +75,8 @@ After the probe font lookup repair, review changes and the refreshed nonbreaking
 reported 138/138 PASS. The registration error, numeric punctuation, dash, nonbreaking variants and zero-width probes pass. The `scope_values` probe passes
 after freezing the stored layout of `CTFontManagerScope` for cross-module `BitwiseCopyable` lowering.
 The target test `test_coretext_liberation_sans_measurement` also passes, including the P-space fitting-width
-regression, numeric break opportunities and unsupported-input diagnostics.
+regression, numeric break opportunities and unsupported-input diagnostics. After adding glyph coverage checks,
+all 138 public probes and the target test still pass, including rejection of tabs, unmapped emoji and U+202F.
 
 The unchanged Liberation Sans probes still record font unavailability on the target. The target test independently
 verifies actual measurement when the font file is supplied. Those probes do not establish simulator equivalence.

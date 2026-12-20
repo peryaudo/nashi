@@ -6,16 +6,16 @@ internal import _FoundationICU
 internal import CNashiICULink
 internal import NashiRuntime
 
-private func lineBreakOffsets(_ text: String) -> Set<Int> {
+private func lineBreakOffsets(_ text: String, member: String) -> Set<Int> {
     let units = Array(text.utf16)
     guard let length = Int32(exactly: units.count) else {
-        nashiUnimplemented("CTFramesetterCreateWithAttributedString(_:)")
+        nashiUnimplemented(member)
     }
     return units.withUnsafeBufferPointer { buffer in
         var status = U_ZERO_ERROR
         guard let iterator = swift_ubrk_open(UBRK_LINE, "root", buffer.baseAddress, length, &status),
               status.rawValue <= 0 else {
-            nashiUnimplemented("CTFramesetterCreateWithAttributedString(_:)")
+            nashiUnimplemented(member)
         }
         defer { swift_ubrk_close(iterator) }
         var offsets: Set<Int> = []
@@ -40,7 +40,7 @@ public class CTFramesetter: Hashable {
     public static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
-    internal func layout(_ requested: CFRange, width: CGFloat, height: CGFloat) -> CTFrame {
+    internal func layout(_ requested: CFRange, width: CGFloat, height: CGFloat, member: String) -> CTFrame {
         precondition(requested.location >= 0 && requested.location <= text.length && requested.length >= 0)
         let length = requested.length == 0 ? text.length - requested.location : requested.length
         precondition(length <= text.length - requested.location)
@@ -50,7 +50,7 @@ public class CTFramesetter: Hashable {
             return CTFrame(range: range, lines: [], origins: [])
         }
         let chars = Array(substring.string)
-        let breakOffsets = lineBreakOffsets(substring.string)
+        let breakOffsets = lineBreakOffsets(substring.string, member: member)
         var offsets = [0]
         for char in chars { offsets.append(offsets.last! + char.utf16.count) }
         let ascent = CTFontGetAscent(font).rounded()
@@ -72,7 +72,7 @@ public class CTFramesetter: Hashable {
                     break
                 }
                 let candidate = String(chars[start...end])
-                let line = CTLine(text: candidate, font: font, location: location)
+                let line = CTLine(text: candidate, font: font, location: location, member: member)
                 if line.visibleWidth > width {
                     if opportunity > start { end = opportunity }
                     if end == start { end += 1 }
@@ -83,7 +83,7 @@ public class CTFramesetter: Hashable {
                     opportunity = end
                 }
             }
-            let line = CTLine(text: String(chars[start..<end]), font: font, location: location)
+            let line = CTLine(text: String(chars[start..<end]), font: font, location: location, member: member)
             lines.append(line)
             origins.append(CGPoint(x: 0, y: height - offset))
             location += line.range.length
@@ -104,7 +104,8 @@ public func CTFramesetterSuggestFrameSizeWithConstraints(
     guard frameAttributes == nil else { nashiUnimplemented("CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)") }
     let frame = framesetter.layout(stringRange,
         width: constraints.width == 0 ? .greatestFiniteMagnitude : constraints.width,
-        height: constraints.height == 0 ? .greatestFiniteMagnitude : constraints.height)
+        height: constraints.height == 0 ? .greatestFiniteMagnitude : constraints.height,
+        member: "CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)")
     fitRange?.pointee = frame.visible
     guard let first = frame.lines.first, let last = frame.lines.last else { return .zero }
     let width = frame.lines.map { $0.visibleWidth }.max() ?? 0
@@ -120,7 +121,8 @@ public func CTFramesetterCreateFrame(
     guard frameAttributes == nil, path == CGPath(rect: bounds, transform: nil) else {
         nashiUnimplemented("CTFramesetterCreateFrame(_:_:_:_:)")
     }
-    return framesetter.layout(stringRange, width: bounds.width, height: bounds.height)
+    return framesetter.layout(stringRange, width: bounds.width, height: bounds.height,
+        member: "CTFramesetterCreateFrame(_:_:_:_:)")
 }
 
 public class CTFrame: Hashable {
