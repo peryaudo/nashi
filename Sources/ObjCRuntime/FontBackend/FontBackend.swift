@@ -156,4 +156,3 @@ public final class FontRegistry: @unchecked Sendable {
         nashiUnimplemented("CTFontCreateWithName(_:_:_:)")
     }
 }
-
