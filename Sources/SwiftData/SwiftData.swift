@@ -2,6 +2,7 @@
 // Declaration inventory: docs/spec/SwiftData/FirstAppInventory.md and api-docs/SwiftData.json.
 import Foundation
 @_exported import Observation
+@_exported import NashiSwiftDataSupport
 internal import NashiRuntime
 
 @attached(member, conformances: Observable, PersistentModel, Sendable,

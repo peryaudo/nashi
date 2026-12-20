@@ -199,7 +199,9 @@
         "watchOS": "10.0"
       },
       "deprecated": false,
-      "area": "SwiftData/Store"
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Model_implicit_ID",
+      "note": "The implicit model identity witness records PersistentIdentifier. The explicit model identity witness records String for ordinary member lookup while accepting a contextual PersistentIdentifier reference."
     },
     {
       "name": "PersistentIdentifier",
@@ -217,7 +219,8 @@
         "watchOS": "10.0"
       },
       "deprecated": false,
-      "area": "SwiftData/Store"
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Model_implicit_ID"
     },
     {
       "name": "PersistentIdentifier:Hashable",
@@ -234,7 +237,8 @@
         "watchOS": "10.0"
       },
       "deprecated": false,
-      "area": "SwiftData/Store"
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Model_implicit_ID"
     },
     {
       "name": "PersistentIdentifier.==(_:_:)",

@@ -968,7 +968,10 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                       "-I", os.path.join(graphics_directory, "Pixman")]
     graphics_flags += [argument for flag in raster_cflags for argument in ("-Xcc", flag)]
     graphics_flags += raster_libraries
-    steps = runtime + [objective_c_module, combine_module]
+    swiftdata_support = regular_files(os.path.join(HERE, "HostPlugins", "SwiftDataSupport"), ".swift")
+    swiftdata_support_module = Step(lambda: swift_library("NashiSwiftDataSupport", "NashiSwiftDataSupport",
+                                                         swiftdata_support, []), threads)
+    steps = runtime + [objective_c_module, combine_module, swiftdata_support_module]
     if earlier is not None:
         made_value_types = taken_value_types(out, earlier)
     else:

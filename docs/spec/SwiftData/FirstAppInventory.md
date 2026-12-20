@@ -235,19 +235,24 @@ The target compiler loads the Nashi host libraries `NashiSwiftDataMacros` and
 `NashiSwiftUIMacros` from the framework build's external plugin path. The model
 expansion explicitly adopts `Observable` and `PersistentModel` (which inherits
 `Observable`, `Hashable` and `Identifiable`) and uses the official Swift
-Observation toolchain macro to track stored mutable properties. The private
+Observation toolchain macro to track ordinary stored mutable properties. The private
 `shouldNotifyObservers` member is the notification hook that this toolchain
-macro requires. Stored mutable properties with `willSet` or `didSet` also
-receive that attribute. Computed properties and properties with the transient
-annotation are excluded. The attribute and relationship annotations have a
-peer role with no declarations of their own. Their persistence metadata and enforcement belong
+macro requires. Stored mutable properties with `willSet` or `didSet` use
+the Nashi-owned `NashiTrackedStoredProperty` accessor and peer macro instead,
+which stores the value and notifies observers without running the property
+observers. This matches the simulator observation below. Computed properties
+and properties with the transient annotation are excluded. The helper macro
+declaration lives in the Nashi-owned `NashiSwiftDataSupport` module. The
+attribute and relationship annotations have a peer role with no declarations
+of their own. Their persistence metadata and enforcement belong
 to `SwiftData/Store`, as do the identity, equality and hash witnesses, the
 backing data and the model actor's context and executor. The documented
 [`PersistentModel.id`](https://developer.apple.com/documentation/swiftdata/persistentmodel/id)
 returns a [`PersistentIdentifier`](https://developer.apple.com/documentation/swiftdata/persistentidentifier),
 whose Hashable requirement allows it to serve as an `Identifiable.ID`. Until the
 store supplies identity, these bodies trap through `nashiUnimplemented`. The
-actor expansion provides the container initializer and the `ModelActor` conformance. `ModelContainer` is
+actor expansion provides the container initializer and the `ModelActor`
+conformance. `ModelContainer` is
 marked `@unchecked Sendable` to support the documented nonisolated container
 requirement [mMA]. Its existing declaration holds no store state. The store
 implementation must preserve safe sharing. The direct oracle witness below
@@ -257,9 +262,10 @@ The declared macro roles and protocol requirements are from [mM], [mA], [mR],
 [mT], [mMA] and the inventory's `PersistentModel` and `ModelActor` pages. The
 compile goldens for the seven macro witnesses establish acceptance of the
 annotations. They contain no values from the expanded models or actors. The
-filtered target run after the additional oracle witnesses reported 48 PASS
-and 5 FAIL, including passes for all seven original macro witnesses and all
-four additional witnesses. The five remaining Query witnesses are in the gaps file.
+filtered target run after the identity and property observer witnesses reported
+51 PASS and 5 FAIL, including passes for all seven original macro witnesses and
+all seven additional witnesses. The five remaining Query witnesses are in the
+gaps file.
 
 ### Additional macro witnesses
 
@@ -286,23 +292,29 @@ models declared in an extension of a caseless enum, relationships between the
 nested types with optional to-many inverses, a dictionary with optional values,
 an optional URL, and a final model actor. It also checks that a model's inferred
 `ID` is `PersistentIdentifier` and that reading `id` traps. The stored property
-with both observers notified once and preserved both observer effects, while the
-computed getter forms remained usable. These are target test results.
+with both observers notified once and neither property observer ran, while the
+computed getter forms remained usable. The previous target test expected the
+observer effects to run. The simulator contradicted that expectation, as
+recorded below. The revised target integration test passed.
 
-### Additional witnesses awaiting oracle
+### Identity and stored property observers
 
-- `compile_Model_implicit_ID` and `compile_Model_explicit_ID` record the
-  associated `Identifiable.ID` type for a model without its own identifier
-  and a model declaring a stored String identifier, respectively. Each
-  records the inferred type of an unconstrained `model.id` reference and
-  tests a reference in a closure with a `PersistentIdentifier` result
-  constraint. The closures are type checked
-  without executing the getter or opening a store.
-- `model_observation_property_observers` tracks a stored Int attribute
-  with both `willSet` and `didSet`. After assigning a different value it
-  records the callback count, each observer's invocation count, the proposed
-  and previous values seen by the observers, and the resulting attribute.
-  The holdout covers the same observer effects using other inputs.
+- `compile_Model_implicit_ID` records `PersistentIdentifier` for both the
+  associated `Identifiable.ID` type and the unconstrained `model.id` member
+  type of its model without a custom identifier. It records `true` for a
+  reference in a closure constrained to return `PersistentIdentifier`.
+- `compile_Model_explicit_ID` records `String` for both the associated
+  identifier type and the unconstrained member type of its model with a
+  stored String identifier. The contextual `PersistentIdentifier` reference
+  still records `true`. The closures are only type checked. The persistent
+  identity getter stays a trapping declaration until the store implements it.
+- `model_observation_property_observers` records `callbacks: 1`,
+  `willSetCount: 0`, `didSetCount: 0`, `proposedValue: -1`,
+  `previousValue: -1` and `value: 9` after assigning a stored Int property
+  initially equal to 4. The simulator notifies tracking while leaving the
+  user's observer bodies unexecuted for this assignment. The Nashi accessor
+  macro follows this behavior, and the peer holds the value without the
+  original observer bodies.
 
 ### Not probed (macros)
 

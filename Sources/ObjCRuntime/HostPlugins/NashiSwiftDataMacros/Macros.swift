@@ -49,6 +49,9 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
                   guard case .attribute(let syntax) = attribute else { return false }
                   return ["Transient", "ObservationIgnored", "ObservationTracked"].contains(syntax.attributeName.trimmedDescription.split(separator: ".").last.map(String.init) ?? "")
               }) else { return [] }
+        if variable.bindings.contains(where: { $0.accessorBlock != nil }) {
+            return ["@NashiSwiftDataSupport.NashiTrackedStoredProperty"]
+        }
         return ["@Observation.ObservationTracked"]
     }
 
@@ -58,6 +61,67 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
         in context: some MacroExpansionContext
     ) throws -> [ExtensionDeclSyntax] {
         [try ExtensionDeclSyntax("extension \(type): Observation.Observable, SwiftData.PersistentModel {}")]
+    }
+}
+
+// SwiftData's observed stored properties ignore user property observers.
+// See model_observation_property_observers in the public spec memo.
+public struct TrackedStoredPropertyMacro: AccessorMacro, PeerMacro {
+    private static func binding(in declaration: some DeclSyntaxProtocol) throws -> (PatternBindingSyntax, TokenSyntax) {
+        guard let variable = declaration.as(VariableDeclSyntax.self),
+              variable.bindings.count == 1,
+              let binding = variable.bindings.first,
+              let pattern = binding.pattern.as(IdentifierPatternSyntax.self) else {
+            throw MacroExpansionErrorMessage("A tracked stored property requires one named binding")
+        }
+        return (binding, pattern.identifier)
+    }
+
+    public static func expansion(
+        of node: AttributeSyntax, providingAccessorsOf declaration: some DeclSyntaxProtocol,
+        in context: some MacroExpansionContext
+    ) throws -> [AccessorDeclSyntax] {
+        let (_, name) = try binding(in: declaration)
+        let storage = TokenSyntax.identifier("_" + name.text)
+        return [
+            """
+            @storageRestrictions(initializes: \(storage))
+            init(initialValue) {
+                \(storage) = initialValue
+            }
+            """,
+            """
+            get {
+                access(keyPath: \\.\(name))
+                return \(storage)
+            }
+            """,
+            """
+            set {
+                withMutation(keyPath: \\.\(name)) {
+                    \(storage) = newValue
+                }
+            }
+            """,
+            """
+            _modify {
+                access(keyPath: \\.\(name))
+                _$observationRegistrar.willSet(self, keyPath: \\.\(name))
+                defer { _$observationRegistrar.didSet(self, keyPath: \\.\(name)) }
+                yield &\(storage)
+            }
+            """
+        ]
+    }
+
+    public static func expansion(
+        of node: AttributeSyntax, providingPeersOf declaration: some DeclSyntaxProtocol,
+        in context: some MacroExpansionContext
+    ) throws -> [DeclSyntax] {
+        let (binding, name) = try binding(in: declaration)
+        let storage = IdentifierPatternSyntax(identifier: .identifier("_" + name.text))
+        let stored = binding.with(\.pattern, PatternSyntax(storage)).with(\.accessorBlock, nil)
+        return ["@Observation.ObservationIgnored private var \(stored)"]
     }
 }
 

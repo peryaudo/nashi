@@ -330,7 +330,7 @@ final class UIKitImportTests: XCTestCase {
             }
             country.name = "France"
             precondition(callbacks.value == 1)
-            precondition(country.previousName == "" && country.edits == 1)
+            precondition(country.previousName == nil && country.edits == 0)
             precondition(country.displayName == "France" && country.displayCode == "FR")
             print("macros expanded")
             """#
