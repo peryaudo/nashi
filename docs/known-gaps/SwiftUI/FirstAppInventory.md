@@ -15,7 +15,9 @@ The UIKit `UIImage` signature is now available and its compile probe passes.
 - `compile_ownership_member_modelContainer` now has the documented `View`
   extension in SwiftData, which is built after SwiftUI. The focused judge
   reported 0/1 PASS because the witness's receiver `Text` lacks its `View`
-  conformance. It waits for that conformance.
+  conformance. It waits for that conformance. The additional public witness
+  `compile_View_modelContainer_EmptyView` checks the modifier independently
+  and awaits its first oracle and target runs.
 
 The stroke members remain undeclared until their signature dependencies are available.
 

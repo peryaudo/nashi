@@ -8819,7 +8819,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/view/modelcontainer(_:)",
       "area": "SwiftUI/ViewCore",
-      "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_modelContainer"
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_View_modelContainer_EmptyView"
     },
     {
       "name": "View.modifier(_:)",
@@ -11978,6 +11978,59 @@
       "note": "Documented BidirectionalCollection requirement; the conformance and index type are established by the existing witnesses.",
       "where": "Value : MutableCollection, Value : BidirectionalCollection",
       "requirementOf": "BidirectionalCollection"
+    },
+    {
+      "name": "Transaction",
+      "kind": "struct",
+      "declaration": "@frozen struct Transaction",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/transaction",
+      "area": "SwiftUI/Animation",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_type_Transaction",
+      "membersTranscribed": false
+    },
+    {
+      "name": "EnvironmentValues.modelContext",
+      "kind": "property",
+      "declaration": "var modelContext: ModelContext { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/modelcontext",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_EnvironmentValues_modelContext"
+    },
+    {
+      "name": "Scene.modelContainer(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func modelContainer(_ container: ModelContainer) -> some Scene",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/scene/modelcontainer(_:)",
+      "area": "SwiftUI/AppScene",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_Scene_modelContainer"
     }
   ]
 }

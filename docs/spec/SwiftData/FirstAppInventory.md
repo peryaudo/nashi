@@ -336,16 +336,13 @@ The modifier traps until the Query area implements container injection.
 The `Query()` plugin generates a peer with the leading underscore and an
 accessor that reads the peer's wrapped value, as required by the declaration
 and the backing-peer assignment in `compile_macro_Query`.
-The inventory still needs the SwiftUI Transaction type, the Query wrapped
-value, and the environment and scene integration signatures. The peer's
-initializer and accessor depend on those Query declarations. The public
-witnesses establish compile acceptance only.
+The declaration review adds the missing signatures to the inventories. Apple's
+[`Query.wrappedValue`](https://developer.apple.com/documentation/swiftdata/query/wrappedvalue)
+page gives a main-actor, preconcurrency, read-only property returning the generic
+`Result`. The new `compile_Query_wrappedValue` witness specializes `Result` to
+`[Model]` and reads the property inside an uncalled main-actor closure. The
+property's read-only status and isolation come from the documentation.
 
-### Not probed (Query integration)
-
-- The type and actor isolation of `Query.wrappedValue`, referenced on
-  `Query<Model, [Model]>` inside a closure that is type checked without
-  executing it.
-- The environment key's type and whether it is writable, and the scene
-  modifier's signature. Compile references to `EnvironmentValues.modelContext`
-  and `Scene.modelContainer(_:)` with a `ModelContainer` parameter.
+The related SwiftUI signatures and compile witnesses are recorded in
+[SwiftUI/FirstAppInventory](../SwiftUI/FirstAppInventory.md). The new witnesses
+await oracle verification and target declaration implementation.

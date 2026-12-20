@@ -1053,6 +1053,24 @@
       "url": "https://developer.apple.com/documentation/swiftdata/fetchdescriptor/init(predicate:sortby:)",
       "area": "SwiftData/Store",
       "compileProbe": "SwiftData/FirstAppInventory/compile_FetchDescriptor_init_arguments"
+    },
+    {
+      "name": "Query.wrappedValue",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var wrappedValue: Result { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/wrappedvalue",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Query_wrappedValue"
     }
   ]
 }

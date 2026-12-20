@@ -601,3 +601,29 @@ by `compile_EmptyView_Body` and `compile_Never_Body`. The conformances requiring
 an unentered concrete witness are omitted, together with initializer signatures
 that cannot be expressed without those conformances. The known-gaps document
 lists these conformances and their dependent probes.
+
+### Query declaration dependencies
+
+The declaration review adds the following signatures from the Apple reference
+pages fetched on 2026-12-20, with compile-only witnesses in this inventory.
+
+- [`Transaction`](https://developer.apple.com/documentation/swiftui/transaction)
+  is a frozen struct. `compile_type_Transaction` references its metatype;
+  the Query initializer witness already references its optional form.
+- [`EnvironmentValues.modelContext`](https://developer.apple.com/documentation/swiftui/environmentvalues/modelcontext)
+  is a readable and writable `ModelContext` property. The page gives no actor
+  isolation attribute. `compile_EnvironmentValues_modelContext` checks both
+  accessors in an uncalled function without a main-actor annotation.
+- [`Scene.modelContainer(_:)`](https://developer.apple.com/documentation/swiftui/scene/modelcontainer(_:))
+  takes a `ModelContainer` and returns an opaque `Scene`. It is main-actor
+  isolated with preconcurrency annotation. `compile_Scene_modelContainer`
+  checks the call in a generic function without creating a concrete scene.
+- [`View.modelContainer(_:)`](https://developer.apple.com/documentation/swiftui/view/modelcontainer(_:))
+  has the existing main-actor signature returning an opaque `View`. The
+  additional `compile_View_modelContainer_EmptyView` witness checks the
+  modifier with `EmptyView` independently of the original `Text` receiver.
+  The original witness remains in the public set. The inventory points to the
+  new witness.
+
+The functions that reference the modifier and context APIs are never invoked.
+The new compile witnesses await oracle verification and a target judge run.
