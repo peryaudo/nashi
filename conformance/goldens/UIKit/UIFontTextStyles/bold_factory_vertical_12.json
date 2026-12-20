@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIFontTextStyles/bold_factory_vertical_12",
+  "records": [
+    {
+      "key": "metrics",
+      "kind": "value",
+      "value": [12.0, 11.425781, -2.894531, 14.320313]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37290c4fc5f28cddb5a1ab566b52cef6ac561d41dedefdda9bc8ea31200cfdc4"
+}
