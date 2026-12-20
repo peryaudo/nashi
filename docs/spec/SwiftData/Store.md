@@ -1105,4 +1105,31 @@ returned owners are the held instance. Separate reference variants record
 whether the fetched and held references still designate the duplicate object
 and identifier, and nil status for the optional case. The fetch-only cases
 avoid reading the potentially invalid reference, so that the fetch outcome
-can be isolated. Oracle answers are pending.
+can be isolated.
+
+The sorted and own-code predicate goldens before save both return the pending
+owner (code 10) with its reference to the duplicate intact. The optional
+nil-predicate goldens return an empty result and the held owner still refers
+to the duplicate; the reference is not nil before save.
+
+### Ended the process
+
+The original `unique_duplicate_pending_required_sorted_after_failure_reference`
+case attempted `ModelContext.fetch` sorted by `Owner.code` in the saving
+context, then accessed `Owner.target` and its identifier on the fetched and
+held objects. The owner was pending after inserting a required reference to a
+uniquely replaced duplicate with a distinct identifier and attempting a save
+that failed. The oracle reported a missing relationship fault and terminated
+with an unexpected-type error. The diagnostic does not isolate the precise
+call within the fetch and reference reads. Reading a required relationship
+requires a valid backing reference. The sorted fetch without reference reads
+was independently quarantined because three runs differed, and was discarded;
+no stable answer for that fetch follows from either result.
+
+The repaired reference case now stops one step short of the fetch, recording
+pending owner state after the save attempt without accessing the relationship.
+The new `unique_duplicate_pending_required_surviving_target` case points the
+owner at the surviving target and performs the sorted fetch and reference
+reads. `unique_duplicate_pending_required_after_rollback` retains the failed
+save setup but rolls back before the sorted fetch. These bounding cases await
+oracle results.

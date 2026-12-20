@@ -24,10 +24,10 @@ private final class Owner {
 }
 
 @MainActor
-func probe_SwiftData_Store_unique_duplicate_pending_required_sorted_after_failure(_ r: Recorder) {
+func probe_SwiftData_Store_unique_duplicate_pending_required_after_rollback(_ r: Recorder) {
     do {
         let schema = Schema([Target.self, Owner.self])
-        let config = ModelConfiguration("unique_duplicate_pending_required_sorted_after_failure", schema: schema, isStoredInMemoryOnly: true)
+        let config = ModelConfiguration("unique_duplicate_pending_required_after_rollback", schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [config])
         let context = ModelContext(container)
         context.autosaveEnabled = false
@@ -51,15 +51,12 @@ func probe_SwiftData_Store_unique_duplicate_pending_required_sorted_after_failur
             r.record("saveErrorCode", (error as NSError).code)
         }
         r.record("pending", context.insertedModelsArray.contains { $0 === owner })
+        context.rollback()
         let descriptor = FetchDescriptor<Owner>(sortBy: [SortDescriptor(\Owner.code)])
-        do {
-            let owners = try context.fetch(descriptor)
-            r.record("codes", owners.map { $0.code })
-            r.record("heldOwner", owners.map { $0 === owner })
-        } catch {
-            r.record("fetchErrorDomain", (error as NSError).domain)
-            r.record("fetchErrorCode", (error as NSError).code)
-        }
+        let owners = try context.fetch(descriptor)
+        r.record("codes", owners.map { $0.code })
+        r.record("heldOwner", owners.map { $0 === owner })
+        r.record("ownerDetached", owner.modelContext == nil)
     } catch {
         r.record("setupErrorType", String(describing: type(of: error)))
         r.record("setupErrorDomain", (error as NSError).domain)

@@ -100,5 +100,5 @@ contexts.
 
 ## Probe status
 
-`relationship_required_one_to_one_reassign_optional` is quarantined because
-three oracle runs disagreed. It awaits repair and a stable oracle result.
+`relationship_required_one_to_one_reassign_optional` was discarded after
+three oracle runs disagreed. Its behavior awaits a stable oracle observation.

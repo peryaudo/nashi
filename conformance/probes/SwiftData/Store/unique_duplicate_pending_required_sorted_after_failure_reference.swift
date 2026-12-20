@@ -51,19 +51,9 @@ func probe_SwiftData_Store_unique_duplicate_pending_required_sorted_after_failur
             r.record("saveErrorCode", (error as NSError).code)
         }
         r.record("pending", context.insertedModelsArray.contains { $0 === owner })
-        let descriptor = FetchDescriptor<Owner>(sortBy: [SortDescriptor(\Owner.code)])
-        do {
-            let owners = try context.fetch(descriptor)
-            r.record("codes", owners.map { $0.code })
-            r.record("heldOwner", owners.map { $0 === owner })
-            r.record("fetchedReference", owners.map { $0.target === incoming })
-            r.record("fetchedIdentifier", owners.map { $0.target.persistentModelID == incomingID })
-        } catch {
-            r.record("fetchErrorDomain", (error as NSError).domain)
-            r.record("fetchErrorCode", (error as NSError).code)
-        }
-        r.record("heldReference", owner.target === incoming)
-        r.record("heldIdentifier", owner.target.persistentModelID == incomingID)
+        r.record("ownerAttached", owner.modelContext === context)
+        r.record("ownerCode", owner.code)
+        r.record("contextChanged", context.hasChanges)
     } catch {
         r.record("setupErrorType", String(describing: type(of: error)))
         r.record("setupErrorDomain", (error as NSError).domain)
