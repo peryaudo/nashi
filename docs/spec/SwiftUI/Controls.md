@@ -6,7 +6,7 @@ Spec memo for `Button` with an action and a label, `ProgressView` in the circula
 [Layout](Layout.md), the label's text in [Text](Text.md), the images themselves in [UIImage](../UIKit/UIImage.md), and the delivery of a touch in
 [TouchEvents](../UIKit/TouchEvents.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Controls.md).
 
-The oracle has not run for this area. Nothing below is an oracle answer of this area.
+The public oracle goldens are available. The recorded answers below supplement the documented behavior.
 
 ## Scope
 
@@ -96,7 +96,7 @@ The page speaks of the rendering only and not of the layout. That size and frame
 
 ## Declarations
 
-- All members of the goal were declared before. Added with entries, both with the compile probe `compile_circular_style_members` still to be written:
+- All members of the goal were declared before. Added with entries, both covered by the compile probe `compile_circular_style_members`:
   `ProgressViewStyle.circular`, for uses like `.progressViewStyle(.circular)`, and `CircularProgressViewStyle.init(tint:)`, which makes the type whole. What a tint does is
   not part of the goal; `init(tint:)` may keep trapping.
 - `circular` is declared in an extension whose `Self` is `CircularProgressViewStyle`, as its page says.
@@ -219,4 +219,27 @@ and blur layout and radius updates. Its sources are under `conformance/holdout/`
 
 I10 (an empty image) is deferred as degenerate input within the item's bound.
 B5 (blur pixels) is deferred because this item observes size, frames and structure.
-The oracle has yet to verify the measurements.
+The oracle measurements are recorded in the public goldens.
+
+
+## Recorded answers
+
+- U1–U2: `button_small_label`, `button_large_label`, `button_flexible_label` and `button_unbounded_label` show the label and button have equal frames. The latter records an unbounded fit of 10 points in width, with safe-area insets included in the height.
+- U3: `button_multiple_label_children` shows a horizontal sequence with an 8-point gap. `button_empty_label` shows a zero-size button with no spacing on either side.
+- U4–U5: `button_hstack_spacing`, `button_vstack_spacing`, `button_text_horizontal_spacing` record 8-point gaps. `button_text_label` records adjacent text frames without a gap in the vertical stack. The text probes record the inherited custom font and centered multiline alignment inside the label, while the plain text retains trailing alignment.
+- U6–U8: `button_small_label` has no UIKit children. `button_label_updates` records leaf counts 2, 2, 3 with owner counts 1, 2, 3 and a constant root count. Its label width remains 24 when the owner changes only the action, then becomes 25 when the label input changes, retaining the four-point state contribution from appearance.
+- P1–P5: `progress_large_offer`, `progress_small_offer`, `progress_unbounded_offer`, `progress_style_scope`, `progress_hstack_spacing` and `progress_vstack_spacing` show a fixed 20-by-20 indicator, centered even in a smaller offer, with 8-point neighbor spacing. The style-scope probe shows equal automatic and explicit sizes. The structure has two nested private-class views enclosing one UIImageView.
+- P6–P7: `progress_idle_counts` records root and sibling counts of 1 throughout idle turns, with unchanged frames. `progress_replacement` records counts, frames and tree through replacement.
+- I1: `image_intrinsic_scale` records 7 by 5 at scale 1, 3.5 by 2.5 at scale 2, and 2.333333 by 1.666667 at scale 3. `image_intrinsic_orientation` records swapped dimensions for left and right orientations.
+- I2–I4: `image_fixed_frame_alignment` and `image_plain_aspect` preserve intrinsic dimensions. `image_resizable_offer` and `image_stack_shares` show flexible sizing; the stack divides the space equally between a flexible color and resizable image. `image_resizable_ideal` and `image_resizable_unbounded_height` record fits with intrinsic dimensions in unspecified axes, including the safe-area insets in their reported heights.
+- I5–I8: `image_aspect_fit_wide` records 100 by 50.684932 for a 100-by-80 offer; `image_aspect_fill_wide` records 157.837838 by 80. `image_aspect_orientation`, `image_explicit_ratio`, `image_aspect_unbounded` and `image_aspect_modifier_order` record the fitted frames for the orientation, explicit ratio, unbounded offer and modifier order respectively.
+- I9–I11: `image_resizing_insets` records the offered size for both resizing modes; `image_tiled_ideal` records the same ideal fit as `image_resizable_ideal`. Image snapshots have no UIKit children.
+- I12: `image_equality` records equality for the same UIImage object and inequality for distinct objects even with the same pixels, or for differing resizing configuration.
+- I13: `image_equal_replacement` records child counts 1, 2, 3 even when the first update keeps the same image object. `image_replacement` records the same counts with a different same-size image, then a larger image.
+- G1–G3: `tap_fixed_view`, `tap_flexible_view`, `tap_text_label`, `tap_stack`, `tap_group_children` and `tap_double_view` record unchanged layout and no UIKit children. Group members participate separately in the outer stack.
+- G4: `tap_closure_updates` records unchanged counts and frames in all three captures.
+- B1–B4: `blur_zero`, `blur_small_radius`, `blur_radius_layout`, `blur_opaque_layout`, `blur_radius_updates` and `blur_group_children` record unchanged sizes and no UIKit children. Group members remain separate stack children. The radius update records leaf counts 2, 2, 2 and owner counts 1, 2, 3.
+
+## Not probed
+
+I10 and B5 remain outside the goal as stated above. B3 records the radius sequence 0, 2, 9, leaving the return from a positive value to zero unmeasured. The touch tests use the target's own hit regions and timestamps. The oracle does not establish a tap interval or movement threshold.

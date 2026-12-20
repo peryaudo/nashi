@@ -1627,6 +1627,51 @@ final class UIKitAppLaunchTests: XCTestCase {
 
 // Target-only documented sequence from SceneLifecycle.md D7–D17.
 final class SwiftUIAppSceneTests: XCTestCase {
+    func testHostedControlTapActions() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            @MainActor func verify() {
+                var button = 0
+                var gesture = 0
+                var double = 0
+                let host = UIHostingController(rootView: HStack(spacing: 0) {
+                    Button(action: { button += 1 }) { Color.red.frame(width: 40, height: 40) }
+                    Color(UIColor.blue).frame(width: 40, height: 40).onTapGesture { gesture += 1 }
+                    Color(UIColor.green).frame(width: 40, height: 40).onTapGesture(count: 2) { double += 1 }
+                })
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                let center = CGPoint(x: host.view.bounds.midX, y: host.view.bounds.midY + (host.view.safeAreaInsets.top - host.view.safeAreaInsets.bottom) / 2)
+                func tap(_ x: CGFloat, _ timestamp: TimeInterval) {
+                    UIApplication.shared.injectTap(at: host.view.convert(CGPoint(x: center.x + x, y: center.y), to: window), in: window, timestamp: timestamp)
+                }
+                tap(-40, 1)
+                precondition(button == 1 && gesture == 0 && double == 0)
+                tap(0, 2)
+                precondition(button == 1 && gesture == 1 && double == 0)
+                tap(40, 3)
+                precondition(double == 0)
+                tap(40, 3.1)
+                precondition(double == 1 && button == 1 && gesture == 1)
+                tap(100, 4)
+                precondition(double == 1 && button == 1 && gesture == 1)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-control-taps", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testCustomSceneStateWritesUpdateTheHostedContent() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

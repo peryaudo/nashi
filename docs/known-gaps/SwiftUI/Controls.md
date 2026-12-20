@@ -7,8 +7,7 @@ https://developer.apple.com/documentation/swiftui.
 
 ## Not verified against the oracle
 
-No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). The following is to be built after the documentation and shown on the target by unit tests only.
-It never counts as matching:
+No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). The target-only unit test `SwiftUIAppSceneTests.testHostedControlTapActions` passes and exercises the button action, single and double tap gestures, and a tap outside their frames. The following remains unverified against the oracle:
 
 - the action of a `Button` under an injected tap: that it runs, how often, and at which moment of the touch;
 - the action of `onTapGesture(count:perform:)` under injected taps, for one and for several;
@@ -45,6 +44,18 @@ These get at most the probes that the first review round holds, and those may fa
 - Feedback that does not come to rest: an image or a blur radius that follows its own measured size.
 - Non-finite and degenerate input: an empty `UIImage()`, a scale that is zero or not finite, insets larger than the image, a negative, NaN or infinite radius, a `count` of zero or below.
 
-## Open until the oracle has run
+## Rendering outside the public measurements
 
-The oracle has not answered the measured questions in the memo. I10 is deferred within the degenerate-input bound. B5 (the Gaussian pixel profile) remains open outside this item’s size, frame and structure measurements.
+I10 is deferred within the degenerate-input bound. B5 (Gaussian pixel rendering) remains open outside this item’s size, frame and structure measurements. The target preserves the blur layout and currently renders the underlying content. The circular indicator animation appearance is not measured.
+
+## Public probe setup awaiting repair
+
+The public judge reports compile errors for uses of `Color.blue` and `Color.green`, which are not declared on the target or in `api-docs/SwiftUI.json`. The existing `Color(UIColor)` initializer can wrap the corresponding UIKit colors. The final public run reports 33/56 PASS and 23 FAIL. These probes record the requested frames, counts and structural snapshots on the oracle, while the target produces no records because compilation fails:
+
+- `blur_group_children`, `blur_opaque_layout`, `blur_radius_layout`, `blur_small_radius`, `blur_zero`
+- `button_empty_label`, `button_flexible_label`, `button_hstack_spacing`, `button_large_label`, `button_multiple_label_children`, `button_small_label`, `button_vstack_spacing`
+- `image_plain_spacing`, `image_stack_shares`
+- `progress_hstack_spacing`, `progress_idle_counts`, `progress_replacement`, `progress_vstack_spacing`
+- `tap_double_view`, `tap_fixed_view`, `tap_flexible_view`, `tap_group_children`, `tap_stack`
+
+The probes need their setup colors changed by the probe author and rerun on the oracle. No color declarations are added by this item.

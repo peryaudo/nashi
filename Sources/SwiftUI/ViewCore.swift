@@ -817,6 +817,10 @@ private protocol InitialInputRefresh {
     var requiresInitialRefresh: Bool { get }
 }
 
+extension Image: InitialInputRefresh {
+    fileprivate var requiresInitialRefresh: Bool { true }
+}
+
 extension Text: InitialInputRefresh {
     fileprivate var requiresInitialRefresh: Bool { true }
 }
@@ -944,6 +948,14 @@ extension GeometryReader: LayoutView {
     lazy var root = ViewNode(engine: self)
     private var revision = 0
     private var colorLayers: [CALayer] = []
+    private var indicatorViews: [IndicatorContainer] = []
+    fileprivate struct TapRegion {
+        let node: ObjectIdentifier
+        let rect: CGRect
+        let count: Int
+        let action: TapAction
+    }
+    fileprivate var tapRegions: [TapRegion] = []
     var rootRevision = 0
     var refreshRoot: (() -> Void)?
     func nextRevision() -> Int { revision += 1; return revision }
@@ -1052,6 +1064,9 @@ extension GeometryReader: LayoutView {
             }
             for layer in colorLayers { layer.removeFromSuperlayer() }
             colorLayers.removeAll()
+            for view in indicatorViews { view.stop(); view.removeFromSuperview() }
+            indicatorViews.removeAll()
+            tapRegions.removeAll()
             _ = EvaluationContext.atRoot {
                 let environment = rootEnvironment()
                 let layout = build(currentView, node: root, environment: environment, revision: rootRevision)
@@ -1190,6 +1205,40 @@ extension GeometryReader: LayoutView {
         host.layer.addSublayer(layer)
         colorLayers.append(layer)
     }
+    fileprivate func drawImage(_ image: UIImage, in rect: CGRect) {
+        guard !HiddenLayout.active, let host else { return }
+        let layer = UIImageView(image: image).layer
+        layer.frame = host.convert(rect, from: host.window)
+        host.layer.addSublayer(layer)
+        colorLayers.append(layer)
+    }
+
+    fileprivate func drawIndicator(in rect: CGRect) {
+        guard !HiddenLayout.active, let host else { return }
+        let container = IndicatorContainer(frame: host.convert(rect, from: host.window))
+        container.layer.anchorPoint = .zero
+        container.frame = host.convert(rect, from: host.window)
+        let content = IndicatorContainer(frame: container.bounds)
+        let image = UIImageView(frame: content.bounds)
+        var spokes: [CALayer] = []
+        for index in 0..<12 {
+            let angle = CGFloat(index) * .pi / 6
+            let spoke = CALayer()
+            spoke.backgroundColor = UIColor.gray.cgColor
+            spoke.opacity = Float(index + 1) / 12
+            spoke.cornerRadius = 1
+            spoke.frame = CGRect(x: 9 + 7 * cos(angle), y: 9 + 7 * sin(angle), width: 2, height: 2)
+            image.layer.addSublayer(spoke)
+            spokes.append(spoke)
+        }
+        content.addSubview(image)
+        container.addSubview(content)
+        container.isUserInteractionEnabled = false
+        host.addSubview(container)
+        container.animate(spokes)
+        indicatorViews.append(container)
+    }
+
     // Field offsets come from the official Swift ReflectionMirror.swift SPI.
     // Work on an independent value copy; the typed assignment also replaces immutable stored fields.
     private func transformProperties<V>(_ input: V, _ transform: (any DynamicProperty, Int) -> any DynamicProperty) -> V {
@@ -1287,6 +1336,28 @@ private final class UnresolvedRedLayer: CALayer {
         engine.host = self
     }
     required init?(coder: NSCoder) { nashiUnimplemented("HostingView.init(coder:)") }
+    private var pressed: ViewEngine.TapRegion?
+    private var lastTap: (ObjectIdentifier, TimeInterval, Int)?
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        guard let touch = touches.first else { return }
+        let point = touch.location(in: window)
+        pressed = engine.tapRegions.first { $0.rect.contains(point) }
+    }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { pressed = nil }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        let previous = pressed
+        pressed = nil
+        guard let touch = touches.first, let previous,
+              let region = engine.tapRegions.first(where: { $0.node == previous.node && $0.rect.contains(touch.location(in: window)) }) else { return }
+        let count: Int
+        if let lastTap, lastTap.0 == region.node, touch.timestamp - lastTap.1 <= 0.3 {
+            count = lastTap.2 + 1
+        } else { count = 1 }
+        if count == region.count {
+            lastTap = nil
+            region.action.perform()
+        } else { lastTap = (region.node, touch.timestamp, count) }
+    }
     private var opaque = true
     override var isOpaque: Bool { get { opaque } set { opaque = newValue } }
     override func didMoveToWindow() { super.didMoveToWindow(); setNeedsLayout() }
@@ -1711,5 +1782,123 @@ extension EquatableView: LayoutView {
         }
         node.inputRevision = revision
         return engine.build(node.updateValue as! Content, node: node.child(0), environment: environment, revision: node.bodyRevision)
+    }
+}
+
+
+@MainActor private final class IndicatorContainer: UIView {
+    private var timer: Timer?
+    private var spokes: [CALayer] = []
+    private var phase = 0
+    func animate(_ spokes: [CALayer]) {
+        self.spokes = spokes
+        timer = Timer.scheduledTimer(withTimeInterval: 1 / 12, repeats: true) { [weak self] timer in
+            guard let self else { timer.invalidate(); return }
+            MainActor.assumeIsolated {
+                self.phase = (self.phase + 1) % self.spokes.count
+                for (index, spoke) in self.spokes.enumerated() {
+                    spoke.opacity = Float((index + self.phase) % self.spokes.count + 1) / Float(self.spokes.count)
+                }
+            }
+        }
+    }
+    func stop() {
+        timer?.invalidate()
+        timer = nil
+    }
+}
+
+internal nonisolated struct CircularIndicator: View, LayoutView {
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect in
+            engine.drawIndicator(in: rect)
+            return [:]
+        })
+    }
+}
+
+internal nonisolated struct ProgressStyleLayoutView<Content: View, Style: ProgressViewStyle>: View, LayoutView {
+    let content: Content
+    let style: Style
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        guard style is CircularProgressViewStyle else { nashiUnimplemented("View.progressViewStyle(_:)") }
+        return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+    }
+}
+
+extension Image: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let intrinsic = image.size
+        let rendered = caps.map { image.resizableImage(withCapInsets: UIEdgeInsets(top: $0.top, left: $0.leading, bottom: $0.bottom, right: $0.trailing), resizingMode: mode == .stretch ? .stretch : .tile) } ?? image
+        return ViewLayout(count: 1, sizing: { offer in
+            guard caps != nil else { return intrinsic }
+            func dimension(_ value: CGFloat, ideal: CGFloat) -> CGFloat {
+                value.isNaN || value == .greatestFiniteMagnitude ? ideal : max(0, value)
+            }
+            return CGSize(width: dimension(offer.width, ideal: intrinsic.width), height: dimension(offer.height, ideal: intrinsic.height))
+        }, draw: { rect in
+            engine.drawImage(rendered, in: rect)
+            return [:]
+        })
+    }
+}
+
+internal nonisolated enum TapAction {
+    case button(@MainActor () -> Void)
+    case gesture(() -> Void)
+    @MainActor func perform() {
+        switch self {
+        case .button(let action): action()
+        case .gesture(let action): action()
+        }
+    }
+}
+
+internal nonisolated struct TapLayoutView<Content: View>: View, LayoutView {
+    let content: Content
+    let count: Int
+    let action: TapAction
+    let isButton: Bool
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        var labelEnvironment = environment
+        if isButton { labelEnvironment.multilineTextAlignment = .center }
+        var child = engine.build(content, node: node.child(0), environment: labelEnvironment, revision: revision)
+        if isButton, let members = child.members {
+            child = stackLayout(members, axis: true, spacing: nil, alignment: .center, environment: labelEnvironment)
+        }
+        func wrap(_ layout: ViewLayout) -> ViewLayout {
+            var result = layout
+            result.draw = { rect in
+                let preferences = layout.draw(rect)
+                if count > 0 && !rect.isEmpty && !HiddenLayout.active {
+                    engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: rect, count: count, action: action))
+                }
+                return preferences
+            }
+            return result
+        }
+        if isButton {
+            if child.count == 0 {
+                return ViewLayout(count: 1, sizing: { _ in .zero }, zeroSpacingEdges: .all)
+            }
+            child.count = 1
+        } else if let members = child.members {
+            child.members = members.map(wrap)
+        }
+        return wrap(child)
+    }
+}
+
+internal nonisolated struct BlurLayoutView<Content: View>: View, LayoutView {
+    let content: Content
+    let radius: CGFloat
+    let opaque: Bool
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        // Controls B1–B4 concern layout and structure. Gaussian rendering is outside that coverage.
+        engine.build(content, node: node.child(0), environment: environment, revision: revision)
     }
 }

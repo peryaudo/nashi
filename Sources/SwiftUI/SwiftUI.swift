@@ -121,12 +121,14 @@ public protocol Animatable {}
 }
 
 public nonisolated struct Button<Label>: View where Label : View {
-    @preconcurrency public nonisolated init(action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Label) { nashiUnimplemented("Button.init(action:label:)") }
-    public var body: some View { return nashiUnimplemented("Button.body", returning: EmptyView.self) }
+    internal let action: @MainActor () -> Void
+    internal let label: Label
+    @preconcurrency public nonisolated init(action: @escaping @MainActor () -> Void, @ViewBuilder label: () -> Label) { self.action = action; self.label = label() }
+    public var body: some View { TapLayoutView(content: label, count: 1, action: .button(action), isButton: true) }
 }
 
 public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
-    public nonisolated init() { nashiUnimplemented("CircularProgressViewStyle.init()") }
+    public nonisolated init() {}
     public nonisolated init(tint: Color) { nashiUnimplemented("CircularProgressViewStyle.init(tint:)") }
 }
 
@@ -437,9 +439,19 @@ public struct GroupedListStyle: ListStyle {
         case stretch
         case tile
     }
-    public init(uiImage: UIImage) { nashiUnimplemented("Image.init(uiImage:)") }
-    public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image { nashiUnimplemented("Image.resizable(capInsets:resizingMode:)") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Image.==") }
+    @usableFromInline internal let image: UIImage
+    @usableFromInline internal var caps: EdgeInsets?
+    @usableFromInline internal var mode: ResizingMode = .stretch
+    public init(uiImage: UIImage) { image = uiImage }
+    public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image {
+        var copy = self
+        copy.caps = capInsets
+        copy.mode = resizingMode
+        return copy
+    }
+    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.image === rhs.image && lhs.caps == rhs.caps && lhs.mode == rhs.mode
+    }
 }
 
 public protocol InsettableShape : Shape {
@@ -599,14 +611,14 @@ public protocol PreferenceKey {
 }
 
 public nonisolated struct ProgressView<Label, CurrentValueLabel>: View where Label : View, CurrentValueLabel : View {
-    public nonisolated init() where Label == EmptyView, CurrentValueLabel == EmptyView { nashiUnimplemented("ProgressView.init()") }
-    public var body: some View { return nashiUnimplemented("ProgressView.body", returning: EmptyView.self) }
+    public nonisolated init() where Label == EmptyView, CurrentValueLabel == EmptyView {}
+    public var body: some View { CircularIndicator() }
 }
 
 @MainActor @preconcurrency public protocol ProgressViewStyle {}
 
 extension ProgressViewStyle where Self == CircularProgressViewStyle {
-    public nonisolated static var circular: CircularProgressViewStyle { nashiUnimplemented("ProgressViewStyle.circular") }
+    public nonisolated static var circular: CircularProgressViewStyle { CircularProgressViewStyle() }
 }
 
 @frozen public nonisolated struct Rectangle: BitwiseCopyable, InsettableShape, Sendable {
@@ -879,7 +891,7 @@ public extension View {
     @_disfavoredOverload nonisolated func background<Background>(_ background: Background, alignment: Alignment = .center) -> some View where Background : View { LayeredLayoutView(content: self, background: background, alignment: alignment) }
     nonisolated func background<S>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View where S : ShapeStyle { StyleLayoutView(content: self, style: style, edges: edges) }
     nonisolated func background<V>(alignment: Alignment = .center, @ViewBuilder content: () -> V) -> some View where V : View { LayeredLayoutView(content: self, background: content(), alignment: alignment) }
-    nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { nashiUnimplemented("View.blur(radius:opaque:)") }
+    nonisolated func blur(radius: CGFloat, opaque: Bool = false) -> some View { BlurLayoutView(content: self, radius: radius, opaque: opaque) }
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { nashiUnimplemented("View.colorScheme(_:)") }
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:eoFill:)") }
     nonisolated func disabled(_ disabled: Bool) -> some View { nashiUnimplemented("View.disabled(_:)") }
@@ -909,7 +921,7 @@ public extension View {
     nonisolated func onDisappear(perform action: (() -> Void)? = nil) -> some View { AppearanceView(content: self, appear: nil, disappear: action) }
     nonisolated func onPreferenceChange<K>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View where K : PreferenceKey, K.Value : Equatable { PreferenceObserver<Self, K>(content: self, action: action) }
     nonisolated func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never { ReceiveView(content: self, publisher: publisher, action: action) }
-    nonisolated func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { nashiUnimplemented("View.onTapGesture(count:perform:)") }
+    nonisolated func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { TapLayoutView(content: self, count: count, action: .gesture(action), isButton: false) }
     nonisolated func opacity(_ opacity: Double) -> some View { nashiUnimplemented("View.opacity(_:)") }
     nonisolated func overlay<Overlay>(_ overlay: Overlay, alignment: Alignment = .center) -> some View where Overlay : View { nashiUnimplemented("View.overlay(_:alignment:)") }
     nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { LayoutModifierView(content: self, operation: .padding(EdgeInsets(top: edges.contains(.top) ? length ?? 16 : 0, leading: edges.contains(.leading) ? length ?? 16 : 0, bottom: edges.contains(.bottom) ? length ?? 16 : 0, trailing: edges.contains(.trailing) ? length ?? 16 : 0))) }
@@ -918,7 +930,7 @@ public extension View {
     nonisolated func pickerStyle<S>(_ style: S) -> some View where S : PickerStyle { nashiUnimplemented("View.pickerStyle(_:)") }
     nonisolated func preference<K>(key: K.Type = K.self, value: K.Value) -> some View where K : PreferenceKey { PreferenceView<Self, K>(content: self, value: value) }
     nonisolated func previewLayout(_ value: PreviewLayout) -> some View { nashiUnimplemented("View.previewLayout(_:)") }
-    nonisolated func progressViewStyle<S>(_ style: S) -> some View where S : ProgressViewStyle { nashiUnimplemented("View.progressViewStyle(_:)") }
+    nonisolated func progressViewStyle<S>(_ style: S) -> some View where S : ProgressViewStyle { ProgressStyleLayoutView(content: self, style: style) }
     nonisolated func refreshable(action: @escaping @Sendable () async -> Void) -> some View { nashiUnimplemented("View.refreshable(action:)") }
     nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)") }
