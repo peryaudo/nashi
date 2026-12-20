@@ -274,3 +274,16 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 - A tap on the back button, a swipe back, and the menu of a long press (D26). Only a person's touch settles them.
 - Two or more windows, rotation, and any device but the pinned one.
+
+## Probe coverage
+
+The compile probes reference the entries with a `compileProbe` assigned to this area, including the delegate and label declarations.
+The public behavioral probes cover N1–N37: enum domains, item defaults and round trips, title assignment and identity, containment,
+stack replacement and lifecycle callbacks, modal visibility, standalone bar operations, detached and window geometry, scroll insets,
+label text and visibility, hit relations and snapshots. The calls in N37 have separate probes because a rejected call could end the process.
+Animation probes record the state at return and after a bounded run-loop interval. The label observations use the bar's own labels;
+the standalone label initializers remain outside the implemented behavior as stated in the gaps file.
+
+The holdout samples title assignment, standalone item and bar mutations, containment, pushes, pops and stack replacements,
+large-title geometry and preference changes, window geometry, scroll insets, label and back-button observations, and structural
+snapshots, with alternate inputs for the same public behaviors. The oracle has yet to verify these probes.
