@@ -16,7 +16,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
-- [ ] fix harness/conform-build-diagnostic -- When a public probe does not build for the target, `tools/conform` and `make conform FILTER=<Module>/<Area>` print for that probe the compiler's diagnostic, or the failing build step with its output when the failure lies in a step shared by the area's probes and not in the probe's own file, and a run that stops at its limit of builds says so and prints the first failing step with its diagnostic, so that no probe is reported as a build error without a cause; a diagnostic that names a holdout probe stays withheld as before, with only the area's name and the protected file's path printed. Tests cover a probe that uses a member the target lacks, a failure in a shared step, a run at the build limit, and the holdout case staying silent; a compiler that aborts instead of giving a diagnostic is reported as an abort of the compiler, with its assertion line and the `While ...` lines of its stack dump, tested with a fixture module that declares a public `BitwiseCopyable` struct without `@frozen` and a client that holds one in a `let`.
 
 
 ## M6 First app first: trials and oracle (ADR-0261)
