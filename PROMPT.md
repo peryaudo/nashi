@@ -404,7 +404,7 @@ Screenshots — neither the Mac-side ones nor the Linux-side ones — are not us
 2. **Verify with compile probes:** For each symbol, generate a probe that merely references that API with its types (e.g. assigning a method to a variable of the expected function type). If the build passes on the Mac, the understanding of the signature is correct. If it does not pass, fix `api-docs` based on the diagnostic messages. If the same probe builds on Linux, Nashi's declaration matches.
 3. **Supplement with builds of the target apps:** Of the unresolved symbols produced by `app` items, add to `api-docs` only those whose corresponding page could be confirmed in the documentation.
 4. API coverage = (the number of symbols whose compile probe passes on Linux and that are not unimplemented traps) ÷ (the number of symbols in `api-docs` that are available in current iOS and not deprecated).
-5. Nashi's modules must not have public symbols that are not in `api-docs` (checked by `tools/lint-integrity`).
+5. Nashi's modules must not have public symbols that are not in `api-docs` (checked by `tools/lint-integrity`). A public override in a subclass is such a symbol of its own: it gets an entry under the subclass's name and area, with the URL of the inherited member's page, and a compile probe recorded on the oracle (the unit tests of a module's public symbols check this; `tools/lint-integrity` alone accepts an override through its superclass).
 
 ### 7.6 The standard loop for finishing one API area (the `area` flow, §4.5)
 1. **Select:** An `area` item returned by `tools/next-work`. The granularity is "a unit that one agent finishes in a few hours" (e.g. `UIStackView`, `Combine/Subjects`).
