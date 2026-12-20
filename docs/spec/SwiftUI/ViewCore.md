@@ -203,3 +203,17 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - Changes of state from another thread; [State] says this is safe. A write from a background queue, followed by turns of the run loop, would show when the
   view follows.
 - A `Range<Int>` that changes (D10): W10022 calls this an error. A range growing from 2 to 4 would show the number of views.
+
+## Probe coverage
+
+The public probes include the new declaration references from `api-docs/SwiftUI.json`, mounted evaluation counts,
+conditional and explicit identity, identified collection updates, group modifiers, custom environment overrides and dependencies,
+binding projections and writes, preference reduction and delivery, and hosting geometry and lifecycle observations.
+The holdout samples public behaviors with other inputs: initial and subsequent state evaluation, equal assignments,
+explicit and optional identity, sibling geometry, binding closure calls and collection writes, environment dependency,
+preference reduction, hosting size proposals, constant bindings and unmounted state.
+
+The standard environment probe sets the mounted locale explicitly to `en_US_POSIX`; it does not record the host's
+locale default. The environment description probe records emptiness because the description may include private names.
+The probes record initial and late counts and use bounded run-loop turns for mounted changes. The oracle has yet to
+confirm the signatures and observed behavior.
