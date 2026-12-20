@@ -260,6 +260,9 @@ Unit tests written after the documentation; never reported as matching the oracl
 
 ## Not probed
 
-- All points above, until goldens exist.
+- The public and holdout source sets now observe path construction, equality and mutation, the mounted stack's content and bar geometry, path pushes and pops, destination lookup, link labels, titles and default toolbar content. The holdout samples path value operations, fixed and bounded stack geometry, pushes and pops, batched and sequential changes, initial and replaced paths, mixed destination types, a disabled link, title changes and legacy titles, and toolbar geometry and updates. These are sampled from the corresponding public behaviors with alternate inputs. All observations await the oracle.
+- C2 remains open for a plain literal's overload selection. The compile probes exercise explicit key and string arguments and the interpolation probe records the rendered title. C3 requires a compiler-rejection observation, which the successful-build probe runner does not supply.
+- K5 records whether the label has an environment font; the color and test-font height remain open. The link-by-destination view is mounted without activating it, so its body count is observed without a tap.
+- The invalid removals in P4 are isolated in individual probes. If the oracle ends the process, its repair phase must record the resulting preconditions and keep the nearest valid inputs.
 - D14 and what a pop by the path does to views pushed by destination: such views come only by a tap, so no probe can make them.
 - The overflow of items (D26), the look of the bar and of the capsule, and frames during a transition.

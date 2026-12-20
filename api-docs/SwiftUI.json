@@ -14534,7 +14534,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationstack/init(path:root:)",
       "area": "SwiftUI/NavigationStack",
-      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder.",
+      "compileProbe": "SwiftUI/NavigationStack/compile_stack_collection"
     },
     {
       "name": "NavigationLink.init(destination:label:)",
@@ -14553,7 +14554,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(destination:label:)",
       "area": "SwiftUI/NavigationLink",
-      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder.",
+      "compileProbe": "SwiftUI/NavigationStack/compile_link_overloads"
     },
     {
       "name": "NavigationLink.init(_:destination:)",
@@ -14572,7 +14574,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:destination:)",
       "area": "SwiftUI/NavigationLink",
-      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder.",
+      "compileProbe": "SwiftUI/NavigationStack/compile_link_overloads"
     },
     {
       "name": "NavigationLink.init(_:destination:)",
@@ -14591,7 +14594,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:destination:)-6z03e",
       "area": "SwiftUI/NavigationLink",
-      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder."
+      "note": "The page writes ContentBuilder, which the pinned compiler does not have; the declaration has ViewBuilder.",
+      "compileProbe": "SwiftUI/NavigationStack/compile_link_overloads"
     },
     {
       "name": "NavigationLink.init(_:value:)",
@@ -14609,7 +14613,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-kj9v",
-      "area": "SwiftUI/NavigationLink"
+      "area": "SwiftUI/NavigationLink",
+      "compileProbe": "SwiftUI/NavigationStack/compile_link_overloads"
     },
     {
       "name": "NavigationLink.init(_:value:)",
@@ -14627,7 +14632,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-810b2",
-      "area": "SwiftUI/NavigationLink"
+      "area": "SwiftUI/NavigationLink",
+      "compileProbe": "SwiftUI/NavigationStack/compile_link_overloads"
     },
     {
       "name": "NavigationLink.init(_:value:)",
@@ -14645,7 +14651,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-91u0d",
-      "area": "SwiftUI/NavigationLink"
+      "area": "SwiftUI/NavigationLink",
+      "compileProbe": "SwiftUI/NavigationStack/compile_link_overloads"
     },
     {
       "name": "NavigationLink.init(_:value:)",
@@ -14663,7 +14670,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationlink/init(_:value:)-9ziux",
-      "area": "SwiftUI/NavigationLink"
+      "area": "SwiftUI/NavigationLink",
+      "compileProbe": "SwiftUI/NavigationStack/compile_link_overloads"
     },
     {
       "name": "NavigationPath.init(_:)",
@@ -14680,7 +14688,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/init(_:)-dfls",
-      "area": "SwiftUI/NavigationPath"
+      "area": "SwiftUI/NavigationPath",
+      "compileProbe": "SwiftUI/NavigationStack/compile_path_sequence"
     },
     {
       "name": "NavigationPath.init(_:)",
@@ -14697,7 +14706,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/init(_:)-7orbl",
-      "area": "SwiftUI/NavigationPath"
+      "area": "SwiftUI/NavigationPath",
+      "compileProbe": "SwiftUI/NavigationStack/compile_path_sequence"
     },
     {
       "name": "NavigationPath.count",
@@ -14714,7 +14724,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/count",
-      "area": "SwiftUI/NavigationPath"
+      "area": "SwiftUI/NavigationPath",
+      "compileProbe": "SwiftUI/NavigationStack/compile_path_sequence"
     },
     {
       "name": "NavigationPath.removeLast(_:)",
@@ -14731,7 +14742,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/navigationpath/removelast(_:)",
-      "area": "SwiftUI/NavigationPath"
+      "area": "SwiftUI/NavigationPath",
+      "compileProbe": "SwiftUI/NavigationStack/compile_path_sequence"
     }
   ]
 }
