@@ -126,6 +126,8 @@ The latest navigation public judge reported 277/321 PASS and 44 FAIL. Every rema
 After the landing judge rejected the UIKit/UINavigationController area on its pass-rate comparison, a separate public rerun
 reported the same 277/321 PASS and 44 FAIL. The public failures remain the known gaps above. The landing output identifies no
 regression of a previously passing probe or specific additional public behavior to correct.
+The probe author's coverage diagnosis in the memo confirms that these permitted exclusions account for the rejection.
+The planner must resolve the area-wide landing criterion for this scope before the item can land.
 
 The separate `UIKit/SystemFont` judge reported 122/137 PASS and 15 FAIL: the two navigation probes in the table above, and thirteen that
 `docs/known-gaps/UIKit/SystemFont.md` lists and that have nothing to do with the bar.
