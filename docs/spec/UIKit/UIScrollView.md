@@ -354,21 +354,42 @@ remain separate.
   the bounds origin directly or assigning an unchanged offset.
 - The shown-window snapshot records a leading track position 65 on both
   axes relative to its bounds origin, and lengths 653 vertically and
-  182 1/3 horizontally. Applying symmetric track padding of the top safe
-  inset, and reserving additional corner clearance only when the padding
-  is insufficient, is consistent with these measurements and the
-  detached snapshots. The same proportional thumb-sizing calculation
-  then uses the shortened track. The indicator track-padding rule across other safe-area configurations awaits
-  the following probes.
+  182 1/3 horizontally. The additional observations below distinguish
+  separate top and bottom track padding.
 
-## Indicator track-padding probes awaiting oracle answers
+## Indicator track-padding oracle answers
 
-- S23: `snapshot_indicator_safe_area_top_only` and
-  `snapshot_indicator_safe_area_bottom_only` use the same content size, viewport size and
-  assigned offset, with overlap of only the top or only the bottom excluded region.
-  `snapshot_indicator_safe_area_full_never` and `snapshot_indicator_safe_area_full_automatic`
-  compare the two adjustment behaviors at the same full-screen frame and assigned offset.
-  Each records both safe and adjusted insets, the offset, and the complete hierarchy,
-  including indicator frames. These distinguish padding based on the raw safe-area insets
-  from padding based on the adjusted insets, and symmetric padding from independent
-  leading and trailing padding.
+- S23: `snapshot_indicator_safe_area_top_only` records safe and adjusted
+  top insets of 32, bottom insets of zero, and vertical and horizontal
+  thumb lengths of 124 1/3 and 213. The vertical track starts at 35
+  (the safe top plus 3); the horizontal track retains its detached
+  leading margin of 3. Its effective vertical and horizontal track lengths
+  are consistent with 322 and 353 points respectively.
+- `snapshot_indicator_safe_area_bottom_only` records zero top inset and
+  a bottom inset of 14, with thumb lengths of 123 and 164. The vertical
+  track retains its leading margin of 3 and ends 45 points from the
+  viewport's bottom; the horizontal track has 45-point margins on both
+  ends. This is consistent with additional lower track padding of 42.
+- The matched full-screen snapshots record safe-area insets of (62, 0, 34, 0)
+  in both adjustment modes. `snapshot_indicator_safe_area_full_automatic`
+  records the adjusted contribution of (62, 0, 34, 0), offset (20, 35)
+  and thumb lengths 653 and 182 1/3. `snapshot_indicator_safe_area_full_never`
+  records zero adjusted insets, offset (20, 26) after layout, and lengths
+  722 2/3 and 182 1/3. The track padding is unchanged across the two
+  modes, while the vertical proportional thumb length reflects the
+  changed adjusted content extent.
+- The model uses the safe top for the vertical leading padding, and
+  the measured lower track padding (positive safe bottom plus 28) for
+  the vertical trailing padding and both horizontal ends. The horizontal
+  track reserves extra corner clearance only when its padding is less
+  than the indicator thickness. Track padding uses safe-area insets,
+  while the existing proportional thumb calculation uses adjusted
+  content insets. Both bottom-overlapping snapshots are consistent
+  with the additional 28-point lower clearance.
+
+## Not probed
+
+- A viewport ending 35 to 61 points above the bottom of the screen has
+  zero bottom safe inset. No snapshot in this range establishes whether
+  lower track padding begins at the safe-area boundary or the larger
+  excluded region suggested by the observed 28-point clearance.

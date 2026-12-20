@@ -151,39 +151,44 @@ open class UIScrollView: UIView {
               inset.top.isFinite, inset.left.isFinite, inset.bottom.isFinite, inset.right.isFinite else { return }
 
         let scale = UIScreen.main.scale
-        let padding = safeAreaInsets.top
-        let trackStart = 3 + padding
+        let safe = safeAreaInsets
+        // S23: the lower excluded region adds track clearance beyond
+        // its contribution to the adjusted content insets.
+        let bottomPadding = safe.bottom > 0 ? safe.bottom + 28 : 0
         func align(_ value: CGFloat) -> CGFloat {
             (value * scale).rounded() / scale
         }
         // S23: reserve corner clearance for the horizontal track when
         // its safe-area padding does not already provide it.
         func thumb(viewport: CGFloat, extent: CGFloat, leading: CGFloat, trailing: CGFloat,
-                   offset: CGFloat, vertical: Bool) -> (CGFloat, CGFloat) {
+                   offset: CGFloat, leadingPadding: CGFloat, trailingPadding: CGFloat,
+                   vertical: Bool) -> (CGFloat, CGFloat) {
             let total = extent + leading + trailing
-            let cornerClearance = vertical ? 0 : max(0, 3 - padding)
-            let track = max(0, viewport - 2 * trackStart - cornerClearance)
+            let trackStart = 3 + leadingPadding
+            let trackEnd = 3 + trailingPadding
+            let cornerClearance = vertical ? 0 : max(0, 3 - trailingPadding)
+            let track = max(0, viewport - trackStart - trackEnd - cornerClearance)
             let distance = max(0, total - viewport)
             if total < viewport {
                 let minimumLength: CGFloat = 7
                 let length = max(minimumLength, min(track, total - 6))
-                let position = min(viewport - trackStart - length, trackStart + track - minimumLength)
+                let position = min(viewport - trackEnd - length, trackStart + track - minimumLength)
                 return (align(offset + position), align(length))
             }
             let length = distance == 0 ? track : max(36, align(track * (viewport / total)))
             let progress = distance > 0 ? min(1, max(0, (offset + leading) / distance)) : 0
             let position = distance == 0 ? trackStart :
-                min(trackStart + (track - length) * progress, padding + track - length - 2 / scale)
+                min(trackStart + (track - length) * progress, leadingPadding + track - length - 2 / scale)
             return (align(offset + position), length)
         }
 
         let offset = contentOffset
         let (y, verticalLength) = thumb(viewport: height, extent: contentSize.height,
             leading: inset.top, trailing: inset.bottom, offset: offset.y,
-            vertical: true)
+            leadingPadding: safe.top, trailingPadding: bottomPadding, vertical: true)
         let (x, horizontalLength) = thumb(viewport: width, extent: contentSize.width,
             leading: inset.left, trailing: inset.right, offset: offset.x,
-            vertical: false)
+            leadingPadding: bottomPadding, trailingPadding: bottomPadding, vertical: false)
         indicatorViews[0].frame = CGRect(x: offset.x + width - 6, y: y, width: 3, height: verticalLength)
         indicatorViews[1].frame = CGRect(x: x, y: offset.y + height - 6, width: horizontalLength, height: 3)
         for indicator in indicatorViews { indicator.updateThumb() }
