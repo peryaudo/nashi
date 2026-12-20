@@ -316,7 +316,11 @@ label text and visibility, hit relations and snapshots. The calls in N37 have se
 Animation probes record the state at return and after a bounded run-loop interval. The label observations use the bar's own labels;
 the standalone label initializers remain outside the implemented behavior as stated in the gaps file.
 
-Every public probe of the area has a golden.
+The back-title source is also observed before and after replacing the controller below an unchanged top controller
+(D14, D23, N15 and N30). The public probe `back_title_after_replacement` records the identity and explicit title of the
+bar's back item and the visible label texts, with short, distinct titles. The holdout coverage includes the same replacement
+behavior with different titles. Neither observation records label widths or frames. The existing public probes have goldens;
+the new replacement observation awaits the oracle.
 
 ## Ended the process
 
