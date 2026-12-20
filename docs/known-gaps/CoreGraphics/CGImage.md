@@ -4,31 +4,17 @@
 ## Target conformance
 
 `make build` passed with zero errors and zero warnings. The latest `make conform FILTER=CoreGraphics/CGImage`
-reported `CoreGraphics/CGImage: public 339/361 PASS (22 FAIL)`. The following probes remain unedited.
-
-Unaligned four-bit crops. The memo U16 does not yet establish the general partial-row rule beyond the already recorded cases.
-
-- `crop_four_bit_offset_row`
-- `crop_four_bit_perturb_24_10_w5_h6`
-- `crop_four_bit_perturb_24_10_w7_h3`
-- `crop_four_bit_perturb_24_7_w5_h3`
-- `crop_four_bit_perturb_24_8`
-- `crop_four_bit_perturb_24_8_w5_h5`
-- `crop_four_bit_perturb_24_8_w5_h6`
-- `crop_four_bit_perturb_24_9_w5_h6`
-- `crop_four_bit_perturb_24_9_w7_h3`
-- `crop_four_bit_perturb_5_8`
-- `crop_four_bit_perturb_9_8`
-- `crop_four_bit_tall`
-- `crop_four_bit_tall_distinct_pattern`
-- `crop_four_bit_tall_other_origin`
-- `crop_four_bit_three_rows`
+reported `CoreGraphics/CGImage: public 358/365 PASS (7 FAIL)`. All ordinary crop probes pass.
+The following probes remain unedited.
 
 Non-finite crop input (allowed by the item goal).
 
 - `crop_nan`
 
 Mutable CFData requires preserving the bridged NSData reference. The current Data alias copies the value.
+A C reference declaration with an Objective-C bridge attribute still leaves `Data as CFData` and
+`NSMutableData as CFData` rejected by the target compiler. The bridge needs a reference representation
+shared with Foundation without breaking its Data value semantics.
 
 - `provider_mutable_false`
 - `provider_mutable_true`
