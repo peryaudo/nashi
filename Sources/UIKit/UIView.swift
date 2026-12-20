@@ -10,6 +10,11 @@ internal import NashiRuntime
 @MainActor
 @objc(UIResponder)
 open class UIResponder: NSObject {
+    // FirstAppInventory: inherited keyboard constants, pending their runtime area.
+    nonisolated public class var keyboardWillShowNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillShowNotification") }
+    nonisolated public class var keyboardWillHideNotification: NSNotification.Name { nashiUnimplemented("UIResponder.keyboardWillHideNotification") }
+    nonisolated public class var keyboardFrameEndUserInfoKey: String { nashiUnimplemented("UIResponder.keyboardFrameEndUserInfoKey") }
+
     open var next: UIResponder? { /* TouchEvents D24: a plain responder has no next responder. */ nil }
     open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesBegan(touches, with: event) } }
     open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { if !touches.isEmpty { next?.touchesMoved(touches, with: event) } }
@@ -707,6 +712,23 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 @MainActor
 @objc(UIWindow)
 open class UIWindow: UIView {
+    // FirstAppInventory: window levels are declaration-only until their area implements them.
+    @frozen public struct Level: RawRepresentable, Comparable, Hashable, Sendable, BitwiseCopyable {
+        private let storage: CGFloat
+        public init(rawValue: CGFloat) { nashiUnimplemented("UIWindow.Level.init(rawValue:)") }
+        public init(_ rawValue: CGFloat) { nashiUnimplemented("UIWindow.Level.init(_:)") }
+        public var rawValue: CGFloat { nashiUnimplemented("UIWindow.Level.rawValue") }
+        public static var normal: Level { nashiUnimplemented("UIWindow.Level.normal") }
+        public static var statusBar: Level { nashiUnimplemented("UIWindow.Level.statusBar") }
+        public static var alert: Level { nashiUnimplemented("UIWindow.Level.alert") }
+        public static func < (lhs: Level, rhs: Level) -> Bool { nashiUnimplemented("UIWindow.Level.<") }
+    }
+
+    open var windowLevel: Level {
+        get { nashiUnimplemented("UIWindow.windowLevel") }
+        set { nashiUnimplemented("UIWindow.windowLevel") }
+    }
+
     internal private(set) static weak var keyWindow: UIWindow?
     private var controller: UIViewController?
     private var presentedController: UIViewController?

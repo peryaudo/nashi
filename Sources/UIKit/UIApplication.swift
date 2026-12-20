@@ -53,6 +53,24 @@ open class UIApplication: UIResponder {
         public let rawValue: String
     }
 
+    // Declaration-only members from docs/spec/UIKit/FirstAppInventory.md.
+    public struct OpenExternalURLOptionsKey: RawRepresentable, Hashable, Sendable {
+        private let storage: String
+        public init(rawValue: String) { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.init(rawValue:)") }
+        public var rawValue: String { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.rawValue") }
+        public static var universalLinksOnly: Self { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.universalLinksOnly") }
+        public static var eventAttribution: Self { nashiUnimplemented("UIApplication.OpenExternalURLOptionsKey.eventAttribution") }
+    }
+
+    nonisolated public class var openSettingsURLString: String { nashiUnimplemented("UIApplication.openSettingsURLString") }
+    open var windows: [UIWindow] { nashiUnimplemented("UIApplication.windows") }
+    open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:], completionHandler completion: (@MainActor @Sendable (Bool) -> Void)? = nil) {
+        nashiUnimplemented("UIApplication.open(_:options:completionHandler:)")
+    }
+    open func open(_ url: URL, options: [OpenExternalURLOptionsKey: Any] = [:]) async -> Bool {
+        nashiUnimplemented("UIApplication.open(_:options:)")
+    }
+
     fileprivate static var instance = UIApplication()
     private var retainedDelegate: (any UIApplicationDelegate)?
     private var state: State = .inactive

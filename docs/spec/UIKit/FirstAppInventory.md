@@ -140,7 +140,10 @@ reference and records `compiles`.
   in an `async` closure annotated to return `Bool`.
 
 No closure is ever called, so that no probe opens a URL, writes to the photo album, or makes a generator or a
-scene object. The async form is tried only in an `async` context: whether a call there without `await` or with
+scene object. The constant witnesses for `OpenExternalURLOptionsKey`, `UIWindow.Level` and
+`UISceneSession.Role.windowApplication` evaluate those properties directly. Their goldens record only
+`compiles: true`, leaving the property values unobserved. A declaration-only target traps on these
+reads until the witness puts the typed read in an uncalled closure or the owning area implements the property. The async form is tried only in an `async` context: whether a call there without `await` or with
 a completion picks the other form is language overload resolution and is not asked.
 
 ## Oracle answers recorded before this item
@@ -163,8 +166,9 @@ They leave the isolation, the superclass, the settability and the default argume
 
 The regenerated first-app report resolves all 50 UIKit rows to inventory entries, including the
 initializer-shaped spelling of `UIImageWriteToSavedPhotosAlbum`, which resolves to the global function.
-The Linux host judge reports all 101 compile witnesses as FAIL because of missing modules, as recorded
-in [the known gaps](../../known-gaps/UIKit/FirstAppInventory.md).
+Before the declaration item, the Linux host judge reported all 101 compile witnesses as FAIL because
+of missing modules. The declaration item routes this area to the Nashi target in `TARGET_AREAS.txt`.
+The remaining witness results are recorded in [the known gaps](../../known-gaps/UIKit/FirstAppInventory.md).
 
 ## Not probed
 
