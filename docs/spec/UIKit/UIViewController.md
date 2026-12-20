@@ -97,7 +97,12 @@ the question stays there as the description of its probe. In a log, "A > B" mean
   `manual_forwarding_subtree` records layout pairs for B and C on A's initial appearance even with appearance forwarding disabled.
   When B manually begins appearance, B and C get `viewWillAppear`; end gives B's `viewIsAppearing`, `viewDidAppear`, then C's matching pair.
   Explicit layout gives B and C their layout pairs; manual disappearance forwards both disappearance phases and A lays out after removal.
-  The three new visible-container insertion and view-removal sequences below await oracle observation.
+  Inserting B's view into an already visible A with forwarding disabled sends no appearance callbacks. After insertion A and B
+  receive their layout pairs, while after removing the view only A lays out (`forwarding_disabled_visible_no_transition`).
+  If B completes a manual appearance after insertion, removing its view still sends no automatic disappearance; only A's layout
+  pair follows removal (`forwarding_disabled_visible_manual_appearance`). A manual disappearance after that removal sends B's
+  `viewWillDisappear` and `viewDidDisappear` once each in the begin and end calls, while detached. Neither callback has a moving
+  flag, and containment persists (`forwarding_disabled_visible_manual_disappearance`).
 - A11. Outside a window, begin(true) loads the view and sends `viewWillAppear`; end sends `viewIsAppearing` and `viewDidAppear`.
   begin(false) sends `viewWillDisappear`, end sends `viewDidDisappear` (`manual_transition`).
   `manual_transition_outer_disabled` confirms that the outer controller alone receives the appearance callbacks when forwarding is false.
@@ -539,6 +544,7 @@ The window has an explicit frame and is shown with the container as its root; th
   callbacks with moving flags and markers before and after each view operation and manual transition, plus attachment and
   parent membership at the boundaries. This distinguishes automatic insertion and removal with forwarding off from removal of
   a child whose appearance was completed manually, and whether explicit disappearance after removal still delivers callbacks.
+  Answered in A10 under "Recorded answers".
 - A11. `beginAppearanceTransition(true, animated: true)` on a controller in no window: which callbacks come in the call, which in
   `endAppearanceTransition()`; whether `viewIsAppearing(_:)` comes; whether the view is loaded. Then the same for `false`.
 - A12. `begin(true)` followed by `begin(false)` and one `end`, and `end` without `begin`: the log. Also `begin(true)` twice.
@@ -729,6 +735,9 @@ Answered, and kept as the description of the existing probes. Further questions 
   frames and the time do not exist on the target.
 - The root view of a window filling the pinned device's screen must have the insets recorded in I1. Windows smaller than the screen
   or extending beyond it are covered by the retained I2 probes and the gaps file.
+- A10: when a visible container disables automatic forwarding, the target schedules layout upon insertion or removal of its
+  child's view without changing the child's appearance state or supplying appearance callbacks. Explicit begin and end calls
+  remain responsible for appearance and disappearance, including removal through an ancestor view.
 - A18: a container still performing its initial appearance forwards the remaining phases to children attached from its callbacks,
   including the moving flags of the newly attached child. An attachment made during `viewDidAppear` completes its appearance before
   the next layout pass. A separately scheduled attachment to an already appeared container completes its own phases (A2), and the

@@ -624,11 +624,21 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         guard pendingDetachmentAppearance != nil else { return }
         forwardDidDisappear(false)
     }
+    private func scheduleContainerLayout(_ host: UIViewController) {
+        RunLoop.main.perform { [weak host] in
+            MainActor.assumeIsolated { host?.viewIfLoaded?.layoutIfNeeded() }
+        }
+    }
     internal func childViewWillAttach(to destination: UIView) {
-        guard !presenting, !appeared, !appearanceStarting,
-              let parent = parent ?? destination.enclosingController,
-              parent.appeared || parent.appearanceStarting, parent.shouldAutomaticallyForwardAppearanceMethods,
+        guard let parent = parent ?? destination.enclosingController,
+              parent.appeared || parent.appearanceStarting,
               let parentView = parent.viewIfLoaded, destination.isDescendant(of: parentView) else { return }
+        // A10: disabling automatic appearance forwarding leaves layout work intact.
+        guard parent.shouldAutomaticallyForwardAppearanceMethods else {
+            if parent.appeared { scheduleContainerLayout(parent) }
+            return
+        }
+        guard !presenting, !appeared, !appearanceStarting else { return }
         // A19: a new attachment supersedes the deferred disappearance of an
         // appearance that was interrupted before didAppear.
         let continuingMove = pendingDetachmentAppearance?.interrupted == true && pendingDetachmentAppearance?.movingIn == true
@@ -678,9 +688,11 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     internal func childViewWillDetach(throughAncestor: Bool = false) {
         guard let host = viewIfLoaded?.superview?.enclosingController else { return }
         if appearance?.appearing == false {
-            RunLoop.main.perform { [weak host] in
-                MainActor.assumeIsolated { host?.viewIfLoaded?.layoutIfNeeded() }
-            }
+            scheduleContainerLayout(host)
+            return
+        }
+        guard (parent ?? host).shouldAutomaticallyForwardAppearanceMethods else {
+            if host.appeared { scheduleContainerLayout(host) }
             return
         }
         guard !dismissing, appeared || appearanceStarting else { return }
