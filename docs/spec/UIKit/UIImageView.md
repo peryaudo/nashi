@@ -477,7 +477,9 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-98/135 PASS, with 21 FAIL and 16 TRAP, as detailed in the known-gaps memo.
+100/135 PASS, with 19 FAIL and 16 TRAP, as detailed in the known-gaps memo.
+Both dynamic range property compile probes pass with unimplemented accessors; neither
+records a runtime range value.
 
 Q11's scale observations use nonempty view bounds, reading the layer immediately, after layout
 and display, and after a run-loop turn for each scale and image assignment in both scale orders.

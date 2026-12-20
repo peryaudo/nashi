@@ -12,7 +12,9 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     // Type references from the UIImage inventory; their own member inventories remain open.
     open class Configuration: NSObject {}
     open class SymbolConfiguration: Configuration {}
-    public enum DynamicRange {}
+    public struct DynamicRange {
+        private init() { nashiUnimplemented("UIImage.DynamicRange.init()") }
+    }
 
     @frozen public struct Orientation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
         public let rawValue: Int

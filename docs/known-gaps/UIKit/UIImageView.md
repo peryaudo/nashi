@@ -9,7 +9,7 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 
 The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
 warnings. With the refreshed probes and goldens, `make conform FILTER=UIKit/UIImageView`
-exited 2 and reported `98/135 PASS (21 FAIL, 16 TRAP)`.
+exited 2 and reported `100/135 PASS (19 FAIL, 16 TRAP)`.
 The following nonpassing probes are grouped
 by the actual target result, with oracle answers cited from the area memo.
 
@@ -50,7 +50,7 @@ and contents identity before, during and after animation, and animated UIImage v
 ### Symbol and range declarations
 
 The following compile probes record successful compilation on the oracle; the target lacks
-Symbols, or in the dynamic range case lacks the view properties:
+Symbols:
 
 - `compile_UIImageView_addSymbolEffect_discrete`
 - `compile_UIImageView_addSymbolEffect_discrete_indefinite`
@@ -60,8 +60,13 @@ Symbols, or in the dynamic range case lacks the view properties:
 - `compile_UIImageView_removeSymbolEffect_discrete_indefinite`
 - `compile_UIImageView_removeSymbolEffect_indefinite`
 - `compile_UIImageView_setSymbolImage`
-- `compile_UIImageView_imageDynamicRange`
-- `compile_UIImageView_preferredImageDynamicRange`
+
+The dynamic range properties are declared with unimplemented accessors using the existing
+`UIImage.DynamicRange` type. The type is represented by a struct with no public initializer
+until its member inventory is available. An empty Swift enum makes the setter unreachable
+and fails the warning-free module build. Both `compile_UIImageView_imageDynamicRange` and
+`compile_UIImageView_preferredImageDynamicRange` now pass. Range values and runtime behavior
+remain deferred.
 
 `mode_sizes` records 32×16 for all modes and after symbol configuration (Q8). The target
 cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
@@ -141,3 +146,15 @@ types of the Symbols framework.
   `isAnimating` and, for identical frames, model layer contents. These observations leave
   on-screen playback undecided.
 - State restoration, accessibility traits and Interface Builder attributes, which the class page describes.
+
+## Open for UIKit/UIImageViewRemainder
+
+- Exact coefficient rounding and phase boundaries of the bitmap reduction filter beyond the
+  signed impulse and mixed scaling observations in Q13.
+- Interpolated reductions to less than two destination pixels, which the target rejects.
+- Zero-width cap centers at outer source edges, reduction of zero-center bands, fractional or
+  overlapping source caps, and oriented cap placement. The current implementation's supported
+  cap geometry and natural-scale roundoff handling are described in the target cap boundary
+  section of the spec memo.
+- The animation and tint layer recorders that import CoreFoundation can use the conditional
+  CGImage cast already used by the ordinary layer recorders when their coverage is revisited.

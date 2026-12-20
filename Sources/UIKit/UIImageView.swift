@@ -127,4 +127,11 @@ open class UIImageView: UIView {
         get { nashiUnimplemented("UIImageView.preferredSymbolConfiguration") }
         set { nashiUnimplemented("UIImageView.preferredSymbolConfiguration") }
     }
+    open var imageDynamicRange: UIImage.DynamicRange {
+        nashiUnimplemented("UIImageView.imageDynamicRange")
+    }
+    open var preferredImageDynamicRange: UIImage.DynamicRange {
+        get { nashiUnimplemented("UIImageView.preferredImageDynamicRange") }
+        set { nashiUnimplemented("UIImageView.preferredImageDynamicRange") }
+    }
 }
