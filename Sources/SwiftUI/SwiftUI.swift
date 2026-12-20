@@ -290,6 +290,10 @@ public struct EnvironmentValues: CustomStringConvertible {
     public init() {}
     public var accessibilityEnabled = false
     public var colorScheme: ColorScheme = .light
+    public var isEnabled: Bool {
+        get { nashiUnimplemented("EnvironmentValues.isEnabled") }
+        set { nashiUnimplemented("EnvironmentValues.isEnabled") }
+    }
     public var layoutDirection: LayoutDirection = .leftToRight
     public var locale: Locale = Locale(identifier: "")
     public var sizeCategory: ContentSizeCategory = .large
@@ -913,6 +917,7 @@ public extension View {
     nonisolated func navigationTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationTitle(_:)") }
     nonisolated func navigationTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationTitle(_:)") }
     nonisolated func navigationViewStyle<S>(_ style: S) -> some View where S : NavigationViewStyle { nashiUnimplemented("View.navigationViewStyle(_:)") }
+    nonisolated func offset(_ offset: CGSize) -> some View { nashiUnimplemented("View.offset(_:)") }
     nonisolated func offset(x: CGFloat = 0, y: CGFloat = 0) -> some View { nashiUnimplemented("View.offset(x:y:)") }
     nonisolated func onAppear(perform action: (() -> Void)? = nil) -> some View { AppearanceView(content: self, appear: action, disappear: nil) }
     nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping (V, V) -> Void) -> some View where V : Equatable { ChangeView(content: self, value: value, initial: initial, usesPreviousAction: false, action: action) }

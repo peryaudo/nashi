@@ -92,7 +92,7 @@ Its probes are: `compileProbe` always names a probe of `SwiftUI/FirstAppInventor
 | `SwiftUI/EnvironmentTypes` | `ColorScheme`, `LayoutDirection`, `ContentSizeCategory` |
 | `SwiftUI/Color` | `Color`, `ShapeStyle` |
 | `SwiftUI/Shapes` | `Shape`, `InsettableShape`, `RoundedRectangle`, `RoundedCornerStyle`, `Path`, `StrokeStyle`, `FillStyle`, `Animatable` |
-| `SwiftUI/Animation` | `Animation`, `withAnimation(_:_:)` |
+| `SwiftUI/Animation`, unlisted ([Appearance](Appearance.md), "Declarations") | `Animation`, `withAnimation(_:_:)`, `Transaction` |
 | `SwiftUI/SelectionControls` | `Picker` and its style, `Slider`, `Toggle` |
 | `SwiftUI/Previews` | `PreviewProvider`, the two `Preview` macros, `PreviewLayout`, `PreviewTrait`, `Preview.ViewTraits` |
 
