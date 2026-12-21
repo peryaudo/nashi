@@ -595,6 +595,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let controller = owningController.flatMap { $0.participatesInLayout ? $0 : nil }
             controller?.viewWillLayoutSubviews()
             layoutSubviews()
+            layoutBackingContents()
             controller?.viewDidLayoutSubviews()
         }
         for child in subviews { child.layoutIfNeeded() }
@@ -836,6 +837,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     // Default without constraints: https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()
     open func layoutSubviews() {}
+    internal func layoutBackingContents() {}
     // docs/spec/UIKit/UIView.md, default_layout_constants.
     open class var requiresConstraintBasedLayout: Bool { false }
     open var translatesAutoresizingMaskIntoConstraints: Bool {

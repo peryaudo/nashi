@@ -36,8 +36,7 @@ open class UILabel: UIView {
         }
     }
 
-    open override func layoutSubviews() {
-        super.layoutSubviews()
+    internal override func layoutBackingContents() {
         guard let drawingColor else { return }
         layer.contents = nil
         guard let text, !text.isEmpty, !bounds.isEmpty, font.pointSize.isFinite, font.pointSize > 0 else { return }
