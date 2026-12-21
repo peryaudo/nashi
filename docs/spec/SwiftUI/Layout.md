@@ -308,10 +308,20 @@ axis, and D21 describes an overlay whose base view determines its layout.
 Distribute frame and padding over Group members and keep the explicit axis of
 an HStack or VStack built in an overlay, following those documented rules.
 
-Awaiting oracle observation: `overlay_group_modifiers` records member, neighbor,
-stack and base frames and the gaps between the content frames on both stack axes,
-with and without a background on the Group after frame and padding. It also
-records the background frames, allowing one background to be distinguished from
-one per member. Unprobed are a Group with no members
-or one member under chained frame and padding modifiers, and deeply nested
-explicit stacks inside overlays with flexible children and noncenter alignment.
+`overlay_group_modifiers` answers the grouped frame, padding and background case.
+The 20-by-12 and 32-by-18 members each receive a 48-by-30 frame and five points
+of padding on each side, producing two 58-by-40 member boxes. Both stacks use
+seven points of explicit spacing between the members and the 14-by-10 neighbor.
+The horizontal stack measures 144 by 40 and has content gaps of 39 and 20 along
+its axis. The vertical stack measures 58 by 104 and has content gaps of 32 and
+18. The 220-by-180 base remains the same in all four cases. With a Group background,
+two 58-by-40 background frames coincide with the padded member boxes, and the
+stack, member and neighbor frames remain unchanged. Distribute the background
+on each member as well, preserving the enclosing stack's explicit spacing and
+axis. The target public judge records a setup compilation error for this probe
+because its builder overload of overlay is absent from the API inventory. The
+unit tests exercise the existing view-taking overload.
+
+Unprobed are a Group with no members or one member under chained frame and padding
+modifiers, and deeply nested explicit stacks inside overlays with flexible children
+and noncenter alignment.

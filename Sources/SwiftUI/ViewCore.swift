@@ -618,7 +618,9 @@ extension Environment: MountProperty {
     var preference: Any?
     fileprivate var childViews: [Child]?
     var geometry: CGRect?
-    fileprivate var switchHasBeenOn = false
+    fileprivate var hostedSwitch: UISwitch?
+    fileprivate var previousSwitchValue: Bool?
+    fileprivate var switchHasChanged = false
     fileprivate var searchSession: SearchSession?
     fileprivate var listScroll: ListScrollContainer?
     fileprivate var listMeasuredSize: CGSize?
@@ -1901,13 +1903,13 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
-        let layer = EvaluationContext.overlaysContent.withValue(true) {
-            stackAxis.$value.withValue(nil) {
-                engine.build(background, node: node.child(1), environment: environment, revision: revision)
+        func layered(_ base: ViewLayout, memberIndex: Int) -> ViewLayout {
+            let layer = EvaluationContext.overlaysContent.withValue(true) {
+                stackAxis.$value.withValue(nil) {
+                    engine.build(background, node: node.child(memberIndex + 1), environment: environment, revision: revision)
+                }
             }
-        }
-        func layered(_ base: ViewLayout) -> ViewLayout {
-            ViewLayout(count: base.count, options: base.options, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
+            return ViewLayout(count: base.count, options: base.options, isScrollingList: base.isScrollingList, sizing: base.size, spacer: base.spacer, zeroSpacingEdges: base.zeroSpacingEdges, textSpacing: base.textSpacing, draw: { rect in
                 let layerRect = placed(layer.size(rect.size), in: rect, alignment: alignment, environment: environment)
                 if inFront {
                     var preferences = base.render(in: rect)
@@ -1929,14 +1931,15 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                 return preferences
             })
         }
-        if inFront, let members = child.members {
-            let decorated = members.map(layered)
-            var result = stackLayout(decorated, axis: stackAxis.value, spacing: nil, alignment: .center, environment: environment)
+        if let members = child.members, inFront || members.count > 1 {
+            let decorated = members.enumerated().map { layered($0.element, memberIndex: $0.offset) }
+            let axis = inFront ? stackAxis.value : (EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false)
+            var result = stackLayout(decorated, axis: axis, spacing: nil, alignment: .center, environment: environment)
             result.members = decorated
             result.options = decorated.flatMap(\.options)
             return result
         }
-        return layered(child)
+        return layered(child, memberIndex: 0)
     }
 }
 
@@ -3109,17 +3112,20 @@ extension Toggle: LayoutView {
             guard !HiddenLayout.active else { return label.render(in: labelRect) }
             let slot = placed(CGSize(width: 61, height: 28), in: rect, alignment: .trailing, environment: environment)
             let controlRect = CGRect(origin: slot.origin, size: CGSize(width: 63, height: 28))
-            let control = UISwitch(frame: .zero)
+            let control = node.hostedSwitch ?? UISwitch(frame: .zero)
+            node.hostedSwitch = control
+            for subview in control.subviews { subview.removeFromSuperview() }
             control.isOn = value
             nashiConfigureHostedSwitch(control)
-            node.switchHasBeenOn = node.switchHasBeenOn || value
+            if let previous = node.previousSwitchValue, previous != value { node.switchHasChanged = true }
+            node.previousSwitchValue = value
             let bounds = CGRect(origin: .zero, size: controlRect.size)
             let gray = UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)
             let green = UIColor(red: 52.0 / 255, green: 199.0 / 255, blue: 89.0 / 255, alpha: 1)
             _ = formPart(in: control, frame: bounds, color: gray, radius: 14)
-            let overlay = formPart(in: control, frame: bounds, radius: 14)
+            let overlay = formPart(in: control, frame: bounds, color: value && !node.switchHasChanged ? green : nil, radius: 14)
             let fill = UIImageView(frame: CGRect(x: value ? 0 : -9 * bounds.width, y: 0, width: 10 * bounds.width, height: 31))
-            fill.isHidden = !node.switchHasBeenOn
+            fill.isHidden = !node.switchHasChanged
             overlay.addSubview(fill)
             let symbols = formPart(in: overlay, frame: bounds)
             let off = UIImageView(frame: CGRect(x: 48, y: 14, width: 0, height: 0))

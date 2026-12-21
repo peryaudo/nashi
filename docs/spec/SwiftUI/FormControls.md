@@ -173,8 +173,8 @@ shown with alpha 1, not hidden, opacity equal to alpha, bounds at the origin, no
 | Below the switch | Frame | Other |
 |---|---|---|
 | `UIView` | 0, 0, 63, 28 | background (0.235294, 0.235294, 0.262745, 0.298039) in both states; radius 14; Tint |
-| `UIView` | 0, 0, 63, 28 | radius 14; Tint; holds the next two |
-| - `UIImageView` | off: -567, 0, 630, 31; on: 0, 0, 630, 31 | hidden at mounting while off; visible after a change to on, and still visible after a return to off; Tint |
+| `UIView` | 0, 0, 63, 28 | radius 14; Tint; green background (0.203922, 0.780392, 0.34902, 1) when mounted on before any state change; holds the next two |
+| - `UIImageView` | off: -567, 0, 630, 31; on: 0, 0, 630, 31 | hidden at mounting in either state; visible after the first state change in either direction and subsequent changes; Tint |
 | - `UIView` | 0, 0, 63, 28 | Tint; holds two empty `UIImageView` of size 0 at (48, 14), alpha 1 off and 0 on, tint near 0.7 gray, and at (15, 14), alpha 0 off and 1 on, tint white |
 | `UIView` | off: 2, 2, 37, 24; on: 24, 2, 37, 24 | tint of the track's gray when off, green when on; holds a white `UIView` of the same size with radius NaN |
 
@@ -214,9 +214,17 @@ A tree on the target is built by rules from the state, the sizes and the options
 are recorded. No page gives a meaning to a corner radius that is not a number; that a system view with capsule ends reports it is a reading of these two goldens. If the target cannot
 give one of these values by such a rule, the probe stays failing and the gaps file says which value is missing. It is never set for a probe.
 
-Unspecified, awaiting oracle observation: `toggle_initially_on_cycle` records the switch
-that is on at mounting (its image frames, visibility, alpha and enclosing view backgrounds
-at mounting and after changes to off and back to on without remounting).
+`toggle_initially_on_cycle` records the same UISwitch instance throughout the
+initial on, changed off and changed on phases, with no binding writes from mounting
+or programmatic changes. Initially the fill image is hidden at (0, 0, 630, 31),
+with alpha 1 and an enclosing green background (0.203922, 0.780392, 0.34902, 1).
+After changing to off the image is visible at (-567, 0, 630, 31), with no parent
+background. Returning to on moves the image to (0, 0, 630, 31), and it remains
+visible with no parent background. Alpha is 1 throughout. Together with
+`composition_live_tree`, this establishes the resting presentation until the first
+settled change in either direction. Retain the hosted switch with its mounted view
+identity and remember whether its value has changed.
+
 Other unspecified cases are the mark of a picker without a
 selection (no view, a hidden one, or alpha 0); the segment edges for widths that tell rounding down from other rules, such as W = 235 with three options (78 and 156, or 157).
 
