@@ -79,14 +79,21 @@ geometry. The app's recorded scenario trees also observe public switches
 with null labels, their control frame, raw traits 9007199254740993, and
 values `"0"` and `"1"` in different states.
 
-The type-based accessibility serialization has been removed. The current
-target does not declare `UIAccessibilityTraits` or the public accessibility
-properties on UIView. Tree responses omit the accessibility field until the
-actual accessible element state can be read from the view. The oracle's
-app recording remains unchanged and still requires that field.
+The type-based accessibility serialization has been removed. At that stage
+the target lacked `UIAccessibilityTraits` and the public accessibility
+properties on UIView. After rebasing, the session response reads the actual
+public element properties for views whose `isAccessibilityElement` is true.
+The oracle's app recording still requires those fields for the title and
+switch elements.
 After removing the synthesized fields, `make build` again exited 0 with zero
 errors and warnings. The requested clone-and-replay command exited 1 at
 `tree[0].children[2]`, reporting `key "accessibility" is missing`.
+The same clone-and-replay command after rebasing also exited 1 with
+`launch: FAIL: tree[0].children[2] UILabel: key "accessibility" is missing`.
+The unresolved standalone activation, title metrics and control geometry are
+tracked in [AccessibilityBasics](../../known-gaps/UIKit/AccessibilityBasics.md#open),
+[SystemFont](../../known-gaps/SwiftUI/SystemFont.md#open-first-screen-title-metrics)
+and [FormControls](../../known-gaps/SwiftUI/FormControls.md#open-first-screen-overlay-geometry).
 The public `SwiftUI/SystemFont/navigation_title_accessibility_*` probes mount
 an expanded title in a list and an inline title pushed from an untitled stack.
 Both cases also use a window with a nonzero origin. For every public label
@@ -120,6 +127,12 @@ public accessibility properties, `UIAccessibilityTraits`, and `isEnabled`.
 SystemFont reports 18/94 passing. All four new title probes fail to compile
 on the missing accessibility properties and `UIAccessibilityTraits`. The
 existing public entries in the passing list for both areas still pass.
+After rebasing onto the UIKit declarations and fixing the hosted switch's
+inherited enabled state, FormControls reports 66/72 passing, including all
+six accessibility probes. SystemFont reports 34/128 passing, 93 failures
+and one quarantined. The four title accessibility probes compile and report
+title geometry or back-indicator structure differences. The standalone
+activation observations are still needed.
 
 Oracle record `001797679586372-f1a257b6` in
 `Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key

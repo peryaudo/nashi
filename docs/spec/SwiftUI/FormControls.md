@@ -437,5 +437,10 @@ text label in the test font, or have an explicit custom accessibility label
 assigned to the public UISwitch. They read the accessibility-element flag,
 label, value, raw traits and accessibility frame directly and retain the
 switch's root frame, value, enabled state and structural snapshot. The
-answers are pending new oracle recordings (see
-[SessionRequests](../NashiHost/SessionRequests.md)).
+oracle recordings report inactive elements with zero traits and frames, nil
+labels and values except the explicitly assigned custom label, and false
+`isEnabled` in both disabled cases. The hosted switch follows the inherited
+SwiftUI `isEnabled` environment value. Its disabled tap behavior is exercised
+by the target-only `testHostedFormControlBindingsByTouch` test (see
+[SessionRequests](../NashiHost/SessionRequests.md)). Standalone element
+activation remains open in [AccessibilityBasics](../../known-gaps/UIKit/AccessibilityBasics.md).

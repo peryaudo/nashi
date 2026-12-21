@@ -31,6 +31,16 @@ transition using different content, and checks the title and material frames.
   and the appearance of the material during scrolling. Material rendering and
   exact system-font widths remain open.
 
+The ten `SwiftUI/SystemFont/list_upper_material_*` recordings use ForEach
+rows of varying heights and counts, with and without links. All record the
+upper image hidden, while the explicit-row full-chain recording and loaded
+app list show it. The independent comparison still needs explicit and
+ForEach row construction with the same content and dimensions, both initially
+mounted and installed after an existing titled non-scrolling view. Record
+scroll geometry and both material groups' frames, visibility and alpha at
+each settled stage. The existing observations do not establish the material
+visibility rule across those construction and update histories.
+
 ## Target verification
 
 `make build` succeeded. The independent first-screen layout unit test failed

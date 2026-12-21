@@ -180,3 +180,44 @@ failing at compilation and the earlier 72 failures retained.
   flag, label, value, traits and frame properties. The local judge of the
   inline case printed `build_error` for the absent members. The public
   probes are retained for oracle recordings and target implementation.
+
+After rebasing, the area judge reports 34/128 PASS, 93 FAIL and one
+quarantined. The four title accessibility probes now compile. The expanded
+cases report the existing title width and origin differences, and both
+inline cases report the missing back-indicator descendants described in
+[NavigationStack](NavigationStack.md#pushed-screen-structure-and-retained-bar-labels).
+The linked-list probes now compile too. The seven failing ids are
+`first_screen_links_empty_toolbar`, `first_screen_links_full_chain`,
+`first_screen_links_refresh_first`, `first_screen_links_toolbar_before_refresh`,
+`first_screen_links_without_refresh`, `first_screen_links_without_search`,
+and `first_screen_links_without_toolbar`. They report title geometry and,
+for the full chain, refresh first, toolbar before refresh, without refresh
+and without search, upper material image differences (alpha 0 instead of
+0.01 and width 0 instead of 642). The remaining named title-width, conditional
+safe-area, overlay, material, navigation-view and resting snapshots above
+still fail. The search-transition failures are
+`search_transition_batched_binding`, `search_transition_binding_update`,
+`search_transition_clear_binding_structure`, `search_transition_dismiss_empty`,
+`search_transition_dismiss_inactive_structure`, `search_transition_dismiss_search_only`,
+`search_transition_equal_binding`, `search_transition_initial_binding`,
+`search_transition_is_searching_only`, `search_transition_key_clear_prompt`,
+`search_transition_key_empty_prompt`, `search_transition_key_prompt`,
+`search_transition_search_environment`, `search_transition_state_on_appear`,
+`search_transition_string_clear_prompt`, `search_transition_string_empty_prompt`,
+and `search_transition_string_prompt`, with the font and preference-delivery
+differences described in [Searchable](Searchable.md#public-probe-differences).
+`bold_styles`, `list_section_titles` and `unknown_face_comparison` also
+retain their recorded differences.
+
+## Open first-screen title metrics
+
+The recorded expanded title is 155.333333 points wide and the target measures
+159 points. The `navigation_title_width_*` goldens establish the single
+advances of all 95 printable ASCII characters and 676 of their 9,025 ordered
+pairs in both actual title fonts. A general pair-width model still requires
+the remaining ordered pairs, and independent longer strings to distinguish
+pair adjustment from context-dependent shaping. Measure unrounded advances
+through `NSString.size(withAttributes:)` using the actual mounted inline and
+expanded title label fonts, as well as screen-rounded frames and point sizes.
+The existing long-string and pair observations do not establish that title
+width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationStack.md).

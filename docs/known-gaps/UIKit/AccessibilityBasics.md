@@ -18,6 +18,14 @@ preserves explicit writes.
   screen frames remains open. The host-window probes record nil strings, zero traits and zero frames, even after
   layout. Explicit element activation without other writes and activation of an accessibility service are untested.
 
+- The first-screen replay after rebasing exits 1 at `tree[0].children[2] UILabel: key "accessibility" is missing`.
+  The session serializer reads actual element properties, and the public host-window goldens do not establish
+  when those properties become active in a standalone app. The four standalone fixture variants in
+  [SessionRequests](../../spec/NashiHost/SessionRequests.md#standalone-accessibility-fixture-for-the-first-screen-finding)
+  require app-scenario oracle requests. Record both the direct public element flag, label, value, traits and
+  accessibility frame and the snapshot for expanded/inline titles and enabled/disabled, off/on and custom-label
+  switches at zero and nonzero window origins. The area-probe flow cannot supply these standalone recordings.
+
 - `UISearchBar.text` reads remain unimplemented. Observe the initial bar and `searchTextField.text` values,
   write text and nil through each in turn, and record both reads after each write. The accessibility probe
   observes only the accessibility properties after a bar text write.

@@ -3158,6 +3158,7 @@ extension Toggle: LayoutView {
             node.hostedSwitch = control
             for subview in control.subviews { subview.removeFromSuperview() }
             control.isOn = value
+            control.isEnabled = environment.isEnabled
             nashiConfigureHostedSwitch(control)
             if let previous = node.previousSwitchValue, previous != value { node.switchHasChanged = true }
             node.previousSwitchValue = value
@@ -3180,10 +3181,12 @@ extension Toggle: LayoutView {
             symbols.addSubview(on)
             formThumb(in: control, frame: CGRect(x: value ? 24 : 2, y: 2, width: 37, height: 24), tint: value ? green : gray)
             engine.drawControl(control, in: controlRect)
-            engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: controlRect, count: 1, action: .button {
-                isOn.wrappedValue.toggle()
-                engine.invalidate()
-            }))
+            if control.isEnabled {
+                engine.tapRegions.append(.init(node: ObjectIdentifier(node), rect: controlRect, count: 1, action: .button {
+                    isOn.wrappedValue.toggle()
+                    engine.invalidate()
+                }))
+            }
             return label.render(in: labelRect)
         })
     }

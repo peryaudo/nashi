@@ -78,3 +78,37 @@ frame properties of UISwitch. They also read the public `UIControl.isEnabled`
 property. The local judge of `toggle_accessibility_custom_label` printed
 `build_error` for the absent members. These public probes are retained for
 oracle recordings and target implementation.
+
+After rebasing onto UIKit's accessibility properties and `isEnabled`,
+the area judge reported 64/72 PASS. The disabled cases compiled but read
+true instead of false for `isEnabled`. With the hosted switch's enabled
+state following the inherited environment, the next judge reported
+66/72 PASS. All six accessibility probes now pass. The six remaining
+failures are `composition_tree`, `picker_ideal_size`, `picker_ideal_two_long`,
+`picker_ideal_two_mixed`, `picker_ideal_five_long` and `picker_ideal_five_mixed`,
+with the same measurements listed above.
+The filtered `testHostedFormControlBindingsByTouch` unit test passed,
+including the disabled switch's public state and absence of a binding write
+on a target-side tap.
+
+## Open first-screen overlay geometry
+
+The launch comparison's diagnostic tree has control y origins 724, 760, 799,
+838 and 874, compared with the app recording's 727.666667, 760.333333,
+798.666667, 837.333333 and 873.333333. The segmented control and slider
+measure 30.333333 points wide on the target and 10 points on the oracle.
+The four `SwiftUI/SystemFont/control_overlay_*` probes establish per-member
+Group padding and compare opacity and preference-constrained layouts, but
+use a 320-by-520 base and a maximum of label widths. They leave the collapsed
+44-by-44 base and minimum reduction of control widths unresolved.
+
+An independent oracle observation needs a bottom-trailing overlay of a
+44-by-44 base with a padded Group in a VStack, toggles and HStacks containing
+a segmented picker or slider and a Spacer. Use background GeometryReaders
+on the controls and a minimum reducer disregarding widths at most 40.
+Compare natural and preference-driven frames and opacity zero and one.
+Record the base, stack, labels, controls and Spacer frames, successive
+preference inputs and reduced values, and the applied frame constraints
+until settled. These observations are needed to establish the general width
+and placement rules before changing Sources. See the overlay observations
+in [FormControls](../../spec/SwiftUI/FormControls.md).

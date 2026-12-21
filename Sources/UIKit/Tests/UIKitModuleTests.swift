@@ -1823,6 +1823,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
             @MainActor func verify() {
                 final class Model: @unchecked Sendable {
                     var toggle = false
+                    var disabledToggle = false
                     var slider = 0.0
                     var selection = 1
                     var editing: [Bool] = []
@@ -1830,6 +1831,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 let model = Model()
                 let host = UIHostingController(rootView: VStack {
                     Toggle(isOn: Binding(get: { model.toggle }, set: { model.toggle = $0 })) { Text("Toggle") }
+                    Toggle(isOn: Binding(get: { model.disabledToggle }, set: { model.disabledToggle = $0 })) { Text("Disabled") }.disabled(true)
                     Slider(value: Binding(get: { model.slider }, set: { model.slider = $0 }), in: 0...1, onEditingChanged: { model.editing.append($0) })
                     Picker("Choice", selection: Binding(get: { model.selection }, set: { model.selection = $0 })) {
                         Text("One").tag(1)
@@ -1840,7 +1842,13 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 window.rootViewController = host
                 window.makeKeyAndVisible()
                 window.layoutIfNeeded()
-                let control = host.view.subviews.compactMap { $0 as? UISwitch }.first!
+                let switches = host.view.subviews.compactMap { $0 as? UISwitch }
+                precondition(switches.count == 2)
+                let control = switches[0]
+                let disabled = switches[1]
+                precondition(control.isEnabled && !disabled.isEnabled)
+                UIApplication.shared.injectTap(at: disabled.convert(CGPoint(x: disabled.bounds.midX, y: disabled.bounds.midY), to: window), in: window)
+                precondition(!model.disabledToggle)
                 UIApplication.shared.injectTap(at: control.convert(CGPoint(x: control.bounds.midX, y: control.bounds.midY), to: window), in: window)
                 precondition(model.toggle)
                 window.layoutIfNeeded()
