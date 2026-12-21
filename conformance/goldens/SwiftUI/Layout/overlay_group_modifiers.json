@@ -1,0 +1,120 @@
+{
+  "probe": "SwiftUI/Layout/overlay_group_modifiers",
+  "records": [
+    {
+      "key": "horizontal.plain.frames",
+      "kind": "geometry",
+      "value": {
+        "base": [
+          [91.0, 361.0, 220.0, 180.0]
+        ],
+        "first": [
+          [186.0, 515.0, 20.0, 12.0]
+        ],
+        "neighbor": [
+          [297.0, 516.0, 14.0, 10.0]
+        ],
+        "second": [
+          [245.0, 512.0, 32.0, 18.0]
+        ],
+        "stack": [
+          [167.0, 501.0, 144.0, 40.0]
+        ]
+      }
+    },
+    {
+      "key": "horizontal.plain.contentGaps",
+      "kind": "geometry",
+      "value": [39.0, 20.0]
+    },
+    {
+      "key": "horizontal.wrapped.frames",
+      "kind": "geometry",
+      "value": {
+        "base": [
+          [91.0, 361.0, 220.0, 180.0]
+        ],
+        "first": [
+          [186.0, 515.0, 20.0, 12.0]
+        ],
+        "groupBackground": [
+          [167.0, 501.0, 58.0, 40.0],
+          [232.0, 501.0, 58.0, 40.0]
+        ],
+        "neighbor": [
+          [297.0, 516.0, 14.0, 10.0]
+        ],
+        "second": [
+          [245.0, 512.0, 32.0, 18.0]
+        ],
+        "stack": [
+          [167.0, 501.0, 144.0, 40.0]
+        ]
+      }
+    },
+    {
+      "key": "horizontal.wrapped.contentGaps",
+      "kind": "geometry",
+      "value": [39.0, 20.0]
+    },
+    {
+      "key": "vertical.plain.frames",
+      "kind": "geometry",
+      "value": {
+        "base": [
+          [91.0, 361.0, 220.0, 180.0]
+        ],
+        "first": [
+          [272.0, 451.0, 20.0, 12.0]
+        ],
+        "neighbor": [
+          [275.0, 531.0, 14.0, 10.0]
+        ],
+        "second": [
+          [266.0, 495.0, 32.0, 18.0]
+        ],
+        "stack": [
+          [253.0, 437.0, 58.0, 104.0]
+        ]
+      }
+    },
+    {
+      "key": "vertical.plain.contentGaps",
+      "kind": "geometry",
+      "value": [32.0, 18.0]
+    },
+    {
+      "key": "vertical.wrapped.frames",
+      "kind": "geometry",
+      "value": {
+        "base": [
+          [91.0, 361.0, 220.0, 180.0]
+        ],
+        "first": [
+          [272.0, 451.0, 20.0, 12.0]
+        ],
+        "groupBackground": [
+          [253.0, 437.0, 58.0, 40.0],
+          [253.0, 484.0, 58.0, 40.0]
+        ],
+        "neighbor": [
+          [275.0, 531.0, 14.0, 10.0]
+        ],
+        "second": [
+          [266.0, 495.0, 32.0, 18.0]
+        ],
+        "stack": [
+          [253.0, 437.0, 58.0, 104.0]
+        ]
+      }
+    },
+    {
+      "key": "vertical.wrapped.contentGaps",
+      "kind": "geometry",
+      "value": [32.0, 18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "050d2f5373a63a2461bac0da91fc1830be81ea75ad33932a15b3100a9a1dbfa1"
+}
