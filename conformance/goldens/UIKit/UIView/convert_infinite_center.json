@@ -1,0 +1,168 @@
+{
+  "probe": "UIKit/UIView/convert_infinite_center",
+  "records": [
+    {
+      "key": "pointIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointIntoToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "pointIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointIntoFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "pointOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointOutToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "pointOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointOutFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "rectIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectIntoToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "rectIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectIntoFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "rectOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectOutToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "rectOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectOutFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "layerPointIntoToClasses",
+      "kind": "value",
+      "value": ["negativeInfinity", "nan"]
+    },
+    {
+      "key": "layerPointIntoToFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layerPointIntoFromClasses",
+      "kind": "value",
+      "value": ["negativeInfinity", "nan"]
+    },
+    {
+      "key": "layerPointIntoFromFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layerPointOutToClasses",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "layerPointOutToFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layerPointOutFromClasses",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "layerPointOutFromFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "layerRectIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectIntoToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "layerRectIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectIntoFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "layerRectOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectOutToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "layerRectOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectOutFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5034aafd418461e529e04274caaa201560016a35d65ddb914e6064a08846277"
+}

@@ -1,0 +1,93 @@
+{
+  "probe": "UIKit/UIView/callbacks_parent_release_will_remove_sibling",
+  "records": [
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["parent", "willRemove", "A", "nil", "nil"],
+        ["A", "willSuper", "nil", "parent", "nil"],
+        ["parent", "willRemove", "B", "nil", "nil"],
+        ["B", "willSuper", "nil", "parent", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"],
+        ["A", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "bEvents",
+      "kind": "value",
+      "value": [
+        ["B", "willSuper", "nil", "parent", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "aSuperview",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "bSuperview",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "layerParentsBefore",
+      "kind": "value",
+      "value": ["parent", "parent"]
+    },
+    {
+      "key": "layerParentsAtMove",
+      "kind": "value",
+      "value": ["parent", "nil"]
+    },
+    {
+      "key": "parentsBefore",
+      "kind": "value",
+      "value": ["parent", "parent"]
+    },
+    {
+      "key": "parentsAtMove",
+      "kind": "value",
+      "value": ["parent", "nil"]
+    },
+    {
+      "key": "siblingsBefore",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "siblingsAfter",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "layersBefore",
+      "kind": "value",
+      "value": ["A", "B"]
+    },
+    {
+      "key": "layersAfter",
+      "kind": "value",
+      "value": ["A"]
+    },
+    {
+      "key": "layerParentsAfterNil",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98c238551d87d42f1957fa27062d07c5b364fcbfb12e9557e14ad14f9eaf90d7"
+}
