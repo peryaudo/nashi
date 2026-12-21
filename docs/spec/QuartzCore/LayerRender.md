@@ -86,3 +86,22 @@ The following observations come from the public LayerRender goldens.
 
 Holdout coverage repeats receiver coordinate placement and context global
 alpha interaction using other geometry and colors.
+
+## Not probed
+
+- The finite positive radius transition in SolidColorViews U24 needs the
+  refinement and geometry variations listed in that memo. A finite Float
+  conversion alone does not explain the sampled omission of backgrounds.
+- Rendering with nonfinite or very large geometry is separate from storing
+  it (CALayer U47 and `bounds_size_*_infinity`). Use a fixed small bitmap,
+  contrasting background and overflowing child, with and without
+  `masksToBounds`, and radius zero and an ordinary positive radius. Vary one
+  component at a time: bounds origin, bounds size, position, anchorPoint,
+  affine translation and scale. Use positive and negative infinity where
+  the setter accepts them, NaN for anchorPoint and affine transform, and
+  large finite values of both signs (for example 2^24, 2^31, 2^40 and
+  `CGFloat.greatestFiniteMagnitude`). Record the stored geometry, finite
+  bitmap samples inside and outside the ordinary child, and whether rendering
+  returns. Separate receiver geometry from descendant geometry because U1
+  observes that the receiver's position, anchor and transform do not affect
+  ordinary rendering. Keep bitmap dimensions independent of layer dimensions.

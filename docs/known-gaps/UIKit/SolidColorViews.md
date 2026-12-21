@@ -39,5 +39,7 @@ The target judge reports agreement with their respective oracle goldens.
 | `radius_range_negative_million`, `radius_range_negative_1e18`, `radius_range_negative_float_max`, `radius_range_negative_float_midpoint_below`, `radius_range_negative_float_midpoint`, `radius_range_negative_float_midpoint_above`, `radius_range_negative_greatest_finite` | Background three red then five white, clip three blue then five white |
 
 See U21–U24 in the [spec memo](../../spec/UIKit/SolidColorViews.md) for the
-observations. No further extreme or nonfinite-radius probes are needed for
-this item.
+observations. The earlier ordinary-radius item did not require further
+extreme or nonfinite-radius probes. QuartzCore/CornerRadiusExtremes needs
+additional probes to determine the transition and its dependence on geometry
+(see the spec memo’s Not probed section).

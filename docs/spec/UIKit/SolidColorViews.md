@@ -549,8 +549,17 @@ all-around clip, set clipping before adding the child and compare with the later
 
 - The exact transition between the finite contour and omitted background for enormous radii.
   U24 brackets it between 1e8 and 1e12 for the sampled geometry. This is outside
-  the required radius range of this item, which calls for no further probes of
-  extreme or nonfinite radii or geometry.
+  the required radius range of the earlier ordinary-radius item. For
+  QuartzCore/CornerRadiusExtremes, paired background and overflowing-child
+  probes at powers of two between 2^27 and 2^40 would narrow the transition.
+  Once adjacent powers differ, sample around the boundary, including adjacent
+  Float values and their CGFloat midpoints. Repeat with different bounds sizes,
+  bounds origins and context scales to distinguish a radius limit from a
+  contour-coordinate or device-space limit. For the clipping-only case, omit
+  the parent background and use a child covering the entire bitmap. Include
+  a context scaled down by the reciprocal radius, with the child sized to
+  cover the fixed bitmap, so a retained enormous contour can be distinguished
+  from an omitted clip even when the unscaled contour covers every sample.
 - A transform with NaN or infinity. A probe assigning each to a child of an opaque
   root would settle it; the calls may end the process.
 - Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3. UIView alpha
