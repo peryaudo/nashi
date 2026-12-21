@@ -1,0 +1,134 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/Sheet
+
+Spec memo for `sheet(isPresented:onDismiss:content:)` on iPhone: a view whose content shows over the screen while a Boolean binding is true, and goes away when the binding turns false.
+The memo covers the frames of the presented content, the structural snapshot, the `body` counts after each step, and when `onDismiss` runs. Evaluation and identity are in [ViewCore](ViewCore.md) and
+[Updates](Updates.md). Size and place are in [Layout](Layout.md), and a navigation bar inside the content is in [NavigationStack](NavigationStack.md). The parts left out are in
+[the gaps file](../../known-gaps/SwiftUI/Sheet.md).
+
+## Scope
+
+What must match: the structural snapshot, the global frames of the presenter and of the sheet's content, the `body` counts, and the calls of `onDismiss` after each step. This holds for views whose
+updates come to rest and for ordinary sizes. Feedback that does not come to rest, and non-finite or degenerate input, are outside these limits. At most the probes of the first review round cover them, and the gaps file
+names them. The set of probes closes after the second review round. A finding that would need a further probe goes into the gaps file as open.
+
+The binding is the only trigger in scope. Changing it from code needs no touch, so the oracle can record every step. A tap on a button in the sheet is a step of the first app only (see "Recorded by
+earlier items").
+
+## Sources
+
+Fetched 2026-12-20, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [sheet] | S/view/sheet(ispresented:ondismiss:content:) |
+| [modal] | S/modal-presentations |
+| [detents] | S/view/presentationdetents(_:) |
+| [trees] | [docs/first-app-trees.md](../../first-app-trees.md), the oracle's recording of the first app, steps `country`, `flag` and `close` |
+
+The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2): they write `ContentBuilder` where the oracle's SDK has `ViewBuilder`. The declaration on the target keeps `@ViewBuilder`.
+
+## Documented behavior
+
+- D1. The modifier shows a modal view built by the `content` closure while the bound value is `true` [sheet]. SwiftUI watches the condition and presents when it changes. The app does not present
+  anything itself [modal].
+- D2. `onDismiss` is optional, with `nil` as the default. It runs when the sheet is dismissed [sheet]. The page does not say when it runs relative to the removal of the content, or to the write that caused it.
+- D3. The page's example dismisses by setting the bound value back to `false` from a button inside the content [sheet]. So turning the binding false from the app is a dismissal.
+- D4. When the user dismisses a presentation, SwiftUI can reset the bound value, because it holds a binding [modal]. Here this applies to interactive dismissal, which is left out (gaps file).
+- D5. In a vertically compact environment, such as an iPhone in landscape, a sheet becomes a full-screen cover unless `presentationCompactAdaptation` says otherwise [sheet]. The oracle's portrait
+  screen is not vertically compact, so this is out of scope.
+- D6. A sheet supports the `large` detent by default [detents]. Other detents are left out.
+- D7. No page gives the sheet's frame, its insets, the dimming behind it, or what happens to the presenter's layout while it is shown.
+
+## Recorded by earlier items
+
+[trees] holds the first app on a screen of 402 by 874 points. In step `flag` a tap opened a sheet whose content is a navigation view with a title and a trailing "Close" item. In step `close` a tap on that item closed it.
+The recording gives frames and public class names only. Which node is which is inferred from the frames.
+
+| Node in `flag` | Frame |
+|---|---|
+| a second subtree directly under the window, beside the presenter's | 0, 0, 402, 874 |
+| in it, a node larger than the screen (likely the dimming layer) | -402, -874, 1206, 2622 |
+| the sheet's container, then two `UIView` and the content, all with the same frame | 0, 62, 402, 812 |
+| a node around the container (likely its shadow) | -150, -88, 702, 1112 |
+| the bar's background inside the sheet | 0, 62, 402, 122 |
+| the bar's upper part, with the inline title and the "Close" capsule | 0, 78, 402, 54 |
+| the bar's lower part, with the large title | 0, 132, 402, 52 |
+| the capsule of the trailing item | 311, 78, 75, 44 |
+
+Read from this:
+
+- R1. The sheet starts at 62, the top of the safe area of the screen, and reaches the bottom of the screen: 812 high, full width. This is the large detent of D6 on this screen.
+- R2. Inside the sheet the bar starts 16 points below the sheet's top (78). Its background reaches up to the sheet's top. So the content sees a top safe area that ends at 78, not at 62. Whether
+  a content without a bar has the same inset is G2.
+- R3. While the sheet is shown, the presenter's subtree keeps every frame it had in `country`. Only a scroll indicator differs, and the subtree gains one more node of -402, -874, 1206, 2622 as its last child. The frames
+  do not show whether the presenter is scaled or dimmed, because a transform is not part of a recorded frame.
+- R4. After `close` the tree is the one of `country` again (111 private nodes, the same frames but the scroll indicator): the second subtree under the window is gone.
+
+## Declarations
+
+- `View.sheet(isPresented:onDismiss:content:)` was declared before, with the body `nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)")`. Its entry is in `api-docs/SwiftUI.json` with
+  the documented declaration, the availability iOS 13.0 and the page's URL. The item adds no declaration.
+- The entry stays under the area `SwiftUI/View`. The item does not transcribe the members of `View` whole, so `tools/api-docs-check --check` needs no change. Its compile probe is
+  `SwiftUI/FirstAppInventory/compile_ownership_member_sheet`.
+- The type of the modifier's result is opaque, so no page fixes it. A probe that prints the type of a view with a sheet records it, as [WitnessInventory](WitnessInventory.md) does for other views.
+
+## How to observe
+
+- Mount the presenter in a hosting controller that is the root view controller of a visible window of the screen's size, as the probes of NavigationStack do. A presentation needs a controller in a window. If
+  none is shown, that is an answer to record, not a reason to skip.
+- Turn the binding with no touch: keep the Boolean in an object that the probe holds, and pass `Binding(get:set:)` over it, so that every write by SwiftUI is recorded with its value and order. Count the writes as well as
+  the value. Writes that SwiftUI makes on its own are D4 and must show as recorded writes.
+- After each change, wait with `ProbeRunLoop` until nothing changes for a while, then record. Presentation and dismissal animate. Record no value from the time in between.
+- Steps of every scenario: mount with `false`; set `true`; set `false`. Record after each step and after the mount.
+- Frames: in the presenter's content, and in the sheet's content, put a `GeometryReader` in the background and collect global frames by a `PreferenceKey` keyed by name. Keep the last reading inside
+  each view, in the probe's object, as well as what arrives at a reader on the presenter's root. Whether the sheet's preferences reach the presenter is G4.
+- Content: a flexible `Color`, which fills the region the sheet offers, and a color in a fixed frame (for example 100 by 60). Use no text, so that no system font enters the frames.
+  Text that a probe places takes a test font named explicitly. Anything that must stay in the system font is probed under `SwiftUI/SystemFont`.
+- Counts: the `body` of the presenter, of the presenter's content, of a view inside the sheet's content, the calls of the `content` closure, and the calls of `onDismiss`. Also record in one shared list the order of
+  `onAppear` and `onDisappear` of the sheet's content, the calls of `onDismiss`, and the binding writes.
+- UIKit by public API only: `presentedViewController` of the hosting controller (present or not, and the frame of its `view` in window coordinates), its `modalPresentationStyle` as a raw value, the
+  number of subviews of the window, and the frame of each. Name no private class.
+
+## Unspecified: confirm with a probe
+
+### Presentation
+
+- P1. Whether the content is built before the binding is true. Possible answers: the `content` closure is not called at the mount, or it is called and nothing is shown.
+- P2. After the binding becomes true and the display settles: whether `presentedViewController` is non-nil, how many times the closure and the content's `body` were called (1, or 2 or more), and whether the
+  presenter's `body` ran again.
+- P3. The `modalPresentationStyle` the presented controller reports: `pageSheet` (1), `formSheet` (2), `automatic` (-2), or another value.
+- P4. Setting `true` while the sheet is already shown, and `false` while none is shown: whether anything is presented or dismissed, whether `onDismiss` runs, whether any body runs again.
+- P5. Setting `true` and then `false` in the same turn, before anything settles: whether the content is ever built and whether `onDismiss` runs (0 or 1 times).
+
+### Dismissal
+
+- X1. After the binding turns false and the display settles: `presentedViewController` is nil, the content's `onDisappear` has run, and `onDismiss` was called exactly once. Possible counts are 0 or 1.
+- X2. The order of the binding write, the content's `onDisappear`, and `onDismiss`. Possible orders: `onDismiss` before `onDisappear`, after it, or only after the animation ends. A record that `onDismiss` has
+  run right after the write, before any wait, separates "synchronous with the write" from "later".
+- X3. Whether SwiftUI writes the binding itself during a dismissal that the app caused: no extra write, or a write of `false` (D4).
+- X4. State inside the content (`@State`) after a dismissal and a new presentation: reset to its initial value, or kept.
+
+### Geometry
+
+- G1. Answer from [trees] only for content under a navigation view: the sheet occupies 0, 62, 402, 812 (R1). For a probe's own content this is still open.
+- G2. The global frame of a flexible `Color` as the sheet's content. Candidates: 0, 62, 402, 812 (the whole sheet); 0, 78, 402, 796 (below the 16-point inset of R2); either one also reduced at the
+  bottom by the home indicator's 34 points (height 778 or 762). With `ignoresSafeArea()` the frame should match the sheet's.
+- G3. The global frame of a fixed 100-by-60 color as the content: centered in whichever region G2 finds. With the region 0, 78, 402, 796 its origin would be 151, 446.
+- G4. Whether a preference set in the sheet's content reaches a reader on the presenter's root or outside the hosting controller: yes or no, and the order of the values if yes.
+- G5. The presenter's frames while the sheet is shown, compared with before it (R3 for the first app): unchanged or not.
+- G6. The environment: whether a value set by `environment(_:_:)` on the presenter, above the `sheet` modifier, reaches the sheet's content. Read with a custom key: the presenter's value, or the default.
+
+### Updates
+
+- U1. A state change of the presenter that the closure captures, made while the sheet is shown: whether the closure and the content's `body` run again (count after settle) and whether the content's frames follow.
+- U2. The presenter's `body` count after each step: whether a presentation or dismissal alone, with no state read by the presenter, makes it run again.
+
+## Not probed
+
+No golden exists yet. Every point above is open until the oracle has run the area's probes, and nothing above is an oracle answer except what [trees] records (R1 to R4).
+
+## Ended the process
+
+None recorded.
