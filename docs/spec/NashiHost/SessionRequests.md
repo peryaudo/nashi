@@ -43,17 +43,15 @@ and built below UIKit without depending on UIKit.
 Tree responses use the snapshot node schema in conformance/ProbeKit/README.md.
 Public view classes are named and other classes are represented by `<private>`.
 The rootFrame is the bounds converted into the key window's coordinate system.
-Geometry and appearance components are emitted as floating-point numbers. A
-non-finite component prevents a successful tree response.
-The error payload is `session tree contains non-finite FIELD (VALUE) in CLASS at PATH`,
-where CLASS is the view's concrete class name and PATH is the list of zero-based
-child indices from the key window (for example, `[]` for the window and `[1, 0]`
-for the first child of its second subview). Views are checked in depth-first
-preorder, with bounds and transform checked before derived frame geometry.
-FIELD names the affected snapshot field, including `frame`, `bounds`,
-`transform`, and `alpha`. VALUE is the first non-finite component of that
-field in serialization order, spelled `inf`, `-inf`, or `nan`. Components
-are neither replaced nor clamped.
+Geometry and appearance components are emitted as floating-point numbers.
+Non-finite components use the snapshot schema's strings `"NaN"`,
+`"+Infinity"`, and `"-Infinity"`, including in derived geometry and appearance.
+The `apps/clean-architecture-swiftui/recorded-trees.json` oracle recording
+contains `"NaN"` for layer corner radii. The tree response preserves these
+values instead of failing the request. Public `UILabel` nodes include a
+`text` object with the current string (or null) and font point size, as in
+the recorder's snapshot schema. Finite numbers retain their previous
+floating-point JSON representation.
 
 Oracle record `001797679586372-f1a257b6` in
 `Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key

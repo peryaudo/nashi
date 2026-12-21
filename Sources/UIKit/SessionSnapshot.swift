@@ -9,30 +9,20 @@ internal import NashiRuntime
 @MainActor
 internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionResponse {
     switch request {
-    case .tree:
+    case .tree, .elements:
         guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
         window.layoutIfNeeded()
+        let forInput: Bool
+        if case .elements = request { forInput = true } else { forInput = false }
         do {
-            return .success(Array(try snapshot(window, in: window, path: []).utf8))
-        } catch SnapshotError.field(let message) {
-            return .failure(message)
+            return .success(Array(try snapshot(window, in: window, forInput: forInput).utf8))
         } catch {
-            return .failure("session tree contains non-finite geometry or appearance")
+            return .failure("session could not encode tree")
         }
     case .screenshot:
         guard let window = UIWindow.keyWindow else { return .failure("session provides no screenshot") }
         window.layoutIfNeeded()
         return screenshot(window)
-    case .elements:
-        guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
-        window.layoutIfNeeded()
-        do {
-            return .success(Array(try snapshot(window, in: window, path: [], forInput: true).utf8))
-        } catch SnapshotError.field(let message) {
-            return .failure(message)
-        } catch {
-            return .failure("session tree contains non-finite geometry or appearance")
-        }
     case .tap(let x, let y):
         guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
         let point = CGPoint(x: x, y: y)
@@ -109,43 +99,35 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
     return .success(png)
 }
 
-private enum SnapshotError: Error {
-    case nonFinite(Double)
-    case field(String)
-}
-
 // Preserve floating-point JSON literals even when a component is a whole number.
-private func number(_ value: Double) throws -> String {
-    guard value.isFinite else { throw SnapshotError.nonFinite(value) }
+private func number(_ value: Double) -> String {
+    if value.isNaN { return "\"NaN\"" }
+    if value.isInfinite { return value.sign == .minus ? "\"-Infinity\"" : "\"+Infinity\"" }
     return String(value)
 }
 
-private func numbers(_ values: [CGFloat]) throws -> String {
-    "[" + (try values.map { try number(Double($0)) }).joined(separator: ",") + "]"
+private func numbers(_ values: [CGFloat]) -> String {
+    "[" + values.map { number(Double($0)) }.joined(separator: ",") + "]"
 }
 
-private func rect(_ value: CGRect) throws -> String {
-    try numbers([value.origin.x, value.origin.y, value.size.width, value.size.height])
+private func rect(_ value: CGRect) -> String {
+    numbers([value.origin.x, value.origin.y, value.size.width, value.size.height])
 }
 
 @MainActor
-private func rgba(_ color: UIColor?) throws -> String {
+private func rgba(_ color: UIColor?) -> String {
     guard let color else { return "null" }
     var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
     guard color.getRed(&r, green: &g, blue: &b, alpha: &a) else { return "\"<unconvertible>\"" }
-    return try numbers([r, g, b, a])
+    return numbers([r, g, b, a])
+}
+
+private func jsonString(_ value: String?) throws -> String {
+    String(decoding: try JSONEncoder().encode(value), as: UTF8.self)
 }
 
 @MainActor
-private func snapshot(_ view: UIView, in window: UIWindow, path: [Int], forInput: Bool = false) throws -> String {
-    func field(_ name: String, _ encode: () throws -> String) throws -> String {
-        do {
-            return try encode()
-        } catch SnapshotError.nonFinite(let value) {
-            let literal = value.isNaN ? "nan" : String(value)
-            throw SnapshotError.field("session tree contains non-finite \(name) (\(literal)) in \(type(of: view)) at \(path)")
-        }
-    }
+private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throws -> String {
     let name: String
     if forInput {
         name = String(describing: type(of: view))
@@ -153,6 +135,8 @@ private func snapshot(_ view: UIView, in window: UIWindow, path: [Int], forInput
         name = "UIView"
     } else if type(of: view) == UIImageView.self {
         name = "UIImageView"
+    } else if type(of: view) == UILabel.self {
+        name = "UILabel"
     } else if type(of: view) == UIWindow.self {
         name = "UIWindow"
     } else {
@@ -160,33 +144,33 @@ private func snapshot(_ view: UIView, in window: UIWindow, path: [Int], forInput
     }
     let layer = view.layer
     let t = layer.transform
-    // Check intrinsic geometry before derived frames, which can inherit its non-finite components.
-    let bounds = try field("bounds") { try rect(view.bounds) }
-    let transform = try field("transform") {
-        try numbers([t.m11, t.m12, t.m13, t.m14, t.m21, t.m22, t.m23, t.m24,
-                     t.m31, t.m32, t.m33, t.m34, t.m41, t.m42, t.m43, t.m44])
-    }
-    let frame = try field("frame") { try rect(view.frame) }
-    let rootFrame = try field("rootFrame") { try rect(view.convert(view.bounds, to: window)) }
-    let alpha = try field("alpha") { try number(Double(view.alpha)) }
-    let classJSON = String(decoding: try JSONEncoder().encode(name), as: UTF8.self)
+    let bounds = rect(view.bounds)
+    let transform = numbers([t.m11, t.m12, t.m13, t.m14, t.m21, t.m22, t.m23, t.m24,
+                             t.m31, t.m32, t.m33, t.m34, t.m41, t.m42, t.m43, t.m44])
+    let frame = rect(view.frame)
+    let rootFrame = rect(view.convert(view.bounds, to: window))
+    let alpha = number(Double(view.alpha))
+    let classJSON = try jsonString(name)
     var inputFields = ""
+    var textField = ""
     if forInput {
         let text = (view as? UILabel)?.text ?? (view as? UITextField)?.text
         if let text {
-            inputFields = ",\"text\":" + String(decoding: try JSONEncoder().encode(text), as: UTF8.self)
+            inputFields = ",\"text\":" + (try jsonString(text))
         }
+    } else if name == "UILabel", let label = view as? UILabel {
+        textField = try "\"text\":{\"string\":\(jsonString(label.text)),\"pointSize\":\(number(Double(label.font.pointSize)))},"
     }
-    let node = try """
+    let node = """
         {"class":\(classJSON)\(inputFields),"frame":\(frame),"bounds":\(bounds),
         "rootFrame":\(rootFrame),"isHidden":\(view.isHidden),
-        "alpha":\(alpha),"backgroundColor":\(field("backgroundColor") { try rgba(view.backgroundColor) }),
-        "tintColor":\(field("tintColor") { try rgba(view.tintColor) }),"layer":{"position":\(field("layer.position") { try numbers([layer.position.x, layer.position.y]) }),
-        "bounds":\(field("bounds") { try rect(layer.bounds) }),"transform":\(transform),"cornerRadius":\(field("layer.cornerRadius") { try number(Double(layer.cornerRadius)) }),
-        "opacity":\(field("alpha") { try number(Double(layer.opacity)) })},"children":[
+        "alpha":\(alpha),"backgroundColor":\(rgba(view.backgroundColor)),
+        "tintColor":\(rgba(view.tintColor)),\(textField)"layer":{"position":\(numbers([layer.position.x, layer.position.y])),
+        "bounds":\(rect(layer.bounds)),"transform":\(transform),"cornerRadius":\(number(Double(layer.cornerRadius))),
+        "opacity":\(number(Double(layer.opacity)))},"children":[
         """
-    let children = try view.subviews.enumerated().map { index, child in
-        try snapshot(child, in: window, path: path + [index], forInput: forInput)
+    let children = try view.subviews.map { child in
+        try snapshot(child, in: window, forInput: forInput)
     }
     return node + children.joined(separator: ",") + "]}"
 }

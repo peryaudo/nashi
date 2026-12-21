@@ -595,25 +595,31 @@ final class Delegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
 
     func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        self.window = window
         let frame = CGRect(x: 0, y: 0, width: 20, height: 20)
+        let window = UIWindow(frame: frame)
+        self.window = window
+        window.tintColor = .black
         window.addSubview(UIView(frame: frame))
         let parent = UIView(frame: frame)
         window.addSubview(parent)
         let nested = NestedView(frame: frame)
         parent.addSubview(nested)
-        let descendant = UIView(frame: frame)
+        let descendant = UILabel(frame: frame)
+        descendant.text = "café \\\"quoted\\\""
+        descendant.font = .systemFont(ofSize: 13.5)
         nested.addSubview(descendant)
+        nested.addSubview(UILabel(frame: frame))
         window.makeKeyAndVisible()
         switch CommandLine.arguments.last {
         case "frame": nested.layer.position.x = .infinity
         case "bounds": nested.layer.bounds.origin.x = -.infinity
         case "transform": nested.layer.transform.m11 = .nan
         case "alpha": nested.alpha = -.infinity
+        case "cornerRadius": nested.layer.cornerRadius = .nan
+        case "finite": break
         default: fatalError("missing field")
         }
-        descendant.alpha = .nan
+        if CommandLine.arguments.last != "finite" { descendant.alpha = .nan }
         return true
     }
 }
@@ -631,16 +637,46 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 return result
 
             command("build")
-            for field, value in (("frame", "inf"), ("bounds", "-inf"),
-                                 ("transform", "nan"), ("alpha", "-inf")):
+            for field, value in (("frame", "+Infinity"), ("bounds", "-Infinity"),
+                                 ("transform", "NaN"), ("alpha", "-Infinity"),
+                                 ("cornerRadius", "NaN"), ("finite", None)):
                 with self.subTest(field=field, value=value):
                     session = command("run", "--arg", field).stdout.strip()
                     pid = int((package / ".nashi/sessions" / session / "pid").read_text())
                     try:
-                        result = command("tree", "--session", session, status=1)
-                        self.assertEqual(result.stdout, "")
-                        self.assertEqual(result.stderr,
-                                         f"nashi: session tree contains non-finite {field} ({value}) in NestedView at [1, 0]\n")
+                        result = command("tree", "--session", session)
+                        self.assertEqual(result.stderr, "")
+                        tree = json.loads(result.stdout)
+                        nested = tree["children"][1]["children"][0]
+                        self.assertEqual(nested["class"], "<private>")
+                        label, empty = nested["children"]
+                        self.assertEqual(label["class"], "UILabel")
+                        self.assertEqual(label["text"], {"string": 'café "quoted"', "pointSize": 13.5})
+                        self.assertEqual(empty["text"], {"string": None, "pointSize": 17.0})
+                        if field == "finite":
+                            # The original tree's field order, floating-point literals and newlines.
+                            def node(name, children=(), text=""):
+                                rect = "[0.0,0.0,20.0,20.0]"
+                                matrix = "[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0]"
+                                return (f'{{"class":"{name}","frame":{rect},"bounds":{rect},\n'
+                                        f'"rootFrame":{rect},"isHidden":false,\n'
+                                        '"alpha":1.0,"backgroundColor":null,\n'
+                                        f'"tintColor":[0.0,0.0,0.0,1.0],{text}"layer":{{"position":[10.0,10.0],\n'
+                                        f'"bounds":{rect},"transform":{matrix},"cornerRadius":0.0,\n'
+                                        '"opacity":1.0},"children":[' + ",".join(children) + "]}")
+
+                            title = node("UILabel", text='"text":{"string":' +
+                                         json.dumps('café "quoted"', ensure_ascii=False) + ',"pointSize":13.5},')
+                            nil_title = node("UILabel", text='"text":{"string":null,"pointSize":17.0},')
+                            expected = node("UIWindow", [node("UIView"), node("UIView", [
+                                node("<private>", [title, nil_title])])])
+                            self.assertEqual(result.stdout, expected + "\n")
+                        else:
+                            fields = {"frame": nested["frame"][0], "bounds": nested["bounds"][0],
+                                      "transform": nested["layer"]["transform"][0], "alpha": nested["alpha"],
+                                      "cornerRadius": nested["layer"]["cornerRadius"]}
+                            self.assertEqual(fields[field], value)
+                            self.assertEqual(label["alpha"], "NaN")
                     finally:
                         os.kill(pid, signal.SIGTERM)
 
