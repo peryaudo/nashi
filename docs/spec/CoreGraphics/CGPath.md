@@ -4,7 +4,7 @@
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6).
 "Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
-goldens of this area say. The latest oracle run (ff82d72b2a) is incorporated below.
+goldens of this area say. The latest oracle run (54be72ad94) is incorporated below.
 
 ## Sources
 
@@ -414,7 +414,9 @@ Containment (U45–U50)
   radii 100 minus 1e-3, 1e-5 and 1e-7 are included, while radius 100 and each
   counterpart above it are excluded under both fill rules
   (`containment_circle_near_boundary`). The quadratic includes (50, 49.9),
-  excludes (50, 50.1) and (50, 75) (`containment_quadratic`).
+  excludes (50, 50.1) and (50, 75) (`containment_quadratic`). Exact quadratic
+  boundary points (25, 37.5) and (50, 50) are both included under either fill rule
+  (`containment_quadratic_boundary`).
 - Translation, scaling and rotation transform the point; the singular case excludes
   both sampled points (`containment_transform_translation`, `containment_transform_scale`,
   `containment_transform_rotation`, `containment_transform_singular`). Both rules exclude
@@ -456,6 +458,8 @@ Equality (hashes agreed in every pair found equal)
   in the same order, starting at the minimum corner (`rectangle_initializer_normal`,
   `recognition_hand`). The hand-drawn rectangle is also not recognized by `isRect`.
   Reading: equality depends on construction information beyond the reported elements, against [eq].
+  This distinction survives appending an identical second subpath to the generated and hand-drawn
+  rectangles: the two paths still compare unequal (`equality_rectangle_second_subpath`).
 - Not equal: another start corner, the other direction, no close, one more final move, a straight
   curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
   `equality_straight_curve`).
@@ -493,6 +497,11 @@ To compare the recordings with; none is an oracle answer.
   The derivative can be formed from successive differences of the control points; evaluate the
   resulting polynomial at its roots. The exact extent in `bounds_cubic_two_extrema` constrains
   both root and polynomial evaluation rounding.
+- Tangent arcs can place their cubic controls relative to their individual tangent endpoints.
+  The quarter handle constant and the half-angle expression for partial sweeps account for the
+  recorded control bits of `tangent_right_angle` and `tangent_obtuse`. Normalizing a rounded
+  rectangle to unit corner radii, constructing these tangent arcs, and scaling the results back
+  accounts for the coordinate rounding in `rounded_initializer_normal` and `rounded_mutable_normal`.
 - The constructed ellipse can use a unit-circle template whose center is computed from the
   transformed minimum corner and the transformed half extents. This explains why
   `ellipse_rotation_control_points` distinguishes construction from a pointwise transform.
@@ -672,7 +681,8 @@ Containment
   and exactly 100, are recorded under both rules in `containment_circle_near_boundary`.
   All three below-radius samples are inside and all four at or above radius 100
   are outside. The public probe `containment_quadratic_boundary` records containment under both
-  rules at the exact quadratic boundary points (25, 37.5) and (50, 50). Its oracle answer is pending.
+  rules at the exact quadratic boundary points (25, 37.5) and (50, 50). Both points are included
+  under both rules.
 - U49. The transform: the path (100, 0, 10, 10), point (5, 5), translation (100, 0): true if the point
   moves. A scale and rotation; a singular transform.
 - U50. A point with NaN or infinity.
@@ -697,7 +707,7 @@ Equality
   comparisons are equal with agreeing hashes, as recorded under "Equality" above.
   The public probe `equality_rectangle_second_subpath` compares a mutable rectangle builder
   with the equivalent hand-drawn rectangle after both receive the same move and line in a
-  second subpath. It records equality and whether the hashes agree. Its oracle answer is pending.
+  second subpath. It records inequality, with the hash agreement flag true.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN

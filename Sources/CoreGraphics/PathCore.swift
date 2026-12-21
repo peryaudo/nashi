@@ -337,7 +337,33 @@ private struct Bezier {
 
     func onBoundary(_ point: CGPoint) -> Bool {
         if point == points.first || point == points.last { return true }
-        guard points.count == 2 else { return false }
+        if points.count > 2 {
+            // On each monotone interval a coordinate identifies the point on
+            // the curve. Evaluate the other coordinate at that parameter.
+            let coordinate: (CGPoint) -> CGFloat = points.allSatisfy { $0.x == points[0].x } ?
+                { $0.y } : { $0.x }
+            let target = coordinate(point)
+            let cuts = [CGFloat(0)] + extrema(coordinate) + [CGFloat(1)]
+            for (start, end) in zip(cuts, cuts.dropFirst()) {
+                let a = value(at: start), b = value(at: end)
+                if point == a || point == b { return true }
+                guard target >= min(coordinate(a), coordinate(b)),
+                      target <= max(coordinate(a), coordinate(b)),
+                      coordinate(a) != coordinate(b) else { continue }
+                let ascending = coordinate(a) < coordinate(b)
+                var low = start, high = end
+                while true {
+                    let mid = (low + high) / 2
+                    if mid == low || mid == high { break }
+                    let p = value(at: mid)
+                    if point == p { return true }
+                    if (coordinate(p) < target) == ascending { low = mid }
+                    else { high = mid }
+                }
+                if point == value(at: low) || point == value(at: high) { return true }
+            }
+            return false
+        }
         let a = points[0], b = points[1]
         return point.x >= min(a.x, b.x) && point.x <= max(a.x, b.x)
             && point.y >= min(a.y, b.y) && point.y <= max(a.y, b.y)
@@ -471,26 +497,103 @@ extension PathCore {
         return path
     }
 
+    // Tangent arcs use the contact point as the origin and place each handle
+    // relative to its endpoint. This preserves the small rotated components.
+    static func tangentArc(from start: CGPoint, corner: CGPoint, to end: CGPoint,
+                           radius: CGFloat) -> PathCore {
+        let ax = corner.x - start.x, ay = corner.y - start.y
+        let bx = end.x - corner.x, by = end.y - corner.y
+        let aLength = CGFloat(hypot(Double(ax), Double(ay)))
+        let bLength = CGFloat(hypot(Double(bx), Double(by)))
+        let cross = ax * by - ay * bx
+        guard aLength > 0, bLength > 0, cross != 0,
+              aLength.isFinite, bLength.isFinite else {
+            return PathCore(elements: [.move(corner)])
+        }
+        let au = CGPoint(x: ax / aLength, y: ay / aLength)
+        let bu = CGPoint(x: bx / bLength, y: by / bLength)
+        let dot = (au.y * bu.y).addingProduct(au.x, bu.x)
+        let angle = CGFloat(acos(Double(min(1, max(-1, dot)))))
+        let sign: CGFloat = cross > 0 ? 1 : -1
+        let cosineAngle = cos(Double(angle))
+        let distance = radius * CGFloat(cosineAngle == -1 ? tan(Double(angle / 2)) :
+                                                       sin(Double(angle)) / (1 + cosineAngle))
+        // Place the circle in the incoming line's frame. Then traverse it
+        // using the radial angle, retaining the direction's signed zero.
+        var bearing = CGFloat(atan2(Double(ay), Double(ax)))
+        if bearing < 0 { bearing += 2 * .pi }
+        let bearingX = CGFloat(cos(Double(bearing))), bearingY = CGFloat(sin(Double(bearing)))
+        let center = CGPoint(x: corner.x + (-sign * radius * bearingY).addingProduct(-distance, bearingX),
+                             y: corner.y + (sign * radius * bearingX).addingProduct(-distance, bearingY))
+        let initialAngle = bearing - sign * .pi / 2
+        let startAngle = CGFloat(atan2(Double(-sign * ax), Double(sign * ay)))
+        let cosine = CGFloat(cos(Double(startAngle))), sine = CGFloat(sin(Double(startAngle)))
+        var radial = CGPoint(x: cosine, y: sine)
+        var point = CGPoint(x: center.x + radius * CGFloat(cos(Double(initialAngle))),
+                            y: center.y + radius * CGFloat(sin(Double(initialAngle))))
+        let initial = point
+        var result = PathCore(elements: [.move(point)])
+        var remaining = angle
+        let quarter = CGFloat.pi / 2
+        while remaining > 0 {
+            let step = min(quarter, remaining)
+            let nextRadial: CGPoint
+            if step == quarter {
+                nextRadial = CGPoint(x: -sign * radial.y, y: sign * radial.x)
+            } else {
+                let x = CGFloat(cos(Double(sign * angle))), y = CGFloat(sin(Double(sign * angle)))
+                nextRadial = CGPoint(x: (-y * sine).addingProduct(x, cosine),
+                                     y: (y * cosine).addingProduct(x, sine))
+            }
+            let next = CGPoint(x: initial.x + radius * (nextRadial.x - cosine),
+                               y: initial.y + radius * (nextRadial.y - sine))
+            let half = Double(step / 2)
+            let factor: CGFloat
+            if step == quarter {
+                factor = sign * 0.5522847498
+            } else if cos(half) == 1 {
+                factor = sign * CGFloat(4.0 / 3.0 * tan(half / 2))
+            } else {
+                factor = sign * CGFloat(4 * (1 - cos(half)) / (3 * sin(half)))
+            }
+            let control1 = CGPoint(x: point.x.addingProduct(factor, -radius * radial.y),
+                                   y: point.y.addingProduct(factor, radius * radial.x))
+            let control2 = CGPoint(x: next.x.addingProduct(factor, radius * nextRadial.y),
+                                   y: next.y.addingProduct(-factor, radius * nextRadial.x))
+            result.elements.append(.cubic(control1: control1, control2: control2, end: next))
+            radial = nextRadial
+            point = next
+            remaining -= step
+        }
+        return result
+    }
+
     static func valueRoundedRectangle(_ rect: CGRect, radiusX: CGFloat, radiusY: CGFloat) -> PathCore {
         if radiusX.isNaN || radiusY.isNaN {
             return roundedRectangle(rect, radiusX: radiusX, radiusY: radiusY, allowingNonfiniteRadii: true)
         }
         let rx = min(radiusX, rect.width / 2), ry = min(radiusY, rect.height / 2)
         guard rx > 0, ry > 0 else { return rectangle(rect) }
-        var path = PathCore(elements: [.move(CGPoint(x: rect.maxX, y: rect.midY))])
-        for (center, angle) in [
-            (CGPoint(x: rect.maxX - rx, y: rect.maxY - ry), CGFloat(0)),
-            (CGPoint(x: rect.minX + rx, y: rect.maxY - ry), CGFloat.pi / 2),
-            (CGPoint(x: rect.minX + rx, y: rect.minY + ry), CGFloat.pi),
-            (CGPoint(x: rect.maxX - rx, y: rect.minY + ry), 3 * CGFloat.pi / 2)
-        ] {
-            let arc = valueArc(center: center, radiusX: rx, radiusY: ry, start: angle, sweep: .pi / 2)
+        let width = rect.width / rx, height = rect.height / ry
+        guard width.isFinite, height.isFinite else {
+            return roundedRectangle(rect, radiusX: rx, radiusY: ry)
+        }
+        var path = PathCore(elements: [.move(CGPoint(x: width, y: height / 2))])
+        let corners = [CGPoint(x: width, y: height), CGPoint(x: 0, y: height),
+                       .zero, CGPoint(x: width, y: 0)]
+        for i in corners.indices {
+            // Tangencies remain quarter circles even when a clamped radius
+            // consumes an entire side.
+            let previous = corners[(i + 3) % 4]
+            let next = corners[(i + 1) % 4]
+            let arc = tangentArc(from: previous, corner: corners[i], to: next, radius: 1)
             path.elements.append(.line(arc.elements[0].pointList[0]))
             path.elements += arc.elements.dropFirst()
         }
         path.elements.append(.close)
-        return path
+        return path.applying(CGAffineTransform(a: rx, b: 0, c: 0, d: ry, tx: rect.minX, ty: rect.minY))
     }
+
 }
 
 extension PathCore {
