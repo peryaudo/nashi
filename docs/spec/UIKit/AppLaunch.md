@@ -341,8 +341,18 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window hidden and shown again after its root completed its first appearance while visible. Record the appearance
   log and hierarchy after each transition.
-- Replacing the controller from inside its own load or appearance callback, and changing a loaded
-  root's view while it is installed. Record the final hierarchy and callback order.
+- Replacing or clearing the root from `loadView`, `viewDidLoad`, `viewWillAppear`, `viewIsAppearing`,
+  `viewWillLayoutSubviews`, `viewDidLayoutSubviews` or `viewDidAppear`. For each callback, record
+  both controllers' ordered appearance and disappearance callbacks, immediate and settled root identity,
+  window attachment and hierarchy. The superview movement observations in Q17 give no answer for these stages.
+- Assigning the same root controller to another hidden or visible window from its superview movement
+  or appearance callbacks. Record the root identity, view attachment and hierarchy of both windows,
+  the callback sequence, and key and visibility state before and after the run loop.
+- Showing, hiding or making either window key from `becomeKey()` or `resignKey()`, including a nested
+  `makeKeyAndVisible()` and a repeat `makeKeyAndVisible()` on the window being shown. Record callback order,
+  loaded and attached state, and key and visibility state at each callback and on return. Q19 observes only
+  a nested transfer to a third visible window in `resignKey()`.
+- Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
 ## Probe coverage
@@ -363,10 +373,9 @@ The additional public probes record interrupted first presentation (`appearance_
 `root_move_did_clear`, `root_move_did_hide`), and a nested key-window transfer (`key_transfer_reentrant_resign`).
 The appearance and movement probes record immediate and run-loop-settled state, followed by a structural snapshot
 after the callback logs have been recorded, since taking a snapshot can itself drive layout. The disappearance callbacks
-remain outside the scope of AppLaunch. Their oracle answers are under Q16, Q17 and Q19 above. Changes made from inside a
-callback are bounded by the item's goal: the target may differ there, and `docs/known-gaps/UIKit/AppLaunch.md` names those probes.
-`appearance_hide_after_show` changes the window outside any callback, so it is not among them and the target has to match it.
-No further probe is asked for such cases.
+remain outside the scope of AppLaunch. Their oracle answers are under Q16, Q17 and Q19 above. All these probes passed
+in the `UIKit/AppLaunchReentrantPresentation` conformance run. Further callback mutations requiring oracle observations
+are listed under "Not probed".
 
 The holdout samples the public behaviors of window construction, hidden root installation, root
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the

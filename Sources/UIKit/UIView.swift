@@ -1221,6 +1221,8 @@ open class UIWindow: UIView {
     private var presentationGeneration = 0
     private var disappearingRoots: [UIViewController] = []
     private var nestedRootAppearances: [UIViewController] = []
+    private var attachingRoot: UIViewController?
+    private var retainedRootAppearances: [UIViewController] = []
     private struct DisplacedPresentation {
         let root: UIViewController
         let container: UIView?
@@ -1272,6 +1274,27 @@ open class UIWindow: UIView {
         set {
             guard controller !== newValue else { return }
             let previous = presentedController
+            // Q17: replacing the root during its initial superview attachment
+            // leaves the attachment and its appearance in progress.
+            if let previous, previous === attachingRoot {
+                retainedRootAppearances.append(previous)
+                presentationContainer = nil
+                contentContainer = nil
+                presentedController = nil
+                appearancePending = false
+                presentationGeneration += 1
+                controller = newValue
+                if !isHidden {
+                    if newValue != nil {
+                        presentRoot()
+                    } else {
+                        let outer = WindowPresentationView(frame: bounds)
+                        presentationContainer = outer
+                        addSubview(outer)
+                    }
+                }
+                return
+            }
             let interrupted = appearancePending && previous?.viewIfLoaded?.window === self
             appearancePending = false
             presentedController = nil
@@ -1437,8 +1460,8 @@ open class UIWindow: UIView {
         }
     }
     open func makeKeyAndVisible() {
-        makeKey()
         isHidden = false
+        makeKey()
     }
     open func makeKey() {
         guard canBecomeKey, !isKeyWindow else { return }
@@ -1446,7 +1469,6 @@ open class UIWindow: UIView {
         Self.keyWindow = self
         windowScene?.rememberKeyWindow(self)
         previous?.resignKey()
-        guard isKeyWindow else { return }
         becomeKey()
     }
     open func becomeKey() { /* D21: default callback does nothing. */ }
@@ -1467,7 +1489,25 @@ open class UIWindow: UIView {
         outer.removeFromSuperview()
         guard isPresenting(controller, generation) else { return }
         if inner.superview == nil { outer.addSubview(inner) }
+        let insertionIndex = subviews.count
+        let priorAttachment = attachingRoot
+        attachingRoot = controller
         inner.addSubview(view)
+        attachingRoot = priorAttachment
+        if retainedRootAppearances.contains(where: { $0 === controller }) {
+            view.frame = inner.bounds
+            controller.forwardWillAppear(false)
+            insertSubview(outer, at: insertionIndex)
+            if presentedController == nil {
+                RunLoop.main.perform { [weak self] in
+                    MainActor.assumeIsolated {
+                        guard let self, self.presentedController == nil else { return }
+                        for root in self.layoutRetainedRootAppearances() { root.forwardDidAppear(false) }
+                    }
+                }
+            }
+            return
+        }
         guard isPresenting(controller, generation) else {
             if self.controller?.viewIfLoaded !== view, view.superview === inner {
                 view.removeFromSuperview()
@@ -1549,8 +1589,16 @@ open class UIWindow: UIView {
             return
         }
         let removals = beginDisplacedPresentationRemovals()
+        let retained = layoutRetainedRootAppearances()
         if isPresenting(controller, generation) { controller.forwardDidAppear(false) }
+        for root in retained { root.forwardDidAppear(false) }
         for remove in removals { remove() }
+    }
+    private func layoutRetainedRootAppearances() -> [UIViewController] {
+        let retained = Array(retainedRootAppearances.reversed())
+        retainedRootAppearances.removeAll()
+        for root in retained { root.forwardLayoutAppearance(false) }
+        return retained
     }
     open override func layoutSubviews() {
         super.layoutSubviews()

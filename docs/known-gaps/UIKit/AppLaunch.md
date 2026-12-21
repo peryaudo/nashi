@@ -56,45 +56,21 @@ The probes run in a host app that has already launched, so none of them sees a l
 unit tests of both entry points check the target against the documentation only. This area asks for no probe or oracle
 request for these points.
 
-## Changes from inside a presentation, key or appearance callback
-
-A window, its key state or its root controller changed from inside its own callbacks may stay a gap of this area. The probes and goldens
-stay unchanged and may fail; `fix UIKit/AppLaunchReentrantPresentation` in the backlog takes them, and no further
-probe is added here. The memo gives the full order under Q16, Q17 and Q19.
-
-| Probe | The oracle records | Target result |
-|---|---|---|
-| `appearance_hide_in_will` | Every first-appearance callback once, finished while hidden; the window ends hidden and key; a second showing adds no callback | Fails: the window is not key on return or after the interrupted appearance settles. |
-| `appearance_hide_in_is_appearing` | The same callbacks; the window ends hidden and not key | Passes. |
-| `root_move_will_replace` | Both controllers finish appearing and both views stay attached, in two window children; the replacement is the root | Fails: original detaches instead of receiving willAppear, is neither attached nor parented on return, and the settled log has 13 rather than 17 events. |
-| `root_move_did_replace` | Same as will-replace | Fails: the original receives didDetach before the replacement loads, and the returned log ends with mutation.end instead of original.willAppear. |
-| `root_move_will_clear` | The root is nil, but the original finishes appearing and its view stays attached; two window children | Fails: the original receives willDetach instead of willAppear, is neither attached nor parented on return, and the settled log has 6 rather than 10 events. |
-| `root_move_did_clear` | Same as will-clear | Fails: didDetach arrives before mutation.end, the original is neither attached nor parented on return, and the settled log has 6 rather than 10 events. |
-| `root_move_will_hide`, `root_move_did_hide` | The original finishes appearing and stays attached; the window ends hidden and key | Both fail: the window is not key on return or after settling. |
-| `key_transfer_reentrant_resign` | The third window ends key; the second still gets `becomeKey()` last, while not key | Fails: the returned and settled logs each contain 8 rather than 10 events and state observations. The outer transfer omits the second's become callback. |
-
-`appearance_hide_after_show` hides the window after `makeKeyAndVisible()` has returned. It passes with the first
-appearance completing while hidden and no repeated callbacks on the second showing.
-
 ## Public probe gaps
 
 - `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
   reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
 
-The repaired public geometry, scale and delegate probes, both additional hidden-root probes, the three inherited-member
-compile probes and `root_full_screen_frame` pass on the target. The AppLaunch conformance run after the appearance
-correction reported 102 of 111 passing, with the eight callback gaps that fail in the table and the reflected-class gap above.
+The `UIKit/AppLaunchReentrantPresentation` conformance run reported 110 of 111 passing, with only the reflected-class gap above.
+The interrupted first-appearance, superview movement and nested key-transfer cases now pass. The memo's
+"Not probed" section describes additional callback mutations that need oracle observations.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.
-
-The public conformance run for `UIKit/AppLaunchQuarantined` again reported 102 of 111 passing, with the same
-nine failures named above. The callback failures await `UIKit/AppLaunchReentrantPresentation`.
 
 The quarantine repair discards the unstable observation and narrows its replacement to first appearance
 completion and root attachment after a bounded wait for both appearance callbacks. The public
 `root_move_did_replace` probe retains the detailed callback order and hierarchy observation. The
 replacement received its oracle golden in commit `c588ec5500`. Under §7.2 item 4 this requires
 three exactly agreeing simulator runs. The area's quarantine entry was removed by the discard tool,
-and neither quarantine list contains an AppLaunch entry after the oracle run. The remaining public
-callback gaps listed above are independent of this quarantine repair.
+and neither quarantine list contains an AppLaunch entry after the oracle run.

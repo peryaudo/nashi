@@ -1656,6 +1656,7 @@ final class UIKitAppLaunchTests: XCTestCase {
             final class KeyWindow: UIWindow {
                 var onResign: (() -> Void)?
                 var events: [String] = []
+                var becomeKeyStates: [Bool] = []
                 override func resignKey() {
                     events.append("resign")
                     let action = onResign
@@ -1663,7 +1664,7 @@ final class UIKitAppLaunchTests: XCTestCase {
                     action?()
                 }
                 override func becomeKey() {
-                    precondition(isKeyWindow)
+                    becomeKeyStates.append(isKeyWindow)
                     events.append("become")
                 }
             }
@@ -1833,6 +1834,7 @@ final class UIKitAppLaunchTests: XCTestCase {
                     if !hideDuringWillAppear { window.isHidden = true }
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                     precondition(window.isHidden)
+                    precondition(window.isKeyWindow == hideDuringWillAppear)
                     precondition(controller.events == events)
                     precondition(controller.view.window === window)
                     controller.hook = nil
@@ -1856,8 +1858,9 @@ final class UIKitAppLaunchTests: XCTestCase {
                     window.rootViewController = old
                     window.makeKeyAndVisible()
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
-                    precondition(old.events == Array(events.prefix(2)))
-                    precondition(view.superview == nil)
+                    precondition(old.events == events)
+                    precondition(view.window === window && view.superview != nil)
+                    precondition(window.subviews.count == 2)
                     precondition(window.rootViewController === replacement)
                     precondition(replacement.view.window === window)
                     precondition(replacement.events == events)
@@ -1877,7 +1880,7 @@ final class UIKitAppLaunchTests: XCTestCase {
                     window.makeKeyAndVisible()
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                     if hide {
-                        precondition(window.isHidden)
+                        precondition(window.isHidden && window.isKeyWindow)
                         precondition(controller.events == events)
                         precondition(view.window === window)
                         window.isHidden = false
@@ -1885,8 +1888,9 @@ final class UIKitAppLaunchTests: XCTestCase {
                         precondition(controller.events == events)
                         precondition(view.window === window)
                     } else {
-                        precondition(controller.events == Array(events.prefix(2)))
-                        precondition(window.rootViewController == nil && view.superview == nil)
+                        precondition(controller.events == events)
+                        precondition(window.rootViewController == nil && view.window === window && view.superview != nil)
+                        precondition(window.subviews.count == 2)
                     }
                     window.isHidden = true
                     window.rootViewController = nil
@@ -1900,8 +1904,11 @@ final class UIKitAppLaunchTests: XCTestCase {
                 second.makeKey()
                 precondition(!first.isKeyWindow && !second.isKeyWindow && third.isKeyWindow)
                 precondition(first.events == ["become", "resign"])
-                precondition(second.events == ["resign"])
+                precondition(second.events == ["resign", "become"])
                 precondition(third.events == ["become"])
+                precondition(first.becomeKeyStates == [true])
+                precondition(second.becomeKeyStates == [false])
+                precondition(third.becomeKeyStates == [true])
                 print("reentrancy verified")
             }
             MainActor.assumeIsolated { verify() }
