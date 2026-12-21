@@ -18,3 +18,8 @@ The following probes remain unskipped:
   132 and printed `nashi: unimplemented API reached: UIView.init(frame:)`.
   Both await `UIKit/UIViewOnTarget` and `QuartzCore/LayerRender` for compared
   results.
+
+During `UIKit/SessionTreeNonFiniteReport`, the same filtered conformance run
+still reported `public 0/3 PASS (3 FAIL)`. All three probes fail at `import
+UIKit` in the configured probe build. The session request tests use the built
+UIKit target directly and pass.

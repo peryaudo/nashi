@@ -13,7 +13,9 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
         window.layoutIfNeeded()
         do {
-            return .success(Array(try snapshot(window, in: window).utf8))
+            return .success(Array(try snapshot(window, in: window, path: []).utf8))
+        } catch SnapshotError.field(let message) {
+            return .failure(message)
         } catch {
             return .failure("session tree contains non-finite geometry or appearance")
         }
@@ -80,6 +82,7 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
 
 private enum SnapshotError: Error {
     case nonFinite
+    case field(String)
 }
 
 // Preserve floating-point JSON literals even when a component is a whole number.
@@ -105,8 +108,14 @@ private func rgba(_ color: UIColor?) throws -> String {
 }
 
 @MainActor
-private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
-    let children = try view.subviews.map { try snapshot($0, in: window) }
+private func snapshot(_ view: UIView, in window: UIWindow, path: [Int]) throws -> String {
+    func field(_ name: String, _ encode: () throws -> String) throws -> String {
+        do {
+            return try encode()
+        } catch {
+            throw SnapshotError.field("session tree contains non-finite \(name) in \(type(of: view)) at \(path)")
+        }
+    }
     let name: String
     if type(of: view) == UIView.self {
         name = "UIView"
@@ -119,14 +128,25 @@ private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
     }
     let layer = view.layer
     let t = layer.transform
-    let transform = try numbers([t.m11, t.m12, t.m13, t.m14, t.m21, t.m22, t.m23, t.m24,
-                                 t.m31, t.m32, t.m33, t.m34, t.m41, t.m42, t.m43, t.m44])
-    return try """
-        {"class":"\(name)","frame":\(rect(view.frame)),"bounds":\(rect(view.bounds)),
-        "rootFrame":\(rect(view.convert(view.bounds, to: window))),"isHidden":\(view.isHidden),
-        "alpha":\(number(Double(view.alpha))),"backgroundColor":\(rgba(view.backgroundColor)),
-        "tintColor":\(rgba(view.tintColor)),"layer":{"position":\(numbers([layer.position.x, layer.position.y])),
-        "bounds":\(rect(layer.bounds)),"transform":\(transform),"cornerRadius":\(number(Double(layer.cornerRadius))),
-        "opacity":\(number(Double(layer.opacity)))},"children":[\(children.joined(separator: ","))]}
+    // Check intrinsic geometry before derived frames, which can inherit its non-finite components.
+    let bounds = try field("bounds") { try rect(view.bounds) }
+    let transform = try field("transform") {
+        try numbers([t.m11, t.m12, t.m13, t.m14, t.m21, t.m22, t.m23, t.m24,
+                     t.m31, t.m32, t.m33, t.m34, t.m41, t.m42, t.m43, t.m44])
+    }
+    let frame = try field("frame") { try rect(view.frame) }
+    let rootFrame = try field("rootFrame") { try rect(view.convert(view.bounds, to: window)) }
+    let alpha = try field("alpha") { try number(Double(view.alpha)) }
+    let node = try """
+        {"class":"\(name)","frame":\(frame),"bounds":\(bounds),
+        "rootFrame":\(rootFrame),"isHidden":\(view.isHidden),
+        "alpha":\(alpha),"backgroundColor":\(field("backgroundColor") { try rgba(view.backgroundColor) }),
+        "tintColor":\(field("tintColor") { try rgba(view.tintColor) }),"layer":{"position":\(field("layer.position") { try numbers([layer.position.x, layer.position.y]) }),
+        "bounds":\(field("bounds") { try rect(layer.bounds) }),"transform":\(transform),"cornerRadius":\(field("layer.cornerRadius") { try number(Double(layer.cornerRadius)) }),
+        "opacity":\(field("alpha") { try number(Double(layer.opacity)) })},"children":[
         """
+    let children = try view.subviews.enumerated().map { index, child in
+        try snapshot(child, in: window, path: path + [index])
+    }
+    return node + children.joined(separator: ",") + "]}"
 }

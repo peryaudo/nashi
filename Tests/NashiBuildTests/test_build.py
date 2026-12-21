@@ -487,6 +487,65 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_session_tree_non_finite_fields(self):
+        source = """// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import QuartzCore
+
+final class NestedView: UIView {}
+
+final class Delegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        self.window = window
+        let frame = CGRect(x: 0, y: 0, width: 20, height: 20)
+        window.addSubview(UIView(frame: frame))
+        let parent = UIView(frame: frame)
+        window.addSubview(parent)
+        let nested = NestedView(frame: frame)
+        parent.addSubview(nested)
+        let descendant = UIView(frame: frame)
+        nested.addSubview(descendant)
+        window.makeKeyAndVisible()
+        switch CommandLine.arguments.last {
+        case "frame": nested.layer.position.x = .infinity
+        case "bounds": nested.layer.bounds.origin.x = -.infinity
+        case "transform": nested.layer.transform.m11 = .nan
+        case "alpha": nested.alpha = -.infinity
+        default: fatalError("missing field")
+        }
+        descendant.alpha = .nan
+        return true
+    }
+}
+
+_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+"""
+        with tempfile.TemporaryDirectory(prefix="nashi-non-finite-tree-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(source)
+
+            def command(*args, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return result
+
+            command("build")
+            for field in ("frame", "bounds", "transform", "alpha"):
+                with self.subTest(field=field):
+                    session = command("run", "--arg", field).stdout.strip()
+                    pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+                    try:
+                        result = command("tree", "--session", session, status=1)
+                        self.assertEqual(result.stdout, "")
+                        self.assertEqual(result.stderr,
+                                         f"nashi: session tree contains non-finite {field} in NestedView at [1, 0]\n")
+                    finally:
+                        os.kill(pid, signal.SIGTERM)
+
     def test_app_scenario_launch_matches_recorded_minimal_app(self):
         from contextlib import redirect_stdout
         import copy
