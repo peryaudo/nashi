@@ -53,6 +53,18 @@ values instead of failing the request. Public `UILabel` nodes include a
 the recorder's snapshot schema. Finite numbers retain their previous
 floating-point JSON representation.
 
+The `FirstApp/FirstScreen` replay of `clean-architecture-swiftui` initially
+failed with `session tree contains non-finite geometry or appearance`.
+The app's `recorded-trees.json` contains `"NaN"` components. After encoding
+these components and adding the public label fields, `make build` exited 0
+with zero errors and warnings. The command
+`tools/clone-apps clean-architecture-swiftui && tools/app-scenario clean-architecture-swiftui --steps 0`
+exited 1, with `launch: FAIL: tree[0].children`. The oracle's public node
+sequence begins `UIView, UIView, UILabel, UIView, UIView, UIImageView`;
+the target begins `UIView, UIView, UIView, UIView, UIImageView`.
+Tree capture succeeds, but the first screen's public node hierarchy and
+order still differed in that replay.
+
 Oracle record `001797679586372-f1a257b6` in
 `Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key
 window after the minimal app launches. Its screen-sized root view and red child
