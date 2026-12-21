@@ -1,0 +1,184 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import Glibc
+
+extension PathCore {
+    // The result is a winding-fill outline. All component contours have
+    // positive orientation so overlaps, including reversed segments, unite.
+    func stroked(width: CGFloat, cap: CGLineCap, join: CGLineJoin,
+                 miterLimit: CGFloat, tolerance: CGFloat = 1 / 64) -> PathCore {
+        precondition(width.isFinite && width >= 0 && miterLimit.isFinite)
+        precondition(tolerance.isFinite && tolerance > 0)
+        precondition([CGLineCap.butt, .round, .square].contains(cap))
+        precondition([CGLineJoin.miter, .round, .bevel].contains(join))
+        guard width > 0 else { return PathCore() }
+        let radius = width / 2
+        var result = PathCore()
+
+        func polygon(_ points: [CGPoint]) {
+            guard let first = points.first else { return }
+            result.elements.append(.move(first))
+            result.elements += points.dropFirst().map { .line($0) }
+            result.elements.append(.close)
+        }
+        func disc(_ p: CGPoint) {
+            result.elements += PathCore.ellipse(CGRect(x: p.x - radius, y: p.y - radius,
+                                                       width: width, height: width)).elements
+        }
+        func sector(_ p: CGPoint, from direction: CGPoint, sweep: CGFloat) {
+            var arc = PathCore(elements: [.move(p)])
+            arc.addArc(center: p, radiusX: radius, radiusY: radius,
+                       start: CGFloat(atan2(Double(direction.y), Double(direction.x))), sweep: sweep)
+            arc.elements.append(.close)
+            result.elements += arc.elements
+        }
+        func endCap(_ p: CGPoint, direction: CGPoint) {
+            if cap == .round { sector(p, from: direction.left * -1, sweep: .pi) }
+            if cap == .square {
+                let normal = direction.left * radius
+                let extensionVector = direction * radius
+                polygon([p - normal, p + extensionVector - normal,
+                         p + extensionVector + normal, p + normal])
+            }
+        }
+        func corner(_ p: CGPoint, incoming: CGPoint, outgoing: CGPoint) {
+            let turn = incoming.cross(outgoing)
+            let dot = incoming.x * outgoing.x + incoming.y * outgoing.y
+            if join == .round {
+                if turn > 0 {
+                    sector(p, from: incoming.left * -1, sweep: CGFloat(atan2(Double(turn), Double(dot))))
+                } else if turn < 0 {
+                    sector(p, from: outgoing.left, sweep: CGFloat(atan2(Double(-turn), Double(dot))))
+                } else if dot < 0 {
+                    sector(p, from: incoming.left * -1, sweep: .pi)
+                }
+                return
+            }
+            guard turn != 0 else { return }
+            let side: CGFloat = turn > 0 ? -1 : 1
+            let a = incoming.left * (side * radius)
+            let b = outgoing.left * (side * radius)
+            // Intersection of the two outer offset lines. The ratio of
+            // its distance from the vertex to the radius is the miter ratio.
+            let bisector = (incoming.left + outgoing.left) * side
+            let length = bisector.magnitude
+            var points = [p, p + a]
+            if join == .miter && length > 0 && 2 / length <= miterLimit {
+                points.append(p + bisector * (2 * radius / (length * length)))
+            }
+            points.append(p + b)
+            polygon(turn > 0 ? points : Array(points.reversed()))
+        }
+
+        for contour in finiteContours.flattened(tolerance: tolerance) {
+            var points: [CGPoint] = []
+            for point in contour.points where points.last != point { points.append(point) }
+            if contour.closed && points.count > 1 && points.last == points.first { points.removeLast() }
+            guard let first = points.first else { continue }
+            if points.count == 1 {
+                // A move alone has no stroke. A zero-length segment or
+                // explicit close has cap geometry (Stroke memo U18).
+                if contour.closed || contour.points.count > 1 {
+                    if cap == .round { disc(first) }
+                    if cap == .square {
+                        let r = radius * CGFloat(2.0.squareRoot())
+                        polygon([first + CGPoint(x: r, y: 0), first + CGPoint(x: 0, y: r),
+                                 first - CGPoint(x: r, y: 0), first - CGPoint(x: 0, y: r)])
+                    }
+                }
+                continue
+            }
+            let ends = Array(points.dropFirst()) + (contour.closed ? [first] : [])
+            let directions = zip(points, ends).map { a, b in (b - a).unit }
+            for (index, direction) in directions.enumerated() {
+                let a = points[index], b = ends[index], normal = direction.left * radius
+                polygon([a - normal, b - normal, b + normal, a + normal])
+                if index > 0 { corner(a, incoming: directions[index - 1], outgoing: direction) }
+            }
+            if contour.closed {
+                corner(first, incoming: directions.last!, outgoing: directions[0])
+            } else {
+                endCap(first, direction: directions[0] * -1)
+                endCap(points.last!, direction: directions.last!)
+            }
+        }
+        return result
+    }
+
+    // Cut each flattened contour independently, retaining vertices inside
+    // a painted interval so subsequent stroking joins them.
+    func dashed(lengths: [CGFloat], phase: CGFloat, tolerance: CGFloat = 1 / 64) -> PathCore {
+        precondition(phase.isFinite && tolerance.isFinite && tolerance > 0)
+        precondition(lengths.allSatisfy { $0.isFinite && $0 >= 0 })
+        guard !lengths.isEmpty else { return self }
+        let pattern = lengths.count.isMultiple(of: 2) ? lengths : lengths + lengths
+        let period = pattern.reduce(0, +)
+        precondition(period.isFinite && period > 0)
+        if pattern.indices.allSatisfy({ $0.isMultiple(of: 2) || pattern[$0] == 0 }) { return self }
+        var offset = phase.truncatingRemainder(dividingBy: period)
+        if offset < 0 { offset += period }
+        var initial = 0
+        while offset > 0 && offset >= pattern[initial] {
+            offset -= pattern[initial]
+            initial = (initial + 1) % pattern.count
+        }
+        var result = PathCore()
+        for contour in finiteContours.flattened(tolerance: tolerance) {
+            guard let first = contour.points.first else { continue }
+            let ends = Array(contour.points.dropFirst()) + (contour.closed ? [first] : [])
+            var index = initial
+            var remaining = pattern[index] - offset
+            var painting = false
+            func advance(at point: CGPoint) {
+                while remaining == 0 {
+                    if index.isMultiple(of: 2) && !painting {
+                        result.elements += [.move(point), .line(point)]
+                    }
+                    index = (index + 1) % pattern.count
+                    remaining = pattern[index]
+                    if !index.isMultiple(of: 2) && remaining > 0 { painting = false }
+                }
+            }
+            for (a, b) in zip(contour.points, ends) {
+                let delta = b - a
+                let length = delta.magnitude
+                precondition(length.isFinite)
+                var position: CGFloat = 0
+                advance(at: a)
+                if length == 0 && index.isMultiple(of: 2) && !painting {
+                    result.elements += [.move(a), .line(a)]
+                }
+                while position < length {
+                    let step = min(remaining, length - position)
+                    let next = position + step
+                    precondition(next > position, "Dash length is below coordinate precision")
+                    let start = a + delta * (position / length)
+                    let end = next == length ? b : a + delta * (next / length)
+                    if index.isMultiple(of: 2) {
+                        if !painting { result.elements.append(.move(start)) }
+                        result.elements.append(.line(end))
+                        painting = true
+                    }
+                    position = next
+                    remaining -= step
+                    advance(at: end)
+                }
+            }
+        }
+        return result
+    }
+}
+
+private extension CGPoint {
+    static func + (a: CGPoint, b: CGPoint) -> CGPoint { CGPoint(x: a.x + b.x, y: a.y + b.y) }
+    static func - (a: CGPoint, b: CGPoint) -> CGPoint { CGPoint(x: a.x - b.x, y: a.y - b.y) }
+    static func * (a: CGPoint, b: CGFloat) -> CGPoint { CGPoint(x: a.x * b, y: a.y * b) }
+    var left: CGPoint { CGPoint(x: -y, y: x) }
+    var magnitude: CGFloat { CGFloat(hypot(Double(x), Double(y))) }
+    var unit: CGPoint {
+        let length = magnitude
+        precondition(length.isFinite && length > 0)
+        return CGPoint(x: x / length, y: y / length)
+    }
+    func cross(_ other: CGPoint) -> CGFloat { x * other.y - y * other.x }
+}

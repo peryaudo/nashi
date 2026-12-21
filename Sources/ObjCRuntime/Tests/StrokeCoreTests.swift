@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import Foundation
+import XCTest
+
+final class StrokeCoreTests: FrameworkTestCase {
+    func testStrokeArithmetic() throws {
+        let target = try frameworks()
+        let work = try target.fresh("stroke-core")
+        let repository = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let sources = ["Sources/CoreGraphics/PathCore.swift", "Sources/CoreGraphics/StrokeCore.swift",
+                       "Sources/ObjCRuntime/Tests/Programs/StrokeCore/main.swift"]
+            .map { repository.appendingPathComponent($0).path }
+        let program = work.appendingPathComponent("stroke-core")
+        let command = [target.flags.swiftc, "-target", target.flags.triple] + target.flags.swiftc_flags
+            + ["-Xfrontend", "-import-module", "-Xfrontend", "CoreGraphics"] + sources
+            + target.flags.link_flags + ["-o", program.path]
+        let ended = try execute(command, in: work)
+        XCTAssertTrue(ended.silentSuccess, "status \(ended.status)\n\(ended.everything)")
+        guard ended.silentSuccess else { return }
+        try expectChecks(51, of: program)
+        for argument in ["negative-width", "nan-width", "infinite-width", "nan-limit", "infinite-limit",
+                         "nan-phase", "infinite-phase", "negative-dash", "nan-dash", "infinite-dash",
+                         "zero-period", "overflow-period", "zero-tolerance", "negative-tolerance",
+                         "nan-tolerance", "infinite-tolerance"] {
+            let invalid = try execute([program.path, argument], in: work)
+            XCTAssertTrue(invalid.signalled && invalid.status != 0, "expected a precondition trap for \(argument)")
+        }
+    }
+}
