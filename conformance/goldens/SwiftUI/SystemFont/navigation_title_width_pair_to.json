@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/SystemFont/navigation_title_width_pair_to",
+  "records": [
+    {
+      "key": "labelCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "label0.pointSize",
+      "kind": "value",
+      "value": 34.0
+    },
+    {
+      "key": "label0.frame",
+      "kind": "geometry",
+      "value": [16.0, 119.666667, 37.0, 40.666667]
+    },
+    {
+      "key": "label0.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label0.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "label0.titleAdvance",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.789063
+          }
+        ],
+        "width": 36.789063
+      }
+    },
+    {
+      "key": "label1.pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "label1.frame",
+      "kind": "geometry",
+      "value": [191.333333, 88.666667, 19.0, 20.666667]
+    },
+    {
+      "key": "label1.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label1.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "label1.titleAdvance",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.941519
+          }
+        ],
+        "width": 18.941519
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6e53f79792639cf45bb05e1d0d5982638ee2d63021c22c023472a29760a5a5c"
+}

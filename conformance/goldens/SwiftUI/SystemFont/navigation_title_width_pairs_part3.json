@@ -1,0 +1,3988 @@
+{
+  "probe": "SwiftUI/SystemFont/navigation_title_width_pairs_part3",
+  "records": [
+    {
+      "key": "labelCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "label0.pointSize",
+      "kind": "value",
+      "value": 34.0
+    },
+    {
+      "key": "label0.frame",
+      "kind": "geometry",
+      "value": [16.0, 119.666667, 44.666667, 40.666667]
+    },
+    {
+      "key": "label0.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label0.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "label0.titleAdvance",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 44.367676
+          }
+        ],
+        "width": 44.367676
+      }
+    },
+    {
+      "key": "label0.sample0",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 43.105957
+          }
+        ],
+        "width": 43.105957
+      }
+    },
+    {
+      "key": "label0.sample1",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.972656
+          }
+        ],
+        "width": 40.972656
+      }
+    },
+    {
+      "key": "label0.sample2",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 51.066406
+          }
+        ],
+        "width": 51.066406
+      }
+    },
+    {
+      "key": "label0.sample3",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.955078
+          }
+        ],
+        "width": 36.955078
+      }
+    },
+    {
+      "key": "label0.sample4",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.196289
+          }
+        ],
+        "width": 39.196289
+      }
+    },
+    {
+      "key": "label0.sample5",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.872559
+          }
+        ],
+        "width": 38.872559
+      }
+    },
+    {
+      "key": "label0.sample6",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.698242
+          }
+        ],
+        "width": 38.698242
+      }
+    },
+    {
+      "key": "label0.sample7",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.22998
+          }
+        ],
+        "width": 41.22998
+      }
+    },
+    {
+      "key": "label0.sample8",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.001953
+          }
+        ],
+        "width": 42.001953
+      }
+    },
+    {
+      "key": "label0.sample9",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.839355
+          }
+        ],
+        "width": 38.839355
+      }
+    },
+    {
+      "key": "label0.sample10",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.710938
+          }
+        ],
+        "width": 39.710938
+      }
+    },
+    {
+      "key": "label0.sample11",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.10498
+          }
+        ],
+        "width": 39.10498
+      }
+    },
+    {
+      "key": "label0.sample12",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.818848
+          }
+        ],
+        "width": 39.818848
+      }
+    },
+    {
+      "key": "label0.sample13",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.569336
+          }
+        ],
+        "width": 37.569336
+      }
+    },
+    {
+      "key": "label0.sample14",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.932617
+          }
+        ],
+        "width": 46.932617
+      }
+    },
+    {
+      "key": "label0.sample15",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.93457
+          }
+        ],
+        "width": 37.93457
+      }
+    },
+    {
+      "key": "label0.sample16",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 32.331543
+          }
+        ],
+        "width": 32.331543
+      }
+    },
+    {
+      "key": "label0.sample17",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 28.421875
+          }
+        ],
+        "width": 28.421875
+      }
+    },
+    {
+      "key": "label0.sample18",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.533203
+          }
+        ],
+        "width": 42.533203
+      }
+    },
+    {
+      "key": "label0.sample19",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.307617
+          }
+        ],
+        "width": 36.307617
+      }
+    },
+    {
+      "key": "label0.sample20",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.491211
+          }
+        ],
+        "width": 40.491211
+      }
+    },
+    {
+      "key": "label0.sample21",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.408691
+          }
+        ],
+        "width": 42.408691
+      }
+    },
+    {
+      "key": "label0.sample22",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 27.923828
+          }
+        ],
+        "width": 27.923828
+      }
+    },
+    {
+      "key": "label0.sample23",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 27.923828
+          }
+        ],
+        "width": 27.923828
+      }
+    },
+    {
+      "key": "label0.sample24",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 26.960938
+          }
+        ],
+        "width": 26.960938
+      }
+    },
+    {
+      "key": "label0.sample25",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 35.228516
+          }
+        ],
+        "width": 35.228516
+      }
+    },
+    {
+      "key": "label0.sample26",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.749023
+          }
+        ],
+        "width": 42.749023
+      }
+    },
+    {
+      "key": "label0.sample27",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.69873
+          }
+        ],
+        "width": 40.69873
+      }
+    },
+    {
+      "key": "label0.sample28",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 50.958496
+          }
+        ],
+        "width": 50.958496
+      }
+    },
+    {
+      "key": "label0.sample29",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.183105
+          }
+        ],
+        "width": 36.183105
+      }
+    },
+    {
+      "key": "label0.sample30",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.918457
+          }
+        ],
+        "width": 39.918457
+      }
+    },
+    {
+      "key": "label0.sample31",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.266602
+          }
+        ],
+        "width": 38.266602
+      }
+    },
+    {
+      "key": "label0.sample32",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.092285
+          }
+        ],
+        "width": 38.092285
+      }
+    },
+    {
+      "key": "label0.sample33",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.624023
+          }
+        ],
+        "width": 40.624023
+      }
+    },
+    {
+      "key": "label0.sample34",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.395996
+          }
+        ],
+        "width": 41.395996
+      }
+    },
+    {
+      "key": "label0.sample35",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.233398
+          }
+        ],
+        "width": 38.233398
+      }
+    },
+    {
+      "key": "label0.sample36",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.10498
+          }
+        ],
+        "width": 39.10498
+      }
+    },
+    {
+      "key": "label0.sample37",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.499023
+          }
+        ],
+        "width": 38.499023
+      }
+    },
+    {
+      "key": "label0.sample38",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.212891
+          }
+        ],
+        "width": 39.212891
+      }
+    },
+    {
+      "key": "label0.sample39",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.921875
+          }
+        ],
+        "width": 36.921875
+      }
+    },
+    {
+      "key": "label0.sample40",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.409668
+          }
+        ],
+        "width": 46.409668
+      }
+    },
+    {
+      "key": "label0.sample41",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.287109
+          }
+        ],
+        "width": 37.287109
+      }
+    },
+    {
+      "key": "label0.sample42",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 31.725586
+          }
+        ],
+        "width": 31.725586
+      }
+    },
+    {
+      "key": "label0.sample43",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 27.815918
+          }
+        ],
+        "width": 27.815918
+      }
+    },
+    {
+      "key": "label0.sample44",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.927246
+          }
+        ],
+        "width": 41.927246
+      }
+    },
+    {
+      "key": "label0.sample45",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 35.452637
+          }
+        ],
+        "width": 35.452637
+      }
+    },
+    {
+      "key": "label0.sample46",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.134277
+          }
+        ],
+        "width": 40.134277
+      }
+    },
+    {
+      "key": "label0.sample47",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.802734
+          }
+        ],
+        "width": 41.802734
+      }
+    },
+    {
+      "key": "label0.sample48",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 27.815918
+          }
+        ],
+        "width": 27.815918
+      }
+    },
+    {
+      "key": "label0.sample49",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 27.815918
+          }
+        ],
+        "width": 27.815918
+      }
+    },
+    {
+      "key": "label0.sample50",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 26.35498
+          }
+        ],
+        "width": 26.35498
+      }
+    },
+    {
+      "key": "label0.sample51",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 34.622559
+          }
+        ],
+        "width": 34.622559
+      }
+    },
+    {
+      "key": "label0.sample52",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 43.87793
+          }
+        ],
+        "width": 43.87793
+      }
+    },
+    {
+      "key": "label0.sample53",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.242676
+          }
+        ],
+        "width": 42.242676
+      }
+    },
+    {
+      "key": "label0.sample54",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 52.419434
+          }
+        ],
+        "width": 52.419434
+      }
+    },
+    {
+      "key": "label0.sample55",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.640137
+          }
+        ],
+        "width": 38.640137
+      }
+    },
+    {
+      "key": "label0.sample56",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.964355
+          }
+        ],
+        "width": 40.964355
+      }
+    },
+    {
+      "key": "label0.sample57",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.980469
+          }
+        ],
+        "width": 38.980469
+      }
+    },
+    {
+      "key": "label0.sample58",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.806152
+          }
+        ],
+        "width": 38.806152
+      }
+    },
+    {
+      "key": "label0.sample59",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.337891
+          }
+        ],
+        "width": 41.337891
+      }
+    },
+    {
+      "key": "label0.sample60",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.109863
+          }
+        ],
+        "width": 42.109863
+      }
+    },
+    {
+      "key": "label0.sample61",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.947266
+          }
+        ],
+        "width": 38.947266
+      }
+    },
+    {
+      "key": "label0.sample62",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.818848
+          }
+        ],
+        "width": 39.818848
+      }
+    },
+    {
+      "key": "label0.sample63",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.212891
+          }
+        ],
+        "width": 39.212891
+      }
+    },
+    {
+      "key": "label0.sample64",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.926758
+          }
+        ],
+        "width": 39.926758
+      }
+    },
+    {
+      "key": "label0.sample65",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.299805
+          }
+        ],
+        "width": 38.299805
+      }
+    },
+    {
+      "key": "label0.sample66",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 47.206543
+          }
+        ],
+        "width": 47.206543
+      }
+    },
+    {
+      "key": "label0.sample67",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.665039
+          }
+        ],
+        "width": 38.665039
+      }
+    },
+    {
+      "key": "label0.sample68",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 32.439453
+          }
+        ],
+        "width": 32.439453
+      }
+    },
+    {
+      "key": "label0.sample69",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 28.529785
+          }
+        ],
+        "width": 28.529785
+      }
+    },
+    {
+      "key": "label0.sample70",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.641113
+          }
+        ],
+        "width": 42.641113
+      }
+    },
+    {
+      "key": "label0.sample71",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.664551
+          }
+        ],
+        "width": 36.664551
+      }
+    },
+    {
+      "key": "label0.sample72",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.848145
+          }
+        ],
+        "width": 40.848145
+      }
+    },
+    {
+      "key": "label0.sample73",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.516602
+          }
+        ],
+        "width": 42.516602
+      }
+    },
+    {
+      "key": "label0.sample74",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 28.529785
+          }
+        ],
+        "width": 28.529785
+      }
+    },
+    {
+      "key": "label0.sample75",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 28.529785
+          }
+        ],
+        "width": 28.529785
+      }
+    },
+    {
+      "key": "label0.sample76",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 27.068848
+          }
+        ],
+        "width": 27.068848
+      }
+    },
+    {
+      "key": "label0.sample77",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 35.336426
+          }
+        ],
+        "width": 35.336426
+      }
+    },
+    {
+      "key": "label0.sample78",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.673828
+          }
+        ],
+        "width": 40.673828
+      }
+    },
+    {
+      "key": "label0.sample79",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.445801
+          }
+        ],
+        "width": 41.445801
+      }
+    },
+    {
+      "key": "label0.sample80",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 51.290527
+          }
+        ],
+        "width": 51.290527
+      }
+    },
+    {
+      "key": "label0.sample81",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.179199
+          }
+        ],
+        "width": 37.179199
+      }
+    },
+    {
+      "key": "label0.sample82",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.084473
+          }
+        ],
+        "width": 40.084473
+      }
+    },
+    {
+      "key": "label0.sample83",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.353516
+          }
+        ],
+        "width": 37.353516
+      }
+    },
+    {
+      "key": "label0.sample84",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.179199
+          }
+        ],
+        "width": 37.179199
+      }
+    },
+    {
+      "key": "label0.sample85",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.710938
+          }
+        ],
+        "width": 39.710938
+      }
+    },
+    {
+      "key": "label0.sample86",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.48291
+          }
+        ],
+        "width": 40.48291
+      }
+    },
+    {
+      "key": "label0.sample87",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.905273
+          }
+        ],
+        "width": 36.905273
+      }
+    },
+    {
+      "key": "label0.sample88",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.569336
+          }
+        ],
+        "width": 37.569336
+      }
+    },
+    {
+      "key": "label0.sample89",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.963379
+          }
+        ],
+        "width": 36.963379
+      }
+    },
+    {
+      "key": "label0.sample90",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 38.299805
+          }
+        ],
+        "width": 38.299805
+      }
+    },
+    {
+      "key": "label0.sample91",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 36.921875
+          }
+        ],
+        "width": 36.921875
+      }
+    },
+    {
+      "key": "label0.sample92",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 45.828613
+          }
+        ],
+        "width": 45.828613
+      }
+    },
+    {
+      "key": "label0.sample93",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 37.287109
+          }
+        ],
+        "width": 37.287109
+      }
+    },
+    {
+      "key": "label0.sample94",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 30.8125
+          }
+        ],
+        "width": 30.8125
+      }
+    },
+    {
+      "key": "label0.sample95",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 26.902832
+          }
+        ],
+        "width": 26.902832
+      }
+    },
+    {
+      "key": "label0.sample96",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 41.01416
+          }
+        ],
+        "width": 41.01416
+      }
+    },
+    {
+      "key": "label0.sample97",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 35.037598
+          }
+        ],
+        "width": 35.037598
+      }
+    },
+    {
+      "key": "label0.sample98",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.221191
+          }
+        ],
+        "width": 39.221191
+      }
+    },
+    {
+      "key": "label0.sample99",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 40.889648
+          }
+        ],
+        "width": 40.889648
+      }
+    },
+    {
+      "key": "label0.sample100",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 24.661621
+          }
+        ],
+        "width": 24.661621
+      }
+    },
+    {
+      "key": "label0.sample101",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 24.661621
+          }
+        ],
+        "width": 24.661621
+      }
+    },
+    {
+      "key": "label0.sample102",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 25.441895
+          }
+        ],
+        "width": 25.441895
+      }
+    },
+    {
+      "key": "label0.sample103",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 33.460449
+          }
+        ],
+        "width": 33.460449
+      }
+    },
+    {
+      "key": "label0.sample104",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 49.663574
+          }
+        ],
+        "width": 49.663574
+      }
+    },
+    {
+      "key": "label0.sample105",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 50.435547
+          }
+        ],
+        "width": 50.435547
+      }
+    },
+    {
+      "key": "label0.sample106",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 60.363281
+          }
+        ],
+        "width": 60.363281
+      }
+    },
+    {
+      "key": "label0.sample107",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.417969
+          }
+        ],
+        "width": 46.417969
+      }
+    },
+    {
+      "key": "label0.sample108",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 48.991211
+          }
+        ],
+        "width": 48.991211
+      }
+    },
+    {
+      "key": "label0.sample109",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.260254
+          }
+        ],
+        "width": 46.260254
+      }
+    },
+    {
+      "key": "label0.sample110",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.085938
+          }
+        ],
+        "width": 46.085938
+      }
+    },
+    {
+      "key": "label0.sample111",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 48.617676
+          }
+        ],
+        "width": 48.617676
+      }
+    },
+    {
+      "key": "label0.sample112",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 49.389648
+          }
+        ],
+        "width": 49.389648
+      }
+    },
+    {
+      "key": "label0.sample113",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 45.645996
+          }
+        ],
+        "width": 45.645996
+      }
+    },
+    {
+      "key": "label0.sample114",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.849609
+          }
+        ],
+        "width": 46.849609
+      }
+    },
+    {
+      "key": "label0.sample115",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.243652
+          }
+        ],
+        "width": 46.243652
+      }
+    },
+    {
+      "key": "label0.sample116",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 47.206543
+          }
+        ],
+        "width": 47.206543
+      }
+    },
+    {
+      "key": "label0.sample117",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 45.828613
+          }
+        ],
+        "width": 45.828613
+      }
+    },
+    {
+      "key": "label0.sample118",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 54.486328
+          }
+        ],
+        "width": 54.486328
+      }
+    },
+    {
+      "key": "label0.sample119",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 46.193848
+          }
+        ],
+        "width": 46.193848
+      }
+    },
+    {
+      "key": "label0.sample120",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 39.719238
+          }
+        ],
+        "width": 39.719238
+      }
+    },
+    {
+      "key": "label0.sample121",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 35.80957
+          }
+        ],
+        "width": 35.80957
+      }
+    },
+    {
+      "key": "label0.sample122",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 49.920898
+          }
+        ],
+        "width": 49.920898
+      }
+    },
+    {
+      "key": "label0.sample123",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 43.944336
+          }
+        ],
+        "width": 43.944336
+      }
+    },
+    {
+      "key": "label0.sample124",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 48.12793
+          }
+        ],
+        "width": 48.12793
+      }
+    },
+    {
+      "key": "label0.sample125",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 49.796387
+          }
+        ],
+        "width": 49.796387
+      }
+    },
+    {
+      "key": "label0.sample126",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 33.817383
+          }
+        ],
+        "width": 33.817383
+      }
+    },
+    {
+      "key": "label0.sample127",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 33.817383
+          }
+        ],
+        "width": 33.817383
+      }
+    },
+    {
+      "key": "label0.sample128",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 34.348633
+          }
+        ],
+        "width": 34.348633
+      }
+    },
+    {
+      "key": "label0.sample129",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 2],
+            "width": 42.367188
+          }
+        ],
+        "width": 42.367188
+      }
+    },
+    {
+      "key": "label1.pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "label1.frame",
+      "kind": "geometry",
+      "value": [189.666667, 88.666667, 22.333333, 20.666667]
+    },
+    {
+      "key": "label1.hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label1.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "label1.titleAdvance",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 22.108519
+          }
+        ],
+        "width": 22.108519
+      }
+    },
+    {
+      "key": "label1.sample0",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 21.078679
+          }
+        ],
+        "width": 21.078679
+      }
+    },
+    {
+      "key": "label1.sample1",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.520601
+          }
+        ],
+        "width": 20.520601
+      }
+    },
+    {
+      "key": "label1.sample2",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 25.454589
+          }
+        ],
+        "width": 25.454589
+      }
+    },
+    {
+      "key": "label1.sample3",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.020373
+          }
+        ],
+        "width": 19.020373
+      }
+    },
+    {
+      "key": "label1.sample4",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.787081
+          }
+        ],
+        "width": 19.787081
+      }
+    },
+    {
+      "key": "label1.sample5",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.490066
+          }
+        ],
+        "width": 19.490066
+      }
+    },
+    {
+      "key": "label1.sample6",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.433758
+          }
+        ],
+        "width": 19.433758
+      }
+    },
+    {
+      "key": "label1.sample7",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.702803
+          }
+        ],
+        "width": 20.702803
+      }
+    },
+    {
+      "key": "label1.sample8",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 21.038845
+          }
+        ],
+        "width": 21.038845
+      }
+    },
+    {
+      "key": "label1.sample9",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.278113
+          }
+        ],
+        "width": 19.278113
+      }
+    },
+    {
+      "key": "label1.sample10",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.844923
+          }
+        ],
+        "width": 19.844923
+      }
+    },
+    {
+      "key": "label1.sample11",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.520777
+          }
+        ],
+        "width": 19.520777
+      }
+    },
+    {
+      "key": "label1.sample12",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.880746
+          }
+        ],
+        "width": 19.880746
+      }
+    },
+    {
+      "key": "label1.sample13",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.785323
+          }
+        ],
+        "width": 18.785323
+      }
+    },
+    {
+      "key": "label1.sample14",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.080821
+          }
+        ],
+        "width": 23.080821
+      }
+    },
+    {
+      "key": "label1.sample15",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.946489
+          }
+        ],
+        "width": 18.946489
+      }
+    },
+    {
+      "key": "label1.sample16",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 16.138476
+          }
+        ],
+        "width": 16.138476
+      }
+    },
+    {
+      "key": "label1.sample17",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.122081
+          }
+        ],
+        "width": 14.122081
+      }
+    },
+    {
+      "key": "label1.sample18",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.7876
+          }
+        ],
+        "width": 20.7876
+      }
+    },
+    {
+      "key": "label1.sample19",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.476699
+          }
+        ],
+        "width": 17.476699
+      }
+    },
+    {
+      "key": "label1.sample20",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.176394
+          }
+        ],
+        "width": 20.176394
+      }
+    },
+    {
+      "key": "label1.sample21",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.740848
+          }
+        ],
+        "width": 20.740848
+      }
+    },
+    {
+      "key": "label1.sample22",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.865828
+          }
+        ],
+        "width": 14.865828
+      }
+    },
+    {
+      "key": "label1.sample23",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.865828
+          }
+        ],
+        "width": 14.865828
+      }
+    },
+    {
+      "key": "label1.sample24",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.01974
+          }
+        ],
+        "width": 14.01974
+      }
+    },
+    {
+      "key": "label1.sample25",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.646055
+          }
+        ],
+        "width": 17.646055
+      }
+    },
+    {
+      "key": "label1.sample26",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.86798
+          }
+        ],
+        "width": 20.86798
+      }
+    },
+    {
+      "key": "label1.sample27",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.196455
+          }
+        ],
+        "width": 20.196455
+      }
+    },
+    {
+      "key": "label1.sample28",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 25.130443
+          }
+        ],
+        "width": 25.130443
+      }
+    },
+    {
+      "key": "label1.sample29",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.669942
+          }
+        ],
+        "width": 18.669942
+      }
+    },
+    {
+      "key": "label1.sample30",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.384081
+          }
+        ],
+        "width": 19.384081
+      }
+    },
+    {
+      "key": "label1.sample31",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.16592
+          }
+        ],
+        "width": 19.16592
+      }
+    },
+    {
+      "key": "label1.sample32",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.109612
+          }
+        ],
+        "width": 19.109612
+      }
+    },
+    {
+      "key": "label1.sample33",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.378657
+          }
+        ],
+        "width": 20.378657
+      }
+    },
+    {
+      "key": "label1.sample34",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.714699
+          }
+        ],
+        "width": 20.714699
+      }
+    },
+    {
+      "key": "label1.sample35",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.953967
+          }
+        ],
+        "width": 18.953967
+      }
+    },
+    {
+      "key": "label1.sample36",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.520777
+          }
+        ],
+        "width": 19.520777
+      }
+    },
+    {
+      "key": "label1.sample37",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.196631
+          }
+        ],
+        "width": 19.196631
+      }
+    },
+    {
+      "key": "label1.sample38",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.5566
+          }
+        ],
+        "width": 19.5566
+      }
+    },
+    {
+      "key": "label1.sample39",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.600908
+          }
+        ],
+        "width": 18.600908
+      }
+    },
+    {
+      "key": "label1.sample40",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.009853
+          }
+        ],
+        "width": 23.009853
+      }
+    },
+    {
+      "key": "label1.sample41",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.762074
+          }
+        ],
+        "width": 18.762074
+      }
+    },
+    {
+      "key": "label1.sample42",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 15.81433
+          }
+        ],
+        "width": 15.81433
+      }
+    },
+    {
+      "key": "label1.sample43",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 13.797935
+          }
+        ],
+        "width": 13.797935
+      }
+    },
+    {
+      "key": "label1.sample44",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.463454
+          }
+        ],
+        "width": 20.463454
+      }
+    },
+    {
+      "key": "label1.sample45",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.567592
+          }
+        ],
+        "width": 17.567592
+      }
+    },
+    {
+      "key": "label1.sample46",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.852249
+          }
+        ],
+        "width": 19.852249
+      }
+    },
+    {
+      "key": "label1.sample47",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.495555
+          }
+        ],
+        "width": 20.495555
+      }
+    },
+    {
+      "key": "label1.sample48",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.760266
+          }
+        ],
+        "width": 14.760266
+      }
+    },
+    {
+      "key": "label1.sample49",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.760266
+          }
+        ],
+        "width": 14.760266
+      }
+    },
+    {
+      "key": "label1.sample50",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 13.695594
+          }
+        ],
+        "width": 13.695594
+      }
+    },
+    {
+      "key": "label1.sample51",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.321909
+          }
+        ],
+        "width": 17.321909
+      }
+    },
+    {
+      "key": "label1.sample52",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 21.612549
+          }
+        ],
+        "width": 21.612549
+      }
+    },
+    {
+      "key": "label1.sample53",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 21.080756
+          }
+        ],
+        "width": 21.080756
+      }
+    },
+    {
+      "key": "label1.sample54",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 26.014744
+          }
+        ],
+        "width": 26.014744
+      }
+    },
+    {
+      "key": "label1.sample55",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.467081
+          }
+        ],
+        "width": 19.467081
+      }
+    },
+    {
+      "key": "label1.sample56",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.347235
+          }
+        ],
+        "width": 20.347235
+      }
+    },
+    {
+      "key": "label1.sample57",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.52589
+          }
+        ],
+        "width": 19.52589
+      }
+    },
+    {
+      "key": "label1.sample58",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.469582
+          }
+        ],
+        "width": 19.469582
+      }
+    },
+    {
+      "key": "label1.sample59",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.738626
+          }
+        ],
+        "width": 20.738626
+      }
+    },
+    {
+      "key": "label1.sample60",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 21.074668
+          }
+        ],
+        "width": 21.074668
+      }
+    },
+    {
+      "key": "label1.sample61",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.313936
+          }
+        ],
+        "width": 19.313936
+      }
+    },
+    {
+      "key": "label1.sample62",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.880746
+          }
+        ],
+        "width": 19.880746
+      }
+    },
+    {
+      "key": "label1.sample63",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.5566
+          }
+        ],
+        "width": 19.5566
+      }
+    },
+    {
+      "key": "label1.sample64",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.916569
+          }
+        ],
+        "width": 19.916569
+      }
+    },
+    {
+      "key": "label1.sample65",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.179462
+          }
+        ],
+        "width": 19.179462
+      }
+    },
+    {
+      "key": "label1.sample66",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.47496
+          }
+        ],
+        "width": 23.47496
+      }
+    },
+    {
+      "key": "label1.sample67",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.340628
+          }
+        ],
+        "width": 19.340628
+      }
+    },
+    {
+      "key": "label1.sample68",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 16.397038
+          }
+        ],
+        "width": 16.397038
+      }
+    },
+    {
+      "key": "label1.sample69",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.157905
+          }
+        ],
+        "width": 14.157905
+      }
+    },
+    {
+      "key": "label1.sample70",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.823424
+          }
+        ],
+        "width": 20.823424
+      }
+    },
+    {
+      "key": "label1.sample71",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.927562
+          }
+        ],
+        "width": 17.927562
+      }
+    },
+    {
+      "key": "label1.sample72",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.212218
+          }
+        ],
+        "width": 20.212218
+      }
+    },
+    {
+      "key": "label1.sample73",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.855524
+          }
+        ],
+        "width": 20.855524
+      }
+    },
+    {
+      "key": "label1.sample74",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 15.120236
+          }
+        ],
+        "width": 15.120236
+      }
+    },
+    {
+      "key": "label1.sample75",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 15.120236
+          }
+        ],
+        "width": 15.120236
+      }
+    },
+    {
+      "key": "label1.sample76",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 14.055563
+          }
+        ],
+        "width": 14.055563
+      }
+    },
+    {
+      "key": "label1.sample77",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.681878
+          }
+        ],
+        "width": 17.681878
+      }
+    },
+    {
+      "key": "label1.sample78",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.765901
+          }
+        ],
+        "width": 19.765901
+      }
+    },
+    {
+      "key": "label1.sample79",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.531794
+          }
+        ],
+        "width": 20.531794
+      }
+    },
+    {
+      "key": "label1.sample80",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 25.465782
+          }
+        ],
+        "width": 25.465782
+      }
+    },
+    {
+      "key": "label1.sample81",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.110419
+          }
+        ],
+        "width": 19.110419
+      }
+    },
+    {
+      "key": "label1.sample82",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.88959
+          }
+        ],
+        "width": 19.88959
+      }
+    },
+    {
+      "key": "label1.sample83",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.788782
+          }
+        ],
+        "width": 18.788782
+      }
+    },
+    {
+      "key": "label1.sample84",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.732474
+          }
+        ],
+        "width": 18.732474
+      }
+    },
+    {
+      "key": "label1.sample85",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.001519
+          }
+        ],
+        "width": 20.001519
+      }
+    },
+    {
+      "key": "label1.sample86",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.337561
+          }
+        ],
+        "width": 20.337561
+      }
+    },
+    {
+      "key": "label1.sample87",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.271081
+          }
+        ],
+        "width": 18.271081
+      }
+    },
+    {
+      "key": "label1.sample88",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.785323
+          }
+        ],
+        "width": 18.785323
+      }
+    },
+    {
+      "key": "label1.sample89",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.461177
+          }
+        ],
+        "width": 18.461177
+      }
+    },
+    {
+      "key": "label1.sample90",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.179462
+          }
+        ],
+        "width": 19.179462
+      }
+    },
+    {
+      "key": "label1.sample91",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.442354
+          }
+        ],
+        "width": 18.442354
+      }
+    },
+    {
+      "key": "label1.sample92",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 22.737852
+          }
+        ],
+        "width": 22.737852
+      }
+    },
+    {
+      "key": "label1.sample93",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 18.60352
+          }
+        ],
+        "width": 18.60352
+      }
+    },
+    {
+      "key": "label1.sample94",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 15.542329
+          }
+        ],
+        "width": 15.542329
+      }
+    },
+    {
+      "key": "label1.sample95",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 13.420797
+          }
+        ],
+        "width": 13.420797
+      }
+    },
+    {
+      "key": "label1.sample96",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.972869
+          }
+        ],
+        "width": 19.972869
+      }
+    },
+    {
+      "key": "label1.sample97",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.190454
+          }
+        ],
+        "width": 17.190454
+      }
+    },
+    {
+      "key": "label1.sample98",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.47511
+          }
+        ],
+        "width": 19.47511
+      }
+    },
+    {
+      "key": "label1.sample99",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.118417
+          }
+        ],
+        "width": 20.118417
+      }
+    },
+    {
+      "key": "label1.sample100",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 13.19058
+          }
+        ],
+        "width": 13.19058
+      }
+    },
+    {
+      "key": "label1.sample101",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 13.19058
+          }
+        ],
+        "width": 13.19058
+      }
+    },
+    {
+      "key": "label1.sample102",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 13.318456
+          }
+        ],
+        "width": 13.318456
+      }
+    },
+    {
+      "key": "label1.sample103",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 16.699901
+          }
+        ],
+        "width": 16.699901
+      }
+    },
+    {
+      "key": "label1.sample104",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 24.061399
+          }
+        ],
+        "width": 24.061399
+      }
+    },
+    {
+      "key": "label1.sample105",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 24.879861
+          }
+        ],
+        "width": 24.879861
+      }
+    },
+    {
+      "key": "label1.sample106",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 29.813849
+          }
+        ],
+        "width": 29.813849
+      }
+    },
+    {
+      "key": "label1.sample107",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.405917
+          }
+        ],
+        "width": 23.405917
+      }
+    },
+    {
+      "key": "label1.sample108",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 24.185088
+          }
+        ],
+        "width": 24.185088
+      }
+    },
+    {
+      "key": "label1.sample109",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.08428
+          }
+        ],
+        "width": 23.08428
+      }
+    },
+    {
+      "key": "label1.sample110",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.027972
+          }
+        ],
+        "width": 23.027972
+      }
+    },
+    {
+      "key": "label1.sample111",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 24.297017
+          }
+        ],
+        "width": 24.297017
+      }
+    },
+    {
+      "key": "label1.sample112",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 24.633059
+          }
+        ],
+        "width": 24.633059
+      }
+    },
+    {
+      "key": "label1.sample113",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 22.623303
+          }
+        ],
+        "width": 22.623303
+      }
+    },
+    {
+      "key": "label1.sample114",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.080821
+          }
+        ],
+        "width": 23.080821
+      }
+    },
+    {
+      "key": "label1.sample115",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 22.756675
+          }
+        ],
+        "width": 22.756675
+      }
+    },
+    {
+      "key": "label1.sample116",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.47496
+          }
+        ],
+        "width": 23.47496
+      }
+    },
+    {
+      "key": "label1.sample117",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 22.737852
+          }
+        ],
+        "width": 22.737852
+      }
+    },
+    {
+      "key": "label1.sample118",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 27.03335
+          }
+        ],
+        "width": 27.03335
+      }
+    },
+    {
+      "key": "label1.sample119",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 22.899018
+          }
+        ],
+        "width": 22.899018
+      }
+    },
+    {
+      "key": "label1.sample120",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 19.864112
+          }
+        ],
+        "width": 19.864112
+      }
+    },
+    {
+      "key": "label1.sample121",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.716295
+          }
+        ],
+        "width": 17.716295
+      }
+    },
+    {
+      "key": "label1.sample122",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 24.268368
+          }
+        ],
+        "width": 24.268368
+      }
+    },
+    {
+      "key": "label1.sample123",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 21.485952
+          }
+        ],
+        "width": 21.485952
+      }
+    },
+    {
+      "key": "label1.sample124",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 23.770608
+          }
+        ],
+        "width": 23.770608
+      }
+    },
+    {
+      "key": "label1.sample125",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 24.413915
+          }
+        ],
+        "width": 24.413915
+      }
+    },
+    {
+      "key": "label1.sample126",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.486078
+          }
+        ],
+        "width": 17.486078
+      }
+    },
+    {
+      "key": "label1.sample127",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.486078
+          }
+        ],
+        "width": 17.486078
+      }
+    },
+    {
+      "key": "label1.sample128",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 17.613954
+          }
+        ],
+        "width": 17.613954
+      }
+    },
+    {
+      "key": "label1.sample129",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 2],
+            "width": 20.995399
+          }
+        ],
+        "width": 20.995399
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "value",
+      "value": ["oA", "oV", "oW", "oT", "oY", "oF", "oL", "oP", "oR", "oa", "oo", "oe", "ou", "ov", "ow", "oy", "of", "oi", "o0", "o1", "o2", "o9", "o.", "o,", "o ", "o-", "eA", "eV", "eW", "eT", "eY", "eF", "eL", "eP", "eR", "ea", "eo", "ee", "eu", "ev", "ew", "ey", "ef", "ei", "e0", "e1", "e2", "e9", "e.", "e,", "e ", "e-", "uA", "uV", "uW", "uT", "uY", "uF", "uL", "uP", "uR", "ua", "uo", "ue", "uu", "uv", "uw", "uy", "uf", "ui", "u0", "u1", "u2", "u9", "u.", "u,", "u ", "u-", "vA", "vV", "vW", "vT", "vY", "vF", "vL", "vP", "vR", "va", "vo", "ve", "vu", "vv", "vw", "vy", "vf", "vi", "v0", "v1", "v2", "v9", "v.", "v,", "v ", "v-", "wA", "wV", "wW", "wT", "wY", "wF", "wL", "wP", "wR", "wa", "wo", "we", "wu", "wv", "ww", "wy", "wf", "wi", "w0", "w1", "w2", "w9", "w.", "w,", "w ", "w-"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c242687a861b67932ad97da8b81c05a56af782cb5a65f3f9d81127e5138e20eb"
+}
