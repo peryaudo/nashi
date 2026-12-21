@@ -42,7 +42,7 @@ The revised Searchable judge reported 19/20 passing, with one failure and no tra
 
 - `state_on_appear`: owner, content and row evaluation counts, ordered body and appearance events, field text, binding writes and final frames now agree. The content and outer preference subscribers each record five event-log snapshots on the oracle and two on the target. The intermediate preference values are absent from the golden; the existing preference delivery implementation emits callbacks for changed values, and the target does not yet model the additional intermediate layout preference changes. The review probe set is closed, so this remains open here.
 
-The Searchable quarantine-repair item's public judge again reported 19/20 passing, with `state_on_appear` failing on the same two preference-event counts. It reported no quarantined public cases. Clearing the selected quarantine entries requires the probe author's revised observations and three matching oracle runs under PROMPT.md §7.2; the public judge alone cannot establish this.
+The Searchable quarantine-repair item's public judge again reported 19/20 passing, with `state_on_appear` failing on the same two preference-event counts. It reported no quarantined public cases.
 
 The final SystemFont judge reported 17/68 passing, 49 failures and 2 quarantined. The separately rerun resting_searchable_untitled case passed after restoring fractional-point magnifier geometry. The SystemFont transition snapshots still have the system navigation title width differences documented in [SearchableField](SearchableField.md). The judge reports 74.333333 points on the oracle versus 77.666667 on the target for the large title, and 37 versus 39 for the inline title. The affected transition probes are:
 
@@ -51,3 +51,7 @@ The final SystemFont judge reported 17/68 passing, 49 failures and 2 quarantined
 - `search_transition_search_environment`, `search_transition_state_on_appear`, `search_transition_string_clear_prompt`, `search_transition_string_empty_prompt`, `search_transition_string_prompt`
 
 The appearance snapshot also has the preference-event difference above. The two previously quarantined SystemFont cases remain `search_transition_clear_binding` and `search_transition_dismiss_inactive`, with no golden. Other pre-existing SystemFont differences are in [SystemFont](SystemFont.md).
+
+## Quarantine repair
+
+The selected quarantine entries still require investigation. Compare the simulator runs at each existing input and retain the observations that agree, including the bound and displayed query, binding writes, search environment and settled results wherever those values are stable. If intermediate layout or callback observations disagree, establish which observations vary before narrowing the recording. Three matching oracle runs are required by PROMPT.md §7.2. There is currently no established reason that stable observations cannot be recorded.
