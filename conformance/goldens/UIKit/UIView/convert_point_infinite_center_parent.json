@@ -1,0 +1,368 @@
+{
+  "probe": "UIKit/UIView/convert_point_infinite_center_parent",
+  "records": [
+    {
+      "key": "positiveXCenterClasses",
+      "kind": "value",
+      "value": ["positiveInfinity", "finite"]
+    },
+    {
+      "key": "positiveXCenterFiniteValues",
+      "kind": "value",
+      "value": [41.0]
+    },
+    {
+      "key": "positiveXOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveXOutToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveXOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveXOutFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveXIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveXIntoToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveXIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveXIntoFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveXLayerOutToClasses",
+      "kind": "value",
+      "value": ["positiveInfinity", "finite"]
+    },
+    {
+      "key": "positiveXLayerOutToFiniteValues",
+      "kind": "value",
+      "value": [37.0]
+    },
+    {
+      "key": "positiveXLayerOutFromClasses",
+      "kind": "value",
+      "value": ["positiveInfinity", "finite"]
+    },
+    {
+      "key": "positiveXLayerOutFromFiniteValues",
+      "kind": "value",
+      "value": [37.0]
+    },
+    {
+      "key": "positiveXLayerIntoToClasses",
+      "kind": "value",
+      "value": ["negativeInfinity", "nan"]
+    },
+    {
+      "key": "positiveXLayerIntoToFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "positiveXLayerIntoFromClasses",
+      "kind": "value",
+      "value": ["negativeInfinity", "nan"]
+    },
+    {
+      "key": "positiveXLayerIntoFromFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negativeXCenterClasses",
+      "kind": "value",
+      "value": ["negativeInfinity", "finite"]
+    },
+    {
+      "key": "negativeXCenterFiniteValues",
+      "kind": "value",
+      "value": [41.0]
+    },
+    {
+      "key": "negativeXOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeXOutToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeXOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeXOutFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeXIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeXIntoToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeXIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeXIntoFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeXLayerOutToClasses",
+      "kind": "value",
+      "value": ["negativeInfinity", "finite"]
+    },
+    {
+      "key": "negativeXLayerOutToFiniteValues",
+      "kind": "value",
+      "value": [37.0]
+    },
+    {
+      "key": "negativeXLayerOutFromClasses",
+      "kind": "value",
+      "value": ["negativeInfinity", "finite"]
+    },
+    {
+      "key": "negativeXLayerOutFromFiniteValues",
+      "kind": "value",
+      "value": [37.0]
+    },
+    {
+      "key": "negativeXLayerIntoToClasses",
+      "kind": "value",
+      "value": ["positiveInfinity", "nan"]
+    },
+    {
+      "key": "negativeXLayerIntoToFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negativeXLayerIntoFromClasses",
+      "kind": "value",
+      "value": ["positiveInfinity", "nan"]
+    },
+    {
+      "key": "negativeXLayerIntoFromFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "positiveYCenterClasses",
+      "kind": "value",
+      "value": ["finite", "positiveInfinity"]
+    },
+    {
+      "key": "positiveYCenterFiniteValues",
+      "kind": "value",
+      "value": [53.0]
+    },
+    {
+      "key": "positiveYOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveYOutToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveYOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveYOutFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveYIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveYIntoToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveYIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "positiveYIntoFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "positiveYLayerOutToClasses",
+      "kind": "value",
+      "value": ["finite", "positiveInfinity"]
+    },
+    {
+      "key": "positiveYLayerOutToFiniteValues",
+      "kind": "value",
+      "value": [19.0]
+    },
+    {
+      "key": "positiveYLayerOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "positiveInfinity"]
+    },
+    {
+      "key": "positiveYLayerOutFromFiniteValues",
+      "kind": "value",
+      "value": [19.0]
+    },
+    {
+      "key": "positiveYLayerIntoToClasses",
+      "kind": "value",
+      "value": ["nan", "negativeInfinity"]
+    },
+    {
+      "key": "positiveYLayerIntoToFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "positiveYLayerIntoFromClasses",
+      "kind": "value",
+      "value": ["nan", "negativeInfinity"]
+    },
+    {
+      "key": "positiveYLayerIntoFromFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negativeYCenterClasses",
+      "kind": "value",
+      "value": ["finite", "negativeInfinity"]
+    },
+    {
+      "key": "negativeYCenterFiniteValues",
+      "kind": "value",
+      "value": [53.0]
+    },
+    {
+      "key": "negativeYOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeYOutToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeYOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeYOutFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeYIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeYIntoToFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeYIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "negativeYIntoFromFiniteValues",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307]
+    },
+    {
+      "key": "negativeYLayerOutToClasses",
+      "kind": "value",
+      "value": ["finite", "negativeInfinity"]
+    },
+    {
+      "key": "negativeYLayerOutToFiniteValues",
+      "kind": "value",
+      "value": [19.0]
+    },
+    {
+      "key": "negativeYLayerOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "negativeInfinity"]
+    },
+    {
+      "key": "negativeYLayerOutFromFiniteValues",
+      "kind": "value",
+      "value": [19.0]
+    },
+    {
+      "key": "negativeYLayerIntoToClasses",
+      "kind": "value",
+      "value": ["nan", "positiveInfinity"]
+    },
+    {
+      "key": "negativeYLayerIntoToFiniteValues",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negativeYLayerIntoFromClasses",
+      "kind": "value",
+      "value": ["nan", "positiveInfinity"]
+    },
+    {
+      "key": "negativeYLayerIntoFromFiniteValues",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e65e08481a60ef6cf09b4823f6f586e8c025da19e746e729a74c6493f3410ef2"
+}
