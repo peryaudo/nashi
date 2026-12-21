@@ -29,7 +29,7 @@ private final class ReleaseLogWillReparentSelf {
 private final class ReleaseViewWillReparentSelf: UIView {
     var label = "?"
     var log: ReleaseLogWillReparentSelf?
-    var onDetach: (() -> Void)?
+    var onDetach: (@MainActor () -> Void)?
 
     private func runDetachAction() {
         guard let action = onDetach else { return }
@@ -91,6 +91,7 @@ func probe_UIKit_UIView_callbacks_parent_release_will_reparent_self(_ r: Recorde
         log.entries.removeAll()
         a.onDetach = { [weak a] in
             log.actionCount += 1
+            @MainActor
             func layerParent(_ view: UIView?) -> String {
                 guard let layer = view?.layer.superlayer else { return "nil" }
                 if layer === destination.layer { return "destination" }
