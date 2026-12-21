@@ -281,7 +281,8 @@ def explained_probes(tip, key, current, landings):
             undecided.remove(probe)
             current_entries = gap_entries(tip, probe)
             if key[1] == "Quarantined" and probe not in continuous_quarantine(commit, tip):
-                changed.add(probe)
+                if probe not in continuous_quarantine(latest_commit, tip):
+                    changed.add(probe)
             elif entries == current_entries and not paths_changed(commit, tip, source, golden):
                 explained.add(probe)
             # An edit already present at the latest repair follows that repair's judgment rule.

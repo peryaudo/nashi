@@ -773,6 +773,27 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         self.assertNotIn(f"`{other}`", line)
         self.assertEqual((self.path / QUARANTINE).read_text(), quarantine)
 
+    def test_repair_after_requarantine_waits_for_fresh_oracle_judgment(self):
+        quarantine = f"{PROBE} oracle: 3 runs did not agree\n"
+        self.commit(QUARANTINE, quarantine)
+        notes = f"docs/known-gaps/{AREA}.md"
+        first, _ = self.land_repair("Quarantined", notes=notes,
+                                    explanation=f"- `{PROBE}`: Varies on the simulator itself.\n",
+                                    explained=(PROBE,))
+        self.commit(QUARANTINE, "")
+        self.commit(QUARANTINE, quarantine)
+        self.assertEqual(self.tick(), [])
+        second, line = self.land_repair("Quarantined", notes=notes)
+        self.assertEqual(self.tick(), [])
+        self.assert_no_requeue("Quarantined")
+        self.assert_probe_status("Quarantined", "awaiting_judgment")
+        self.record_oracle(PROBE, first)
+        self.assert_no_requeue("Quarantined")
+        self.record_oracle(PROBE, second)
+        self.assertEqual(self.tick(), [])
+        self.assertEqual(self.repair_lines("Quarantined"), [line])
+        self.assertEqual((self.path / QUARANTINE).read_text(), quarantine)
+
     def test_invalid_quarantine_explanation_record_fails_without_queueing(self):
         self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
         for explained in ([PROBE, PROBE], [AREA + "/not_listed"], ["Other/Area/probe"], None):

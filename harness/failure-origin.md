@@ -254,5 +254,7 @@ explanation also survives a later repair for another probe in the area.
 For quarantine, a version 3 record limits explanations to its recorded IDs.
 Removal from the disagreement quarantine and subsequent relisting invalidates
 the prior explanation even if the gap entry and probe bytes are unchanged.
+A relisting already present at the latest repair follows that repair's fresh
+judgment rule.
 Holdout identifiers stay out of known gaps and retain the judgment rule
 above.
