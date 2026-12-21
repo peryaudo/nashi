@@ -600,4 +600,12 @@ the source directory. The replay command
 builds and runs the same source with Nashi in a fresh session and checks
 exact record order and values through the same marker. Missing or stale
 goldens fail before build. The live judge retains its oracle response at
-`.build/app-launch/recorded-launch.json` and uses it for target comparison.
+`.build/app-launch/recorded-launch.json` before validating it, and retains
+raw target console output at `.build/app-launch/target.log` (empty if
+no target process was launched). The replay command accepts `--target-log`
+to select the latter file and reports both paths with the first differing
+record. A nonzero build prints the build command's output. A nonzero simctl
+launch console exit includes the tail of `console.log` in the response.
+The live judge retries only console-exit failures, up to three requests in
+total, retaining each failure as `failed-launch-<attempt>.json` alongside
+the final response.

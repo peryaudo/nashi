@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 import tarfile
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from test_oracle_app_tree import load
 import unittest
 
@@ -60,6 +60,45 @@ class LaunchTests(unittest.TestCase):
         self.assertIsNone(app_launch.records(raw.split(b"NASHI_LAUNCH_ACTIVE")[0]))
         self.assertIsNone(app_launch.records(b"NASHI_LAUNCH_ACTIVE"))
         self.assertIsNone(app_launch.records(b"NASHI_LAUNCH: \xff"))
+
+    def test_console_exit_includes_log_tail(self):
+        def exited(*args, stdout, **kwargs):
+            stdout.write(b"launch diagnostic\nlast line\n")
+            stdout.flush()
+            return Mock(returncode=17, poll=Mock(return_value=17))
+
+        with tempfile.TemporaryDirectory() as scratch, \
+                patch.object(app_launch.run, "prepare_simulator", return_value="device"), \
+                patch.object(app_launch, "uninstall_if_present"), \
+                patch.object(app_launch.run, "simctl"), \
+                patch.object(app_launch.subprocess, "Popen", side_effect=exited):
+            with self.assertRaisesRegex(ValueError, r"(?s)launch console failed \(status 17\).*launch diagnostic\nlast line"):
+                app_launch.capture(Path("fixture.app"), Path(scratch), {"locale": "en_US", "timezone": "UTC"})
+
+    def test_console_retry_retains_responses_and_stops(self):
+        failure = subprocess.CompletedProcess([], 1, json.dumps({"error": "ValueError: launch console failed (status 17)"}), "")
+        success = subprocess.CompletedProcess([], 0, json.dumps({"lines": ["main", "active"]}), "")
+        unrelated = subprocess.CompletedProcess([], 1, json.dumps({"error": "build failed"}), "")
+        with tempfile.TemporaryDirectory() as scratch:
+            golden = Path(scratch) / "recorded-launch.json"
+            for responses, expected in (([failure, success], success), ([failure] * 3, failure), ([unrelated], unrelated)):
+                with patch.object(subprocess, "run", side_effect=responses) as command:
+                    self.assertIs(request_launch(ROOT / "Tests", golden), expected)
+                    self.assertEqual(command.call_count, len(responses))
+                self.assertEqual(golden.read_text(), expected.stdout)
+                for attempt, response in enumerate(responses, 1):
+                    if response is failure:
+                        self.assertEqual(golden.with_name(f"failed-launch-{attempt}.json").read_text(), failure.stdout)
+
+    def test_first_difference(self):
+        replay = load("launch_replay", ROOT / "tools/app-launch-log")
+        self.assertIsNone(replay.first_difference(["main"], ["main"]))
+        self.assertEqual(replay.first_difference(["main", "active"], ["main", "late"]),
+                         "launch log differs at record 2: expected 'active', got 'late'")
+        self.assertEqual(replay.first_difference(["main"], []),
+                         "launch log differs at record 1: expected 'main', got (end of log)")
+        self.assertEqual(replay.first_difference([], ["main"]),
+                         "launch log differs at record 1: expected (end of log), got 'main'")
 
     def test_source_entries(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -123,28 +162,56 @@ class LaunchTests(unittest.TestCase):
                 app_launch.run.validate_launch_report(dict(report, **{key: value}), 0, "source", "env")
 
 
+def request_launch(source, golden):
+    # A landing returned simctl status 17 on a subsequent launch of this
+    # fixture. Give a console-exit failure two fresh requests (three total).
+    # Keep and print every response, including its console diagnostics.
+    for attempt in range(1, 4):
+        done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-launch",
+                               "--app-source", str(source.relative_to(ROOT)), "--checkout-daemon",
+                               "--timeout", "21600"], cwd=ROOT, capture_output=True, text=True, timeout=21660)
+        golden.write_text(done.stdout)
+        print(done.stdout, end="", flush=True)
+        if not done.returncode:
+            return done
+        print(done.stderr, end="", file=sys.stderr)
+        try:
+            report = json.loads(done.stdout)
+        except ValueError:
+            return done
+        if not isinstance(report, dict) or not str(report.get("error", "")).startswith("ValueError: launch console failed (status "):
+            return done
+        failure = golden.with_name(f"failed-launch-{attempt}.json")
+        failure.write_text(done.stdout)
+        print(f"Failed oracle response: {failure}", flush=True)
+    return done
+
+
 def live():
     base = ROOT / ".build/app-launch"
     base.mkdir(parents=True, exist_ok=True)
     golden = base / "recorded-launch.json"
     golden.unlink(missing_ok=True)
+    for attempt in range(1, 4):
+        golden.with_name(f"failed-launch-{attempt}.json").unlink(missing_ok=True)
+    target_log = base / "target.log"
+    target_log.write_bytes(b"")
+    print(f"Oracle response: {golden}\nTarget log: {target_log}", flush=True)
     with tempfile.TemporaryDirectory(dir=base) as scratch:
         app = Path(scratch) / "fixture"
         minimal_scenario.create(app, launch_only=True)
         source = app / "src"
         (source / "Sources/MinimalApp/main.swift").write_text(SOURCE)
-        done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-launch",
-                               "--app-source", str(source.relative_to(ROOT)), "--checkout-daemon",
-                               "--timeout", "21600"], cwd=ROOT, capture_output=True, text=True, timeout=21660)
-        print(done.stdout, end="")
+        done = request_launch(source, golden)
         if done.returncode:
-            print(done.stderr, end="", file=sys.stderr)
             return done.returncode
         report = json.loads(done.stdout)
+        target = subprocess.run([str(ROOT / "tools/app-launch-log"), str(source), str(golden),
+                                 "--target-log", str(target_log)], cwd=ROOT, timeout=600)
+        if target.returncode:
+            return target.returncode
         unittest.TestCase().assertEqual(report["lines"], ["main", "will key window false", "active"])
-        golden.write_text(done.stdout)
-        return subprocess.run([str(ROOT / "tools/app-launch-log"), str(source), str(golden)],
-                              cwd=ROOT, timeout=600).returncode
+        return 0
 
 
 if __name__ == "__main__":

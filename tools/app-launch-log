@@ -18,7 +18,18 @@ import app_launch
 import run
 
 
-def compare(source, golden):
+def first_difference(expected, actual):
+    for index in range(max(len(expected), len(actual))):
+        if index >= len(expected) or index >= len(actual) or expected[index] != actual[index]:
+            want = repr(expected[index]) if index < len(expected) else "(end of log)"
+            got = repr(actual[index]) if index < len(actual) else "(end of log)"
+            return f"launch log differs at record {index + 1}: expected {want}, got {got}"
+    return None
+
+
+def compare(source, golden, target_log):
+    target_log.write_bytes(b"")
+    print(f"Oracle response: {golden}\nTarget log: {target_log}", flush=True)
     pin, environment = run.load_pin(ROOT)
     digest = run.launch_fingerprint(source)
     report = run.strict_json(run.read_regular(golden, "launch golden"), "launch golden")
@@ -42,25 +53,31 @@ def compare(source, golden):
         if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
             raise ValueError("invalid target session")
         running = Path(scratch) / ".nashi/sessions" / session
-        pid = int((running / "pid").read_text())
-        if pid <= 0:
-            raise ValueError("invalid target PID")
-        fd = os.pidfd_open(pid)
+        output = running / "output.log"
         try:
-            actual = app_launch.wait_log(running / "output.log")
-            if actual != report["lines"]:
-                raise ValueError("launch log differs: expected %r, got %r" % (report["lines"], actual))
-        finally:
+            pid = int((running / "pid").read_text())
+            if pid <= 0:
+                raise ValueError("invalid target PID")
+            fd = os.pidfd_open(pid)
             try:
-                signal.pidfd_send_signal(fd, signal.SIGTERM)
-                poller = select.poll()
-                poller.register(fd, select.POLLIN)
-                if not poller.poll(2000):
-                    signal.pidfd_send_signal(fd, signal.SIGKILL)
-            except ProcessLookupError:
-                pass
+                actual = app_launch.wait_log(output)
             finally:
-                os.close(fd)
+                try:
+                    signal.pidfd_send_signal(fd, signal.SIGTERM)
+                    poller = select.poll()
+                    poller.register(fd, select.POLLIN)
+                    if not poller.poll(2000):
+                        signal.pidfd_send_signal(fd, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                finally:
+                    os.close(fd)
+        finally:
+            if os.path.lexists(output):
+                target_log.write_bytes(run.read_regular(output, "target launch log"))
+        difference = first_difference(report["lines"], actual)
+        if difference:
+            raise ValueError(difference)
     print("app-launch-log: PASS")
 
 
@@ -68,9 +85,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("source", type=Path)
     parser.add_argument("golden", type=Path)
+    parser.add_argument("--target-log", type=Path, default=ROOT / ".build/app-launch/target.log")
     args = parser.parse_args()
     try:
-        compare(args.source.absolute(), args.golden)
+        args.target_log.parent.mkdir(parents=True, exist_ok=True)
+        if args.golden.resolve() == args.target_log.resolve():
+            raise ValueError("target log must differ from launch golden")
+        compare(args.source.absolute(), args.golden.absolute(), args.target_log.absolute())
         return 0
     except (ValueError, OSError, subprocess.SubprocessError, KeyError, run.Stop) as error:
         print("app-launch-log: " + str(error), file=sys.stderr)

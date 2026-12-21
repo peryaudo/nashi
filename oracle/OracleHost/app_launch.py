@@ -73,6 +73,7 @@ def build(source, work, pin):
 
 def capture(app, work, pin):
     udid = run.prepare_simulator(pin)
+    log = work / "console.log"
     uninstall_if_present(udid, BUNDLE_ID)
     try:
         run.simctl(["install", udid, str(app)], "installing launch app")
@@ -80,7 +81,6 @@ def capture(app, work, pin):
         uninstall_if_present(udid, BUNDLE_ID)
         raise
     try:
-        log = work / "console.log"
         language = re.split(r"[_-]", pin["locale"])[0]
         with log.open("xb") as output:
             process = subprocess.Popen(["xcrun", "simctl", "launch", "--console",
@@ -101,7 +101,9 @@ def capture(app, work, pin):
                             process.kill()
                             process.wait()
                 elif status != 0:
-                    raise ValueError("launch console failed (status %d)" % status)
+                    tail = run.shorten(run.read_regular(log, "launch console").decode("utf-8", "replace"))
+                    raise ValueError("launch console failed (status %d), %s:\n%s" %
+                                         (status, log.name, tail or "(no log)"))
     finally:
         run.simctl(["uninstall", udid, BUNDLE_ID], "uninstalling launch app")
 
