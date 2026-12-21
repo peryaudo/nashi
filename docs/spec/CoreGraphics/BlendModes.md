@@ -5,7 +5,7 @@ Spec memo for compositing in a bitmap `CGContext`: the blend modes, the global a
 transparency layers (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): oracle goldens exist for 294 public probes. The added `fractional_coverage_six_modes` awaits an oracle run. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-20): oracle goldens exist for 295 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -383,8 +383,8 @@ agree with interpolating by the coverage,
 In particular, clear leaves half the destination at the edge regardless
 of global alpha. Exact intermediate byte rounding remains unspecified.
 
-These samples say nothing about the other modes, and no rule for all modes
-follows from them. Two rules are open for a partly covered pixel (coverage c):
+These four modes establish no rule for all modes. Consider two candidate rules
+for a partly covered pixel (coverage c):
 
 - **Interpolate:** `R = (1 - c) D + c composite(S g, D)`, g the global alpha.
 - **Scale the source:** `R = composite(S g c, D)`, the source's premultiplied
@@ -394,7 +394,7 @@ For the four sampled modes the second rule is excluded: it would give zero for
 clear at the edge and, for copy at global alpha 1, half the interior,
 (15,69,46,77), where the golden records (51,7,26,64) and (66,75,71,140).
 
-**Coverage at an edge for six further modes (oracle pending).**
+**Coverage at an edge for six further modes.**
 `fractional_coverage_six_modes` uses the same fractional rectangle, with destination
 (0.7, 0.5, 0.85) at alpha 0.75, opaque source (0.9, 0.3, 0.6) and global alpha
 0.8. With the formulas of U2–U4 and nearest-byte output, the two rules predict
@@ -410,9 +410,27 @@ The interior and untouched samples check the operands and full composite.
 | colorDodge | (188,120,202,217) | (217,120,217,217) |
 | colorBurn | (154,48,170,217) | (154,14,170,217) |
 
-The rule for each mode remains open until the oracle records its edge bytes.
-Compare each observed edge to both predictions and to the arithmetic mean of
-its recorded interior and untouched backdrop.
+The public golden `fractional_coverage_six_modes.json` records these RGBA bytes.
+Both half-covered edges agree for every mode, and the untouched backdrop is
+(134,96,163,191) in every case. The arithmetic mean column is calculated from
+the recorded interior and untouched backdrop.
+
+| Mode | Recorded edge | Recorded interior | Arithmetic mean | Rule supported by edge |
+|---|---|---|---|---|
+| sourceOut | (90,56,97,122) | (46,15,31,51) | (90,55.5,97,121) | Interpolate |
+| destinationAtop | (144,94,162,198) | (153,92,161,204) | (143.5,94,162,197.5) | Interpolate |
+| plusLighter | (226,126,224,255) | (255,157,255,255) | (194.5,126.5,209,223) | Scale the source |
+| plusDarker | (188,88,186,255) | (178,17,145,255) | (156,56.5,154,223) | Scale the source |
+| colorDodge | (217,120,217,217) | (242,144,242,242) | (188,120,202.5,216.5) | Scale the source |
+| colorBurn | (155,12,171,217) | (175,0,179,242) | (154.5,48,171,216.5) | Scale the source |
+
+For sourceOut and destinationAtop, every edge channel is within one byte of
+both the interpolation prediction and the recorded-sample mean. For plusLighter,
+plusDarker, colorDodge and colorBurn, every edge channel is within two bytes of
+the scaled-source prediction, while at least one channel differs from both the
+interpolation prediction and the recorded-sample mean by more than two bytes.
+The measured modes therefore support different coverage rules at these operands
+and global alpha. Exact intermediate rounding remains unspecified.
 
 **U12.** In the noneSkipLast format, the center's stored RGBA-sized bytes are
 as follows, even though the fourth byte has no declared alpha semantics.
