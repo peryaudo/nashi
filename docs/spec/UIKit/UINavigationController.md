@@ -70,7 +70,7 @@ a vertical axis (from iOS 27) they say nothing about the pinned iOS 26.2.
 - `UILabel` is declared with `text`, `font` and its two initializers, with entries under `UIKit/UILabel` and `membersTranscribed` false.
   No public API says what text the bar shows or where. A probe can find the label among the bar's subviews by a
   cast to `UILabel` and read both. The bar makes its label through an internal initializer. TextInput R1 also supports
-  constructing the label with `init(frame:)`; the coder initializer still traps. Single-line label drawing uses the label color and the existing font outline backend, clipped to its bounds.
+  constructing the label with `init(frame:)`; the coder initializer still traps. Single-line navigation title drawing uses the owner-supplied label color and the existing font outline backend, clipped to its bounds.
 
 - Seven types that members of the bar and the item name are declared without behavior: see "Types declared for the members that name them".
 
@@ -540,10 +540,12 @@ recorded explicitly. The fresh oracle goldens record the calibrated fit relation
 The launch of `clean-architecture-swiftui` creates a large title label in the
 list hierarchy. The earlier `UILabel` stored its text and font but supplied no
 layer contents, so the session screenshot renderer had no glyphs to composite.
-The label now renders the first line into its own bounds at the screen scale
+The bar and SwiftUI list title owners assign the label drawing color. The
+label then renders the first line into its own bounds at the screen scale
 using the selected font and the light appearance of `UIColor.label` (the
 semantic palette recorded in `docs/spec/UIKit/UIColor.md`, U33–U35). No view
-geometry is changed.
+geometry is changed. Ordinary labels, back-button titles, search labels and
+refresh status labels still await their drawing behavior and color.
 The scene rendering unit test checks the color inside the title's frame and
 the absence of that color outside its horizontal extent.
 

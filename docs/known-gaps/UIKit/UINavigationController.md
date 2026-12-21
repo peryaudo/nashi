@@ -78,7 +78,7 @@ probe, and have their entries under an area of their own name (`UIKit/UIBarMetri
 
 `UILabel` supports the title of the bar and inherited responder behavior (TextInput R1). Its entry is under `UIKit/UILabel` with
 `membersTranscribed` false; `text` and `font` are the members declared. `init(frame:)` constructs the view, while `init(coder:)`
-traps. Single-line text drawing is implemented. Multiline, truncation, configurable text color and alignment, and the remaining label-specific behavior are gaps.
+traps. Single-line navigation title drawing is implemented. Ordinary label drawing, back-button title drawing and color, multiline, truncation, configurable text color and alignment, and the remaining label-specific behavior are gaps.
 
 ## Structural snapshots
 

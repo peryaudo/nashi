@@ -2431,6 +2431,22 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 }
                 precondition(inside > 20 && backgroundInside > 20 && outside == 0,
                              "title pixels: inside \(inside), outside \(outside), background \(backgroundInside), frame \(frame)")
+                // Only navigation title owners supply a drawing color.
+                let plainLabel = UILabel(frame: CGRect(x: 0, y: 0, width: 100, height: 34))
+                plainLabel.text = "Ordinary"
+                plainLabel.layoutIfNeeded()
+                precondition(plainLabel.layer.contents == nil)
+
+                let bar = UINavigationBar(frame: CGRect(x: 0, y: 0, width: 402, height: 54))
+                let previous = UINavigationItem(title: "Previous")
+                previous.backButtonTitle = "Return"
+                bar.setItems([previous, UINavigationItem(title: "Detail")], animated: false)
+                bar.layoutIfNeeded()
+                let barLabels = labels(bar)
+                let back = barLabels.filter { $0.text == "Return" }
+                let detail = barLabels.filter { $0.text == "Detail" }
+                precondition(back.count == 1 && back[0].layer.contents == nil)
+                precondition(detail.count == 1 && detail[0].layer.contents is CGImage)
                 print("large title verified")
                 exit(0)
             }

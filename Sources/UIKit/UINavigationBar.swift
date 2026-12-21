@@ -102,7 +102,8 @@ open class UINavigationBar: UIView {
         }
         let container = NavigationBarContent(frame: containerFrame)
         container.isUserInteractionEnabled = false
-        let label = UILabel(navigationFrame: frame.offsetBy(dx: -containerFrame.minX, dy: -containerFrame.minY))
+        let label = UILabel(navigationFrame: frame.offsetBy(dx: -containerFrame.minX, dy: -containerFrame.minY),
+                            drawingColor: .label)
         label.backgroundColor = .clear
         label.text = title
         label.font = font

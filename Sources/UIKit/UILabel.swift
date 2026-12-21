@@ -11,25 +11,34 @@ import QuartzCore
 @_silgen_name("_NashiFillGlyphOutlines")
 private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
 
-/// Single-line text and font storage, drawing, and inherited view behavior.
+/// Text and font storage, with single-line drawing for labels configured by their owner.
 @MainActor
 @objc(UILabel)
 open class UILabel: UIView {
-    public override init(frame: CGRect) { super.init(frame: frame) }
+    private let drawingColor: UIColor?
+
+    public override init(frame: CGRect) {
+        drawingColor = nil
+        super.init(frame: frame)
+    }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
-    internal init(navigationFrame: CGRect) { super.init(frame: navigationFrame) }
-    open var text: String? { didSet { setNeedsLayout() } }
+    internal init(navigationFrame: CGRect, drawingColor: UIColor? = nil) {
+        self.drawingColor = drawingColor
+        super.init(frame: navigationFrame)
+    }
+    open var text: String? { didSet { if drawingColor != nil { setNeedsLayout() } } }
     private var storedFont = UIFont.systemFont(ofSize: 17)
     open var font: UIFont! {
         get { storedFont }
         set {
             storedFont = newValue ?? UIFont.systemFont(ofSize: 17)
-            setNeedsLayout()
+            if drawingColor != nil { setNeedsLayout() }
         }
     }
 
     open override func layoutSubviews() {
         super.layoutSubviews()
+        guard let drawingColor else { return }
         layer.contents = nil
         guard let text, !text.isEmpty, !bounds.isEmpty, font.pointSize.isFinite, font.pointSize > 0 else { return }
         let scale = window?.screen.scale ?? UIScreen.main.scale
@@ -40,7 +49,7 @@ open class UILabel: UIView {
                                       bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
         let line = String(text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).first ?? "")
         context.scaleBy(x: scale, y: scale)
-        context.setFillColor(UIColor.label.cgColor)
+        context.setFillColor(drawingColor.cgColor)
         context.translateBy(x: 0, y: (bounds.height - font.ascender - font.descender) / 2)
         let ratio = font.pointSize / CGFloat(font.face.units)
         context.scaleBy(x: ratio, y: ratio)
@@ -55,7 +64,7 @@ open class UILabel: UIView {
 @usableFromInline
 @MainActor
 internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
-    UILabel(navigationFrame: frame)
+    UILabel(navigationFrame: frame, drawingColor: .label)
 }
 
 // Search placeholders use a dedicated internal label in the hosted field.

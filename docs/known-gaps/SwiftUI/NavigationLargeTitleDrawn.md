@@ -3,7 +3,12 @@
 
 The large title in the ordinary and list-backed stacks is now drawn by
 `UILabel`. The target scene test samples the label's frame and its surroundings
-using the same bitmap transform as session screenshots.
+using the same bitmap transform as session screenshots. The title owners
+supply the label color. Search placeholders, refresh status, back-button
+titles and ordinary labels still await their drawing behavior and colors.
+The revised scene test also verifies the inline navigation title has rendered
+contents while ordinary and back-button title labels have none. The build
+and revised test passed.
 
 Exact glyph shape and advances depend on the substitute font. Long-title
 truncation, multiline layout and dark appearance remain unverified, as described
