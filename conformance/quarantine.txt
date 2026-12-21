@@ -1,2 +1,5 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
 SwiftUI/SystemFont/search_transition_dismiss_inactive_body_counts oracle: 3 runs did not agree
+SwiftUI/SystemFont/search_transition_clear_ap_reordered_row_lifecycle oracle: 3 runs did not agree
+SwiftUI/SystemFont/search_transition_clear_ap_row_lifecycle oracle: 3 runs did not agree
+SwiftUI/SystemFont/search_transition_clear_ch_reordered_row_lifecycle oracle: 3 runs did not agree
