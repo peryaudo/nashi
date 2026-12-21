@@ -522,8 +522,16 @@ class Item(ItemStart):
             self.planner = dict(item=self.item, exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
             if self.kind == "fuzz":
                 return self.fuzz_work(ran)
+            if ran["exit"] != 0:
+                return self.command_repair_task()
+            if not self.steps.branch_changes(self.wt, []) and not self.steps.behind_main(self.wt):
+                self.finish_clean_command("the app command passed")
         elif not self.args.get("baseline"):
             return "Do the item: implement it in the item worktree and commit."
+
+    def command_repair_task(self):
+        return ("Repair the command failure in the item worktree and commit. "
+                f"The command exited {self.planner['exit']}:\n{self.planner['result']}")
 
     def fuzz_status(self, ran, command, accepted, *, oracle=False):
         if ran and ran["exit"] in accepted:
@@ -536,9 +544,10 @@ class Item(ItemStart):
     def fuzz_work(self, ran):
         self.fuzz_status(ran, "the fuzz command", (0, 1), oracle=True)
         report = fuzz_report(ran)
-        if report is None and "fuzz" not in self.planner and ran["exit"] == 0 and not any(
+        if report is None and "fuzz" not in self.planner and not any(
                 line.startswith("{") for line in ran.get("output", "").splitlines()):
-            return  # A command with no fuzz report keeps the ordinary command result.
+            # A command without a differential fuzz report follows ordinary command repair.
+            return self.command_repair_task() if ran["exit"] else None
         if report is None:
             self.defect("the fuzz command did not give a valid summary")
         module, cases, diffs, paths = (report.get(key) for key in ("module", "cases", "diffs", "diff_files"))
@@ -554,8 +563,8 @@ class Item(ItemStart):
             self.defect("the repeated fuzz command changed its module or case count")
         stats = self.planner["fuzz"] = dict(module=module, cases=cases, diffs=diffs, minimized=0, passed=None)
         if not diffs:
-            if not self.steps.branch_changes(self.wt, []):
-                self.finish_fuzz("the fuzz run found zero diffs")
+            if not self.steps.branch_changes(self.wt, []) and not self.steps.behind_main(self.wt):
+                self.finish_clean_command("the fuzz run found zero diffs")
             return None
         regressions = []
         for path in paths:
@@ -574,14 +583,18 @@ class Item(ItemStart):
             self.stale_fuzz_runs = History()
             return self.fuzz_repair_task(module, "Repair these committed cases:\n" + "\n".join(regressions))
         if self.stale_fuzz_runs.record([(path,) for path in paths]) == "stuck":
-            self.stuck("the fuzz command keeps reporting diffs that no longer differ in the minimizer")
+            if not self.steps.branch_changes(self.wt, []):
+                self.stuck("the fuzz command keeps reporting diffs that no longer differ in the minimizer")
+            # The recorded regressions pass. Let landing judge the committed work and
+            # make its final command verdict, even if the remaining diffs are stale.
+            self.planner.pop("fuzz")
 
-    def finish_fuzz(self, reason):
+    def finish_clean_command(self, reason):
         if self.resume == "Work":
             self.completed("Work")
         abandoned = self.run(".", f"harness/item abandon {self.item}")
         if not abandoned or abandoned["exit"] != 0:
-            self.defect("could not remove the clean fuzz item's worktree and branch")
+            self.defect("could not remove the clean command item's worktree and branch")
         self.finish("landed", reason)
 
     def minimize_fuzz_diff(self, module, path):
@@ -631,8 +644,8 @@ class Item(ItemStart):
             self.planner.update(exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
             if task := self.fuzz_work(ran):
                 return task
-            stats = self.planner["fuzz"]
-            if not stats["diffs"]:
+            stats = self.planner.get("fuzz")
+            if not stats or not stats["diffs"]:
                 return None
 
     def judge_fuzz_regressions(self, stats):
@@ -993,7 +1006,16 @@ class Item(ItemStart):
                     if listing_report["resolved"]:
                         # Main gained a listing while pre-landing lints were running.
                         continue
-                ran = self.run(".", f"harness/land {self.item}")
+                command = f"harness/land {self.item}"
+                if self.kind in ("app", "fuzz"):
+                    match = re.search(r"`([^`]+)`", self.goal)
+                    if not match:
+                        self.stuck("the goal of a fuzz or app item must name its command between backquotes")
+                    check = match[1]
+                    if self.kind == "fuzz":
+                        check = "export NASHI_FUZZ_RECHECK_DIFFS=1 && " + check
+                    command += " --command " + quote(check)
+                ran = self.run(".", command)
                 land = parsed(ran)
                 if land is None:
                     self.defect("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
@@ -1016,6 +1038,17 @@ class Item(ItemStart):
             if status == "merged":
                 if code != 0 or not text(land.get("commit")):
                     self.defect("invalid merged report from harness/land")
+                if self.kind in ("app", "fuzz"):
+                    final = land.get("command")
+                    if (not isinstance(final, dict) or type(final.get("exit")) is not int
+                            or not isinstance(final.get("result"), str)):
+                        self.defect("missing command verdict from harness/land")
+                    self.planner.update(item=self.item, exit=final["exit"], result=final["result"])
+                    if final["exit"] != 0:
+                        self.planner.pop("fuzz", None)
+                        self.planner.update(commit=land["commit"])
+                        self.stuck(f"command exited {final['exit']} on landed commit {land['commit']}:\n"
+                                   + final["result"])
                 self.finish("landed", land["commit"])
             if status == "error" and code == 1 and text(land.get("reason")):
                 self.landing_error("harness/land", land)

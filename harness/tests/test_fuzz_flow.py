@@ -13,6 +13,7 @@ RERUN = "export NASHI_FUZZ_RECHECK_DIFFS=1 && " + RUN
 RECORD_RUN = RUN + " --record-only"
 MINIMIZE = "fuzz/minimize/minimize --module Foundation --"
 JUDGE = "tools/conform --regressions --modules Foundation"
+LAND = f"harness/land {ITEM} --command '{RERUN}'"
 
 
 def diff_file(index):
@@ -31,7 +32,7 @@ def reply(report, *, code=0):
 
 
 class FuzzSteps(Steps):
-    def __init__(self, diffs, stale=(), verdicts=(), *, summary=None, resume=None, reruns=((),), kept=False, changes=False):
+    def __init__(self, diffs, stale=(), verdicts=(), *, summary=None, resume=None, reruns=((),), kept=False, changes=False, final_exit=0):
         super().__init__(Path(__file__).resolve().parents[1] / "flows/fix.py")
         self.diffs = diffs
         self.stale = stale
@@ -45,6 +46,7 @@ class FuzzSteps(Steps):
         self.kept = kept
         self.changes = changes
         self.minimized = {}
+        self.final_exit = final_exit
 
     def kept_branch(self, slug):
         return self.kept
@@ -93,6 +95,11 @@ class FuzzSteps(Steps):
             self.minimized[index] = ordinal
             return reply(dict(module="Foundation", regressions=[] if index in self.stale else [regression(index, ordinal)],
                               not_differing=[f"s{index}"] if index in self.stale else []))
+        if command == LAND:
+            report = dict(module="Foundation", cases=20, diffs=0, diff_files=[])
+            result = "final command still fails" if self.final_exit else reply(report)["tail"]
+            return dict(exit=0, json=json.dumps(dict(status="merged", commit="abc",
+                                                    command=dict(exit=self.final_exit, result=result))), tail="")
         if command == JUDGE:
             code = next(self.verdicts)
             return dict(exit=code, tail="FAIL regression Foundation/s0" if code else "conform: regression cases PASS")
@@ -135,7 +142,7 @@ class FuzzFlowTests(unittest.TestCase):
         self.assertEqual(actions, [RUN, *(f"{MINIMIZE} '{diff_file(i)}'" for i in range(3)), commit,
                                    "nashi-implementer", JUDGE, "nashi-implementer", JUDGE,
                                    RERUN, f"{MINIMIZE} '{diff_file(4)}'", actions[11],
-                                   "nashi-implementer", JUDGE, RERUN, "nashi-reviewer", f"harness/land {ITEM}"])
+                                   "nashi-implementer", JUDGE, RERUN, "nashi-reviewer", LAND])
         self.assertTrue(commit.startswith(f"git add -- '{regression(0)}' '{regression(2)}' && "), commit)
         self.assertIn(f" -- '{regression(0)}' '{regression(2)}';", commit)
         self.assertNotIn(regression(1), commit)
@@ -149,7 +156,16 @@ class FuzzFlowTests(unittest.TestCase):
 
         resumed = FuzzSteps(3, resume=steps.saved_work).run_fuzz()
         self.assert_landed(resumed, 0, 0, None)
-        self.assertEqual(self.actions(resumed), [f"harness/land {ITEM}"])
+        self.assertEqual(self.actions(resumed), [LAND])
+
+    def test_command_failure_on_landed_commit_leaves_item_stuck(self):
+        run = FuzzSteps(1, verdicts=(0,), final_exit=1).run_fuzz()
+        self.assertEqual(self.actions(run)[-1], LAND)
+        result = run["result"]
+        self.assertEqual(result["status"], "stuck")
+        self.assertIn("final command still fails", result["reason"])
+        self.assertEqual(result["forPlanner"], dict(item=ITEM, exit=1, commit="abc",
+                                                    result="final command still fails"))
 
     def test_without_diffs_finishes_after_one_run(self):
         steps = FuzzSteps(0)
@@ -168,7 +184,7 @@ class FuzzFlowTests(unittest.TestCase):
         first_commit, second_commit = [action for action in actions if action.startswith("git add -- ")]
         self.assertEqual(actions, [RUN, f"{MINIMIZE} '{diff_file(0)}'", first_commit,
                                    "nashi-implementer", JUDGE, RERUN, f"{MINIMIZE} '{diff_file(0)}'", second_commit,
-                                   "nashi-implementer", JUDGE, RERUN, "nashi-reviewer", f"harness/land {ITEM}"])
+                                   "nashi-implementer", JUDGE, RERUN, "nashi-reviewer", LAND])
         self.assertTrue(first_commit.startswith(f"git add -- '{regression(0)}' && "))
         self.assertTrue(second_commit.startswith(f"git add -- '{regression(0, 2)}' && "))
         prompts = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
@@ -178,7 +194,7 @@ class FuzzFlowTests(unittest.TestCase):
     def test_clean_run_on_kept_repair_branch_is_landed(self):
         run = FuzzSteps(0, kept=True, changes=True).run_fuzz()
         self.assert_landed(run, 0, 0, None)
-        self.assertEqual(self.actions(run), [RUN, RERUN, "nashi-reviewer", f"harness/land {ITEM}"])
+        self.assertEqual(self.actions(run), [RUN, RERUN, "nashi-reviewer", LAND])
 
     def test_clean_run_on_kept_branch_without_changes_is_abandoned(self):
         run = FuzzSteps(0, kept=True, changes=False).run_fuzz()
@@ -229,6 +245,15 @@ class FuzzFlowTests(unittest.TestCase):
         self.assertEqual(self.actions(run), [RUN, f"{MINIMIZE} '{diff_file(0)}'", JUDGE,
                                              RERUN, f"{MINIMIZE} '{diff_file(0)}'", JUDGE,
                                              RERUN, f"{MINIMIZE} '{diff_file(0)}'"])
+
+    def test_repeated_stale_diffs_with_changes_land_but_stay_stuck(self):
+        run = FuzzSteps(2, stale=(1,), verdicts=(0, 0, 0), reruns=((1,), (1,), (1,)),
+                        final_exit=1).run_fuzz()
+        self.assertEqual(self.actions(run)[-1], LAND)
+        self.assertIn("nashi-implementer", self.actions(run))
+        self.assertEqual(run["result"]["status"], "stuck")
+        self.assertEqual(run["result"]["forPlanner"]["exit"], 1)
+        self.assertEqual(run["result"]["forPlanner"]["commit"], "abc")
 
     def test_invalid_manifest_stops_before_minimizing(self):
         for paths in ([diff_file(0)], [diff_file(0)] * 2, ["../other.json", diff_file(0)]):

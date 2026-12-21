@@ -24,7 +24,7 @@ BACKLOG_SUBJECT = re.compile(r"^\[M\d+\]\[backlog\] (.*)$")
 NIGHTLY_SUBJECT = re.compile(r"^\[M\d+\]\[nightly\] Record the full run of (\d{4}-\d{2}-\d{2})$")
 ORIGIN = re.compile(r"\] (?:.* )?harness/failure-origin \S+$")
 # Landing log records are documented in harness/item-result.md, version 1.
-LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+$")
+LAND_END = re.compile(r"^shell end \S+s exit 1 \[\.\] harness/land \S+(?: --command .+)?$")
 PATCH = r"([0-9a-f]{40}|[0-9a-f]{64}|\(empty\))"
 PHASE_COMPLETED = re.compile(r"completed phase (.+) goal [0-9a-f]{64} patch-id " + PATCH)
 PHASE_ENTERED = re.compile(r"entered phase (.+) patch-id " + PATCH + r"(?: tip ([0-9a-f]{40}|[0-9a-f]{64}))?")

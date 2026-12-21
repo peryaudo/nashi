@@ -6,6 +6,17 @@
 `phases` (timings when available, including `app-scenario_s` when the live scenario runs). Only `merged` exits 0. A reported
 failure exits 1. A command failure without a result stops the flow.
 
+For app and fuzz items the flow supplies `--command <shell-command>`.
+After the ordinary check passes, landing runs that command in the item
+worktree, outside the main lock. If the final rebase changes HEAD, the
+command runs again on the new commit before merging. A merged report
+includes `command: {exit, result}`, with the command's integer exit status
+and the bounded tail of its combined output. The merge and the exit
+status of `harness/land` still describe the ordinary landing. A nonzero
+item command does not prevent the merge. The flow ends that item stuck
+with the merged commit and command diagnostic instead of closing its
+backlog line.
+
 For `dirty`, `paths` is a nonempty array of distinct worktree-relative
 paths. It includes staged and unstaged changes, both sides of moves and
 individual untracked files that Git does not ignore. The boolean

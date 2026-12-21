@@ -43,6 +43,18 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
   the backlog line and missing-result count unchanged. The next run can
   start after the normal retry hold with a fresh conflict count.
 
+## App and fuzz command results
+
+An app command that passes on an unchanged, current branch completes at
+Work. A failing app command goes to the implementer with its output.
+When an app or fuzz item goes through Land, the landing command runs the
+item command on the actual commit being merged, after the ordinary check
+passes ([landing results](land-result.md)). The command's exit status and
+output replace the earlier Work result. Exit zero ends the item landed.
+Any other exit leaves the merged work on main, ends the item stuck and
+sends the exit status, output tail and merged commit to the planner. Its
+backlog line remains, so dependent items still wait.
+
 ## Fuzz results
 
 A fuzz item uses the run and minimizer reports in [the differential fuzzer
@@ -58,15 +70,19 @@ handing them to the implementer and judges the resulting source repair with
 Work repeats the same fuzz command over its entire seed range, setting
 `NASHI_FUZZ_RECHECK_DIFFS=1` so cached batches with diffs are judged anew, and repairs any
 remaining differences. Work completes and proceeds to Review and Land only
-after the command reports zero diffs. A kept branch with repairs also proceeds
-to Review and Land when the run is clean.
+after the command reports zero diffs or the remaining differences repeatedly
+fail to reproduce in the minimizer on a branch with changes. A kept branch
+with repairs also proceeds to Review and Land when the run is clean.
 
 A fuzz summary adds `forPlanner.fuzz` with `module`, `cases`, `diffs`,
 `minimized` and `passed`. The counts are integers. `passed` is a boolean
 after a regression verdict and null before a verdict or for a run without
 diffs. The summary and `forPlanner.exit` describe the latest fuzz command.
 The Work checkpoint retains the zero-diff summary and exit status 0 along
-with the command result for a resumed landing.
+with the command result for a resumed landing. A repeated stale difference
+on a branch with changes retains the failing command result without the
+fuzz summary. Landing replaces the command result and drops any earlier
+fuzz summary if the final command fails.
 
 ## Flow startup (ADR-0168)
 

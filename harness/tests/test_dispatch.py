@@ -7054,10 +7054,10 @@ class DispatcherWatchTest(Scratch):
         run = Path(self.root, "harness/state/runs", "A_One")
         patch_id = "a" * 40
 
-        def report(second, exit_code):
+        def report(second, exit_code, suffix):
             messages = [
                 "phase Review", f"completed phase Review goal {'1' * 64} patch-id {patch_id}",
-                "phase Land", f"shell end 1s exit {exit_code} [.] harness/land A/One",
+                "phase Land", f"shell end 1s exit {exit_code} [.] harness/land A/One{suffix}",
                 "phase Work", "phase Review", f"completed phase Review goal {'1' * 64} patch-id {second}",
                 "phase Land",
             ]
@@ -7067,10 +7067,12 @@ class DispatcherWatchTest(Scratch):
             return self.collect(timings=list(self.watch.timing_records(
                 run.parent / "history", {"one": {"dir": run, "alive": True}}, self.now + 8, 0, {}, {})))
 
-        self.assertEqual(report("b" * 40, 1), {})
-        self.assertEqual(report(patch_id, 0), {})
-        self.assert_report(report(patch_id, 1), f"repeated-landing-patch:A_One@{self.now + 7}",
-                           dict(run=str(run), patch_id=patch_id, at=self.now + 7, failed_at=self.now + 3))
+        for suffix in ("", " --command 'run app'"):
+            with self.subTest(suffix=suffix):
+                self.assertEqual(report("b" * 40, 1, suffix), {})
+                self.assertEqual(report(patch_id, 0, suffix), {})
+                self.assert_report(report(patch_id, 1, suffix), f"repeated-landing-patch:A_One@{self.now + 7}",
+                                   dict(run=str(run), patch_id=patch_id, at=self.now + 7, failed_at=self.now + 3))
 
     def phase_alarms(self, messages, *, live=True):
         run = Path(self.root, "harness/state/runs", "A_One")
@@ -9530,6 +9532,83 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         meta = json.loads(metadata.read_text())
         self.assertEqual((meta["id"], meta["flow"], meta["pid"], meta["flowCommit"]),
                          (ITEM, "fix", started["pid"], commit))
+
+    def check_app_command_completion(self, initial_pass, repaired_pass):
+        source = "Sources/app-repair.txt"
+        command = "sh app-command"
+        script = ("#!/bin/sh\n"
+                  "git rev-parse HEAD >> ../../.git/app-command-tips\n"
+                  "echo app-command-diagnostic\n")
+        if initial_pass:
+            script += "exit 0\n"
+        elif repaired_pass:
+            script += f"test -f {source}\n"
+        else:
+            script += "exit 1\n"
+        write(Path(self.root, "app-command"), script)
+        write(Path(self.root, "BACKLOG.md"),
+              f"# Backlog\n\n- [ ] app {ITEM} -- Run `{command}`\n"
+              f"- [ ] fix Foundation/Dependent after={ITEM} -- dependent\n")
+        git(self.root, "add", "--", "app-command", "BACKLOG.md")
+        git(self.root, "commit", "-q", "-m", "queue app command")
+        before = git(self.root, "rev-parse", "main").strip()
+        self.scenario({"implementer": {"write": source}})
+        result = self.flow("fix", dict(ARGS, kind="app", goal=f"Run `{command}`"))
+        landed = git(self.root, "rev-parse", "main").strip()
+        tips = Path(self.root, ".git/app-command-tips").read_text().splitlines()
+        self.assertEqual(tips, [before] if initial_pass else [before, landed])
+        self.assertEqual(landed == before, initial_pass)
+        self.assertEqual(Path(self.root, source).exists(), not initial_pass)
+        self.assertEqual(result["status"], "landed" if initial_pass or repaired_pass else "stuck", result)
+        self.assertEqual(result["forPlanner"]["exit"], 0 if initial_pass or repaired_pass else 1)
+        self.assertIn("app-command-diagnostic", result["forPlanner"]["result"])
+        dispatcher = self.load_script("tools/dispatch")
+        loop = dispatcher.Loop()
+        self.assertTrue(loop.record("Foundation_Demo", {"meta": {"flow": "fix", "id": ITEM}, "result": result}))
+        runnable = [row["id"] for row in dispatcher.next_work()["runnable"]]
+        if initial_pass or repaired_pass:
+            self.assertNotIn(f" app {ITEM} --", self.backlog())
+            self.assertIn("Foundation/Dependent", runnable)
+        else:
+            self.assertIn(f"- [!] app {ITEM} --", self.backlog())
+            self.assertNotIn("Foundation/Dependent", runnable)
+            self.assertIn("app-command-diagnostic", result["reason"])
+            self.assertEqual(result["forPlanner"]["commit"], landed[:7])
+
+    def test_app_command_passes_at_first(self):
+        self.check_app_command_completion(True, False)
+
+    def test_app_command_passes_after_work(self):
+        self.check_app_command_completion(False, True)
+
+    def test_app_command_still_fails_after_work_lands(self):
+        self.check_app_command_completion(False, False)
+
+    def test_app_command_is_repeated_when_main_advances_before_merge(self):
+        source = "Sources/app-repair.txt"
+        command = "sh app-command"
+        write(Path(self.root, "app-command"), f"""#!/bin/sh
+set -e
+git rev-parse HEAD >> ../../.git/app-command-tips
+test -f {source}
+if test ! -f ../../.git/app-command-advanced; then
+    touch ../../.git/app-command-advanced
+    git -C ../.. commit -q --allow-empty -m 'concurrent main change'
+    exit 1
+fi
+""")
+        git(self.root, "add", "--", "app-command")
+        git(self.root, "commit", "-q", "-m", "queue app command")
+        before = git(self.root, "rev-parse", "main").strip()
+        self.scenario({"implementer": {"write": source}})
+        result = self.flow("fix", dict(ARGS, kind="app", goal=f"Run `{command}`"))
+        landed = git(self.root, "rev-parse", "main").strip()
+        tips = Path(self.root, ".git/app-command-tips").read_text().splitlines()
+        self.assertEqual(len(tips), 3)
+        self.assertEqual((tips[0], tips[-1]), (before, landed))
+        self.assertNotEqual(tips[1], landed)
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(result["forPlanner"]["exit"], 0)
 
     def test_clean_fuzz_run_closes_the_item_line(self):
         summary = dict(module="Foundation", cases=20, diffs=0, diff_files=[])

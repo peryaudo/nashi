@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Lands one item on main: harness/land <id>, run from the root checkout.
+"""Lands one item on main: harness/land <id> [--command <shell-command>], run from the root checkout.
 
 Rebase the item's branch onto main, run `make check` in its worktree, then, under the lock of
 harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
@@ -297,9 +297,10 @@ def rebase(root, wt, item, *, continuing=False):
 
 
 def main():
-    if len(sys.argv) != 2:
-        sys.exit("usage: harness/land <id>")
+    if len(sys.argv) != 2 and not (len(sys.argv) == 4 and sys.argv[2] == "--command" and sys.argv[3]):
+        sys.exit("usage: harness/land <id> [--command <shell-command>]")
     item = sys.argv[1]
+    command = sys.argv[3] if len(sys.argv) == 4 else None
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     slug = item.replace("/", "_")
     wt, branch = os.path.join(root, ".worktrees", slug), "item/" + slug
@@ -362,15 +363,36 @@ def main():
         return end("check-failed", output=output)
 
     deadline = None
+    command_tip = None
     while True:
+        if command is not None:
+            tip = git(wt, "rev-parse", "HEAD").stdout.strip()
+            if tip != command_tip:
+                with tempfile.TemporaryFile() as log:
+                    done = subprocess.run(["bash", "-c", command], cwd=wt, env=checkout_env(wt),
+                                          stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+                    log.seek(max(0, log.tell() - 8192))
+                    result = log.read().decode("utf-8", errors="replace").strip()[-1500:]
+                if git(wt, "rev-parse", "HEAD").stdout.strip() != tip:
+                    return end("error", reason="the item command changed HEAD")
+                dirty = git(wt, "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all", binary=True).stdout
+                if dirty:
+                    paths, protected = dirty_paths(root, item, dirty)
+                    return end("dirty", paths=paths, protected=protected)
+                answer["command"] = dict(exit=done.returncode, result=result)
+                command_tip = tip
         with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
             if lock_main(lock, retry=deadline is not None):
                 if stopped := rebase(root, wt, item):
                     status, fields = stopped
                     return end(status, **fields)
+                if command is not None and git(wt, "rev-parse", "HEAD").stdout.strip() != command_tip:
+                    # Run outside the main lock again on the newly rebased tip.
+                    continue
                 if not git(root, "status", "--porcelain").stdout.strip():
                     target = branch
-                    if re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*(?:Quarantined|Varying)", item):
+                    if command is None and re.fullmatch(
+                            r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*(?:Quarantined|Varying)", item):
                         commit = git(root, "rev-parse", branch).stdout.strip()
                         definition = rf"^- \[.\] [^ ]+ {item}( |$)"
                         scope = ""
