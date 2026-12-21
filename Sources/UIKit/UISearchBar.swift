@@ -21,8 +21,12 @@ open class UISearchBar: UIView {
         get { nashiUnimplemented("UISearchBar.prompt") }
         set { nashiUnimplemented("UISearchBar.prompt") }
     }
-    open var text: String?
-    open var searchTextField: UISearchTextField { nashiUnimplemented("UISearchBar.searchTextField") }
+    private lazy var storedSearchTextField = UISearchTextField()
+    open var text: String? {
+        get { nashiUnimplemented("UISearchBar.text") }
+        set { searchTextField.text = newValue }
+    }
+    open var searchTextField: UISearchTextField { storedSearchTextField }
     open var isEnabled: Bool {
         get { nashiUnimplemented("UISearchBar.isEnabled") }
         set { nashiUnimplemented("UISearchBar.isEnabled") }

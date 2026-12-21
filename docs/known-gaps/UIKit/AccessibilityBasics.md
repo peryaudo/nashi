@@ -18,6 +18,10 @@ preserves explicit writes.
   screen frames remains open. The host-window probes record nil strings, zero traits and zero frames, even after
   layout. Explicit element activation without other writes and activation of an accessibility service are untested.
 
+- `UISearchBar.text` reads remain unimplemented. Observe the initial bar and `searchTextField.text` values,
+  write text and nil through each in turn, and record both reads after each write. The accessibility probe
+  observes only the accessibility properties after a bar text write.
+
 ## Probe setup gaps
 
 These probes record inactive defaults on the oracle. Their setup references members outside the accessibility

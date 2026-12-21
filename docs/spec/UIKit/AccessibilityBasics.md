@@ -147,7 +147,9 @@ What [tree] shows, as material for the probes; none of it settles a value of a p
   entry after deactivation. The target ProbeKit recorder and the session tree provider both serialize these properties.
 - The setup of `refresh_state` uses the documented refresh state transitions summarized in
   `docs/spec/SwiftUI/SearchableField.md`. `search_bar_contents` writes the documented `UISearchBar.text` property.
-  The probes do not observe refresh indicator geometry or search bar text editing.
+  The probes do not observe refresh indicator geometry or search bar text editing. A search bar text write
+  is forwarded to its search text field; the bar getter remains unimplemented pending observations of its initial
+  value and the relationship between bar and field reads.
 
 ## Not probed
 

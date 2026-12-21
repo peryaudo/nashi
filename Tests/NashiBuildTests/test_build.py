@@ -685,6 +685,72 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_session_tree_accessibility_entry(self):
+        source = """// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+
+final class Delegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    let target = UIView(frame: CGRect(x: 20, y: 40, width: 100, height: 50))
+
+    @objc func deactivate() {
+        target.isAccessibilityElement = false
+    }
+
+    func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        target.isAccessibilityElement = true
+        target.accessibilityLabel = "Account \\"name\\""
+        target.accessibilityValue = "Ready"
+        target.accessibilityTraits = UIAccessibilityTraits(rawValue: (1 << 54) | 1)
+        target.accessibilityFrame = CGRect(x: 7.5, y: 12, width: 80, height: 30)
+        target.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(deactivate)))
+        controller.view.addSubview(target)
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+
+_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+"""
+        with tempfile.TemporaryDirectory(prefix="nashi-accessibility-tree-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(source)
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            def find_target(node):
+                matches = [node] if node["rootFrame"] == [20, 40, 100, 50] else []
+                for child in node["children"]:
+                    matches.extend(find_target(child))
+                return matches
+
+            def target_node(session):
+                matches = find_target(json.loads(command("tree", "--session", session)))
+                self.assertEqual(len(matches), 1)
+                return matches[0]
+
+            command("build")
+            session = json.loads(command("run"))["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                self.assertEqual(target_node(session)["accessibility"], {
+                    "label": 'Account "name"', "value": "Ready",
+                    "traits": (1 << 54) | 1, "frame": [7.5, 12, 80, 30],
+                })
+                command("tap", "50,60", "--session", session)
+                self.assertNotIn("accessibility", target_node(session))
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_session_tree_non_finite_fields(self):
         source = """// SPDX-License-Identifier: Apache-2.0
 import UIKit
