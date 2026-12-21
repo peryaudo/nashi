@@ -22,8 +22,10 @@ U23–U30. The public context state and rasterization are separate items.
   no claim about Apple's curve segmentation or returned element order.
 - Dashing measures distance along these polylines, restarting at each
   subpath. Phase wraps around the even-length cycle, repeating an odd-length
-  array twice. Zero painted intervals generate equal-point segments and zero
-  gaps preserve connectivity. A positive gap terminates the current painted
+  array twice. Zero painted pattern intervals generate equal-point segments.
+  Zero-length path segments contribute no distance or dashes, consistent
+  with PathDerived U26 (`pattern_degenerate_zero`). Zero gaps preserve
+  connectivity. A positive gap terminates the current painted
   interval. Closed paths include their closing edge, with separate ends at
   the seam for a non-solid dashed path. This also applies when painted
   intervals meet at the seam or one dash covers the entire perimeter

@@ -97,6 +97,14 @@ let point = line([p(0, 0), p(0, 0)])
 check(point.stroked(width: 4, cap: .butt, join: .miter, miterLimit: 10).elements.isEmpty, "equal-point butt")
 check(inside(point.stroked(width: 4, cap: .round, join: .miter, miterLimit: 10), 1.9, 0), "equal-point round")
 check(inside(point.stroked(width: 4, cap: .square, join: .miter, miterLimit: 10), 2.5, 0), "equal-point square")
+check(point.dashed(lengths: [3, 2], phase: 0).elements.isEmpty, "zero-length line has no dashes")
+check(line([p(0, 0)], closed: true).dashed(lengths: [3, 2], phase: 0).elements.isEmpty,
+      "closed move has no dashes")
+let repeatedStart = line([p(0, 0), p(0, 0), p(10, 0)])
+check(repeatedStart.dashed(lengths: [3, 2], phase: 0).elements ==
+      segment.dashed(lengths: [3, 2], phase: 0).elements, "repeated start adds no dash")
+check(repeatedStart.dashed(lengths: [0, 2], phase: 0).elements ==
+      segment.dashed(lengths: [0, 2], phase: 0).elements, "repeated start retains pattern dots")
 let long = line([p(0, 0), p(12, 0)])
 check(long.dashed(lengths: [3, 2], phase: 0).elements == line([p(0, 0), p(3, 0)]).elements
       + line([p(5, 0), p(8, 0)]).elements + line([p(10, 0), p(12, 0)]).elements, "dash intervals")

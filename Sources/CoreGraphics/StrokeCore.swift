@@ -145,11 +145,9 @@ extension PathCore {
                 let delta = b - a
                 let length = delta.magnitude
                 precondition(length.isFinite)
+                guard length > 0 else { continue }
                 var position: CGFloat = 0
                 advance(at: a)
-                if length == 0 && index.isMultiple(of: 2) && !painting {
-                    result.elements += [.move(a), .line(a)]
-                }
                 while position < length {
                     let step = min(remaining, length - position)
                     let next = position + step

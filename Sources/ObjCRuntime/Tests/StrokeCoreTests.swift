@@ -19,7 +19,7 @@ final class StrokeCoreTests: FrameworkTestCase {
         let ended = try execute(command, in: work)
         XCTAssertTrue(ended.silentSuccess, "status \(ended.status)\n\(ended.everything)")
         guard ended.silentSuccess else { return }
-        try expectChecks(54, of: program)
+        try expectChecks(58, of: program)
         for argument in ["negative-width", "nan-width", "infinite-width", "nan-limit", "infinite-limit",
                          "nan-phase", "infinite-phase", "negative-dash", "nan-dash", "infinite-dash",
                          "zero-period", "overflow-period", "zero-tolerance", "negative-tolerance",
