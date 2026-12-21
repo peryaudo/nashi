@@ -1,0 +1,1088 @@
+{
+  "probe": "QuartzCore/LayerRender/geometry_receiver_bounds_size_finite",
+  "records": [
+    {
+      "key": "bounds_0_0_false",
+      "kind": "value",
+      "value": [8.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_0_0_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_0_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_0_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_0_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_0_true",
+      "kind": "value",
+      "value": [8.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_0_0_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_0_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_0_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_0_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_8_false",
+      "kind": "value",
+      "value": [8.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_0_8_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_0_8_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_8_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_8_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_0_8_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_8_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_8_true",
+      "kind": "value",
+      "value": [8.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_0_8_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_0_8_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_8_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_0_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_8_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_0_false",
+      "kind": "value",
+      "value": [-16777208.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_1_0_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_1_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_0_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_1_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_0_true",
+      "kind": "value",
+      "value": [-16777208.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_1_0_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_1_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_0_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_1_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_8_false",
+      "kind": "value",
+      "value": [-16777208.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_1_8_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_1_8_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_8_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_8_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_1_8_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_8_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_8_true",
+      "kind": "value",
+      "value": [-16777208.0, 8.0, 16777216.0, 32.0]
+    },
+    {
+      "key": "position_1_8_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_1_8_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_8_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_1_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_8_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_0_false",
+      "kind": "value",
+      "value": [8.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_2_0_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_2_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_0_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_2_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_0_true",
+      "kind": "value",
+      "value": [8.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_2_0_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_2_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_0_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_2_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_8_false",
+      "kind": "value",
+      "value": [8.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_2_8_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_2_8_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_8_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_8_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_2_8_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_8_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_8_true",
+      "kind": "value",
+      "value": [8.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_2_8_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_2_8_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_8_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_2_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_8_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_0_false",
+      "kind": "value",
+      "value": [-2147483640.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_3_0_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_3_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_0_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_3_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_0_true",
+      "kind": "value",
+      "value": [-2147483640.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_3_0_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_3_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_0_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_3_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_8_false",
+      "kind": "value",
+      "value": [-2147483640.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_3_8_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_3_8_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_8_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_8_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_3_8_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_8_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_8_true",
+      "kind": "value",
+      "value": [-2147483640.0, 8.0, 2147483648.0, 32.0]
+    },
+    {
+      "key": "position_3_8_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_3_8_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_8_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_3_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_8_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_0_false",
+      "kind": "value",
+      "value": [8.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_4_0_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_4_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_0_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_4_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_0_true",
+      "kind": "value",
+      "value": [8.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_4_0_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_4_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_0_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_4_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_8_false",
+      "kind": "value",
+      "value": [8.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_4_8_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_4_8_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_8_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_8_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_4_8_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_8_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_8_true",
+      "kind": "value",
+      "value": [8.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_4_8_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_4_8_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_8_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_4_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_8_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_0_false",
+      "kind": "value",
+      "value": [-1099511627768.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_5_0_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_5_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_0_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_5_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_0_true",
+      "kind": "value",
+      "value": [-1099511627768.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_5_0_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_5_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_0_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_5_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_8_false",
+      "kind": "value",
+      "value": [-1099511627768.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_5_8_false",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_5_8_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_8_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_8_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_5_8_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_8_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_8_true",
+      "kind": "value",
+      "value": [-1099511627768.0, 8.0, 1099511627776.0, 32.0]
+    },
+    {
+      "key": "position_5_8_true",
+      "kind": "value",
+      "value": [24.0, 24.0]
+    },
+    {
+      "key": "anchor_5_8_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_8_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_5_8_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_8_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e14304a9d2444db756b5eea0f0fbe8b6a9a60941718bf751f2545a50dfe1409"
+}

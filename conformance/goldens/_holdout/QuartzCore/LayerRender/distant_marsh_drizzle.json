@@ -1,0 +1,188 @@
+{
+  "probe": "QuartzCore/LayerRender/distant_marsh_drizzle",
+  "records": [
+    {
+      "key": "bounds_0_0_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_0_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_0_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, "+Infinity", 0.0]
+    },
+    {
+      "key": "masks_0_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_0_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_0_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_0_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_0_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, "+Infinity", 0.0]
+    },
+    {
+      "key": "masks_0_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_0_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_10_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_10_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_10_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_10_false",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, "+Infinity", 0.0]
+    },
+    {
+      "key": "masks_0_10_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_0_10_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_10_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.729412, 0.105882, 0.0, 0.729412],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_10_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_10_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_10_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_10_true",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, "+Infinity", 0.0]
+    },
+    {
+      "key": "masks_0_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_0_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_10_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.533333, 0.078431, 0.0, 0.533333],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.019608, 0.196078, 0.992157, 0.996078],
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f374404c0f5bafb2c0d2ace83529da113c08daf86772a6af87c98a16cc978c2f"
+}

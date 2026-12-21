@@ -1,0 +1,1088 @@
+{
+  "probe": "QuartzCore/LayerRender/faraway_forest_haze",
+  "records": [
+    {
+      "key": "bounds_0_0_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_0_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_0_false",
+      "kind": "value",
+      "value": [33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_0_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_0_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_0_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_0_true",
+      "kind": "value",
+      "value": [33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_0_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_10_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_10_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_10_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_10_false",
+      "kind": "value",
+      "value": [33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_10_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_0_10_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_10_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_0_10_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_0_10_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_0_10_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_0_10_true",
+      "kind": "value",
+      "value": [33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_0_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_0_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_0_10_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_0_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_1_0_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_1_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_0_false",
+      "kind": "value",
+      "value": [-33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_1_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_0_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_1_0_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_1_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_0_true",
+      "kind": "value",
+      "value": [-33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_1_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_10_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_1_10_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_1_10_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_10_false",
+      "kind": "value",
+      "value": [-33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_10_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_1_10_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_10_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_1_10_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_1_10_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_1_10_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_1_10_true",
+      "kind": "value",
+      "value": [-33554432.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_1_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_1_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_1_10_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_0_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_2_0_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_2_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_0_false",
+      "kind": "value",
+      "value": [4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_2_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_0_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_2_0_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_2_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_0_true",
+      "kind": "value",
+      "value": [4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_2_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_10_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_2_10_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_2_10_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_10_false",
+      "kind": "value",
+      "value": [4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_10_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_2_10_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_10_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_2_10_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_2_10_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_2_10_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_2_10_true",
+      "kind": "value",
+      "value": [4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_2_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_2_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_2_10_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_0_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_3_0_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_3_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_0_false",
+      "kind": "value",
+      "value": [-4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_3_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_0_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_3_0_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_3_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_0_true",
+      "kind": "value",
+      "value": [-4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_3_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_10_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_3_10_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_3_10_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_10_false",
+      "kind": "value",
+      "value": [-4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_10_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_3_10_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_10_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_3_10_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_3_10_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_3_10_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_3_10_true",
+      "kind": "value",
+      "value": [-4294967296.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_3_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_3_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_3_10_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_0_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_4_0_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_4_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_0_false",
+      "kind": "value",
+      "value": [549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_4_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_0_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_4_0_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_4_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_0_true",
+      "kind": "value",
+      "value": [549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_4_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_10_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_4_10_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_4_10_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_10_false",
+      "kind": "value",
+      "value": [549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_10_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_4_10_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_10_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_4_10_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_4_10_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_4_10_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_4_10_true",
+      "kind": "value",
+      "value": [549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_4_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_4_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_4_10_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_0_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_5_0_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_5_0_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_0_false",
+      "kind": "value",
+      "value": [-549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_0_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_5_0_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_0_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_0_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_5_0_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_5_0_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_0_true",
+      "kind": "value",
+      "value": [-549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_5_0_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_0_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_10_false",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_5_10_false",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_5_10_false",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_10_false",
+      "kind": "value",
+      "value": [-549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_10_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "returned_5_10_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_10_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bounds_5_10_true",
+      "kind": "value",
+      "value": [4.0, 12.0, 40.0, 28.0]
+    },
+    {
+      "key": "position_5_10_true",
+      "kind": "value",
+      "value": [28.0, 26.0]
+    },
+    {
+      "key": "anchor_5_10_true",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform_5_10_true",
+      "kind": "value",
+      "value": [-549755813888.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "masks_5_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned_5_10_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgba_5_10_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cec887e1d07595f98bdb27c76a897e97d6f033daaf53e637279b63267270d9fc"
+}
