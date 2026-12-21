@@ -113,3 +113,11 @@ geometry, four nonempty text images, distinct titles and identical captions.
 The NavigationStack judge reported 33/81 PASS (48 FAIL), matching the existing
 count in [NavigationStack](NavigationStack.md). The public failure names for
 that area are listed in [FirstScreenLayout](FirstScreenLayout.md#existing-public-failures).
+
+The M14 probe review confirmed that the launch recording already uses the
+requested collection and stacked-label setup. Its public row backings are
+leaves, and the separator is recorded as private. The item expressly
+excludes adding or changing probes, so a fresh controlled recording of this
+behavior would require a separate item. Public separator and disclosure
+image classes, order and frames remain unverified against the oracle.
+See [the collection-link observations](../../spec/SwiftUI/List.md#collection-links-at-app-launch-m14).

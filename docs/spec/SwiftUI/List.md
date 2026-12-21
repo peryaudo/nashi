@@ -240,3 +240,30 @@ The review set is closed. These questions remain open in the area rather than re
 - S1/U8: successive header frames in `scroll_generated_headers` and `list_section_titles` are consistent with accumulating the half-section gap of 17.5 points before aligning their origins to pixels. `insertion_variable_heights` records offsets of 650, 596 and 559. The respective decreases of 54 and 37 are the difference between the 52-point unmeasured row estimate and the 106- and 89-point heights of the previous leading visible rows.
 - U4/U6: the updated `removal` and `section_updates` still record a backing UIView for an outgoing row after the longer settling wait. The latter records one evaluation each of the removed row and header after reinsertion. The target retains the backing for possible reuse and retains the conditional section's evaluated subtree.
 - L15/U7: `scroll_round_trips` preserves backing-view order after the short excursion and return. After the longer excursion the snapshot records a more complex reuse order. This establishes that leaving the preference viewport does not itself remove a backing view.
+
+## Collection links at app launch (M14)
+
+The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json`
+records a collection `List` whose rows are value-based `NavigationLink`s with
+stacked text labels. In the common row container the children at indices 2
+and 3 each contain one public `UIView` leaf at relative path
+`children[0].children[0]`, in that order, with window frames
+`[16,168,370,90]` and `[16,258,370,90]`. The next child, at index 4, is
+recorded as `<private>` with window frame `[48,257,322,1]`. No public
+`UIImageView` is a descendant of either row. This establishes the recorded
+row backing sequence and the position of the private separator in this
+launch configuration. It supplies no public separator or row image frame.
+
+The public `SwiftUI/NavigationStack/link_list_row` golden uses a static list
+with one value link and one non-link row, each with fixed-height colored
+content. It records a 22-point difference in their label widths and two
+public row backings. The width difference measures space reserved in the
+layout and does not specify the class or frame of an image view.
+
+A separate oracle recording of a collection of links with stacked text
+labels in a window scene at rest could establish whether another
+configuration exposes public separator or disclosure nodes, including their
+classes, hierarchy order and frames. The M14 item expressly excludes adding
+or changing probes and limits its evidence to the existing launch recording
+and goldens. This observation remains unverified and is listed in the
+[collection-links gap](../../known-gaps/SwiftUI/List.md#collection-links-in-an-app-root-m14).
