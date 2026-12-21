@@ -826,12 +826,16 @@ public struct SearchFieldPlacement: Sendable {
 
 // Search activation: docs/spec/SwiftUI/Searchable.md.
 @MainActor @preconcurrency public struct DismissSearchAction: Sendable {
-    public func callAsFunction() { nashiUnimplemented("DismissSearchAction.callAsFunction()") }
+    internal let action: @MainActor @Sendable () -> Void
+    public func callAsFunction() { action() }
 }
 
 extension EnvironmentValues {
-    public var isSearching: Bool { nashiUnimplemented("EnvironmentValues.isSearching") }
-    public var dismissSearch: DismissSearchAction { nashiUnimplemented("EnvironmentValues.dismissSearch") }
+    public var isSearching: Bool { self[SearchActiveKey.self] }
+    public var dismissSearch: DismissSearchAction {
+        let session = self[SearchSessionKey.self]
+        return DismissSearchAction(action: { session?.dismiss() })
+    }
 }
 
 public struct Section<Parent, Content, Footer> {
@@ -1149,8 +1153,8 @@ public extension View {
     nonisolated func progressViewStyle<S>(_ style: S) -> some View where S : ProgressViewStyle { ProgressStyleLayoutView(content: self, style: style) }
     nonisolated func refreshable(action: @escaping @Sendable () async -> Void) -> some View { RefreshableView(content: self, action: action) }
     nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { SearchableView(content: self, text: text, prompt: prompt) }
-    nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: LocalizedStringKey) -> some View { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
-    nonisolated func searchable<S>(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: S) -> some View where S : StringProtocol { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
+    nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: LocalizedStringKey) -> some View { SearchableView(content: self, text: text, prompt: Text(prompt)) }
+    nonisolated func searchable<S>(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: S) -> some View where S : StringProtocol { SearchableView(content: self, text: text, prompt: Text(verbatim: String(prompt))) }
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { SheetView(presenter: self, binding: isPresented, onDismiss: onDismiss, content: content) }
     nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, keyPath: keyPath, transform: transform, closureOwner: EvaluationContext.closureOwner) }
     nonisolated func tag<V>(_ tag: V, includeOptional: Bool = true) -> some View where V : Hashable { TagLayoutView(content: self, tag: tag, includeOptional: includeOptional) }

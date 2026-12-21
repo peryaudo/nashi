@@ -76,11 +76,11 @@ Fetched 2026-12-20, one page at a time, in their JSON form under `https://develo
 From [SF] (cited there as S1, S5, S7, S8, S10), on a screen of 402 by 874 points, a titled `List` in a `NavigationStack` with `searchable(text:)` and empty text at rest has:
 the search capsule at 28, 798, 346, 48 at the bottom; the bar at 0, 62, 402, 106; the content at 0, 168, 402, 620 with content insets 168, 0, 86, 0; one
 `UISearchTextField` at 33, 803, 336, 38 with text `""` and placeholder "Search"; no `UISearchBar`; zero binding writes; and each counted body evaluated once.
-Those are the starting state of every case below. Nothing after mount has been recorded yet.
+These are the earlier field-at-rest observations. The Searchable oracle results below include the public scroll view reporting zero contentInset.
 
 ## Questions for the probes
 
-Every point below is unspecified by the documentation. Unspecified: confirm with a probe. Each states the candidates a probe tells apart. Unless a case says otherwise the
+Every point below was unspecified by the documentation. The Oracle answers section records the observed answers. Each states the candidates a probe tells apart. Unless a case says otherwise the
 mount is that of "Recorded by earlier items", with a list of the rows `"Apple"`, `"Apricot"`, `"Banana"`, `"Cherry"` filtered as in D2, each row a `Text` in a named
 test font at a fixed height, and the text owned by the view in `@State`, which the probe changes through a setter captured in its journal between steps.
 
@@ -127,6 +127,8 @@ Documented behavior that the target's unit tests check after `nashi type`, never
 - U4. After typing, calling `dismissSearch()` from inside the subtree sets `isSearching` false, clears the text so that the binding reads `""`, and resigns the field (D9).
 - U5. How many binding writes one `nashi type "ap"` makes (one per character or one in all) is not documented; a unit test asserts only the final value.
 
+The target-only `BuildTests.test_searchable_session_typing` checks these outcomes through the live session's tap and type commands. Its focused run passed; these observations have no oracle comparison.
+
 ## How to observe
 
 - Mount as [SearchableField](SearchableField.md) says: a hosting controller that is the root of a visible window of the screen's size, a `NavigationStack` with a titled `List`,
@@ -144,9 +146,9 @@ Documented behavior that the target's unit tests check after `nashi type`, never
 | Entry | Area | Target |
 |---|---|---|
 | `View.searchable(text:placement:prompt:)` with `Text?` | `SwiftUI/View` (existing) | text set after mount as T1–T14 answer |
-| `View.searchable(text:placement:prompt:)` with `LocalizedStringKey` and with `S: StringProtocol` | `SwiftUI/View` | new, `nashiUnimplemented`; as T15 answers |
-| `EnvironmentValues.isSearching`, `EnvironmentValues.dismissSearch` | `SwiftUI/EnvironmentValues` | new, `nashiUnimplemented`; as T12–T14 and U1, U4 |
-| `DismissSearchAction`, `callAsFunction()`, `Sendable`, `SendableMetatype` | `SwiftUI/Searchable` (all members transcribed) | new, `nashiUnimplemented` |
+| `View.searchable(text:placement:prompt:)` with `LocalizedStringKey` and with `S: StringProtocol` | `SwiftUI/View` | implemented; T15 |
+| `EnvironmentValues.isSearching`, `EnvironmentValues.dismissSearch` | `SwiftUI/EnvironmentValues` | implemented; T12–T14 and U1, U4 |
+| `DismissSearchAction`, `callAsFunction()`, `Sendable`, `SendableMetatype` | `SwiftUI/Searchable` (all members transcribed) | implemented |
 | `SearchFieldPlacement` and its members | `SwiftUI/SearchFieldPlacement` | moved out of this area, since its members are not transcribed whole |
 
 The `LocalizedStringResource` overload is not declared; see the gaps file. Compile probes for the new entries are named in `api-docs/SwiftUI.json` under
@@ -154,9 +156,23 @@ The `LocalizedStringResource` overload is not declared; see the gaps file. Compi
 
 ## Oracle answers
 
-The first Searchable oracle request recorded goldens except for `clear_binding` and `dismiss_inactive`, which were quarantined because three runs disagreed. Those cases were discarded through `tools/conform --discard`. Replacement public probes start with a non-empty query at mount before performing the clearing or dismissal step. Their answers and the SystemFont snapshots await an oracle run.
+The public goldens in Searchable record the following answers.
+
+- T1–T6: `binding_update` records field text "ap", unchanged placeholder property "Search", zero writes, unchanged field and bar frames, and the two matching rows at their original frames. Owner and content counts rise from 1 to 2, and row counts stay 1. The corresponding SystemFont `search_transition_binding_update` tree drops the placeholder label for nonempty text and includes the editing region and clear-button image.
+- T7: `clear_initial_query` starts with "ap" and returns all four rows at their rest frames on clearing, with no binding writes and owner/content counts of 2.
+- T8: `equal_binding` records unchanged counts and no writes on equal assignment.
+- T9: `initial_binding` records the initial bound value in the field with no binding writes.
+- T10: `batched_binding` records "ap", with owner and content counts of 2 and zero writes.
+- T11: `state_on_appear` records "ap", owner and content counts of 2, and only Apple and Apricot evaluated once each.
+- T12–T13: `search_environment` records false in both owner and child before and after the assignment. Content counts are 3 and 5, owner counts 1 and 2.
+- T14: `dismiss_empty` records zero writes and unchanged counts. `dismiss_initial_query` records clearing "ap" with one write of "", despite isSearching remaining false. This contradicts the inactive dismissal description in D9 for the nonempty query.
+- T15: `key_prompt` and `string_prompt` record "Find" as the placeholder before and after setting the query. The empty key and string prompt probes (`key_empty_prompt`, `string_empty_prompt`) record a nil placeholder with a nonempty query.
+
+The first clear and inactive-dismissal probes disagreed between oracle runs and were discarded via conform; their replacements begin with nonempty text.
 
 ## Not probed
+
+- The separate body evaluation effects of reading only isSearching, only dismissSearch, or both in otherwise identical child views, at mount and after a binding assignment. The combined environment probe records counts but does not isolate which property accounts for the additional evaluations.
 
 - Typed text, focus by touch, the cancel button and `dismissSearch` during interaction: the oracle's host app cannot drive them (U1–U5 only on the target).
 - A binding whose setter rewrites the value it receives (for example to upper case) so that the field and the state may keep feeding each other; at most the probes the first

@@ -168,5 +168,6 @@ SwiftUI/FormControls
 SwiftUI/NavigationStack
 SwiftUI/EnvironmentTraits
 SwiftUI/NavigationView
+SwiftUI/Searchable
 SwiftUI/SearchableField
 SwiftUI/Sheet

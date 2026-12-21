@@ -616,6 +616,7 @@ extension Environment: MountProperty {
     fileprivate var childViews: [Child]?
     var geometry: CGRect?
     fileprivate var switchHasBeenOn = false
+    fileprivate var searchSession: SearchSession?
     fileprivate var listScroll: ListScrollContainer?
     fileprivate var listMeasuredSize: CGSize?
     fileprivate var listMeasuredFrame: CGRect?
@@ -1167,6 +1168,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
         }
     }
     fileprivate var tapRegions: [TapRegion] = []
+    fileprivate var searchInputRegions: [NavigationSearchRegion] = []
     var rootRevision = 0
     var refreshRoot: (() -> Void)?
     func nextRevision() -> Int { revision += 1; return revision }
@@ -1323,6 +1325,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
             for view in formViews { view.removeFromSuperview() }
             formViews.removeAll()
             tapRegions.removeAll()
+            searchInputRegions.removeAll()
             dragRegions.removeAll()
             _ = EvaluationContext.atRoot {
                 let environment = rootEnvironment()
@@ -1688,6 +1691,19 @@ private final class UnresolvedBlurLayer: CALayer {
         engine.host = self
     }
     required init?(coder: NSCoder) { nashiUnimplemented("HostingView.init(coder:)") }
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hit = super.hitTest(point, with: event)
+        // Hosted navigation handles SwiftUI gestures in this view, while its
+        // UIKit search field needs direct input and responder focus.
+        guard hit === self else { return hit }
+        for region in engine.searchInputRegions.reversed() {
+            if let input = region.hitTest(region.convert(point, from: self), with: event),
+               input is NavigationSearchFieldContent {
+                return input
+            }
+        }
+        return hit
+    }
     private var pressed: ViewEngine.TapRegion?
     private var dragging: FormDragRegion?
     private var lastTap: (ObjectIdentifier, TimeInterval, Int)?
@@ -3232,9 +3248,43 @@ extension Button: NavigationToolbarButton {}
     var toolbar: [NavigationToolbarLayout] = []
 }
 
+internal enum SearchActiveKey: EnvironmentKey {
+    static var defaultValue: Bool { false }
+}
+
+internal enum SearchSessionKey: EnvironmentKey {
+    static var defaultValue: SearchSession? { nil }
+}
+
+@MainActor internal final class SearchSession {
+    weak var node: ViewNode?
+    fileprivate weak var field: NavigationSearchFieldContent?
+    var binding: Binding<String>
+    private(set) var active = false
+
+    init(node: ViewNode, binding: Binding<String>) {
+        self.node = node
+        self.binding = binding
+    }
+
+    func setActive(_ value: Bool) {
+        guard active != value else { return }
+        active = value
+        node?.invalidate()
+    }
+
+    func dismiss() {
+        guard active || !binding.wrappedValue.isEmpty else { return }
+        if field?.isFirstResponder == true { _ = field?.resignFirstResponder() }
+        setActive(false)
+        if !binding.wrappedValue.isEmpty { binding.wrappedValue = "" }
+    }
+}
+
 private struct SearchConfiguration {
     let text: Binding<String>
     let prompt: String
+    let session: SearchSession
 }
 
 private enum SearchConfigurationKey: EnvironmentKey {
@@ -3262,9 +3312,14 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
     let prompt: Text?
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        let configuration = SearchConfiguration(text: text, prompt: prompt?.resolvedContent(in: environment) ?? "Search")
+        let session = node.searchSession ?? SearchSession(node: node, binding: text)
+        node.searchSession = session
+        session.binding = text
+        let configuration = SearchConfiguration(text: text, prompt: prompt?.resolvedContent(in: environment) ?? "Search", session: session)
         var environment = environment
         environment[SearchConfigurationKey.self] = configuration
+        environment[SearchSessionKey.self] = session
+        environment[SearchActiveKey.self] = session.active
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         if engine.navigationScreen?.search == nil { engine.navigationScreen?.search = configuration }
         return child
@@ -3292,16 +3347,37 @@ private struct NavigationScreenIdentity: Hashable {
 @MainActor private final class NavigationHostingContentView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {}
 @MainActor private final class NavigationSearchFieldContent: UISearchTextField {
-    private var hostedText: String?
-    override var text: String? {
-        get {
-            guard let hostedText else { nashiUnimplemented("UITextField.text") }
-            return hostedText
-        }
-        set {
-            guard let newValue else { nashiUnimplemented("UITextField.text") }
-            hostedText = newValue
-        }
+    weak var session: SearchSession?
+
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if !touches.isEmpty { _ = becomeFirstResponder() }
+    }
+
+    override func becomeFirstResponder() -> Bool {
+        let focused = super.becomeFirstResponder()
+        if focused { session?.setActive(true) }
+        return focused
+    }
+
+    override func resignFirstResponder() -> Bool {
+        let resigned = super.resignFirstResponder()
+        if resigned { session?.setActive(false) }
+        return resigned
+    }
+
+    override func insertText(_ text: String) {
+        super.insertText(text)
+        publishEdit()
+    }
+
+    override func deleteBackward() {
+        super.deleteBackward()
+        publishEdit()
+    }
+
+    private func publishEdit() {
+        guard let session, let text, text != session.binding.wrappedValue else { return }
+        session.binding.wrappedValue = text
     }
 }
 @MainActor private final class NavigationSearchRegion: UIView {
@@ -3338,6 +3414,8 @@ private struct NavigationScreenIdentity: Hashable {
         addSubview(field)
         field.addSubview(icon)
         field.addSubview(label)
+        icon.isUserInteractionEnabled = false
+        label.isUserInteractionEnabled = false
         icon.image = Self.magnifierImage()
         icon.tintColor = .black
         label.font = .systemFont(ofSize: 17)
@@ -3347,8 +3425,10 @@ private struct NavigationScreenIdentity: Hashable {
 
     func configure(_ search: SearchConfiguration) {
         let value = search.text.wrappedValue
-        field.text = value
-        field.placeholder = search.prompt
+        field.session = search.session
+        search.session.field = field
+        if field.text != value { field.text = value }
+        field.placeholder = search.prompt.isEmpty ? nil : search.prompt
         label.text = value.isEmpty ? search.prompt : value
         field.frame = bounds.insetBy(dx: 5, dy: 5)
         let iconSize = CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
@@ -3834,6 +3914,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     if searchView.superview !== navigation.view { navigation.view.addSubview(searchView) }
                     searchView.frame = navigation.view.convert(searchFrame, from: host.window)
                     searchView.configure(search)
+                    engine.searchInputRegions.append(searchView)
                 } else { mount.searchView.removeFromSuperview() }
             }
             for index in screenKeys.dropLast().indices where mount.preferences[screenKeys[index]] == nil {

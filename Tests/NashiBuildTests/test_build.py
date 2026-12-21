@@ -548,6 +548,107 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_searchable_session_typing(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-search-input-") as scratch:
+            package = self.make_package(scratch)
+            source = package / "Sources/MinimalApp/main.swift"
+            source.write_text(r"""// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import Glibc
+import UIKit
+import SwiftUI
+
+@MainActor final class Journal {
+    static let shared = Journal()
+    var dismiss: DismissSearchAction?
+}
+
+struct Results: View {
+    let query: String
+    @Environment(\.isSearching) var searching
+    @Environment(\.dismissSearch) var dismiss
+
+    var body: some View {
+        let matches = ["Apple", "Apricot", "Cherry"].filter {
+            query.isEmpty || $0.lowercased().contains(query.lowercased())
+        }
+        Journal.shared.dismiss = dismiss
+        let reading = "search-state:\(searching)|\(query)|\(matches.joined(separator: ","))\n"
+        _ = reading.withCString { Glibc.write(1, $0, reading.utf8.count) }
+        return List {
+            ForEach(matches, id: \.self) { Text($0) }
+        }
+    }
+}
+
+struct Root: View {
+    @State var query = ""
+    var body: some View {
+        NavigationStack {
+            Results(query: query).navigationTitle("Fruit").searchable(text: $query)
+        }
+    }
+}
+
+class DismissTarget: UIView {}
+class SearchAppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    @objc func dismissSearch() {
+        func fields(in view: UIView) -> [UISearchTextField] {
+            (view as? UISearchTextField).map { [$0] } ?? view.subviews.flatMap { fields(in: $0) }
+        }
+        if let window, let field = fields(in: window).first {
+            let reading = "search-field:\(field.text ?? "")|\(field.isFirstResponder)\n"
+            _ = reading.withCString { Glibc.write(1, $0, reading.utf8.count) }
+        }
+        Journal.shared.dismiss?()
+    }
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: Root())
+        self.window = window
+        window.makeKeyAndVisible()
+        let target = DismissTarget(frame: CGRect(x: 10, y: 20, width: 100, height: 30))
+        target.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(dismissSearch)))
+        window.addSubview(target)
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(SearchAppDelegate.self))
+""")
+            def command(*arguments, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return json.loads(result.stdout) if status == 0 else None
+
+            command("build")
+            session = command("run")["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            log = package / ".nashi/sessions" / session / "output.log"
+
+            def state():
+                command("tree")
+                readings = [line for line in log.read_text().splitlines() if line.startswith("search-state:")]
+                self.assertTrue(readings)
+                return readings[-1]
+
+            try:
+                self.assertEqual(state(), "search-state:false||Apple,Apricot,Cherry")
+                command("tap", "type=NavigationSearchFieldContent")
+                focused = state()
+                command("type", "ap")
+                self.assertEqual(focused, "search-state:true||Apple,Apricot,Cherry")
+                self.assertEqual(state(), "search-state:true|ap|Apple,Apricot")
+                command("tap", "type=DismissTarget")
+                self.assertEqual(state(), "search-state:false||Apple,Apricot,Cherry")
+                self.assertIn("search-field:ap|true", log.read_text().splitlines())
+                command("tap", "type=DismissTarget")
+                self.assertIn("search-field:|false", log.read_text().splitlines())
+                command("type", "z", status=1)
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_running_app_tree_matches_oracle(self):
         fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
         comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))

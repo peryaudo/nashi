@@ -9,7 +9,8 @@ target and traps when used; otherwise it has no declaration. Pages read 2026-12-
 
 - Text typed into the field through `nashi type`, focus by a tap, and `dismissSearch` while the user interacts (memo U1–U5). The oracle's host app cannot focus the field or
   deliver keys by public API ([TouchEvents](../../spec/UIKit/TouchEvents.md), [TextInput](../../spec/UIKit/TextInput.md)). The target's unit tests check these against the
-  documentation only; they are never a statement that the target matches the simulator.
+  documentation only; they are never a statement that the target matches the simulator. The target test is
+  `BuildTests.test_searchable_session_typing` in `Tests/NashiBuildTests/test_build.py`. The targeted unit-test run reported one test passed. It observes the query and filtered matches after `nashi type`, the field text and responder state through UIKit, and the empty query and resigned responder after dismissal.
 - How many binding writes one typed string makes, and in which order the field and the state change while typing.
 
 ## Named by the goal as left out
@@ -29,8 +30,6 @@ target and traps when used; otherwise it has no declaration. Pages read 2026-12-
   (`findNavigator(isPresented:)`, `findDisabled(_:)`, `replaceDisabled(_:)`, `FindContext`).
 - The cancel button, the keyboard, and the layout of the active field (where the capsule moves while focused).
 - Search in a `NavigationSplitView`, in a `TabView`'s search tab, on iPad and Mac.
-- The declared prompt overloads (`LocalizedStringKey`, `StringProtocol`), `EnvironmentValues.isSearching`, `EnvironmentValues.dismissSearch` and
-  `DismissSearchAction.callAsFunction()` are declared and trap until implemented; the memo's T12–T15 decide them.
 
 ## Feedback and degenerate input
 
@@ -39,4 +38,15 @@ target and traps when used; otherwise it has no declaration. Pages read 2026-12-
 
 ## Public probe differences
 
-None recorded yet: the area has no goldens.
+The Searchable judge on the implementation reported 6/18 passing, with 12 failures and no traps. The failing public probes are:
+
+- `batched_binding`, `binding_update`, `clear_initial_query`, `equal_binding`, `key_clear_prompt`, `key_prompt`, `string_clear_prompt`, `string_prompt`: row widths differ. The probes name BIZUDGothic-Regular without registering it; the target's font registry resolves an unregistered name through the system-font fallback. In the judge output, Apple is 43.666667 points (oracle 42.666667), Apricot 53 (oracle 59.666667), and Banana 58.666667 (oracle 51). This requires probe setup to register the named font, as the SwiftUI/List multiline probe does, before the row widths can be compared.
+- `dismiss_empty`, `dismiss_initial_query`, `search_environment`: the same row widths differ, and the initial content body count is 1 on the target versus 3 on the oracle. The combined environment reader does not isolate the source of the additional evaluations.
+- `state_on_appear`: the same row widths differ. The target evaluates Banana and Cherry before the ancestor's appearance action sets the query, whereas their body counts are absent from the oracle record.
+
+The SystemFont judge reported 17/66 passing, 47 failures and 2 quarantined. The transition snapshots with recorded goldens that remain failing are:
+
+- `search_transition_batched_binding`, `search_transition_binding_update`, `search_transition_dismiss_empty`, `search_transition_equal_binding`, `search_transition_key_clear_prompt`, `search_transition_key_prompt`, `search_transition_search_environment`, `search_transition_state_on_appear`, `search_transition_string_clear_prompt`, `search_transition_string_prompt`: the row width differences above also affect the full snapshots. The environment and appearance cases retain the count differences.
+- `search_transition_initial_binding`, `search_transition_key_empty_prompt`, `search_transition_string_empty_prompt`: the judge reports differing initial tree node sequences. For nonempty search text the oracle snapshot has a distinct editing region and a clear-button image; the target still displays the query in its hosted search label instead. The same structural difference appears in the nonempty initial trees of the clear-prompt and equal-binding cases.
+
+The already quarantined SystemFont cases are `search_transition_clear_binding` and `search_transition_dismiss_inactive`. They have no recorded golden. The earlier SystemFont gaps remain in [SystemFont](SystemFont.md).
