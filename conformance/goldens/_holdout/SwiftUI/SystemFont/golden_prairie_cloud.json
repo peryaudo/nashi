@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/SystemFont/golden_prairie_cloud",
+  "records": [
+    {
+      "key": "initialAppearances",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 1
+      }
+    },
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "step0Appearances",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 1
+      }
+    },
+    {
+      "key": "step0Text",
+      "kind": "value",
+      "value": "ch"
+    },
+    {
+      "key": "step1Appearances",
+      "kind": "value",
+      "value": {
+        "Apple": 2,
+        "Apricot": 2,
+        "Banana": 2,
+        "Cherry": 1
+      }
+    },
+    {
+      "key": "step1Text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ed0232ef0d3d29e24be8740d16798e5d4b3e811f791dafab299f2c4d552e6b2"
+}

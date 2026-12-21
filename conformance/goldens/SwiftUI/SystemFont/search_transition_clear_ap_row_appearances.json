@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/SystemFont/search_transition_clear_ap_row_appearances",
+  "records": [
+    {
+      "key": "initialAppearances",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 1
+      }
+    },
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "step0Appearances",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 1
+      }
+    },
+    {
+      "key": "step0Text",
+      "kind": "value",
+      "value": "ap"
+    },
+    {
+      "key": "step1Appearances",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 2,
+        "Cherry": 2
+      }
+    },
+    {
+      "key": "step1Text",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f78bac22574dd3d0de20085fe0f1efd98b09ceca7f95a5259d2590e98bee7e9"
+}
