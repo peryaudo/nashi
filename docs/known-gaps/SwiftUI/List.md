@@ -134,3 +134,9 @@ The separator-alignment build succeeded with zero errors and warnings. The
 mounting test now passes, including the recorded private separator frame,
 public backing leaves, absence of public row-image descendants in this
 configuration, and the default separator inset for colored content.
+
+After the separator repair the List judge again reported 58/62 PASS, with
+only `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows`, and
+`scroll_static_rows` failing. The launch comparison again failed at the
+truncated `tree[0].children` public class sequence diagnostic. This private
+separator geometry repair does not add a public child to that sequence.
