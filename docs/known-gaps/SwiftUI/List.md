@@ -175,3 +175,38 @@ segmented control, slider and a private switch subclass in its own window.
 Before the repair it reports four `<private>` classes. The repaired session
 serializer names the exact three documented public form-control classes
 while retaining private subclass classification and the original hierarchy.
+
+After the class repair the build succeeded with zero errors and warnings,
+and all three `test_session_tree` integration tests passed. A fresh settled
+capture has exactly the oracle's 19 effective window children in order,
+including all five form controls at indices 14–18. Both row backings still
+match the oracle's window frames. The target private separator at raw path
+`tree.children[0].children[0].children[0].children[0].children[0].children[0].children[0].children[3]`
+has frame `[48,89,322,1]` and window frame `[48,257,322,1]`, matching the
+oracle. The nil-text, 12-point refresh status label at target raw path
+`tree.children[0].children[0].children[0].children[0].children[1].children[0].children[0].children[0].children[1]`
+has window frame `[10,164.666667,382,0]` and alpha zero, also matching the
+recording to its precision.
+
+The actual app-scenario rerun now reports a different first failure:
+`tree[0].children[2] UILabel: key "accessibility" is missing`. This is the
+scrolling navigation title, outside the row content. The following additional
+launch differences are visible after the class sequence matches. Paths in
+the first column use the comparator's effective public child indices.
+
+| Effective path | Oracle | Target |
+| --- | --- | --- |
+| `tree[0].children[2]` | Large title accessibility label `Countries`, traits 65536, frame `[16,119.666667,155.333333,40.666667]`; local frame y = 3.666667; layer width 155.333333 | Accessibility omitted; local frame y = -48.333333; layer width 159 |
+| `tree[0].children[5]` | Upper navigation material image at `[-120,-166,642,332]`, visible, alpha 0.01 | Zero frame and bounds, hidden, alpha 0 |
+| `tree[0].children[11]` | Inline title accessibility label `Countries`, traits 65536, frame `[162,88.666667,77.666667,20.666667]`; layer width 77.666667 | Accessibility omitted; layer width 79.666667 |
+| `tree[0].children[13]` | Search image bounds `[0,0,20.333333,18.666667]` | Bounds `[0,0,20.666667,19.333333]` |
+| `tree[0].children[14]` | Switch window frame `[345.666667,727.666667,63,28]` | `[345.5,724,63,28]` |
+| `tree[0].children[15]` | Segmented control window frame `[376,760.333333,10,32]` | `[376.166667,760,30.333333,32]` |
+| `tree[0].children[16]` | Slider window frame `[376,798.666667,10,31]` | `[376.166667,799,30.333333,31]` |
+| `tree[0].children[17]` | Switch window frame `[345.666667,837.333333,63,28]` | `[345.5,838,63,28]` |
+| `tree[0].children[18]` | Switch window frame `[345.666667,873.333333,63,28]` | `[345.5,874,63,28]` |
+
+These navigation-title, edge-effect, search and overlay-control differences
+are separate from the now-matching row backings, separator and refresh-label
+placement. The app comparison is still failing; the original class-sequence
+difference is resolved.
