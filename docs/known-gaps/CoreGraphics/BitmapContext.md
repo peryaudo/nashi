@@ -2,8 +2,8 @@
 # CoreGraphics/BitmapContext
 
 Rectangle drawing, bitmap creation, paths and clipping are judged on the Nashi target.
-The latest public `make conform FILTER=CoreGraphics/BitmapContext` run reported
-228/233 PASS (5 FAIL), up from 227/233 before the path-element implementation.
+The latest public `make conform FILTER=CoreGraphics/BitmapContext` run with the repaired
+dimensions probe and the two added controls reported 228/235 PASS (7 FAIL).
 The previously listed 55 path and clip traps and `clip_mixed_infinite_path` pass.
 `clip_infinite_extent_elements` passes with the C-imported element types, path
 traversal, and distinct handling of explicit and absent path transforms.
@@ -24,18 +24,23 @@ The remaining failing public probes are:
 - `clip_infinite_extent_finite_controls`: the first five partial diagonal bytes
   in `width_identity_integral_infinite` are 129, 131, 134, 137 and 139 on the
   oracle, versus 128 throughout on the target.
-- `clip_infinite_extent_dimensions`: the target probe crashes in ProbeKit while
-  recording the first `CGRect` bounds value. The probe now uses explicit numeric
-  component arrays as in `clip_infinite_extent_coverage`. A new oracle answer and
-  target run are needed to compare the coverage on Linux.
+- `clip_infinite_extent_dimensions`: the repaired probe compares coverage on Linux.
+  In `15x16_fresh_height_scale_coverage`, the first two run alpha bytes are 206
+  and 18 on the oracle, versus 224 and 32 on the target.
+- `clip_infinite_extent_origins`: in `16_width_identity_0.0_0.0_coverage`, the
+  first five diagonal partial bytes are 129, 131, 134, 137 and 139 on the
+  oracle, versus 128 throughout on the target.
+- `clip_infinite_extent_construction`: in `width_4.0_translation_context_mutable_coverage`,
+  the diagonal samples at (row, column) indices (26, 6), (27, 5), (28, 4),
+  (29, 3) and (30, 2) are 130, 135, 141, 146 and 151 on the oracle, versus
+  128 throughout on the target.
 
 The coverage failures concern exact alpha bytes of clips with one positive infinite
-path extent. The follow-up oracle controls establish the stored path elements and
-dependence on the current clip extent. They leave the general conversion of endpoints
-and last-byte rounding unresolved, as described in the spec memo. Further controls
-vary the prior clip origin jointly with the infinite rectangle and compare clips of
-paths with matching elements obtained through different construction routes. The three original
-coverage failures were explicitly allowed by `CoreGraphics/BitmapContextPaths`.
+path extent. The follow-up oracle controls establish agreement of clips made from
+matching stored path elements and dependence on the current clip extent and absolute
+device coordinates. They leave the general conversion of endpoints and last-byte
+rounding unresolved, as described in the spec memo. The three original coverage
+failures were explicitly allowed by `CoreGraphics/BitmapContextPaths`.
 
 Unsupported creation inputs trap pending implementation and oracle coverage:
 color spaces beyond DeviceRGB, sRGB and DeviceGray, component widths other

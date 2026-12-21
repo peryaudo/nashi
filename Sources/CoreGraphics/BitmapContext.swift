@@ -9,10 +9,13 @@ internal import FoundationEssentials
 fileprivate struct UnboundedRectangle {
     var rect: CGRect
     var transform: CGAffineTransform
+    var first: CGPoint
+    var second: CGPoint
     var farPoint: CGPoint
 
     func applying(_ transform: CGAffineTransform) -> UnboundedRectangle {
         UnboundedRectangle(rect: rect, transform: self.transform.concatenating(transform),
+                           first: first.applying(transform), second: second.applying(transform),
                            farPoint: farPoint.applying(transform))
     }
 }
@@ -878,11 +881,8 @@ public final class CGContext: Hashable {
             let determinant = (-transform.b * transform.c).addingProduct(transform.a, transform.d)
             guard determinant.isFinite, determinant != 0 else { continue }
             let horizontal = rect.size.width == .infinity
-            let first = CGPoint(x: rect.minX, y: rect.minY).applying(transform)
-            let second = (horizontal ? CGPoint(x: rect.minX, y: rect.maxY) :
-                CGPoint(x: rect.maxX, y: rect.minY)).applying(transform)
+            let first = entry.first, second = entry.second
             guard [first.x, first.y, second.x, second.y].allSatisfy({ $0.isFinite }) else { continue }
-            let axis = horizontal ? CGPoint(x: transform.a, y: transform.b) : CGPoint(x: transform.c, y: transform.d)
             let far = entry.farPoint
             let bothNaN = far.x.isNaN && far.y.isNaN
             let rectangular = (far.x.isFinite && far.y.isInfinite) || (far.y.isFinite && far.x.isInfinite)
@@ -892,10 +892,10 @@ public final class CGContext: Hashable {
             if bothNaN {
                 reported = edgeBounds.intersection(deviceBounds)
             } else {
-                let minX = axis.x < 0 ? 0 : edgeBounds.minX
-                let minY = axis.y < 0 ? 0 : edgeBounds.minY
-                let maxX = axis.x != 0 ? CGFloat(width) : edgeBounds.maxX
-                let maxY = axis.y != 0 ? CGFloat(height) : edgeBounds.maxY
+                let minX = far.x == -.infinity ? 0 : edgeBounds.minX
+                let minY = far.y == -.infinity ? 0 : edgeBounds.minY
+                let maxX = far.x.isInfinite ? CGFloat(width) : edgeBounds.maxX
+                let maxY = far.y.isInfinite ? CGFloat(height) : edgeBounds.maxY
                 reported = maxX >= minX && maxY >= minY
                     ? CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY).intersection(deviceBounds) : .null
             }
@@ -906,7 +906,8 @@ public final class CGContext: Hashable {
             // rays with nonfinite coordinates. Exact edge slopes remain open.
             let direction: CGPoint
             if rectangular {
-                direction = axis
+                direction = CGPoint(x: far.x.isInfinite ? (far.x > 0 ? 1 : -1) : 0,
+                                    y: far.y.isInfinite ? (far.y > 0 ? 1 : -1) : 0)
                 if quantization == nil { quantization = .truncate }
             } else {
                 direction = CGPoint(x: far.x == .infinity ? 1 : -1, y: far.y == .infinity ? 1 : -1)
@@ -1015,8 +1016,13 @@ public class CGPath: Hashable {
         if rect.origin.x.isFinite, rect.origin.y.isFinite,
            !rect.size.width.isNaN, !rect.size.height.isNaN,
            !rect.size.width.isFinite || !rect.size.height.isFinite {
+            let first = CGPoint(x: rect.minX, y: rect.minY)
+            let second = rect.size.width == .infinity
+                ? CGPoint(x: rect.minX, y: rect.maxY) : CGPoint(x: rect.maxX, y: rect.minY)
             let farPoint = CGPoint(x: rect.maxX, y: rect.maxY)
             unboundedRectangles.append(UnboundedRectangle(rect: rect, transform: transform,
+                first: applyTransform ? first.applying(transform) : first,
+                second: applyTransform ? second.applying(transform) : second,
                 farPoint: applyTransform ? farPoint.applying(transform) : farPoint))
         }
     }
@@ -1027,6 +1033,13 @@ public class CGPath: Hashable {
     }
     public var boundingBox: CGRect { bounds(applying: .identity) }
     public var boundingBoxOfPath: CGRect { core.finiteContours.curveBounds }
+    public func copy() -> CGPath? {
+        let result = CGPath()
+        result.core = core
+        result.unboundedRectangles = unboundedRectangles
+        result.boundPoints = boundPoints
+        return result
+    }
     public func applyWithBlock(_ block: (UnsafePointer<CGPathElement>) -> Void) {
         for element in core.elements {
             let type: CGPathElementType
