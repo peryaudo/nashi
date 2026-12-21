@@ -35,9 +35,9 @@ At most the probes of the first review round cover these. Such probes may fail o
 - Feedback that does not come to rest, for example an `onDismiss` or an `onAppear` in the content that turns the binding back each time.
 - Non-finite or degenerate input, for example content with an infinite or negative frame, or a zero-size window.
 
-## Public probe awaiting repair
+## Quarantined public probe
 
-- `compile_sheet` records `compiles: true` on the oracle. The target reports a compile error because the probe uses `Color.blue`, which is outside the declared Color members. The existing `Color.red` and `Color.clear` can exercise the same multiple-child builder signature. The probe is left in place for the probe author.
+- `navigation_bar_content` is quarantined because three oracle runs disagreed. No golden exists, so the target's nontext toolbar and navigation bar frames have no conformance verdict. The first app's presented-step sheet and bar frames remain documented in the memo. The probe needs repair and re-enabling through the oracle flow.
 
 ## Open after review
 

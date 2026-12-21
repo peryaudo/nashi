@@ -153,10 +153,11 @@ The public goldens now record these answers:
 - U1 (`captured_revision`): changing the captured revision calls the closure and content body again, and the frame changes to 151, 411, 100, 80.
 - X4 (`state_after_reopening`): the content's state resets on reopening.
 - G6 (`environment_inheritance`): the presenter's custom environment value reaches the content.
+- P1–P3, X1–X3 and U2 for an initially true binding (`initially_presented`): the sheet is already presented at the first settled mount, with one evaluation each of the owner, presenter, root, content closure and modal body. Its form-sheet frame is 0, 62, 402, 812, and the flexible content frame is 0, 62, 402, 778. The root appears before the modal and there are no binding writes at mount. Dismissal leaves the closure and modal counts at one, increases the owner, presenter and root counts to two, writes false twice, calls onDismiss once before modal disappearance, and leaves the presenter-only hierarchy.
 
 ## Not probed
 
-A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The additional initial-true and nontext toolbar scenarios await oracle observations. The titled navigation bar frame is recorded by [trees].
+A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. `navigation_bar_content` has no golden because the oracle quarantined it after three inconsistent runs. The navigation bar frame in a titled sheet remains recorded by [trees].
 
 ## Ended the process
 
