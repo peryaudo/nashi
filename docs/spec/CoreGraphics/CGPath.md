@@ -596,7 +596,11 @@ Arcs by angles
   bits in `relative_sweep_7`, `relative_sweep_8` and `relative_quarter_*`.
   Positive remainders of 1e-9 and 1e-8 are omitted from the elements, whereas 1e-7
   and 1e-6 add another cubic. The current point still reflects the requested sweep
-  in the 1e-8 case.
+  in the 1e-8 case. In `relative_quarter_following_line`, continue that arc with a line to
+  (0, 0) and close. At y = 50 the line would lie at x = 0 using the last cubic endpoint,
+  or near x = -5e-7 using the reported current point. Record containment at x = -7.5e-7,
+  -2.5e-7 and 2.5e-7 under both rules, along with the control and path boxes and their bits.
+  The oracle answer is pending.
 - U24. Handle length for `.pi/6` and for 67.5 or 90 degrees, with bits, against the candidate formula.
   End points with bits: against `cos` and `sin` of the angle times the radius plus the center.
   The recorded quarter handle and the 30-degree case are in `relative_sweep_10`
@@ -655,6 +659,10 @@ Rectangles recognized
   `mutableCopy()`, `mutableCopy(using:)` (nil, identity, translation and positive scale),
   `addPath` into an empty path, `addRects` with one rectangle, and both rectangle builders
   with translation and positive scale. Compare with the corresponding plain rectangle too.
+  `recognition_rotation_roundtrip` copies a builder rectangle through exact quarter-turn
+  and inverse matrices, then tests recognition and equality against the original. The
+  exact matrices restore the original coordinates, distinguishing whether construction
+  information survives the two copies. The oracle answer is pending.
 - U40. The same for a zero-width rectangle, an empty path, a move only, a rectangle with a lone move before
   or after it, and two equal rectangles.
 - U41. The stored rectangle is standardized? (Negative size, other start corner.) Is it left alone when the
@@ -708,6 +716,12 @@ Equality
   The public probe `equality_rectangle_second_subpath` compares a mutable rectangle builder
   with the equivalent hand-drawn rectangle after both receive the same move and line in a
   second subpath. It records inequality, with the hash agreement flag true.
+  `recognition_mixed_rectangles` compares six paths with the same two rectangle element
+  sequences, differing only in which subpaths are builder-generated and which are
+  drawn by hand, and whether they were appended or constructed directly. It records
+  recognition and the pairwise equality and hash agreement among equal pairs, distinguishing
+  whether construction information is retained at each subpath position after appending.
+  The oracle answer is pending.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -720,11 +734,7 @@ Equality
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
-- For an arc with an omitted short final segment, whether appending a line uses the reported
-  current point or the final listed cubic endpoint as its geometric start.
 - Exact interior boundary points of curve segments beyond the circle and quadratic samples in U48.
-- Recognition of paths mixing builder-generated subpaths and equivalent hand-drawn subpaths,
-  and recognition after a transform that undoes an earlier rotation.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
