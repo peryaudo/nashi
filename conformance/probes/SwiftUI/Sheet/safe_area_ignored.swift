@@ -159,15 +159,20 @@ private func observe(_ r: Recorder, _ journal: Journal, number: Int = 3,
         r.record(phase + "Dismissals", journal.dismissals)
         r.record(phase + "Events", journal.events)
         r.record(phase + "Environment", journal.values)
-        r.record(phase + "LocalFrames", journal.localFrames, as: .geometry)
+        r.record(phase + "LocalFrames", journal.localFrames, as: journal.localFrames.isEmpty ? .value : .geometry)
         r.record(phase + "OuterOrder", journal.outer.map { $0.name })
-        r.record(phase + "OuterFrames", journal.outer.map { $0.frame }, as: .geometry)
+        r.record(phase + "OuterFrames", journal.outer.map { $0.frame }, as: journal.outer.isEmpty ? .value : .geometry)
         let presented = host.presentedViewController
         r.record(phase + "Presented", presented != nil)
         r.record(phase + "ModalStyle", presented.map { $0.modalPresentationStyle.rawValue })
-        r.record(phase + "ModalFrame", presented.map { coordinates($0.view.convert($0.view.bounds, to: window)) } ?? [], as: .geometry)
+        if let presented {
+            r.record(phase + "ModalFrame", coordinates(presented.view.convert(presented.view.bounds, to: window)), as: .geometry)
+        } else {
+            r.record(phase + "ModalFrame", nil)
+        }
         r.record(phase + "WindowChildCount", window.subviews.count)
-        r.record(phase + "WindowFrames", window.subviews.map { coordinates($0.convert($0.bounds, to: window)) }, as: .geometry)
+        r.record(phase + "WindowFrames", window.subviews.map { coordinates($0.convert($0.bounds, to: window)) },
+                 as: window.subviews.isEmpty ? .value : .geometry)
         r.snapshotCurrent(phase + "Tree", window)
     }
 
