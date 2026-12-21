@@ -6925,7 +6925,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cglinecap",
       "area": "CoreGraphics/Stroke",
-      "compileProbe": "CoreGraphics/Stroke/compile_type_CGLineCap"
+      "compileProbe": "CoreGraphics/Stroke/compile_type_CGLineCap",
+      "membersTranscribed": true
     },
     {
       "name": "CGLineCap:BitwiseCopyable",
@@ -7036,7 +7037,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin",
       "area": "CoreGraphics/Stroke",
-      "compileProbe": "CoreGraphics/Stroke/compile_type_CGLineJoin"
+      "compileProbe": "CoreGraphics/Stroke/compile_type_CGLineJoin",
+      "membersTranscribed": true
     },
     {
       "name": "CGLineJoin:BitwiseCopyable",
@@ -7147,7 +7149,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode",
       "area": "CoreGraphics/Stroke",
-      "compileProbe": "CoreGraphics/Stroke/compile_type_CGPathDrawingMode"
+      "compileProbe": "CoreGraphics/Stroke/compile_type_CGPathDrawingMode",
+      "membersTranscribed": true
     },
     {
       "name": "CGPathDrawingMode:BitwiseCopyable",
