@@ -1,0 +1,6092 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_infinite_extent_elements",
+  "records": [
+    {
+      "key": "width_4.0_immutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_immutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_mutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_mutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_identity_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_identity_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 11.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 11.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 11.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 11.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_translation_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_translation_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 11.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 6.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 6.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 6.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 6.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 9.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_4.0_scale_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_4.0_scale_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 6.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_immutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_immutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 7.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_mutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_mutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 7.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 7.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_identity_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_identity_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 9.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 14.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 9.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 14.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 9.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 14.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 9.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 14.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_translation_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_translation_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 9.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 14.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 5.4375]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.1875]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 5.4375]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.1875]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 5.4375]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.1875]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 5.4375]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.1875]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 7.25]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 12.25]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_7.25_scale_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_7.25_scale_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 5.4375]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.1875]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_immutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_immutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 8.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_mutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_mutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 8.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", 8.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_identity_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_identity_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 10.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 15.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 10.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 15.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 10.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 15.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 10.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 15.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_translation_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_translation_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 10.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.0, 15.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["+infinity", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 8.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, 13.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "width_8.0_scale_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_8.0_scale_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [6.0, 9.75]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_immutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_immutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [9.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_mutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_mutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [9.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [9.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [4.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_identity_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_identity_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_translation_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_translation_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [4.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [9.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_4.0_scale_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_4.0_scale_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [6.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_immutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_immutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [12.25, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.25, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_mutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_mutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [12.25, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.25, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [12.25, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [7.25, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_identity_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_identity_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.25, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [15.25, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.25, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [15.25, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.25, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [15.25, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.25, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [15.25, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_translation_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_translation_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.25, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [15.25, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.875, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [18.375, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.875, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [18.375, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.875, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [18.375, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.875, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [18.375, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.25, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [12.25, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_7.25_scale_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_7.25_scale_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.875, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [18.375, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_immutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_immutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [13.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [8.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_mutable_default_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_mutable_default_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [13.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [8.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [13.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            [8.0, "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_identity_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_identity_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [11.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [16.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [11.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [16.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [11.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [16.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [11.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [16.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_translation_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_translation_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [11.0, 6.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [16.0, 6.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_immutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_immutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [12.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [19.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_mutable_builder_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_mutable_builder_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [12.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [19.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_context_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_context_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_context_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_context_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [12.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [19.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_immutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_immutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_immutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_immutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [12.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [19.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "+infinity"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_mutable_user_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_mutable_user_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [8.0, 4.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [13.0, 4.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    },
+    {
+      "key": "height_8.0_scale_mutable_device_present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "height_8.0_scale_mutable_device_elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [12.0, 3.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [19.5, 3.0]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [
+            ["nan", "nan"]
+          ],
+          "type": 1
+        },
+        {
+          "points": [],
+          "type": 4
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbb492e17d06eddeaf193dedfb73fcf80b8d72fd01395f2523f58e9ec0d5ad68"
+}
