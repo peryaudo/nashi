@@ -743,6 +743,11 @@ Containment
   are outside. The public probe `containment_quadratic_boundary` records containment under both
   rules at the exact quadratic boundary points (25, 37.5) and (50, 50). Both points are included
   under both rules.
+  `containment_cubic_boundary` records containment under both rules at (15.625, 56.25),
+  (50, 75), and (84.375, 56.25), the exact values of the cubic arch of U42 at parameters
+  1/4, 1/2, and 3/4. Each coordinate is exactly representable in binary. The same points
+  are tested on the reversed curve to distinguish direction-dependent boundary behavior.
+  The oracle answer is pending.
 - U49. The transform: the path (100, 0, 10, 10), point (5, 5), translation (100, 0): true if the point
   moves. A scale and rotation; a singular transform.
 - U50. A point with NaN or infinity.
@@ -788,6 +793,13 @@ Equality
   subpath distinguish the single curved contour from the two-line triangle.
   The paths compare unequal before appending, equal after adding the open quadratic,
   and equal after closing it. Hashes agree at both equal comparisons.
+  `equality_oblique_rectangle` rotates a builder rectangle by π/6 using each
+  rectangle builder and a transformed mutable copy. For each path it reads the exact
+  transformed coordinates through the public element callback and redraws the four
+  corners by hand, preserving their order and closure. It records recognition, equality
+  with that hand-drawn path, and hash agreement when equal. Reading the coordinates
+  from each transformed path avoids differences caused by independent arithmetic.
+  The oracle answer is pending.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -800,9 +812,6 @@ Equality
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
-- Exact interior boundary points of curve segments beyond the circle and quadratic samples in U48.
-- Whether a builder rectangle transformed by an oblique rotation retains construction
-  information in equality with a hand-drawn transformed element sequence.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
