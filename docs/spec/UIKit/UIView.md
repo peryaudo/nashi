@@ -773,30 +773,36 @@ arrays, retaining the same coordinates and comparison kind.
   non-affine transformations alter the enclosing frame while preserving
   position and bounds.
 
-## Probes awaiting oracle observation
+## Supplemental teardown and conversion observations
 
-- `callbacks_parent_release_will_remove_sibling` and
-  `callbacks_parent_release_will_reparent_self` distinguish two nested mutations.
-  During parent release, have A's guarded `willMove(toSuperview: nil)`
-  remove B from the hierarchy instead of reparenting B. Record whether
-  teardown invokes any further callbacks on B, along with the view and
-  layer parent after each removal. Also distinguish moving A itself to
-  a destination during its own will-move callback, recording the
-  destination's subviews and sublayers before and after release.
+- `callbacks_parent_release_will_remove_sibling` records six callbacks.
+  A's will-move callback removes B, which sees the releasing parent in
+  willSuper and nil in didSuper. B receives no further callbacks; both
+  children finish detached. The intermediate parent lists contain only A.
+- `callbacks_parent_release_will_reparent_self` records nine callbacks.
+  The nested move of A emits the parent's second willRemove, A's
+  willSuper(destination), didSuper and the destination's didAdd. There
+  is no outer didSuper for A. A remains in the destination's view and
+  layer lists, and teardown proceeds to detach B.
 - `callbacks_window_release_will_reparent_sibling` and
-  `callbacks_window_release_did_reparent_sibling` test window teardown.
-  For a released window, move a later retained child to another live
-  window during the first child's will-move or did-move callback. Record
-  the superview and window getters at every callback, and both destination
-  lists and final parents. The detached-parent observations in V36 do
-  not establish the window callback sequence for this case.
-- V58 tests only a zero linear transform and conversion of a point into
-  that view. `convert_rank_one_affine` uses a rank-one affine transform (scale X by zero, Y by two,
-  with a finite translation), and records point and rectangle conversions
-  into and out of that view alongside the same layer conversions.
-- V65 records assignment and getters of non-finite geometry.
-  `convert_infinite_center` and `convert_nan_affine` record
-  point and rectangle conversions in both directions between siblings
-  when one has an infinite center coordinate, and separately when one
-  has a NaN affine component. They record each component's finite, infinite
-  or NaN classification and the corresponding layer conversion.
+  `callbacks_window_release_did_reparent_sibling` record sixteen callbacks
+  each. The move of B sees its old window getter nil and starts with
+  willWindow(destination), then the releasing parent's willRemove and
+  B's willSuper(destination). B's didWindow and didSuper both see the
+  destination as its window and superview. Teardown then removes B from
+  the destination with willRemove, willSuper(nil), willWindow(nil),
+  didWindow and didSuper. Both children end detached, their window
+  getters nil, and the destination lists retain only its original child.
+- V58, `convert_rank_one_affine`: with scale X zero, scale Y two and finite
+  translation, point conversion into and out of the singular view gives
+  (136,97) and (108,49). Rectangles give (136,91,0,80) and
+  (108,43,0,80). These results agree with layer conversions in both
+  directions and demonstrate the forward-map behavior for the inverse
+  of a singular affine transform.
+- V65, `convert_infinite_center` and `convert_nan_affine`: every tested
+  UIView point conversion returns the origin of CGRect.infinite and
+  every rectangle conversion returns CGRect.infinite. The layer point
+  conversions differ: into the infinite-center layer the components
+  are negative infinity and NaN, while out of it both are NaN. The
+  NaN-affine layer returns two NaNs in both directions. All paired
+  layer rectangles return CGRect.infinite.

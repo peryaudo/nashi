@@ -176,6 +176,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             }
             willRemoveSubview(child)
             child.willMove(toSuperview: nil)
+            // V36: a nested move of this child supersedes its pending detach.
+            guard child.layer.superlayer === layer else {
+                child.releasingSuperview = nil
+                continue
+            }
             let hadWindow = child.hasAttachedWindow
             if hadWindow { child.willChangeWindow(nil) }
             child.layer.removeFromSuperlayer()
@@ -560,11 +565,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func convert(_ point: CGPoint, to view: UIView?) -> CGPoint {
         guard let target = view ?? window else { return point }
-        return layer.convert(point, to: target.layer)
+        return Self.convertedPoint(layer.convert(point, to: target.layer))
     }
     open func convert(_ point: CGPoint, from view: UIView?) -> CGPoint {
         guard let source = view ?? window else { return point }
-        return layer.convert(point, from: source.layer)
+        return Self.convertedPoint(layer.convert(point, from: source.layer))
+    }
+    private static func convertedPoint(_ point: CGPoint) -> CGPoint {
+        point.x.isFinite && point.y.isFinite ? point : CGRect.infinite.origin
     }
     open func convert(_ rect: CGRect, to view: UIView?) -> CGRect {
         guard let target = view ?? window else { return rect }

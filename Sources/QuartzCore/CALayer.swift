@@ -165,6 +165,14 @@ open class CALayer: NSObject, NSSecureCoding {
     private var parentMap: CATransform3D {
         let a = anchor
         var map = CATransform3DTranslate(transform, -a.x, -a.y, -anchorPointZ)
+        // An affine translation retains its linear part even with an infinite position.
+        if CATransform3DIsAffine(map), (!position.x.isFinite || !position.y.isFinite),
+           parent == nil || CATransform3DIsIdentity(parent!.sublayerTransform) {
+            map.m41 += position.x
+            map.m42 += position.y
+            map.m43 += zPosition
+            return map
+        }
         map = CATransform3DConcat(map, CATransform3DMakeTranslation(position.x, position.y, zPosition))
         if let parent {
             let pivot = parent.anchor
@@ -185,11 +193,13 @@ open class CALayer: NSObject, NSSecureCoding {
         let x = p.x * t.m44 - t.m41, y = p.y * t.m44 - t.m42
         let determinant = a * d - b * c
         let nx = x * d - b * y, ny = a * y - x * c
-        let homogeneousDeterminant = t.m11 * (t.m22 * t.m44 - t.m24 * t.m42)
-            - t.m21 * (t.m12 * t.m44 - t.m14 * t.m42)
-            + t.m41 * (t.m12 * t.m24 - t.m14 * t.m22)
-        let inverse = CATransform3DIsAffine(t) ? nil : inverseSpatialTransform(t)
-        let spatiallySingular = CATransform3DIsAffine(t)
+        let isAffine = CATransform3DIsAffine(t)
+        let homogeneousDeterminant = isAffine ? t.m11 * t.m22 - t.m21 * t.m12
+            : t.m11 * (t.m22 * t.m44 - t.m24 * t.m42)
+                - t.m21 * (t.m12 * t.m44 - t.m14 * t.m42)
+                + t.m41 * (t.m12 * t.m24 - t.m14 * t.m22)
+        let inverse = isAffine ? nil : inverseSpatialTransform(t)
+        let spatiallySingular = isAffine
             ? homogeneousDeterminant == 0 : inverse == nil
         if spatiallySingular || t.m14 != 0 || t.m24 != 0 || t.m34 != 0 || t.m44 != 1 {
             // Intersect the inverse-transformed ray with the destination plane.

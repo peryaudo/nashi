@@ -710,3 +710,13 @@ all four large finite dimensions.
   terminate the process as recorded above.
 - The two `convertTime` compile probes use Double for the time argument and
   result and have fresh goldens recording compiled=true.
+
+## UIView exceptional conversion observations
+
+The UIView area's `convert_infinite_center` records CALayer point
+conversion into a sibling with an infinite X position as negative
+infinity and NaN, and out of it as two NaNs. The `convert_nan_affine`
+probe records two NaNs in both directions with a NaN affine component.
+Both probes record CGRect.infinite for every layer rectangle conversion.
+`convert_rank_one_affine` records finite points and zero-width rectangles
+in both directions for a rank-one affine transform, consistent with U43.

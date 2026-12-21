@@ -88,10 +88,16 @@ declaration only.
 
 The hierarchy, layout pass and layer-backed model are present on the target.
 The release, reentrant hierarchy mutation, non-finite geometry and singular
-conversion cases recorded in the UIView memo pass, as do the structural
-snapshots. `make conform FILTER=UIKit/UIView` reported **499/598 PASS (99 FAIL)**.
-The seven newly declared members whose signatures use already available
-UIKit types have compile probes that pass. The remaining failures are listed below.
+conversion cases recorded in the UIView memo pass, apart from the probe
+compilation issue below. The structural snapshots also pass.
+`make conform FILTER=UIKit/UIView` reported **505/605 PASS (100 FAIL)**.
+Six of the seven supplemental teardown and conversion probes pass.
+
+`callbacks_parent_release_will_reparent_self` has an oracle golden but
+fails to build on the target because its nested `layerParent` helper is
+nonisolated and accesses the main-actor-isolated `UIView.layer` property.
+The probe needs a main-actor-isolated helper before its behavior can be judged.
+The other remaining failures are listed below.
 
 ## Target dependencies
 
@@ -163,6 +169,6 @@ Swift reflects `UIKit.UIView`, `UIKit.UIWindow` and `UIKit.UIResponder` on the
 target; the golden records `UIView`, `UIWindow` and `UIResponder`. The Objective-C
 class names and the superclass check agree.
 
-The affected QuartzCore area was judged during the earlier hierarchy implementation.
-`make conform FILTER=QuartzCore/CALayer` reported 364/393 PASS (29 FAIL), with
-exactly the previously documented failures in [CALayer](../QuartzCore/CALayer.md).
+The affected QuartzCore area was also judged after the conversion change.
+`make conform FILTER=QuartzCore/CALayer` reported 365/393 PASS (28 FAIL).
+Every remaining failure was already documented in [CALayer](../QuartzCore/CALayer.md).
