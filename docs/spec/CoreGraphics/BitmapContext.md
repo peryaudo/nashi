@@ -799,6 +799,45 @@ The following public controls give finer endpoint comparisons.
   resolution but does not distinguish slope quantization from clipping the
   far endpoints.
 
+The following additional public controls await oracle answers:
+
+- `clip_infinite_extent_shared_width` and `clip_infinite_extent_shared_height`
+  repeat the two prior extents and all five cases of the extreme quadrilateral
+  controls. Each infinite rectangle is compared with a triangle having the same
+  near edge and one common far vertex at (M, −M) or (−M, M), respectively, for
+  every M = 2^exponent with exponent 16 through 24. Every memory row records
+  the nonzero constant-alpha runs, preserving the complete alpha map. These
+  comparisons test the common saturation point suggested by the identical
+  nonfinite far vertices in the element observations.
+- `clip_infinite_extent_slopes_width` and `clip_infinite_extent_slopes_height`
+  retain the near-edge geometry of the extreme controls under identity,
+  translated identity, nonuniform scale and fractional scaled y displacement,
+  for prior extents 16 and 32. Small finite quadrilaterals have a 64-point
+  horizontal run, a unit slope or a slope of 1 ± 2^-k for every k from 12 through
+  20, and a far edge parallel to the near edge. Each extreme absolute
+  quadrilateral at exponents 16 through 24 is also recorded, together with
+  a small finite quadrilateral with its geometrically matching slope. All
+  comparisons use complete alpha maps represented by lossless runs. The
+  short and long paths with matching slopes test loss of precision due to
+  far-endpoint clipping independently of the explicit slope sweep.
+- `clip_infinite_extent_prior_fractional` compares the integral 16- and 32-square
+  prior rectangles with rectangles at origin (0.25, 0.5) and unchanged extent.
+  The second infinite-width or infinite-height rectangle is tested with identity
+  and nonuniform scale, both fixed and displaced by the fractional device-space
+  translation of the prior clip. The prior clip alone and each resulting
+  intersection record nullity, four numeric bound components and the complete
+  alpha map.
+- `clip_infinite_extent_prior_mask` compares two infinite-extent prior path
+  clips on a 32-square bitmap with finite rectangular controls occupying their
+  nominal reported bounds. The prior width rectangle starts at (4, 8), the prior
+  height rectangle at (8, 4), and each has finite extent 5. The diagonal path
+  masks extend outside their nominal bounds. Each prior is intersected with a
+  second infinite-width or infinite-height path whose finite-axis origin is 4,
+  8 or 12, under identity and nonuniform scale. Nullity, numeric bounds and full
+  alpha maps are recorded for both the prior alone and the intersections. The
+  paired rectangular controls distinguish projection using reported bounds from
+  projection using the extent of covered pixels in the prior raster mask.
+
 The target run with the boundary projection and linear coverage changes reports
 228/241 PASS (13 FAIL). The six new probes fail on either the unresolved extra
 eighth-grid shifts or finite-edge coverage bytes. Regression checks of
