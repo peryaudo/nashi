@@ -46,4 +46,15 @@ The fourth case, `search_transition_clear_ch_row_lifecycle`, has a golden. Its o
 
 The latest SystemFont judge reports 23/80 passing, 53 failures and four quarantined. The sole additional target failure is `search_transition_clear_ch_row_lifecycle`; the other 52 failures are the earlier differences described above.
 
-The combined lifecycle recording made it impossible to tell which family caused those three disagreements. The quarantined lifecycle probes were discarded via `tools/conform --discard`. Independent `row_body_counts` and `row_appearances` replacements cover both filters and both starting orders, retaining the goldened combined case as an additional observation. The same repair is made for lifecycle observations under `conformance/holdout/`. The next oracle request must establish the repeatability of each new family before the remaining returning-row gap can be resolved.
+The combined lifecycle recording made it impossible to tell which family caused those three disagreements. The quarantined lifecycle probes were discarded via `tools/conform --discard`. Independent `row_body_counts` and `row_appearances` replacements cover both filters and both starting orders, retaining the goldened combined case as an additional observation.
+
+All four appearance-only observations now have goldens. For both starting orders, clearing `"ap"` increases the appearance counts of Banana and Cherry to 2, and clearing `"ch"` increases those of Apple, Apricot and Banana to 2. Rows that remain in the filtered list keep an appearance count of 1. The four body-count recordings, which contain only cumulative body counts and the query text, still disagree across three oracle runs:
+
+- `search_transition_clear_ap_row_body_counts`
+- `search_transition_clear_ap_reordered_row_body_counts`
+- `search_transition_clear_ch_row_body_counts`
+- `search_transition_clear_ch_reordered_row_body_counts`
+
+The corresponding appearance goldens record the same query sequence in each case. The disagreement is confined to the body-count recording family, including for the original `"ch"` sequence that previously produced a combined golden. The oracle does not establish deterministic per-row reevaluation counts, even after separating appearance callbacks and changing filter and order. Exact body counts cannot be made into repeatable assertions on the evidence available. All stable appearance observations have their own goldens. The four isolated body-count probes and `search_transition_dismiss_inactive_body_counts` remain quarantined under §7.2.
+
+The review-round SystemFont judge reports 27/85 passing, 53 failures and five quarantined. All four new `row_appearances` probes pass on the target. The 53 failures are unchanged from the preceding run.
