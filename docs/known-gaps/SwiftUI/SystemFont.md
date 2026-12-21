@@ -35,3 +35,13 @@ The new SystemFont judge reports 23/76 passing, 52 failures and one quarantined.
 
 - `search_transition_clear_binding_body_counts`: after clearing, the oracle records Banana evaluated once and Cherry twice. The target evaluates both twice. The observations do not establish which returning rows are reevaluated or retained in other filtered lists.
 - `search_transition_clear_binding_structure` and `search_transition_dismiss_inactive_structure`: the initial large title width is 74.333333 points on the oracle and 77.666667 on the target, and the inline title measures 37 versus 39. These are the existing system-font metric differences.
+
+The follow-up lifecycle probes record body evaluations and appearances separately while clearing `"ap"` or `"ch"` in the original or reversed starting order. Three of the four cases remain quarantined because three oracle runs did not agree:
+
+- `search_transition_clear_ap_row_lifecycle`
+- `search_transition_clear_ap_reordered_row_lifecycle`
+- `search_transition_clear_ch_reordered_row_lifecycle`
+
+The fourth case, `search_transition_clear_ch_row_lifecycle`, has a golden. Its oracle body counts stay at 1 for every row, including the three returning rows, while those rows' appearance counts increase to 2 on clearing. The target reevaluates Apple, Apricot and Banana, giving body counts of 2. Together with `search_transition_clear_binding_body_counts` and the three quarantined lifecycle cases, the observations do not establish a repeatable rule for retaining row bodies. The remaining count quarantines cannot be cleared under §7.2 based on these oracle runs. The field-state and geometry results remain available independently of the lifecycle counts.
+
+The latest SystemFont judge reports 23/80 passing, 53 failures and four quarantined. The sole additional target failure is `search_transition_clear_ch_row_lifecycle`; the other 52 failures are the earlier differences described above.

@@ -186,14 +186,14 @@ The independent replacement recording families for the original empty → `"ap"`
 
 The inactive-dismissal body-count family remains quarantined because three oracle runs did not agree.
 
-## Returning row observations awaiting oracle answers
+## Returning row observations
 
 The clear-binding count golden does not establish the rule for retaining or reevaluating returning row bodies. The new SystemFont probes keep the original searchable list, named row identity, layout and three capture phases. They also count each row's `onAppear` callbacks independently of its `body` evaluations. Both counts are cumulative and keyed by row name, with the query recorded at each capture. The original and reverse starting orders are tested with both `"ap"` (two matching rows) and `"ch"` (one matching row):
 
 - `search_transition_clear_ap_row_lifecycle` and `search_transition_clear_ch_row_lifecycle` start with Apple, Apricot, Banana, Cherry.
 - `search_transition_clear_ap_reordered_row_lifecycle` and `search_transition_clear_ch_reordered_row_lifecycle` start with Cherry, Banana, Apricot, Apple.
 
-If returning rows always receive a new body evaluation, their per-name counts increase on clearing along with their appearance counts. If bodies are retained by identity, a returning row may appear again without an additional body evaluation. Changing the starting positions while keeping the filter and identities fixed distinguishes observations tied to row identity from those tied to row position. A further starting order covers the same behavior in the SystemFont holdout set. These probes await oracle answers before either explanation can be adopted.
+The `search_transition_clear_ch_row_lifecycle` golden records all four row body counts remaining 1 at every capture. On clearing, the appearance counts of Apple, Apricot and Banana rise to 2, and Cherry remains at 1. A returning row can therefore appear again without an additional body evaluation. The other three public lifecycle probes have no golden because their three oracle runs did not agree. The observations do not establish a repeatable rule for which returning bodies are retained as a function of row identity or position. Exact row reevaluation counts remain an open compatibility gap.
 
 ## Not probed
 
