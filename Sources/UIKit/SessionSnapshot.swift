@@ -139,6 +139,8 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
         name = "UILabel"
     } else if type(of: view) == UIWindow.self {
         name = "UIWindow"
+    } else if type(of: view) == UISwitch.self || type(of: view) == UISegmentedControl.self || type(of: view) == UISlider.self {
+        name = String(describing: type(of: view))
     } else {
         name = "<private>"
     }

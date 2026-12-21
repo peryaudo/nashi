@@ -751,6 +751,64 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_session_tree_public_form_controls(self):
+        source = """// SPDX-License-Identifier: Apache-2.0
+import UIKit
+
+final class PrivateContainer: UIView {}
+final class PrivateSwitch: UISwitch {}
+
+final class Delegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let container = PrivateContainer(frame: window.bounds)
+        window.addSubview(container)
+        let controls: [UIView] = [UISwitch(frame: CGRect(x: 20, y: 40, width: 63, height: 28)),
+                                  UISegmentedControl(frame: CGRect(x: 20, y: 80, width: 100, height: 32)),
+                                  UISlider(frame: CGRect(x: 20, y: 120, width: 100, height: 31)),
+                                  PrivateSwitch(frame: CGRect(x: 20, y: 160, width: 63, height: 28))]
+        for control in controls {
+            control.addSubview(UIView(frame: control.bounds))
+            container.addSubview(control)
+        }
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+
+_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Delegate.self))
+"""
+        with tempfile.TemporaryDirectory(prefix="nashi-form-control-tree-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(source)
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("build")
+            session = json.loads(command("run"))["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                tree = json.loads(command("tree", "--session", session))
+                self.assertEqual(len(tree["children"]), 1)
+                container = tree["children"][0]
+                self.assertEqual(container["class"], "<private>")
+                controls = container["children"]
+                self.assertEqual([node["class"] for node in controls],
+                                 ["UISwitch", "UISegmentedControl", "UISlider", "<private>"])
+                self.assertEqual([node["rootFrame"] for node in controls],
+                                 [[20, 40, 63, 28], [20, 80, 100, 32], [20, 120, 100, 31], [20, 160, 63, 28]])
+                self.assertEqual([[child["class"] for child in node["children"]] for node in controls],
+                                 [["UIView"], ["UIView"], ["UIView"], ["UIView"]])
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_session_tree_non_finite_fields(self):
         source = """// SPDX-License-Identifier: Apache-2.0
 import UIKit

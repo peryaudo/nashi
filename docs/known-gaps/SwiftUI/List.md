@@ -140,3 +140,38 @@ only `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows`, and
 `scroll_static_rows` failing. The launch comparison again failed at the
 truncated `tree[0].children` public class sequence diagnostic. This private
 separator geometry repair does not add a public child to that sequence.
+
+### First differing public node at launch
+
+The settled target tree was captured with the normal `nashi build`, `run`
+and `tree` requests, using the same fixture directory, locale, fonts and
+settling check as `tools/app-scenario`. The comparator hoists the children
+of `<private>` nodes to their nearest public ancestor. The following are the
+complete effective class sequences below the public window `tree[0]`, before
+the session-class repair. The index is zero based.
+
+| Effective indices | Oracle | Target before repair |
+| --- | --- | --- |
+| 0–13 | `UIView, UIView, UILabel, UIView, UIView, UIImageView, UIView, UIView, UIImageView, UIView, UIView, UILabel, UIView, UIImageView` | same sequence |
+| 14 onward | `UISwitch, UISegmentedControl, UISlider, UISwitch, UISwitch` | `UIView, UIView, UIView, UIView, UIImageView, UIImageView, UIImageView, UIView, UIView, UIView, UIView, UIView, UIView, UIView, UIView, UIView, UIView` |
+
+The first differing effective path is `tree[0].children[14]`. The oracle's
+`UISwitch`, at raw path
+`tree.children[0].children[0].children[0].children[1].children[0]`, has
+window frame `[345.666667,727.666667,63,28]`. The target's hoisted `UIView`
+at that effective index has the same raw path and window frame
+`[345.5,724,63,28]`; its parent at
+`tree.children[0].children[0].children[0].children[1]` is reported as
+`<private>`. The parent is a real `UISwitch` created by `Toggle` in
+`ViewCore.swift`. The actual class is missing because `SessionSnapshot.swift`
+recognizes only four public view classes in regular tree responses. This
+hoists the switch's public descendants, and likewise those of the slider
+and segmented control, into the window's effective child list. The row
+backings at effective indices 0 and 1 already match the recorded window
+frames exactly.
+
+The independent `test_session_tree_public_form_controls` mounts a switch,
+segmented control, slider and a private switch subclass in its own window.
+Before the repair it reports four `<private>` classes. The repaired session
+serializer names the exact three documented public form-control classes
+while retaining private subclass classification and the original hierarchy.

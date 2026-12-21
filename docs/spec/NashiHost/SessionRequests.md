@@ -121,3 +121,12 @@ taps to a recognizer, reads the resulting background color in the tree, and
 enters Unicode text into a focused field. It resolves the field by its text
 after insertion and tests explicit focus selection. These are target-side
 delivery checks using the public input APIs described in the UIKit memos.
+
+The launch recording for `clean-architecture-swiftui` identifies its mounted
+form controls as public `UISwitch`, `UISegmentedControl` and `UISlider`
+nodes. A regular tree response preserves these exact public classes, even
+when nested in private containers; subclasses without a documented public
+name remain private. The independent session form-control test checks the
+class sequence, root frames and retained children through the `nashi tree`
+entry point. This follows the public class observations cited in
+[FormControls](../SwiftUI/FormControls.md) and the app's recorded launch tree.
