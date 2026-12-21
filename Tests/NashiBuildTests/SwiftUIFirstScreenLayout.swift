@@ -29,6 +29,7 @@ private extension View {
         overlayAxes()
         groupBackgroundControls()
         navigationPlacement()
+        navigationMaterialAfterContentChange()
         switchFillTransitions()
     }
 
@@ -126,6 +127,58 @@ private extension View {
             if show { List { Text("Maple") }.navigationTitle("Trees") }
         }.ignoresSafeArea()
         precondition(layout(direct) == layout(conditional))
+    }
+
+    private static func navigationMaterialAfterContentChange() {
+        func content(_ loaded: Bool) -> some View {
+            NavigationStack {
+                Group {
+                    if loaded {
+                        List { Text("Oak"); Text("Birch") }
+                            .searchable(text: .constant(""))
+                            .refreshable {}
+                            .toolbar { ToolbarItem { Button(action: {}) { Text("Add") } } }
+                    } else {
+                        Text("Loading")
+                    }
+                }.navigationTitle("Woodland")
+            }
+        }
+        mounted(content(true)) { host, _ in
+            let scroll = descendants(host.view, of: UIScrollView.self).first!
+            let materials = descendants(scroll, of: UIImageView.self)
+            precondition(materials.contains { $0.isHidden && $0.bounds == .zero })
+            precondition(!materials.contains { $0.bounds.height == 332 })
+        }
+        mounted(content(false)) { host, window in
+            host.rootView = content(true)
+            window.layoutIfNeeded()
+            let scroll = descendants(host.view, of: UIScrollView.self).first!
+            let title = descendants(scroll, of: UILabel.self).filter { $0.font.pointSize == 34 }
+            precondition(title.count == 1 && title[0].text == "Woodland")
+            let titleFrame = title[0].convert(title[0].bounds, to: window)
+            let bar = descendants(host.view, of: UINavigationBar.self).first!
+            let barFrame = bar.convert(bar.bounds, to: window)
+            precondition(abs(titleFrame.minY - (barFrame.minY + 173 / 3)) < 0.001)
+            let materials = descendants(scroll, of: UIImageView.self)
+            guard let top = materials.first(where: { $0.bounds.height == 332 }), !top.isHidden else {
+                preconditionFailure("Expanded top material must be installed with scrolling content")
+            }
+            let bottom = materials.first { $0.bounds.height == 272 }!
+            precondition(!bottom.isHidden)
+            let viewport = scroll.convert(scroll.bounds, to: window)
+            precondition(top.convert(top.bounds, to: window) == CGRect(x: viewport.minX - 120, y: viewport.minY - 166, width: viewport.width + 240, height: 332))
+            precondition(bottom.convert(bottom.bounds, to: window) == CGRect(x: viewport.minX - 120, y: viewport.maxY - 136, width: viewport.width + 240, height: 272))
+            precondition(materials.firstIndex(of: top)! < materials.firstIndex(of: bottom)!)
+            for image in [top, bottom] {
+                let group = image.superview!
+                precondition(group.subviews.count == 3 && group.subviews[2] === image)
+                precondition(group.subviews[0].frame == group.bounds && group.subviews[1].frame == group.bounds)
+                precondition(abs(image.alpha - 0.01) < 0.0001)
+            }
+            let block = title[0].superview!
+            precondition(block.frame.height == 52 && block.frame.width == viewport.width)
+        }
     }
 
     private static func switchFillTransitions() {

@@ -2479,6 +2479,7 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     var insets = UIEdgeInsets.zero
     weak var engine: ViewEngine?
     var hasLaidOut = false
+    var installedUnderExpandedTitle = false
     var updating = false
     var indicatorFrame: CGRect?
     var usesScreenIndicatorClearance = false
@@ -2801,6 +2802,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             let height = sections.isEmpty ? 0 : y + 20
             scroll.contentSize = CGSize(width: viewport.width, height: height)
             if !scroll.hasLaidOut {
+                scroll.installedUnderExpandedTitle = engine.navigationRegion?.replacesNonScrollingTitle == true
                 scroll.contentOffset = CGPoint(x: 0, y: -top)
                 scroll.hasLaidOut = true
             }
@@ -2882,12 +2884,14 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 // The expanded title scrolls with the list, while the inline title remains in the bar.
                 let font = UIFont.systemFont(ofSize: 34, weight: .bold)
                 let width = min(max(0, viewport.width - 32), ceilPixel((title as NSString).size(withAttributes: [.font: font]).width))
-                let label = nashiMakeNavigationLabel(CGRect(x: 16, y: -52 + 11 / 3, width: width, height: 122 / 3))
+                let titleBlock = ListDecoration(frame: CGRect(x: 0, y: -52, width: viewport.width, height: 52))
+                let label = nashiMakeNavigationLabel(CGRect(x: 16, y: 11 / 3, width: width, height: 122 / 3))
                 label.text = title
                 label.font = font
                 label.backgroundColor = .clear
                 label.isUserInteractionEnabled = false
-                scroll.addSubview(label)
+                titleBlock.addSubview(label)
+                scroll.addSubview(titleBlock)
             }
             let previous = scroll.preferenceOrder.filter { identifiedPreferences[$0] != nil }
             scroll.preferenceOrder = previous + currentOrder.filter { !previous.contains($0) }
@@ -2902,7 +2906,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 material.isUserInteractionEnabled = false
                 scroll.addSubview(material)
                 let scrollable = scroll.contentSize.height + top + bottom > viewport.height
-                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable)
+                let collapsibleTitle = scroll.installedUnderExpandedTitle && region.title != nil && engine.navigationScreen?.search != nil
+                addNavigationMaterial(to: material, height: 170.8, atBottom: false, includesImage: scrollable || collapsibleTitle)
                 if engine.navigationScreen?.search != nil {
                     addNavigationMaterial(to: material, height: region.insets.bottom + 54.8, atBottom: true, includesImage: true)
                 }
@@ -3399,6 +3404,7 @@ private struct NavigationRegion {
     let insets: UIEdgeInsets
     let hasLargeTitle: Bool
     let title: String?
+    let replacesNonScrollingTitle: Bool
 }
 
 private struct NavigationScreenGeometry {
@@ -4004,7 +4010,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             engine.navigationMount = mount
             defer { engine.navigationMount = oldMount; engine.navigationScreen = oldScreen }
             let scrollingTitle = largeTitle && layout.isScrollingList ? screen.title : nil
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle, title: scrollingTitle)
+            let priorRegion = mount.screenGeometry[screenKeys.last!]?.safeRegion
+            let replacesNonScrollingTitle = scrollingTitle != nil && priorRegion?.hasLargeTitle == true && priorRegion?.title == nil
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let navigation = mount.controller
