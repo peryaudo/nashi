@@ -358,3 +358,20 @@ The ideal segmented picker recordings also compare two and five options with
 uniform short titles, uniform longer titles, and a single longer title among
 short ones. These show equal-width sizing controlled by the longest title for the recorded cases. They
 use the system-rendered segment titles as in P1 and P7.
+
+### Padded control group in a bottom-trailing overlay
+
+The first-app launch recording (`docs/first-app-trees.md`) includes switches,
+a segmented control and a slider in an overlay. Four public
+`SwiftUI/SystemFont/control_overlay_*` probes mount the same three toggles,
+segmented picker and slider in a Group with eight-point padding inside a
+trailing-aligned VStack over a fixed 320-by-520 color. The overlay is aligned
+bottom trailing. They compare opacity one and zero, with natural widths and
+with maximum widths constrained by the largest toggle label width received
+through a `PreferenceKey`. The state retains the greatest measured width so
+that later layout passes with the width constraint cannot shrink it again.
+Each case records the global control, label, stack and base frames, their
+geometry-reader insets, the received and applied maximum widths, and the view
+hierarchy. The two independent comparisons distinguish opacity effects on
+control mounting or preferences from the layout changes induced by the
+preference-driven frame. The oracle recordings are pending.

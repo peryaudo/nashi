@@ -288,3 +288,20 @@ visibility and frame when the same list varies its row height, count and
 whether rows are links; and the geometry of a VStack with a padded Group of
 controls in a bottom-trailing overlay, including the effect of a measured
 width preference on the maximum width offered to the controls.
+
+### Upper material visibility with varying list content
+
+The oracle observations above leave open whether the upper material image
+changes because content overflows the viewport, because the list uses links,
+or because of row heights or counts independently. Ten public
+`SwiftUI/SystemFont/list_upper_material_*` probes retain the titled searchable,
+refreshable stack. They vary two 60-point rows versus two 350-point rows,
+eight rows of 40, 60 or 80 points, and sixteen 40-point rows. Matched short,
+medium and overflowing cases use ordinary rows instead of value links.
+They record every public `UIImageView` in traversal order (frame in the
+window, hidden state, view alpha and layer opacity), the scroll frame, content
+size and offset, content and adjusted insets, and the hierarchy to locate the
+upper and lower material regions among those images. None reads image pixels
+or private class names. The actual scroll geometry permits comparison against
+the viewport even when the list's spacing or link labels change effective
+row heights. The oracle recordings are pending.

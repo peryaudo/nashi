@@ -305,3 +305,35 @@ non-scrolling content with a searchable list in the same titled stack. The
 target retains that context as an inference for the material activation.
 The independent transition and variations of it are listed as unverified in
 [NavigationTitleInAppRoot](../../known-gaps/SwiftUI/NavigationTitleInAppRoot.md).
+
+### First-screen title width and outer safe area
+
+The first-app launch tree (`docs/first-app-trees.md`) records both an inline
+and an expanded title label. The existing `UIKit/SystemFont/navigation_font_labels_large_to_inline`
+recording demonstrates that a label's font gives fractional sizes through
+`NSString.size(withAttributes:)`, while its actual frame is rounded for the
+screen. The `SwiftUI/SystemFont/navigation_title_width_*` probes obtain the
+fonts of the actual `UILabel`s whose text matches the stack's title, without
+assuming either font's name or weight. They record point size, global label
+frame, hidden state, alpha, and the unrounded text measurement for the title.
+The `ascii` case measures all 95 printable ASCII characters in both fonts;
+the five `pairs` cases partition the ordered pairs of the same selected set
+of upper- and lowercase letters, digits, punctuation and space, including
+common kerning and ligature candidates. `words` measures longer strings with
+mixed widths, spaces, punctuation, and numbers; single narrow and wide titles,
+`AV`, `To`, `fi`, and longer titles provide independently rounded label
+frames. The recordings can distinguish a model that sums individual advances
+from one with pair adjustments, and screen rounding from font advance. The
+measurements of the new probes await the oracle.
+
+The existing `safe_area_ignored` probe places the modifier on the stack's
+content. The first-screen composition also raises the question of an outer
+modifier. Four `SwiftUI/SystemFont/conditional_stack_safe_area_*` probes mount
+identical conditional stacks with either a two-link titled searchable,
+refreshable list or a titled fallback color. Each branch has a respected and
+an ignored outer safe-area case. They record global frames and each geometry
+reader's safe-area insets for the outer wrapper, stack, list and rows or
+fallback, as well as navigation bar, title frames, title visibility, host view
+insets and hierarchy. These comparisons distinguish whether the outer modifier
+changes the navigation bar and title placement, the content's safe region, or
+both. The oracle recordings are pending.

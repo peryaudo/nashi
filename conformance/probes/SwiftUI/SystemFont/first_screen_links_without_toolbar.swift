@@ -8,7 +8,7 @@ import ProbeKit
 private func linkedRows() -> some View {
     List {
         NavigationLink(value: 1) { Color.red.frame(height: 60) }
-        NavigationLink(value: 2) { Color.blue.frame(height: 60) }
+        NavigationLink(value: 2) { Color(UIColor(red: 0, green: 0, blue: 1, alpha: 1)).frame(height: 60) }
     }
     .navigationDestination(for: Int.self) { _ in EmptyView() }
     .navigationTitle("Root")
