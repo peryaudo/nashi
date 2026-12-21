@@ -45,13 +45,15 @@ Public view classes are named and other classes are represented by `<private>`.
 The rootFrame is the bounds converted into the key window's coordinate system.
 Geometry and appearance components are emitted as floating-point numbers. A
 non-finite component prevents a successful tree response.
-The error payload is `session tree contains non-finite FIELD in CLASS at PATH`,
+The error payload is `session tree contains non-finite FIELD (VALUE) in CLASS at PATH`,
 where CLASS is the view's concrete class name and PATH is the list of zero-based
 child indices from the key window (for example, `[]` for the window and `[1, 0]`
 for the first child of its second subview). Views are checked in depth-first
 preorder, with bounds and transform checked before derived frame geometry.
 FIELD names the affected snapshot field, including `frame`, `bounds`,
-`transform`, and `alpha`. Components are neither replaced nor clamped.
+`transform`, and `alpha`. VALUE is the first non-finite component of that
+field in serialization order, spelled `inf`, `-inf`, or `nan`. Components
+are neither replaced nor clamped.
 
 Oracle record `001797679586372-f1a257b6` in
 `Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key

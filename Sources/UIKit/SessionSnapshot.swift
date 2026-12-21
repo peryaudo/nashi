@@ -81,13 +81,13 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
 }
 
 private enum SnapshotError: Error {
-    case nonFinite
+    case nonFinite(Double)
     case field(String)
 }
 
 // Preserve floating-point JSON literals even when a component is a whole number.
 private func number(_ value: Double) throws -> String {
-    guard value.isFinite else { throw SnapshotError.nonFinite }
+    guard value.isFinite else { throw SnapshotError.nonFinite(value) }
     return String(value)
 }
 
@@ -112,8 +112,9 @@ private func snapshot(_ view: UIView, in window: UIWindow, path: [Int]) throws -
     func field(_ name: String, _ encode: () throws -> String) throws -> String {
         do {
             return try encode()
-        } catch {
-            throw SnapshotError.field("session tree contains non-finite \(name) in \(type(of: view)) at \(path)")
+        } catch SnapshotError.nonFinite(let value) {
+            let literal = value.isNaN ? "nan" : String(value)
+            throw SnapshotError.field("session tree contains non-finite \(name) (\(literal)) in \(type(of: view)) at \(path)")
         }
     }
     let name: String

@@ -534,15 +534,16 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 return result
 
             command("build")
-            for field in ("frame", "bounds", "transform", "alpha"):
-                with self.subTest(field=field):
+            for field, value in (("frame", "inf"), ("bounds", "-inf"),
+                                 ("transform", "nan"), ("alpha", "-inf")):
+                with self.subTest(field=field, value=value):
                     session = command("run", "--arg", field).stdout.strip()
                     pid = int((package / ".nashi/sessions" / session / "pid").read_text())
                     try:
                         result = command("tree", "--session", session, status=1)
                         self.assertEqual(result.stdout, "")
                         self.assertEqual(result.stderr,
-                                         f"nashi: session tree contains non-finite {field} in NestedView at [1, 0]\n")
+                                         f"nashi: session tree contains non-finite {field} ({value}) in NestedView at [1, 0]\n")
                     finally:
                         os.kill(pid, signal.SIGTERM)
 
