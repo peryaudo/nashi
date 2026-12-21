@@ -42,6 +42,8 @@ The revised Searchable judge reported 19/20 passing, with one failure and no tra
 
 - `state_on_appear`: owner, content and row evaluation counts, ordered body and appearance events, field text, binding writes and final frames now agree. The content and outer preference subscribers each record five event-log snapshots on the oracle and two on the target. The intermediate preference values are absent from the golden; the existing preference delivery implementation emits callbacks for changed values, and the target does not yet model the additional intermediate layout preference changes. The review probe set is closed, so this remains open here.
 
+The Searchable quarantine-repair item's public judge again reported 19/20 passing, with `state_on_appear` failing on the same two preference-event counts. It reported no quarantined public cases. Clearing the selected quarantine entries requires the probe author's revised observations and three matching oracle runs under PROMPT.md §7.2; the public judge alone cannot establish this.
+
 The final SystemFont judge reported 17/68 passing, 49 failures and 2 quarantined. The separately rerun resting_searchable_untitled case passed after restoring fractional-point magnifier geometry. The SystemFont transition snapshots still have the system navigation title width differences documented in [SearchableField](SearchableField.md). The judge reports 74.333333 points on the oracle versus 77.666667 on the target for the large title, and 37 versus 39 for the inline title. The affected transition probes are:
 
 - `search_transition_batched_binding`, `search_transition_binding_update`, `search_transition_dismiss_empty`, `search_transition_dismiss_search_only`, `search_transition_equal_binding`
