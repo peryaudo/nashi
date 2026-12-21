@@ -89,8 +89,8 @@ declaration only.
 The hierarchy, layout pass and layer-backed model are present on the target.
 The release, reentrant hierarchy mutation, non-finite geometry and singular
 conversion cases recorded in the UIView memo pass, as do the structural
-snapshots. `make conform FILTER=UIKit/UIView` reported **506/605 PASS (99 FAIL)**.
-All seven supplemental teardown and conversion probes pass. The remaining
+snapshots. `make conform FILTER=UIKit/UIView` reported **508/607 PASS (99 FAIL)**.
+All nine supplemental teardown and conversion probes pass. The remaining
 failures are listed below.
 
 ## Target dependencies

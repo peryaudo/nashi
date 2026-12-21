@@ -720,3 +720,13 @@ probe records two NaNs in both directions with a NaN affine component.
 Both probes record CGRect.infinite for every layer rectangle conversion.
 `convert_rank_one_affine` records finite points and zero-width rectangles
 in both directions for a rank-one affine transform, consistent with U43.
+
+`convert_point_infinite_center_parent` in UIView confirms that a finite
+point converted directly out of a layer with an infinite position retains
+the sign and axis of the infinity and has a finite other coordinate.
+Inward conversion reverses the sign and returns NaN on the other axis.
+`convert_point_nonfinite_input` in UIView records two NaNs for each
+non-finite point converted between finite siblings. Direct outward
+conversion of a point with one signed infinity and one finite coordinate
+preserves the infinity and returns NaN on the other axis. Every other
+non-finite input yields two NaNs in that direct outward conversion.

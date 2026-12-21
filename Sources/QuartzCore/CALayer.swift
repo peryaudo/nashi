@@ -183,7 +183,7 @@ open class CALayer: NSObject, NSSecureCoding {
         return map
     }
     private static func project(_ p: CGPoint, _ t: CATransform3D) -> CGPoint {
-        let w = max(p.x * t.m14 + p.y * t.m24 + t.m44, 0)
+        let w = CATransform3DIsAffine(t) ? 1 : max(p.x * t.m14 + p.y * t.m24 + t.m44, 0)
         return CGPoint(x: (p.x * t.m11 + p.y * t.m21 + t.m41) / w,
                        y: (p.x * t.m12 + p.y * t.m22 + t.m42) / w)
     }

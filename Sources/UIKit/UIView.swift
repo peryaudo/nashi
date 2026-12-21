@@ -565,10 +565,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func convert(_ point: CGPoint, to view: UIView?) -> CGPoint {
         guard let target = view ?? window else { return point }
+        if point.x == .infinity || point.y == .infinity { return point }
         return Self.convertedPoint(layer.convert(point, to: target.layer))
     }
     open func convert(_ point: CGPoint, from view: UIView?) -> CGPoint {
         guard let source = view ?? window else { return point }
+        if point.x == .infinity || point.y == .infinity { return point }
         return Self.convertedPoint(layer.convert(point, from: source.layer))
     }
     private static func convertedPoint(_ point: CGPoint) -> CGPoint {

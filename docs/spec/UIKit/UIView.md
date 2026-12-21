@@ -807,14 +807,24 @@ arrays, retaining the same coordinates and comparison kind.
   NaN-affine layer returns two NaNs in both directions. All paired
   layer rectangles return CGRect.infinite.
 
-### Further observation needed for V65
+### Additional V65 point conversion observations
 
-- `convert_point_infinite_center_parent` converts a finite point directly
-  between a child and its parent with each signed infinite center coordinate.
-  `convert_point_nonfinite_input` converts points between finite siblings
-  and directly to their parent, covering finite, positive infinity, negative
-  infinity and NaN for each input component. Each records the corresponding
-  layer conversion, the classifications of both result components and the
-  finite values. These distinguish whether a layer point with infinity and
-  no NaN is preserved by UIView conversion or replaced by the origin of
-  CGRect.infinite, an outcome the earlier sibling observations do not settle.
+- `convert_point_infinite_center_parent` records all four signed infinite
+  center assignments. Every UIView conversion of the finite point into
+  or out of the child returns the origin of CGRect.infinite, including
+  outward conversions whose layer result contains one infinity and one
+  finite coordinate. The outward layer preserves the infinity's axis and
+  sign, with Y equal to 37 for an infinite X and X equal to 19 for an
+  infinite Y. The inward layer reverses the sign on the infinite axis
+  and returns NaN on the other axis.
+- `convert_point_nonfinite_input` records all 16 pairs of finite, positive
+  infinite, negative infinite and NaN components for a point converted
+  between finite siblings or directly from a child to its parent.
+  UIView returns the input unchanged whenever either component is positive
+  infinity, including when the other coordinate is NaN or negative
+  infinity. With no positive infinity, every other tested non-finite input
+  returns CGRect.infinite.origin. The finite input follows the ordinary
+  coordinate conversion. The layer instead returns two NaNs for all tested
+  non-finite sibling inputs. Direct outward layer conversion preserves the
+  single signed infinity when the other input component is finite, returning
+  NaN on that other axis; the other non-finite inputs yield two NaNs.
