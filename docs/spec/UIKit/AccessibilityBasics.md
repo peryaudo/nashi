@@ -154,6 +154,43 @@ What [tree] shows, as material for the probes; none of it settles a value of a p
   is forwarded to its search text field; the bar getter remains unimplemented pending observations of its initial
   value and the relationship between bar and field reads.
 
+## Standalone activation observations still needed
+
+The host-window goldens above preserve the inactive defaults even after layout and a run-loop turn.
+[AppLaunch](AppLaunch.md#standalone-launch) describes the already-launched probe host, and
+[the app-scenario protocol](../../../oracle/README.md#app-scenario-version-1) describes the standalone
+launch used for [tree]. The difference in observations does not establish whether launch, an accessibility
+service, or some other state activates the properties. In particular, [tree] establishes the title's observed
+fields on that recording, but supplies no ordinary nonempty `UILabel` comparison from which to infer an
+activation rule for labels in general.
+
+Use the four standalone fixture variants specified in
+[SessionRequests](../NashiHost/SessionRequests.md#standalone-accessibility-fixture-for-the-first-screen-finding)
+for inline and expanded navigation titles at zero and nonzero window origins. In addition to their existing
+switch and title samples, include these ordinary views in the fixture's window after `viewDidAppear(_:)`:
+
+- A `UILabel(frame: CGRect(x: 20, y: 210, width: 150, height: 24))` with `text = "Ordinary label"`.
+- A second `UILabel(frame: CGRect(x: 20, y: 240, width: 150, height: 24))` with `text = ""`.
+- A `UIView(frame: CGRect(x: 20, y: 270, width: 150, height: 24))`.
+
+Keep references to those views and add them directly to the window so their geometry does not depend on
+SwiftUI list layout. Leave all five accessibility properties unwritten. Use the fixture's `fields(_:window:)`
+for each of these references, with separate `ordinaryLabel`, `emptyLabel` and `plainView` keys in the JSON
+marker. Keep the marker itself out of this set. Record the five public properties on the ordinary views
+before attachment as well, then retain the first sample after attachment and the later sample accompanying
+the scenario snapshot, with the actual window frame and root-relative frames recorded for the attached views.
+For matching navigation labels, retain the fixture's text, font point size and hidden state to distinguish the
+inline and expanded instances. Compare the direct element flags, labels, values, raw traits and accessibility
+frames with the snapshot entries for those same views. In particular, test whether the nonempty ordinary label
+has `staticText`, whether the title has `header` alone or in combination with `staticText`, whether either
+kind derives a label, and whether the frames track the window offset. An empty-label or plain-view entry
+would also be evidence about the activation rule.
+
+These standalone observations require app-scenario requests by the flow or console. An area request for
+`UIKit/AccessibilityBasics` runs the existing host-window probes and cannot obtain those observations.
+This item's goal explicitly keeps the probes unchanged. Pending the standalone results, the host-window
+answers and the recorded-tree gaps remain the applicable evidence.
+
 ## Not probed
 
 - Whether activating accessibility services changes the default properties for a label with nonempty text, a switch

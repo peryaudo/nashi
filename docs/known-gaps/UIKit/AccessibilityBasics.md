@@ -24,7 +24,9 @@ preserves explicit writes.
   [SessionRequests](../../spec/NashiHost/SessionRequests.md#standalone-accessibility-fixture-for-the-first-screen-finding)
   require app-scenario oracle requests. Record both the direct public element flag, label, value, traits and
   accessibility frame and the snapshot for expanded/inline titles and enabled/disabled, off/on and custom-label
-  switches at zero and nonzero window origins. The area-probe flow cannot supply these standalone recordings.
+  switches at zero and nonzero window origins. Also include ordinary nonempty and empty labels and a plain
+  view, using the comparison specified in the area's [standalone activation observations](../../spec/UIKit/AccessibilityBasics.md#standalone-activation-observations-still-needed).
+  The area-probe flow cannot supply these standalone recordings.
 
 - `UISearchBar.text` reads remain unimplemented. Observe the initial bar and `searchTextField.text` values,
   write text and nil through each in turn, and record both reads after each write. The accessibility probe
