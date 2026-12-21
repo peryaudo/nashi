@@ -100,13 +100,14 @@ The follow-up SystemFont judge reports 33/85 passing, 51 failures and one quaran
 
 ## First-screen hierarchy replay
 
-The seven first-screen hierarchy probes `first_screen_links_combined`,
+The seven first-screen hierarchy probes `first_screen_links_full_chain`,
 `first_screen_links_empty_toolbar`, `first_screen_links_refresh_first`,
 `first_screen_links_toolbar_before_refresh`, `first_screen_links_without_refresh`,
 `first_screen_links_without_search`, and `first_screen_links_without_toolbar`
-have oracle recordings but fail target compilation on `Color.blue` and, in
-some cases, `Color.green`. They need a setup using the available Color initializer
-before the public hierarchy can be compared. The area run reported 17/58 passing.
+now compile with explicit UIColor components and have fresh oracle recordings.
+The initial 90-probe target run reaches navigation title widths in all seven
+and reports differences there. The former `first_screen_links_combined`
+was discarded through quarantine and replaced by `first_screen_links_full_chain`.
 
 The other failures in that run retain the earlier font differences described
 above (`bold_styles`, `unknown_face_comparison`, `list_section_titles`) and
@@ -128,3 +129,32 @@ in the linked area memos:
   `resting_searchable_uikit_default`, `resting_searchable_uikit_prompt`,
   `resting_toolbar_counted_empty`, `resting_toolbar_empty_builder`,
   `resting_toolbar_empty_view`, `resting_unmodified_list`.
+
+The expanded first-screen probe set reports 18/90 passing and 72 failures
+after the Group frame and padding change. `navigation_title_width_pair_fi`
+passes. The seven linked-list probes and the 34 earlier font failures listed
+above remain, with these additional failing probes:
+
+- `conditional_stack_safe_area_fallback_ignored`,
+  `conditional_stack_safe_area_fallback_respected`,
+  `conditional_stack_safe_area_list_ignored`,
+  `conditional_stack_safe_area_list_respected`: the first reported differences
+  are title frames after matching the content and bar geometry.
+- `control_overlay_hidden_natural`, `control_overlay_hidden_preference`,
+  `control_overlay_visible_natural`, `control_overlay_visible_preference`:
+  label width and preference-derived geometry differences remain.
+- `list_upper_material_eight_medium_links`, `list_upper_material_eight_medium_plain`,
+  `list_upper_material_eight_short_links`, `list_upper_material_eight_tall_links`,
+  `list_upper_material_eight_tall_plain`, `list_upper_material_many_short_links`,
+  `list_upper_material_many_short_plain`, `list_upper_material_short_links`,
+  `list_upper_material_short_plain`, `list_upper_material_tall_links`:
+  the material visibility condition is unsettled and title frames differ.
+- `navigation_title_width_ascii`, `navigation_title_width_countries`,
+  `navigation_title_width_digits`, `navigation_title_width_mixed`,
+  `navigation_title_width_narrow`, `navigation_title_width_pair_to`,
+  `navigation_title_width_pairs`, `navigation_title_width_pairs_part2`,
+  `navigation_title_width_pairs_part3`, `navigation_title_width_pairs_part4`,
+  `navigation_title_width_pairs_part5`, `navigation_title_width_wide`,
+  `navigation_title_width_words`: the substitute face gives different advances
+  and rounded title widths. The recorded pair subset is insufficient for a
+  general printable-ASCII pair model.

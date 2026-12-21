@@ -258,7 +258,9 @@ use explicit UIColor components. The oracle recorded the six comparison cases
 again, but the full chain was quarantined because its three runs disagreed.
 The quarantine tool discarded that source. The replacement
 `first_screen_links_full_chain` asks the same question with a 0.25-second
-settling interval instead of 0.12 seconds. Its new oracle answer is pending.
+settling interval instead of 0.12 seconds. The replacement now has a golden,
+and all seven repaired or replacement cases compile on the target. Their
+first reported differences are the navigation title widths.
 
 ### First-screen replay changes
 
@@ -286,13 +288,16 @@ The scenario now reaches the navigation title's accessibility frame comparison.
 Its large title is 155.333333 points wide in the oracle and 159 points wide
 on the target. The existing system-font observations do not establish how to
 derive arbitrary title widths for the simulator's font from the target face.
+After distributing Group frame and padding modifiers and distinguishing an
+initially-on switch, `make build` again exited 0 with zero errors and warnings.
+The requested clone-and-replay command exited 1 at the same title accessibility
+frame width comparison. The expanded SystemFont probe set has 90 cases;
+the judge after the Group change reported 18/90 PASS, 72 FAIL. The adjacent
+ViewCore, FormControls and List judges retained 234/235, 59/65 and 58/62 PASS.
 
-Not probed: the navigation container's frame and title order with an outer
-`ignoresSafeArea()` applied to a conditional list; the top material image's
-visibility and frame when the same list varies its row height, count and
-whether rows are links; and the geometry of a VStack with a padded Group of
-controls in a bottom-trailing overlay, including the effect of a measured
-width preference on the maximum width offered to the controls.
+The outer safe-area observations are now in NavigationStack's first-screen
+section, and the padded control overlay observations are in FormControls.
+The material cases below still leave the effect of list update history open.
 
 ### Upper material visibility with varying list content
 
@@ -309,4 +314,15 @@ size and offset, content and adjusted insets, and the hierarchy to locate the
 upper and lower material regions among those images. None reads image pixels
 or private class names. The actual scroll geometry permits comparison against
 the viewport even when the list's spacing or link labels change effective
-row heights. The oracle recordings are pending.
+row heights. All ten new recordings report a hidden, zero-frame upper image
+with alpha and layer opacity zero, including `list_upper_material_many_short_links`
+and `list_upper_material_many_short_plain` (content height 1050 in an
+874-point viewport with adjusted insets 168 and 86). This contradicts the
+implementation's overflow criterion. All ten use a ForEach in the list;
+the replacement `first_screen_links_full_chain` has two explicit rows and
+records the visible upper image at [-120, -166, 642, 332]. The results do
+not distinguish row construction, list update history, or a later resting
+state as the cause. In particular the first app has a data-backed list
+inserted after loading, and its upper image is visible. The visibility
+condition still needs recordings that isolate static rows, a ForEach, and a
+list inserted or updated after mounting with otherwise identical contents.

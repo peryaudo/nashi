@@ -324,7 +324,17 @@ mixed widths, spaces, punctuation, and numbers; single narrow and wide titles,
 `AV`, `To`, `fi`, and longer titles provide independently rounded label
 frames. The recordings can distinguish a model that sums individual advances
 from one with pair adjustments, and screen rounding from font advance. The
-measurements of the new probes await the oracle.
+recordings now give the full 95 single-character advances, and 676 ordered
+pairs from a 26-character subset. They establish that pair adjustments are
+necessary: the large title font's `AV` pair is 2.988281 points narrower than
+the sum of its individual advances, and the inline font's pair is 1.079101
+points narrower. The `navigation_title_width_countries` oracle gives raw
+advances 155.282715 and 77.478603, rounded to label widths 155.333333 and
+77.666667. Summing its individual advances happens to give those raw values,
+but the pair recordings omit six of that title's eight adjacent pairs and
+most of printable ASCII's 9025 ordered pairs. An additive model alone is
+contradicted by the recorded pairs. The remaining pairs and longer-context
+shaping are not established, so no partial pair lookup is installed.
 
 The existing `safe_area_ignored` probe places the modifier on the stack's
 content. The first-screen composition also raises the question of an outer
@@ -336,4 +346,10 @@ reader's safe-area insets for the outer wrapper, stack, list and rows or
 fallback, as well as navigation bar, title frames, title visibility, host view
 insets and hierarchy. These comparisons distinguish whether the outer modifier
 changes the navigation bar and title placement, the content's safe region, or
-both. The oracle recordings are pending.
+both. The four recordings now show the same bar at [0, 62, 402, 106]
+regardless of branch and outer modifier. The list's measured content is
+[0, 168, 402, 620] with insets [168, 0, 86, 0], and the fallback's region
+is [0, 168, 402, 672] with insets [168, 0, 34, 0]. Only the measured stack
+changes from the safe rectangle [0, 62, 402, 778] to the full window
+[0, 0, 402, 874]. The target judge reaches title frame width comparisons
+in all four cases without earlier geometry differences.

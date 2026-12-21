@@ -214,6 +214,10 @@ A tree on the target is built by rules from the state, the sizes and the options
 are recorded. No page gives a meaning to a corner radius that is not a number; that a system view with capsule ends reports it is a reading of these two goldens. If the target cannot
 give one of these values by such a rule, the probe stays failing and the gaps file says which value is missing. It is never set for a probe.
 
+`control_overlay_visible_natural` and `control_overlay_hidden_natural`
+also record a switch initially on, with the fill image at x=0 and hidden,
+and the enclosing public view with the green background (0.203922, 0.780392, 0.34902, 1).
+
 `toggle_initially_on_cycle` records the same UISwitch instance throughout the
 initial on, changed off and changed on phases, with no binding writes from mounting
 or programmatic changes. Initially the fill image is hidden at (0, 0, 630, 31),
@@ -378,4 +382,30 @@ preference-driven frame. The oracle recorded the two preference-constrained
 cases. Its natural-width cases ended in the recorder itself because an absent
 applied maximum was encoded as an empty geometry record. Those two sources now
 record absence as an empty value array and a present width as geometry. Their
-new oracle recordings are pending.
+new oracle recordings are now present. The natural-width cases have identical
+frames at both opacities: the 320-by-258 stack ends at y=711 and its controls
+have widths 304. Each toggle is 28 high with a 24-point separation to the next
+toggle, including the two eight-point padding margins and the eight-point
+stack spacing. The preference-constrained cases also agree across opacities.
+Their applied maximum is 163.666667, the stack width is 179.666667, and the
+three toggle frames have height 42.333333. The final measured label maximum
+is 90 points. In the initial target run the natural first toggle began at
+y=525 instead of y=461, a difference of four pairs of eight-point padding
+margins. This establishes that the Group's frame and padding act on its
+members, as described in ViewCore D5, instead of enclosing one aggregate
+stack. The layout modifiers now distribute those operations over the members.
+After this change and the initially-on switch correction, the natural-width
+cases report only the three label widths and their measured maximum. The
+preference-constrained
+cases still differ in label measurements, applied widths and resulting vertical
+geometry. The first-app scenario still reports differing title widths. In its
+target tree the five control origins now have y coordinates 724, 760, 799, 838
+and 874, compared with the recorded 727.666667, 760.333333, 798.666667,
+837.333333 and 873.333333. The app measures the controls' widths in HStacks
+using a background GeometryReader and a minimum reducer, whereas these
+probes measure the toggle labels and retain a maximum. The app's collapsed
+base is also 44 by 44 instead of 320 by 520. The app's final
+segmented control and slider width remains 30.333333 versus the oracle's 10.
+The small-base overlay with a measured picker or slider inside an HStack
+and a Spacer, and a minimum reducer that disregards widths at most 40, is
+still unprobed.
