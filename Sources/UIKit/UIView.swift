@@ -163,9 +163,17 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         releasingSuperview?.takeUnretainedValue() ?? layer.superlayer?.backingView as? UIView
     }
     isolated deinit {
-        for child in layerSubviews {
-            guard child.layer.superlayer === layer else { continue }
+        // V36: teardown visits the original children even if a callback moves one.
+        let children = layerSubviews
+        for child in children {
             child.releasingSuperview = Unmanaged.passUnretained(self)
+        }
+        for child in children {
+            guard child.layer.superlayer === layer else {
+                child.releasingSuperview = nil
+                child.removeFromSuperview()
+                continue
+            }
             willRemoveSubview(child)
             child.willMove(toSuperview: nil)
             let hadWindow = child.hasAttachedWindow
@@ -450,6 +458,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let index = position(layers)
         layers.insert(view.layer, at: index)
         layer.sublayers = layers
+        view.releasingSuperview = nil
         oldParent?.cachedSubviews = nil
         cachedSubviews = nil
         if moved {
@@ -542,6 +551,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         willMove(toSuperview: nil)
         if hadWindow { willChangeWindow(nil) }
         layer.removeFromSuperlayer()
+        releasingSuperview = nil
         updateWindow(nil)
         parent.cachedSubviews = nil
         parent.setNeedsLayout()
@@ -743,6 +753,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             child.refreshSafeArea(includingDescendants: false)
         }
     }
+    open var layoutMargins: UIEdgeInsets {
+        get { nashiUnimplemented("UIView.layoutMargins") }
+        set { nashiUnimplemented("UIView.layoutMargins") }
+    }
+    open func edgeInsets(for region: UIView.LayoutRegion) -> UIEdgeInsets { nashiUnimplemented("UIView.edgeInsets(for:)") }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
         set { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
@@ -757,6 +772,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
                       height: image.size.height - insets.top - insets.bottom)
     }
     open func invalidateIntrinsicContentSize() { nashiUnimplemented("UIView.invalidateIntrinsicContentSize()") }
+    open var alignmentRectInsets: UIEdgeInsets { nashiUnimplemented("UIView.alignmentRectInsets") }
     open func alignmentRect(forFrame frame: CGRect) -> CGRect { nashiUnimplemented("UIView.alignmentRect(forFrame:)") }
     open func frame(forAlignmentRect alignmentRect: CGRect) -> CGRect { nashiUnimplemented("UIView.frame(forAlignmentRect:)") }
     open var forFirstBaselineLayout: UIView { nashiUnimplemented("UIView.forFirstBaselineLayout") }
@@ -853,6 +869,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func encodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.encodeRestorableState(with:)") }
     open func decodeRestorableState(with coder: NSCoder) { nashiUnimplemented("UIView.decodeRestorableState(with:)") }
+    open var overrideUserInterfaceStyle: UIUserInterfaceStyle {
+        get { nashiUnimplemented("UIView.overrideUserInterfaceStyle") }
+        set { nashiUnimplemented("UIView.overrideUserInterfaceStyle") }
+    }
+    open func resizableSnapshotView(from rect: CGRect, afterScreenUpdates afterUpdates: Bool, withCapInsets capInsets: UIEdgeInsets) -> UIView? { nashiUnimplemented("UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }
     @MainActor @preconcurrency open func drawHierarchy(in rect: CGRect, afterScreenUpdates afterUpdates: Bool) -> Bool {
         guard let context = UIGraphicsImageRenderer.currentBitmap else {
@@ -882,6 +903,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var largeContentTitle: String? {
         get { nashiUnimplemented("UIView.largeContentTitle") }
         set { nashiUnimplemented("UIView.largeContentTitle") }
+    }
+    open var largeContentImage: UIImage? {
+        get { nashiUnimplemented("UIView.largeContentImage") }
+        set { nashiUnimplemented("UIView.largeContentImage") }
+    }
+    open var largeContentImageInsets: UIEdgeInsets {
+        get { nashiUnimplemented("UIView.largeContentImageInsets") }
+        set { nashiUnimplemented("UIView.largeContentImageInsets") }
     }
     open var scalesLargeContentImage: Bool {
         get { nashiUnimplemented("UIView.scalesLargeContentImage") }

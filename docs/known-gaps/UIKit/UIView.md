@@ -84,55 +84,14 @@ declaration only.
   (https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)).
   No other animation page shows one. Compile probes tell the two forms apart by the type each is assigned to.
 
-## Target structural snapshots
+## Target hierarchy and geometry
 
 The hierarchy, layout pass and layer-backed model are present on the target.
-`make conform FILTER=UIKit/UIView` reported **483/598 PASS (115 FAIL)**.
-The seven structural snapshots `snapshot_clips`, `snapshot_order`,
-`snapshot_transform`, `snapshot_subclass`, `snapshot_visibility`, `snapshot_nested`
-and `snapshot_tint` passed. Focused runs of `init_subclass` and
-`callbacks_parent_release` each reported 1/1 PASS. All 30 additional runtime probes and the 48 formerly trapping compile
-probes passed. All remaining failures are listed below.
-
-## Callback mutation, teardown and non-finite geometry
-
-The item leaves these boundary probes and their goldens intact.
-
-- `callbacks_parent_release_will_reparent_sibling` and
-  `callbacks_parent_release_did_reparent_sibling` both fail. The oracle
-  records ten callbacks (four on B), B detached from both its view and
-  layer parent, and only the original child in the destination after
-  release. The target records six callbacks (two on B), B's view and layer
-  parent as the destination, and two children remaining in its subviews.
-  The target skips children already moved away during teardown.
-- `callbacks_parent_release` and `callbacks_window_release` pass. The
-  target matches the oracle's detachment and callback sequence for the
-  retained child and the retained window subtree respectively.
-- `will_move_add_sibling`, `will_move_remove_earlier_sibling`,
-  `will_move_reparent`, `did_add_remove` and `did_add_reorder` pass. The
-  target matches the recorded nested hierarchy operations and final view
-  and layer orders, including the cached intermediate destination list in
-  `will_move_reparent`.
-- `alpha_nan`, `alpha_infinity`, `alpha_infinity_negative`,
-  `frame_infinity`, `frame_infinity_x_negative`, `frame_infinity_y_positive`,
-  `frame_infinity_y_negative`, `bounds_infinity`, `bounds_infinity_x_negative`,
-  `bounds_infinity_y_positive`, `bounds_infinity_y_negative`,
-  `bounds_infinity_width_positive`, `bounds_infinity_width_negative`,
-  `bounds_infinity_height_positive`, `bounds_infinity_height_negative`,
-  `center_infinity`, `center_infinity_x_negative`, `center_infinity_y_positive`,
-  `center_infinity_y_negative` pass. The target matches the recorded
-  non-finite opacity, origins and sizes and accompanying layer values.
-- `transform_infinity`, `transform_infinity_a_negative`,
-  `transform_infinity_b_positive`, `transform_infinity_b_negative`,
-  `transform_infinity_c_positive`, `transform_infinity_c_negative`,
-  `transform_infinity_d_positive`, `transform_infinity_d_negative`,
-  `transform_infinity_tx_positive`, `transform_infinity_tx_negative`,
-  `transform_infinity_ty_positive`, `transform_infinity_ty_negative`,
-  `transform_nan`, `transform_nan_b`, `transform_nan_c`, `transform_nan_d`,
-  `transform_nan_tx` and `transform_nan_ty` pass. The target matches the
-  oracle's retained non-finite affine components and infinite frame sentinel.
-- `convert_point_singular` passes. Both record the finite point (125,80)
-  when converting into the zero-scale view.
+The release, reentrant hierarchy mutation, non-finite geometry and singular
+conversion cases recorded in the UIView memo pass, as do the structural
+snapshots. `make conform FILTER=UIKit/UIView` reported **499/598 PASS (99 FAIL)**.
+The seven newly declared members whose signatures use already available
+UIKit types have compile probes that pass. The remaining failures are listed below.
 
 ## Target dependencies
 
@@ -141,13 +100,13 @@ public probes have a compile-time dependency on a type or module that the target
 does not declare. A type check with the target compiler confirmed the missing
 UIKit and QuartzCore declarations. The probes are retained in the area.
 
-- SwiftUI `Animation`: `compile_UIView_animate_changes_completion`.
+- SwiftUI `Animation` (UIKit cannot depend on SwiftUI, which imports UIKit): `compile_UIView_animate_changes_completion`.
 - AppIntents: `compile_UIView_appEntityIdentifier`,
   `compile_UIView_appEntityUIElementProvider`, `compile_UIView_conforms_AppEntityAnnotatable`.
 - `CALayerDelegate`: `compile_UIView_conforms_CALayerDelegate`, `init_default`,
   `init_frame`, `init_negative`. The initialization probes also record the
   backing layer's public delegate, whose declaration waits for that protocol.
-- `UIGraphicsImageRenderer`, `UIImage`, and pattern colors: `tint_pattern_boundary`.
+- Pattern colors (`CGPattern` and the pattern-color initializer and drawing support in UIColor): `tint_pattern_boundary`.
 - `UIViewInvalidating`: `compile_type_UIView_Invalidating`,
   `compile_type_UIView_Invalidations_Tuple`, `compile_UIView_Invalidations_Tuple_init`,
   `compile_UIView_Invalidating_init_wrappedValue_1`, `compile_UIView_Invalidating_init_wrappedValue_2`,
@@ -177,14 +136,7 @@ UIKit and QuartzCore declarations. The probes are retained in the area.
   `compile_UIView_removeLayoutGuide`, `compile_UIView_layoutGuide_for`, `compile_UIView_layoutGuides`,
   `compile_UIView_layoutMarginsGuide`, `compile_UIView_readableContentGuide`,
   `compile_UIView_safeAreaLayoutGuide`, `compile_UIView_keyboardLayoutGuide`.
-- `UIEdgeInsets` and `NSDirectionalEdgeInsets`: `compile_UIView_alignmentRectInsets`,
-  `compile_UIView_directionalEdgeInsets_for`, `compile_UIView_directionalLayoutMargins`,
-  `compile_UIView_edgeInsets_for`, `compile_UIView_largeContentImageInsets`, `compile_UIView_layoutMargins`,
-  `compile_UIView_resizableSnapshotView_from_afterScreenUpdates_withCapInsets`, `compile_UIView_safeAreaInsets`.
-  Of these types `UIEdgeInsets` is declared by `UIKit/UIScrollView`. `UIKit/UIViewController` specifies `safeAreaInsets`.
-- `UIGestureRecognizer` and `UIEvent` are declared by `UIKit/TouchEvents`, whose landing has to run
-  `compile_UIView_addGestureRecognizer`, `compile_UIView_removeGestureRecognizer`, `compile_UIView_gestureRecognizerShouldBegin`,
-  `compile_UIView_gestureRecognizers`, `compile_UIView_hitTest_with` and `compile_UIView_point_inside_with` again.
+- `NSDirectionalEdgeInsets`: `compile_UIView_directionalEdgeInsets_for`, `compile_UIView_directionalLayoutMargins`.
 - `UIInteraction`: `compile_UIView_addInteraction`, `compile_UIView_removeInteraction`, `compile_UIView_interactions`.
 - `UIMotionEffect`: `compile_UIView_addMotionEffect`, `compile_UIView_removeMotionEffect`, `compile_UIView_motionEffects`.
 - `UICornerConfiguration`, `UIRectCorner`: `compile_UIView_cornerConfiguration`, `compile_UIView_effectiveRadius_corner`.
@@ -194,9 +146,7 @@ UIKit and QuartzCore declarations. The probes are retained in the area.
 - `UIViewPrintFormatter`: `compile_UIView_draw_for`, `compile_UIView_viewPrintFormatter`.
 - `UIFocusEffect` and `UIFocusGroupPriority`: `compile_UIView_focusEffect`, `compile_UIView_focusGroupPriority`.
 - `UIHoverStyle`: `compile_UIView_hoverStyle`.
-- `UIImage`: `compile_UIView_largeContentImage`.
 - `UIContentSizeCategory`: `compile_UIView_maximumContentSizeCategory`, `compile_UIView_minimumContentSizeCategory`.
-- `UIUserInterfaceStyle`: `compile_UIView_overrideUserInterfaceStyle`.
 - `UITraitOverrides`: `compile_UIView_traitOverrides`.
 - The corresponding UIKit protocols: `compile_UIView_conforms_UIAccessibilityIdentification`,
   `compile_UIView_conforms_UIActivityItemsConfigurationProviding`, `compile_UIView_conforms_UIAppearance`,
@@ -213,6 +163,6 @@ Swift reflects `UIKit.UIView`, `UIKit.UIWindow` and `UIKit.UIResponder` on the
 target; the golden records `UIView`, `UIWindow` and `UIResponder`. The Objective-C
 class names and the superclass check agree.
 
-The affected QuartzCore area was also judged after the hierarchy change.
+The affected QuartzCore area was judged during the earlier hierarchy implementation.
 `make conform FILTER=QuartzCore/CALayer` reported 364/393 PASS (29 FAIL), with
 exactly the previously documented failures in [CALayer](../QuartzCore/CALayer.md).

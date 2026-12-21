@@ -772,3 +772,26 @@ arrays, retaining the same coordinates and comparison kind.
   shift the frame while preserving position and bounds, and the tested
   non-affine transformations alter the enclosing frame while preserving
   position and bounds.
+
+## Not probed
+
+- During parent release, have A's guarded `willMove(toSuperview: nil)`
+  remove B from the hierarchy instead of reparenting B. Record whether
+  teardown invokes any further callbacks on B, along with the view and
+  layer parent after each removal. Also distinguish moving A itself to
+  a destination during its own will-move callback, recording the
+  destination's subviews and sublayers before and after release.
+- For a released window, move a later retained child to another live
+  window during the first child's will-move or did-move callback. Record
+  the superview and window getters at every callback, and both destination
+  lists and final parents. The detached-parent observations in V36 do
+  not establish the window callback sequence for this case.
+- V58 tests only a zero linear transform and conversion of a point into
+  that view. Use a rank-one affine transform (scale X by zero, Y by two,
+  with a finite translation), and record point and rectangle conversions
+  into and out of that view alongside the same layer conversions.
+- V65 records assignment and getters of non-finite geometry. Record
+  point and rectangle conversions in both directions between siblings
+  when one has an infinite center coordinate, and separately when one
+  has a NaN affine component. Record each component's finite, infinite
+  or NaN classification and the corresponding layer conversion.
