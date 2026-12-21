@@ -2,6 +2,11 @@
   "probe": "SwiftUI/Searchable/dismiss_empty",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -194,5 +199,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ef4f86bc03d26af5dc1d929cae12bec875f172b29bdb64ec3f36a8c4274b0f8e"
+  "source_sha256": "6229d22ddad86354dbd960ef152e7e1753809a6e50aa8b7350120f25a7195e70"
 }

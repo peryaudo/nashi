@@ -2,6 +2,11 @@
   "probe": "SwiftUI/Searchable/batched_binding",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -174,5 +179,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "85ed01f66edf91251ed1753af6f027239ecb8b523b4c230b37185ff6797bb414"
+  "source_sha256": "84fb0f27d14f931b9058e01cddf7223028989decf8920e19855fe8837d38ab65"
 }

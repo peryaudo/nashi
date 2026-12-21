@@ -2,6 +2,11 @@
   "probe": "SwiftUI/Searchable/copper_river",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -172,5 +177,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "0fa699b6deae6db8b7dfb8fb6a5f85b0b0a93a14db3bb7671512e76b7c6fade6"
+  "source_sha256": "64ee008be167fc98417901dbb7e6a08d1ea8fb33c08fc245475f0988f10a9ecc"
 }

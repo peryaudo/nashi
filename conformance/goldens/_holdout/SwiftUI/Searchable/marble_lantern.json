@@ -2,6 +2,11 @@
   "probe": "SwiftUI/Searchable/marble_lantern",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -271,5 +276,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d6b80c2e864e57350449faf92df09a503c6dd14c19eb5a55710c2f4990e7b046"
+  "source_sha256": "3914782009c8dc4cea3d094d06fe2635e7b356fce3e6037a40defe2a73ae2ba9"
 }

@@ -1,6 +1,11 @@
 {
-  "probe": "SwiftUI/Searchable/orchard_harvest",
+  "probe": "SwiftUI/Searchable/dismiss_search_only",
   "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
     {
       "key": "initialCounts",
       "kind": "value",
@@ -9,7 +14,7 @@
         "Apricot": 1,
         "Banana": 1,
         "Cherry": 1,
-        "content": 1,
+        "content": 3,
         "owner": 1
       }
     },
@@ -22,6 +27,11 @@
       "key": "initialWrites",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "initialHasDismissAction",
+      "kind": "value",
+      "value": true
     },
     {
       "key": "initialOuterFrames",
@@ -96,14 +106,14 @@
         "Apricot": 1,
         "Banana": 1,
         "Cherry": 1,
-        "content": 2,
+        "content": 5,
         "owner": 2
       }
     },
     {
       "key": "step0Text",
       "kind": "value",
-      "value": "ba"
+      "value": "ap"
     },
     {
       "key": "step0Writes",
@@ -111,10 +121,16 @@
       "value": []
     },
     {
+      "key": "step0HasDismissAction",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "step0OuterFrames",
       "kind": "geometry",
       "value": {
-        "Banana": [32.0, 183.0, 51.0, 30.0],
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
         "content": [0.0, 168.0, 402.0, 620.0]
       }
     },
@@ -122,7 +138,8 @@
       "key": "step0LocalFrames",
       "kind": "geometry",
       "value": {
-        "Banana": [32.0, 183.0, 51.0, 30.0],
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
         "content": [0.0, 168.0, 402.0, 620.0]
       }
     },
@@ -143,7 +160,7 @@
     {
       "key": "step0FieldTexts",
       "kind": "value",
-      "value": ["ba"]
+      "value": ["ap"]
     },
     {
       "key": "step0Placeholders",
@@ -168,96 +185,9 @@
       "value": [
         [0.0, 0.0, 0.0, 0.0]
       ]
-    },
-    {
-      "key": "step1Counts",
-      "kind": "value",
-      "value": {
-        "Apple": 1,
-        "Apricot": 1,
-        "Banana": 1,
-        "Cherry": 2,
-        "content": 3,
-        "owner": 3
-      }
-    },
-    {
-      "key": "step1Text",
-      "kind": "value",
-      "value": ""
-    },
-    {
-      "key": "step1Writes",
-      "kind": "value",
-      "value": []
-    },
-    {
-      "key": "step1OuterFrames",
-      "kind": "geometry",
-      "value": {
-        "Apple": [32.0, 183.0, 42.666667, 30.0],
-        "Apricot": [32.0, 243.0, 59.666667, 30.0],
-        "Banana": [32.0, 303.0, 51.0, 30.0],
-        "Cherry": [32.0, 363.0, 51.0, 30.0],
-        "content": [0.0, 168.0, 402.0, 620.0]
-      }
-    },
-    {
-      "key": "step1LocalFrames",
-      "kind": "geometry",
-      "value": {
-        "Apple": [32.0, 183.0, 42.666667, 30.0],
-        "Apricot": [32.0, 243.0, 59.666667, 30.0],
-        "Banana": [32.0, 303.0, 51.0, 30.0],
-        "Cherry": [32.0, 363.0, 51.0, 30.0],
-        "content": [0.0, 168.0, 402.0, 620.0]
-      }
-    },
-    {
-      "key": "step1BarFrames",
-      "kind": "geometry",
-      "value": [
-        [0.0, 62.0, 402.0, 106.0]
-      ]
-    },
-    {
-      "key": "step1FieldFrames",
-      "kind": "geometry",
-      "value": [
-        [33.0, 803.0, 336.0, 38.0]
-      ]
-    },
-    {
-      "key": "step1FieldTexts",
-      "kind": "value",
-      "value": [""]
-    },
-    {
-      "key": "step1Placeholders",
-      "kind": "value",
-      "value": ["Search"]
-    },
-    {
-      "key": "step1SearchBarCount",
-      "kind": "value",
-      "value": 0
-    },
-    {
-      "key": "step1ScrollFrames",
-      "kind": "geometry",
-      "value": [
-        [0.0, 0.0, 402.0, 874.0]
-      ]
-    },
-    {
-      "key": "step1ScrollInsets",
-      "kind": "geometry",
-      "value": [
-        [0.0, 0.0, 0.0, 0.0]
-      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "31f0408f0116701721e320ea903bb61f85a161b4c255995f73da5d93ce87ede2"
+  "source_sha256": "04fac83e739d03b4afc2aef4afb833dbd78a7b2ca5c5947b2fe81c9273da2481"
 }

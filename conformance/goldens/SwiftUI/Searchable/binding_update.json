@@ -2,6 +2,11 @@
   "probe": "SwiftUI/Searchable/binding_update",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -174,5 +179,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "8788c78732c4d2ee2dadfebe7f4bfeb334f80e6a0e74b4ac5954d6d064ef0f83"
+  "source_sha256": "0dce995747dc7a7e26015c9ee68126a3197b62c7a07e030b6be963307846263c"
 }

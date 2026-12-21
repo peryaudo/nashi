@@ -2,6 +2,11 @@
   "probe": "SwiftUI/Searchable/silver_meadow",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -169,5 +174,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b04089960ea91eafbac407d4feff7cb21974c57040603d206d103870d6e632d0"
+  "source_sha256": "30ad9761301a18c1b2975c4016ed1c6ee41bf65c9160d835e89411161e87b2e7"
 }
