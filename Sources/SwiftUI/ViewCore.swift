@@ -3,7 +3,7 @@
 @_spi(Reflection) import Swift
 import Foundation
 import Observation
-@_spi(NashiImplementation) import UIKit
+import UIKit
 import CoreGraphics
 import QuartzCore
 import Combine
@@ -4004,6 +4004,10 @@ extension NavigationView: LayoutView {
     }
 }
 
+@_silgen_name("_NashiConfigureHostedSheet")
+@MainActor
+private func nashiConfigureHostedSheet(_ controller: UIViewController)
+
 @MainActor private final class SheetMount {
     let engine = ViewEngine()
     let controller: UIHostingController<AnyView>
@@ -4015,7 +4019,7 @@ extension NavigationView: LayoutView {
         engine.inheritedEnvironment = environment
         controller = UIHostingController(rootView: content, engine: engine)
         controller.modalPresentationStyle = .formSheet
-        controller.usesHostingSheetContainer = true
+        nashiConfigureHostedSheet(controller)
     }
 }
 

@@ -137,7 +137,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open func canPerformUnwindSegueAction(_ action: Selector, from fromViewController: UIViewController, sender: Any?) -> Bool { nashiUnimplemented("UIViewController.canPerformUnwindSegueAction(_:from:sender:)") }
     open func show(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.show(_:sender:)") }
     open func showDetailViewController(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.showDetailViewController(_:sender:)") }
-    @_spi(NashiImplementation) public var usesHostingSheetContainer = false
+    fileprivate var usesHostingSheetContainer = false
     private weak var presentationWindow: UIWindow?
     private weak var presentationRoot: UIViewController?
     private var modalContainer: UIView?
@@ -899,4 +899,12 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         get { nashiUnimplemented("UIViewController.interactionActivityTrackingBaseName") }
         set { nashiUnimplemented("UIViewController.interactionActivityTrackingBaseName") }
     }
+}
+
+// Nashi-owned Swift ABI entry point for the hosted sheet in SwiftUI.
+@_silgen_name("_NashiConfigureHostedSheet")
+@usableFromInline
+@MainActor
+internal func nashiConfigureHostedSheet(_ controller: UIViewController) {
+    controller.usesHostingSheetContainer = true
 }
