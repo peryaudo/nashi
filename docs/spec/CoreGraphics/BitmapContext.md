@@ -350,21 +350,24 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - Color objects in color spaces outside the tested generic, device, sRGB, and extended RGB/gray
   families, or fills into destination spaces beyond DeviceRGB, DeviceGray and sRGB. Draw colors
   whose components differ from their converted components and record the stored integer bytes.
-- The stored elements of an infinite-width or infinite-height rectangle before clipping.
-  Record element types and point coordinates (including nonfinite classifications) through
-  `CGPath.applyWithBlock(_:)` on immutable and mutable rectangles and on `CGContext.path`
-  after adding each builder's rectangle. Compare identity, translation, and nonuniform scale,
-  including rectangles with finite-axis origins 4, 7.25, and 8 and finite extent 5. Record
-  the context path under the original CTM and after restoring identity before clipping.
 - The conversion of nonfinite path segments into raster edges. For the shifted finite-axis
-  and scaled cases of `clip_infinite_extent_sizes`, record complete coverage maps while
-  varying bitmap width and height independently around 16, 32 and 64 pixels. Compare a fresh
-  context with a larger context restricted by a finite rectangle before the same path clip.
-  This distinguishes dependence on the device size from dependence on the current clip.
+  and scaled cases of `clip_infinite_extent_sizes`, the dimension controls below establish
+  dependence on the current clip extent. Vary the prior clip origin while keeping its size
+  fixed, translating the rectangle with it, and record complete coverage maps to distinguish
+  clip-relative endpoint conversion from conversion in absolute device coordinates.
 - The last-byte coverage rule for those edges. Compare clips of the infinite extent rectangles
-  with explicitly constructed finite quadrilaterals with independently varied far endpoints,
-  and record complete alpha maps, including fractional corner shifts. The finite control
-  separates the slope of the rasterized edge from the quantization of its coverage.
+  with explicit finite quadrilaterals using independent far endpoint perturbations finer than
+  0.5 units, including the shifted-x case in the finite controls below. Record complete alpha
+  maps to distinguish small changes in edge slope from rounding of its coverage.
+- The path copied by `CGContext.path` at a singular or nonfinite CTM. The current target
+  returns nil when the inverse user-space transform is unavailable. Record path presence
+  and elements after adding a finite rectangle before applying zero scale or a NaN translation.
+- Whether clips using identical stored nonfinite points agree when their construction differs.
+  Compare an immutable rectangle initialized with an explicit identity transform and a mutable
+  rectangle added under identity with `CGContext.addRect` of the same rectangle. Also compare
+  rectangles transformed by their path builders with rectangles added under the same context CTM,
+  and clip using a copied context path added to a fresh context. Record bounds and complete alpha
+  maps for positive infinite width and height.
 
 ## Probe coverage
 
@@ -584,7 +587,7 @@ probes retain their oracle results, and the discrepancies are recorded in
 `CoreGraphics/BitmapContextNonFinite` requests the separate path-element, device-size,
 current-clip and finite-edge controls listed under Not probed before changing the ray model.
 
-The following public controls request those observations. Oracle answers are pending.
+The following public controls have oracle goldens.
 
 - `clip_infinite_extent_elements` traverses both standalone path builders and
   the context path produced by each of the three builders with `applyWithBlock`.
@@ -596,6 +599,22 @@ The following public controls request those observations. Oracle answers are pen
   finite coordinates as numbers and NaN, positive infinity and negative infinity
   as distinct strings. Path presence is recorded separately. This distinguishes
   construction of nonfinite segments from their later conversion to raster edges.
+  All 156 path-presence observations are true. The default immutable rectangle retains
+  infinity in the unbounded coordinate and a finite value in the other coordinate.
+  Passing an explicit identity transform or using
+  the mutable builder gives NaN in the other coordinate. For context paths, identity
+  preserves the elements of an added path, while `addRect` gives the same nonfinite
+  points as the explicitly transformed builder. Under translation and scale the context
+  and immutable builders give one infinite and one NaN coordinate in device space;
+  the mutable builder gives two NaNs. Returning the copied path in the original
+  transformed user space gives two NaNs for all three builders. This is consistent with
+  applying affine arithmetic to the stored points at each transformation.
+  The target now retains those nonfinite elements and classifies its unbounded raster
+  rays by their stored far-point coordinates. A finite secondary coordinate selects an
+  axis-aligned ray, two nonfinite coordinates select the diagonal signs, and two
+  NaNs select the finite-edge bounds and down-left ray of the observed transformed mutable
+  cases. The explicit builder transforms and context path copies have not been raster-tested
+  separately from their element observations.
 - `clip_infinite_extent_dimensions` crosses the width and height cases with identity
   and nonuniform scale. Around each of 16, 32 and 64, it changes one bitmap dimension
   by one pixel while holding the other fixed, with the square as a control. Each
@@ -604,6 +623,15 @@ The following public controls request those observations. Oracle answers are pen
   recorded for every memory row. Matching the smaller extent in user coordinates
   allows comparison across device sizes and across prior clip sizes in the fixed
   larger bitmap.
+  For the identity infinite-width case the first five partial upper-edge bytes are
+  129, 131, 134, 137 and 139 for widths of 16 and heights 15, 16 and 17, but
+  128 at widths 15 and 17 with height 16. The same sequences occur with a prior
+  finite clip of those dimensions on the larger bitmap. For scaled infinite-width
+  paths at height 32, width 31 gives first edge bytes 73, 76, 80, 84 and 88,
+  width 32 gives 70, 67, 63, 60 and 57, and width 33 gives 72 throughout.
+  These corresponding restricted cases also agree. The clip extent, rather than
+  the allocation alone, can therefore change the rasterized edges. The rule that
+  selects the endpoint from the clip extent and initial point remains unspecified.
 - `clip_infinite_extent_finite_controls` pairs each infinite-width and infinite-height
   context path with explicit finite quadrilaterals. The identity cases use a
   16-square bitmap and the scaled cases use a 32-square bitmap. Each finite edge
@@ -614,6 +642,22 @@ The following public controls request those observations. Oracle answers are pen
   of a unit in negative y, with an integral control. The complete alpha maps
   compare the effect of a change in edge slope with the bytes produced by a finite
   path rasterizing the same neighborhood.
+  The identity integral infinite-width map equals the finite control extending
+  48 units with the second far endpoint raised by 0.5, at every pixel. The
+  identity shifted-y case equals both parallel controls at every pixel. The
+  shifted-x infinite map differs in three pixels from the 48-unit second-plus
+  control. For the scaled integral infinite-width map, even the closest tested
+  finite control (24-unit second-minus) differs in nine pixels. The comparisons
+  establish equivalent finite slopes for some inputs. Endpoint conversion and
+  rounding as the initial point and clip extent change remain unspecified.
+
+The public target run after retaining the nonfinite path elements reports
+228/233 PASS (5 FAIL). `clip_infinite_extent_elements` passes. The three
+original coverage failures and the finite-control probe still disagree on the
+drifting diagonal bytes. The dimensions probe stops in ProbeKit when recording
+its `CGRect` bounds directly, before comparing its coverage. An explicit array of
+the four components, as in `clip_infinite_extent_coverage`, can record that value
+on both targets.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still

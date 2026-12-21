@@ -6,12 +6,15 @@ internal import CNashiPixman
 import Glibc
 internal import FoundationEssentials
 
-private enum RectanglePathBuilder { case context, immutable, mutable }
-
-private struct UnboundedRectangle {
+fileprivate struct UnboundedRectangle {
     var rect: CGRect
     var transform: CGAffineTransform
-    var builder: RectanglePathBuilder
+    var farPoint: CGPoint
+
+    func applying(_ transform: CGAffineTransform) -> UnboundedRectangle {
+        UnboundedRectangle(rect: rect, transform: self.transform.concatenating(transform),
+                           farPoint: farPoint.applying(transform))
+    }
 }
 
 // ImageDrawing memo U1: named raw values and open raw-value domain.
@@ -87,7 +90,7 @@ public final class CGContext: Hashable {
     private var state = State()
     private var allowsAntialiasing = true
     private var antialias: Bool { state.shouldAntialias && allowsAntialiasing }
-    private var path = PathCore()
+    private var currentPath = PathCore()
     private var pathBounds = CGRect.null
     private var unboundedPathRectangles: [UnboundedRectangle] = []
     private var stack: [State] = []
@@ -165,7 +168,17 @@ public final class CGContext: Hashable {
         let bounds = state.clipBounds ?? deviceBounds
         return transformDeterminant == 0 ? bounds : bounds.applying(ctm.inverted())
     }
-    public var isPathEmpty: Bool { path.elements.isEmpty }
+    public var isPathEmpty: Bool { currentPath.elements.isEmpty }
+    public var path: CGPath? {
+        guard !isPathEmpty, validTransform else { return nil }
+        let result = CGPath()
+        let inverse = ctm.inverted()
+        result.core = ctm == .identity ? currentPath : currentPath.applying(inverse)
+        result.unboundedRectangles = ctm == .identity ? unboundedPathRectangles :
+            unboundedPathRectangles.map { $0.applying(inverse) }
+        result.boundPoints = result.core.finiteContours.elements.flatMap(\.points)
+        return result
+    }
 
     private static func clamp(_ value: CGFloat) -> CGFloat {
         value.isNaN ? 0 : min(1, max(0, value))
@@ -853,7 +866,7 @@ public final class CGContext: Hashable {
         }
     }
     public func clip(using rule: CGPathFillRule = .winding) {
-        var shape = path
+        var shape = currentPath
         var bounds = pathBounds
         var quantization: PathCore.ScanQuantization?
         for entry in unboundedPathRectangles {
@@ -870,12 +883,13 @@ public final class CGContext: Hashable {
                 CGPoint(x: rect.maxX, y: rect.minY)).applying(transform)
             guard [first.x, first.y, second.x, second.y].allSatisfy({ $0.isFinite }) else { continue }
             let axis = horizontal ? CGPoint(x: transform.a, y: transform.b) : CGPoint(x: transform.c, y: transform.d)
-            let mutableTransform = entry.builder == .mutable && transform != .identity
-            let rectangular = entry.builder == .immutable && transform == .identity
+            let far = entry.farPoint
+            let bothNaN = far.x.isNaN && far.y.isNaN
+            let rectangular = (far.x.isFinite && far.y.isInfinite) || (far.y.isFinite && far.x.isInfinite)
             let edgeBounds = CGRect(x: min(first.x, second.x), y: min(first.y, second.y),
                                     width: abs(first.x - second.x), height: abs(first.y - second.y))
             let reported: CGRect
-            if mutableTransform {
+            if bothNaN {
                 reported = edgeBounds.intersection(deviceBounds)
             } else {
                 let minX = axis.x < 0 ? 0 : edgeBounds.minX
@@ -887,17 +901,15 @@ public final class CGContext: Hashable {
             }
             guard !reported.isNull else { continue }
             bounds = bounds.union(reported)
-            // The complete identity maps establish an axis-aligned ray for
-            // immutable rectangles and a diagonal ray for the other builders.
-            // With a nonidentity CTM the observed rays follow device signs;
-            // their exact slopes and edge quantization remain unspecified.
+            // BitmapContext's element and coverage observations associate an
+            // axis-aligned ray with a finite secondary coordinate and diagonal
+            // rays with nonfinite coordinates. Exact edge slopes remain open.
             let direction: CGPoint
             if rectangular {
                 direction = axis
                 if quantization == nil { quantization = .truncate }
             } else {
-                direction = mutableTransform ? CGPoint(x: -1, y: -1) :
-                    CGPoint(x: axis.x > 0 ? 1 : -1, y: axis.y > 0 ? 1 : -1)
+                direction = CGPoint(x: far.x == .infinity ? 1 : -1, y: far.y == .infinity ? 1 : -1)
                 quantization = .fixedPoint
             }
             let distance = 2 * max(abs(first.x), abs(first.y), abs(second.x), abs(second.y), CGFloat(width), CGFloat(height)) + 1
@@ -923,42 +935,41 @@ public final class CGContext: Hashable {
         state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(bounds)
     }
     public func resetClip() { state.clip = nil; state.clipBounds = nil }
-    public func beginPath() { path = PathCore(); pathBounds = .null; unboundedPathRectangles = [] }
+    public func beginPath() { currentPath = PathCore(); pathBounds = .null; unboundedPathRectangles = [] }
     public func move(to point: CGPoint) {
         let p = point.applying(ctm)
         guard p.x.isFinite, p.y.isFinite else { return }
-        path.elements.append(.move(p))
+        currentPath.elements.append(.move(p))
         pathBounds = pathBounds.union(CGRect(origin: p, size: .zero))
     }
     public func addLine(to point: CGPoint) {
         guard !isPathEmpty else { return }
         let p = point.applying(ctm)
         guard p.x.isFinite, p.y.isFinite else { return }
-        path.elements.append(.line(p))
+        currentPath.elements.append(.line(p))
         pathBounds = pathBounds.union(CGRect(origin: p, size: .zero))
     }
     public func addRect(_ rect: CGRect) {
         guard !rect.isNull, ![rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].contains(where: { $0.isNaN }) else { return }
-        appendPath(CGPath(rect: rect, transform: nil), builder: .context)
+        appendPath(CGPath(rect: rect, transform: nil), applyingIdentity: true)
     }
     public func addEllipse(in rect: CGRect) { addPath(CGPath(ellipseIn: rect, transform: nil)) }
     public func addPath(_ path: CGPath) {
-        appendPath(path, builder: path is CGMutablePath ? .mutable : .immutable)
+        appendPath(path, applyingIdentity: false)
     }
-    private func appendPath(_ path: CGPath, builder: RectanglePathBuilder) {
+    private func appendPath(_ path: CGPath, applyingIdentity: Bool) {
         guard finiteTransform else { return }
-        self.path.elements += path.core.applying(ctm).elements
+        let applyTransform = ctm != .identity || applyingIdentity
+        currentPath.elements += (applyTransform ? path.core.applying(ctm) : path.core).elements
         pathBounds = pathBounds.union(path.bounds(applying: ctm))
-        unboundedPathRectangles += path.unboundedRectangles.map {
-            UnboundedRectangle(rect: $0.rect, transform: $0.transform.concatenating(ctm), builder: builder)
-        }
+        unboundedPathRectangles += applyTransform ? path.unboundedRectangles.map { $0.applying(ctm) } : path.unboundedRectangles
     }
     public func closePath() {
-        guard !isPathEmpty, path.elements.last != .close else { return }
-        path.elements.append(.close)
+        guard !isPathEmpty, currentPath.elements.last != .close else { return }
+        currentPath.elements.append(.close)
     }
     public func fillPath(using rule: CGPathFillRule = .winding) {
-        let shape = path
+        let shape = currentPath
         beginPath()
         draw(shape, rule: rule, clear: false)
     }
@@ -976,8 +987,8 @@ internal func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, 
 
 public class CGPath: Hashable {
     fileprivate var core = PathCore()
-    fileprivate var unboundedRectangles: [(rect: CGRect, transform: CGAffineTransform)] = []
-    private var boundPoints: [CGPoint] = []
+    fileprivate var unboundedRectangles: [UnboundedRectangle] = []
+    fileprivate var boundPoints: [CGPoint] = []
     fileprivate init() {}
 
     private static func valid(_ rect: CGRect) -> Bool {
@@ -988,8 +999,8 @@ public class CGPath: Hashable {
         guard [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy({ $0.isFinite }) else { return }
         appendShape(shape(rect), rect: rect, transform: transform)
     }
-    private func appendShape(_ shape: PathCore, rect: CGRect, transform: CGAffineTransform) {
-        let transformed = shape.applying(transform)
+    private func appendShape(_ shape: PathCore, rect: CGRect, transform: CGAffineTransform, applyTransform: Bool = true) {
+        let transformed = applyTransform ? shape.applying(transform) : shape
         core.elements += transformed.elements
         guard !transformed.finiteContours.elements.isEmpty else { return }
         // The shape builders retain the defining rectangle for their control
@@ -999,12 +1010,14 @@ public class CGPath: Hashable {
             CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY)
         ].map { $0.applying(transform) }
     }
-    fileprivate func appendRectangle(_ rect: CGRect, transform: CGAffineTransform) {
-        appendShape(PathCore.rectangle(rect), rect: rect, transform: transform)
+    fileprivate func appendRectangle(_ rect: CGRect, transform: CGAffineTransform, applyTransform: Bool = true) {
+        appendShape(PathCore.rectangle(rect), rect: rect, transform: transform, applyTransform: applyTransform)
         if rect.origin.x.isFinite, rect.origin.y.isFinite,
            !rect.size.width.isNaN, !rect.size.height.isNaN,
            !rect.size.width.isFinite || !rect.size.height.isFinite {
-            unboundedRectangles.append((rect, transform))
+            let farPoint = CGPoint(x: rect.maxX, y: rect.maxY)
+            unboundedRectangles.append(UnboundedRectangle(rect: rect, transform: transform,
+                farPoint: applyTransform ? farPoint.applying(transform) : farPoint))
         }
     }
     fileprivate func bounds(applying transform: CGAffineTransform) -> CGRect {
@@ -1014,8 +1027,26 @@ public class CGPath: Hashable {
     }
     public var boundingBox: CGRect { bounds(applying: .identity) }
     public var boundingBoxOfPath: CGRect { core.finiteContours.curveBounds }
+    public func applyWithBlock(_ block: (UnsafePointer<CGPathElement>) -> Void) {
+        for element in core.elements {
+            let type: CGPathElementType
+            switch element {
+            case .move: type = .moveToPoint
+            case .line: type = .addLineToPoint
+            case .quad: type = .addQuadCurveToPoint
+            case .cubic: type = .addCurveToPoint
+            case .close: type = .closeSubpath
+            }
+            var points = element.points
+            if points.isEmpty { points.append(.zero) }
+            points.withUnsafeMutableBufferPointer { buffer in
+                var value = CGPathElement(type: type, points: buffer.baseAddress!)
+                withUnsafePointer(to: &value, block)
+            }
+        }
+    }
     public init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
-        appendRectangle(rect, transform: transform?.pointee ?? .identity)
+        appendRectangle(rect, transform: transform?.pointee ?? .identity, applyTransform: transform != nil)
     }
     public init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
         append(rect, transform: transform?.pointee ?? .identity, shape: PathCore.ellipse)

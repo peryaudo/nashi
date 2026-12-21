@@ -12,6 +12,15 @@ struct PathCore {
         case cubic(control1: CGPoint, control2: CGPoint, end: CGPoint)
         case close
 
+        var points: [CGPoint] {
+            switch self {
+            case .move(let p), .line(let p): return [p]
+            case .quad(let c, let p): return [c, p]
+            case .cubic(let a, let b, let p): return [a, b, p]
+            case .close: return []
+            }
+        }
+
         func applying(_ transform: CGAffineTransform) -> Element {
             switch self {
             case .move(let p): return .move(p.applying(transform))
@@ -49,15 +58,8 @@ struct PathCore {
             valid = true
         }
         for element in elements {
-            let points: [CGPoint]
-            switch element {
-            case .move(let p): finish(); points = [p]
-            case .line(let p): points = [p]
-            case .quad(let c, let p): points = [c, p]
-            case .cubic(let a, let b, let p): points = [a, b, p]
-            case .close: points = []
-            }
-            valid = valid && points.allSatisfy { $0.x.isFinite && $0.y.isFinite }
+            if case .move = element { finish() }
+            valid = valid && element.points.allSatisfy { $0.x.isFinite && $0.y.isFinite }
             contour.append(element)
         }
         finish()
