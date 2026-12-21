@@ -211,3 +211,30 @@ The mounted public cases record the titled list without modifiers and with each 
 ### System-font and strict geometry coverage after the width finding
 
 The strict mounted cases retain their preference frames, insets, counters and public UIKit inspection. They also record the global frames of every search text field and refresh control. Their root environment specifies BIZUDGothic-Regular, as does the explicit prompt they supply. The existing string navigation title is rendered in the system's own title style. The full mounted snapshots, including that title, the search field's own labels and the image views, are now also recorded by corresponding public cases under `SwiftUI/SystemFont`, where the system-font comparison rules apply. The complete original observations are preserved there. The list outside a navigation stack has no search field or title and retains its strict snapshot. The holdout coverage samples these same behaviors in both areas, with the files under `conformance/holdout/`. New oracle recordings and target verification are pending.
+
+### Navigation link list composition
+
+The first-app launch recording in `docs/first-app-trees.md` includes the list,
+refresh region, navigation bar and bottom search field in one tree. The
+`first_screen_chain` and `first_screen_reordered` probes above use ordinary
+color rows and an empty toolbar item. They leave open whether navigable rows,
+a visible toolbar item, or the order of the modifiers affects where those
+regions are inserted in the tree.
+
+The public `SwiftUI/SystemFont/first_screen_links_combined` probe mounts a
+fresh window with a titled stack and two value links to a registered destination.
+It records the resting window snapshot, including child order and frames, with
+an empty search binding, an idle refresh handler, and a 24-point color button
+in the automatic toolbar item. The matching `first_screen_links_without_search`,
+`first_screen_links_without_refresh`, and `first_screen_links_without_toolbar`
+probes each remove one modifier while preserving the other two. Compare their
+snapshots to locate the subtree and sibling order contributed by that modifier.
+`first_screen_links_refresh_first` swaps search and refresh, and
+`first_screen_links_toolbar_before_refresh` swaps refresh and toolbar. The
+frames and child sequences distinguish modifier nesting order from a fixed
+container ordering. `first_screen_links_empty_toolbar` replaces the visible
+item with an empty item to distinguish the presence of the toolbar modifier
+from the presence of its rendered content. All seven use the same window,
+rows, title, destination registration, and settling interval. Navigation chrome
+uses the system font, so the snapshots belong to `SwiftUI/SystemFont`.
+The answers are pending the oracle recordings.
