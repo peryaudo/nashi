@@ -55,3 +55,6 @@ A review finding that would need a new probe is listed here as open.
 ## Not established
 
 The memo's Not probed section records the remaining focus and cursor cases. U10 and U12 remain outside the rules.
+In particular, reentrant eligibility and resignation callbacks that acquire or resign another responder remain open.
+The target preserves an acquisition already completed by such a callback without repeating its cursor placement or
+eligibility passes.

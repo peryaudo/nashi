@@ -205,7 +205,8 @@ When a candidate asks while another responder of the same window is first respon
   `control_enabled_assignment`.
 - `focus_disabled_delegate_queries` records no begin query on either eligibility or acquisition while disabled.
   `focus_detached_delegate_queries` records one begin query per eligibility read, with the delegate's answer returned.
-  The delegate calls during an attempted acquisition while detached or in a hidden window remain open under R2.
+  As R2 records, attempted acquisition makes no delegate call when the field is detached (including the never-shown
+  window setup), and makes one when the field remains attached to a previously shown, now hidden window.
   `focus_disable_incumbent` records loss of focus upon disabling a focused field, with one resignation eligibility
   read, a resignation call, and another resignation eligibility read in that order.
 - `focus_disable_refusing_field` confirms that reading `canResignFirstResponder` asks the end-editing delegate once and

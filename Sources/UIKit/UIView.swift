@@ -55,8 +55,10 @@ open class UIResponder: NSObject {
         if let previous = window.focusedResponder, previous.focusWindow === window {
             guard previous.resignFirstResponder(), focusWindow === window else { return false }
         }
-        guard window.focusedResponder == nil || window.focusedResponder === self ||
+        if window.focusedResponder === self { return true }
+        guard window.focusedResponder == nil ||
               window.focusedResponder?.focusWindow !== window else { return false }
+        window.focusedResponder?.focusOwner = nil
         window.focusedResponder = self
         focusOwner = window
         didAcquireFocus()
