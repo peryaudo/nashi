@@ -1,0 +1,164 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftUI/Searchable
+
+Spec memo for `searchable(text:…)` after mount, in a `NavigationStack` on the iPhone screen of the pinned oracle: text that the app puts into the bound state shows in the
+search field and the content that filters on it updates; text that the user types reaches the binding. The field at rest (frames, placeholder, binding writes at mount) is in
+[SearchableField](SearchableField.md), whose oracle answers this memo builds on. The stack and bar are in [NavigationStack](NavigationStack.md), the list in [List](List.md),
+evaluation in [ViewCore](ViewCore.md) and [Updates](Updates.md), focus and key input in [TextInput](../UIKit/TextInput.md), and the `nashi type` command in
+[SessionRequests](../NashiHost/SessionRequests.md). What is left out is in [the gaps file](../../known-gaps/SwiftUI/Searchable.md).
+
+## Scope
+
+What must match: the structural snapshot, the global frames collected through `GeometryReader` and a `PreferenceKey`, the public UIKit reads of the search field, the number of
+binding writes and the `body` counts after each step, for views whose updates come to rest and of ordinary sizes (PROMPT.md §9.1 M11). Text the probe itself places (rows,
+prompt) takes a test font named explicitly; whatever must stay in the system font (the field's own text and placeholder, the bar's title) is probed under
+`SwiftUI/SystemFont`. The probe set closes after the second review round.
+
+Typing into the field cannot be driven in the oracle's host app: no public call there focuses the field by a touch or delivers keys to it
+([TouchEvents](../UIKit/TouchEvents.md), [TextInput](../UIKit/TextInput.md)). Typed text is therefore checked on the target only, by unit tests written after the documentation
+below, and is named in the gaps file as not verified against the oracle.
+
+## Sources
+
+Fetched 2026-12-20, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`. S stands for
+`https://developer.apple.com/documentation/swiftui`.
+
+| Tag | Page |
+|---|---|
+| [search] | S/view/searchable(text:placement:prompt:)-18a8f (read for [SearchableField](SearchableField.md)) |
+| [search.all] | S/view/searchable(text:placement:prompt:) (the page that lists the four prompt overloads) |
+| [search.key] | S/view/searchable(text:placement:prompt:)-1bjj3 |
+| [search.string] | S/view/searchable(text:placement:prompt:)-co5e |
+| [topic] | S/search |
+| [guide] | S/adding-a-search-interface-to-your-app (read for [SearchableField](SearchableField.md)) |
+| [perform] | S/performing-a-search-operation |
+| [activation] | S/managing-search-interface-activation |
+| [isSearching] | S/environmentvalues/issearching |
+| [dismissSearch] | S/environmentvalues/dismisssearch |
+| [DSA] | S/dismisssearchaction, with its member S/dismisssearchaction/callasfunction() |
+| [SF] | the public goldens of `SwiftUI/SearchableField`, as that memo cites them |
+
+## Documented behavior
+
+### The binding
+
+- D1. The `text` binding is both what the field shows and what it edits: the field reads the app's state and writes edits back into it [search] [search.key] [search.string].
+  The app owns the storage, `@State` in a view or a published property of an observable model that several views share, and so sees each change [perform].
+- D2. The modifier does no filtering. The app derives what its content shows from the text (the article's example filters a collection by a case-insensitive substring test and
+  returns everything for an empty query) [perform].
+- D3. The article advises updating results as people type, so that search feels responsive, and, where an update is costly, either reducing how often it runs or waiting for the
+  query to be submitted [perform]. No page says when, relative to keystrokes, the binding is written, nor how often.
+- D4. No page says what the field shows when the app changes the bound text without the user, nor whether the field writes such a value back. These are the questions T1–T4.
+
+### Prompt overloads
+
+- D5. Four overloads differ only in the type of `prompt`: an optional `Text` (default `nil`), a `LocalizedStringKey`, any `StringProtocol` value, and a
+  `LocalizedStringResource` [search.all]. The key and string forms are available from iOS 15 [search.key] [search.string]; the resource form is listed from iOS 16 on the
+  overview page [search.all]. The key is looked up for localization; the string form is shown as given [search.key] [search.string]. A string literal as prompt selects
+  the key form by Swift's overload rules (the non-generic overload wins over the generic one).
+- D6. Without a prompt the placeholder is "Search" [guide]; with `Text("Find")` it is "Find" ([SF], S8 of [SearchableField](SearchableField.md)).
+
+### Activation
+
+- D7. `EnvironmentValues.isSearching` (read-only, iOS 15) tells whether the user is searching. It turns true when the user first taps or clicks into the field and false when the
+  user cancels or the app calls `dismissSearch` [isSearching] [activation].
+- D8. The value is set in the environment of the view the modifier is applied to and does not flow up: a view in the modified subtree sees it, the view that applies the
+  modifier (or its parent) does not [isSearching] [activation]. Its default value is not stated.
+- D9. `EnvironmentValues.dismissSearch` (read-only, iOS 15) is a `DismissSearchAction`, a main-actor, sendable struct whose only member is `callAsFunction()` [DSA]
+  [dismissSearch]. Calling it ends the search interaction: `isSearching` becomes false, the field's text is cleared and the field loses focus [dismissSearch] [DSA]. It does
+  nothing when the user is not interacting with a search field, and it must be read inside the searched subtree; from a parent or from a sheet's own hierarchy it has no
+  effect, so a sheet gets it passed as a value [dismissSearch] [activation].
+- D10. `searchable(text:isPresented:placement:prompt:)` lets the app present and dismiss search through a `Bool` binding; on iOS the field is focused while search is
+  presented [activation]. It is not declared; see the gaps file.
+
+## Recorded by earlier items
+
+From [SF] (cited there as S1, S5, S7, S8, S10), on a screen of 402 by 874 points, a titled `List` in a `NavigationStack` with `searchable(text:)` and empty text at rest has:
+the search capsule at 28, 798, 346, 48 at the bottom; the bar at 0, 62, 402, 106; the content at 0, 168, 402, 620 with content insets 168, 0, 86, 0; one
+`UISearchTextField` at 33, 803, 336, 38 with text `""` and placeholder "Search"; no `UISearchBar`; zero binding writes; and each counted body evaluated once.
+Those are the starting state of every case below. Nothing after mount has been recorded yet.
+
+## Questions for the probes
+
+Every point below is unspecified by the documentation. Unspecified: confirm with a probe. Each states the candidates a probe tells apart. Unless a case says otherwise the
+mount is that of "Recorded by earlier items", with a list of the rows `"Apple"`, `"Apricot"`, `"Banana"`, `"Cherry"` filtered as in D2, each row a `Text` in a named
+test font at a fixed height, and the text owned by a model object of the probe that the probe changes between steps.
+
+### Text set through the binding
+
+- T1. After the model's text is set to `"ap"` and the run loop rests: the `text` of the one `UISearchTextField` is `"ap"`, or still `""` (the field read the binding only at
+  mount).
+- T2. In the same step: the number of writes through the binding's setter is 0 (the field does not echo the value), 1 (it echoes it once), or more.
+- T3. In the same step: the placeholder label in the snapshot is hidden or absent while the text is not empty, or still shown; `UITextField.placeholder` still reads "Search", or
+  `nil`.
+- T4. In the same step: the capsule, the text field and the bar keep the frames of the rest state, or the field moves (for example to the top, as when the user activates it)
+  and the bar changes.
+- T5. In the same step: the rows the list shows are the two that match (`"Apple"`, `"Apricot"`) at the frames the first two rows had, and the list's content frame and insets are
+  unchanged, or rows or insets differ.
+- T6. `body` counts after the step: the owner of the text and the filtered content are evaluated once more and each row that stays is not evaluated again; or more evaluations
+  (for example a second pass caused by a write-back, T2).
+- T7. Setting the text back to `""`: the field reads `""` again, the placeholder shows again, all four rows return at their rest frames, and the counts grow by one evaluation of
+  the owner and the content; or otherwise.
+- T8. Setting the text to the value it already has: no body is evaluated again and no write happens, or the owner is evaluated again.
+- T9. Text non-empty before mount (`"ch"`): at mount the field shows `"ch"`, only `"Cherry"` is listed, and no write happens; or the field starts empty or writes `""`.
+- T10. Two sets in one step, `"a"` then `"ap"`, before the run loop rests: the field ends at `"ap"` with one evaluation of the owner, or with two.
+- T11. A searchable view whose text is a `@State` of the view itself, changed from inside its own body's subtree by an `onAppear` that sets it once: the field and the content show the
+  new text after rest, with the same answers as T1–T6.
+
+### Activation without the user
+
+- T12. `isSearching` read by a view inside the modified subtree: `false` at rest, and still `false` after T1 (the app's text alone does not activate search), or `true`.
+- T13. `isSearching` read by the view that applies the modifier: `false` throughout (D8), or the same as inside.
+- T14. `dismissSearch()` called from inside the subtree after T1, while the user does not interact: the text stays `"ap"`, no write happens and the rows stay filtered (D9,
+  "nothing when not interacting"); or the text is cleared and the binding written `""`.
+
+### Prompt overloads
+
+- T15. `prompt: "Find"` (key form) and `prompt: someString` with the value `"Find"` (string form): the placeholder reads "Find" as with `Text("Find")` in [SF], with the same
+  snapshot; or differs. The field's own placeholder text stays in the system font, so its full snapshot belongs under `SwiftUI/SystemFont`.
+
+## Typed text (target only)
+
+Documented behavior that the target's unit tests check after `nashi type`, never compared with an oracle:
+
+- U1. Focusing the field by a tap through the session makes it the first responder, and `isSearching` of a view inside the subtree turns true (D7).
+- U2. Each text delivered to the focused field ends in the bound state: after typing `"ap"` the model reads `"ap"` and the content shows the matching rows (D1, D2).
+- U3. The field shows what was typed: the `UISearchTextField`'s `text` is the bound text.
+- U4. After typing, calling `dismissSearch()` from inside the subtree sets `isSearching` false, clears the text so that the binding reads `""`, and resigns the field (D9).
+- U5. How many binding writes one `nashi type "ap"` makes (one per character or one in all) is not documented; a unit test asserts only the final value.
+
+## How to observe
+
+- Mount as [SearchableField](SearchableField.md) says: a hosting controller that is the root of a visible window of the screen's size, a `NavigationStack` with a titled `List`,
+  `GeometryReader`s in the backgrounds whose frames a `PreferenceKey` collects, and `ProbeRunLoop` until no change comes, before each record.
+- Own the text in an object of the probe; pass `Binding(get:set:)` that counts each call of the setter, so that writes by the field are counted apart from the probe's own sets,
+  which go to the object directly and then invalidate the owner (an `ObservableObject` with a `@Published` property, as [perform] shows).
+- Name the test font explicitly on every `Text` the probe places (`BIZUDGothic-Regular` from `conformance/fonts`), and give rows a fixed height.
+- Reach UIKit by public API only: walk the views with `as?` to the one `UISearchTextField`, and record its `text`, `placeholder` and global frame, and the count of
+  `UISearchBar`s. Read the private nodes (placeholder label, glass) only through the structural snapshot.
+- Read `isSearching` in a counted child view and in the owner; call `dismissSearch` from a child that captured it.
+- Record after each step: snapshot, collected frames, UIKit reads, write count, `isSearching` values, and the body counts of the owner, the content and each row.
+
+## Declarations
+
+| Entry | Area | Target |
+|---|---|---|
+| `View.searchable(text:placement:prompt:)` with `Text?` | `SwiftUI/View` (existing) | text set after mount as T1–T14 answer |
+| `View.searchable(text:placement:prompt:)` with `LocalizedStringKey` and with `S: StringProtocol` | `SwiftUI/View` | new, `nashiUnimplemented`; as T15 answers |
+| `EnvironmentValues.isSearching`, `EnvironmentValues.dismissSearch` | `SwiftUI/EnvironmentValues` | new, `nashiUnimplemented`; as T12–T14 and U1, U4 |
+| `DismissSearchAction`, `callAsFunction()`, `Sendable`, `SendableMetatype` | `SwiftUI/Searchable` (all members transcribed) | new, `nashiUnimplemented` |
+| `SearchFieldPlacement` and its members | `SwiftUI/SearchFieldPlacement` | moved out of this area, since its members are not transcribed whole |
+
+The `LocalizedStringResource` overload is not declared; see the gaps file. Compile probes for the new entries are named in `api-docs/SwiftUI.json` under
+`SwiftUI/Searchable/` (`compile_DismissSearchAction`, `compile_environment_search`, `compile_searchable_prompts`).
+
+## Oracle answers
+
+None yet. No golden of this area exists; every question above stays open until the oracle records it.
+
+## Not probed
+
+- Typed text, focus by touch, the cancel button and `dismissSearch` during interaction: the oracle's host app cannot drive them (U1–U5 only on the target).
+- A binding whose setter rewrites the value it receives (for example to upper case) so that the field and the state may keep feeding each other; at most the probes the first
+  review round holds, named in the gaps file.
+- Very long text, text with newlines, and non-printing characters; other screen sizes and orientations; iPad and Mac layouts.

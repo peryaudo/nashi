@@ -7008,7 +7008,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchfieldplacement",
-      "area": "SwiftUI/Searchable",
+      "area": "SwiftUI/SearchFieldPlacement",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_type_SearchFieldPlacement",
       "membersTranscribed": false
     },
@@ -7027,7 +7027,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchfieldplacement",
-      "area": "SwiftUI/Searchable",
+      "area": "SwiftUI/SearchFieldPlacement",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_SearchFieldPlacement"
     },
     {
@@ -7045,7 +7045,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchfieldplacement",
-      "area": "SwiftUI/Searchable",
+      "area": "SwiftUI/SearchFieldPlacement",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_SearchFieldPlacement"
     },
     {
@@ -7063,8 +7063,81 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swiftui/searchfieldplacement/automatic",
-      "area": "SwiftUI/Searchable",
+      "area": "SwiftUI/SearchFieldPlacement",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_SearchFieldPlacement_automatic"
+    },
+    {
+      "name": "DismissSearchAction",
+      "kind": "struct",
+      "declaration": "@MainActor @preconcurrency struct DismissSearchAction",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismisssearchaction",
+      "area": "SwiftUI/Searchable",
+      "compileProbe": "SwiftUI/Searchable/compile_DismissSearchAction",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DismissSearchAction:Sendable",
+      "kind": "conformance",
+      "declaration": "extension DismissSearchAction : Sendable",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismisssearchaction",
+      "area": "SwiftUI/Searchable",
+      "compileProbe": "SwiftUI/Searchable/compile_DismissSearchAction"
+    },
+    {
+      "name": "DismissSearchAction:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension DismissSearchAction : SendableMetatype",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismisssearchaction",
+      "area": "SwiftUI/Searchable",
+      "compileProbe": "SwiftUI/Searchable/compile_DismissSearchAction"
+    },
+    {
+      "name": "DismissSearchAction.callAsFunction()",
+      "kind": "method",
+      "declaration": "func callAsFunction()",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dismisssearchaction/callasfunction()",
+      "area": "SwiftUI/Searchable",
+      "compileProbe": "SwiftUI/Searchable/compile_DismissSearchAction"
     },
     {
       "name": "Section",
@@ -9670,6 +9743,42 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/searchable(text:placement:prompt:)-18a8f",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/FirstAppInventory/compile_ownership_member_searchable"
+    },
+    {
+      "name": "View.searchable(text:placement:prompt:)",
+      "kind": "method",
+      "declaration": "nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: LocalizedStringKey) -> some View",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/searchable(text:placement:prompt:)-1bjj3",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Searchable/compile_searchable_prompts"
+    },
+    {
+      "name": "View.searchable(text:placement:prompt:)",
+      "kind": "method",
+      "declaration": "nonisolated func searchable<S>(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: S) -> some View where S : StringProtocol",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/view/searchable(text:placement:prompt:)-co5e",
+      "area": "SwiftUI/View",
+      "compileProbe": "SwiftUI/Searchable/compile_searchable_prompts"
     },
     {
       "name": "View.sheet(isPresented:onDismiss:content:)",
@@ -13843,6 +13952,42 @@
       "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/multilinetextalignment",
       "area": "SwiftUI/EnvironmentValues",
       "compileProbe": "SwiftUI/Text/compile_text_members"
+    },
+    {
+      "name": "EnvironmentValues.dismissSearch",
+      "kind": "property",
+      "declaration": "var dismissSearch: DismissSearchAction { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/dismisssearch",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": "SwiftUI/Searchable/compile_environment_search"
+    },
+    {
+      "name": "EnvironmentValues.isSearching",
+      "kind": "property",
+      "declaration": "var isSearching: Bool { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/environmentvalues/issearching",
+      "area": "SwiftUI/EnvironmentValues",
+      "compileProbe": "SwiftUI/Searchable/compile_environment_search"
     },
     {
       "name": "Font.largeTitle",

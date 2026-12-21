@@ -88,7 +88,7 @@ The SwiftUI entries below were declared already and have entries; the UIKit type
 | `View.searchable(text:placement:prompt:)` | `SwiftUI/View` | automatic placement at rest |
 | `View.refreshable(action:)` | `SwiftUI/View` | handler retained at rest |
 | `View.toolbar(content:)` | `SwiftUI/View` | implemented for [NavigationStack](NavigationStack.md) |
-| `SearchFieldPlacement`, `.automatic`, its conformances | `SwiftUI/Searchable` | automatic placement implemented |
+| `SearchFieldPlacement`, `.automatic`, its conformances | `SwiftUI/SearchFieldPlacement` (moved from `SwiftUI/Searchable` by [Searchable](Searchable.md)) | automatic placement implemented |
 | `ToolbarItem.init(placement:content:)`, `ToolbarContentBuilder` | `SwiftUI/ToolbarItem`, `SwiftUI/ToolbarContentBuilder` | as [NavigationStack](NavigationStack.md) |
 
 `ToolbarItem { }` needs the empty `ViewBuilder.buildBlock()`, which is declared and has its entry under `SwiftUI/ViewBuilder`. The other overloads of `searchable` (prompt as a key or a string, tokens, scopes,

@@ -19,7 +19,7 @@ https://developer.apple.com/documentation/swiftui; the pages of `SearchFieldPlac
   `SearchFieldPlacement.NavigationBarDrawerDisplayMode`. `SearchFieldPlacement.automatic` is implemented.
 - The other `searchable` overloads: prompt as `LocalizedStringKey` or as a string, `isPresented:`, tokens, editable tokens, suggested tokens; `searchSuggestions`,
   `searchScopes`, `searchCompletion`, `searchToolbarBehavior`, `searchPresentationToolbarBehavior`, `searchDictationBehavior`, `onSubmit(of: .search)`;
-  `EnvironmentValues.isSearching` and `dismissSearch`; `SearchUnavailableContent` and `ContentUnavailableView.search`.
+  `EnvironmentValues.isSearching` and `dismissSearch` (declared by [Searchable](Searchable.md), with the key and string prompt forms); `SearchUnavailableContent` and `ContentUnavailableView.search`.
 - `RefreshAction` with `callAsFunction()`, and `EnvironmentValues.refresh`; so a probe cannot read whether `refreshable` set the environment value.
 - `ToolbarItemGroup`, `ToolbarSpacer`, `toolbar(_:for:)`, `toolbarBackground`, `toolbarVisibility`, `toolbarRole`, and identified toolbars.
 - Search on iPad and Mac, in a `NavigationSplitView`, and the search tab of a `TabView`.
