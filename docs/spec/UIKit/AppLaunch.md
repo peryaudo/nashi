@@ -305,6 +305,44 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   already key when the first's `resignKey()` is entered. The nested `makeKey()` on the third then gives
   the second's resign and the third's become. After the first's resign returns, the second still gets
   `becomeKey()`, with its `isKeyWindow` false. The third stays key, also after the run loop has run.
+- Q17, mutation inside loading (`root_load_clear`, `root_load_replace`, `root_did_load_clear`,
+  `root_did_load_replace`): the original finishes loading but never appears. Its empty window child
+  stays before the new root's child, which is empty for clearing. For replacement, the new view
+  attaches and receives willAppear within the mutation, then receives a second pair of attachment
+  callbacks before the outer showing returns. It receives only one appearance sequence.
+- Q17, mutation inside willAppear (`root_will_appear_clear`, `root_will_appear_replace`): the original
+  remains attached and finishes appearing, alongside the replacement if any, with two window children.
+  The replacement's layout and didAppear precede their counterparts on the original. This extends the
+  movement-callback result above to willAppear itself.
+- Q17, mutation during layout (`root_is_appearing_clear`, `root_is_appearing_replace`,
+  `root_will_layout_clear`, `root_will_layout_replace`, `root_did_layout_clear`, `root_did_layout_replace`):
+  the original gets willDisappear and detaches immediately, while its outstanding layout callbacks
+  still run. It gets didDisappear instead of didAppear. The replacement loads, attaches and starts
+  appearing within the assignment, lays out after the original's outstanding layout callbacks, and
+  completes appearance after the original's didDisappear. Taking the returned snapshot drives these
+  layout callbacks before the bounded run-loop wait. `root_did_appear_clear` and `root_did_appear_replace`
+  show the corresponding removal or replacement inside didAppear, with didDisappear deferred until
+  after the mutation returns (and after the replacement lays out, if any).
+- Q17, transfer to another window (`root_will_move_transfer_hidden`, `root_did_move_transfer_hidden`,
+  `root_will_appear_transfer_hidden`, `root_is_appearing_transfer_hidden`, `root_did_appear_transfer_hidden`):
+  both windows retain the same controller as root, its view remains in the source, and the appearance
+  completes once. With an already visible destination (`root_will_move_transfer_visible`,
+  `root_did_move_transfer_visible`, `root_will_appear_transfer_visible`, `root_is_appearing_transfer_visible`,
+  `root_did_appear_transfer_visible`), both windows still select the original as root. The destination receives the view
+  through another pair of attachment callbacks and there is no detachment or disappearance callback.
+  During willMove the outer attachment resumes and the final view is in the source, despite the root
+  property also being in the destination. In the other four cases the view ends in the destination. During
+  the first appearance the already-started callback sequence completes once; transfer during didAppear
+  starts an additional appearance sequence in the destination.
+- Q16/Q19, nested window changes (`will_appear_*_nested`, `is_appearing_*_nested`,
+  `did_appear_*_nested`, `become_key_*_nested`, `resign_key_*_nested`): the outer makeKeyAndVisible
+  shows and attaches the root before requesting key status. A nested key request in willAppear can
+  precede that outer request, which still runs. The nested layout and didAppear callbacks complete
+  for both windows; layout can be driven by the hierarchy snapshot, and didAppear follows later.
+  Hiding the newly key window during the previous window's resign callback transfers key status back
+  to the first visible window (`resign_key_hide_other_nested`); the second still receives becomeKey
+  when the original request resumes. The nested repeat-show and same-key requests do not duplicate
+  a callback when the requested visibility or key state is already in effect.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -363,8 +401,8 @@ The additional public probes record interrupted first presentation (`appearance_
 The appearance and movement probes record immediate and run-loop-settled state, followed by a structural snapshot
 after the callback logs have been recorded, since taking a snapshot can itself drive layout. These earlier probes
 do not record disappearance callbacks. Their oracle answers are under Q16, Q17 and Q19 above. All these probes passed
-in the `UIKit/AppLaunchReentrantPresentation` conformance run. Further callback mutations requiring oracle observations
-are covered by the following new probes, awaiting oracle answers.
+in the first `UIKit/AppLaunchReentrantPresentation` conformance run. Further callback mutations
+are covered by the following new probes, with oracle answers under Q16, Q17 and Q19 above.
 
 - Root replacement and removal are separate cases at each of `loadView`, `viewDidLoad`, `viewWillAppear`,
   `viewIsAppearing`, `viewWillLayoutSubviews`, `viewDidLayoutSubviews` and `viewDidAppear`. The load callback
@@ -384,7 +422,7 @@ mutations, key callbacks. Each event records visibility, key state, root identit
 window, load state and parentage. Mutation entry and exit and the return from the outer call have their
 own observations. The returned hierarchy snapshot may drive layout, so the return values are recorded
 first and the subsequent callback log is recorded separately before the run loop advances. Settled
-state and hierarchy are recorded after the bounded run-loop interval. The oracle must establish the answers.
+state and hierarchy are recorded after the bounded run-loop interval.
 
 The holdout samples the public behaviors of window construction, hidden root installation, root
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the

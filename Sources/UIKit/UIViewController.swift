@@ -33,6 +33,9 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     private var pendingAttachmentAppearance: (moving: Bool, laidOut: Bool, forwarded: Bool)?
     private var attachmentAppearanceRoot = false
     private var appearanceStarting = false
+    internal weak var rootPresentationWindow: UIWindow?
+    internal var isStartingRootAppearance: Bool { appearanceStarting }
+    internal func resetRootAppearance() { appeared = false }
     private var isAppearingSent = false
     private var pendingDetachmentAppearance: (moving: Bool, interrupted: Bool, movingIn: Bool)?
     private weak var detachmentHost: UIViewController?

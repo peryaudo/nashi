@@ -512,17 +512,22 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             view.willMove(toSuperview: self)
         }
         var layers = layer.sublayers ?? []
+        let parentAfterCallbacks = view.superview
         layers.removeAll { $0 === view.layer }
         let index = position(layers)
         layers.insert(view.layer, at: index)
         layer.sublayers = layers
         view.releasingSuperview = nil
         oldParent?.cachedSubviews = nil
+        parentAfterCallbacks?.cachedSubviews = nil
         cachedSubviews = nil
         if moved {
             view.retainedSafeAreaFrame = nil
             view.retainsSafeAreaInsets = false
-            view.updateWindow(newWindow)
+            if windowChanged || parentAfterCallbacks === oldParent || newWindow != nil
+                || view.owningController?.rootPresentationWindow == nil {
+                view.updateWindow(newWindow)
+            }
             view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
@@ -1221,8 +1226,15 @@ open class UIWindow: UIView {
     private var presentationGeneration = 0
     private var disappearingRoots: [UIViewController] = []
     private var nestedRootAppearances: [UIViewController] = []
-    private var attachingRoot: UIViewController?
+    private var preparingRoot: UIViewController?
+    private var loadingRoot: UIViewController?
     private var retainedRootAppearances: [UIViewController] = []
+    private var laidOutRetainedRoots: [UIViewController] = []
+    private var appearanceReady = false
+    private var appearanceLaidOut = false
+    private var layingOutAppearance = false
+    private var completingAppearance = false
+    private static weak var resigningWindow: UIWindow?
     private struct DisplacedPresentation {
         let root: UIViewController
         let container: UIView?
@@ -1276,12 +1288,13 @@ open class UIWindow: UIView {
             let previous = presentedController
             // Q17: replacing the root during its initial superview attachment
             // leaves the attachment and its appearance in progress.
-            if let previous, previous === attachingRoot {
-                retainedRootAppearances.append(previous)
+            if let previous, previous === preparingRoot {
+                if previous !== loadingRoot { retainedRootAppearances.append(previous) }
                 presentationContainer = nil
                 contentContainer = nil
                 presentedController = nil
                 appearancePending = false
+                appearanceReady = false
                 presentationGeneration += 1
                 controller = newValue
                 if !isHidden {
@@ -1297,6 +1310,7 @@ open class UIWindow: UIView {
             }
             let interrupted = appearancePending && previous?.viewIfLoaded?.window === self
             appearancePending = false
+            appearanceReady = false
             presentedController = nil
             presentationGeneration += 1
             let generation = presentationGeneration
@@ -1330,7 +1344,7 @@ open class UIWindow: UIView {
             controller = newValue
             if !isHidden, newValue != nil {
                 presentRoot()
-            } else if interrupted || !displacedPresentations.isEmpty {
+            } else if interrupted || layingOutAppearance || completingAppearance || !displacedPresentations.isEmpty {
                 RunLoop.main.perform { [weak self] in
                     MainActor.assumeIsolated {
                         guard let self, self.presentedController == nil else { return }
@@ -1355,6 +1369,11 @@ open class UIWindow: UIView {
             guard changed else { return }
             if newValue {
                 if isKeyWindow {
+                    if let previous = Self.resigningWindow, previous.windowScene === windowScene,
+                       previous !== self, !previous.isHidden, previous.canBecomeKey {
+                        previous.makeKey()
+                        return
+                    }
                     Self.keyWindow = nil
                     resignKey()
                     if Self.keyWindow == nil {
@@ -1468,7 +1487,10 @@ open class UIWindow: UIView {
         let previous = Self.keyWindow
         Self.keyWindow = self
         windowScene?.rememberKeyWindow(self)
+        let priorResigning = Self.resigningWindow
+        Self.resigningWindow = previous
         previous?.resignKey()
+        Self.resigningWindow = priorResigning
         becomeKey()
     }
     open func becomeKey() { /* D21: default callback does nothing. */ }
@@ -1477,60 +1499,110 @@ open class UIWindow: UIView {
     // Q12: the hierarchy contains two intermediate containers.
     private func presentRoot() {
         guard let controller, presentedController !== controller else { return }
+        let source = controller.rootPresentationWindow
+        let transferring = source != nil && source !== self
+        let continuingAppearance = transferring && controller.isStartingRootAppearance && source?.completingAppearance == false
+        controller.rootPresentationWindow = self
         presentedController = controller
-        appearancePending = true
+        appearancePending = !continuingAppearance
+        appearanceReady = false
+        appearanceLaidOut = false
         presentationGeneration += 1
         let generation = presentationGeneration
-        guard let view = controller.view, isPresenting(controller, generation) else { return }
         let outer = presentationContainer ?? WindowPresentationView(frame: bounds)
-        let inner = contentContainer ?? WindowPresentationView(frame: outer.bounds)
         presentationContainer = outer
-        contentContainer = inner
         outer.removeFromSuperview()
         guard isPresenting(controller, generation) else { return }
-        if inner.superview == nil { outer.addSubview(inner) }
         let insertionIndex = subviews.count
-        let priorAttachment = attachingRoot
-        attachingRoot = controller
-        inner.addSubview(view)
-        attachingRoot = priorAttachment
-        if retainedRootAppearances.contains(where: { $0 === controller }) {
-            view.frame = inner.bounds
-            controller.forwardWillAppear(false)
-            insertSubview(outer, at: insertionIndex)
-            if presentedController == nil {
-                RunLoop.main.perform { [weak self] in
-                    MainActor.assumeIsolated {
-                        guard let self, self.presentedController == nil else { return }
-                        for root in self.layoutRetainedRootAppearances() { root.forwardDidAppear(false) }
-                    }
-                }
-            }
-            return
+        let priorPreparation = preparingRoot
+        let priorLoading = loadingRoot
+        preparingRoot = controller
+        loadingRoot = controller
+        defer {
+            preparingRoot = priorPreparation
+            loadingRoot = priorLoading
         }
+        guard let view = controller.view else { return }
+        loadingRoot = priorLoading
         guard isPresenting(controller, generation) else {
-            if self.controller?.viewIfLoaded !== view, view.superview === inner {
-                view.removeFromSuperview()
-            }
+            // Q17: a root changed while loading leaves an empty presentation container.
+            insertSubview(outer, at: insertionIndex)
+            reattachCurrentRoot()
             return
         }
-        resizeRoot()
-        guard isPresenting(controller, generation) else { return }
-        controller.forwardWillAppear(false)
-        guard isPresenting(controller, generation) else { return }
+        let inner = contentContainer ?? WindowPresentationView(frame: outer.bounds)
+        contentContainer = inner
+        if inner.superview == nil { outer.addSubview(inner) }
+        inner.addSubview(view)
+        if view.superview === inner {
+            outer.frame = bounds
+            inner.frame = outer.bounds
+            view.frame = inner.bounds
+        }
+        if !continuingAppearance, controller.rootPresentationWindow === self {
+            if transferring { controller.resetRootAppearance() }
+            controller.forwardWillAppear(false)
+        }
         refreshSafeArea()
-        addSubview(outer)
+        // The outer container must still attach if a callback installed another root.
+        insertSubview(outer, at: insertionIndex)
+        if transferring { source?.releaseTransferredRoot(controller, continuingAppearance: continuingAppearance) }
+        if retainedRootAppearances.contains(where: { $0 === controller }) {
+            if presentedController == nil { scheduleRetainedAppearance() }
+            return
+        }
+        guard isPresenting(controller, generation), appearancePending else { return }
+        if controller.rootPresentationWindow !== self && !controller.isStartingRootAppearance {
+            appearancePending = false
+            return
+        }
+        appearanceReady = true
         RunLoop.main.perform { [weak self, weak controller] in
             MainActor.assumeIsolated {
                 guard let self, let controller else { return }
-                self.finishAppearance(controller, generation)
+                self.layoutIfNeeded()
+                RunLoop.main.perform { [weak self, weak controller] in
+                    MainActor.assumeIsolated {
+                        guard let self, let controller else { return }
+                        self.finishAppearance(controller, generation)
+                    }
+                }
+            }
+        }
+    }
+    private func reattachCurrentRoot() {
+        guard let outer = presentationContainer, let oldInner = contentContainer,
+              let view = presentedController?.viewIfLoaded else { return }
+        let inner = WindowPresentationView(frame: outer.bounds)
+        contentContainer = inner
+        inner.addSubview(view)
+        outer.addSubview(inner)
+        oldInner.removeFromSuperview()
+    }
+    private func releaseTransferredRoot(_ root: UIViewController, continuingAppearance: Bool) {
+        guard controller === root else { return }
+        if !appearancePending {
+            presentedController = nil
+        } else if !continuingAppearance {
+            // A transfer during attachment lets the destination start the appearance.
+            appearancePending = false
+        }
+    }
+    private func scheduleRetainedAppearance() {
+        RunLoop.main.perform { [weak self] in
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                self.layoutIfNeeded()
+                self.finishRetainedAppearances()
             }
         }
     }
     private func resizeRoot() {
         presentationContainer?.frame = bounds
         contentContainer?.frame = presentationContainer?.bounds ?? bounds
-        presentedController?.viewIfLoaded?.frame = contentContainer?.bounds ?? bounds
+        if let view = presentedController?.viewIfLoaded, view.superview === contentContainer {
+            view.frame = contentContainer?.bounds ?? bounds
+        }
     }
     private func isPresenting(_ controller: UIViewController, _ generation: Int) -> Bool {
         // Q16: hiding the window does not interrupt its first appearance.
@@ -1564,19 +1636,36 @@ open class UIWindow: UIView {
         }
     }
 
-    private func finishAppearance(_ controller: UIViewController, _ generation: Int) {
-        guard appearancePending, isPresenting(controller, generation) else { return }
+    open override func layoutIfNeeded() {
+        guard !layingOutAppearance else { super.layoutIfNeeded(); return }
+        layingOutAppearance = true
+        defer { layingOutAppearance = false }
+        var performedAppearanceLayout = false
+        while appearancePending, appearanceReady, !appearanceLaidOut, let root = presentedController {
+            appearanceLaidOut = true
+            layoutAppearance(root)
+            performedAppearanceLayout = true
+        }
+        if !retainedRootAppearances.isEmpty {
+            laidOutRetainedRoots.append(contentsOf: layoutRetainedRootAppearances())
+            performedAppearanceLayout = true
+        }
+        if !performedAppearanceLayout { super.layoutIfNeeded() }
+    }
+    private func layoutAppearance(_ controller: UIViewController) {
         refreshSafeArea()
         controller.sendIsAppearing(false)
-        guard isPresenting(controller, generation) else { return }
         controller.viewWillLayoutSubviews()
-        guard isPresenting(controller, generation) else { return }
         super.layoutIfNeeded()
-        guard isPresenting(controller, generation) else { return }
         controller.viewDidLayoutSubviews()
         controller.forwardLayoutDescendants(false, appearing: true)
-        guard isPresenting(controller, generation) else { return }
+    }
+    private func finishAppearance(_ controller: UIViewController, _ generation: Int) {
+        guard appearancePending, appearanceLaidOut, isPresenting(controller, generation) else { return }
         appearancePending = false
+        appearanceReady = false
+        completingAppearance = true
+        defer { completingAppearance = false }
         let nested = nestedRootAppearances
         nestedRootAppearances.removeAll()
         for root in nested {
@@ -1589,10 +1678,14 @@ open class UIWindow: UIView {
             return
         }
         let removals = beginDisplacedPresentationRemovals()
-        let retained = layoutRetainedRootAppearances()
         if isPresenting(controller, generation) { controller.forwardDidAppear(false) }
-        for root in retained { root.forwardDidAppear(false) }
+        finishRetainedAppearances()
         for remove in removals { remove() }
+    }
+    private func finishRetainedAppearances() {
+        let retained = laidOutRetainedRoots
+        laidOutRetainedRoots.removeAll()
+        for root in retained { root.forwardDidAppear(false) }
     }
     private func layoutRetainedRootAppearances() -> [UIViewController] {
         let retained = Array(retainedRootAppearances.reversed())

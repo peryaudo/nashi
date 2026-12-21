@@ -61,10 +61,10 @@ request for these points.
 - `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
   reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
 
-The `UIKit/AppLaunchReentrantPresentation` conformance run reported 110 of 111 passing, with only the reflected-class gap above.
-The interrupted first-appearance, superview movement and nested key-transfer cases now pass. The memo's
-"Probe coverage" section describes additional root replacement, removal, transfer and window mutations
-from lifecycle and key callbacks. Those probes await oracle observations and target verification.
+The expanded `UIKit/AppLaunchReentrantPresentation` conformance run reported 165 of 166 passing, with only the
+reflected-class gap above. The interrupted first-appearance, superview movement, nested key-transfer, root
+replacement and removal from loading, appearance and layout, cross-window transfer, and nested window mutations
+all pass.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.

@@ -1701,9 +1701,18 @@ final class UIKitAppLaunchTests: XCTestCase {
                     window.rootViewController = old
                     window.makeKeyAndVisible()
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
-                    let last = stage == "load" ? "didLoad" : stage
+                    let last: String
+                    switch stage {
+                    case "load", "didLoad": last = "didLoad"
+                    case "willAppear": last = "didAppear"
+                    default: last = "didLayout"
+                    }
                     precondition(old.events == Array(events.prefix(through: events.firstIndex(of: last)!)), "stage: \\(stage), events: \\(old.events)")
-                    precondition(old.viewIfLoaded?.superview == nil)
+                    if stage == "willAppear" {
+                        precondition(old.viewIfLoaded?.window === window && window.subviews.count == 2)
+                    } else {
+                        precondition(old.viewIfLoaded?.superview == nil)
+                    }
                     precondition(window.rootViewController === replacement)
                     precondition(replacement.view.window === window)
                     precondition(replacement.events == events)
