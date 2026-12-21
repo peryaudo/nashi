@@ -3,7 +3,7 @@
 @_spi(Reflection) import Swift
 import Foundation
 import Observation
-import UIKit
+@_spi(NashiImplementation) import UIKit
 import CoreGraphics
 import QuartzCore
 import Combine
@@ -611,6 +611,7 @@ extension Environment: MountProperty {
     var updateValue: Any?
     var resolvedModifier: Any?
     var removal: (() -> Void)?
+    fileprivate var sheet: SheetMount?
     var preference: Any?
     fileprivate var childViews: [Child]?
     var geometry: CGRect?
@@ -1273,7 +1274,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
     fileprivate func geometryInsets(for rect: CGRect, environment: EnvironmentValues) -> EdgeInsets {
         guard let host else { return EdgeInsets() }
         let frame = navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
-        let insets = navigationRegion?.insets ?? host.safeAreaInsets
+        let insets = navigationRegion?.insets ?? detachedSheetInsets ?? host.safeAreaInsets
         let top = rect.minY == frame.minY + insets.top ? insets.top : 0
         let bottom = rect.maxY == frame.maxY - insets.bottom ? insets.bottom : 0
         let left = rect.minX == frame.minX + insets.left ? insets.left : 0
@@ -1282,7 +1283,10 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
                           bottom: bottom, trailing: environment.layoutDirection == .rightToLeft ? left : right)
     }
 
+    fileprivate var inheritedEnvironment: EnvironmentValues?
+    fileprivate var detachedSheetInsets: UIEdgeInsets?
     func rootEnvironment(mounted: Bool = false) -> EnvironmentValues {
+        if let inheritedEnvironment { return inheritedEnvironment }
         var environment = EnvironmentValues()
         if mounted || host?.window != nil { environment.locale = .current }
         return environment
@@ -1833,9 +1837,9 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
             })
         case let .safe(regions, edges):
             return ViewLayout(count: child.count, options: child.options, sizing: child.size, spacer: child.spacer, zeroSpacingEdges: child.zeroSpacingEdges, textSpacing: child.textSpacing, draw: { rect in
-                guard regions.contains(.container), let host = engine.host, let window = host.window else { return child.render(in: rect) }
-                let bounds = engine.navigationRegion?.frame ?? host.convert(host.bounds, to: window)
-                let safe = engine.navigationRegion?.insets ?? host.safeAreaInsets
+                guard regions.contains(.container), let host = engine.host, host.window != nil || engine.detachedSheetInsets != nil else { return child.render(in: rect) }
+                let bounds = engine.navigationRegion?.frame ?? host.convert(host.bounds, to: host.window)
+                let safe = engine.navigationRegion?.insets ?? engine.detachedSheetInsets ?? host.safeAreaInsets
                 var expanded = rect
                 if edges.contains(.top), rect.minY <= bounds.minY + safe.top {
                     expanded.origin.y = bounds.minY
@@ -3764,12 +3768,12 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
         }, draw: { rect in
-            let safe = engine.host?.safeAreaInsets ?? .zero
+            let safe = engine.detachedSheetInsets ?? engine.host?.safeAreaInsets ?? .zero
             let hostFrame = engine.host.map { $0.convert($0.bounds, to: $0.window) } ?? rect
             let top = rect.minY <= hostFrame.minY + safe.top ? safe.top : 0
             let bottom = rect.maxY >= hostFrame.maxY - safe.bottom ? safe.bottom : 0
             let frame = CGRect(x: rect.minX, y: rect.minY - top, width: rect.width, height: rect.height + top + bottom)
-            let clearance = barHeight > 0 ? min(rect.height, max(0, 10 - top)) : 0
+            let clearance = barHeight > 0 ? min(rect.height, max(0, (engine.inheritedEnvironment == nil ? 10 : 16) - top)) : 0
             let barFrame = CGRect(x: rect.minX, y: rect.minY + clearance, width: rect.width, height: min(rect.height - clearance, barHeight))
             let searchInset = screen.search == nil ? 0 : NavigationSearchView.additionalInset
             let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, rect.maxY - barFrame.maxY - searchInset))
@@ -3997,5 +4001,75 @@ extension NavigationView: LayoutView {
         return NavigationStackView(root: AnyView(root), path: nil, elementType: nil, legacy: true,
                                    automaticStyle: !environment[NavigationStackStyleKey.self])
             .layout(engine: engine, node: node, environment: environment, revision: revision)
+    }
+}
+
+@MainActor private final class SheetMount {
+    let engine = ViewEngine()
+    let controller: UIHostingController<AnyView>
+    var revision: Int
+    var dismissing = false
+
+    init(content: AnyView, environment: EnvironmentValues, revision: Int) {
+        self.revision = revision
+        engine.inheritedEnvironment = environment
+        controller = UIHostingController(rootView: content, engine: engine)
+        controller.modalPresentationStyle = .formSheet
+        controller.usesHostingSheetContainer = true
+    }
+}
+
+internal nonisolated struct SheetView<Presenter: View, Content: View>: View, LayoutView {
+    let presenter: Presenter
+    let binding: Binding<Bool>
+    let onDismiss: (() -> Void)?
+    let content: () -> Content
+    var body: Never { nashiUnimplemented("PrimitiveView.body") }
+
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let shown = EvaluationContext.evaluate(on: node) { binding.wrappedValue }
+        let presenterNode = node.child(0)
+        if node.inputRevision >= 0 && node.inputRevision != revision && !node.hasComparedInputs {
+            node.hasComparedInputs = true
+            presenterNode.refreshNavigationContent()
+        }
+        node.inputRevision = revision
+        if engine.isRendering, let owner = engine.controller, owner.viewIfLoaded?.window != nil {
+            if shown {
+                if let mount = node.sheet {
+                    if !mount.dismissing && mount.revision != revision {
+                        mount.revision = revision
+                        mount.engine.inheritedEnvironment = environment
+                        mount.controller.rootView = AnyView(content())
+                    }
+                } else if owner.presentedViewController == nil {
+                    let mount = SheetMount(content: AnyView(content()), environment: environment, revision: revision)
+                    node.sheet = mount
+                    node.removal = { [weak mount] in mount?.controller.dismiss(animated: false) }
+                    engine.enqueueUpdate { owner.present(mount.controller, animated: false) }
+                }
+            } else if let mount = node.sheet, !mount.dismissing {
+                mount.dismissing = true
+                engine.enqueueUpdate {
+                    let insets = mount.controller.view.safeAreaInsets
+                    mount.controller.dismiss(animated: false) {
+                        node.sheet = nil
+                        node.removal = nil
+                        binding.wrappedValue = false
+                        onDismiss?()
+                        if let host = mount.engine.host {
+                            mount.engine.detachedSheetInsets = insets
+                            let rect = CGRect(x: insets.left, y: insets.top,
+                                              width: max(0, host.bounds.width - insets.left - insets.right),
+                                              height: max(0, host.bounds.height - insets.top - insets.bottom))
+                            mount.engine.render(host.root, in: rect)
+                        }
+                        for action in mount.engine.root.transferNavigationAppearance() { action() }
+                        engine.invalidate()
+                    }
+                }
+            }
+        }
+        return engine.build(presenter, node: presenterNode, environment: environment, revision: revision)
     }
 }

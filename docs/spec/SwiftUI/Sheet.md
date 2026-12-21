@@ -141,9 +141,20 @@ The compile probe checks the omitted callback, an explicit nil callback with mul
 
 The holdout coverage in SwiftUI/Sheet (under `conformance/holdout/`) repeats the ordinary fixed-size round trip and the captured revision update using different dimensions. All scenarios use colors without text.
 
+## Oracle answers
+
+The public goldens now record these answers:
+
+- P1–P3, X1–X3, G1–G2, G4–G5 and U2 (`flexible_round_trip`): the closure is lazy, presentation evaluates it and its content once, the owner and presenter each run again, and the controller reports formSheet (2). The presenter retains its global frame and its preference reader sees only the root. The flexible content fills the sheet except for the bottom safe area. Dismissal adds a second false binding write, calls onDismiss later than the initiating write and before onDisappear, and removes the controller. The presenter runs again on dismissal but its measured child does not.
+- P4 (`redundant_writes`): redundant writes do not present or dismiss a second time. P5 (`coalesced_writes`): true followed by false before layout calls neither the closure nor onDismiss.
+- G3 (`fixed_content`): fixed content is centered in the sheet's available safe region, at 151, 421, 100, 60. `safe_area_ignored` records the entire sheet frame when the content ignores safe areas.
+- U1 (`captured_revision`): changing the captured revision calls the closure and content body again, and the frame changes to 151, 411, 100, 80.
+- X4 (`state_after_reopening`): the content's state resets on reopening.
+- G6 (`environment_inheritance`): the presenter's custom environment value reaches the content.
+
 ## Not probed
 
-No golden exists yet. Every point above is open until the oracle has run the area's probes, and nothing above is an oracle answer except what [trees] records (R1 to R4).
+A binding change without any observable dependency in the presenter, initial true at mount, and changes to the window size while presented remain unprobed. The probes use a navigation stack without bar items or title; the titled navigation bar frame is recorded only by [trees].
 
 ## Ended the process
 

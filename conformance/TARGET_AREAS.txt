@@ -168,3 +168,4 @@ SwiftUI/NavigationStack
 SwiftUI/EnvironmentTraits
 SwiftUI/NavigationView
 SwiftUI/SearchableField
+SwiftUI/Sheet

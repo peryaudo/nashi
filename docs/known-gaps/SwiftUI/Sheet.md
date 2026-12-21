@@ -35,6 +35,10 @@ At most the probes of the first review round cover these. Such probes may fail o
 - Feedback that does not come to rest, for example an `onDismiss` or an `onAppear` in the content that turns the binding back each time.
 - Non-finite or degenerate input, for example content with an infinite or negative frame, or a zero-size window.
 
+## Public probe awaiting repair
+
+- `compile_sheet` records `compiles: true` on the oracle. The target reports a compile error because the probe uses `Color.blue`, which is outside the declared Color members. The existing `Color.red` and `Color.clear` can exercise the same multiple-child builder signature. The probe is left in place for the probe author.
+
 ## Open after review
 
 None yet.

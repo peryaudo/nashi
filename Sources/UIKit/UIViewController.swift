@@ -137,6 +137,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open func canPerformUnwindSegueAction(_ action: Selector, from fromViewController: UIViewController, sender: Any?) -> Bool { nashiUnimplemented("UIViewController.canPerformUnwindSegueAction(_:from:sender:)") }
     open func show(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.show(_:sender:)") }
     open func showDetailViewController(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.showDetailViewController(_:sender:)") }
+    @_spi(NashiImplementation) public var usesHostingSheetContainer = false
     private weak var presentationWindow: UIWindow?
     private weak var presentationRoot: UIViewController?
     private var modalContainer: UIView?
@@ -233,16 +234,30 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
                     frame.origin.y += window.safeAreaInsets.top
                     frame.size.height -= window.safeAreaInsets.top
                 }
-                let wrapper = WindowPresentationView(frame: frame)
+                let hostingSheet = isSheet && target.usesHostingSheetContainer
+                let wrapper = WindowPresentationView(frame: hostingSheet ? window.bounds : frame)
                 target.modalContainer = wrapper
-                target.view.frame = wrapper.bounds
+                let destination: UIView
+                if hostingSheet {
+                    let container = WindowPresentationView(frame: frame)
+                    container.backgroundColor = .white
+                    wrapper.addSubview(container)
+                    let outer = UIView(frame: container.bounds)
+                    container.addSubview(outer)
+                    let inner = UIView(frame: outer.bounds)
+                    outer.addSubview(inner)
+                    destination = inner
+                } else {
+                    destination = wrapper
+                }
+                target.view.frame = destination.bounds
                 guard current() else { return }
                 if !isSheet && !target.hasCompletedPresentation {
                     let top = window.isDisplacedPresentationRoot(root) ? 54 : window.safeAreaInsets.top
                     target.view.setSafeArea(UIEdgeInsets(top: top, left: 0, bottom: 0, right: 0))
                     guard current() else { return }
                 }
-                wrapper.addSubview(target.view)
+                destination.addSubview(target.view)
                 guard current() else { return }
                 if isSheet {
                     target.forwardWillAppear(flag, whileCurrent: current)
