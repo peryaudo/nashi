@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_rotation_roundtrip",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rotatedRecognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restoredRecognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "restoredEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "616cd020ddaf35f770eff24fc01fe7970bca127ed149b56bd56edd99031f2809"
+}

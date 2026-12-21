@@ -1,0 +1,50 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_quarter_following_line",
+  "records": [
+    {
+      "key": "cubicEnds",
+      "kind": "value",
+      "value": [
+        [0.0, 100.0]
+      ]
+    },
+    {
+      "key": "arcCurrent",
+      "kind": "value",
+      "value": [-0.000001, 100.0]
+    },
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "4059000000000000", "4059000000000000"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "4059000000000000", "4059000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6af99cc632a784d5369a1100f8bbb7f4553b46ffeba375bce4d7a02873bb83b"
+}
