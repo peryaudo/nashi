@@ -353,3 +353,15 @@ is [0, 168, 402, 672] with insets [168, 0, 34, 0]. Only the measured stack
 changes from the safe rectangle [0, 62, 402, 778] to the full window
 [0, 0, 402, 874]. The target judge reaches title frame width comparisons
 in all four cases without earlier geometry differences.
+
+### Title accessibility fields
+
+The first-app oracle tree records navigation title labels with accessibility
+header traits and a title-sized accessibility frame. The public
+`SwiftUI/SystemFont/navigation_title_accessibility_*` probes isolate expanded
+and inline navigation titles with full-screen and nonzero-origin windows.
+They record the public UILabel's text, point size, visibility, root frame,
+accessibility-element flag, label, value, raw traits and accessibility frame,
+including title labels which are not currently accessibility elements.
+Comparing the two window origins establishes the frame's coordinate space.
+The new observations await the oracle (see [SessionRequests](../NashiHost/SessionRequests.md)).

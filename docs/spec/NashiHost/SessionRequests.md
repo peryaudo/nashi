@@ -78,8 +78,25 @@ comparison remains open along with the controls' geometry. The app's recorded
 scenario trees also observe public switches with null labels, their control
 frame, raw traits 9007199254740993, and values `"0"` and `"1"` in different
 states. Session snapshots preserve these fields from the mounted switch state.
-Not probed: the accessibility fields for a disabled switch, a custom label,
-or a navigation title whose accessibility frame differs from its root frame.
+The public `SwiftUI/SystemFont/navigation_title_accessibility_*` probes mount
+an expanded title in a list and an inline title pushed from an untitled stack.
+Both cases also use a window with a nonzero origin. For every public label
+whose text matches the title they record the label's point size and visibility,
+its root-relative frame, `isAccessibilityElement`, the label and value,
+the raw accessibility traits as an unsigned integer, and the accessibility
+frame. The window frame and snapshot distinguish screen-relative accessibility
+geometry from the root-relative node geometry, including for a hidden title.
+
+The public `SwiftUI/FormControls/toggle_accessibility_*` probes record the
+same element fields for mounted switches, with the model off and on, with
+both values disabled, with a SwiftUI text label, and after setting a custom
+label on the mounted UISwitch through its public `accessibilityLabel`
+property. They record the switch's public `isOn` and `isEnabled` as well.
+These observations read the properties even when `isAccessibilityElement`
+is false, so the probe host's accessibility state cannot silently omit the
+field measurements. Each case also records the mounted hierarchy using
+ProbeKit. The new oracle recordings are pending; the previous observations
+above are from the app scenario.
 
 Oracle record `001797679586372-f1a257b6` in
 `Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key

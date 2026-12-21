@@ -57,3 +57,13 @@ After implementing the concrete segmented control and the public child views of 
   the ends of the range, and the rounding of segment edges at other widths.
 
 The `UIKit/UISegmentedControl/compile_members` oracle golden records `compiles: true`. Running `make conform FILTER=UIKit/UISegmentedControl` separately reports a build error, `no such module 'UIKit'`; the area is deliberately outside `TARGET_AREAS.txt`. The in-area `compile_uikit_controls` passes on the target.
+
+The six new public `toggle_accessibility_off`, `toggle_accessibility_on`,
+`toggle_accessibility_disabled_off`, `toggle_accessibility_disabled_on`,
+`toggle_accessibility_text_label`, and `toggle_accessibility_custom_label`
+probes await UIKit's public accessibility API, including the
+`UIAccessibilityTraits` type and the element flag, label, value, traits and
+frame properties of UISwitch. They also read the public `UIControl.isEnabled`
+property. The local judge of `toggle_accessibility_custom_label` printed
+`build_error` for the absent members. These public probes are retained for
+oracle recordings and target implementation.

@@ -423,3 +423,15 @@ segmented control and slider width remains 30.333333 versus the oracle's 10.
 The small-base overlay with a measured picker or slider inside an HStack
 and a Spacer, and a minimum reducer that disregards widths at most 40, is
 still unprobed.
+
+### Switch accessibility fields
+
+The first-app oracle tree records the off and on switch values and raw traits.
+The public `toggle_accessibility_*` probes ask how the accessible fields
+change when mounted switches are off, on, disabled in either state, have a
+text label in the test font, or have an explicit custom accessibility label
+assigned to the public UISwitch. They read the accessibility-element flag,
+label, value, raw traits and accessibility frame directly and retain the
+switch's root frame, value, enabled state and structural snapshot. The
+answers are pending new oracle recordings (see
+[SessionRequests](../NashiHost/SessionRequests.md)).

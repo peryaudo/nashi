@@ -158,3 +158,12 @@ above remain, with these additional failing probes:
   `navigation_title_width_words`: the substitute face gives different advances
   and rounded title widths. The recorded pair subset is insufficient for a
   general printable-ASCII pair model.
+
+- `navigation_title_accessibility_expanded`,
+  `navigation_title_accessibility_inline`,
+  `navigation_title_accessibility_expanded_offset_window`, and
+  `navigation_title_accessibility_inline_offset_window` await UIKit's public
+  accessibility API, including `UIAccessibilityTraits` and UILabel's element
+  flag, label, value, traits and frame properties. The local judge of the
+  inline case printed `build_error` for the absent members. The public
+  probes are retained for oracle recordings and target implementation.
