@@ -572,7 +572,8 @@ locale and timezone. The app is removed after capture.
 
 The app writes its own records as UTF-8 lines to standard output, with
 the prefix `NASHI_LAUNCH: ` followed by the value. It must flush each
-line when written (for example, write UTF-8 data to standard output).
+line when written (for example, the live fixture calls Swift's `print`
+and flushes standard output with `fflush(nil)`).
 It writes a complete line `NASHI_LAUNCH_ACTIVE` after its activation
 callback has logged the last desired record. The runner attaches the
 simctl launch console at launch, reads complete marked lines in order
@@ -581,7 +582,10 @@ Unmarked console diagnostics and subsequent records do not enter the
 golden. A missing marker within 30 seconds fails the request. The live
 fixture checks that both a top-level entry record and a will-finish
 callback observing no key window arrive before the active record.
-Completeness from process startup is subject to that live observation.
+The landing oracle response for job 001797831554192-2946e367 recorded
+`main`, `will key window false`, and `active`, demonstrating capture
+from the fixture's first entry-point log through activation. The live
+judge repeats this check for the current source digest.
 
 A successful result is a JSON object with integer `result: 1`,
 `exit: 0`, Boolean `ok: true`, `source_sha256`,

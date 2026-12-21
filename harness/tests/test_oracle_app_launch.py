@@ -20,9 +20,15 @@ import app_launch
 SOURCE = """// SPDX-License-Identifier: Apache-2.0
 import UIKit
 import Foundation
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
 
 func line(_ value: String) {
-    FileHandle.standardOutput.write(Data((value + "\\n").utf8))
+    print(value)
+    fflush(nil)
 }
 line("NASHI_LAUNCH: main")
 class LaunchDelegate: UIResponder, UIApplicationDelegate {

@@ -30,8 +30,12 @@ def compare(source, golden):
                NASHI_SYSTEM_FONT_BOLD=str(ROOT / pin["test_fonts"]["bold"]["file"]))
     with tempfile.TemporaryDirectory(prefix="nashi-launch-") as scratch:
         def command(*args):
-            return subprocess.run([str(ROOT / "nashi"), *map(str, args)], cwd=scratch,
-                                  env=env, check=True, capture_output=True, text=True, timeout=180).stdout
+            result = subprocess.run([str(ROOT / "nashi"), *map(str, args)], cwd=scratch,
+                                    env=env, capture_output=True, text=True, timeout=180)
+            if result.returncode:
+                raise ValueError("nashi %s failed (exit %d):\n%s%s" %
+                                 (args[0], result.returncode, result.stdout, result.stderr))
+            return result.stdout
         command("build", source)
         session = json.loads(command("run", source, "--arg=-AppleLocale", "--arg=" + locale,
                                      "--arg=-AppleLanguages", "--arg=(%s)" % language, "--json"))["session"]
