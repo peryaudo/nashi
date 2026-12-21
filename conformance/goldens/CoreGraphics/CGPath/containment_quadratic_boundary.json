@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_quadratic_boundary",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a666aae5f0185a11c9bba03d275f10661b83a54afd4dd12eaa2cf32e577e129"
+}

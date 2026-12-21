@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_rectangle_second_subpath",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2930433e42567c0d5bd2c683e9f38a3d1b055b872515c875d743f49f5a94c7f6"
+}
