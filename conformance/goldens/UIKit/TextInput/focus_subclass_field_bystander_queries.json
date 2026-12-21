@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/TextInput/focus_subclass_field_bystander_queries",
+  "records": [
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "visible",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "beforeInitial",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "initialAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialOrder",
+      "kind": "value",
+      "value": ["fieldEligibility", "fieldShouldBegin", "incumbentEligibility", "bystanderEligibility", "incumbentEligibility", "bystanderEligibility", "incumbentEligibility", "bystanderEligibility", "incumbentEligibility", "bystanderEligibility"]
+    },
+    {
+      "key": "initialFocused",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "fieldResigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "incumbentAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeTransfer",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "transferAcquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transferOrder",
+      "kind": "value",
+      "value": ["fieldEligibility", "fieldShouldBegin", "incumbentResign", "incumbentCanResign", "incumbentResignReturned", "incumbentEligibility", "bystanderEligibility", "incumbentEligibility", "bystanderEligibility", "incumbentEligibility", "bystanderEligibility", "incumbentEligibility", "bystanderEligibility"]
+    },
+    {
+      "key": "transferFocused",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee55a41847c00cd994faf182893e487ed4dff76512e73aab1e9aad6ec962a12b"
+}
