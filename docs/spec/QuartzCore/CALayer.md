@@ -569,10 +569,28 @@ the rotated plane contains the eye from the offset-plane intersection.
 The first inward point in each of the four point goldens has negative
 infinity in both coordinates. The corresponding first inward rectangle in
 each of the four rectangle goldens has the infinite rectangle sentinel's
-components. These edge-on perspective cases remain known gaps for the
-target; see `docs/known-gaps/QuartzCore/CALayer.md` for the judge results.
+components. For the negative y rotation with the offset, inward conversion
+of (150, 100) records (-4.932073513889657e17, 78.850103) in both
+`convert_edge_on_own_perspective_point_to` and
+`convert_edge_on_parent_perspective_point_to`. The zero-offset results
+include two NaNs and signed infinities. These observations are consistent
+with inverting the spatial matrix first, then solving for the incoming ray's
+z coordinate where its transformed z is zero, and using a fused multiply-add
+of that coordinate and the spatial inverse's third-row coefficient into
+each of the other homogeneous coordinates. The divisor is clamped to zero
+as in U42. The fused accumulation preserves the small nonzero divisor in
+the offset example. The purely non-perspective edge-on cases in U43 still
+use the projected linear solve.
 
 ## Not probed
+
+- The zero-scale perspective probes cover the child's zero x scale, and
+  the zero z scale probes cover a non-perspective matrix. Probe both point
+  and rectangle conversion directions with scale (2, 0, 1) and (2, 3, 0)
+  concatenated with perspective, including a mixed-axis rotation and depth
+  translation, on both the child's transform and the parent's sublayerTransform.
+  Record nonfinite component classifications and finite coordinates to
+  distinguish spatial singular fallback from a degenerate ray intersection.
 
 - Temporary retention of a detached child or a parent before the implicit
   transaction commits awaits the transaction area. The existing lifetime

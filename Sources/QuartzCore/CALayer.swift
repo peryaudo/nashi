@@ -188,15 +188,17 @@ open class CALayer: NSObject, NSSecureCoding {
         let homogeneousDeterminant = t.m11 * (t.m22 * t.m44 - t.m24 * t.m42)
             - t.m21 * (t.m12 * t.m44 - t.m14 * t.m42)
             + t.m41 * (t.m12 * t.m24 - t.m14 * t.m22)
+        let inverse = CATransform3DIsAffine(t) ? nil : inverseSpatialTransform(t)
         let spatiallySingular = CATransform3DIsAffine(t)
-            ? homogeneousDeterminant == 0 : inverseSpatialTransform(t) == nil
-        if spatiallySingular {
+            ? homogeneousDeterminant == 0 : inverse == nil
+        if spatiallySingular || t.m14 != 0 || t.m24 != 0 || t.m34 != 0 || t.m44 != 1 {
+            // Intersect the inverse-transformed ray with the destination plane.
             // A singular spatial inverse falls back to the forward matrix.
-            // Intersect the transformed ray with the destination's z = 0 plane.
-            let z = -(p.x * t.m13 + p.y * t.m23 + t.m43) / t.m33
-            let w = max(p.x * t.m14 + p.y * t.m24 + z * t.m34 + t.m44, 0)
-            return CGPoint(x: (p.x * t.m11 + p.y * t.m21 + z * t.m31 + t.m41) / w,
-                           y: (p.x * t.m12 + p.y * t.m22 + z * t.m32 + t.m42) / w)
+            let ray = inverse ?? t
+            let z = -(p.x * ray.m13 + p.y * ray.m23 + ray.m43) / ray.m33
+            let w = max((p.x * ray.m14 + p.y * ray.m24 + ray.m44).addingProduct(z, ray.m34), 0)
+            return CGPoint(x: (p.x * ray.m11 + p.y * ray.m21 + ray.m41).addingProduct(z, ray.m31) / w,
+                           y: (p.x * ray.m12 + p.y * ray.m22 + ray.m42).addingProduct(z, ray.m32) / w)
         }
         if homogeneousDeterminant == 0 {
             if t.m14 == 0 && t.m24 == 0 && t.m44 == 0 {

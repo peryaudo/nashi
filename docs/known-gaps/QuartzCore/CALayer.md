@@ -8,28 +8,8 @@ a model. The results of the area's earlier baseline probes are under `QuartzCore
 
 ## Target result
 
-`make conform FILTER=QuartzCore/CALayer` reported public 364/393 PASS (29 FAIL).
+`make conform FILTER=QuartzCore/CALayer` reported public 373/393 PASS (20 FAIL).
 All probes below remain unskipped.
-
-## Edge-on perspective conversion
-
-The item leaves conversion through edge-on perspective transforms outside its
-required passing behavior. The following eight public probes fail:
-
-- `convert_edge_on_own_perspective_point_from`, `convert_edge_on_own_perspective_point_to`,
-  `convert_edge_on_parent_perspective_point_from`, `convert_edge_on_parent_perspective_point_to` —
-  for the first inward point, the oracle records negative infinity in both
-  coordinates, while the target returns the finite point (50, 240).
-- `convert_edge_on_own_perspective_rect_from`, `convert_edge_on_own_perspective_rect_to`,
-  `convert_edge_on_parent_perspective_rect_from`, `convert_edge_on_parent_perspective_rect_to` —
-  for the first inward rectangle, the oracle records the infinite rectangle
-  sentinel (origin -8.988465674311579e307 on both axes, size
-  1.7976931348623157e308 on both axes), while the target returns (50, 240, 0, 0).
-
-These differences occur with an edge-on spatial rotation combined with
-perspective in either the child's transform or the parent's sublayerTransform.
-The probes and their goldens are retained for future work on degenerate
-ray/plane intersections.
 
 ## Pending target declarations and transaction behavior
 
