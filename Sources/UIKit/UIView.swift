@@ -873,6 +873,31 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
         set { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
     }
+    // docs/spec/UIKit/AccessibilityBasics.md, D1.
+    open var isAccessibilityElement: Bool {
+        get { nashiUnimplemented("UIView.isAccessibilityElement") }
+        set { nashiUnimplemented("UIView.isAccessibilityElement") }
+    }
+    // docs/spec/UIKit/AccessibilityBasics.md, D1.
+    open var accessibilityLabel: String? {
+        get { nashiUnimplemented("UIView.accessibilityLabel") }
+        set { nashiUnimplemented("UIView.accessibilityLabel") }
+    }
+    // docs/spec/UIKit/AccessibilityBasics.md, D1.
+    open var accessibilityValue: String? {
+        get { nashiUnimplemented("UIView.accessibilityValue") }
+        set { nashiUnimplemented("UIView.accessibilityValue") }
+    }
+    // docs/spec/UIKit/AccessibilityBasics.md, D1.
+    open var accessibilityTraits: UIAccessibilityTraits {
+        get { nashiUnimplemented("UIView.accessibilityTraits") }
+        set { nashiUnimplemented("UIView.accessibilityTraits") }
+    }
+    // docs/spec/UIKit/AccessibilityBasics.md, D1.
+    open var accessibilityFrame: CGRect {
+        get { nashiUnimplemented("UIView.accessibilityFrame") }
+        set { nashiUnimplemented("UIView.accessibilityFrame") }
+    }
     open var largeContentTitle: String? {
         get { nashiUnimplemented("UIView.largeContentTitle") }
         set { nashiUnimplemented("UIView.largeContentTitle") }
