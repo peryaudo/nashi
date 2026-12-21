@@ -873,31 +873,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
         set { nashiUnimplemented("UIView.accessibilityIgnoresInvertColors") }
     }
-    // docs/spec/UIKit/AccessibilityBasics.md, D1.
-    open var isAccessibilityElement: Bool {
-        get { nashiUnimplemented("UIView.isAccessibilityElement") }
-        set { nashiUnimplemented("UIView.isAccessibilityElement") }
-    }
-    // docs/spec/UIKit/AccessibilityBasics.md, D1.
-    open var accessibilityLabel: String? {
-        get { nashiUnimplemented("UIView.accessibilityLabel") }
-        set { nashiUnimplemented("UIView.accessibilityLabel") }
-    }
-    // docs/spec/UIKit/AccessibilityBasics.md, D1.
-    open var accessibilityValue: String? {
-        get { nashiUnimplemented("UIView.accessibilityValue") }
-        set { nashiUnimplemented("UIView.accessibilityValue") }
-    }
-    // docs/spec/UIKit/AccessibilityBasics.md, D1.
-    open var accessibilityTraits: UIAccessibilityTraits {
-        get { nashiUnimplemented("UIView.accessibilityTraits") }
-        set { nashiUnimplemented("UIView.accessibilityTraits") }
-    }
-    // docs/spec/UIKit/AccessibilityBasics.md, D1.
-    open var accessibilityFrame: CGRect {
-        get { nashiUnimplemented("UIView.accessibilityFrame") }
-        set { nashiUnimplemented("UIView.accessibilityFrame") }
-    }
+    // Host-window defaults and explicit writes: docs/spec/UIKit/AccessibilityBasics.md, Q2–Q10.
+    open var isAccessibilityElement: Bool = false
+    open var accessibilityLabel: String?
+    open var accessibilityValue: String?
+    open var accessibilityTraits: UIAccessibilityTraits = .none
+    open var accessibilityFrame: CGRect = .zero
     open var largeContentTitle: String? {
         get { nashiUnimplemented("UIView.largeContentTitle") }
         set { nashiUnimplemented("UIView.largeContentTitle") }

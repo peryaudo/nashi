@@ -2,8 +2,8 @@
 # Known gaps: UIKit/AccessibilityBasics
 
 The area covers the five accessibility properties of a view and `UIAccessibilityTraits`, as
-[the memo](../../spec/UIKit/AccessibilityBasics.md) scopes them. No probe of the area has a golden yet; the probes that
-still fail after the first review round are listed here with what the oracle records and what the target gives.
+[the memo](../../spec/UIKit/AccessibilityBasics.md) scopes them. The host-window goldens record inactive defaults for standard views and controls. The target uses those defaults and
+preserves explicit writes.
 
 ## Open
 
@@ -12,8 +12,29 @@ still fail after the first review round are listed here with what the oracle rec
   traits. Q9 of the memo names the probes that may separate the causes; until a probe or the documentation states the
   rule, the target does not copy the recorded tree.
 - Why one large title in the recorded tree carries traits 65600 and another 65536 (they differ by 64).
-- The meaning of the bit 2^53 in the traits of `UISwitch` in the recorded tree; no documented constant is known to have it
-  until the raw values (Q1) are recorded.
+- The switch bit 2^53 is `toggleButton` according to `trait_constants`. The condition that activates the switch
+  properties in the app tree is unresolved. The host-window `switch_state` records inactive defaults.
+- The condition that makes labels derive their text, controls derive their values and traits, and views derive their
+  screen frames remains open. The host-window probes record nil strings, zero traits and zero frames, even after
+  layout. Explicit element activation without other writes and activation of an accessibility service are untested.
+
+## Probe setup gaps
+
+These probes record inactive defaults on the oracle. Their setup references members outside the accessibility
+inventory, so the target cannot compile the setup until the owning areas declare the members.
+
+| Probe | Oracle | Target |
+|---|---|---|
+| `label_attributed_text` | false, nil strings, zero traits and frame | `UILabel.attributedText` absent |
+| `label_disabled` | zero traits in both states | `UILabel.isEnabled` absent |
+| `control_state` | false, nil strings, zero traits and frame throughout | `UIControl.isSelected` absent |
+| `segmented_selection` | false, nil strings, zero traits and frame before and after selection | `UISegmentedControl.init(items:)` absent |
+| `switch_state` | false, nil strings, zero traits and frame both off and on | `UISwitch.setOn(_:animated:)` absent |
+| `hosting_navigation_inline` | one inactive title label, nil label and zero traits at layout and next turn | `View.navigationBarTitleDisplayMode(_:)` absent |
+| `hosting_navigation_large` | two inactive title labels, nil labels and zero traits at layout and next turn | `View.navigationBarTitleDisplayMode(_:)` absent |
+
+`make conform FILTER=UIKit/AccessibilityBasics` on the Nashi target recorded 52 of 59 public probes passing,
+with the seven listed build errors and no traps. Both UIKit navigation probes passed.
 
 ## Declared on `UIView` only
 

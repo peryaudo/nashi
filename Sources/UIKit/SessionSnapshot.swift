@@ -161,8 +161,15 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
     } else if name == "UILabel", let label = view as? UILabel {
         textField = try "\"text\":{\"string\":\(jsonString(label.text)),\"pointSize\":\(number(Double(label.font.pointSize)))},"
     }
+    var accessibilityFields = ""
+    if view.isAccessibilityElement {
+        let label = try jsonString(view.accessibilityLabel)
+        let value = try jsonString(view.accessibilityValue)
+        let frame = rect(view.accessibilityFrame)
+        accessibilityFields = ",\"accessibility\":{\"label\":\(label),\"value\":\(value),\"traits\":\(view.accessibilityTraits.rawValue),\"frame\":\(frame)}"
+    }
     let node = """
-        {"class":\(classJSON)\(inputFields),"frame":\(frame),"bounds":\(bounds),
+        {"class":\(classJSON)\(inputFields)\(accessibilityFields),"frame":\(frame),"bounds":\(bounds),
         "rootFrame":\(rootFrame),"isHidden":\(view.isHidden),
         "alpha":\(alpha),"backgroundColor":\(rgba(view.backgroundColor)),
         "tintColor":\(rgba(view.tintColor)),\(textField)"layer":{"position":\(numbers([layer.position.x, layer.position.y])),

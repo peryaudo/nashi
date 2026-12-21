@@ -134,7 +134,9 @@ private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNo
     let t = layer.transform
     #if NASHI_TARGET_PROBE_HOST
     let elements: [SnapshotAccessibility]? = nil
-    let accessible: SnapshotAccessibility? = nil
+    let accessible = view.isAccessibilityElement ? SnapshotAccessibility(
+        label: view.accessibilityLabel, value: view.accessibilityValue,
+        traits: view.accessibilityTraits.rawValue, frame: rect(view.accessibilityFrame)) : nil
     #else
     var elements: [SnapshotAccessibility]?
     var accessible: SnapshotAccessibility?

@@ -12,6 +12,7 @@ open class UIRefreshControl: UIControl {
         set { nashiUnimplemented("UIRefreshControl.attributedTitle") }
     }
     open private(set) var isRefreshing = false
-    open func beginRefreshing() { nashiUnimplemented("UIRefreshControl.beginRefreshing()") }
-    open func endRefreshing() { nashiUnimplemented("UIRefreshControl.endRefreshing()") }
+    // docs/spec/SwiftUI/SearchableField.md, UIKit types of the probes.
+    open func beginRefreshing() { isRefreshing = true }
+    open func endRefreshing() { isRefreshing = false }
 }

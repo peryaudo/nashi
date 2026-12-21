@@ -4,8 +4,7 @@
 Spec memo for the five accessibility properties a view reports — `isAccessibilityElement`, `accessibilityLabel`,
 `accessibilityValue`, `accessibilityTraits`, `accessibilityFrame` — and the option set `UIAccessibilityTraits` with its
 documented constants, for `UIView`, `UILabel` and the controls Nashi declares, and for the `accessibility` entry of a node
-in the session's tree. "Documented behavior" holds own-words summaries of the cited pages. No golden of this area exists
-yet: every value question below is open until the oracle records the probes of the area.
+in the session's tree. "Documented behavior" holds own-words summaries of the cited pages. The host-window goldens settle the reported defaults and writes below.
 
 ## Sources
 
@@ -24,7 +23,7 @@ Read 2026-12-20, one page at a time, in their JSON form under `https://developer
 | [T.c] | U/uiaccessibilitytraits/`<constant>` for each of the twenty constants |
 | [UIAccessibility] | U/uiaccessibility (the namespace of notifications and status queries; read only to place it out of scope) |
 
-Oracle material cited (no golden of this area):
+Oracle material cited:
 
 - [recorder] `conformance/ProbeKit/Sources/UIKitSnapshot.swift` and `conformance/ProbeKit/Sources/Snapshot.swift`: the
   recorder that the oracle's host app compiles against the iOS SDK. It writes a node's `accessibility` entry only when the
@@ -96,7 +95,7 @@ Oracle material cited (no golden of this area):
   runtime; `UILabel`, the controls and app subclasses (which commonly write `override var accessibilityLabel`) must
   override them. The `api-docs` entries are therefore named `UIView.<property>` and link the `NSObject` page. Reading them
   on an `NSObject` that is not a view does not compile on the target; that is named in the gaps file.
-- Every body is `nashiUnimplemented` until the implementation, including `init(rawValue:)` and `rawValue`.
+- The implementation uses the host-window defaults and explicit property storage described below.
 
 ## The `accessibility` entry of a tree node
 
@@ -122,48 +121,42 @@ What [tree] shows, as material for the probes; none of it settles a value of a p
   selected segment the 9.
 - The frames of the entries agree with the screen positions of the views.
 
-## Open questions (Unspecified: confirm with a probe)
+## Host-window oracle answers
 
-Each is answered by recording the named values for a view placed in a window of the oracle's host app; "in a window"
-means added to the root view of the key window and laid out before reading.
+- Q1: `trait_constants` records all twenty raw values in declaration order: 0, 1, 2, 4, 1024, 9007199254740992,
+  32, 64, 65536, 32768, 128, 8, 256, 4096, 8192, 512, 16384, 16, 2048, 70368744177664.
+  In particular the recorded switch bit is `toggleButton` and the two title bits are `header` and `staticText`.
+- Q2: `view_defaults` records false, nil, nil, zero traits and a zero frame, including the detached frame.
+- Q3: `nested_frame`, `scrolled_frame` and `scaled_frame` all record zero frames. The host-window observations
+  differ from the documented automatic screen frame.
+- Q4: `view_property_writes` records explicit values, including clearing the strings and traits. `frame_override`
+  records the assigned frame unchanged after a move.
+- Q5: `label_defaults`, `label_empty_text`, `label_attributed_text` and `label_text_changes` record false, nil label,
+  nil value, zero traits and zero frame where read. The explicit label survives a text change and nil clears it.
+  The host-window observations differ from the documented derivation of labels from titles.
+- Q6: `label_disabled` records zero traits in both enabled states.
+- Q7–Q8: `switch_state`, `slider_value`, `segmented_selection`, `text_field_contents`, `search_text_contents`,
+  `refresh_state`, `control_state`, `image_view_content` and `search_bar_contents` record false, nil strings,
+  zero traits and zero frames throughout. The documented default for controls differs from these observations.
+- Q9: `navigation_inline`, `navigation_large`, `hosting_navigation_inline` and `hosting_navigation_large` record
+  inactive labels with nil labels and zero traits at both observation times. Inline has one matching label and
+  large has two. The cause of the discrepancy with the recorded app tree remains open.
+- Q10: `view_visibility` records true after writing true, hiding the view, and making it transparent.
+- Q11: `trait_union`, `trait_removal` and `trait_raw_round_trip` record set algebra and raw-bit preservation.
+- `snapshot_accessibility` records the four explicitly assigned accessibility fields while active and omits the
+  entry after deactivation. The target ProbeKit recorder and the session tree provider both serialize these properties.
+- The setup of `refresh_state` uses the documented refresh state transitions summarized in
+  `docs/spec/SwiftUI/SearchableField.md`. `search_bar_contents` writes the documented `UISearchBar.text` property.
+  The probes do not observe refresh indicator geometry or search bar text editing.
 
-- Q1. The raw value of each of the twenty constants, `none` included. The domain has no generating rule: record it whole, in
-  one list. Unspecified: confirm with a probe.
-- Q2. Defaults of a plain `UIView` in a window: `isAccessibilityElement` (documented false), `accessibilityLabel` (nil or
-  a string), `accessibilityValue`, `accessibilityTraits.rawValue` (0 or not), and `accessibilityFrame` — equal to the
-  view's frame converted to screen coordinates, or `.zero`, or something else. And the same for a view not in any window:
-  is the frame its own frame, `.zero`, or another rectangle? Unspecified: confirm with a probe.
-- Q3. `accessibilityFrame` of a view nested two levels deep with offsets, of a view inside a scrolled `UIScrollView`, and
-  of a view with a scale transform: screen rectangle of the bounds (transformed bounding box) or not. Unspecified: confirm
-  with a probe.
-- Q4. Writes on a `UIView`: after setting `accessibilityFrame` to a rectangle and then moving the view, does reading give
-  the set rectangle or the moved one? After setting `isAccessibilityElement`, label, value and traits, does each read back
-  exactly, and does setting the label back to nil read nil? Unspecified: confirm with a probe.
-- Q5. Defaults of a `UILabel` with text "Hello" in a window: `isAccessibilityElement` (true or false), label (the text, or
-  nil), value (nil or not), traits (the raw value; whether it is `staticText` alone). With nil text and with an empty
-  string: label nil or empty, element true or false. After changing the text: does the label follow? With an explicitly
-  set label and then a text change: which wins? With `attributedText`: label is its string or not. Unspecified: confirm
-  with a probe.
-- Q6. `UILabel` with `isEnabled` false: is `notEnabled` added to its traits? Unspecified: confirm with a probe.
-- Q7. Controls in a window, each default and after one change: `UISwitch` off and on (element, label, value, traits),
-  `UISlider` at 0.5 (value text, `adjustable`), `UISegmentedControl` with two segments (element true or false; as the tree
-  shows false), `UITextField` empty and with text and with a placeholder (label, value, `searchField` or not),
-  `UISearchTextField`, `UIRefreshControl`, a bare `UIControl`, `UIImageView` with and without an image, `UISearchBar`.
-  Unspecified: confirm with a probe.
-- Q8. A control with `isEnabled` false and one with `isSelected` true: are `notEnabled` and `selected` added? Unspecified:
-  confirm with a probe.
-- Q9. The title labels of a `UINavigationBar` pushed by a `UINavigationController` in the host app, with and without large
-  titles: `isAccessibilityElement`, label, traits. The item's goal records that in the host app these labels report
-  inactive elements while the app's recorded tree reports active headers; the cause (SwiftUI hosting, a running
-  accessibility client in the app's recording, or the time of reading) is open. Unspecified: confirm with probes that
-  record the same title labels of a UIKit `UINavigationController` and of a SwiftUI `NavigationStack` hosted in the
-  host app's window, each read directly after layout and again after the next run-loop turn; what they cannot separate
-  stays open in the gaps file. The target follows the app's recorded tree only by a rule a probe or the
-  documentation states.
-- Q10. A hidden view and a view with alpha 0 whose `isAccessibilityElement` was set true: does the property still read
-  true? (The property, not exposure to VoiceOver.) Unspecified: confirm with a probe.
-- Q11. `UIAccessibilityTraits` algebra: `[.button, .selected].rawValue` equals the or of the two raw values; `init(rawValue:)`
-  keeps undocumented bits (round-trip of `1 << 53`). Unspecified: confirm with a probe.
+## Not probed
+
+- Whether activating accessibility services changes the default properties for a label with nonempty text, a switch
+  in each state, or a transformed view in a window. Record all five properties with and without an active service.
+- Whether explicitly enabling a label or a control without assigning the other fields derives a label, value,
+  traits or frame. Record those fields before and after setting `isAccessibilityElement` true.
+- Whether writing a frame with non-finite components preserves it on read. Record rectangles containing NaN and
+  infinity separately. Session serialization diagnoses non-finite geometry consistently with other frame fields.
 
 ## Oracle observation: refresh control setup
 
@@ -171,13 +164,13 @@ The first oracle run of `refresh_state` ended the process when a newly initializ
 to the ordinary root `UIView`; the exception reported that the refresh control could not find an associated scroll view.
 The probe now installs the control through the documented `UIScrollView.refreshControl` property (see
 https://developer.apple.com/documentation/uikit/uiscrollview/refreshcontrol), then observes its initial and refreshing
-states in the window. The refresh control requires an associated scroll view for this setup; the repaired probe awaits
-an oracle answer.
+states in the window. The refresh control requires an associated scroll view for this setup; the repaired golden records the same
+inactive defaults before and during refreshing.
 
 ## Probe coverage
 
 The compile probes reference every declaration listed for this area in `api-docs/UIKit.json`. Thirty public behavior
-probes cover Q1–Q11 and the tree entry. The first oracle run recorded the compile and behavior probes except `refresh_state`, which was repaired for a fresh run.
+probes cover Q1–Q11 and the tree entry. The first oracle run recorded the compile and behavior probes except `refresh_state`, which was repaired and recorded in the subsequent run.
 
 | Question | Public probes |
 |---|---|
