@@ -708,6 +708,41 @@ coverage. The construction probe compiles with path copying and fails on the
 drifting translated mutable width edge. The origin probe fails on the first
 drifting width edge, as do the original coverage and finite-control probes.
 
+The following public controls request finer endpoint comparisons. Oracle answers
+are pending.
+
+- `clip_infinite_extent_boundary_width_16`, `clip_infinite_extent_boundary_width_32`,
+  `clip_infinite_extent_boundary_height_16` and `clip_infinite_extent_boundary_height_32`
+  use the corresponding 16- or 32-square prior clip on a fixed 48-square bitmap.
+  They repeat the identity and nonuniform-scale cases of the origin control,
+  including all five prior clip origins. The scaled cases additionally shift
+  the finite corners by (0, −0.75), (0, 0.25) and (0.25, 0) in user space at
+  origin zero. Each infinite rectangle is compared with finite quadrilaterals
+  constructed in device coordinates. For infinite width, each far point lies on
+  the lower clip boundary with x equal to the near x plus the vertical distance
+  to that boundary plus a perturbation. For infinite height, it lies on the left
+  boundary with y equal to the near y plus the horizontal distance to that
+  boundary plus a perturbation. Both perturbations independently take all five
+  values −1/8, −1/16, 0, 1/16 and 1/8 device points, yielding 25 finite controls
+  for each infinite clip. Complete alpha maps are represented by the nonzero
+  constant-alpha runs of every memory row. These maps compare the proposed
+  boundary displacements directly against the drift at translated and fractional
+  corners.
+- `clip_infinite_extent_extreme_width` and `clip_infinite_extent_extreme_height`
+  compare the infinite clips with extreme finite quadrilaterals for every integer
+  exponent 16 through 24. They repeat both prior clip extents and five cases from
+  the boundary controls: identity at origins (0, 0) and (6, 3), scaled at origins
+  (0, 0) and (0, 3), and scaled with a −0.75 user-space y shift at origin zero.
+  With magnitude M = 2^exponent, the absolute first far point is (M, −M) for
+  infinite width and (−M, M) for infinite height. The relative first far point
+  adds that same diagonal vector to the first finite corner. In both cases the
+  second far point preserves the vector between the two near points, giving a
+  finite quadrilateral with two independently located parallel long edges in each
+  comparison. Only four vertices have large coordinates and the bitmap stays
+  48 square. Complete alpha maps use the same lossless run encoding. The
+  comparison tests whether conversion of large finite endpoints has the same
+  effect as conversion of nonfinite endpoints.
+
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still
 exceeds the limit, a scanline sweep accumulates signed crossings together on
