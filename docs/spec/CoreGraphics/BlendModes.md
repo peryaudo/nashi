@@ -377,11 +377,26 @@ and interior bytes are:
 | destinationIn | 1 | (82,10,41,102) | (61,8,31,77) |
 
 Each edge channel is within one byte of the arithmetic mean of the
-interior and untouched channel. These samples support the existing
-compositing core's coverage interpolation,
+interior and untouched channel. For these four modes only, the samples
+agree with interpolating by the coverage,
 `R = (1 - coverage) D + coverage composite(S * globalAlpha, D)`.
 In particular, clear leaves half the destination at the edge regardless
 of global alpha. Exact intermediate byte rounding remains unspecified.
+
+These samples say nothing about the other modes, and no rule for all modes
+follows from them. Two rules are open for a partly covered pixel (coverage c):
+
+- **Interpolate:** `R = (1 - c) D + c composite(S g, D)`, g the global alpha.
+- **Scale the source:** `R = composite(S g c, D)`, the source's premultiplied
+  color and alpha multiplied by the coverage before the mode is applied.
+
+For the four sampled modes the second rule is excluded: it would give zero for
+clear at the edge and, for copy at global alpha 1, half the interior,
+(15,69,46,77), where the golden records (51,7,26,64) and (66,75,71,140). For sourceOut,
+destinationAtop, plusLighter, plusDarker, colorDodge and colorBurn the area has
+no golden of a half-covered edge; see "Coverage at an edge for six modes" under
+"Not probed". Which rule each of them follows is unspecified until such goldens
+exist.
 
 **U12.** In the noneSkipLast format, the center's stored RGBA-sized bytes are
 as follows, even though the fourth byte has no declared alpha semantics.
@@ -531,6 +546,29 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
   opaque component pairs per separable mode would separate the rounding rules; a grid of triples is
   needed for the nonseparable ones, as no single component determines their result. The present
   comparison tolerance of 2/255 does not require this.
+- **Coverage at an edge for six modes.** Whether a half-covered pixel under
+  sourceOut, destinationAtop, plusLighter, plusDarker, colorDodge and colorBurn
+  interpolates between backdrop and composite by the coverage, scales the source
+  by the coverage, or does neither (the two rules of "Fractional coverage" above).
+  Inputs that settle it: the layout of `fractional_coverage_global_alpha` (a fill
+  from x = 0.5 to 2.5, sampling the left edge, interior, right edge and untouched
+  destination at memory row 4, columns 0, 1, 2 and 4), with destination
+  (0.7, 0.5, 0.85) at alpha 0.75, opaque source (0.9, 0.3, 0.6) and global alpha
+  0.8. With the formulas of U2–U4 and nearest-byte output, the two rules predict
+  these edge bytes, at least one channel more than two bytes apart in every mode
+  (the interior and untouched samples tell whether the formula itself holds):
+
+  | Mode | Interpolate | Scale the source |
+  |---|---|---|
+  | sourceOut | (90,55,97,121) | (23,8,15,26) |
+  | destinationAtop | (143,94,162,198) | (76,46,80,102) |
+  | plusLighter | (194,126,209,223) | (226,126,224,255) |
+  | plusDarker | (156,56,154,223) | (187,88,186,255) |
+  | colorDodge | (188,120,202,217) | (217,120,217,217) |
+  | colorBurn | (154,48,170,217) | (154,14,170,217) |
+
+  These are predictions, not oracle answers; once goldens exist this memo names
+  per mode which of the two (or neither) they show.
 - **A non-nil `auxiliaryInfo`.** Whether it changes anything: an empty dictionary and one with an
   arbitrary key, against `nil`, with the group of `outer_group_alpha`.
 - **Shadows and layers.** Whether a shadow set before the layer falls from the group as one object
