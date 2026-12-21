@@ -374,4 +374,8 @@ Each case records the global control, label, stack and base frames, their
 geometry-reader insets, the received and applied maximum widths, and the view
 hierarchy. The two independent comparisons distinguish opacity effects on
 control mounting or preferences from the layout changes induced by the
-preference-driven frame. The oracle recordings are pending.
+preference-driven frame. The oracle recorded the two preference-constrained
+cases. Its natural-width cases ended in the recorder itself because an absent
+applied maximum was encoded as an empty geometry record. Those two sources now
+record absence as an empty value array and a present width as geometry. Their
+new oracle recordings are pending.

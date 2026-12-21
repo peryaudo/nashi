@@ -15,7 +15,7 @@ private func linkedRows() -> some View {
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_first_screen_links_combined(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_first_screen_links_full_chain(_ r: Recorder) {
     let root = NavigationStack {
         linkedRows()
             .searchable(text: .constant(""))
@@ -42,7 +42,7 @@ func probe_SwiftUI_SystemFont_first_screen_links_combined(_ r: Recorder) {
     window.rootViewController = host
     window.makeKeyAndVisible()
     window.layoutIfNeeded()
-    ProbeRunLoop.run(for: 0.12)
+    ProbeRunLoop.run(for: 0.25)
     window.layoutIfNeeded()
     r.snapshotCurrent("hierarchy", window)
 }

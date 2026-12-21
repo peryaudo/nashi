@@ -115,6 +115,7 @@ func probe_SwiftUI_SystemFont_control_overlay_visible_natural(_ r: Recorder) {
     window.layoutIfNeeded()
     r.record("frames", journal.frames, as: .geometry)
     r.record("measuredMaximum", [Double(journal.measuredMaximum)], as: .geometry)
-    r.record("appliedMaximum", journal.appliedMaximum.map { [Double($0)] } ?? [], as: .geometry)
+    let appliedWidths = journal.appliedMaximum.map { [Double($0)] } ?? []
+    r.record("appliedMaximum", appliedWidths, as: appliedWidths.isEmpty ? .value : .geometry)
     r.snapshotCurrent("hierarchy", host.view)
 }

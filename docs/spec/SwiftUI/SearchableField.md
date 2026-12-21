@@ -221,7 +221,7 @@ color rows and an empty toolbar item. They leave open whether navigable rows,
 a visible toolbar item, or the order of the modifiers affects where those
 regions are inserted in the tree.
 
-The public `SwiftUI/SystemFont/first_screen_links_combined` probe mounts a
+The public `SwiftUI/SystemFont/first_screen_links_full_chain` probe mounts a
 fresh window with a titled stack and two value links to a registered destination.
 It records the resting window snapshot, including child order and frames, with
 an empty search binding, an idle refresh handler, and a 24-point color button
@@ -234,10 +234,10 @@ snapshots to locate the subtree and sibling order contributed by that modifier.
 frames and child sequences distinguish modifier nesting order from a fixed
 container ordering. `first_screen_links_empty_toolbar` replaces the visible
 item with an empty item to distinguish the presence of the toolbar modifier
-from the presence of its rendered content. All seven use the same window,
-rows, title, destination registration, and settling interval. Navigation chrome
-uses the system font, so the snapshots belong to `SwiftUI/SystemFont`.
-The seven oracle recordings are now present. In `first_screen_links_combined`,
+from the presence of its rendered content. The cases use the same window,
+rows, title and destination registration. Navigation chrome uses the system
+font, so the snapshots belong to `SwiftUI/SystemFont`.
+The first oracle run recorded all seven cases. In the earlier `first_screen_links_combined`,
 the two row backgrounds at y=168 and 258 precede the 34-point title at y=119.666667.
 The top and bottom material nodes, indicator, refresh region, inline title and
 search icon follow in that order. `first_screen_links_refresh_first` and
@@ -253,7 +253,12 @@ The target run of `make conform FILTER=SwiftUI/SystemFont` reported 17/58 PASS.
 All seven added probes fail to compile because their setup uses `Color.blue`
 and, for the visible toolbar cases, `Color.green`. Those members are not in
 the target's current Color inventory. The hierarchy can instead be measured
-with colors constructed through the available initializer.
+with colors constructed through the available initializer. The repaired sources
+use explicit UIColor components. The oracle recorded the six comparison cases
+again, but the full chain was quarantined because its three runs disagreed.
+The quarantine tool discarded that source. The replacement
+`first_screen_links_full_chain` asks the same question with a 0.25-second
+settling interval instead of 0.12 seconds. Its new oracle answer is pending.
 
 ### First-screen replay changes
 
