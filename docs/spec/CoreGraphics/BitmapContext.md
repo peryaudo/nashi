@@ -584,6 +584,37 @@ probes retain their oracle results, and the discrepancies are recorded in
 `CoreGraphics/BitmapContextNonFinite` requests the separate path-element, device-size,
 current-clip and finite-edge controls listed under Not probed before changing the ray model.
 
+The following public controls request those observations. Oracle answers are pending.
+
+- `clip_infinite_extent_elements` traverses both standalone path builders and
+  the context path produced by each of the three builders with `applyWithBlock`.
+  Rectangles have one positive infinite extent, a finite extent of 5 and finite-axis
+  origins 4, 7.25 and 8. Each context is observed before clipping, in its original
+  user space and after returning to identity. The standalone builders are also
+  observed with their default transforms and explicit identity, translation and
+  nonuniform scale. Each element records its type and every defined point, with
+  finite coordinates as numbers and NaN, positive infinity and negative infinity
+  as distinct strings. Path presence is recorded separately. This distinguishes
+  construction of nonfinite segments from their later conversion to raster edges.
+- `clip_infinite_extent_dimensions` crosses the width and height cases with identity
+  and nonuniform scale. Around each of 16, 32 and 64, it changes one bitmap dimension
+  by one pixel while holding the other fixed, with the square as a control. Each
+  case is repeated on a 72-by-72 bitmap clipped first to the same finite rectangle
+  as the smaller bitmap's extent. Bounds and lossless nonzero alpha runs are
+  recorded for every memory row. Matching the smaller extent in user coordinates
+  allows comparison across device sizes and across prior clip sizes in the fixed
+  larger bitmap.
+- `clip_infinite_extent_finite_controls` pairs each infinite-width and infinite-height
+  context path with explicit finite quadrilaterals. The identity cases use a
+  16-square bitmap and the scaled cases use a 32-square bitmap. Each finite edge
+  begins at the corresponding transformed finite corners. Far points extend 24
+  or 48 device units along the observed diagonal directions, with independent
+  half-unit perturbations of each far point's y coordinate and a joint perturbation
+  as a control. The near corner shifts by a quarter unit in x or three quarters
+  of a unit in negative y, with an integral control. The complete alpha maps
+  compare the effect of a change in edge slope with the bytes produced by a finite
+  path rasterizing the same neighborhood.
+
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still
 exceeds the limit, a scanline sweep accumulates signed crossings together on
