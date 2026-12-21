@@ -644,6 +644,13 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func setNeedsLayout() { layoutPending = true }
     open func layoutIfNeeded() {
+        if let window = self as? UIWindow {
+            window.layoutWindowIfNeeded()
+        } else {
+            layoutViewHierarchyIfNeeded()
+        }
+    }
+    fileprivate func layoutViewHierarchyIfNeeded() {
         ((self as? UIWindow) ?? window)?.hasEstablishedSafeArea = true
         retainSafeAreaInsets()
         let needsLayout = layoutPending
@@ -1636,8 +1643,8 @@ open class UIWindow: UIView {
         }
     }
 
-    open override func layoutIfNeeded() {
-        guard !layingOutAppearance else { super.layoutIfNeeded(); return }
+    fileprivate func layoutWindowIfNeeded() {
+        guard !layingOutAppearance else { layoutViewHierarchyIfNeeded(); return }
         layingOutAppearance = true
         defer { layingOutAppearance = false }
         var performedAppearanceLayout = false
@@ -1650,13 +1657,13 @@ open class UIWindow: UIView {
             laidOutRetainedRoots.append(contentsOf: layoutRetainedRootAppearances())
             performedAppearanceLayout = true
         }
-        if !performedAppearanceLayout { super.layoutIfNeeded() }
+        if !performedAppearanceLayout { layoutViewHierarchyIfNeeded() }
     }
     private func layoutAppearance(_ controller: UIViewController) {
         refreshSafeArea()
         controller.sendIsAppearing(false)
         controller.viewWillLayoutSubviews()
-        super.layoutIfNeeded()
+        layoutViewHierarchyIfNeeded()
         controller.viewDidLayoutSubviews()
         controller.forwardLayoutDescendants(false, appearing: true)
     }
