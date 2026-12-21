@@ -115,10 +115,10 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
 
 ### R2 Where acquisition can succeed
 
-- An eligible receiver acquires when it has an attached view (including a view controller's view) in a shown window. The key
-  status of the window does not matter, and neither does the view's own `isHidden`.
+- An eligible receiver acquires when it has an attached view (including a view controller's view) in a window. The key
+  status of the window does not matter, and neither does the window's or view's own `isHidden` when already attached.
 - Fails (answers `false`, nothing focused): a custom view with no window; a plain `UIResponder` subclass that is eligible
-  (it has no window); a custom view in a window whose `isHidden` is `true`.
+  (it has no window); a custom view whose controller's window has never been shown and whose view is still detached.
 - Succeeds: a custom view in a shown key window; in a shown non-key window; a custom view with `isHidden == true` in a
   shown window; a hidden enabled field in a shown key window.
 - A detached field stays eligible (R1) but is not focused.
@@ -130,9 +130,8 @@ and `canResignFirstResponder`; "field" means `UITextField(frame:)` or an app sub
 - `focus_detached_acquisition_queries` and `focus_hidden_window_acquisition_queries` record failed acquisition with
   zero eligibility reads on the custom view and field, and zero field delegate calls. In the hidden-window setup the
   probes record that both views are detached.
-- Unspecified: confirm with a probe — eligibility reads when a previously shown window is hidden with its views
-  still attached. `focus_previously_shown_window_queries` records membership before and after hiding, acquisition
-  results, custom-view and field eligibility reads and delegate calls.
+- `focus_previously_shown_window_queries` confirms views remain attached after hiding a shown window, and both custom
+  view and field acquire successfully with one eligibility read each and one field delegate call.
 
 ### R3 One first responder per window, and repeat acquisition
 
@@ -158,8 +157,9 @@ When a candidate asks while another responder of the same window is first respon
 
 - The base `resignFirstResponder()` on the first responder answers what `canResignFirstResponder` answers: `true` gives
   the role up, `false` keeps it.
-- A successful acquisition by a custom key-input view includes four passes over the custom key-input views in the
-  same window, including the acquiring view. Plain views, text fields and views of other windows receive no reads.
+- A successful acquisition by a custom key-input view includes four passes over the visible hierarchy in the same
+  window, reading custom key-input views in subview order and stopping descent at those views. A hidden subtree is
+  skipped, including the whole window if hidden. Plain views, text fields and views of other windows receive no reads.
   An acquisition by a plain view makes no such passes. The passes follow successful incumbent resignation on transfer.
   The initial eligibility read is the only candidate read on refusal. `focus_control_candidate_refusal` confirms 5
   candidate reads for an acquisition without an incumbent and 1 when the incumbent refuses. For a field subclass
@@ -177,9 +177,10 @@ When a candidate asks while another responder of the same window is first respon
   `focus_transfer_plain_bystanders` records the initial candidate read and incumbent resignation only, with no
   post-resignation eligibility reads. These observations explain the combined logs together with
   `focus_transfer_queries`, which records five total candidate reads in an isolated successful transfer.
-- Unspecified: confirm with a probe — traversal order within each pass, including nested key-input views,
-  hidden views (including descendants of hidden containers), and ineligible views. `focus_nested_eligibility_traversal`
-  records a single acquisition's eligibility sequence before and after reordering siblings at two hierarchy levels.
+- `focus_nested_eligibility_traversal` records one initial candidate read and then four repeats of parent, sibling;
+  after reordering, four repeats of sibling, parent. The candidate and its siblings under the key-input parent and
+  the child of a hidden plain container receive no further reads. Hidden and ineligible key-input views under that
+  parent are also omitted; this setup does not distinguish a filter on those views themselves from stopping descent.
 - `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
   permission transferring it, and one should-begin-editing call on transfer back.
 
@@ -274,8 +275,8 @@ When a candidate asks while another responder of the same window is first respon
 
 - A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder
   reentrantly: record the call log, the answers and both responders' `isFirstResponder`.
-- The traversal order for eligibility reads in nested subtrees or with reordered siblings, and whether hidden or
-  ineligible custom key-input bystanders receive the same reads: record the ordered log of every participant.
+- Put a hidden and an ineligible key-input view directly under a visible plain parent, alongside the acquiring view;
+  record the ordered eligibility log and focus result to distinguish their own filtering from stopping descent.
 - Typing through the system or a hardware keyboard into a focused field (only via the XCUITest route of
   `harness/tests/minimal_scenario.py`, see the TouchEvents memo): log each `insertText(_:)` argument per typed key.
 - `attributedText` after `text` is set (D11), and the field's display of the text.

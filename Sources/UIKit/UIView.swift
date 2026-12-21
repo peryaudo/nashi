@@ -49,14 +49,13 @@ open class UIResponder: NSObject {
     internal func didAcquireFocus() {}
     open func becomeFirstResponder() -> Bool {
         if isFirstResponder { return true }
-        guard let window = focusWindow, !window.isHidden,
+        guard let window = focusWindow,
               canBecomeFirstResponder, focusWindow === window else { return false }
         if isFirstResponder { return true }
         if let previous = window.focusedResponder, previous.focusWindow === window {
             guard previous.resignFirstResponder(), focusWindow === window else { return false }
         }
-        guard !window.isHidden,
-              window.focusedResponder == nil || window.focusedResponder === self ||
+        guard window.focusedResponder == nil || window.focusedResponder === self ||
               window.focusedResponder?.focusWindow !== window else { return false }
         window.focusedResponder = self
         focusOwner = window
@@ -145,8 +144,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var layer: CALayer { backingLayer }
     private var layerSubviews: [UIView] { (layer.sublayers ?? []).compactMap { $0.backingView as? UIView } }
     fileprivate func scanKeyInputEligibility(in window: UIWindow) {
-        guard self === window || self.window === window else { return }
-        if participatesInKeyInputEligibilityScan { _ = canBecomeFirstResponder }
+        guard !isHidden, self === window || self.window === window else { return }
+        if participatesInKeyInputEligibilityScan {
+            _ = canBecomeFirstResponder
+            return
+        }
         for child in layerSubviews { child.scanKeyInputEligibility(in: window) }
     }
     open var subviews: [UIView] {
