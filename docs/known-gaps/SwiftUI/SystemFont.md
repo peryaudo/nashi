@@ -31,9 +31,9 @@ The probe repair discards the two quarantined public ids through `tools/conform 
 
 The oracle produced goldens for nine of the ten public replacement probes. `search_transition_dismiss_inactive_body_counts` remains quarantined because its three oracle runs did not agree. The independent count recording already excludes frames, field state and snapshots, so the remaining disagreement is within cumulative body evaluations. Without repeatable counts, exact inactive-dismissal evaluation counts for this sequence cannot be judged under §7.2.
 
-The new SystemFont judge reports 23/76 passing, 52 failures and one quarantined. Both `field_state`, both `uikit_layout` and both `view_frames` replacements pass. Three new failures accompany the 49 pre-existing differences described above:
+The first replacement-probe judge reported 23/76 passing, 52 failures and one quarantined. Both `field_state`, both `uikit_layout` and both `view_frames` replacements pass. Three new failures accompany the 49 pre-existing differences described above:
 
-- `search_transition_clear_binding_body_counts`: after clearing, the oracle records Banana evaluated once and Cherry twice. The target evaluates both twice. The observations do not establish which returning rows are reevaluated or retained in other filtered lists.
+- `search_transition_clear_binding_body_counts` was a target difference in that judge. The later oracle run quarantined it and removed its golden, so its exact counts are historical observations rather than current requirements.
 - `search_transition_clear_binding_structure` and `search_transition_dismiss_inactive_structure`: the initial large title width is 74.333333 points on the oracle and 77.666667 on the target, and the inline title measures 37 versus 39. These are the existing system-font metric differences.
 
 The initial follow-up lifecycle probes recorded body evaluations and appearances together while clearing `"ap"` or `"ch"` in the original or reversed starting order. Three of the four cases were quarantined because three oracle runs did not agree:
@@ -42,11 +42,11 @@ The initial follow-up lifecycle probes recorded body evaluations and appearances
 - `search_transition_clear_ap_reordered_row_lifecycle`
 - `search_transition_clear_ch_reordered_row_lifecycle`
 
-The fourth case, `search_transition_clear_ch_row_lifecycle`, has a golden. Its oracle body counts stay at 1 for every row, including the three returning rows, while those rows' appearance counts increase to 2 on clearing. The target reevaluates Apple, Apricot and Banana, giving body counts of 2. Together with `search_transition_clear_binding_body_counts` and the three quarantined lifecycle cases, the observations do not establish a repeatable rule for retaining row bodies. The remaining count quarantines cannot be cleared under §7.2 based on these oracle runs. The field-state and geometry results remain available independently of the lifecycle counts.
+The fourth case, `search_transition_clear_ch_row_lifecycle`, initially received a golden and failed on the target. The later oracle run quarantined it and removed its golden. The field-state and geometry results remain available independently of the lifecycle counts.
 
-The latest SystemFont judge reports 23/80 passing, 53 failures and four quarantined. The sole additional target failure is `search_transition_clear_ch_row_lifecycle`; the other 52 failures are the earlier differences described above.
+The initial lifecycle judge reported 23/80 passing, 53 failures and four quarantined. The sole additional target failure is `search_transition_clear_ch_row_lifecycle`; the other 52 failures are the earlier differences described above.
 
-The combined lifecycle recording made it impossible to tell which family caused those three disagreements. The quarantined lifecycle probes were discarded via `tools/conform --discard`. Independent `row_body_counts` and `row_appearances` replacements cover both filters and both starting orders, retaining the goldened combined case as an additional observation.
+The combined lifecycle recording made it impossible to tell which family caused those three disagreements. The quarantined lifecycle probes were discarded via `tools/conform --discard`. Independent `row_body_counts` and `row_appearances` replacements cover both filters and both starting orders, initially retaining the combined case that had received a golden.
 
 All four appearance-only observations now have goldens. For both starting orders, clearing `"ap"` increases the appearance counts of Banana and Cherry to 2, and clearing `"ch"` increases those of Apple, Apricot and Banana to 2. Rows that remain in the filtered list keep an appearance count of 1. The four body-count recordings, which contain only cumulative body counts and the query text, still disagree across three oracle runs:
 
@@ -57,7 +57,7 @@ All four appearance-only observations now have goldens. For both starting orders
 
 The corresponding appearance goldens record the same query sequence in each case. The disagreement is confined to the body-count recording family, including for the original `"ch"` sequence that previously produced a combined golden. The oracle does not establish deterministic per-row reevaluation counts, even after separating appearance callbacks and changing filter and order. Exact body counts cannot be made into repeatable assertions on the evidence available. All stable appearance observations have their own goldens. The four isolated body-count probes and `search_transition_dismiss_inactive_body_counts` remain quarantined under §7.2.
 
-The review-round SystemFont judge reports 27/85 passing, 53 failures and five quarantined. All four new `row_appearances` probes pass on the target. The 53 failures are unchanged from the preceding run.
+The independent-family judge reported 27/85 passing, 53 failures and five quarantined. All four new `row_appearances` probes pass on the target. The 53 failures are unchanged from the preceding run.
 
 The two previously goldened count cases, `search_transition_clear_binding_body_counts` and `search_transition_clear_ch_row_lifecycle`, failed on the target in the earlier judges. Their sources retain all original records and add a capture after a further unchanged 0.12-second run-loop interval to test settling. Both revised probes are now quarantined by the oracle because three runs did not agree. Neither id was in `conformance/PASSING.txt`. Thus even rechecking the original sequences with a further settling observation does not establish repeatable exact reevaluation counts. The oracle has seven public count or lifecycle recordings quarantined, enumerated above, including these two. The repeatable field-state, geometry, structure and appearance observations remain available separately.
 
