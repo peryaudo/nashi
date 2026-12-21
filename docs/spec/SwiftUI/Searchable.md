@@ -181,10 +181,10 @@ The first clear and inactive-dismissal probes disagreed between oracle runs and 
 
 The independent replacement recording families for the original empty → `"ap"` → empty transitions establish these additional answers:
 
-- T7: `search_transition_clear_binding_field_state` records the bound and field text returning to empty, no writes, the placeholder property remaining `"Search"` and zero search bars throughout. `search_transition_clear_binding_view_frames` records all four rows returning at their original frames. `search_transition_clear_binding_uikit_layout` records unchanged bar, field and scroll frames and zero scroll insets. The corresponding `search_transition_clear_binding_body_counts` probe is quarantined, so exact body counts for this transition remain unspecified.
+- T7: `search_transition_clear_binding_field_state` records the bound and field text returning to empty, no writes, the placeholder property remaining `"Search"` and zero search bars throughout. `search_transition_clear_binding_view_frames` records all four rows returning at their original frames. `search_transition_clear_binding_uikit_layout` records unchanged bar, field and scroll frames and zero scroll insets. The corresponding `search_transition_clear_binding_body_counts` probe was quarantined and subsequently discarded, so exact body counts for this transition remain unspecified.
 - T14: `search_transition_dismiss_inactive_field_state` records empty bound and field text after dismissal, one write of `""` and false activation in both owner and child throughout. This extends the observed contradiction of D9 to a query assigned after mount. `search_transition_dismiss_inactive_view_frames` records all four rows returning to their original frames, and `search_transition_dismiss_inactive_uikit_layout` records unchanged UIKit frames and zero scroll insets.
 
-The inactive-dismissal body-count family remains quarantined because three oracle runs did not agree.
+The inactive-dismissal body-count recording was quarantined because three oracle runs did not agree, then discarded in the settled-state follow-up below.
 
 ## Returning row observations
 
@@ -197,7 +197,9 @@ Three of the initial combined lifecycle probes were discarded through `tools/con
 
 All four listed `row_appearances` probes have goldens. Each records one appearance for every row before and after filtering. Clearing `"ap"` increases the appearance counts of Banana and Cherry to 2, and clearing `"ch"` increases those of Apple, Apricot and Banana to 2. Retained rows stay at 1 for both starting orders. These goldens establish the appearance callback behavior for returning rows.
 
-All four listed `row_body_counts` probes remain quarantined because three oracle runs did not agree. The original `search_transition_clear_binding_body_counts` and `search_transition_clear_ch_row_lifecycle` probes were also rechecked with a further 0.12-second run-loop interval without a model assignment. Both are now quarantined and their previous goldens were removed by the oracle. The count observations from those previous sources are historical evidence only. Exact body reevaluation counts and the retention of returning row bodies remain unspecified by the repeatable oracle observations.
+All four listed `row_body_counts` probes were quarantined because three oracle runs did not agree. The original `search_transition_clear_binding_body_counts` and `search_transition_clear_ch_row_lifecycle` probes were also rechecked with a further 0.12-second run-loop interval without a model assignment. Both were quarantined and their previous goldens were removed by the oracle. The count observations from those previous sources are historical evidence only. Exact body reevaluation counts and the retention of returning row bodies remain unspecified by the repeatable oracle observations.
+
+The six isolated body-count probes were subsequently discarded under ADR-0075 and replaced with `search_transition_clear_ap_row_settled_body_evaluations`, `search_transition_clear_ap_reordered_row_settled_body_evaluations`, `search_transition_clear_ch_row_settled_body_evaluations`, `search_transition_clear_ch_reordered_row_settled_body_evaluations`, `search_transition_clear_binding_settled_body_evaluations` and `search_transition_dismiss_inactive_settled_body_evaluations`. All six public goldens record false for the owner, content and every named row during the unchanged 0.12-second interval after settling the final clear or dismissal for 0.12 seconds. The combined `search_transition_clear_ch_row_lifecycle` remains quarantined because the recorded transition totals vary on the simulator. Its appearance and settled-state observations have separate goldens.
 
 ## Not probed
 

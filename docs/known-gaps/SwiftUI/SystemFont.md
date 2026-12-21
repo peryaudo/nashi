@@ -85,4 +85,15 @@ One distinct unanswered observation is whether any body evaluations occur in an 
 
 `search_transition_clear_ch_row_lifecycle` stays quarantined under §7.2. Its cumulative body and appearance totals varied on the simulator itself, and the distinct settled-state question for its setup is covered by `search_transition_clear_ch_row_settled_body_evaluations`. The returning-row appearance question already has a repeatable golden in `search_transition_clear_ch_row_appearances`. The six discarded transition-total recordings likewise varied on the simulator and cannot establish exact transition evaluation counts. No new probe records those totals.
 
-The settled-state behavior awaits an oracle answer. The previous goldens establish the separately recorded transition field state, geometry and returning-row appearances, without establishing reevaluation during an unchanged interval. Three agreeing simulator runs are required for each new probe before its readings can become an implementation requirement. Holdout coverage also includes settled-state evaluation with other inputs in SwiftUI/SystemFont, with details protected under `conformance/holdout/`.
+The oracle produced goldens for all six settled-state replacements:
+
+- `search_transition_clear_ap_reordered_row_settled_body_evaluations`
+- `search_transition_clear_ap_row_settled_body_evaluations`
+- `search_transition_clear_binding_settled_body_evaluations`
+- `search_transition_clear_ch_reordered_row_settled_body_evaluations`
+- `search_transition_clear_ch_row_settled_body_evaluations`
+- `search_transition_dismiss_inactive_settled_body_evaluations`
+
+Each records false for the owner, content, Apple, Apricot, Banana and Cherry during the second 0.12-second interval. These observations establish quiescence for the tested sequences after settling. They leave the cumulative transition evaluation counts unspecified. The only remaining public quarantine for this repair is `search_transition_clear_ch_row_lifecycle`.
+
+The follow-up SystemFont judge reports 33/85 passing, 51 failures and one quarantined. This is six more passes than the preceding judge with the same number of failures. The existing implementation already exhibits the settled-state behavior. The earlier system-font metric and preference-delivery differences remain as recorded above and in the linked area memos.
