@@ -1177,12 +1177,9 @@ def job_app_scenario(job):
 def job_app_launch(job):
     """Standalone launch version 1 (oracle/README.md)."""
     run = run_module()
-    sys.path.insert(0, os.path.join(ROOT, "oracle", "OracleHost"))
-    import app_launch
-    from pathlib import Path
     try:
         worktree = asking_worktree(job)
-        relative = app_launch.source_path(job.get("source_dir"))
+        relative = run.launch_source_path(job.get("source_dir"))
         if job.get("probes") != [] or "area" in job:
             raise Refused(EXIT_UNUSABLE, "app-launch names no probes or area")
         synced = ("oracle/ORACLE_ENV.json", "oracle/OracleHost/run.py",
@@ -1194,9 +1191,9 @@ def job_app_launch(job):
                 if not archive.getmember(relative).isdir():
                     raise ValueError("app source must be a directory")
             prefix = relative + "/"
-            digest = app_launch.source_digest({key[len(prefix):]: value for key, value in digests.items()
+            digest = run.launch_source_digest({key[len(prefix):]: value for key, value in digests.items()
                                                if key.startswith(prefix)})
-            if app_launch.fingerprint(Path(worktree) / relative) != digest:
+            if run.launch_fingerprint(os.path.join(worktree, relative)) != digest:
                 raise ValueError("app source changed during snapshot")
             status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
             reached()
@@ -1213,7 +1210,7 @@ def job_app_launch(job):
                 "--root tree --work work/app-launch --source " + relative,
                 timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-launch report")
-            app_launch.validate_report(report, status, digest, digests["oracle/ORACLE_ENV.json"])
+            run.validate_launch_report(report, status, digest, digests["oracle/ORACLE_ENV.json"])
             return report
     except Refused as error:
         return {"result": 1, "ok": False, "exit": error.status, "error": str(error)}

@@ -17,6 +17,7 @@ import hashlib
 import json
 import math
 import os
+from pathlib import Path
 import platform
 import plistlib
 import re
@@ -191,6 +192,58 @@ def scenario_logs_valid(step, prefix):
     logs = step.get("logs")
     return isinstance(logs, list) and all(isinstance(line, str) and line.startswith(prefix)
                                          and "\n" not in line for line in logs)
+
+
+# Standalone launch inputs and report (oracle/README.md, version 1).
+
+def launch_source_path(value):
+    # Restrict jobs to app inputs, away from the oracle infrastructure and probes.
+    if not isinstance(value, str) or not re.fullmatch(
+            r"(?:apps|Tests|harness/tests|\.build/app-launch)/[A-Za-z0-9_./-]+", value):
+        raise ValueError("app source must be a worktree-relative app directory")
+    if any(part in ("", ".", "..") or (part.startswith(".") and part != ".build")
+           for part in value.split("/")):
+        raise ValueError("invalid app source path")
+    return value
+
+
+def launch_source_digest(files):
+    return sha256(json.dumps(sorted(files.items()), ensure_ascii=True).encode())
+
+
+def launch_fingerprint(directory):
+    directory = Path(directory)
+    files = {}
+    def visit(path):
+        if not stat.S_ISDIR(path.lstat().st_mode):
+            raise ValueError("app source directory must be a real directory")
+        names = sorted(p for p in path.iterdir() if not p.name.startswith("."))
+        if len({p.name.casefold() for p in names}) != len(names):
+            raise ValueError("case-colliding app source entries")
+        for child in names:
+            if stat.S_ISDIR(child.lstat().st_mode):
+                visit(child)
+            else:
+                files[child.relative_to(directory).as_posix()] = sha256(read_regular(child, "app source"))
+    visit(directory)
+    if not files:
+        raise ValueError("empty app source")
+    return launch_source_digest(files)
+
+
+def validate_launch_report(report, status, digest, environment):
+    if (not isinstance(report, dict) or type(report.get("result")) is not int
+            or report["result"] != 1 or type(report.get("exit")) is not int
+            or report["exit"] != status or status not in (0, 2, 3, 4)
+            or report.get("ok") is not (status == 0)):
+        raise ValueError("invalid app-launch report")
+    if status == 0:
+        if (report.get("source_sha256") != digest or report.get("oracle_env_sha256") != environment
+                or not isinstance(report.get("lines"), list)
+                or any(not isinstance(line, str) or "\n" in line or "\r" in line for line in report["lines"])):
+            raise ValueError("app-launch report has invalid inputs or lines")
+    elif not isinstance(report.get("error"), str) or not report["error"]:
+        raise ValueError("app-launch failure has no diagnostic")
 
 
 def strict_json(data, what):

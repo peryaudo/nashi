@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import plistlib
 import re
-import stat
 import subprocess
 import time
 
@@ -16,40 +15,6 @@ from app_tree import uninstall_if_present
 BUNDLE_ID = "dev.nashi.OracleLaunch"
 PREFIX = "NASHI_LAUNCH: "
 END = "NASHI_LAUNCH_ACTIVE"
-
-
-def source_path(value):
-    # Restrict jobs to app inputs, away from the oracle infrastructure and probes.
-    if not isinstance(value, str) or not re.fullmatch(
-            r"(?:apps|Tests|harness/tests|\.build/app-launch)/[A-Za-z0-9_./-]+", value):
-        raise ValueError("app source must be a worktree-relative app directory")
-    if any(part in ("", ".", "..") or (part.startswith(".") and part != ".build")
-           for part in value.split("/")):
-        raise ValueError("invalid app source path")
-    return value
-
-
-def source_digest(files):
-    return run.sha256(json.dumps(sorted(files.items()), ensure_ascii=True).encode())
-
-
-def fingerprint(directory):
-    files = {}
-    def visit(path):
-        if not stat.S_ISDIR(path.lstat().st_mode):
-            raise ValueError("app source directory must be a real directory")
-        names = sorted(p for p in path.iterdir() if not p.name.startswith("."))
-        if len({p.name.casefold() for p in names}) != len(names):
-            raise ValueError("case-colliding app source entries")
-        for child in names:
-            if stat.S_ISDIR(child.lstat().st_mode):
-                visit(child)
-            else:
-                files[child.relative_to(directory).as_posix()] = run.sha256(run.read_regular(child, "app source"))
-    visit(directory)
-    if not files:
-        raise ValueError("empty app source")
-    return source_digest(files)
 
 
 def records(data):
@@ -141,21 +106,6 @@ def capture(app, work, pin):
         run.simctl(["uninstall", udid, BUNDLE_ID], "uninstalling launch app")
 
 
-def validate_report(report, status, digest, environment):
-    if (not isinstance(report, dict) or type(report.get("result")) is not int
-            or report["result"] != 1 or type(report.get("exit")) is not int
-            or report["exit"] != status or status not in (0, 2, 3, 4)
-            or report.get("ok") is not (status == 0)):
-        raise ValueError("invalid app-launch report")
-    if status == 0:
-        if (report.get("source_sha256") != digest or report.get("oracle_env_sha256") != environment
-                or not isinstance(report.get("lines"), list)
-                or any(not isinstance(line, str) or "\n" in line or "\r" in line for line in report["lines"])):
-            raise ValueError("app-launch report has invalid inputs or lines")
-    elif not isinstance(report.get("error"), str) or not report["error"]:
-        raise ValueError("app-launch failure has no diagnostic")
-
-
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True, type=Path)
@@ -168,8 +118,8 @@ def main(argv=None):
         differences = run.environment_differences(args.root, pin)
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
-        source = args.root.resolve() / source_path(args.source)
-        digest = fingerprint(source)
+        source = args.root.resolve() / run.launch_source_path(args.source)
+        digest = run.launch_fingerprint(source)
         work = args.work.resolve()
         run.empty_directory(work)
         app = build(source, work, pin)

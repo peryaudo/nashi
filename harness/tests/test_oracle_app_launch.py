@@ -59,12 +59,12 @@ class LaunchTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as scratch:
             root = Path(scratch)
             (root / "main.swift").write_text("source")
-            digest = app_launch.fingerprint(root)
+            digest = app_launch.run.launch_fingerprint(root)
             (root / ".local").write_text("ignored")
-            self.assertEqual(app_launch.fingerprint(root), digest)
+            self.assertEqual(app_launch.run.launch_fingerprint(root), digest)
             (root / "Main.swift").write_text("collision")
             with self.assertRaisesRegex(ValueError, "case-colliding"):
-                app_launch.fingerprint(root)
+                app_launch.run.launch_fingerprint(root)
             (root / "Main.swift").unlink()
             for kind in ("link", "fifo"):
                 path = root / kind
@@ -73,14 +73,14 @@ class LaunchTests(unittest.TestCase):
                 else:
                     os.mkfifo(path)
                 with self.assertRaisesRegex(ValueError, "regular file"):
-                    app_launch.fingerprint(root)
+                    app_launch.run.launch_fingerprint(root)
                 path.unlink()
 
     def test_source_path_validation(self):
-        self.assertEqual(app_launch.source_path(".build/app-launch/test/src"), ".build/app-launch/test/src")
+        self.assertEqual(app_launch.run.launch_source_path(".build/app-launch/test/src"), ".build/app-launch/test/src")
         for invalid in ("apps/../oracle", "/tmp/app", "harness/tests/../../oracle", "apps//test", "oracle/queue"):
             with self.assertRaises(ValueError):
-                app_launch.source_path(invalid)
+                app_launch.run.launch_source_path(invalid)
 
     def test_daemon_returns_only_matching_source_report(self):
         daemon = load("launch_daemon", ROOT / "harness/oracle-daemon")
@@ -91,7 +91,7 @@ class LaunchTests(unittest.TestCase):
             (source / "main.swift").write_text(SOURCE)
             relative = str(source.relative_to(ROOT))
             job = {"kind": "app-launch", "worktree": str(ROOT), "source_dir": relative, "probes": []}
-            report = {"result": 1, "exit": 0, "ok": True, "source_sha256": app_launch.fingerprint(source),
+            report = {"result": 1, "exit": 0, "ok": True, "source_sha256": app_launch.run.launch_fingerprint(source),
                       "oracle_env_sha256": app_launch.run.sha256((ROOT / "oracle/ORACLE_ENV.json").read_bytes()),
                       "lines": ["main", "will key window false", "active"]}
             def remote(script, **kwargs):
@@ -110,11 +110,11 @@ class LaunchTests(unittest.TestCase):
     def test_report_validation(self):
         report = {"result": 1, "exit": 0, "ok": True, "source_sha256": "source",
                   "oracle_env_sha256": "env", "lines": ["main", "active"]}
-        app_launch.validate_report(report, 0, "source", "env")
+        app_launch.run.validate_launch_report(report, 0, "source", "env")
         for key, value in (("result", True), ("exit", False), ("source_sha256", "other"),
                            ("lines", [1]), ("lines", ["a\nb"])):
             with self.assertRaises(ValueError):
-                app_launch.validate_report(dict(report, **{key: value}), 0, "source", "env")
+                app_launch.run.validate_launch_report(dict(report, **{key: value}), 0, "source", "env")
 
 
 def live():

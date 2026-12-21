@@ -20,9 +20,9 @@ import run
 
 def compare(source, golden):
     pin, environment = run.load_pin(ROOT)
-    digest = app_launch.fingerprint(source)
+    digest = run.launch_fingerprint(source)
     report = run.strict_json(run.read_regular(golden, "launch golden"), "launch golden")
-    app_launch.validate_report(report, 0, digest, environment)
+    run.validate_launch_report(report, 0, digest, environment)
     locale = pin["locale"]
     language = re.split(r"[_-]", locale)[0]
     env = {key: value for key, value in os.environ.items() if not key.startswith("NASHI_SYSTEM_FONT_")}
