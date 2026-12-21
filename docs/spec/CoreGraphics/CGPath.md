@@ -704,6 +704,10 @@ Rectangles recognized
   and agree with their corresponding transformed copies or builders. None equals the plain
   or hand-drawn comparison. The reflected copy is not recognized, leaves the output
   untouched, and retains the distinction from the hand-drawn path.
+  `recognition_reflection_roundtrip` applies the same exact reflection matrix (-1, 1)
+  twice through transformed mutable copies. It records recognition after each reflection,
+  the restored output rectangle, equality with the original, and hash agreement when equal.
+  The oracle answer is pending.
 - U40. The same for a zero-width rectangle, an empty path, a move only, a rectangle with a lone move before
   or after it, and two equal rectangles.
 - U41. The stored rectangle is standardized? (Negative size, other start corner.) Is it left alone when the
@@ -771,6 +775,11 @@ Equality
   pairs distinguish whether closing any second contour removes the construction distinction.
   The paths compare unequal before appending, equal after adding the open triangle, and
   equal after closing it. Hashes also agree at both equal comparisons.
+  `equality_rectangle_quadratic_subpath` uses the same generated and hand-drawn
+  rectangles but adds a single quadratic from (60, 70) to (80, 70) with control (70, 85).
+  Equality and hash agreement for equal pairs before and after closing the second
+  subpath distinguish the single curved contour from the two-line triangle.
+  The oracle answer is pending.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -784,14 +793,8 @@ Equality
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
 - Exact interior boundary points of curve segments beyond the circle and quadratic samples in U48.
-- Whether a second subpath containing a single curved segment that can enclose an area
-  removes the construction distinction in the same way as the open triangle. Compare
-  a generated (10, 20, 30, 40) rectangle with its hand-drawn equivalent after adding
-  a quadratic from (60, 70) to (80, 70) with control (70, 85).
 - Whether a builder rectangle transformed by an oblique rotation retains construction
-  information in equality with a hand-drawn transformed element sequence. Whether a second
-  exact reflection restores rectangle recognition and equality with the original after the
-  first reflection made recognition false.
+  information in equality with a hand-drawn transformed element sequence.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
