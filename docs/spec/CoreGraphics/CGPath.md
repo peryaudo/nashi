@@ -681,6 +681,15 @@ Rectangles recognized
   information survives the two copies. Both copies are recognized as rectangles; the restored
   rectangle is (10, 20, 30, 40), compares equal to the original, and has agreeing hashes.
   The approximate quarter-turn constructor in `recognition_quarter` differs: isRect is false.
+  `recognition_exact_quarter_builders` passes the same exact quarter-turn matrix directly to
+  the rectangle initializer and mutable builder, recording recognition, output rectangles,
+  and equality against each other, the transformed copy, the plain transformed rectangle,
+  and a hand-drawn rectangle in transformed element order.
+  `recognition_exact_half_turn_copy` and `recognition_exact_reflection_copy` use diagonal
+  matrices (-1, -1) and (-1, 1) in mutable copies. Each records recognition and its output
+  rectangle, and equality with the same transform passed to the initializer and with the
+  plain transformed rectangle and the hand-drawn transformed element sequence.
+  The three oracle answers are pending.
 - U40. The same for a zero-width rectangle, an empty path, a move only, a rectangle with a lone move before
   or after it, and two equal rectangles.
 - U41. The stored rectangle is standardized? (Negative size, other start corner.) Is it left alone when the
@@ -742,6 +751,11 @@ Equality
   Every pair compares equal and has agreeing hashes, and none is recognized as a rectangle.
   Thus the construction distinction of `equality_rectangle_second_subpath` does not persist
   for the two completed rectangle subpaths in `recognition_mixed_rectangles`.
+  `equality_rectangle_triangle_subpath` compares a generated rectangle (10, 20, 30, 40)
+  with its hand-drawn equivalent before and after appending a triangle at (60, 70),
+  (80, 70), (70, 85), first open and then closed. Equality and hash agreement for equal
+  pairs distinguish whether closing any second contour removes the construction distinction.
+  The oracle answer is pending.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -755,14 +769,6 @@ Equality
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
 - Exact interior boundary points of curve segments beyond the circle and quadratic samples in U48.
-- Whether the equality rule for two completed rectangles also applies when the same second
-  subpath is a closed triangle or an open triangle with two lines. Compare a generated
-  (10, 20, 30, 40) rectangle and its hand-drawn equivalent after adding that contour at
-  (60, 70), (80, 70), (70, 85).
-- The exact axis-swap matrix used in `recognition_rotation_roundtrip` is only recorded on
-  a copy. Whether passing it directly to either rectangle builder gives the same recognition
-  and equality, and whether an exact half turn or a reflection is recognized on a copy,
-  are unobserved.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
