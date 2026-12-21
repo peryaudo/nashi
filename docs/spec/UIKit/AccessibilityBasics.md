@@ -165,7 +165,32 @@ means added to the root view of the key window and laid out before reading.
 - Q11. `UIAccessibilityTraits` algebra: `[.button, .selected].rawValue` equals the or of the two raw values; `init(rawValue:)`
   keeps undocumented bits (round-trip of `1 << 53`). Unspecified: confirm with a probe.
 
-## Not probed
+## Probe coverage
 
-All of Q1–Q11. Probes of the area record them; at most thirty public probes, as the item fixes. The inputs that settle
-each are those named in its question.
+The compile probes reference every declaration listed for this area in `api-docs/UIKit.json`. Thirty public behavior
+probes cover Q1–Q11 and the tree entry. The oracle has yet to run them.
+
+| Question | Public probes |
+|---|---|
+| Q1 | `trait_constants`, `trait_union`, `trait_removal` (all twenty constants) |
+| Q2 | `view_defaults` (in the key window and after removal) |
+| Q3 | `nested_frame`, `scrolled_frame`, `scaled_frame` |
+| Q4 | `view_property_writes`, `frame_override` |
+| Q5 | `label_defaults`, `label_empty_text`, `label_text_changes`, `label_attributed_text` |
+| Q6 | `label_disabled` |
+| Q7 | `switch_state`, `slider_value`, `segmented_selection`, `text_field_contents`, `search_text_contents`, `refresh_state`, `control_state`, `image_view_content`, `search_bar_contents` |
+| Q8 | `control_state` |
+| Q9 | `navigation_inline`, `navigation_large`, `hosting_navigation_inline`, `hosting_navigation_large` |
+| Q10 | `view_visibility` |
+| Q11 | `trait_union`, `trait_removal`, `trait_raw_round_trip` |
+| Tree entry | `snapshot_accessibility` (the same child before and after deactivation) |
+
+The host-window probes attach their views to the root controller of the key window and remove them before returning.
+If the runner starts without a key window, the probe creates a temporary one and tears it down. The control value strings
+use the oracle's pinned `en_US_POSIX` locale and UTC time zone (`oracle/ORACLE_ENV.json`); the probes leave the process
+settings alone. The title probes attach a child controller for the two layout observations and remove it after reading.
+They do not establish whether an accessibility client is active or why the first app's recorded titles differ.
+
+The holdout covers raw-value round trips, view property writes and nil, frame overrides and nesting, label overrides,
+switch state changes and text-field contents. The same behaviors are covered in the public set with other inputs.
+The protected sources are under `conformance/holdout/`.
