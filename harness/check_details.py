@@ -118,9 +118,30 @@ def scenario_details(lines):
     return found
 
 
+# The other live oracle judges: what their own tool lines, a daemon error and a failed assertion
+# say, without the paths, request ids and hashes that change from run to run.
+ORACLE_LIVE = re.compile(r"python3 harness/tests/test_oracle_\w+\.py --live$")
+ORACLE_LIVE_LINE = re.compile(r'(?:"error": "(.*)",?|(AssertionError: .*)|([a-z][\w-]*(?: [a-z][\w-]*)?: .*))$')
+ORACLE_LIVE_QUIET = ("oracle-request: ", "make check: ")
+
+
+def oracle_live_details(lines):
+    found = set()
+    for line in lines:
+        match = ORACLE_LIVE_LINE.fullmatch(line.strip())
+        if not match or line.strip().startswith(ORACLE_LIVE_QUIET) or re.search(r": PASS\b", line):
+            continue
+        text = "error: " + match[1] if match[1] is not None else match[2] or match[3]
+        text = re.sub(r"/\S+", "<path>", text)
+        found.add(re.sub(r"\b(?:[0-9a-f]{12,}|[0-9a-f-]*\d{6,}[0-9a-f-]*)\b", "<id>", text)[:200])
+    return found
+
+
 def details(command, lines, preland):
     if command == APP_SCENARIO_LIVE:
         return scenario_details(lines)
+    if ORACLE_LIVE.match(command):
+        return oracle_live_details(lines)
     if lint_lines(command, preland):
         return {(case[1] if (case := UNITTEST.fullmatch(line)) else line.strip())
                 for line in without_unittest_chatter(lines) if line.strip()

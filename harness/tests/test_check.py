@@ -107,6 +107,23 @@ class CheckOwners(unittest.TestCase):
                          {"Invalid live first-app trees: missing step country"})
         self.assertEqual(details(judge, ["oracle-request: the daemon did not answer"], False), set())
 
+    def test_the_other_live_oracle_judges_name_what_they_failed_on(self):
+        from check_details import details
+        judge = "python3 harness/tests/test_oracle_app_launch.py --live"
+        build = ["app-launch-log: Command '['/w/nashi', 'build', '/w/.build/app-launch/tmp124ogxw0/src']' returned non-zero exit status 3.",
+                 "{", ' "ok": true,', ' "source_sha256": "a8eae35e25eb13700e283319766ad1f7aee181f0e2dd9d337d1aedf84ca5a0e0",',
+                 ' "id": "001797831554192-2946e367",', "}", "make check: FAILED (status 1): " + judge]
+        launch = ["{", ' "ok": false,', ' "error": "ValueError: launch console failed (status 17)",', ' "id": "001797832660669-5026276f",', "}"]
+        again = [line.replace("001797832660669-5026276f", "001797833000000-0a0b0c0d") for line in launch]
+        self.assertEqual(details(judge, build, False),
+                         {"app-launch-log: Command '['<path> 'build', '<path> returned non-zero exit status 3."})
+        self.assertEqual(details(judge, launch, False), {"error: ValueError: launch console failed (status 17)"})
+        self.assertEqual(details(judge, again, False), details(judge, launch, False))
+        tree = "python3 harness/tests/test_oracle_app_tree.py --live"
+        self.assertEqual(details(tree, ["oracle app-tree: PASS (source ab, environment cd)"], False), set())
+        self.assertEqual(details(tree, ["AssertionError: 2 != 1"], False), {"AssertionError: 2 != 1"})
+        self.assertEqual(details(tree, ["oracle-request: the daemon did not answer"], False), set())
+
     def test_scenario_and_api_usage_run_in_separate_phases_after_cloning(self):
         main = CHECK["main"]
         clone = CHECK["CLONE_APPS"]
