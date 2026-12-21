@@ -1,0 +1,86 @@
+{
+  "probe": "SwiftUI/Searchable/initial_binding",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "Cherry": 1,
+        "content": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": "ch"
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Cherry": [32.0, 183.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "initialLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Cherry": [32.0, 183.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "initialBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "initialFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "initialFieldTexts",
+      "kind": "value",
+      "value": ["ch"]
+    },
+    {
+      "key": "initialPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "initialSearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initialScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "initialScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3e3c8941b848b8564b859d3b5ce3f57cf9dd00f6184df0e5feab98b23800157"
+}

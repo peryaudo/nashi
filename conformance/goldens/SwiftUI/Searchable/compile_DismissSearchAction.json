@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Searchable/compile_DismissSearchAction",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "188a2a5c779378981a7e75ccd933e50627ef4f85328f3735536b1bc1ade8a9ed"
+}

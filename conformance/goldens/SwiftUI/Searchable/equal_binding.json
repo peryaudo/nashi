@@ -1,0 +1,170 @@
+{
+  "probe": "SwiftUI/Searchable/equal_binding",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "content": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": "ap"
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "initialLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "initialBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "initialFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "initialFieldTexts",
+      "kind": "value",
+      "value": ["ap"]
+    },
+    {
+      "key": "initialPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "initialSearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initialScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "initialScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "content": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Text",
+      "kind": "value",
+      "value": "ap"
+    },
+    {
+      "key": "step0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0OuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step0LocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step0BarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "step0FieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "step0FieldTexts",
+      "kind": "value",
+      "value": ["ap"]
+    },
+    {
+      "key": "step0Placeholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "step0SearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0ScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step0ScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b484ca95220b80372f6344686b5063cdeaf165e3066301b71bd56622dd0c4c1"
+}

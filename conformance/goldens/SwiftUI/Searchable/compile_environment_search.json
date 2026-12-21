@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Searchable/compile_environment_search",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20a4f5c11ade0f83d27910502113f534bb767cca2894761f16c26cec633b3129"
+}

@@ -1,0 +1,275 @@
+{
+  "probe": "SwiftUI/Searchable/marble_lantern",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "Banana": 1,
+        "content": 3,
+        "owner": 1
+      }
+    },
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": "ba"
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialIsSearching",
+      "kind": "value",
+      "value": {
+        "child": false,
+        "owner": false
+      }
+    },
+    {
+      "key": "initialOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Banana": [32.0, 183.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "initialLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Banana": [32.0, 183.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "initialBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "initialFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "initialFieldTexts",
+      "kind": "value",
+      "value": ["ba"]
+    },
+    {
+      "key": "initialPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "initialSearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initialScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "initialScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "Banana": 1,
+        "content": 3,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Text",
+      "kind": "value",
+      "value": "ba"
+    },
+    {
+      "key": "step0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0IsSearching",
+      "kind": "value",
+      "value": {
+        "child": false,
+        "owner": false
+      }
+    },
+    {
+      "key": "step0OuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Banana": [32.0, 183.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step0LocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Banana": [32.0, 183.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step0BarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "step0FieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "step0FieldTexts",
+      "kind": "value",
+      "value": ["ba"]
+    },
+    {
+      "key": "step0Placeholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "step0SearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0ScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step0ScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "dismissedCounts",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 1,
+        "content": 5,
+        "owner": 2
+      }
+    },
+    {
+      "key": "dismissedText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "dismissedWrites",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "dismissedIsSearching",
+      "kind": "value",
+      "value": {
+        "child": false,
+        "owner": false
+      }
+    },
+    {
+      "key": "dismissedOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "Banana": [32.0, 303.0, 51.0, 30.0],
+        "Cherry": [32.0, 363.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "dismissedLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "Banana": [32.0, 303.0, 51.0, 30.0],
+        "Cherry": [32.0, 363.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "dismissedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "dismissedFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "dismissedFieldTexts",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "dismissedPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "dismissedSearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dismissedScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "dismissedScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6b80c2e864e57350449faf92df09a503c6dd14c19eb5a55710c2f4990e7b046"
+}

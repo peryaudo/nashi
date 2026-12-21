@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Searchable/compile_searchable_prompts",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79cdcb12be8e187dc13a58626fa8d51146305313fd782a323c33b1f9029bbf32"
+}
