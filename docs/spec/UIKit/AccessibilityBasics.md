@@ -165,10 +165,19 @@ means added to the root view of the key window and laid out before reading.
 - Q11. `UIAccessibilityTraits` algebra: `[.button, .selected].rawValue` equals the or of the two raw values; `init(rawValue:)`
   keeps undocumented bits (round-trip of `1 << 53`). Unspecified: confirm with a probe.
 
+## Oracle observation: refresh control setup
+
+The first oracle run of `refresh_state` ended the process when a newly initialized `UIRefreshControl` was added directly
+to the ordinary root `UIView`; the exception reported that the refresh control could not find an associated scroll view.
+The probe now installs the control through the documented `UIScrollView.refreshControl` property (see
+https://developer.apple.com/documentation/uikit/uiscrollview/refreshcontrol), then observes its initial and refreshing
+states in the window. The refresh control requires an associated scroll view for this setup; the repaired probe awaits
+an oracle answer.
+
 ## Probe coverage
 
 The compile probes reference every declaration listed for this area in `api-docs/UIKit.json`. Thirty public behavior
-probes cover Q1–Q11 and the tree entry. The oracle has yet to run them.
+probes cover Q1–Q11 and the tree entry. The first oracle run recorded the compile and behavior probes except `refresh_state`, which was repaired for a fresh run.
 
 | Question | Public probes |
 |---|---|

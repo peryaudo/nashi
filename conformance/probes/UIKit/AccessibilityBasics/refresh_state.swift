@@ -24,10 +24,16 @@ func probe_UIKit_AccessibilityBasics_refresh_state(_ r: Recorder) {
         return
     }
     r.record("rootAvailable", true)
+    let scroll = UIScrollView(frame: CGRect(x: 20, y: 40, width: 160, height: 200))
+    scroll.contentSize = CGSize(width: 160, height: 400)
     let view = UIRefreshControl()
-    view.frame = CGRect(x: 20, y: 40, width: 160, height: 44)
-    root.view.addSubview(view)
-    defer { view.removeFromSuperview() }
+    root.view.addSubview(scroll)
+    defer {
+        view.endRefreshing()
+        scroll.refreshControl = nil
+        scroll.removeFromSuperview()
+    }
+    scroll.refreshControl = view
     root.view.layoutIfNeeded()
     r.record("initial.element", view.isAccessibilityElement)
     r.record("initial.label", view.accessibilityLabel)
@@ -40,5 +46,4 @@ func probe_UIKit_AccessibilityBasics_refresh_state(_ r: Recorder) {
     r.record("refreshing.value", view.accessibilityValue)
     r.record("refreshing.traits", view.accessibilityTraits.rawValue)
     r.record("refreshing.frame", rectValues(view.accessibilityFrame), as: .geometry)
-    view.endRefreshing()
 }
