@@ -6,6 +6,9 @@ import CoreGraphics
 internal import NashiFontBackend
 internal import NashiRuntime
 
+@_silgen_name("_NashiFillGlyphOutlines")
+private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
+
 // Font and localization resolution are deferred until the view is placed in its environment.
 extension Font {
     private func resolvedUIFont() -> UIFont {
@@ -68,9 +71,14 @@ extension Text {
 
     @MainActor internal static func measure(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
                                             alignment: TextAlignment, direction: LayoutDirection) -> CGSize {
+        layout(text, font: font, face: face, proposal: proposal, alignment: alignment, direction: direction).size
+    }
+
+    @MainActor private static func layout(_ text: String, font: UIFont, face: FontFace, proposal: CGSize,
+                                          alignment: TextAlignment, direction: LayoutDirection) -> (size: CGSize, lines: [(String, CGRect)]) {
         let scale = UIScreen.main.scale
         func rounded(_ value: CGFloat) -> CGFloat { (value * scale).rounded(.up) / scale }
-        guard !text.isEmpty else { return CGSize(width: 0, height: 14) }
+        guard !text.isEmpty else { return (CGSize(width: 0, height: 14), []) }
         func supports(_ face: FontFace, _ text: String) -> Bool {
             face.supports(text, canonicalForms: {
                 [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping]
@@ -109,9 +117,11 @@ extension Text {
         }
         let limit = proposal.width.isFinite ? max(0, proposal.width) : .greatestFiniteMagnitude
         var widths: [(full: CGFloat, visible: CGFloat)] = []
+        var lines: [String] = []
         func append(_ line: String) {
             let visible = String(line.reversed().drop(while: \.isWhitespace).reversed())
             widths.append((width(line), width(visible)))
+            lines.append(line)
         }
         for paragraph in text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline) {
             let line = String(paragraph)
@@ -151,7 +161,7 @@ extension Text {
             for line in wrapped { append(String(line)) }
         }
         let lineHeight = rounded(font.lineHeight)
-        guard lineHeight.isFinite, lineHeight > 0 else { return .zero }
+        guard lineHeight.isFinite, lineHeight > 0 else { return (.zero, []) }
         let count: Int
         if proposal.height.isFinite {
             let fitted = min(CGFloat(widths.count), max(0, proposal.height / lineHeight))
@@ -162,7 +172,54 @@ extension Text {
         let frames = alignedLineFrames(Array(widths.prefix(count)), lineHeight: lineHeight,
                                        alignment: alignment, direction: direction)
         let boundsWidth = frames.map(\.maxX).max() ?? 0
-        return CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: CGFloat(count) * lineHeight)
+        return (CGSize(width: limit == 0 ? 0 : rounded(boundsWidth), height: CGFloat(count) * lineHeight), Array(zip(lines, frames)))
+    }
+
+    @MainActor internal static func image(_ text: String, font: UIFont, face: FontFace, rect: CGRect,
+                                          visible: CGRect, environment: EnvironmentValues) -> UIImage? {
+        guard !text.isEmpty, !visible.isEmpty else { return nil }
+        let scale = UIScreen.main.scale
+        guard let width = Int(exactly: (visible.width * scale).rounded(.up)),
+              let height = Int(exactly: (visible.height * scale).rounded(.up)),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        let layout = layout(text, font: font, face: face, proposal: rect.size,
+                            alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
+        context.scaleBy(x: scale, y: scale)
+        context.setFillColor(gray: environment.colorScheme == .dark ? 1 : 0, alpha: 1)
+        let fallback = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? SystemFontFaces.bold : SystemFontFaces.regular
+        for (line, frame) in layout.lines {
+            var x = rect.minX - visible.minX + frame.minX
+            let baseline = visible.maxY - rect.minY - frame.minY - font.ascender
+            var run = ""
+            var current = face
+            func flush() {
+                guard !run.isEmpty else { return }
+                context.saveGState()
+                context.translateBy(x: x, y: baseline)
+                let ratio = font.pointSize / CGFloat(current.units)
+                context.scaleBy(x: ratio, y: ratio)
+                nashiFillGlyphOutlines(context, current.outlines(run))
+                context.restoreGState()
+                x += current.measure(run, member: "Text glyph outlines").0 * ratio
+                run = ""
+            }
+            for character in line {
+                if character == "\t" {
+                    flush()
+                    let start = rect.minX - visible.minX + frame.minX
+                    x = start + ((x - start) / 28).rounded(.down) * 28 + 28
+                    continue
+                }
+                let cluster = String(character)
+                let selected = face.supports(cluster, canonicalForms: { [$0.precomposedStringWithCanonicalMapping, $0.decomposedStringWithCanonicalMapping] }) ? face : fallback
+                if selected !== current { flush(); current = selected }
+                run += cluster
+            }
+            flush()
+        }
+        guard let image = context.makeImage() else { return nil }
+        return UIImage(cgImage: image, scale: scale, orientation: .up)
     }
 
     internal static func alignedLineFrames(_ widths: [(full: CGFloat, visible: CGFloat)], lineHeight: CGFloat,

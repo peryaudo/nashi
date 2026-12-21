@@ -283,3 +283,14 @@ The target unit tests `test_swiftui_text_line_alignment` and `test_build_compile
 - Explicit `specifier:` on Bool and Character, including alternate numeric and textual conversions, remains unobserved. The direct interpolation probes establish the default format only.
 
 All four runtime probes pass on the target. The refreshed Text conformance run reports 52/53 passing, with `height_constraint` remaining in the truncation gap.
+
+### Drawing mounted text (M14)
+
+The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json`
+records the two public row backing views without public text-label children.
+Consistent with L13, mounting text must not introduce a public `UILabel` for
+each `Text`. The target paints the shaped outlines of the resolved content
+using its measured line layout and configured font faces on the drawing layer.
+The recording is a tree, so it does not establish glyph pixels, baseline,
+foreground color or the visual treatment of enabled and disabled links.
+These remain unverified, including for mixed fonts, wrapped lines and RTL.

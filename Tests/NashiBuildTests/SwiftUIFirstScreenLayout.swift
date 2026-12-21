@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import SwiftUI
 import UIKit
+import QuartzCore
+import CoreGraphics
 
 private struct Frames: PreferenceKey {
     static let defaultValue: [String: [CGRect]] = [:]
@@ -31,6 +33,7 @@ private extension View {
         navigationPlacement()
         navigationMaterialAfterContentChange()
         switchFillTransitions()
+        collectionLinkText()
     }
 
     private static func mounted<V: View>(_ root: V, check: @MainActor (UIHostingController<V>, UIWindow) -> Void) {
@@ -178,6 +181,51 @@ private extension View {
             }
             let block = title[0].superview!
             precondition(block.frame.height == 52 && block.frame.width == viewport.width)
+        }
+    }
+
+    private static func collectionLinkText() {
+        let content = NavigationStack {
+            List([1, 2], id: \.self) { value in
+                NavigationLink(value: value) {
+                    VStack(alignment: .leading) {
+                        Text("Tree \(value)").font(.title)
+                        Text("Detail").font(.caption)
+                    }
+                    .padding()
+                    .frame(maxWidth: .infinity, maxHeight: 60, alignment: .leading)
+                }
+            }
+            .navigationDestination(for: Int.self) { _ in EmptyView() }
+            .navigationTitle("Trees")
+            .refreshable {}
+        }
+        func images(_ layer: CALayer) -> [CGImage] {
+            (layer.contents as? CGImage).map { [$0] } ?? (layer.sublayers ?? []).flatMap(images)
+        }
+        func rowBackings(_ view: UIView) -> [UIView] {
+            let own = type(of: view) == UIView.self && view.backgroundColor == .white && view.bounds.height == 90 ? [view] : []
+            return own + view.subviews.flatMap(rowBackings)
+        }
+        mounted(content) { host, _ in
+            let scroll = descendants(host.view, of: UIScrollView.self).first!
+            let backings = rowBackings(scroll)
+            precondition(backings.count == 2)
+            let first = backings[0].convert(backings[0].bounds, to: host.view)
+            let second = backings[1].convert(backings[1].bounds, to: host.view)
+            precondition(first.width == scroll.bounds.width - 32 && second.width == first.width)
+            precondition(first.minX == second.minX && second.minY == first.maxY)
+            let bar = descendants(host.view, of: UINavigationBar.self).first!
+            let refreshLabels = descendants(bar, of: UILabel.self).filter { $0.font.pointSize == 12 }
+            precondition(refreshLabels.count == 1 && refreshLabels[0].text == nil && refreshLabels[0].bounds.height == 0)
+            let drawn = images(scroll.layer)
+            precondition(drawn.count == 4, "Each stacked label must paint both texts")
+            precondition(drawn.allSatisfy { image in
+                guard let bytes = image.dataProvider?.data else { return false }
+                return bytes.contains { $0 != 0 }
+            }, "Each text image must contain painted pixels")
+            precondition(drawn[0].dataProvider!.data != drawn[2].dataProvider!.data)
+            precondition(drawn[1].dataProvider!.data == drawn[3].dataProvider!.data)
         }
     }
 

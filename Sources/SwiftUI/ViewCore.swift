@@ -1458,7 +1458,14 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
             return ViewLayout(count: 1, options: [PickerOption(title: content)], sizing: {
                 Text.measure(content, font: resolved.font, face: resolved.face, proposal: $0,
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
-            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale))
+            }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect in
+                guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
+                let visible = rect.intersection(window.bounds)
+                if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, environment: environment) {
+                    self.drawImage(image, in: visible)
+                }
+                return [:]
+            })
         }
         if let shape = view as? any Shape {
             var layout = shapeLayout(shape, engine: self, node: node, revision: revision)

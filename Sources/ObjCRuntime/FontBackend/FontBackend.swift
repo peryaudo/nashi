@@ -100,6 +100,50 @@ public final class FontFace: @unchecked Sendable {
         }
     }
 
+    // Shape outlines in the same font units as measurement. The graphics
+    // backend rasterizes the quadratic and cubic contours.
+    public func outlines(_ text: String) -> [(UInt8, [CGPoint])] {
+        guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented("Text glyph outlines") }
+        let buffer = hb_buffer_create()!
+        defer { hb_buffer_destroy(buffer) }
+        hb_buffer_add_utf8(buffer, text, length, 0, length)
+        hb_buffer_guess_segment_properties(buffer)
+        hb_buffer_set_flags(buffer, HB_BUFFER_FLAG_REMOVE_DEFAULT_IGNORABLES)
+        hb_shape(font, buffer, nil, 0)
+        var count: UInt32 = 0
+        guard let glyphs = hb_buffer_get_glyph_infos(buffer, &count),
+              let positions = hb_buffer_get_glyph_positions(buffer, nil) else { return [] }
+        let functions = hb_draw_funcs_create()!
+        defer { hb_draw_funcs_destroy(functions) }
+        hb_draw_funcs_set_move_to_func(functions, { _, data, _, x, y, _ in
+            data!.assumingMemoryBound(to: GlyphOutline.self).pointee.append(0, [CGPoint(x: CGFloat(x), y: CGFloat(y))])
+        }, nil, nil)
+        hb_draw_funcs_set_line_to_func(functions, { _, data, _, x, y, _ in
+            data!.assumingMemoryBound(to: GlyphOutline.self).pointee.append(1, [CGPoint(x: CGFloat(x), y: CGFloat(y))])
+        }, nil, nil)
+        hb_draw_funcs_set_quadratic_to_func(functions, { _, data, _, cx, cy, x, y, _ in
+            data!.assumingMemoryBound(to: GlyphOutline.self).pointee.append(2, [CGPoint(x: CGFloat(cx), y: CGFloat(cy)), CGPoint(x: CGFloat(x), y: CGFloat(y))])
+        }, nil, nil)
+        hb_draw_funcs_set_cubic_to_func(functions, { _, data, _, ax, ay, bx, by, x, y, _ in
+            data!.assumingMemoryBound(to: GlyphOutline.self).pointee.append(3, [CGPoint(x: CGFloat(ax), y: CGFloat(ay)), CGPoint(x: CGFloat(bx), y: CGFloat(by)), CGPoint(x: CGFloat(x), y: CGFloat(y))])
+        }, nil, nil)
+        hb_draw_funcs_set_close_path_func(functions, { _, data, _, _ in
+            data!.assumingMemoryBound(to: GlyphOutline.self).pointee.append(4, [])
+        }, nil, nil)
+        var outline = GlyphOutline()
+        var advance = CGPoint.zero
+        for index in 0..<Int(count) {
+            let position = positions[index]
+            outline.origin = CGPoint(x: advance.x + CGFloat(position.x_offset), y: advance.y + CGFloat(position.y_offset))
+            withUnsafeMutablePointer(to: &outline) { pointer in
+                hb_font_draw_glyph(font, glyphs[index].codepoint, functions, UnsafeMutableRawPointer(pointer))
+            }
+            advance.x += CGFloat(position.x_advance)
+            advance.y += CGFloat(position.y_advance)
+        }
+        return outline.commands
+    }
+
     public func measure(_ text: String, member: String) -> (CGFloat, Int) {
         guard let length = Int32(exactly: text.utf8.count) else { nashiUnimplemented(member) }
         let buffer = hb_buffer_create()!
@@ -120,6 +164,15 @@ public final class FontFace: @unchecked Sendable {
             advance += CGFloat(positions[index].x_advance)
         }
         return (advance, Int(count))
+    }
+}
+
+private struct GlyphOutline {
+    var origin = CGPoint.zero
+    var commands: [(UInt8, [CGPoint])] = []
+
+    mutating func append(_ kind: UInt8, _ points: [CGPoint]) {
+        commands.append((kind, points.map { CGPoint(x: $0.x + origin.x, y: $0.y + origin.y) }))
     }
 }
 

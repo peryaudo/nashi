@@ -351,7 +351,7 @@ private struct Bezier {
 // Nashi-owned Swift ABI bridge for SwiftUI's element-backed paths. The
 // command identifiers are 0 move, 1 line, 2 quadratic, 3 cubic, and 4 close.
 // Points are in control-point-first order with the endpoint last.
-private func pathCore(from commands: [(UInt8, [CGPoint])]) -> PathCore {
+internal func pathCore(from commands: [(UInt8, [CGPoint])]) -> PathCore {
     PathCore(elements: commands.map { kind, points in
         switch (kind, points.count) {
         case (0, 1): return .move(points[0])

@@ -62,3 +62,35 @@ The variable-height insertion probe now agrees using the height difference betwe
 The negative non-View Section builder diagnostic and translation of a Section title literal in the main bundle remain open, as documented in the memo.
 
 The accompanying `SwiftUI/SystemFont/list_section_titles` probe also remains failing. The explicit Text header width is 94 points on the oracle and 91.333333 on the target. The difference is recorded in [the SystemFont gaps](SystemFont.md).
+
+## Collection links in an app root (M14)
+
+The launch comparison after `tools/clone-apps clean-architecture-swiftui` and
+`tools/app-scenario clean-architecture-swiftui --steps 0` failed at
+`tree[0].children` on the public class sequence. The class sequence diagnostic
+is truncated. The `launch` recording has two white row backings, both public
+`UIView`, at window frames `[16,168,370,90]` and `[16,258,370,90]`. Its single
+inter-row separator is private, at window frame `[48,257,322,1]`. Neither row
+has a public `UIImageView` descendant. The `NavigationStack/link_list_row`
+golden likewise records two public row backing views and a scroll indicator,
+with no row image. These observations do not establish the requested public
+separator or disclosure image classes, ordering, or geometry for collection
+links. No new public row nodes are inferred from those observations.
+
+The launch recording's 12-point label is at
+`tree.children[0].children[0].children[0].children[0].children[0].children[1].children[1].children[0].children[0].children[1]`.
+It has nil text, zero height, alpha zero and window frame
+`[10,164.666667,382,0]`. It is under the navigation bar's refresh presentation,
+which is already modeled by `RefreshIndicatorPresentation`, rather than a
+row or separator. The collection-link mounting test checks this status label.
+
+`Text` previously supplied measurement alone. The collection-link mounting
+test with a stacked label fails before the repair because neither text paints
+pixels. The repaired layout paints shaped font outlines using the same line
+layout and configured faces as measurement, in a layer in the row's drawing
+container. The actual glyph pixels, typographic colors, separator alignment
+for arbitrary label content, and disclosure geometry are not verified against
+the oracle by the launch tree or public goldens. In particular a recording of
+a collection list with stacked, padded labels at rest, including public class
+paths and frames of any disclosure image and separators, would settle the
+missing geometry.

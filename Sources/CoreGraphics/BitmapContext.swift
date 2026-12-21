@@ -926,6 +926,16 @@ public final class CGContext: Hashable {
     }
 }
 
+// Internal Swift ABI entry point for shaped glyph outlines.
+@_silgen_name("_NashiFillGlyphOutlines")
+@usableFromInline
+internal func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])]) {
+    let path = CGMutablePath()
+    path.core = pathCore(from: commands)
+    context.addPath(path)
+    context.fillPath()
+}
+
 public class CGPath: Hashable {
     fileprivate var core = PathCore()
     fileprivate var unboundedRectangles: [(rect: CGRect, transform: CGAffineTransform)] = []
