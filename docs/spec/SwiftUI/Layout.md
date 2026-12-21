@@ -302,14 +302,14 @@ Names below are public probes in SwiftUI/Layout.
 ### Group modifiers and overlay stacks
 
 ViewCore D5 describes applying modifiers to each member of a Group. The first-app
-recorded tree (`docs/first-app-trees.md`) shows distinct control origins. The
-public `SwiftUI/SystemFont` oracle goldens `control_overlay_visible_natural`
-and `control_overlay_hidden_natural` from commit `006e26ea6a` show successive
-toggle origins separated by 52 points, including each member's eight-point padding and stack spacing.
-Distribute frame and padding over the members. Explicit horizontal and vertical
-stacks establish their own axis within an overlay, including when modifiers
-consume their grouped content.
+recorded tree (`docs/first-app-trees.md`) shows distinct control origins. Layout
+D6 describes horizontal and vertical stacks placing children along their own
+axis, and D21 describes an overlay whose base view determines its layout.
+Distribute frame and padding over Group members and keep the explicit axis of
+an HStack or VStack built in an overlay, following those documented rules.
 
-Not probed: a Group with no members or one member under chained frame and
-padding modifiers, and deeply nested explicit stacks inside overlays with
-flexible children and noncenter alignment.
+Not probed: the precise frames of members of a Group with frame and padding
+inside an explicit HStack or VStack in an overlay, including when a background
+modifier consumes the grouped content. Also unprobed are a Group with no members
+or one member under chained frame and padding modifiers, and deeply nested
+explicit stacks inside overlays with flexible children and noncenter alignment.

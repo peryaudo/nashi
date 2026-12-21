@@ -28,7 +28,7 @@ private extension View {
         groupModifiers()
         overlayAxes()
         navigationPlacement()
-        initialSwitchFill()
+        switchFillTransitions()
     }
 
     private static func mounted<V: View>(_ root: V, check: @MainActor (UIHostingController<V>, UIWindow) -> Void) {
@@ -103,29 +103,29 @@ private extension View {
         precondition(layout(direct) == layout(conditional))
     }
 
-    private static func initialSwitchFill() {
+    private static func switchFillTransitions() {
         func content(_ on: Bool) -> some View { Toggle(isOn: .constant(on)) { Text("Sound") } }
-        mounted(content(true)) { host, window in
+        mounted(content(false)) { host, window in
             @MainActor func fill(expectedOn: Bool) -> UIImageView {
                 let control = descendants(host.view, of: UISwitch.self).first!
                 precondition(control.isOn == expectedOn)
                 let images = descendants(control, of: UIImageView.self)
-                return images.first { $0.bounds.width > control.bounds.width }!
+                let fill = images.first { $0.bounds.width > control.bounds.width }!
+                let expectedX = expectedOn ? CGFloat.zero : -9 * control.bounds.width
+                precondition(fill.frame == CGRect(x: expectedX, y: 0, width: 10 * control.bounds.width, height: 31))
+                precondition(fill.alpha == 1 && fill.superview?.backgroundColor == nil)
+                return fill
             }
-            let initial = fill(expectedOn: true)
-            precondition(initial.isHidden && initial.frame.minX == 0)
-            let background = initial.superview!.backgroundColor!
-            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
-            precondition(background.getRed(&red, green: &green, blue: &blue, alpha: &alpha))
-            precondition(abs(red - 52.0 / 255) < 0.00001 && abs(green - 199.0 / 255) < 0.00001 && abs(blue - 89.0 / 255) < 0.00001 && alpha == 1)
-            host.rootView = content(false)
-            window.layoutIfNeeded()
-            let off = fill(expectedOn: false)
-            precondition(!off.isHidden && off.frame.minX < 0 && off.superview?.backgroundColor == nil)
+            let initial = fill(expectedOn: false)
+            precondition(initial.isHidden)
             host.rootView = content(true)
             window.layoutIfNeeded()
             let on = fill(expectedOn: true)
-            precondition(!on.isHidden && on.frame.minX == 0 && on.superview?.backgroundColor == nil)
+            precondition(!on.isHidden)
+            host.rootView = content(false)
+            window.layoutIfNeeded()
+            let off = fill(expectedOn: false)
+            precondition(!off.isHidden)
         }
     }
 }

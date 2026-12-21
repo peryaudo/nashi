@@ -618,8 +618,7 @@ extension Environment: MountProperty {
     var preference: Any?
     fileprivate var childViews: [Child]?
     var geometry: CGRect?
-    fileprivate var previousSwitchValue: Bool?
-    fileprivate var switchHasChanged = false
+    fileprivate var switchHasBeenOn = false
     fileprivate var searchSession: SearchSession?
     fileprivate var listScroll: ListScrollContainer?
     fileprivate var listMeasuredSize: CGSize?
@@ -3113,15 +3112,14 @@ extension Toggle: LayoutView {
             let control = UISwitch(frame: .zero)
             control.isOn = value
             nashiConfigureHostedSwitch(control)
-            if let previous = node.previousSwitchValue, previous != value { node.switchHasChanged = true }
-            node.previousSwitchValue = value
+            node.switchHasBeenOn = node.switchHasBeenOn || value
             let bounds = CGRect(origin: .zero, size: controlRect.size)
             let gray = UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)
             let green = UIColor(red: 52.0 / 255, green: 199.0 / 255, blue: 89.0 / 255, alpha: 1)
             _ = formPart(in: control, frame: bounds, color: gray, radius: 14)
-            let overlay = formPart(in: control, frame: bounds, color: value && !node.switchHasChanged ? green : nil, radius: 14)
+            let overlay = formPart(in: control, frame: bounds, radius: 14)
             let fill = UIImageView(frame: CGRect(x: value ? 0 : -9 * bounds.width, y: 0, width: 10 * bounds.width, height: 31))
-            fill.isHidden = !node.switchHasChanged
+            fill.isHidden = !node.switchHasBeenOn
             overlay.addSubview(fill)
             let symbols = formPart(in: overlay, frame: bounds)
             let off = UIImageView(frame: CGRect(x: 48, y: 14, width: 0, height: 0))
