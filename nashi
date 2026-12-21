@@ -1123,21 +1123,94 @@ def observe_session(root, args):
         output(args, "path", args.output)
 
 
-def input_session(root, args):
-    directory = session_directory(root, args.session)
-    if args.command == "tap":
-        parts = args.selector.split(",")
+def input_point(directory, selector, nth):
+    key, separator, value = selector.partition("=")
+    if not separator:
+        parts = selector.split(",")
         if len(parts) != 2:
-            raise ValueError("tap currently requires x,y point coordinates")
+            raise ValueError("expected x,y coordinates or an element selector")
         x, y = map(float, parts)
         if not math.isfinite(x) or not math.isfinite(y):
             raise ValueError("tap coordinates must be finite")
-        request, payload = 3, f"{x},{y}"
+        if nth is not None:
+            raise ValueError("--nth requires an element selector")
+        return x, y
+    fields = {"type": "class", "text": "text", "id": "accessibilityIdentifier", "label": "accessibilityLabel"}
+    if key not in fields or not value:
+        raise ValueError(f"invalid element selector {selector}")
+    if value.startswith('"'):
+        value = json.loads(value)
+        if not isinstance(value, str):
+            raise ValueError(f"invalid element selector {selector}")
+    document = json.loads(session_request(directory, 5, "elements"))
+    matches = []
+
+    def visit(node):
+        if not isinstance(node, dict):
+            raise ValueError("invalid session element node")
+        if node.get("isHidden", False) or node.get("alpha", 1) <= 0.01:
+            return
+        actual = node.get(fields[key])
+        if key == "text" and isinstance(actual, dict):
+            actual = actual.get("string")
+        if actual == value:
+            frame = node.get("rootFrame")
+            if (not isinstance(frame, list) or len(frame) != 4 or
+                    any(type(component) not in (int, float) or not math.isfinite(component) for component in frame)):
+                raise ValueError("invalid element rootFrame")
+            x, y, width, height = frame
+            if width > 0 and height > 0:
+                center = (x + width / 2, y + height / 2)
+                if not all(map(math.isfinite, center)):
+                    raise ValueError("element center must be finite")
+                matches.append(center)
+        children = node.get("children", [])
+        if not isinstance(children, list):
+            raise ValueError("invalid element children")
+        for child in children:
+            visit(child)
+
+    for node in document if isinstance(document, list) else [document]:
+        visit(node)
+    if not matches or (nth is not None and nth > len(matches)):
+        raise ValueError(f"element not found: {selector}")
+    if nth is None and len(matches) != 1:
+        candidates = ", ".join(f"{index}: ({x:g},{y:g})" for index, (x, y) in enumerate(matches, 1))
+        raise ValueError(f"multiple matches for {selector}: {candidates}; use --nth")
+    return matches[(nth or 1) - 1]
+
+
+def positive_integer(value):
+    number = int(value)
+    if number <= 0:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return number
+
+
+def input_session(root, args):
+    directory = session_directory(root, args.session)
+
+    def send(request, payload):
+        response = session_request(directory, request, args.command, payload.encode("utf-8"))
+        if response:
+            raise ValueError("invalid input response")
+
+    def tap(selector, count):
+        x, y = input_point(directory, selector, args.nth)
+        for _ in range(count):
+            send(3, f"{x},{y}")
+
+    if args.command == "tap":
+        tap(args.selector, args.count)
     else:
-        request, payload = 4, args.text
-    response = session_request(directory, request, args.command, payload.encode("utf-8"))
-    if response:
-        raise ValueError("invalid input response")
+        if not 0 < len(args.text.encode("utf-8")) <= 1_048_576:
+            raise ValueError("input payload must contain 1 to 1048576 bytes")
+        if args.into:
+            x, y = input_point(directory, args.into, args.nth)
+            send(6, f"{x},{y}")
+        elif args.nth is not None:
+            raise ValueError("--nth requires --into")
+        send(4, args.text)
     if args.json or os.environ.get("NASHI_OUTPUT") == "json":
         print(json.dumps({"ok": True}))
 
@@ -1160,10 +1233,14 @@ def main():
     tree = commands.add_parser("tree", help="print the session snapshot document")
     screenshot = commands.add_parser("screenshot", help="write the session image as PNG")
     screenshot.add_argument("-o", "--output", type=Path, default=Path("screenshot.png"))
-    tap = commands.add_parser("tap", help="tap a point in the session window")
+    tap = commands.add_parser("tap", help="tap a point or element in the session window")
     tap.add_argument("selector")
+    tap.add_argument("--count", type=positive_integer, default=1)
+    tap.add_argument("--nth", type=positive_integer)
     type_text = commands.add_parser("type", help="send text to the session's input provider")
     type_text.add_argument("text")
+    type_text.add_argument("--into")
+    type_text.add_argument("--nth", type=positive_integer)
     for command in (tree, screenshot, tap, type_text):
         command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")

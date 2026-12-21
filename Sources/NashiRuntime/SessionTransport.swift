@@ -13,8 +13,9 @@ public enum SessionRequestError: Error {
 }
 
 public enum SessionRequest {
-    case tree, screenshot
+    case tree, screenshot, elements
     case tap(Double, Double)
+    case focus(Double, Double)
     case type(String)
 }
 
@@ -92,7 +93,8 @@ public final class SessionTransport {
         switch request {
         case 1: decoded = .tree
         case 2: decoded = .screenshot
-        case 3, 4:
+        case 5: decoded = .elements
+        case 3, 4, 6:
             guard let size = readBytes(client, count: 4) else {
                 sendResponse(client, status: 1, bytes: Array("incomplete input length".utf8))
                 return true
@@ -104,14 +106,14 @@ public final class SessionTransport {
                 sendResponse(client, status: 1, bytes: Array("invalid input payload".utf8))
                 return true
             }
-            if request == 3 {
+            if request == 3 || request == 6 {
                 let parts = text.split(separator: ",", omittingEmptySubsequences: false)
                 guard parts.count == 2, let x = Double(parts[0]), let y = Double(parts[1]),
                       x.isFinite, y.isFinite else {
                     sendResponse(client, status: 1, bytes: Array("invalid tap coordinates".utf8))
                     return true
                 }
-                decoded = .tap(x, y)
+                decoded = request == 3 ? .tap(x, y) : .focus(x, y)
             } else {
                 decoded = .type(text)
             }

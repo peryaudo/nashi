@@ -38,14 +38,14 @@ public final class SessionRequestServer {
                  type: @escaping (String) -> Bool = { _ in false }) throws {
         guard let transport = try SessionTransport(response: { request in
             switch request {
-            case .tree:
+            case .tree, .elements:
                 guard let document = tree() else { return .failure("session provides no tree") }
                 return .success(Array(document.utf8))
             case .screenshot:
                 guard let image = screenshot() else { return .failure("session provides no screenshot") }
                 guard let png = image.png() else { return .failure("session provided an invalid RGBA image") }
                 return .success(png)
-            case .tap(let x, let y):
+            case .tap(let x, let y), .focus(let x, let y):
                 return tap(x, y) ? .success([]) : .failure("session rejected tap")
             case .type(let text):
                 return type(text) ? .success([]) : .failure("session rejected text input")

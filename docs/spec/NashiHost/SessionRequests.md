@@ -97,3 +97,26 @@ its tree with the Linux target. The explicit NashiHost provider replay test
 checks that the tap and Unicode text requests reach a running host app. The
 UIKit launch fixture test checks that a text request fails with the diagnostic
 above. External keyboard delivery on the oracle still requires scenario verification.
+
+Request byte 5 (elements) has no payload. It returns a tree for selector
+resolution, using the same node geometry as request 1. UIKit includes concrete
+class names and, for labels and text fields, the current text string. An explicit
+host server supplies its tree document for both requests. Request byte 6 (focus)
+uses the same point payload as tap. UIKit hit-tests the point and looks for a
+key-input view along its ancestor chain, requests first-responder focus, and
+checks that it acquired focus. Explicit host servers use their tap provider to
+handle focus requests.
+
+For element selectors, the launcher reads request 5, visits visible nodes in
+preorder, matches the selector exactly and uses the center of the matching
+rootFrame. Ambiguity produces a diagnostic listing candidate centers. `--nth`
+selects a one-based candidate. `--count` repeats the tap request at the resolved
+point. `type --into` requests focus before sending text. A failed focus request
+prevents text delivery. The regular tree response retains the oracle snapshot
+schema.
+
+The minimal-app integration test delivers a coordinate tap and class-selected
+taps to a recognizer, reads the resulting background color in the tree, and
+enters Unicode text into a focused field. It resolves the field by its text
+after insertion and tests explicit focus selection. These are target-side
+delivery checks using the public input APIs described in the UIKit memos.

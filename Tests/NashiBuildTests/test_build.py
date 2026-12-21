@@ -451,6 +451,85 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_running_minimal_app_tap_and_type(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-input-") as scratch:
+            package = self.make_package(scratch)
+            source = package / "Sources/MinimalApp/main.swift"
+            source.write_text(source.read_text() + """
+class TapView: UIView {}
+class InputAppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    let field = UITextField(frame: CGRect(x: 10, y: 90, width: 100, height: 40))
+    let target = TapView(frame: CGRect(x: 10, y: 20, width: 100, height: 40))
+    var taps = 0
+    @objc func tapped() {
+        taps += 1
+        target.backgroundColor = UIColor(red: CGFloat(taps) / 10, green: 0, blue: 0, alpha: 1)
+        _ = field.becomeFirstResponder()
+    }
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        target.backgroundColor = .black
+        target.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped)))
+        controller.view.addSubview(target)
+        controller.view.addSubview(TapView(frame: CGRect(x: 200, y: 20, width: 100, height: 40)))
+        controller.view.addSubview(field)
+        let secondField = UITextField(frame: CGRect(x: 10, y: 150, width: 100, height: 40))
+        secondField.text = "second"
+        controller.view.addSubview(secondField)
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(InputAppDelegate.self))
+""")
+
+            def command(*arguments, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return json.loads(result.stdout if status == 0 else result.stderr) if status != 2 else result.stderr
+
+            def find_target(node):
+                if node["rootFrame"] == [10, 20, 100, 40]:
+                    return [node]
+                return [match for child in node["children"] for match in find_target(child)]
+
+            def red_component():
+                matches = find_target(command("tree"))
+                self.assertEqual(len(matches), 1)
+                return matches[0]["backgroundColor"][0]
+
+            command("build")
+            session = command("run")["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                self.assertEqual(red_component(), 0)
+                command("type", "unfocused", status=1)
+                command("tap", "60,40")
+                self.assertAlmostEqual(red_component(), 0.1)
+                ambiguous = command("tap", "type=TapView", status=1)
+                self.assertIn("multiple matches", ambiguous["error"]["message"])
+                self.assertAlmostEqual(red_component(), 0.1)
+                command("tap", "type=TapView", "--nth", "1", "--count", "2", "--session", session)
+                self.assertAlmostEqual(red_component(), 0.3)
+                command("type", "café")
+                # Text selectors observe the field's actual text through the input tree.
+                command("tap", 'text="café"')
+                command("type", "!", "--into", 'text="second"')
+                command("tap", 'text="second!"')
+                command("type", "rejected", "--into", "type=TapView", "--nth", "1", status=1)
+                command("tap", 'text="second!"')
+                command("tap", 'text="café"')
+                command("tap", "type=MissingView", status=1)
+                command("tap", "type=TapView", "--nth", "3", status=1)
+                command("tap", "type=TapView", "--count", "0", status=2)
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_running_app_tree_matches_oracle(self):
         fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
         comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))

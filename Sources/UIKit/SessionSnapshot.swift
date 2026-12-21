@@ -23,6 +23,16 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         guard let window = UIWindow.keyWindow else { return .failure("session provides no screenshot") }
         window.layoutIfNeeded()
         return screenshot(window)
+    case .elements:
+        guard let window = UIWindow.keyWindow else { return .failure("session provides no tree") }
+        window.layoutIfNeeded()
+        do {
+            return .success(Array(try snapshot(window, in: window, path: [], forInput: true).utf8))
+        } catch SnapshotError.field(let message) {
+            return .failure(message)
+        } catch {
+            return .failure("session tree contains non-finite geometry or appearance")
+        }
     case .tap(let x, let y):
         guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
         let point = CGPoint(x: x, y: y)
@@ -37,6 +47,20 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         }
         input.insertText(text)
         return .success([])
+    case .focus(let x, let y):
+        guard let window = UIWindow.keyWindow else { return .failure("session has no key window") }
+        window.layoutIfNeeded()
+        var candidate = window.hitTest(CGPoint(x: x, y: y), with: nil)
+        while let view = candidate {
+            if view is any UIKeyInput {
+                guard view.becomeFirstResponder(), window.focusedResponder === view else {
+                    return .failure("element refused text input focus")
+                }
+                return .success([])
+            }
+            candidate = view.superview
+        }
+        return .failure("element has no text input provider")
     @unknown default:
         return .failure("unknown session request")
     }
@@ -113,7 +137,7 @@ private func rgba(_ color: UIColor?) throws -> String {
 }
 
 @MainActor
-private func snapshot(_ view: UIView, in window: UIWindow, path: [Int]) throws -> String {
+private func snapshot(_ view: UIView, in window: UIWindow, path: [Int], forInput: Bool = false) throws -> String {
     func field(_ name: String, _ encode: () throws -> String) throws -> String {
         do {
             return try encode()
@@ -123,7 +147,9 @@ private func snapshot(_ view: UIView, in window: UIWindow, path: [Int]) throws -
         }
     }
     let name: String
-    if type(of: view) == UIView.self {
+    if forInput {
+        name = String(describing: type(of: view))
+    } else if type(of: view) == UIView.self {
         name = "UIView"
     } else if type(of: view) == UIImageView.self {
         name = "UIImageView"
@@ -143,8 +169,16 @@ private func snapshot(_ view: UIView, in window: UIWindow, path: [Int]) throws -
     let frame = try field("frame") { try rect(view.frame) }
     let rootFrame = try field("rootFrame") { try rect(view.convert(view.bounds, to: window)) }
     let alpha = try field("alpha") { try number(Double(view.alpha)) }
+    let classJSON = String(decoding: try JSONEncoder().encode(name), as: UTF8.self)
+    var inputFields = ""
+    if forInput {
+        let text = (view as? UILabel)?.text ?? (view as? UITextField)?.text
+        if let text {
+            inputFields = ",\"text\":" + String(decoding: try JSONEncoder().encode(text), as: UTF8.self)
+        }
+    }
     let node = try """
-        {"class":"\(name)","frame":\(frame),"bounds":\(bounds),
+        {"class":\(classJSON)\(inputFields),"frame":\(frame),"bounds":\(bounds),
         "rootFrame":\(rootFrame),"isHidden":\(view.isHidden),
         "alpha":\(alpha),"backgroundColor":\(field("backgroundColor") { try rgba(view.backgroundColor) }),
         "tintColor":\(field("tintColor") { try rgba(view.tintColor) }),"layer":{"position":\(field("layer.position") { try numbers([layer.position.x, layer.position.y]) }),
@@ -152,7 +186,7 @@ private func snapshot(_ view: UIView, in window: UIWindow, path: [Int]) throws -
         "opacity":\(field("alpha") { try number(Double(layer.opacity)) })},"children":[
         """
     let children = try view.subviews.enumerated().map { index, child in
-        try snapshot(child, in: window, path: path + [index])
+        try snapshot(child, in: window, path: path + [index], forInput: forInput)
     }
     return node + children.joined(separator: ",") + "]}"
 }
