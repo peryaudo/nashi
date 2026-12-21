@@ -104,6 +104,7 @@ class Driver:
         self.sessions = set()
         self.journal = None
         self.previous_failure = ""
+        self.failed_check_outputs = []
         self.old_checkpoint = None
         self.start_repaired = False
         self.state_dir = Path(os.environ.get("NASHI_STATE_DIR") or ROOT / "harness/state").absolute()
@@ -268,7 +269,48 @@ class Driver:
         if kind is None:
             kind = ("landed" if status == "landed" else
                     "outside" if status in ("blocked", "conflict-limit", "waiting-for-oracle") else "item")
+        if status == "stuck" and self.failed_check_outputs:
+            try:
+                self.keep_terminal_check(result)
+            except (OSError, HarnessDefect) as error:
+                diagnostic = f"could not preserve terminal landing output: {error}"
+                self.log(diagnostic)
+                result["reason"] += "\n" + diagnostic
+                result.pop("_end_failure", None)
+                kind = "outside"
         self.journal.finish(kind, result.pop("_end_failure", result["reason"]))
+
+    def keep_terminal_check(self, result):
+        failure = result.get("_end_failure", result["reason"])
+        source, report = self.failed_check_outputs[-1]
+        # A repeated patch may refer to an earlier landing in this run.
+        for candidate_source, candidate_report in reversed(self.failed_check_outputs):
+            if f"saved judge output at {candidate_report} for context." in failure:
+                source, report = candidate_source, candidate_report
+                break
+        directory = self.state_dir / "task-inputs"
+        directory.mkdir(parents=True, exist_ok=True)
+        if directory.is_symlink() or not directory.is_dir() or not regular(report):
+            raise HarnessDefect("invalid saved landing report or task-inputs directory")
+        # The dispatcher archives the run directory before the planner reads its
+        # inbox. Give both the planner and the next worker a durable copy.
+        with report.open("rb") as src, tempfile.NamedTemporaryFile(
+                dir=directory, prefix="check-", suffix=".out", delete=False) as dst:
+            shutil.copyfileobj(src, dst)
+            saved = Path(dst.name)
+        saved.chmod(0o400)
+        planner = result.setdefault("forPlanner", {})
+        planner.setdefault("item", self.item)
+        planner.setdefault("status", result["status"])
+        planner.setdefault("reason", result["reason"])
+        planner["checkOutput"] = str(saved)
+        original = failure
+        failure = failure.replace(f"Its output is {source};", f"Its output is {saved};")
+        failure = failure.replace(f"saved judge output at {report} for context.",
+                                  f"saved judge output at {saved} for context.")
+        if failure == original:
+            failure += f"\nRead the saved landing check output at {saved} for context."
+        result["_end_failure"] = failure
 
     def branch_changes(self, directory, paths):
         """Whether the committed branch diff from main touches these paths, or any path if empty."""
@@ -640,6 +682,8 @@ class Driver:
                 target = path.with_suffix(".judge.out")
                 if said.get("status") in ("failed", "check-failed", "judge-unable", "error") and self.name != "nightly":
                     self.copy_failure(source, target)
+                    if said["status"] == "check-failed":
+                        self.failed_check_outputs.append((source, target))
                 elif os.path.isfile(source):
                     shutil.copyfile(source, target)
             return line

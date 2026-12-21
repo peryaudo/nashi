@@ -4194,7 +4194,9 @@ else:
                 for check, diagnostics in records:
                     lines.extend(["$ " + check, *diagnostics, "make check: FAILED (status 1): " + check])
                 lines.append("make check: FAILED: " + "; ".join(check for check, _ in records))
-            (wt / failure["output"]).write_text("\\n".join(lines) + "\\n")
+            output = wt / failure["output"]
+            output.parent.mkdir(parents=True, exist_ok=True)
+            output.write_text("\\n".join(lines) + "\\n")
         if failure.get("status") == "judge-unable":
             failure["output"] = "failed-check.out"
             (wt / failure["output"]).write_text(failure["phases"]["judge_unable"] + "\\n")
@@ -4761,6 +4763,7 @@ fi
                          ("stuck", f"holdout landing failure returned after its owner answered in {ITEM}"))
         self.assert_route(self.clean + self.repair + self.clean)
         self.assert_holdout_privacy(name, result)
+        self.assertNotIn(name, Path(result["forPlanner"]["checkOutput"]).read_text())
 
     def test_different_holdout_failure_in_same_area_gets_its_own_repair(self):
         name = Path(HELD).stem
@@ -5252,21 +5255,40 @@ fi
         self.assert_different_checks_land(5)
 
     def test_reordered_failure_returns_and_marks_the_item_stuck(self):
-        result = self.run_item([dict(self.check, probes=names) for names in (["a", "b"], ["b", "a"])])
+        original_output = Path(self.root, ".worktrees", self.run_dir.name, ".build/check.out")
+        result = self.run_item([dict(self.check, output=str(original_output), probes=names)
+                                for names in (["a", "b"], ["b", "a"])])
         self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
         _, repair = self.assert_rounds(2)
-        self.assertIn("Its output is failed-check.out;", repair)
+        self.assertIn(f"Its output is {original_output};", repair)
+        output = Path(result["forPlanner"]["checkOutput"])
+        transcript = output.read_text()
+        self.assertEqual(output.stat().st_mode & 0o777, 0o400)
+        self.assertIn("RATCHET Foundation/Demo/a is listed in PASSING.txt and is now FAIL", transcript.splitlines())
+        self.assertIn("RATCHET Foundation/Demo/b is listed in PASSING.txt and is now FAIL", transcript.splitlines())
+        self.assertEqual(transcript, original_output.read_text())
+        self.assertIn(transcript, [p.read_text() for p in self.run_dir.glob("*.judge.out")])
         self.tick(1000)
+        self.assertFalse(Path(self.root, ".worktrees", self.run_dir.name).exists())
+        self.assertFalse(self.run_dir.exists())
+        self.assertEqual(output.read_text(), transcript)
+        inbox = self.dispatcher.read_inbox()
+        self.assertIn(result["forPlanner"], [entry.get("forPlanner") for entry in inbox])
         self.assertIn(self.line.replace("[ ]", "[!]") + " -- stuck: " + self.repeated_check, self.backlog().splitlines())
         saved = json.loads((Path(self.root, "harness/state/phases") / (self.run_dir.name + ".json")).read_text())
         self.assertEqual(saved["end"]["kind"], "item")
         failure = saved["end"]["failure"]
-        self.assertIn("Its output is failed-check.out;", failure)
+        self.assertIn(f"Its output is {output};", failure)
+        self.assertNotIn(f"Its output is {original_output};", failure)
         self.assertNotIn(self.repeat, failure)
+        write(Path(self.root, "BACKLOG.md"), self.backlog().replace(
+            self.line.replace("[ ]", "[!]") + " -- stuck: " + self.repeated_check, self.line))
+        self.commit_backlog()
         prior = len(self.calls())
         self.assertEqual(self.flow(self.kind, dict(ARGS, kind=self.kind))["status"], "landed")
         next_work = next(call for call in self.calls()[prior:] if call["role"] == "implementer")
         self.assertTrue(next_work["task"].endswith(f"\nPrevious run's failure:\n{failure}\nITEM: {ITEM}"))
+        self.assertEqual(output.read_text(), transcript)
 
     def test_a_repeated_unit_in_a_superset_stops(self):
         result = self.run_item([self.check, dict(self.check, probes=["demo", "other"])])

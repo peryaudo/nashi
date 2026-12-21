@@ -18,6 +18,11 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
 - `landed` closes the backlog line.
 - `stuck` parks the branch and marks the line stuck, except that a reason
   starting with `root-dirty` follows the missing-result rule below.
+  If a landing check failed during the run, `forPlanner.checkOutput` gives
+  the absolute path of the saved, redacted judge transcript. The run's
+  `*.judge.out` retains the transcript in `runs/<slug>/` until archival.
+  The planner path points to a read-only copy in `harness/state/task-inputs/`
+  and remains valid after the dispatcher archives the run directory.
 - `waiting-for-oracle` parks the branch for an hour.
 - `blocked` parks the branch for an hour, leaves the line `[ ]` and keeps
   the missing-result count unchanged. For landing check failures the planner
@@ -454,7 +459,10 @@ object with `kind` and `failure`. Its kind is one of the following.
 - `item` records the item's own failure. This includes worker `unmet`, a
   terminal `Goal unmet` finding, and stops for repeated item failures. When a
   repair task describes the terminal failure, the driver saves its exact
-  text. The next run on the kept branch gives the saved text verbatim to its
+  text. A terminal landing check replaces the original output path in that
+  text with the durable `forPlanner.checkOutput` path. When the terminal
+  text has no output path, the driver appends the saved path for context.
+  The next run on the kept branch gives the saved text verbatim to its
   first ordinary implementer step. A rebase owner receives only the context
   for its assigned paths.
 
