@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AccessibilityBasics/pebbles_along_stream",
+  "records": [
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [0, 4, 1125899906842624, 9007199254741000]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3ec9cb20bf1fe499902c38cdbe56be1d72ef8d13b6d8e961e35dcc6744e73ea"
+}

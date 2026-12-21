@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AccessibilityBasics/label_disabled",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb556fd288dba0633e0b955a1bfda66544d5d82154c1476a4d114f5080518a5"
+}

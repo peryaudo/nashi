@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AccessibilityBasics/compile_UIAccessibilityTraits_causesPageTurn",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5baad559517bdbabb9c41f7e79bfd11297489726aee086a59ee3ee44924bc0d2"
+}

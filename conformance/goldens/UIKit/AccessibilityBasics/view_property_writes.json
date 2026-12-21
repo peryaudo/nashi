@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/AccessibilityBasics/view_property_writes",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "Account"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Ready"
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "cleared.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cleared.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cleared.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cleared.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6078b79b7d1c5aec08214997c78c940bbcf99d26c2eaf28d3a6a98981f409ca8"
+}

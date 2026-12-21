@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/AccessibilityBasics/hosting_navigation_large",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layout.element",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "layout.label",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "layout.traits",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "nextTurn.element",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "nextTurn.label",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "nextTurn.traits",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6c27d849751af1a6b8d21741a55a078cfb7149db6b091424b0cf1ddb949309c"
+}

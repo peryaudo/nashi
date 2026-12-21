@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/AccessibilityBasics/label_attributed_text",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7d17387f69271e30aeebeb4969fbe1c81455042945c8c48b7636e13432d8805"
+}

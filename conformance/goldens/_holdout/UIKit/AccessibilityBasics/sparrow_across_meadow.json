@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/AccessibilityBasics/sparrow_across_meadow",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": "Heading"
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3785d29ce3d73bc257a19dd25b799965582f44f6cd01f7983247da47df13e4a"
+}

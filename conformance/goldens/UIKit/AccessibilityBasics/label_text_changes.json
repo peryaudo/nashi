@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/AccessibilityBasics/label_text_changes",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "overridden",
+      "kind": "value",
+      "value": "Explicit"
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8f5ae925f3d607464bb4a5f0a055277ae058879cdb9005c8ea8ba9db20b2ec"
+}

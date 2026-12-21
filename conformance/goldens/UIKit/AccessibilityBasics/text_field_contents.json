@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/AccessibilityBasics/text_field_contents",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "placeholder.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "placeholder.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "placeholder.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "placeholder.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "placeholder.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "filled.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "filled.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "filled.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "filled.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "filled.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c3b583a6dcbfe25b953b0feae5339c69b51f4f6a55838b7f0393b28ae6adc9a"
+}

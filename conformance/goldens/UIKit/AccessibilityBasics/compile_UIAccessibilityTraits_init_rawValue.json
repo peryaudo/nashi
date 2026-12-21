@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AccessibilityBasics/compile_UIAccessibilityTraits_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76abfd65cc9b67f3b331df2295eb1e0b3c28a8ab2c4ec9e6dcfe6b4298467e18"
+}

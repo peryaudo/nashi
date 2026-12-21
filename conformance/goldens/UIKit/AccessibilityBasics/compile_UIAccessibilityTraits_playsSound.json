@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AccessibilityBasics/compile_UIAccessibilityTraits_playsSound",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8efbd1d322e1d0c55cf23eb124e4db007d648b9e3cdaf1bbef7f0965111ea304"
+}

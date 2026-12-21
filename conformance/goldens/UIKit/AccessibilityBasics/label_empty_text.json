@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/AccessibilityBasics/label_empty_text",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "empty.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5bcbde4a329a53b351722a73588a3595131c74b55727e313b72b08094c5a833"
+}

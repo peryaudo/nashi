@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AccessibilityBasics/lantern_beyond_hill",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0add10ee19490b5189a1b963e6c257f78da35f76605d9c359c2fdb709b821f1"
+}

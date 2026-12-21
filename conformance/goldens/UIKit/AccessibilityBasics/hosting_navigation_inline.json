@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/AccessibilityBasics/hosting_navigation_inline",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layout.element",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "layout.label",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "layout.traits",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "nextTurn.element",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "nextTurn.label",
+      "kind": "value",
+      "value": [null]
+    },
+    {
+      "key": "nextTurn.traits",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e10e62168807e5447c1b474d6dd8ca6e7746d99faf54a5cdbb790289c7353c8f"
+}

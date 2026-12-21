@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AccessibilityBasics/scrolled_frame",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86bb88ab3b12eb8e9296bec4669480ea16cdeb69f8e326021706e297b9e39611"
+}

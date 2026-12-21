@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/AccessibilityBasics/slider_value",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "middle.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "middle.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "middle.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "middle.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "middle.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "maximum.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "maximum.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "maximum.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "maximum.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maximum.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d57d79e1f2a73243f99105a1ee98bebf59cd63db49899f188584092f51b54aca"
+}

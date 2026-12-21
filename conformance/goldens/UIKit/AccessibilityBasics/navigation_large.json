@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/AccessibilityBasics/navigation_large",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layout.element",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "layout.label",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "layout.traits",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "nextTurn.element",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "nextTurn.label",
+      "kind": "value",
+      "value": [null, null]
+    },
+    {
+      "key": "nextTurn.traits",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11d25b64f42003be7507376ca4264bac29ad2b95dea0a67cea6a7e4ffc61ff4c"
+}

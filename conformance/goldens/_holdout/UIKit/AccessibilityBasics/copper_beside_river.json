@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/AccessibilityBasics/copper_beside_river",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": "Details"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "42"
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "clearedLabel",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "clearedValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fe14543dd6f4b8a1881b6e27d3f487f4564831799123974c01966e0136428c3"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/AccessibilityBasics/segmented_selection",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initial.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initial.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "selected.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selected.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selected.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selected.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "selected.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d125e5179547a860e728bea2fa82afa29fcf0b0d1596b8679d2c95bc4aa40ed"
+}

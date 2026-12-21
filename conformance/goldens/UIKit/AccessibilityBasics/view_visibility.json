@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/AccessibilityBasics/view_visibility",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "visible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transparent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51445ba7d96cd88f9068d7f4b7eac852b8e782b754d0892ddf8632dde05da8d8"
+}

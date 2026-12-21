@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AccessibilityBasics/willow_beyond_fence",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written",
+      "kind": "geometry",
+      "value": [12.0, 23.0, 45.0, 56.0]
+    },
+    {
+      "key": "moved",
+      "kind": "geometry",
+      "value": [12.0, 23.0, 45.0, 56.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42c9e885698e06c8557fa70127372fd0947fb26edf99c5e36d728eb6fdfbd3e4"
+}

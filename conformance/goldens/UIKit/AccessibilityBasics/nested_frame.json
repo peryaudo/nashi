@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AccessibilityBasics/nested_frame",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c8680c2f7e462065cad4863c1c7f025939806ef5c7f395f59d756b441d007e"
+}

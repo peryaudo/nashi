@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AccessibilityBasics/frame_override",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "written",
+      "kind": "geometry",
+      "value": [4.0, 8.0, 32.0, 16.0]
+    },
+    {
+      "key": "moved",
+      "kind": "geometry",
+      "value": [4.0, 8.0, 32.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff59916ed0b22ac67c26f3f0a2c273f68539d03f323d07f463a4635e5a9ede7c"
+}

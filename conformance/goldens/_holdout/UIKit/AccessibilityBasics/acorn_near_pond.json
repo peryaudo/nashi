@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/AccessibilityBasics/acorn_near_pond",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "on.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "on.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "on.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "on.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "on.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "off.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "off.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "off.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "off.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "off.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "865ac6f3df2945905a2a4d3132edf6a7c8e12808b72c8514e5edfd2c8c24d5f0"
+}

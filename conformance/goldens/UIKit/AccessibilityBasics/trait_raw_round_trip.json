@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AccessibilityBasics/trait_raw_round_trip",
+  "records": [
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [0, 1, 9007199254740992, 9007199254740993, 18446744073709551615]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c4190e37063d50376931b4d114de10efaa4886b5f6cced84e0b8a1df6c3a224"
+}

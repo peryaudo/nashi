@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/AccessibilityBasics/view_defaults",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "detachedFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d3d3618de1f9b30c5f5c142c15fa54e73acf7de006cad7a033b405b54f1868a"
+}

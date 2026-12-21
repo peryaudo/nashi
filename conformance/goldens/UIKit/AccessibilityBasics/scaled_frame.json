@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AccessibilityBasics/scaled_frame",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60e207379160dd0234c91f7d4aaf06bb3060aa58737edf3a94f56c63db0ea8f3"
+}

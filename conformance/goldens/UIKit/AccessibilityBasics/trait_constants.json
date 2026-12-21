@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AccessibilityBasics/trait_constants",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 4, 1024, 9007199254740992, 32, 64, 65536, 32768, 128, 8, 256, 4096, 8192, 512, 16384, 16, 2048, 70368744177664]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f48eb2c428678023219f90df73a4991a9cd35f423bb54ca49c0fb94ade78da"
+}

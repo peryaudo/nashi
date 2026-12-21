@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/AccessibilityBasics/search_text_contents",
+  "records": [
+    {
+      "key": "rootAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "filled.element",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "filled.label",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "filled.value",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "filled.traits",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "filled.frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c843980339f75a83fbafec146740a891e4a0a7db58ccb02df8cef52663ed839"
+}

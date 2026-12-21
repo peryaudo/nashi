@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AccessibilityBasics/trait_union",
+  "records": [
+    {
+      "key": "combinedWithHeader",
+      "kind": "value",
+      "value": [65536, 65537, 65538, 65540, 66560, 9007199254806528, 65568, 65600, 65536, 98304, 65664, 65544, 65792, 69632, 73728, 66048, 81920, 65552, 67584, 70368744243200]
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "bitwiseOr",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc504cf9bcfe669b07a7eb2878a99c1ea20330d2933b177198e24b95a49ba384"
+}
