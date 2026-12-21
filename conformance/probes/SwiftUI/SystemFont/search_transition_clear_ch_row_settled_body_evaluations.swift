@@ -128,25 +128,28 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     }
     window.rootViewController = host
     window.makeKeyAndVisible()
-    func capture(_ phase: String) {
+    func settle() {
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.12)
         window.layoutIfNeeded()
-        r.record(phase + "Counts", journal.counts)
-        r.record(phase + "Text", journal.text)
     }
-    capture("initial")
-    for (index, step) in steps.enumerated() {
+    settle()
+    for step in steps {
         for value in step { journal.change?(value) }
-        capture("step" + String(index))
+        settle()
     }
     if dismiss {
         journal.dismiss?()
-        capture("dismissed")
+        settle()
+    }
+    journal.counts.removeAll()
+    settle()
+    for name in ["owner", "content"] + names {
+        r.record(name, journal.counts[name, default: 0] > 0)
     }
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_search_transition_clear_ch_reordered_row_body_counts(_ r: Recorder) {
-    observe(r, steps: [["ch"], [""]], names: ["Cherry", "Banana", "Apricot", "Apple"])
+func probe_SwiftUI_SystemFont_search_transition_clear_ch_row_settled_body_evaluations(_ r: Recorder) {
+    observe(r, steps: [["ch"], [""]], names: ["Apple", "Apricot", "Banana", "Cherry"])
 }

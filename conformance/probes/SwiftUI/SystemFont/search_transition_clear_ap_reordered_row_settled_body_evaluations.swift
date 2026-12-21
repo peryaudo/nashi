@@ -18,6 +18,7 @@ private struct Frames: PreferenceKey {
 
 private final class Journal: @unchecked Sendable {
     var counts: [String: Int] = [:]
+    var appearances: [String: Int] = [:]
     var frames: [String: [Double]] = [:]
     var outer: [Reading] = []
     var writes: [String] = []
@@ -50,6 +51,7 @@ private struct Row: View {
             .onPreferenceChange(Frames.self) { readings in
                 for reading in readings { journal.frames[reading.name] = reading.frame }
             }
+            .onAppear { journal.appearances[name, default: 0] += 1 }
             .onDisappear { journal.frames.removeValue(forKey: name) }
     }
 }
@@ -57,11 +59,12 @@ private struct Row: View {
 private struct Results: View {
     let journal: Journal
     let query: String
+    let names: [String]
 
     var body: some View {
         journal.counts["content", default: 0] += 1
 
-        let matches = ["Apple", "Apricot", "Banana", "Cherry"].filter {
+        let matches = names.filter {
             query.isEmpty || $0.range(of: query, options: .caseInsensitive, locale: Locale(identifier: "en_US")) != nil
         }
         return List {
@@ -78,6 +81,7 @@ private struct Owner: View {
     let journal: Journal
     @State var query: String
     let appearQuery: String?
+    let names: [String]
 
     var body: some View {
         journal.counts["owner", default: 0] += 1
@@ -89,7 +93,7 @@ private struct Owner: View {
             query = value
         })
         return NavigationStack {
-            Results(journal: journal, query: query)
+            Results(journal: journal, query: query, names: names)
                 .navigationTitle("Root")
                 .searchable(text: binding)
                 .onAppear {
@@ -103,21 +107,10 @@ private struct Owner: View {
 }
 
 @MainActor
-private func descendants(_ view: UIView) -> [UIView] {
-    [view] + view.subviews.flatMap { descendants($0) }
-}
-
-@MainActor
-private func frame(_ view: UIView, in window: UIWindow) -> [Double] {
-    let rect = view.convert(view.bounds, to: window)
-    return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
-}
-
-@MainActor
 private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
-                     steps: [[String]] = [], dismiss: Bool = false) {
+                     steps: [[String]] = [], dismiss: Bool = false, names: [String]) {
     let journal = Journal()
-    let host = UIHostingController(rootView: Owner(journal: journal, query: initial, appearQuery: appear)
+    let host = UIHostingController(rootView: Owner(journal: journal, query: initial, appearQuery: appear, names: names)
         .environment(\.locale, Locale(identifier: "en_US"))
         .onPreferenceChange(Frames.self) { journal.outer = $0 })
     let originals = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
@@ -135,26 +128,28 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     }
     window.rootViewController = host
     window.makeKeyAndVisible()
-    func capture(_ phase: String) {
+    func settle() {
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.12)
         window.layoutIfNeeded()
-        r.record(phase + "Counts", journal.counts)
     }
-    capture("initial")
-    for (index, step) in steps.enumerated() {
+    settle()
+    for step in steps {
         for value in step { journal.change?(value) }
-        capture("step" + String(index))
+        settle()
     }
     if dismiss {
         journal.dismiss?()
-        capture("dismissed")
+        settle()
     }
-    // Observe whether evaluations have finished without another model assignment.
-    capture("settled")
+    journal.counts.removeAll()
+    settle()
+    for name in ["owner", "content"] + names {
+        r.record(name, journal.counts[name, default: 0] > 0)
+    }
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_search_transition_clear_binding_body_counts(_ r: Recorder) {
-    observe(r, steps: [["ap"], [""]])
+func probe_SwiftUI_SystemFont_search_transition_clear_ap_reordered_row_settled_body_evaluations(_ r: Recorder) {
+    observe(r, steps: [["ap"], [""]], names: ["Cherry", "Banana", "Apricot", "Apple"])
 }

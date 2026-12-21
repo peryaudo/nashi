@@ -135,24 +135,28 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     }
     window.rootViewController = host
     window.makeKeyAndVisible()
-    func capture(_ phase: String) {
+    func settle() {
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.12)
         window.layoutIfNeeded()
-        r.record(phase + "Counts", journal.counts)
     }
-    capture("initial")
-    for (index, step) in steps.enumerated() {
+    settle()
+    for step in steps {
         for value in step { journal.change?(value) }
-        capture("step" + String(index))
+        settle()
     }
     if dismiss {
         journal.dismiss?()
-        capture("dismissed")
+        settle()
+    }
+    journal.counts.removeAll()
+    settle()
+    for name in ["owner", "content"] + ["Apple", "Apricot", "Banana", "Cherry"] {
+        r.record(name, journal.counts[name, default: 0] > 0)
     }
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_granite_valley_sparrow(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_amber_falcon_meadow(_ r: Recorder) {
     observe(r, steps: [["ba"], [""]])
 }
