@@ -481,7 +481,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         self.assertEqual(json.loads(self.run_scratch("harness/flaky", "sync")), [])
 
     def land_repair(self, suffix, after_queue=None, *, explanation=None, repair_change=None,
-                    notes="docs/known-gaps.md"):
+                    notes="docs/known-gaps.md", explained=()):
         self.sync_probes()
         line, = self.repair_lines(suffix)
         scope = self.git("rev-parse", "HEAD")
@@ -502,7 +502,10 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         self.assertEqual(result["status"], "merged")
         landed = self.git("rev-parse", "HEAD")
         self.assertEqual(self.git("rev-parse", "HEAD^"), repaired)
-        self.assertIn(f'Probe-Repair-Record: {json.dumps(dict(landed=item, commit=repaired, scope=scope, base=base))}',
+        record = dict(landed=item, commit=repaired, scope=scope, base=base)
+        if suffix == "Quarantined":
+            record["explained"] = sorted(explained)
+        self.assertIn(f'Probe-Repair-Record: {json.dumps(record)}',
                       self.git("log", "-1", "--format=%B").splitlines())
         self.run_scratch("tools/next-work", "--done", item)
         return landed, line
@@ -681,7 +684,8 @@ class ProbeLoopTest(dispatch_tests.Scratch):
                 other = AREA + "/unexplained"
                 self.commit(path, PROBE + entry + other + entry)
                 self.assert_probe_status(suffix, "actionable")
-                self.land_repair(suffix, explanation=f"- `{PROBE}`: {suffix} observations disagree.\n")
+                self.land_repair(suffix, explanation=f"- `{PROBE}`: {suffix} observations disagree.\n",
+                                 explained=(PROBE,))
                 self.assert_probe_status(suffix, "awaiting_judgment")
                 self.commit(path, PROBE + entry)
                 self.assert_probe_status(suffix, "explained")
@@ -727,7 +731,8 @@ class ProbeLoopTest(dispatch_tests.Scratch):
 
     def test_explained_quarantine_ignores_fresh_oracle_result_until_golden_changes(self):
         self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
-        landed, line = self.land_repair("Quarantined", explanation=f"- `{PROBE}`: Runs disagree.\n")
+        landed, line = self.land_repair("Quarantined", explanation=f"- `{PROBE}`: Runs disagree.\n",
+                                        explained=(PROBE,))
         self.record_oracle(PROBE, landed)
         self.assert_no_requeue("Quarantined")
         self.assert_probe_status("Quarantined", "explained")
@@ -735,6 +740,55 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         self.assert_probe_status("Quarantined", "actionable")
         self.sync_probes()
         self.assertEqual(self.repair_lines("Quarantined"), [line])
+
+    def test_quarantine_landing_records_explanations_and_queues_only_remaining_probes(self):
+        other = AREA + "/other"
+        entry = " oracle: 3 runs did not agree\n"
+        quarantine = PROBE + entry + other + entry
+        self.commit(QUARANTINE, quarantine)
+        notes = f"docs/known-gaps/{AREA}.md"
+        explanation = f"- `{PROBE}`: Varies on the simulator itself.\n"
+        landed, _ = self.land_repair("Quarantined", notes=notes, explanation=explanation,
+                                     explained=(PROBE,))
+        self.record_oracle(PROBE, landed)
+        self.record_oracle(other, landed)
+        self.assertEqual(self.tick(), [])
+        line, = self.repair_lines("Quarantined")
+        self.assertIn(f"`{other}`", line)
+        self.assertNotIn(f"`{PROBE}`", line)
+        self.assertEqual((self.path / QUARANTINE).read_text(), quarantine)
+        landed, _ = self.land_repair("Quarantined", notes=notes,
+                                     explanation=explanation + f"- `{other}`: Varies on the simulator itself.\n",
+                                     explained=(PROBE, other))
+        self.record_oracle(other, landed)
+        self.assertEqual(self.tick(), [])
+        self.assert_no_requeue("Quarantined")
+        self.assertEqual((self.path / QUARANTINE).read_text(), quarantine)
+        # A new quarantine of the same identifier is separate from the explained one.
+        self.commit(QUARANTINE, other + entry)
+        self.commit(QUARANTINE, quarantine)
+        self.assertEqual(self.tick(), [])
+        line, = self.repair_lines("Quarantined")
+        self.assertIn(f"`{PROBE}`", line)
+        self.assertNotIn(f"`{other}`", line)
+        self.assertEqual((self.path / QUARANTINE).read_text(), quarantine)
+
+    def test_invalid_quarantine_explanation_record_fails_without_queueing(self):
+        self.commit(QUARANTINE, f"{PROBE} oracle: 3 runs did not agree\n")
+        for explained in ([PROBE, PROBE], [AREA + "/not_listed"], ["Other/Area/probe"], None):
+            with self.subTest(explained=explained):
+                parent = self.git("rev-parse", "HEAD")
+                record = dict(landed=AREA + "Quarantined", commit=parent, scope=parent,
+                              base=parent, explained=explained)
+                self.git("commit", "--allow-empty", "-qm", "Invalid fixture record", "-m",
+                         "Probe-Repair-Record: " + json.dumps(record))
+                head = self.git("rev-parse", "HEAD")
+                answer = self.dispatch("status", "--json")
+                self.assertEqual((answer.returncode, answer.stdout), (1, ""))
+                self.assertIn(f"{head}: invalid or duplicate Probe-Repair-Record trailer", answer.stderr)
+                self.assertEqual(self.tick(), [])
+                self.assertEqual(self.git("rev-parse", "HEAD"), head)
+                self.assertEqual(self.repair_lines("Quarantined"), [])
 
     def test_editing_only_the_matching_gap_entry_requeues_the_probe(self):
         notes = "docs/known-gaps.md"

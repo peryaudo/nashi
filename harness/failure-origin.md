@@ -203,7 +203,7 @@ only for actionable areas and null otherwise. `harness/flaky probe-status`
 uses the same state and replaces the proposed line with the committed line.
 The dispatcher displays a missing backlog line only for actionable areas.
 
-### Probe repair records (version 2)
+### Probe repair records (version 3)
 
 Requeue only after a fresh judgment, subject to recorded explanations.
 
@@ -217,6 +217,10 @@ record commit. Its value is a JSON object in one of these forms.
   landing without a backlog entry. The base is main immediately before
   the fast-forward. Version 1 landing records without a base still gate
   fresh judgments and carry no evidence of which paths the repair changed.
+  A version 3 quarantine landing additionally carries `"explained": ["<public probe id>", ...]`,
+  the sorted distinct IDs covered by the scope and still quarantined at landing
+  that meet the explanation rule below. An empty array records that none qualified.
+  Varying landings retain the version 2 form.
 - `{"nightly":null,"measured":"<full commit id>"}` records a full nightly.
   For a confirmation, `nightly` is the comma-separated area selection. The
   measured commit is the nightly worktree's original HEAD, and the record
@@ -247,5 +251,8 @@ in the same entry. Sync compares
 the matching entries and the probe's source and golden with the repaired
 tree. Changing any of them makes the probe eligible again. An unchanged
 explanation also survives a later repair for another probe in the area.
+For quarantine, a version 3 record limits explanations to its recorded IDs.
+Removal from the disagreement quarantine and subsequent relisting invalidates
+the prior explanation even if the gap entry and probe bytes are unchanged.
 Holdout identifiers stay out of known gaps and retain the judgment rule
 above.

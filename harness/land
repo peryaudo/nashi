@@ -378,7 +378,13 @@ def main():
                             scope = git(root, "log", "--first-parent", "-1", "--format=%H",
                                         "-G", definition, "HEAD", "--", "BACKLOG.md").stdout.strip()
                         base = git(root, "rev-parse", "HEAD").stdout.strip()
-                        record = json.dumps(dict(landed=item, commit=commit, scope=scope or commit, base=base))
+                        record = dict(landed=item, commit=commit, scope=scope or commit, base=base)
+                        if item.endswith("Quarantined"):
+                            record["explained"] = json.loads(subprocess.check_output([
+                                sys.executable, os.path.join(root, "tools/comparator/probe-repairs.py"),
+                                "--explain-quarantine", item.removesuffix("Quarantined"),
+                                record["scope"], base, commit], cwd=root))
+                        record = json.dumps(record)
                         target = git(root, "commit-tree", f"{commit}^{{tree}}", "-p", commit,
                                      "-m", "[M4][harness] Record probe repair landing",
                                      "-m", f"Probe-Repair-Record: {record}").stdout.strip()

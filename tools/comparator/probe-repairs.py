@@ -64,10 +64,7 @@ def probe_lists(tip):
             if suffix == "Varying":
                 identifiers = judge.parse_varying_list(contents, label)
             else:
-                judge.parse_id_list(contents, label, secret=True)
-                identifiers = [match[1] for line in contents.split("\n")
-                               if (match := re.fullmatch(r"\s*(\S+)\s+oracle: [1-9][0-9]* runs did not agree\s*",
-                                                         line.split("#", 1)[0]))]
+                identifiers = disagreeing_ids(contents, label)
             for probe in sorted(identifiers):
                 area = judge.area_of(probe)
                 if (suffix, probe) in seen:
@@ -78,6 +75,19 @@ def probe_lists(tip):
                 else:
                     public[area, suffix].append(probe)
     return public, holdout
+
+
+@lru_cache(maxsize=None)
+def quarantine_ids(tip):
+    parts = judge.QUARANTINE_FILES[judge.PUBLIC]
+    return disagreeing_ids(optional_list(tip, parts), "/".join(parts))
+
+
+def disagreeing_ids(contents, label):
+    judge.parse_id_list(contents, label, secret=True)
+    return {match[1] for line in contents.split("\n")
+            if (match := re.fullmatch(r"\s*(\S+)\s+oracle: [1-9][0-9]* runs did not agree\s*",
+                                      line.split("#", 1)[0]))}
 
 
 def oracle_record(root, area, measured, result_path):
@@ -138,13 +148,24 @@ def records(tip):
             row = json.loads(value, object_pairs_hook=unique_fields)
             if not isinstance(row, dict):
                 raise ValueError
-            if row.keys() in ({"landed", "commit", "scope"}, {"landed", "commit", "scope", "base"}):
+            if row.keys() in ({"landed", "commit", "scope"}, {"landed", "commit", "scope", "base"},
+                              {"landed", "commit", "scope", "base", "explained"}):
                 if (not AREA.fullmatch(row["landed"]) or not COMMIT.fullmatch(row["commit"])
                         or not COMMIT.fullmatch(row["scope"])
                         or git("rev-parse", revision + "^").decode().strip() != row["commit"]
                         or "base" in row and (not COMMIT.fullmatch(row["base"])
                                               or not ancestor(row["base"], row["commit"]))):
                     raise ValueError
+                if "explained" in row:
+                    if (not row["landed"].endswith("Quarantined")
+                            or not isinstance(row["explained"], list)
+                            or any(not judge.PROBE_ID.fullmatch(probe)
+                                   or judge.area_of(probe) + "Quarantined" != row["landed"]
+                                   for probe in row["explained"])
+                            or row["explained"] != quarantine_explanations(
+                                row["landed"].removesuffix("Quarantined"),
+                                row["scope"], row["base"], row["commit"])):
+                        raise ValueError
             elif row.keys() == {"nightly", "measured"}:
                 scope = row["nightly"]
                 if (not COMMIT.fullmatch(row["measured"]) or scope is not None
@@ -207,6 +228,33 @@ def gap_entries(revision, probe):
     return sorted(legacy + local)
 
 
+def repair_explanations(base, commit, covered):
+    if base is None or paths_changed(base, commit, "Sources/"):
+        return set()
+    return {probe for probe in covered if gap_entries(commit, probe)
+            and not paths_changed(base, commit, probe_source(probe))}
+
+
+def probe_source(probe):
+    return "/".join(judge.PROBE_DIRS[judge.PUBLIC] + judge.document_of(probe, judge.SUFFIX))
+
+
+def quarantine_explanations(area, scope, base, commit):
+    covered = {probe for probe in quarantine_ids(scope) & quarantine_ids(commit)
+               if judge.area_of(probe) == area}
+    return sorted(repair_explanations(base, commit, covered))
+
+
+@lru_cache(maxsize=None)
+def continuous_quarantine(commit, tip):
+    path = "/".join(judge.QUARANTINE_FILES[judge.PUBLIC])
+    revisions = git("log", "--first-parent", "--format=%H", f"{commit}..{tip}", "--", path).decode().splitlines()
+    remaining = set(quarantine_ids(commit))
+    for revision in revisions:
+        remaining &= quarantine_ids(revision)
+    return remaining
+
+
 def explained_probes(tip, key, current, landings):
     explained, changed = set(), set()
     undecided = set(current)
@@ -222,17 +270,19 @@ def explained_probes(tip, key, current, landings):
         at_scope = probe_lists(record["scope"])[0]
         at_landing = probe_lists(commit)[0]
         covered = undecided.intersection(at_scope.get(key, ()), at_landing.get(key, ()))
+        if "explained" in record:
+            covered &= set(record["explained"])
+        else:
+            covered = repair_explanations(base, commit, covered)
         for probe in covered:
             entries = gap_entries(commit, probe)
-            if not entries:
-                continue
-            source = "/".join(judge.PROBE_DIRS[judge.PUBLIC] + judge.document_of(probe, judge.SUFFIX))
-            if paths_changed(base, commit, source):
-                continue
+            source = probe_source(probe)
             golden = "/".join(judge.GOLDEN_DIRS[judge.PUBLIC] + judge.document_of(probe))
             undecided.remove(probe)
             current_entries = gap_entries(tip, probe)
-            if entries == current_entries and not paths_changed(commit, tip, source, golden):
+            if key[1] == "Quarantined" and probe not in continuous_quarantine(commit, tip):
+                changed.add(probe)
+            elif entries == current_entries and not paths_changed(commit, tip, source, golden):
                 explained.add(probe)
             # An edit already present at the latest repair follows that repair's judgment rule.
             elif (gap_entries(latest_commit, probe) != current_entries
@@ -347,6 +397,11 @@ if __name__ == "__main__":
         if sys.argv[1:2] == ["--oracle"]:
             root, area, measured, path = sys.argv[2:]
             oracle_record(Path(root), area, measured, path)
+        elif sys.argv[1:2] == ["--explain-quarantine"]:
+            area, scope, base, commit = sys.argv[2:]
+            if not AREA.fullmatch(area) or not all(COMMIT.fullmatch(ref) for ref in (scope, base, commit)):
+                raise ValueError("invalid quarantine explanation arguments")
+            print(json.dumps(quarantine_explanations(area, scope, base, commit)))
         else:
             tip, *options = sys.argv[1:]
             if (COMMIT.fullmatch(tip) and len(options) in (3, 4) and options[0] == "--resolve"
