@@ -214,8 +214,10 @@ A tree on the target is built by rules from the state, the sizes and the options
 are recorded. No page gives a meaning to a corner radius that is not a number; that a system view with capsule ends reports it is a reading of these two goldens. If the target cannot
 give one of these values by such a rule, the probe stays failing and the gaps file says which value is missing. It is never set for a probe.
 
-Unspecified: confirm with a probe, after this item (its set is closed): the switch that is on at mounting (its fill image frame,
-visibility, alpha and enclosing view background at mounting and after changes to off and back to on); the mark of a picker without a
+Unspecified, awaiting oracle observation: `toggle_initially_on_cycle` records the switch
+that is on at mounting (its image frames, visibility, alpha and enclosing view backgrounds
+at mounting and after changes to off and back to on without remounting).
+Other unspecified cases are the mark of a picker without a
 selection (no view, a hidden one, or alpha 0); the segment edges for widths that tell rounding down from other rules, such as W = 235 with three options (78 and 156, or 157).
 
 ## Unspecified: remaining or additional cases
