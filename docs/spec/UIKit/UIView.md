@@ -773,25 +773,30 @@ arrays, retaining the same coordinates and comparison kind.
   non-affine transformations alter the enclosing frame while preserving
   position and bounds.
 
-## Not probed
+## Probes awaiting oracle observation
 
-- During parent release, have A's guarded `willMove(toSuperview: nil)`
+- `callbacks_parent_release_will_remove_sibling` and
+  `callbacks_parent_release_will_reparent_self` distinguish two nested mutations.
+  During parent release, have A's guarded `willMove(toSuperview: nil)`
   remove B from the hierarchy instead of reparenting B. Record whether
   teardown invokes any further callbacks on B, along with the view and
   layer parent after each removal. Also distinguish moving A itself to
   a destination during its own will-move callback, recording the
   destination's subviews and sublayers before and after release.
-- For a released window, move a later retained child to another live
+- `callbacks_window_release_will_reparent_sibling` and
+  `callbacks_window_release_did_reparent_sibling` test window teardown.
+  For a released window, move a later retained child to another live
   window during the first child's will-move or did-move callback. Record
   the superview and window getters at every callback, and both destination
   lists and final parents. The detached-parent observations in V36 do
   not establish the window callback sequence for this case.
 - V58 tests only a zero linear transform and conversion of a point into
-  that view. Use a rank-one affine transform (scale X by zero, Y by two,
-  with a finite translation), and record point and rectangle conversions
+  that view. `convert_rank_one_affine` uses a rank-one affine transform (scale X by zero, Y by two,
+  with a finite translation), and records point and rectangle conversions
   into and out of that view alongside the same layer conversions.
-- V65 records assignment and getters of non-finite geometry. Record
+- V65 records assignment and getters of non-finite geometry.
+  `convert_infinite_center` and `convert_nan_affine` record
   point and rectangle conversions in both directions between siblings
   when one has an infinite center coordinate, and separately when one
-  has a NaN affine component. Record each component's finite, infinite
+  has a NaN affine component. They record each component's finite, infinite
   or NaN classification and the corresponding layer conversion.
