@@ -82,7 +82,7 @@ Those are the starting state of every case below. Nothing after mount has been r
 
 Every point below is unspecified by the documentation. Unspecified: confirm with a probe. Each states the candidates a probe tells apart. Unless a case says otherwise the
 mount is that of "Recorded by earlier items", with a list of the rows `"Apple"`, `"Apricot"`, `"Banana"`, `"Cherry"` filtered as in D2, each row a `Text` in a named
-test font at a fixed height, and the text owned by a model object of the probe that the probe changes between steps.
+test font at a fixed height, and the text owned by the view in `@State`, which the probe changes through a setter captured in its journal between steps.
 
 ### Text set through the binding
 
@@ -131,13 +131,13 @@ Documented behavior that the target's unit tests check after `nashi type`, never
 
 - Mount as [SearchableField](SearchableField.md) says: a hosting controller that is the root of a visible window of the screen's size, a `NavigationStack` with a titled `List`,
   `GeometryReader`s in the backgrounds whose frames a `PreferenceKey` collects, and `ProbeRunLoop` until no change comes, before each record.
-- Own the text in an object of the probe; pass `Binding(get:set:)` that counts each call of the setter, so that writes by the field are counted apart from the probe's own sets,
-  which go to the object directly and then invalidate the owner (an `ObservableObject` with a `@Published` property, as [perform] shows).
+- Own the text in `@State` and expose its setter through the journal. Pass `Binding(get:set:)` that counts each call of the setter, so writes by the field are counted apart from the probe's own sets. The observable-model example in [perform] uses wrappers that are listed as gaps in [ViewCore](../../known-gaps/SwiftUI/ViewCore.md) and [Updates](../../known-gaps/SwiftUI/Updates.md). The state-backed setup exercises the same binding and filtering behavior.
 - Name the test font explicitly on every `Text` the probe places (`BIZUDGothic-Regular` from `conformance/fonts`), and give rows a fixed height.
 - Reach UIKit by public API only: walk the views with `as?` to the one `UISearchTextField`, and record its `text`, `placeholder` and global frame, and the count of
   `UISearchBar`s. Read the private nodes (placeholder label, glass) only through the structural snapshot.
 - Read `isSearching` in a counted child view and in the owner; call `dismissSearch` from a child that captured it.
-- Record after each step: snapshot, collected frames, UIKit reads, write count, `isSearching` values, and the body counts of the owner, the content and each row.
+- Record after each step: collected frames, UIKit reads, write count and the body counts of the owner, the content and each row. The activation probes also record `isSearching`. The corresponding SystemFont probes collect the full structural snapshot after each step, including the field and navigation title in the system font.
+- Public cases cover an update, clearing, an equal assignment, initially non-empty text, two assignments before rest, a one-time on-appear assignment, activation reads and inactive dismissal, and key and string prompts with empty and non-empty values. The holdout coverage repeats filtering and clearing, batched assignments, an equal assignment followed by inactive dismissal, and a string prompt with clearing, using other inputs.
 
 ## Declarations
 
