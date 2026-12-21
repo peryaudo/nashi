@@ -120,6 +120,9 @@ What [tree] shows, as material for the probes; none of it settles a value of a p
   controls. It lists one element per segment, the segment's title as label, an empty string as value, traits 1 or 9, the
   selected segment the 9.
 - The frames of the entries agree with the screen positions of the views.
+- Private-class nodes also carry entries for search, navigation back and individual segments. Their observed paths
+  and fields, along with the title and switch entries, are listed in the known-gaps memo. The recorded tree does
+  not establish what activates those properties.
 
 ## Host-window oracle answers
 

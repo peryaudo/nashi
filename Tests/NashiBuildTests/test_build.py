@@ -708,9 +708,36 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         target.accessibilityFrame = CGRect(x: 7.5, y: 12, width: 80, height: 30)
         target.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(deactivate)))
         controller.view.addSubview(target)
+        let plain = UIView(frame: CGRect(x: 20, y: 150, width: 100, height: 50))
+        controller.view.addSubview(plain)
+        let label = UILabel(frame: CGRect(x: 20, y: 210, width: 100, height: 50))
+        label.text = "Account"
+        controller.view.addSubview(label)
+        let bar = UINavigationBar(frame: CGRect(x: 0, y: 300, width: 402, height: 44))
+        bar.setItems([UINavigationItem(title: "Library")], animated: false)
+        controller.view.addSubview(bar)
         window.rootViewController = controller
         self.window = window
         window.makeKeyAndVisible()
+        bar.layoutIfNeeded()
+        func titleLabels(_ view: UIView) -> [UILabel] {
+            let own = (view as? UILabel).map { [$0] } ?? []
+            return own + view.subviews.flatMap(titleLabels)
+        }
+        let titles = titleLabels(bar)
+        precondition(titles.count == 1 && titles[0].text == "Library")
+        for view in [plain, label, titles[0]] {
+            precondition(!view.isAccessibilityElement)
+            precondition(view.accessibilityLabel == nil && view.accessibilityValue == nil)
+            precondition(view.accessibilityTraits == .none && view.accessibilityFrame == .zero)
+        }
+        // Explicit public writes are established by the host-window goldens.
+        // Default activation in the recorded standalone app remains unresolved.
+        let title = titles[0]
+        title.isAccessibilityElement = true
+        title.accessibilityLabel = title.text
+        title.accessibilityTraits = .header
+        title.accessibilityFrame = title.convert(title.bounds, to: window)
         return true
     }
 }
@@ -727,14 +754,15 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(result.returncode, 0, result.stderr)
                 return result.stdout
 
-            def find_target(node):
-                matches = [node] if node["rootFrame"] == [20, 40, 100, 50] else []
+            def find_nodes(node, predicate):
+                matches = [node] if predicate(node) else []
                 for child in node["children"]:
-                    matches.extend(find_target(child))
+                    matches.extend(find_nodes(child, predicate))
                 return matches
 
             def target_node(session):
-                matches = find_target(json.loads(command("tree", "--session", session)))
+                matches = find_nodes(json.loads(command("tree", "--session", session)),
+                                     lambda node: node["rootFrame"] == [20, 40, 100, 50])
                 self.assertEqual(len(matches), 1)
                 return matches[0]
 
@@ -745,6 +773,19 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(target_node(session)["accessibility"], {
                     "label": 'Account "name"', "value": "Ready",
                     "traits": (1 << 54) | 1, "frame": [7.5, 12, 80, 30],
+                })
+                tree = json.loads(command("tree", "--session", session))
+                plain = find_nodes(tree, lambda node: node["rootFrame"] == [20, 150, 100, 50])
+                self.assertEqual(len(plain), 1)
+                self.assertNotIn("accessibility", plain[0])
+                label = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Account")
+                self.assertEqual(len(label), 1)
+                self.assertNotIn("accessibility", label[0])
+                title = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Library")
+                self.assertEqual(len(title), 1)
+                self.assertEqual(title[0]["accessibility"], {
+                    "label": "Library", "value": None,
+                    "traits": 65536, "frame": title[0]["rootFrame"],
                 })
                 command("tap", "50,60", "--session", session)
                 self.assertNotIn("accessibility", target_node(session))

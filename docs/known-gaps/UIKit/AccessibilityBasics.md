@@ -48,6 +48,58 @@ inventory, so the target cannot compile the setup until the owning areas declare
 `make conform FILTER=UIKit/AccessibilityBasics` on the Nashi target recorded 52 of 59 public probes passing,
 with the seven listed build errors and no traps. Both UIKit navigation probes passed.
 
+## Recorded tree nodes with unresolved activation
+
+Every entry below is an observed `accessibility` object in `apps/clean-architecture-swiftui/recorded-trees.json`.
+Paths are relative to the root `tree` of the named step (`0/1` means `tree.children[0].children[1]`).
+The public host-window goldens do not establish the conditions for these entries. Private-class entries
+also lack a public view type from which to derive their properties. The frame is in screen coordinates.
+
+| Step | Child-index path | Class | Label | Value | Traits | Frame |
+|---|---|---|---|---|---:|---|
+| launch | `0/0/0/0/0/0/0/0/0/0/5/0` | `UILabel` | `"Countries"` | `null` | 65536 | `[16,119.666667,155.333333,40.666667]` |
+| launch | `0/0/0/0/0/1/3/0/0/0/0/0/0` | `UILabel` | `"Countries"` | `null` | 65536 | `[162,88.666667,77.666667,20.666667]` |
+| launch | `0/0/0/0/0/2/0/0/0/0/0/0/0/0/0/2` | `<private>` | `"Search"` | `null` | 64 | `[74.333333,812,53.333333,20.333333]` |
+| launch | `0/0/0/0/0/2/0/0/0/0/0/0/0/0/0` | `<private>` | `"Search"` | `"Search"` | 263168 | `[33,803,336,38]` |
+| launch, country, flag, close | `0/0/0/1/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,727.666667,63,28]` |
+| launch, country, flag, close | `0/0/0/2/0/4/1/0/0` | `<private>` | `"de"` | `null` | 64 | `[376,768.666667,3,15.666667]` |
+| launch, country, flag, close | `0/0/0/2/0/4/1/0` | `<private>` | `"de"` | `""` | 1 | `[376,760.333333,3,32]` |
+| launch, country, flag, close | `0/0/0/2/0/4/1/1/0` | `<private>` | `"ja"` | `null` | 64 | `[379,768.666667,3,15.666667]` |
+| launch, country, flag, close | `0/0/0/2/0/4/1/1` | `<private>` | `"ja"` | `""` | 1 | `[379,760.333333,3,32]` |
+| launch, country, flag, close | `0/0/0/2/0/4/1/2/0` | `<private>` | `"en"` | `null` | 64 | `[382,768.666667,4,15.666667]` |
+| launch, country, flag, close | `0/0/0/2/0/4/1/2` | `<private>` | `"en"` | `""` | 9 | `[382,760.333333,4,32]` |
+| launch, country, flag, close | `0/0/0/4/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,837.333333,63,28]` |
+| launch, country, flag, close | `0/0/0/5/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,873.333333,63,28]` |
+| search | `0/0/0/0/0/2/0/0/0/0/0/0/0/0/0/3` | `<private>` | `"Clear text"` | `null` | 1 | `[290.666667,493.666667,19.666667,19]` |
+| search, back | `0/0/0/0/0/2/0/0/0/0/0/0/0/0/0` | `<private>` | `"Search"` | `"Canada"` | 2360320 | `[17,484,308,38]` |
+| search, back | `0/0/0/0/0/2/0/0/0/0/0/1/0/0/0/0/0` | `<private>` | `"Close"` | `null` | 257 | `[348,492.666667,36,21.333333]` |
+| search, back | `0/0/0/0/0/2/0/0/0/0/0/1/0/0/0/0` | `<private>` | `"close"` | `null` | 1 | `[347,484,38,38]` |
+| search, back | `0/0/0/1/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,426.666667,63,28]` |
+| search, back | `0/0/0/2/0/4/1/0/0` | `<private>` | `"de"` | `null` | 64 | `[376,467.666667,3,15.666667]` |
+| search, back | `0/0/0/2/0/4/1/0` | `<private>` | `"de"` | `""` | 1 | `[376,459.333333,3,32]` |
+| search, back | `0/0/0/2/0/4/1/1/0` | `<private>` | `"ja"` | `null` | 64 | `[379,467.666667,3,15.666667]` |
+| search, back | `0/0/0/2/0/4/1/1` | `<private>` | `"ja"` | `""` | 1 | `[379,459.333333,3,32]` |
+| search, back | `0/0/0/2/0/4/1/2/0` | `<private>` | `"en"` | `null` | 64 | `[382,467.666667,4,15.666667]` |
+| search, back | `0/0/0/2/0/4/1/2` | `<private>` | `"en"` | `""` | 9 | `[382,459.333333,4,32]` |
+| search, back | `0/0/0/4/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,536.333333,63,28]` |
+| search, back | `0/0/0/5/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,572.333333,63,28]` |
+| country, flag, close | `0/0/0/0/0/0/0/0/0/0/19/0` | `UILabel` | `"Canada"` | `null` | 65600 | `[16,119.666667,122.333333,40.666667]` |
+| country, flag, close | `0/0/0/0/0/1/2/0/0/0/0/0/0` | `UILabel` | `"Canada"` | `null` | 65536 | `[170.666667,88.666667,60.666667,20.666667]` |
+| country, flag, close | `0/0/0/0/0/1/2/0/2/0/0/0/0/0/0/0/0/0/0/1` | `<private>` | `"Back"` | `null` | 257 | `[16,72.666667,44,23]` |
+| country, flag, close | `0/0/0/0/0/1/2/0/2/0/0/0/0/0/0/0/0/0/0` | `<private>` | `""` | `null` | 134217728 | `[16,62,44,44]` |
+| flag | `1/1/1/0/0/0/0/1/1/0/0` | `UILabel` | `"Canada"` | `null` | 65536 | `[16,135.666667,122.333333,40.666667]` |
+| flag | `1/1/1/0/0/0/0/1/2/0/0/0/0/0/0` | `UILabel` | `"Canada"` | `null` | 65536 | `[170.666667,104.666667,60.666667,20.666667]` |
+| flag | `1/1/1/0/0/1/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,727.666667,63,28]` |
+| flag | `1/1/1/0/0/2/0/4/1/0/0` | `<private>` | `"de"` | `null` | 64 | `[376,768.666667,3,15.666667]` |
+| flag | `1/1/1/0/0/2/0/4/1/0` | `<private>` | `"de"` | `""` | 1 | `[376,760.333333,3,32]` |
+| flag | `1/1/1/0/0/2/0/4/1/1/0` | `<private>` | `"ja"` | `null` | 64 | `[379,768.666667,3,15.666667]` |
+| flag | `1/1/1/0/0/2/0/4/1/1` | `<private>` | `"ja"` | `""` | 1 | `[379,760.333333,3,32]` |
+| flag | `1/1/1/0/0/2/0/4/1/2/0` | `<private>` | `"en"` | `null` | 64 | `[382,768.666667,4,15.666667]` |
+| flag | `1/1/1/0/0/2/0/4/1/2` | `<private>` | `"en"` | `""` | 9 | `[382,760.333333,4,32]` |
+| flag | `1/1/1/0/0/4/0` | `UISwitch` | `null` | `"0"` | 9007199254740993 | `[345.666667,837.333333,63,28]` |
+| flag | `1/1/1/0/0/5/0` | `UISwitch` | `null` | `"1"` | 9007199254740993 | `[345.666667,873.333333,63,28]` |
+| back | `0/0/0/0/0/2/0/0/0/0/0/0/0/0/0/0` | `<private>` | `"Clear text"` | `null` | 1 | `[290.666667,493.666667,19.666667,19]` |
+
 ## Declared on `UIView` only
 
 - The five properties are `NSObject` members on iOS. Nashi declares them on `UIView` (memo D1), so reading them on an
