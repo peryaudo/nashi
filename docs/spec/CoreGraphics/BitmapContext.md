@@ -350,6 +350,21 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - Color objects in color spaces outside the tested generic, device, sRGB, and extended RGB/gray
   families, or fills into destination spaces beyond DeviceRGB, DeviceGray and sRGB. Draw colors
   whose components differ from their converted components and record the stored integer bytes.
+- The stored elements of an infinite-width or infinite-height rectangle before clipping.
+  Record element types and point coordinates (including nonfinite classifications) through
+  `CGPath.applyWithBlock(_:)` on immutable and mutable rectangles and on `CGContext.path`
+  after adding each builder's rectangle. Compare identity, translation, and nonuniform scale,
+  including rectangles with finite-axis origins 4, 7.25, and 8 and finite extent 5. Record
+  the context path under the original CTM and after restoring identity before clipping.
+- The conversion of nonfinite path segments into raster edges. For the shifted finite-axis
+  and scaled cases of `clip_infinite_extent_sizes`, record complete coverage maps while
+  varying bitmap width and height independently around 16, 32 and 64 pixels. Compare a fresh
+  context with a larger context restricted by a finite rectangle before the same path clip.
+  This distinguishes dependence on the device size from dependence on the current clip.
+- The last-byte coverage rule for those edges. Compare clips of the infinite extent rectangles
+  with explicitly constructed finite quadrilaterals with independently varied far endpoints,
+  and record complete alpha maps, including fractional corner shifts. The finite control
+  separates the slope of the rasterized edge from the quantization of its coverage.
 
 ## Probe coverage
 
@@ -565,8 +580,9 @@ rule. The same scaled rectangle yields different edge bytes on 16-, 32- and
 quarter-point changes to its corners. Exact reproduction of this nonfinite
 geometry is outside the `CoreGraphics/BitmapContextPaths` goal. Its existing
 probes retain their oracle results, and the discrepancies are recorded in
-`docs/known-gaps/CoreGraphics/BitmapContext.md`. No further probes are requested
-for nonfinite path or clip coordinates or extents.
+`docs/known-gaps/CoreGraphics/BitmapContext.md`. The follow-up item
+`CoreGraphics/BitmapContextNonFinite` requests the separate path-element, device-size,
+current-clip and finite-edge controls listed under Not probed before changing the ray model.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still

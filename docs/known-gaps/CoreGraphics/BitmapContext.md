@@ -24,10 +24,12 @@ Each fails on exact alpha bytes of clips with one positive infinite path extent.
 The additional complete maps establish the general shape, constructor differences,
 and dependence of the diagonal edge slopes on shifts, transforms and bitmap
 size. They do not establish the exact endpoint conversion or rounding. The
-failures are the nonfinite geometry gaps explicitly allowed by
-`CoreGraphics/BitmapContextPaths`. All other public probes pass. The existing
-nonfinite geometry probes and goldens remain in place, with no further probes
-requested for these inputs.
+failures are the nonfinite geometry gaps originally allowed by
+`CoreGraphics/BitmapContextPaths`. All other public probes pass. The
+`CoreGraphics/BitmapContextNonFinite` run again reported 227/230 PASS (3 FAIL).
+The follow-up controls requested in the spec memo distinguish the stored path
+elements, bitmap and clip dimensions, and finite-edge coverage quantization.
+The three entries await those oracle observations.
 
 Unsupported creation inputs trap pending implementation and oracle coverage:
 color spaces beyond DeviceRGB, sRGB and DeviceGray, component widths other
