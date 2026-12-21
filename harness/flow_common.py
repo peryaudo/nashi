@@ -816,7 +816,7 @@ CHECK_OWNERS = {
     r"""python3 -B -c 'import sys; compile\(open\(sys.argv\[1\]\).read\(\), sys.argv\[1\], "exec"\)' """ + CHECK_SCRIPT: "implementer",
     r"python3 -B tools/api-usage/Tests/test_coverage\.py": "implementer",
     r"python3 oracle/OracleHost/pytests/test_run\.py": "implementer",
-    r"python3 harness/tests/test_oracle_app_(?:tree|scenario)\.py(?: --live)?": "implementer",
+    r"python3 harness/tests/test_oracle_app_(?:tree|scenario|launch)\.py(?: --live)?": "implementer",
     r"python3 toolchain/(?:tests/test_(?:fetch|build)|acceptance/runner-tests/test_run)\.py": "implementer",
     (r"python3 harness/tests/test_(?:api_docs_merge|lines_merge|appends_merge|adr_number|adr_purpose|long_run"
      r"|next_work|oracle_goldens|findings_holdout|holdout_names_check|r2_exists|quarantined_probe_repair"

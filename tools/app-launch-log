@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Compare a standalone target launch to an oracle app-launch result."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import select
+import signal
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
+import app_launch
+import run
+
+
+def compare(source, golden):
+    pin, environment = run.load_pin(ROOT)
+    digest = app_launch.fingerprint(source)
+    report = run.strict_json(run.read_regular(golden, "launch golden"), "launch golden")
+    app_launch.validate_report(report, 0, digest, environment)
+    locale = pin["locale"]
+    language = re.split(r"[_-]", locale)[0]
+    env = {key: value for key, value in os.environ.items() if not key.startswith("NASHI_SYSTEM_FONT_")}
+    env.update(TZ=pin["timezone"], NASHI_SYSTEM_FONT_REGULAR=str(ROOT / pin["test_fonts"]["regular"]["file"]),
+               NASHI_SYSTEM_FONT_BOLD=str(ROOT / pin["test_fonts"]["bold"]["file"]))
+    with tempfile.TemporaryDirectory(prefix="nashi-launch-") as scratch:
+        def command(*args):
+            return subprocess.run([str(ROOT / "nashi"), *map(str, args)], cwd=scratch,
+                                  env=env, check=True, capture_output=True, text=True, timeout=180).stdout
+        command("build", source)
+        session = json.loads(command("run", source, "--arg=-AppleLocale", "--arg=" + locale,
+                                     "--arg=-AppleLanguages", "--arg=(%s)" % language, "--json"))["session"]
+        if not isinstance(session, str) or not re.fullmatch(r"[0-9a-f]{32}", session):
+            raise ValueError("invalid target session")
+        running = Path(scratch) / ".nashi/sessions" / session
+        pid = int((running / "pid").read_text())
+        if pid <= 0:
+            raise ValueError("invalid target PID")
+        fd = os.pidfd_open(pid)
+        try:
+            actual = app_launch.wait_log(running / "output.log")
+            if actual != report["lines"]:
+                raise ValueError("launch log differs: expected %r, got %r" % (report["lines"], actual))
+        finally:
+            try:
+                signal.pidfd_send_signal(fd, signal.SIGTERM)
+                poller = select.poll()
+                poller.register(fd, select.POLLIN)
+                if not poller.poll(2000):
+                    signal.pidfd_send_signal(fd, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            finally:
+                os.close(fd)
+    print("app-launch-log: PASS")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("source", type=Path)
+    parser.add_argument("golden", type=Path)
+    args = parser.parse_args()
+    try:
+        compare(args.source.absolute(), args.golden)
+        return 0
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError, run.Stop) as error:
+        print("app-launch-log: " + str(error), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

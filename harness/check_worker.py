@@ -79,7 +79,7 @@ def validate(commands, check):
         fixed.add(flaky.VALIDATE)
     if "FUZZ_TESTS" in check:
         fixed.add(check["FUZZ_TESTS"])
-    for key in ("APP_TREE_LIVE", "APP_SCENARIO_LIVE", "CLONE_APPS"):
+    for key in ("APP_TREE_LIVE", "APP_SCENARIO_LIVE", "APP_LAUNCH_LIVE", "CLONE_APPS"):
         if key in check:
             fixed.add(check[key])
     for command, lines in commands.items():

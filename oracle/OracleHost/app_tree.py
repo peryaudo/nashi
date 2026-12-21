@@ -50,7 +50,7 @@ def build(root, work, pin, source):
     return app
 
 
-def uninstall_if_present(udid):
+def uninstall_if_present(udid, bundle_id=BUNDLE_ID):
     """List installed apps first, so an absent app is distinct from a failed uninstall."""
     listed = run.simctl(["listapps", udid], "listing installed apps")
     converted = subprocess.run(["plutil", "-convert", "xml1", "-o", "-", "-"], input=listed.encode("utf-8"),
@@ -60,8 +60,8 @@ def uninstall_if_present(udid):
     apps = plistlib.loads(converted.stdout)
     if not isinstance(apps, dict):
         raise ValueError("installed apps is not a dictionary")
-    if BUNDLE_ID in apps:
-        run.simctl(["uninstall", udid, BUNDLE_ID], "uninstalling the earlier app-tree app")
+    if bundle_id in apps:
+        run.simctl(["uninstall", udid, bundle_id], "uninstalling the earlier app")
 
 
 def capture(pin, app):

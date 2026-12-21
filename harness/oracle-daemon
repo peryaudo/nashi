@@ -1174,7 +1174,56 @@ def job_app_scenario(job):
         return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
 
 
-KINDS = {"ping": job_ping, "env": job_env, "run": job_run, "app-tree": job_app_tree, "app-scenario": job_app_scenario}
+def job_app_launch(job):
+    """Standalone launch version 1 (oracle/README.md)."""
+    run = run_module()
+    sys.path.insert(0, os.path.join(ROOT, "oracle", "OracleHost"))
+    import app_launch
+    from pathlib import Path
+    try:
+        worktree = asking_worktree(job)
+        relative = app_launch.source_path(job.get("source_dir"))
+        if job.get("probes") != [] or "area" in job:
+            raise Refused(EXIT_UNUSABLE, "app-launch names no probes or area")
+        synced = ("oracle/ORACLE_ENV.json", "oracle/OracleHost/run.py",
+                  "oracle/OracleHost/app_launch.py", "oracle/OracleHost/app_tree.py", "conformance/fonts", relative)
+        with tempfile.TemporaryDirectory(prefix="app-launch-") as scratch:
+            archive_path = os.path.join(scratch, "launch.tar")
+            digests = snapshot(run, worktree, archive_path, synced)
+            with tarfile.open(archive_path) as archive:
+                if not archive.getmember(relative).isdir():
+                    raise ValueError("app source must be a directory")
+            prefix = relative + "/"
+            digest = app_launch.source_digest({key[len(prefix):]: value for key, value in digests.items()
+                                               if key.startswith(prefix)})
+            if app_launch.fingerprint(Path(worktree) / relative) != digest:
+                raise ValueError("app source changed during snapshot")
+            status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
+            reached()
+            if status == BUSY_STATUS:
+                raise Busy("an earlier run is still going on the Mac")
+            if status != 0:
+                raise Refused(EXIT_FAILED, "checking whether the Mac is busy failed: " + err)
+            with open(archive_path, "rb") as archive:
+                status, _, err = remote_raw(REMOTE_SEND, timeout=900, stdin=archive)
+            if status != 0:
+                raise Refused(EXIT_FAILED, "sending launch inputs failed: " + err)
+            status, out, err = remote_raw(
+                "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-launch "
+                "--root tree --work work/app-launch --source " + relative,
+                timeout=1800, timeout_fails=True)
+            report = run.strict_json(out, "the app-launch report")
+            app_launch.validate_report(report, status, digest, digests["oracle/ORACLE_ENV.json"])
+            return report
+    except Refused as error:
+        return {"result": 1, "ok": False, "exit": error.status, "error": str(error)}
+    except Unreachable:
+        raise
+    except (ValueError, OSError, KeyError, UnicodeError) as error:
+        return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
+
+
+KINDS = {"ping": job_ping, "env": job_env, "run": job_run, "app-tree": job_app_tree, "app-scenario": job_app_scenario, "app-launch": job_app_launch}
 
 
 def write_result(job, result):
@@ -1423,7 +1472,7 @@ def checkout_app_tree_check(unreachable_limit):
     os.makedirs(STATE, exist_ok=True)
     run = run_module()
     job = run.strict_json(sys.stdin.buffer.read(6 * run.MAX_FILE + 4096), "the checkout app-tree job")
-    if (not isinstance(job, dict) or job.get("kind") not in ("app-tree", "app-scenario") or not isinstance(job.get("id"), str)
+    if (not isinstance(job, dict) or job.get("kind") not in ("app-tree", "app-scenario", "app-launch") or not isinstance(job.get("id"), str)
             or not re.fullmatch(r"[A-Za-z0-9_-]+", job["id"])):
         raise ValueError("invalid checkout app-tree job")
     with service_lock("oracle-handoff.lock") as turn, service_lock("oracle.lock") as lock:
@@ -1440,7 +1489,8 @@ def checkout_app_tree_check(unreachable_limit):
         away_since = None
         while True:
             try:
-                result = (job_app_tree if job["kind"] == "app-tree" else job_app_scenario)(job)
+                handler = {"app-tree": job_app_tree, "app-scenario": job_app_scenario, "app-launch": job_app_launch}[job["kind"]]
+                result = handler(job)
                 reached()
                 break
             except Busy:

@@ -1899,4 +1899,7 @@ if __name__ == "__main__":
     if sys.argv[1:2] == ["--app-scenario"]:
         import app_scenario
         sys.exit(app_scenario.main(sys.argv[2:]))
+    if sys.argv[1:2] == ["--app-launch"]:
+        import app_launch
+        sys.exit(app_launch.main(sys.argv[2:]))
     sys.exit(main(sys.argv[1:]))

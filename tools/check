@@ -65,11 +65,13 @@ UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conform
                         r"|tools/swift-decls/|tools/build$|tools/app-scenario$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
 APP_SCENARIO_PATHS = re.compile(r"(?:harness/tests/(?:test_oracle_app_scenario|minimal_scenario)\.py$|tools/app-scenario$|oracle/OracleHost/(?:app_scenario\.py$|Sources/AppScenario/)|apps/clean-architecture-swiftui/)")
+APP_LAUNCH_LIVE = "python3 harness/tests/test_oracle_app_launch.py --live"
+APP_LAUNCH_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_launch\.py$|tools/app-launch-log$|oracle/OracleHost/(?:app_launch\.py$|run\.py$))")
 APP_TREE_LIVE = "python3 harness/tests/test_oracle_app_tree.py --live"
 APP_TREE_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_tree\.py$|"
                             r"oracle/ORACLE_ENV\.json$|oracle/OracleHost/(?:app_tree\.py$|run\.py$|Sources/AppTree/)|"
                             r"conformance/ProbeKit/Sources/|Tests/NashiBuildTests/MinimalApp/)")
-TOOL_TESTS = ["python3 harness/tests/test_oracle_app_scenario.py", "python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
+TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harness/tests/test_oracle_app_scenario.py", "python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
               "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
@@ -127,6 +129,8 @@ def affected_modules(changed, with_probes):
 
 def tool_tests(changed, full):
     live = [APP_TREE_LIVE] if any(APP_TREE_PATHS.match(path) for path in changed) else []
+    if full or any(APP_LAUNCH_PATHS.match(path) for path in changed):
+        live.append(APP_LAUNCH_LIVE)
     if full or any(APP_SCENARIO_PATHS.match(path) for path in changed):
         live.append(APP_SCENARIO_LIVE)
     if full or any(TOOL_PATHS.match(path) for path in changed):
@@ -219,6 +223,9 @@ def main():
     lint = LINT + tool_tests(changed, full) \
         + (TOOLCHAIN_TESTS if full or any(path.startswith("toolchain/") for path in changed) else [])
     after_build = [SUITES] if full or any(UNIT_PATHS.match(path) for path in changed) else []
+    launch_live = APP_LAUNCH_LIVE in lint
+    if launch_live:
+        lint.remove(APP_LAUNCH_LIVE)
     scenario_live = APP_SCENARIO_LIVE in lint
     if scenario_live:
         lint.remove(APP_SCENARIO_LIVE)
@@ -257,6 +264,8 @@ def main():
         results += linting.result()
     # The live scenario restores a clone and replays on the built target. Finish
     # the other checks, including API usage, before it changes the app workspace.
+    if launch_live and built[0][1] == 0:
+        results += phase("app-launch", [APP_LAUNCH_LIVE], phases)
     if scenario_live:
         results += phase("app-scenario", [APP_SCENARIO_LIVE], phases)
     for directory in ("tools", "harness", ".claude/hooks", "harness/git-hooks"):
@@ -274,8 +283,8 @@ def main():
                 results.append(step(BASH_CHECK + path))
     phases["total_s"] = round(time.monotonic() - began, 1)
     results = list(apply_quarantine(results, entries))
-    waiting = [said for command, status, said in results if command in (APP_TREE_LIVE, APP_SCENARIO_LIVE) and status == 6]
-    results = [(command, status, said) for command, status, said in results if command not in (APP_TREE_LIVE, APP_SCENARIO_LIVE) or status != 6]
+    waiting = [said for command, status, said in results if command in (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE) and status == 6]
+    results = [(command, status, said) for command, status, said in results if command not in (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE) or status != 6]
     failed = [command for command, status, _ in results if status != 0]
     if waiting:
         print("oracle app-tree: waiting-for-oracle\n" + "\n".join(waiting).rstrip("\n"))
@@ -295,7 +304,7 @@ def main():
     for command, status, said in results:
         if status == 0 and command == "tools/api-docs-check --check" and said:
             print(said.rstrip("\n"))
-        elif status == 0 and command in (APP_TREE_LIVE, APP_SCENARIO_LIVE):
+        elif status == 0 and command in (APP_TREE_LIVE, APP_SCENARIO_LIVE, APP_LAUNCH_LIVE):
             print(said.rstrip("\n"))
         elif status == 0 and command.startswith(("tools/conform --changed", "tools/conform --smoke")):
             print(said.rstrip("\n")[-3000:])

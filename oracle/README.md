@@ -552,3 +552,48 @@ Failures to build, launch,
 interact, settle, or compare cause a nonzero exit. Launch reactivation requires
 a future CLI operation. The CLI delivers point taps to UIKit and text to an explicit NashiHost input provider.
 UIKit text requests fail until UIKit/TextInput provides focus and key input.
+
+## Standalone app launch log (version 1)
+
+An item flow can request
+`harness/oracle-request --kind app-launch --app-source <directory>`.
+Use `--checkout-daemon` when verifying a new daemon implementation under
+the existing shared oracle lock. The job contains `kind: "app-launch"`,
+`source_dir` (a worktree-relative directory under `apps/`, `Tests/`,
+`harness/tests/` or `.build/app-launch/`), the absolute worktree and
+an empty probes array. The directory contains one Xcode project with an
+application target named after the project. For Linux replay it also needs
+the ordinary inputs of `nashi build`. The daemon snapshots the source
+tree, excluding hidden entries, rejects links and other nonregular
+entries and case-colliding names, and sends the same bytes it hashes.
+The Mac checks the pinned environment, builds with Xcode for the simulator
+and installs and launches the app as its own process, using the pinned
+locale and timezone. The app is removed after capture.
+
+The app writes its own records as UTF-8 lines to standard output, with
+the prefix `NASHI_LAUNCH: ` followed by the value. It must flush each
+line when written (for example, write UTF-8 data to standard output).
+It writes a complete line `NASHI_LAUNCH_ACTIVE` after its activation
+callback has logged the last desired record. The runner attaches the
+simctl launch console at launch, reads complete marked lines in order
+through the first complete active marker, and terminates the process.
+Unmarked console diagnostics and subsequent records do not enter the
+golden. A missing marker within 30 seconds fails the request. The live
+fixture checks that both a top-level entry record and a will-finish
+callback observing no key window arrive before the active record.
+Completeness from process startup is subject to that live observation.
+
+A successful result is a JSON object with integer `result: 1`,
+`exit: 0`, Boolean `ok: true`, `source_sha256`,
+`oracle_env_sha256` and `lines` (ordered strings without the prefix).
+The source digest hashes the UTF-8 bytes of Python's
+`json.dumps(sorted(files.items()), ensure_ascii=True)`, where files maps
+each source-directory-relative POSIX path to the SHA-256 of its bytes.
+Failures use the app-tree exit statuses and contain an error diagnostic.
+The request's response may be saved verbatim as a launch golden outside
+the source directory. The replay command
+`tools/app-launch-log <directory> <golden.json>` validates both hashes,
+builds and runs the same source with Nashi in a fresh session and checks
+exact record order and values through the same marker. Missing or stale
+goldens fail before build. The live judge retains its oracle response at
+`.build/app-launch/recorded-launch.json` and uses it for target comparison.
