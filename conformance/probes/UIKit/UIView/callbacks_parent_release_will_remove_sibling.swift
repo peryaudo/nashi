@@ -31,7 +31,7 @@ private final class ReleaseLogWillRemoveSibling {
 private final class ReleaseViewWillRemoveSibling: UIView {
     var label = "?"
     var log: ReleaseLogWillRemoveSibling?
-    var onDetach: (() -> Void)?
+    var onDetach: (@MainActor () -> Void)?
 
     private func runDetachAction() {
         guard let action = onDetach else { return }
@@ -86,6 +86,7 @@ func probe_UIKit_UIView_callbacks_parent_release_will_remove_sibling(_ r: Record
         log.entries.removeAll()
         a.onDetach = { [weak a] in
             log.actionCount += 1
+            @MainActor
             func layerParent(_ view: UIView?) -> String {
                 guard let layer = view?.layer.superlayer else { return "nil" }
                 if ObjectIdentifier(layer) == parentLayerID { return "parent" }
@@ -93,9 +94,11 @@ func probe_UIKit_UIView_callbacks_parent_release_will_remove_sibling(_ r: Record
             }
             log.layerParentsBefore = [layerParent(a), layerParent(b)]
             log.parentsBefore = [log.name(a?.superview), log.name(b.superview)]
+            @MainActor
             func siblings() -> [String] {
                 a?.superview?.subviews.map { log.name($0) } ?? []
             }
+            @MainActor
             func layers() -> [String] {
                 (a?.superview?.layer.sublayers ?? []).map { layer in
                     [a, b].compactMap { $0 }.first { $0.layer === layer }?.label ?? "other"

@@ -29,7 +29,7 @@ func probe_UIKit_UIView_convert_infinite_center(_ r: Recorder) {
     b.bounds.origin = CGPoint(x: 6, y: -3)
     parent.addSubview(a)
     parent.addSubview(b)
-    b.center = CGPoint(x: .infinity, y: 41)
+    b.center = CGPoint(x: CGFloat.infinity, y: 41)
     let point = CGPoint(x: 17, y: 23)
     let rect = CGRect(x: 10, y: 20, width: 30, height: 40)
 
