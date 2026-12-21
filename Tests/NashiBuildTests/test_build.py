@@ -975,6 +975,49 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(runner["replay"](app, 0), 1)
             self.assertIn('tree[0].class: expected "DifferentWindow", got "UIWindow"', output.getvalue())
 
+    def test_accessibility_recording_app_launches(self):
+        runner = runpy.run_path(str(REPOSITORY / "tools/app-scenario"))
+        with tempfile.TemporaryDirectory(prefix="nashi-accessibility-app-") as scratch:
+            app = Path(scratch) / "AccessibilitySessionApp"
+            shutil.copytree(REPOSITORY / "Tests/AccessibilitySessionApp", app)
+            scenario = json.loads((app / "scenario.json").read_text())
+
+            environment = runner["run_environment"]({"timezone": "UTC"})
+
+            def command(*args):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=app, env=environment,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("build", app / "src")
+            session = json.loads(command("run", app / "src", "--fixtures", app / "fixtures", "--json"))["session"]
+            directory = app / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+            try:
+                try:
+                    tree, ready = runner["capture"](command, scenario["steps"][0]["wait"], None)
+                except AssertionError as error:
+                    self.fail(f"{error}\n{(directory / 'output.log').read_text()}")
+                self.assertTrue(ready)
+                self.assertEqual(tree["class"], "UIWindow")
+                prefix = scenario["logPrefix"]
+                records = [json.loads(line[len(prefix):]) for line in
+                           (directory / "output.log").read_text().splitlines() if line.startswith(prefix)]
+                self.assertTrue(records)
+                record = records[-1]
+                for sample in ("ordinaryLabel", "emptyLabel", "plainView", "switch", "slider", "image"):
+                    self.assertEqual(set(record[sample]), {"isElement", "label", "value", "traits",
+                                                          "frame", "rootFrame", "hidden"})
+                for title in ("UIKit inline", "UIKit large", "SwiftUI large"):
+                    self.assertIsInstance(record[title], list)
+                    self.assertTrue(record[title], title)
+                    for label in record[title]:
+                        self.assertEqual(set(label), {"isElement", "label", "value", "traits",
+                                                      "frame", "rootFrame", "hidden", "fontSize"})
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_minimal_oracle_scenario_fixture_launches_live_tree(self):
         import sys
         from unittest.mock import patch

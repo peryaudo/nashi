@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "project": "MinimalApp.xcodeproj",
+  "target": "MinimalApp",
+  "fixtures": [],
+  "logPrefix": "NASHI_LAUNCH: ",
+  "steps": [
+    {
+      "id": "launch",
+      "action": "launch",
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": false,
+          "match": [
+            {
+              "classes": [
+                "UILabel"
+              ],
+              "width": [
+                150,
+                150
+              ],
+              "height": [
+                24,
+                24
+              ],
+              "region": [
+                0,
+                0,
+                1,
+                1
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
