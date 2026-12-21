@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_outline_seam_full",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, true, true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0f93b7456f5f0e18a6f1c19616315b8ebbdce98d3c3fa39b940771f6fdaafcd"
+}

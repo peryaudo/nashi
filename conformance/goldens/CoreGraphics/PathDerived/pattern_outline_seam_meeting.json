@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_outline_seam_meeting",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, true, true, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1cd6ffe17252b2f784a6752db3f074fc755883b3976d27d4ace53c6afe9d3eb"
+}
