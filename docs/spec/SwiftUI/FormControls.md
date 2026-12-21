@@ -220,8 +220,7 @@ and the enclosing public view with the green background (0.203922, 0.780392, 0.3
 In `composition_live_tree` the image becomes visible after a change from off
 to on and remains visible on return to off.
 
-The public
-`toggle_initially_on_cycle` probe mounts a single toggle with its state true,
+The public `toggle_initially_on_cycle` probe mounts a single toggle with its state true,
 changes that state to false, then true in the same mounted view. Each settled
 phase records the model and UISwitch values, binding writes, the frames of
 all descendant UIImageViews relative to the switch, their hidden and alpha
@@ -237,6 +236,12 @@ visible with no parent background. Alpha is 1 throughout. Together with
 `composition_live_tree`, this establishes the resting presentation until the first
 settled change in either direction. Retain the hosted switch with its mounted view
 identity and remember whether its value has changed.
+
+The first-screen item’s public target judge reported 60/66 PASS, including
+`toggle_initially_on_cycle` and `composition_live_tree`; the six previously
+documented failures remained. The build completed with zero errors and warnings.
+The first-screen replay exited 1 at the navigation title accessibility frame width,
+expected 155.333333 points and actual 159.0 points.
 
 Other unspecified cases are the mark of a picker without a
 selection (no view, a hidden one, or alpha 0); the segment edges for widths that tell rounding down from other rules, such as W = 235 with three options (78 and 156, or 157).

@@ -48,16 +48,12 @@ These get at most the probes that the first review round holds, and those may fa
 
 The public probes have oracle goldens. The touch test is `testHostedFormControlBindingsByTouch` in UIKitModuleTests. The test passed in `make test`. Its results are target-only. The target-only `testSegmentedPickerStyleReachesDeferredGeometryContent` also passed in `make test`, exercising a segment tap and verifying that the binding and selected index update in a deferred geometry reader.
 
-After implementing the concrete segmented control and the public child views of the controls, the area judge reported 59 of 65 passing. All public probes compile. `composition_live_tree` passes, including the state changes. The following six probes remain open:
+After implementing the concrete segmented control and the public child views of the controls, the area judge reported 59 of 65 passing. The latest run including `toggle_initially_on_cycle` reports 60 of 66 passing. All public probes compile. Both `toggle_initially_on_cycle` and `composition_live_tree` pass, including the state changes. The following six probes remain open:
 
 - `composition_tree`: the image of the indicator starts at y = 501.333333 on the oracle and at 502.166667 on the target. The comparison now reaches that image after matching the three controls and their public children. The memo describes the unresolved rounding of the indicator's layout box. Control values and composed frames pass in probes of their own.
 - `picker_ideal_size`: oracle width 186 points, target width 183 points. `picker_ideal_two_long`, `picker_ideal_two_mixed`: oracle width 124 points, target width 122 points. `picker_ideal_five_long`, `picker_ideal_five_mixed`: oracle width 310 points, target width 305 points. The equal-width short-title cases pass with 32 points per segment. The target's font and the unresolved metric rule leave a one-point-per-segment difference on the longer-title cases.
   The same five widths pass under `SwiftUI/SystemFont` with the limit for the system font; these five stay here unchanged.
-- The later SystemFont control-overlay probes record the switch initially on,
-  including its green background and hidden fill image. The target implements
-  that state and the earlier off-to-on-to-off sequence. The sequence of changes
-  starting from an initially on switch remains unprobed. Also open are the
-  mark of a picker without a selection, the slider's views at the ends of the
-  range, and the rounding of segment edges at other widths.
+- Open are the mark of a picker without a selection, the slider's views at
+  the ends of the range, and the rounding of segment edges at other widths.
 
 The `UIKit/UISegmentedControl/compile_members` oracle golden records `compiles: true`. Running `make conform FILTER=UIKit/UISegmentedControl` separately reports a build error, `no such module 'UIKit'`; the area is deliberately outside `TARGET_AREAS.txt`. The in-area `compile_uikit_controls` passes on the target.
