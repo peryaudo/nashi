@@ -825,6 +825,16 @@ final class Delegate: UIResponder, UIApplicationDelegate {
             control.addSubview(UIView(frame: control.bounds))
             container.addSubview(control)
         }
+        let image = UIImageView(frame: CGRect(x: 20, y: 200, width: 100, height: 30))
+        let empty = UILabel(frame: CGRect(x: 20, y: 240, width: 100, height: 24))
+        empty.text = ""
+        container.addSubview(image)
+        container.addSubview(empty)
+        for view in controls + [image, empty] {
+            precondition(!view.isAccessibilityElement)
+            precondition(view.accessibilityLabel == nil && view.accessibilityValue == nil)
+            precondition(view.accessibilityTraits == .none && view.accessibilityFrame == .zero)
+        }
         self.window = window
         window.makeKeyAndVisible()
         return true
@@ -851,7 +861,14 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 self.assertEqual(len(tree["children"]), 1)
                 container = tree["children"][0]
                 self.assertEqual(container["class"], "<private>")
-                controls = container["children"]
+                self.assertEqual(len(container["children"]), 6)
+                controls = container["children"][:4]
+                image, empty = container["children"][4:]
+                self.assertEqual(image["class"], "UIImageView")
+                self.assertEqual(empty["class"], "UILabel")
+                self.assertEqual(empty["text"]["string"], "")
+                for node in controls + [image, empty]:
+                    self.assertNotIn("accessibility", node)
                 self.assertEqual([node["class"] for node in controls],
                                  ["UISwitch", "UISegmentedControl", "UISlider", "<private>"])
                 self.assertEqual([node["rootFrame"] for node in controls],

@@ -124,3 +124,13 @@ also lack a public view type from which to derive their properties. The frame is
 - VoiceOver and every other assistive technology's behavior: focus, reading order, announcements, gestures.
 - SwiftUI's accessibility modifiers (`accessibilityLabel(_:)`, `accessibilityAddTraits(_:)`, `accessibilityHidden(_:)`
   and the rest), and how a SwiftUI view's accessibility appears on its hosting views.
+
+## Own-source standalone fixture
+
+`Tests/AccessibilitySessionApp` contains the Xcode project and source for the
+flow's separate scenario and launch-log recordings. The direct reads and settled tree entries are still
+unobserved. Target replay also requires the segmented control initializer and
+SwiftUI title display mode listed in the setup gaps above. The worker hook
+refused the fixture-specific Swift package manifest. The latest
+`make conform FILTER=UIKit/AccessibilityBasics` reports 52 of 59 passing and
+the same seven setup build errors. None of those seven is in the passing list.

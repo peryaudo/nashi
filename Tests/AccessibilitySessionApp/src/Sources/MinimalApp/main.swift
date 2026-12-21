@@ -10,11 +10,13 @@ import Glibc
 
 private struct HostedTitle: View {
     let title: String
+    let large: Bool
 
     var body: some View {
         NavigationStack {
             List { Text("Content") }
                 .navigationTitle(title)
+                .navigationBarTitleDisplayMode(large ? .large : .inline)
         }
     }
 }
@@ -25,7 +27,7 @@ final class AccessibilityAppDelegate: UIResponder, UIApplicationDelegate {
     private var samples: [(String, UIView)] = []
     private var previousRecord: String?
     private var sampler: Timer?
-    private let titles = ["UIKit inline", "UIKit large", "SwiftUI large"]
+    private let titles = ["UIKit inline", "UIKit large", "SwiftUI inline", "SwiftUI large"]
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         let window = UIWindow(frame: UIScreen.main.bounds)
@@ -40,9 +42,12 @@ final class AccessibilityAppDelegate: UIResponder, UIApplicationDelegate {
         toggle.isOn = true
         let slider = UISlider(frame: CGRect(x: 210, y: 250, width: 150, height: 30))
         slider.value = 0.25
+        let segments = UISegmentedControl(items: ["One", "Two"])
+        segments.frame = CGRect(x: 210, y: 290, width: 150, height: 32)
+        segments.selectedSegmentIndex = 1
         let image = UIImageView(frame: CGRect(x: 20, y: 300, width: 100, height: 30))
         samples = [("ordinaryLabel", ordinary), ("emptyLabel", empty), ("plainView", plain),
-                   ("switch", toggle), ("slider", slider), ("image", image)]
+                   ("switch", toggle), ("slider", slider), ("segments", segments), ("image", image)]
 
         for (index, title) in titles.enumerated() {
             let large = index % 2 == 1
@@ -55,7 +60,7 @@ final class AccessibilityAppDelegate: UIResponder, UIApplicationDelegate {
                 navigation.navigationBar.prefersLargeTitles = large
                 child = navigation
             } else {
-                child = UIHostingController(rootView: HostedTitle(title: title))
+                child = UIHostingController(rootView: HostedTitle(title: title, large: large))
             }
             controller.addChild(child)
             child.view.frame = CGRect(x: 0, y: index < 2 ? CGFloat(index) * 100 : 350 + CGFloat(index - 2) * 200,

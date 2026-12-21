@@ -237,3 +237,26 @@ They do not establish whether an accessibility client is active or why the first
 The holdout covers raw-value round trips, view property writes and nil, frame overrides and nesting, label overrides,
 switch state changes and text-field contents. The same behaviors are covered in the public set with other inputs.
 The protected sources are under `conformance/holdout/`.
+
+## Own-source standalone fixture
+
+`Tests/AccessibilitySessionApp` contains the standalone observation app and its
+launch-only scenario. The ordinary views and controls are mounted alongside
+UIKit and SwiftUI navigation controllers with separately named inline and
+large titles. The app leaves accessibility properties unwritten and logs the
+five direct public reads, root-relative frame, and visibility for each sample.
+For navigation titles it also records the matching label's font size. The
+scenario selects the same `NASHI_LAUNCH: ` lines as the separate launch log,
+including changed samples as the scenario settles. A stable snapshot can be
+compared to the last sample without assuming that the first active callback
+already has the same accessibility state.
+
+The flow owns the two recording requests, one `app-scenario` with
+`--source-directory Tests/AccessibilitySessionApp --steps 1` and one
+`app-launch` with `--app-source Tests/AccessibilitySessionApp/src`. These
+have not been run in this implementation step. Until those results exist, the
+fixture establishes no additional oracle behavior. The target also lacks
+`UISegmentedControl.init(items:)` and `View.navigationBarTitleDisplayMode(_:)`,
+used to construct the segmented control and specify the SwiftUI title modes.
+The worker hook refused adding the fixture-specific `Package.swift`; the Xcode
+project is included for the oracle requests.
