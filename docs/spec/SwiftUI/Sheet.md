@@ -157,7 +157,7 @@ The public goldens now record these answers:
 
 ## Not probed
 
-A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. `navigation_bar_content` has no golden because the oracle quarantined it after three inconsistent runs. The navigation bar frame in a titled sheet remains recorded by [trees].
+A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. `navigation_bar_content` has no golden because the oracle quarantined it after three inconsistent runs. The navigation bar frame in a titled sheet remains recorded by [trees]. The target run of the quarantined toolbar-only probe reports a sheet at (0, 62, 402, 812) and its bar at (0, 78, 402, 54). These target observations agree with the first app’s sheet and upper bar row frames. The lack of a stable same-scenario oracle result and the unverified large-title row are open in the gaps file.
 
 ## Ended the process
 

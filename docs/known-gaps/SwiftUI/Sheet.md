@@ -35,10 +35,6 @@ At most the probes of the first review round cover these. Such probes may fail o
 - Feedback that does not come to rest, for example an `onDismiss` or an `onAppear` in the content that turns the binding back each time.
 - Non-finite or degenerate input, for example content with an infinite or negative frame, or a zero-size window.
 
-## Quarantined public probe
-
-- `navigation_bar_content` is quarantined because three oracle runs disagreed. No golden exists, so the target's nontext toolbar and navigation bar frames have no conformance verdict. The first app's presented-step sheet and bar frames remain documented in the memo. The probe needs repair and re-enabling through the oracle flow.
-
 ## Open after review
 
-None yet.
+- `navigation_bar_content` is quarantined because three oracle runs disagreed. The first app's `flag` recording in [first-app-trees.md](../../first-app-trees.md) gives the sheet frame as (0, 62, 402, 812) and the navigation bar's upper row as (0, 78, 402, 54), with a second large-title row at (0, 132, 402, 52). In the target's public `navigation_bar_content` result from `make conform FILTER=SwiftUI/Sheet` (`step0ModalFrame`, `step0BarFrames`, `step0LocalFrames`), the sheet is (0, 62, 402, 812), the toolbar-only navigation bar is (0, 78, 402, 54), and the modal content is (0, 132, 402, 708). After dismissal `step1ModalFrame` is null and `step1BarFrames` is empty. The recorded 16-point clearance agrees with the first app's upper bar origin. There is no stable oracle golden for the toolbar-only scenario, and the large-title row of the first app is still unverified on the target. The closed probe set leaves this as an open gap. The flow needs to queue the fix item required by PROMPT.md §4.2 to repair and re-enable the quarantined probe.
