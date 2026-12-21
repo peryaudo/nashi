@@ -70,14 +70,23 @@ frame while placing the list and bar inside the safe region. Public `UISwitch`,
 `UISlider`, and `UISegmentedControl` nodes are named in the session tree. The
 first-screen oracle recording also exposes both navigation title labels as
 accessibility headers (raw traits 65536, their text as label, null value and
-the title frame). The session snapshot now emits those fields for navigation
-titles. The subsequent build exited 0 (zero errors and warnings) and the
-scenario exited 1 at `tree[0].children[2].accessibility.frame[2]`, expected
-155.333333, got 159.0. The window's effective public child sequence matches; strict title width
-comparison remains open along with the controls' geometry. The app's recorded
-scenario trees also observe public switches with null labels, their control
-frame, raw traits 9007199254740993, and values `"0"` and `"1"` in different
-states. Session snapshots preserve these fields from the mounted switch state.
+the title frame). A previous implementation emitted analogous fields from
+geometry and control type alone. Its build exited 0 (zero errors and warnings)
+and the scenario exited 1 at `tree[0].children[2].accessibility.frame[2]`,
+expected 155.333333, got 159.0. The window's effective public child sequence
+matches; strict title width comparison remains open along with the controls'
+geometry. The app's recorded scenario trees also observe public switches
+with null labels, their control frame, raw traits 9007199254740993, and
+values `"0"` and `"1"` in different states.
+
+The type-based accessibility serialization has been removed. The current
+target does not declare `UIAccessibilityTraits` or the public accessibility
+properties on UIView. Tree responses omit the accessibility field until the
+actual accessible element state can be read from the view. The oracle's
+app recording remains unchanged and still requires that field.
+After removing the synthesized fields, `make build` again exited 0 with zero
+errors and warnings. The requested clone-and-replay command exited 1 at
+`tree[0].children[2]`, reporting `key "accessibility" is missing`.
 The public `SwiftUI/SystemFont/navigation_title_accessibility_*` probes mount
 an expanded title in a list and an inline title pushed from an untitled stack.
 Both cases also use a window with a nonzero origin. For every public label
@@ -95,8 +104,22 @@ property. They record the switch's public `isOn` and `isEnabled` as well.
 These observations read the properties even when `isAccessibilityElement`
 is false, so the probe host's accessibility state cannot silently omit the
 field measurements. Each case also records the mounted hierarchy using
-ProbeKit. The new oracle recordings are pending; the previous observations
-above are from the app scenario.
+ProbeKit. The new oracle recordings are present. In all four navigation
+title cases, including offset windows, each title records false for
+`isAccessibilityElement`, nil label and value, raw traits zero, and a
+zero accessibility frame. All six switch cases record the same values,
+except `toggle_accessibility_custom_label` reads back its explicitly set
+label. The enabled property is false in the disabled cases and true in the
+others. This differs from the standalone app recording, which contains
+accessibility elements with nonzero traits and frames. The difference in
+accessibility activation and the rules for enabled, disabled, custom-label,
+and offset-window accessibility elements in a standalone app remain unprobed.
+The target FormControls judge reports 60/72 passing, including the previously
+passing toggle cycle. The six new switch probes fail to compile on the missing
+public accessibility properties, `UIAccessibilityTraits`, and `isEnabled`.
+SystemFont reports 18/94 passing. All four new title probes fail to compile
+on the missing accessibility properties and `UIAccessibilityTraits`. The
+existing public entries in the passing list for both areas still pass.
 
 Oracle record `001797679586372-f1a257b6` in
 `Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key

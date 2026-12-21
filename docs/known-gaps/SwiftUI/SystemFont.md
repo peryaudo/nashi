@@ -159,6 +159,19 @@ above remain, with these additional failing probes:
   and rounded title widths. The recorded pair subset is insufficient for a
   general printable-ASCII pair model.
 
+The four new `navigation_title_accessibility_expanded`,
+`navigation_title_accessibility_expanded_offset_window`,
+`navigation_title_accessibility_inline`, and
+`navigation_title_accessibility_inline_offset_window` probes require the
+public UIKit accessibility properties and `UIAccessibilityTraits`, which
+are absent from the target inventory. All four oracle recordings report
+inactive accessibility elements with nil labels and values, zero traits and
+zero accessibility frames. The app scenario records active title headers;
+the activation and frame rules in that context remain open. See
+[SessionRequests](../../spec/NashiHost/SessionRequests.md).
+The latest target judge reports 18/94 passing, with these four probes
+failing at compilation and the earlier 72 failures retained.
+
 - `navigation_title_accessibility_expanded`,
   `navigation_title_accessibility_inline`,
   `navigation_title_accessibility_expanded_offset_window`, and

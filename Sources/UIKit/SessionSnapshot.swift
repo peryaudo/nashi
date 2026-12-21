@@ -173,14 +173,6 @@ private func snapshot(_ view: UIView, in window: UIWindow, forInput: Bool) throw
         let value = try jsonString(view.accessibilityValue)
         let frame = rect(view.accessibilityFrame)
         accessibilityFields = ",\"accessibility\":{\"label\":\(label),\"value\":\(value),\"traits\":\(view.accessibilityTraits.rawValue),\"frame\":\(frame)}"
-    } else if name == "UILabel", let label = view as? UILabel, label.isNavigationTitle {
-        // The oracle's first-screen recording exposes both navigation titles as headers.
-        let title = try jsonString(label.text)
-        accessibilityFields = ",\"accessibility\":{\"frame\":\(rootFrame),\"label\":\(title),\"value\":null,\"traits\":65536}"
-    } else if name == "UISwitch", let control = view as? UISwitch {
-        // Both switch states are recorded with the same raw accessibility traits.
-        let value = try jsonString(control.isOn ? "1" : "0")
-        accessibilityFields = ",\"accessibility\":{\"frame\":\(rootFrame),\"label\":null,\"value\":\(value),\"traits\":9007199254740993}"
     }
     let node = """
         {"class":\(classJSON)\(inputFields)\(accessibilityFields),"frame":\(frame),"bounds":\(bounds),

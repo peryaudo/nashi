@@ -13,7 +13,6 @@ open class UILabel: UIView {
     public override init(frame: CGRect) { super.init(frame: frame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
     internal init(navigationFrame: CGRect) { super.init(frame: navigationFrame) }
-    internal var isNavigationTitle = false
     open var text: String?
     private var storedFont = UIFont.systemFont(ofSize: 17)
     open var font: UIFont! {
@@ -27,9 +26,7 @@ open class UILabel: UIView {
 @usableFromInline
 @MainActor
 internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
-    let label = UILabel(navigationFrame: frame)
-    label.isNavigationTitle = true
-    return label
+    UILabel(navigationFrame: frame)
 }
 
 // Search placeholders use a dedicated internal label in the hosted field.

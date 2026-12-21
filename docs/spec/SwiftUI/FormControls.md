@@ -242,6 +242,10 @@ The first-screen item’s public target judge reported 60/66 PASS, including
 documented failures remained. The build completed with zero errors and warnings.
 The first-screen replay exited 1 at the navigation title accessibility frame width,
 expected 155.333333 points and actual 159.0 points.
+The subsequent session snapshot review removed fields synthesized without
+public accessibility state. The latest replay instead reports the missing
+accessibility key on the same title node. See
+[SessionRequests](../NashiHost/SessionRequests.md) for the new oracle evidence.
 
 Other unspecified cases are the mark of a picker without a
 selection (no view, a hidden one, or alpha 0); the segment edges for widths that tell rounding down from other rules, such as W = 235 with three options (78 and 156, or 157).
