@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/cedar_lunar_pebble",
+  "records": [
+    {
+      "key": "owner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "content",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Banana",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Cherry",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Apple",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Apricot",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77f0bb5a2a1ecf6de4d91ceca3f4238c23447259d59c0f3ff9bc6c6b89f40ca5"
+}

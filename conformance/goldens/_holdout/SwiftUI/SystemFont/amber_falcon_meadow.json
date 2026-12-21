@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/amber_falcon_meadow",
+  "records": [
+    {
+      "key": "owner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "content",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Apple",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Apricot",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Banana",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Cherry",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "788d9bebe73e444052fdc910f129be2a36b5eba3e006bbb7ca4e84374cc0662d"
+}

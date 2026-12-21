@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/SystemFont/search_transition_clear_ch_row_settled_body_evaluations",
+  "records": [
+    {
+      "key": "owner",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "content",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Apple",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Apricot",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Banana",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "Cherry",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cc692826df00b65687bccdc3f0883ddb3efb34f7350396eb182d9ade6180d93"
+}
