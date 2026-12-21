@@ -42,7 +42,12 @@ The exact returned outline element sequence and control points for a curved
 path, the approximation accuracy on highly curved segments, and whether a
 closed path whose initial and final painted intervals meet always retains
 separate caps (including when a single dash spans the full perimeter) are
-not established by the sampled pixels in Stroke. These can be observed with
-CGPath copying methods on quadratic and cubic segments, and closed squares
-with a dash longer than the perimeter or with paint at both sides of the seam,
-recording the returned elements and containment near the seam.
+not established by the original sampled pixels in Stroke. PathDerived U24
+observes separate open pieces for a closed square painted on both sides of
+the seam, and one open piece returning to the start for a dash longer than
+the perimeter. New public probes in Stroke and PathDerived compare the
+outward seam corner with points on both adjacent painted sides for a
+64-unit square, using [50, 30] and [300, 20] at phase zero. The context
+probes sample drawn pixels and the path probes record containment after
+dashing and stroking with butt caps and miter joins. Their oracle results
+are pending. The curve questions remain open.

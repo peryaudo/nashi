@@ -411,6 +411,12 @@ quadratic, cubic, close. The goldens retain the full numerical records.
 - U24. The corner dash retains both lines through the corner. The closed
   square has five separate open pieces, and a dash longer than the perimeter
   gives one open piece returning to its start. `pattern_{corner,closed,long_closed}`.
+  The public probes `pattern_outline_seam_meeting` and
+  `pattern_outline_seam_full` extend U24 to the resulting stroked outline.
+  They record winding containment around the starting corner of a 64-unit
+  square with [50,30] and [300,20], respectively, using width 16, butt
+  caps and miter joins. The outside diagonal distinguishes a miter at the
+  seam from two separate butt caps (oracle results pending).
 - U25. The recorded pieces 0–16, 32–48, 64–80 establish dashing before
   transformation, consistent with the C page. `pattern_transform`.
 - U26. The pattern restarts on each line. Empty, lone move and zero-length
