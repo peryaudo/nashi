@@ -109,3 +109,7 @@ PASS with the previously documented `SwiftUI/Text/height_constraint` failure.
 The independent `test_swiftui_first_screen_layout` test passes, including the
 two 90-point row backings, placement below the navigation bar, refresh-label
 geometry, four nonempty text images, distinct titles and identical captions.
+
+The NavigationStack judge reported 33/81 PASS (48 FAIL), matching the existing
+count in [NavigationStack](NavigationStack.md). The public failure names for
+that area are listed in [FirstScreenLayout](FirstScreenLayout.md#existing-public-failures).
