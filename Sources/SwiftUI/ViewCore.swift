@@ -1144,6 +1144,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
     fileprivate var isBuildingList = false
     fileprivate var isDiscoveringListRows = false
     fileprivate var isMeasuringListRow = false
+    fileprivate var recordRowTextFrame: ((CGRect) -> Void)?
     private var drawingDestinationRevision = 0
     fileprivate var drawingView: UIView? {
         didSet {
@@ -1460,6 +1461,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
                              alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
             }, rowIdentity: isBuildingList ? ObjectIdentifier(node) : nil, textSpacing: TextSpacing(font: resolved.font, scale: UIScreen.main.scale), draw: { rect in
                 guard !HiddenLayout.active, let host = self.host, let window = host.window else { return [:] }
+                if !content.isEmpty { self.recordRowTextFrame?(rect) }
                 let visible = window.bounds.contains(rect) ? rect : rect.intersection(window.bounds)
                 if let image = Text.image(content, font: resolved.font, face: resolved.face, rect: rect, visible: visible, environment: environment) {
                     self.drawImage(image, in: visible)
@@ -2830,6 +2832,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             var identifiedPreferences: [ObjectIdentifier: Preferences] = [:]
             var currentOrder: [ObjectIdentifier] = []
             let visible = CGRect(origin: scroll.contentOffset, size: viewport.size)
+            var textLeadingForSeparator: [CGFloat: CGFloat] = [:]
+            let rtl = environment.layoutDirection == .rightToLeft
             @MainActor func render(_ cell: ListCell, header: Bool) {
                 let container = decoration(cell.frame, on: scroll)
                 if !header {
@@ -2842,10 +2846,22 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let drawing = decoration(body.bounds, on: body)
                 guard cell.layout.count > 0, cell.frame.intersects(visible), cell.layout.deferredRow == nil else { return }
                 let previousDrawingView = engine.drawingView
+                let previousTextRecorder = engine.recordRowTextFrame
                 engine.drawingView = drawing
-                defer { engine.drawingView = previousDrawingView }
+                var firstText: CGRect?
+                engine.recordRowTextFrame = header ? nil : { frame in
+                    if firstText == nil { firstText = frame }
+                }
+                defer {
+                    engine.drawingView = previousDrawingView
+                    engine.recordRowTextFrame = previousTextRecorder
+                }
                 let global = cell.content.offsetBy(dx: viewport.minX - scroll.contentOffset.x, dy: viewport.minY - scroll.contentOffset.y)
                 let values = cell.layout.render(in: global)
+                if let firstText {
+                    let edge = rtl ? firstText.maxX : firstText.minX
+                    textLeadingForSeparator[alignPixel(cell.frame.maxY) - 1] = edge - viewport.minX + scroll.contentOffset.x
+                }
                 if let identity = cell.layout.rowIdentity {
                     currentOrder.append(identity)
                     identifiedPreferences[identity] = values
@@ -2885,7 +2901,21 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 return left < right
             }
             for row in orderedRows { render(row, header: false) }
-            for line in lines where line.intersects(visible) { _ = decoration(line, on: scroll, color: separatorColor) }
+            for var line in lines where line.intersects(visible) {
+                // The inter-row separator follows the first text's leading edge;
+                // rows without text keep the default inset. Section boundaries span the list.
+                if line.minX > 0, let edge = textLeadingForSeparator[line.minY], edge.isFinite {
+                    let aligned = min(line.maxX, max(line.minX, edge))
+                    if rtl {
+                        line.size.width = aligned - line.minX
+                    } else {
+                        let end = line.maxX
+                        line.origin.x = aligned
+                        line.size.width = end - aligned
+                    }
+                }
+                _ = decoration(line, on: scroll, color: separatorColor)
+            }
             for header in headers { render(header, header: true) }
             if let region = engine.navigationRegion, region.hasLargeTitle, let title = region.title {
                 // The expanded title scrolls with the list, while the inline title remains in the bar.

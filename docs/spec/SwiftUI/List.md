@@ -267,3 +267,15 @@ classes, hierarchy order and frames. The M14 item expressly excludes adding
 or changing probes and limits its evidence to the existing launch recording
 and goldens. This observation remains unverified and is listed in the
 [collection-links gap](../../known-gaps/SwiftUI/List.md#collection-links-in-an-app-root-m14).
+
+The private separator geometry is also supported by the public
+`multiline_text_rows` snapshot: the first two lines have list-local frames
+`[59.5,86,148.5,1]` and `[34.5,216,173.5,1]`. With the centered 85-point
+text frames recorded by the probe, those leading coordinates are consistent
+with the actual text's leading edge. `separator_alignment` instead has
+colored content after a spacer and retains the default 32-point inset.
+The target uses the first rendered text's leading edge for the inter-row
+separator, clamped to the default insets, and retains the default inset
+when there is no text. Section boundary lines retain their full width.
+Multiple independent text alignments in a single row, text in a background
+or overlay, and right-to-left separator placement remain unverified.

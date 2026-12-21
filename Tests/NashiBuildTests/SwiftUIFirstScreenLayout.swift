@@ -215,6 +215,10 @@ private extension View {
             let second = backings[1].convert(backings[1].bounds, to: host.view)
             precondition(first.width == scroll.bounds.width - 32 && second.width == first.width)
             precondition(first.minX == second.minX && second.minY == first.maxY)
+            let separators = scroll.subviews.filter { $0.bounds.height == 1 && $0.backgroundColor != nil }
+            precondition(separators.count == 1)
+            precondition(separators[0].frame == CGRect(x: 48, y: 89, width: scroll.bounds.width - 80, height: 1),
+                         "The row separator starts at the padded text's leading edge")
             let bar = descendants(host.view, of: UINavigationBar.self).first!
             let barFrame = bar.convert(bar.bounds, to: host.view)
             precondition(first.minY == barFrame.maxY)
@@ -231,6 +235,19 @@ private extension View {
             }, "Each text image must contain painted pixels")
             precondition(drawn[0].dataProvider!.data != drawn[2].dataProvider!.data)
             precondition(drawn[1].dataProvider!.data == drawn[3].dataProvider!.data, "caption sizes: \(drawn[1].width)x\(drawn[1].height), \(drawn[3].width)x\(drawn[3].height)")
+        }
+        mounted(List {
+            HStack {
+                Spacer().frame(width: 45)
+                Color.red.frame(width: 40, height: 25)
+            }
+            Color.red.frame(width: 40, height: 25)
+        }) { host, _ in
+            let scroll = descendants(host.view, of: UIScrollView.self).first!
+            let separators = scroll.subviews.filter { $0.bounds.height == 1 && $0.backgroundColor != nil }
+            precondition(separators.count == 1)
+            precondition(separators[0].frame.minX == 32 && separators[0].frame.maxX == scroll.bounds.width - 32,
+                         "A row without text retains its default separator insets")
         }
     }
 

@@ -121,3 +121,11 @@ excludes adding or changing probes, so a fresh controlled recording of this
 behavior would require a separate item. Public separator and disclosure
 image classes, order and frames remain unverified against the oracle.
 See [the collection-link observations](../../spec/SwiftUI/List.md#collection-links-at-app-launch-m14).
+
+The private inter-row separator has sufficient existing evidence to repair
+its leading alignment: the launch frame is consistent with the padded
+text's leading edge, and `multiline_text_rows` records different leading
+coordinates following text widths. The new mounting regression fails before
+the repair at the separator frame assertion. It also checks the default
+inset when only colored content follows a spacer. Public separator and
+row-image classes remain uncovered, as described above.
