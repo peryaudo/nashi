@@ -79,6 +79,13 @@ these differences are open here, with the oracle and target values given above.
 
 The standalone filters `UIKit/UISearchBar`, `UIKit/UIRefreshControl`, `UIKit/UISearchTextField`, and `UIKit/UITextField` each reported `no such module 'UIKit'` at the probe's import. These areas are outside `TARGET_AREAS.txt` as required by the item. The six affected recorded probes are `UIKit/UISearchBar/Style_raw_values`, `UIKit/UISearchBar/compile_UISearchBar`, `UIKit/UISearchBar/compile_UISearchBar_Style`, `UIKit/UIRefreshControl/compile_UIRefreshControl`, `UIKit/UISearchTextField/compile_UISearchTextField`, and `UIKit/UITextField/compile_UITextField_placeholder`. The module itself builds, and the SwiftUI area builds and runs the UIKit walks. Verification of the six standalone probes against a judge build that includes UIKit is open.
 
-### Probe revision awaiting oracle
+### Revised probe results
 
-The strict cases now collect public search and refresh control frames alongside the existing geometry and counters, with a named test font for the supplied prompt and root environment. The full original snapshots are retained in `SwiftUI/SystemFont` to accommodate the system-rendered title, prompt, and labels; their fresh oracle answers and comparison results are pending. The earlier title-width observations above remain the last recorded target differences.
+The strict cases now collect public search and refresh control frames alongside the existing geometry and counters, with a named test font for the supplied prompt and root environment. After recording fresh oracle goldens, the judge reports 23/23 passing in `SwiftUI/SearchableField`. The full snapshots are retained in `SwiftUI/SystemFont` to accommodate the system-rendered title, prompt, and labels. The judge reports 17/38 passing there, including `resting_searchable_untitled`. The eighteen remaining resting snapshot failures have the title-width differences described above:
+
+- `resting_unmodified_list`, `resting_toolbar_empty_builder`, `resting_toolbar_empty_view`, `resting_toolbar_counted_empty`
+- `resting_refreshable_titled`, `resting_refreshable_uikit_list`, `resting_refreshable_fixed`, `resting_refreshable_uikit_fixed`, `resting_refreshable_idle_flag`
+- `resting_searchable_titled`, `resting_searchable_automatic`, `resting_searchable_prompt`, `resting_searchable_stack`, `resting_searchable_uikit_default`, `resting_searchable_uikit_prompt`, `resting_searchable_fixed`
+- `resting_first_screen_chain`, `resting_first_screen_reordered`
+
+The remaining three SystemFont failures predate these resting snapshots and are recorded in [SystemFont.md](SystemFont.md).
