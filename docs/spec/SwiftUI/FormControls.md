@@ -217,6 +217,15 @@ give one of these values by such a rule, the probe stays failing and the gaps fi
 `control_overlay_visible_natural` and `control_overlay_hidden_natural`
 also record a switch initially on, with the fill image at x=0 and hidden,
 and the enclosing public view with the green background (0.203922, 0.780392, 0.34902, 1).
+In `composition_live_tree` the image becomes visible after a change from off
+to on and remains visible on return to off.
+
+The public
+`toggle_initially_on_cycle` probe mounts a single toggle with its state true,
+changes that state to false, then true in the same mounted view. Each settled
+phase records the model and UISwitch values, binding writes, the frames of
+all descendant UIImageViews relative to the switch, their hidden and alpha
+values, their enclosing views' background colors, and the structural snapshot.
 
 `toggle_initially_on_cycle` records the same UISwitch instance throughout the
 initial on, changed off and changed on phases, with no binding writes from mounting
