@@ -51,25 +51,27 @@ private struct Content: View {
         Color(UIColor.green).frame(width: 14, height: 10).measured("neighbor")
     }
 
+    @ViewBuilder private var overlayContent: some View {
+        if horizontal && wrapped {
+            HStack(spacing: 7) {
+                members.background { Marker(name: "groupBackground") }
+                neighbor
+            }.measured("stack")
+        } else if horizontal {
+            HStack(spacing: 7) { members; neighbor }.measured("stack")
+        } else if wrapped {
+            VStack(spacing: 7) {
+                members.background { Marker(name: "groupBackground") }
+                neighbor
+            }.measured("stack")
+        } else {
+            VStack(spacing: 7) { members; neighbor }.measured("stack")
+        }
+    }
+
     var body: some View {
         Color.clear.frame(width: 220, height: 180).measured("base")
-            .overlay(alignment: .bottomTrailing) {
-                if horizontal && wrapped {
-                    HStack(spacing: 7) {
-                        members.background { Marker(name: "groupBackground") }
-                        neighbor
-                    }.measured("stack")
-                } else if horizontal {
-                    HStack(spacing: 7) { members; neighbor }.measured("stack")
-                } else if wrapped {
-                    VStack(spacing: 7) {
-                        members.background { Marker(name: "groupBackground") }
-                        neighbor
-                    }.measured("stack")
-                } else {
-                    VStack(spacing: 7) { members; neighbor }.measured("stack")
-                }
-            }
+            .overlay(overlayContent, alignment: .bottomTrailing)
     }
 }
 
