@@ -129,3 +129,8 @@ coordinates following text widths. The new mounting regression fails before
 the repair at the separator frame assertion. It also checks the default
 inset when only colored content follows a spacer. Public separator and
 row-image classes remain uncovered, as described above.
+
+The separator-alignment build succeeded with zero errors and warnings. The
+mounting test now passes, including the recorded private separator frame,
+public backing leaves, absence of public row-image descendants in this
+configuration, and the default separator inset for colored content.

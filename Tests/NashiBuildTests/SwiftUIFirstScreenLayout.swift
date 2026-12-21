@@ -211,12 +211,18 @@ private extension View {
             let scroll = descendants(host.view, of: UIScrollView.self).first!
             let backings = rowBackings(scroll)
             precondition(backings.count == 2)
+            for backing in backings {
+                let row = backing.superview!.superview!
+                precondition(backing.subviews.isEmpty)
+                precondition(descendants(row, of: UIImageView.self).isEmpty)
+            }
             let first = backings[0].convert(backings[0].bounds, to: host.view)
             let second = backings[1].convert(backings[1].bounds, to: host.view)
             precondition(first.width == scroll.bounds.width - 32 && second.width == first.width)
             precondition(first.minX == second.minX && second.minY == first.maxY)
             let separators = scroll.subviews.filter { $0.bounds.height == 1 && $0.backgroundColor != nil }
             precondition(separators.count == 1)
+            precondition(type(of: separators[0]) != UIView.self)
             precondition(separators[0].frame == CGRect(x: 48, y: 89, width: scroll.bounds.width - 80, height: 1),
                          "The row separator starts at the padded text's leading edge")
             let bar = descendants(host.view, of: UINavigationBar.self).first!
