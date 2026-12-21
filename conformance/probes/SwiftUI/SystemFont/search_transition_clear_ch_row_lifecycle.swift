@@ -145,6 +145,8 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
         journal.dismiss?()
         capture("dismissed")
     }
+    // Observe whether evaluations have finished without another model assignment.
+    capture("settled")
 }
 
 @MainActor
