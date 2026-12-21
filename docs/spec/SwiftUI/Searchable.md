@@ -170,11 +170,12 @@ The public goldens in Searchable record the following answers.
 
 The first clear and inactive-dismissal probes disagreed between oracle runs and were discarded via conform; their replacements begin with nonempty text.
 
-## Review-round observations awaiting oracle
+## Review-round oracle observations
 
-- Compare `binding_update` (neither search environment property), `is_searching_only` (owner and child), `dismiss_search_only` (child), and `search_environment` (both properties), with the same list and assignment. The isolated readers distinguish whether either property alone changes the owner, content, or row counts. The dismissal action is read during body without invoking it.
-- `state_on_appear` now records the ordered owner, content, row and appearance events and each preference subscriber’s own sequence of event-log snapshots. This distinguishes whether the first content evaluation defers row bodies until after the appearance assignment and when preference delivery takes place. Subscriber delivery order relative to other subscribers is omitted.
-- The active probes and their SystemFont counterparts register the test face before mounting. Their revised goldens are pending.
+- The revised strict probes and their SystemFont counterparts register BIZUDGothic-Regular. The revised `binding_update` golden records that registration succeeded, and the strict row widths remain 42.666667, 59.666667, 51 and 51 points for Apple, Apricot, Banana and Cherry.
+- `is_searching_only` agrees with `binding_update`: owner and content counts are 1 at mount and 2 after assigning "ap". Both isSearching reads stay false. In `dismiss_search_only`, owner counts are also 1 and 2, but content counts are 3 and 5, and an action is present at both observations. Thus the extra content evaluations in the combined `search_environment` case are associated with the dismissal action rather than the Bool environment value. The target models attachment and displayed-query publication as separate action revisions for mounted dismissal environment properties; the oracle records counts, not its internal model. The dismissal probes capture the environment property in a closure, without evaluating its wrapped value in the body, and still record the extra evaluations.
+- The revised `state_on_appear` records the event order owner with empty query, content with empty query, appearance assignment to "ap", owner and content with "ap", Apple row, Apricot row. Before the appearance assignment the content observer records one event-log snapshot and the outer observer two. After the second content evaluation but before the row bodies, content records three and outer two. After the rows, each observer (including both row observers) records one. The probe records the event-log snapshots without the intermediate preference values.
+- The full SystemFont trees record an initial nonempty query with a 20-by-20 clear image before the magnifier (e.g. `search_transition_initial_binding`). When a previously empty field is assigned a nonempty query, the clear image is 19.666667 by 19 and follows the magnifier (`search_transition_binding_update`). In `search_transition_key_clear_prompt` the initial clear image remains in the tree after clearing and the magnifier measures 20.333333 by 18.666667. These dimensions exclude the surrounding private containers.
 
 ## Not probed
 
@@ -182,3 +183,4 @@ The first clear and inactive-dismissal probes disagreed between oracle runs and 
 - A binding whose setter rewrites the value it receives (for example to upper case) so that the field and the state may keep feeding each other; at most the probes the first
   review round holds, named in the gaps file.
 - Very long text, text with newlines, and non-printing characters; other screen sizes and orientations; iPad and Mac layouts.
+- The intermediate preference values during the list shell and row appearances in the revised `state_on_appear` sequence, as distinct from its recorded event-log snapshots. The probe set is closed.

@@ -826,15 +826,15 @@ public struct SearchFieldPlacement: Sendable {
 
 // Search activation: docs/spec/SwiftUI/Searchable.md.
 @MainActor @preconcurrency public struct DismissSearchAction: Sendable {
-    internal let action: @MainActor @Sendable () -> Void
-    public func callAsFunction() { action() }
+    internal let session: SearchSession?
+    internal let presentationRevision: Int
+    public func callAsFunction() { session?.dismiss() }
 }
 
 extension EnvironmentValues {
     public var isSearching: Bool { self[SearchActiveKey.self] }
     public var dismissSearch: DismissSearchAction {
-        let session = self[SearchSessionKey.self]
-        return DismissSearchAction(action: { session?.dismiss() })
+        DismissSearchAction(session: self[SearchSessionKey.self], presentationRevision: self[SearchPresentationRevisionKey.self])
     }
 }
 

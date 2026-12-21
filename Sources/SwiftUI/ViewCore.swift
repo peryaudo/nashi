@@ -492,6 +492,9 @@ internal protocol MountProperty {
         return environment[keyPath: keyPath]
     }
     @MainActor func mount(on node: ViewNode, slot: [Int], environment: EnvironmentValues, inputChanged: Bool) {
+        if keyPath as AnyKeyPath == \EnvironmentValues.dismissSearch {
+            environment[SearchSessionKey.self]?.observeDismissAction()
+        }
         if (node.environments[slot] as? EnvironmentStorage<Value>) === self {
             let refreshDefault = inputChanged && wasRead && !refreshedDefault && Value.self is any OptionalEnvironmentValue.Type
             if !refreshDefault && self.environment.sameAssignments(as: environment, structural: !hasCompared) {
@@ -2105,6 +2108,12 @@ internal nonisolated struct AppearanceView<Content: View>: View, LayoutView {
                     let nested = result.count > 1 ? engine.takeUpdates(from: position) : []
                     engine.enqueueUpdate(appear)
                     engine.appendUpdates(nested)
+                    // A searchable navigation list presents its shell before
+                    // realizing rows beneath an enclosing appearance action.
+                    if result.isScrollingList, let screen = engine.navigationScreen,
+                       screen.hasUnrealizedList, screen.search != nil || environment[SearchConfigurationKey.self] != nil {
+                        screen.defersSearchRowPresentation = true
+                    }
                 }
             } else if !visible && node.updateValue != nil {
                 node.updateValue = nil
@@ -2543,6 +2552,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
 
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         if environment[RefreshHandlerKey.self] != nil { engine.navigationScreen?.refreshesList = true }
+        if node.listScroll?.hasLaidOut != true { engine.navigationScreen?.hasUnrealizedList = true }
         let updatePosition = engine.updatePosition
         let prior = engine.isBuildingList
         let discovering = engine.isDiscoveringListRows
@@ -2575,6 +2585,10 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             wrapper.addSubview(scroll)
             scroll.frame = wrapper.bounds
             scroll.insets = UIEdgeInsets(top: top, left: 0, bottom: bottom, right: 0)
+            if engine.navigationScreen?.defersSearchRowPresentation == true && !scroll.hasLaidOut {
+                engine.invalidate()
+                return [:]
+            }
             scroll.usesScreenIndicatorClearance = viewport.maxX >= bounds.maxX && engine.navigationScreen?.search == nil
             if scroll.hasLaidOut {
                 let maximum = max(-top, scroll.contentSize.height - viewport.height + bottom)
@@ -3241,6 +3255,8 @@ extension Button: NavigationToolbarButton {}
     var defersRootBar = false
     var legacy = false
     var search: SearchConfiguration?
+    var hasUnrealizedList = false
+    var defersSearchRowPresentation = false
     var refreshesList = false
     var isVisible = true
     var hasLink = false
@@ -3256,15 +3272,39 @@ internal enum SearchSessionKey: EnvironmentKey {
     static var defaultValue: SearchSession? { nil }
 }
 
+internal enum SearchPresentationRevisionKey: EnvironmentKey {
+    static var defaultValue: Int { 0 }
+}
+
 @MainActor internal final class SearchSession {
     weak var node: ViewNode?
-    fileprivate weak var field: NavigationSearchFieldContent?
+    private weak var field: NavigationSearchFieldContent?
+    private var presentedQuery: String?
+    private var hasDismissActionReader = false
+    private(set) var presentationRevision = 0
     var binding: Binding<String>
     private(set) var active = false
 
     init(node: ViewNode, binding: Binding<String>) {
         self.node = node
         self.binding = binding
+    }
+
+    // An environment property can be captured by a closure without reading
+    // its wrapped value during body evaluation.
+    fileprivate func observeDismissAction() { hasDismissActionReader = true }
+
+    fileprivate func present(field: NavigationSearchFieldContent, query: String) {
+        if self.field !== field {
+            self.field = field
+            presentedQuery = hasDismissActionReader ? nil : query
+        } else {
+            guard presentedQuery != query else { return }
+            presentedQuery = query
+        }
+        // Attachment and query presentation each refresh the dismissal action.
+        presentationRevision += 1
+        if hasDismissActionReader { node?.invalidate() }
     }
 
     func setActive(_ value: Bool) {
@@ -3275,7 +3315,7 @@ internal enum SearchSessionKey: EnvironmentKey {
 
     func dismiss() {
         guard active || !binding.wrappedValue.isEmpty else { return }
-        if field?.isFirstResponder == true { _ = field?.resignFirstResponder() }
+        if let field, field.session === self, field.isFirstResponder { _ = field.resignFirstResponder() }
         setActive(false)
         if !binding.wrappedValue.isEmpty { binding.wrappedValue = "" }
     }
@@ -3319,6 +3359,7 @@ internal nonisolated struct SearchableView<Content: View>: View, LayoutView {
         var environment = environment
         environment[SearchConfigurationKey.self] = configuration
         environment[SearchSessionKey.self] = session
+        environment[SearchPresentationRevisionKey.self] = session.presentationRevision
         environment[SearchActiveKey.self] = session.active
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
         if engine.navigationScreen?.search == nil { engine.navigationScreen?.search = configuration }
@@ -3397,6 +3438,18 @@ private struct NavigationScreenIdentity: Hashable {
     }
 }
 
+@MainActor private final class NavigationSearchClearAccessory: UIView {
+    let imageView = UIImageView(frame: .zero)
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addSubview(imageView)
+        isUserInteractionEnabled = false
+    }
+
+    required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchClearAccessory.init(coder:)") }
+}
+
 @MainActor private final class NavigationSearchView: UIView {
     static let height: CGFloat = 48
     static let edgeMargin: CGFloat = 28
@@ -3406,6 +3459,9 @@ private struct NavigationScreenIdentity: Hashable {
     private let field = NavigationSearchFieldContent(frame: .zero)
     private let icon = UIImageView(frame: .zero)
     private let label = nashiMakeSearchLabel(.zero)
+    private var clearAccessory: NavigationSearchClearAccessory?
+    private var previousQuery: String?
+    private var usesCompactMagnifier = false
 
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -3425,18 +3481,68 @@ private struct NavigationScreenIdentity: Hashable {
 
     func configure(_ search: SearchConfiguration) {
         let value = search.text.wrappedValue
+        if field.session !== search.session {
+            clearAccessory?.removeFromSuperview()
+            clearAccessory = nil
+            previousQuery = nil
+            usesCompactMagnifier = false
+        }
         field.session = search.session
-        search.session.field = field
+        search.session.present(field: field, query: value)
         if field.text != value { field.text = value }
         field.placeholder = search.prompt.isEmpty ? nil : search.prompt
         label.text = value.isEmpty ? search.prompt : value
         field.frame = bounds.insetBy(dx: 5, dy: 5)
-        let iconSize = CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
-        icon.frame = CGRect(x: 13, y: 9, width: iconSize.width, height: iconSize.height)
+        // The compact accessories follow the first change of the query.
+        if let previousQuery, previousQuery != value { usesCompactMagnifier = true }
+        let iconSize = usesCompactMagnifier ? CGSize(width: CGFloat(61) / 3, height: CGFloat(56) / 3)
+                                           : CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
+        icon.frame = CGRect(x: 13, y: usesCompactMagnifier ? CGFloat(28) / 3 : 9, width: iconSize.width, height: iconSize.height)
+        if !value.isEmpty, clearAccessory == nil {
+            let accessory = NavigationSearchClearAccessory(frame: .zero)
+            accessory.imageView.image = Self.clearImage()
+            let size = previousQuery == nil ? CGSize(width: 20, height: 20) : CGSize(width: CGFloat(59) / 3, height: 19)
+            accessory.frame.size = size
+            accessory.imageView.frame = CGRect(origin: .zero, size: size)
+            if previousQuery == nil { field.insertSubview(accessory, at: 0) }
+            else { field.addSubview(accessory) }
+            clearAccessory = accessory
+        }
+        if let accessory = clearAccessory {
+            let size = accessory.bounds.size
+            accessory.frame.origin = CGPoint(x: max(0, field.bounds.width - CGFloat(103) / 3),
+                                             y: size.height == 20 ? CGFloat(26) / 3 : CGFloat(29) / 3)
+        }
+        previousQuery = value
         let scale = UIScreen.main.scale
         let measured = ((label.text ?? "") as NSString).size(withAttributes: [.font: label.font!])
-        let width = min(max(0, field.bounds.width - 42), ceil(measured.width * scale) / scale)
+        let trailing = clearAccessory?.frame.minX ?? field.bounds.width
+        let width = min(max(0, trailing - 42), ceil(measured.width * scale) / scale)
         label.frame = CGRect(x: 42, y: 9, width: width, height: 61 / 3)
+    }
+
+    private static func clearImage() -> UIImage? {
+        guard let context = CGContext(data: nil, width: 60, height: 60, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return nil }
+        context.scaleBy(x: 3, y: 3)
+        context.setFillColor(gray: 0.55, alpha: 1)
+        context.addEllipse(in: CGRect(x: 0, y: 0, width: 20, height: 20))
+        context.fillPath()
+        context.setFillColor(gray: 1, alpha: 1)
+        context.move(to: CGPoint(x: 5, y: 6))
+        context.addLine(to: CGPoint(x: 6, y: 5))
+        context.addLine(to: CGPoint(x: 15, y: 14))
+        context.addLine(to: CGPoint(x: 14, y: 15))
+        context.closePath()
+        context.fillPath()
+        context.move(to: CGPoint(x: 14, y: 5))
+        context.addLine(to: CGPoint(x: 15, y: 6))
+        context.addLine(to: CGPoint(x: 6, y: 15))
+        context.addLine(to: CGPoint(x: 5, y: 14))
+        context.closePath()
+        context.fillPath()
+        guard let image = context.makeImage() else { return nil }
+        return UIImage(cgImage: image, scale: 3, orientation: .up)
     }
 
     private static func magnifierImage() -> UIImage? {
@@ -3907,7 +4013,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     bar.frame = navigation.view.convert(barFrame, from: host.window)
                 } else { bar.removeFromSuperview() }
                 engine.drawingView = navigation.topViewController?.view
-                if let search = screen.search {
+                if let search = screen.search, !screen.defersSearchRowPresentation {
                     let searchFrame = CGRect(x: frame.minX, y: region.maxY, width: frame.width,
                                              height: max(0, frame.maxY - region.maxY))
                     let searchView = mount.searchView

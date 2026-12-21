@@ -28,7 +28,7 @@ target and traps when used; otherwise it has no declaration. Pages read 2026-12-
 - `searchable(text:isPresented:placement:prompt:)`: presenting and dismissing search from a `Bool` binding.
 - `onSubmit(of: .search)` and submission of the query; `searchPresentationToolbarBehavior(_:)`, `SearchPresentationToolbarBehavior`, the find navigator
   (`findNavigator(isPresented:)`, `findDisabled(_:)`, `replaceDisabled(_:)`, `FindContext`).
-- The cancel button, the keyboard, and the layout of the active field (where the capsule moves while focused).
+- The cancel button, the keyboard, the clear-image tap action and the layout of the active field (where the capsule moves while focused). The resting clear-image geometry is modeled from the SystemFont transitions.
 - Search in a `NavigationSplitView`, in a `TabView`'s search tab, on iPad and Mac.
 
 ## Feedback and degenerate input
@@ -38,15 +38,14 @@ target and traps when used; otherwise it has no declaration. Pages read 2026-12-
 
 ## Public probe differences
 
-The Searchable judge on the implementation reported 6/18 passing, with 12 failures and no traps. The failing public probes are:
+The revised Searchable judge reported 19/20 passing, with one failure and no traps. Font registration resolved the row geometry differences. The isolated environment probes and the two inactive dismissal cases pass. The target-only session typing test also passed again, and the SearchableField judge reported 23/23 passing.
 
-- `batched_binding`, `binding_update`, `clear_initial_query`, `equal_binding`, `key_clear_prompt`, `key_prompt`, `string_clear_prompt`, `string_prompt`: row widths differ. The probes name BIZUDGothic-Regular without registering it; the target's font registry resolves an unregistered name through the system-font fallback. In the judge output, Apple is 43.666667 points (oracle 42.666667), Apricot 53 (oracle 59.666667), and Banana 58.666667 (oracle 51). This requires probe setup to register the named font, as the SwiftUI/List multiline probe does, before the row widths can be compared.
-- `dismiss_empty`, `dismiss_initial_query`, `search_environment`: the same row widths differ, and the initial content body count is 1 on the target versus 3 on the oracle. The combined environment reader does not isolate the source of the additional evaluations.
-- `state_on_appear`: the same row widths differ. The target evaluates Banana and Cherry before the ancestor's appearance action sets the query, whereas their body counts are absent from the oracle record.
+- `state_on_appear`: owner, content and row evaluation counts, ordered body and appearance events, field text, binding writes and final frames now agree. The content and outer preference subscribers each record five event-log snapshots on the oracle and two on the target. The intermediate preference values are absent from the golden; the existing preference delivery implementation emits callbacks for changed values, and the target does not yet model the additional intermediate layout preference changes. The review probe set is closed, so this remains open here.
 
-The SystemFont judge reported 17/66 passing, 47 failures and 2 quarantined. The transition snapshots with recorded goldens that remain failing are:
+The SystemFont transition snapshots still have the system navigation title width differences documented in [SearchableField](SearchableField.md). The judge reports 74.333333 points on the oracle versus 77.666667 on the target for the large title, and 37 versus 39 for the inline title. The affected transition probes are:
 
-- `search_transition_batched_binding`, `search_transition_binding_update`, `search_transition_dismiss_empty`, `search_transition_equal_binding`, `search_transition_key_clear_prompt`, `search_transition_key_prompt`, `search_transition_search_environment`, `search_transition_state_on_appear`, `search_transition_string_clear_prompt`, `search_transition_string_prompt`: the row width differences above also affect the full snapshots. The environment and appearance cases retain the count differences.
-- `search_transition_initial_binding`, `search_transition_key_empty_prompt`, `search_transition_string_empty_prompt`: the judge reports differing initial tree node sequences. For nonempty search text the oracle snapshot has a distinct editing region and a clear-button image; the target still displays the query in its hosted search label instead. The same structural difference appears in the nonempty initial trees of the clear-prompt and equal-binding cases.
+- `search_transition_batched_binding`, `search_transition_binding_update`, `search_transition_dismiss_empty`, `search_transition_dismiss_search_only`, `search_transition_equal_binding`
+- `search_transition_initial_binding`, `search_transition_is_searching_only`, `search_transition_key_clear_prompt`, `search_transition_key_empty_prompt`, `search_transition_key_prompt`
+- `search_transition_search_environment`, `search_transition_state_on_appear`, `search_transition_string_clear_prompt`, `search_transition_string_empty_prompt`, `search_transition_string_prompt`
 
-The already quarantined SystemFont cases are `search_transition_clear_binding` and `search_transition_dismiss_inactive`. They have no recorded golden. The earlier SystemFont gaps remain in [SystemFont](SystemFont.md).
+The appearance snapshot also has the preference-event difference above. The two previously quarantined SystemFont cases remain `search_transition_clear_binding` and `search_transition_dismiss_inactive`, with no golden. Other pre-existing SystemFont differences are in [SystemFont](SystemFont.md).
