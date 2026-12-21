@@ -693,9 +693,14 @@ import UIKit
 final class Delegate: UIResponder, UIApplicationDelegate {
     var window: UIWindow?
     let target = UIView(frame: CGRect(x: 20, y: 40, width: 100, height: 50))
+    let label = UILabel(frame: CGRect(x: 20, y: 210, width: 100, height: 50))
 
     @objc func deactivate() {
         target.isAccessibilityElement = false
+        label.isAccessibilityElement = true
+        label.accessibilityLabel = label.text
+        label.accessibilityTraits = .staticText
+        label.accessibilityFrame = label.convert(label.bounds, to: window)
     }
 
     func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -710,7 +715,6 @@ final class Delegate: UIResponder, UIApplicationDelegate {
         controller.view.addSubview(target)
         let plain = UIView(frame: CGRect(x: 20, y: 150, width: 100, height: 50))
         controller.view.addSubview(plain)
-        let label = UILabel(frame: CGRect(x: 20, y: 210, width: 100, height: 50))
         label.text = "Account"
         controller.view.addSubview(label)
         let bar = UINavigationBar(frame: CGRect(x: 0, y: 300, width: 402, height: 44))
@@ -789,6 +793,13 @@ _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFro
                 })
                 command("tap", "50,60", "--session", session)
                 self.assertNotIn("accessibility", target_node(session))
+                tree = json.loads(command("tree", "--session", session))
+                label = find_nodes(tree, lambda node: node.get("text", {}).get("string") == "Account")
+                self.assertEqual(len(label), 1)
+                self.assertEqual(label[0]["accessibility"], {
+                    "label": "Account", "value": None,
+                    "traits": 64, "frame": label[0]["rootFrame"],
+                })
             finally:
                 os.kill(pid, signal.SIGTERM)
 

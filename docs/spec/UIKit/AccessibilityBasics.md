@@ -111,9 +111,8 @@ What [tree] shows, as material for the probes; none of it settles a value of a p
 
 - No node of class `UIView`, `UIImageView` or `UIWindow` carries an `accessibility` entry.
 - The `UILabel`s inside the navigation bar that show the inline title and the large title carry one: the label equals the
-  text, the value is null, and the traits are either 65536 or 65600 — the two differ by 64. Which bits are `header` and
-  `staticText` is open until the constants' raw values are recorded; that the large title of one screen shows 65600 and of
-  another 65536 is unexplained.
+  text, the value is null, and the traits are either 65536 or 65600. Q1 identifies these as `header` and the union of
+  `header` with `staticText`. The condition that adds `staticText` to some large titles remains unresolved.
 - Every `UISwitch` carries one: label null, value `"0"` when off and `"1"` when on, traits 9007199254740993, which is
   2^53 + 1: one high bit set beside the lowest bit.
 - `UISegmentedControl` carries no `accessibility` entry: it is not itself an element, against the documented default for
