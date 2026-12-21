@@ -70,7 +70,7 @@ a vertical axis (from iOS 27) they say nothing about the pinned iOS 26.2.
 - `UILabel` is declared with `text`, `font` and its two initializers, with entries under `UIKit/UILabel` and `membersTranscribed` false.
   No public API says what text the bar shows or where. A probe can find the label among the bar's subviews by a
   cast to `UILabel` and read both. The bar makes its label through an internal initializer. TextInput R1 also supports
-  constructing the label with `init(frame:)`; the coder initializer still traps and label drawing is a gap.
+  constructing the label with `init(frame:)`; the coder initializer still traps. Single-line label drawing uses the label color and the existing font outline backend, clipped to its bounds.
 
 - Seven types that members of the bar and the item name are declared without behavior: see "Types declared for the members that name them".
 
@@ -534,3 +534,20 @@ The original raw decisions and measured boundaries remain in the previous oracle
 Both windows are hidden and detached at the end of their respective observations; every probe drives the run loop for a total of
 0.24 seconds. No font name or private class is needed to calculate the fit. A failure to calibrate or find the leading control is
 recorded explicitly. The fresh oracle goldens record the calibrated fit relations. The target public judge passes all of the revised font-relative fit probes and `hits_wide_back`, in addition to the revised `labels_embedded_newline` probe.
+
+### Label drawing
+
+The launch of `clean-architecture-swiftui` creates a large title label in the
+list hierarchy. The earlier `UILabel` stored its text and font but supplied no
+layer contents, so the session screenshot renderer had no glyphs to composite.
+The label now renders the first line into its own bounds at the screen scale
+using the selected font and the light appearance of `UIColor.label` (the
+semantic palette recorded in `docs/spec/UIKit/UIColor.md`, U33–U35). No view
+geometry is changed.
+The scene rendering unit test checks the color inside the title's frame and
+the absence of that color outside its horizontal extent.
+
+Not probed: exact raster placement and truncation for long single-line labels,
+multiline labels, and dark appearance. These require comparing the rendered
+glyph bounds, colors and line breaks of labels with a constrained width,
+embedded newlines, and light and dark traits.

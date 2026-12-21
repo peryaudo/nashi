@@ -2379,6 +2379,91 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertEqual(ran.output, "SwiftUI app state verified\n")
     }
 
+    func testSceneNavigationLargeTitleRendersInsideLabel() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import CoreGraphics
+            import Foundation
+
+            @MainActor func verify() {
+                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                let window = scene.keyWindow!
+                window.layoutIfNeeded()
+                func labels(_ view: UIView) -> [UILabel] {
+                    guard !view.isHidden, view.alpha > 0 else { return [] }
+                    return (view as? UILabel).map { [$0] } ?? view.subviews.flatMap(labels)
+                }
+                let titles = labels(window).filter { $0.text == "Journal" && $0.font.pointSize == 34 }
+                precondition(titles.count == 1)
+                let frame = titles[0].convert(titles[0].bounds, to: window)
+                precondition(!frame.isEmpty && window.bounds.contains(frame))
+                let scale = window.screen.scale
+                let width = Int(ceil(window.bounds.width * scale))
+                let height = Int(ceil(window.bounds.height * scale))
+                let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                        bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                context.translateBy(x: 0, y: CGFloat(height))
+                context.scaleBy(x: scale, y: -scale)
+                window.layer.render(in: context)
+                let bytes = context.data!.assumingMemoryBound(to: UInt8.self)
+                var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+                precondition(UIColor.label.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+                    .getRed(&r, green: &g, blue: &b, alpha: &a))
+                let ink = [r, g, b, a].map { UInt8(($0 * 255).rounded()) }
+                var inside = 0
+                var outside = 0
+                var backgroundInside = 0
+                for y in 0..<height {
+                    let py = (CGFloat(y) + 0.5) / scale
+                    guard py >= frame.minY - 2 && py < frame.maxY + 2 else { continue }
+                    for x in 0..<width {
+                        let px = (CGFloat(x) + 0.5) / scale
+                        let i = y * context.bytesPerRow + x * 4
+                        let matches = (0..<4).allSatisfy { bytes[i + $0] == ink[$0] }
+                        if frame.contains(CGPoint(x: px, y: py)) {
+                            if matches { inside += 1 } else { backgroundInside += 1 }
+                        } else if matches { outside += 1 }
+                    }
+                }
+                precondition(inside > 20 && backgroundInside > 20 && outside == 0,
+                             "title pixels: inside \(inside), outside \(outside), background \(backgroundInside), frame \(frame)")
+                print("large title verified")
+                exit(0)
+            }
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene {
+                    WindowGroup {
+                        let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify() } }
+                        NavigationStack {
+                            if CommandLine.arguments[1] == "list" {
+                                List { Color.clear.frame(height: 44) }.navigationTitle("Journal")
+                            } else {
+                                Color.clear.navigationTitle("Journal")
+                            }
+                        }
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-large-title", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for kind in ["list", "plain"] {
+            let ran = try execute(["/usr/bin/env",
+                                   "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                   "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                   compiled.program.path, kind], seconds: 10)
+            XCTAssertEqual(ran.status, 0, ran.everything)
+            XCTAssertFalse(ran.signalled, ran.everything)
+            XCTAssertEqual(ran.output, "large title verified\n")
+        }
+    }
+
     func testAppMainWithoutAdaptorCreatesSceneWindow() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

@@ -5,19 +5,48 @@
 import Foundation
 import CoreGraphics
 internal import NashiRuntime
+internal import NashiFontBackend
+import QuartzCore
 
-/// Text and font storage, and the inherited view hierarchy and responder behavior.
+@_silgen_name("_NashiFillGlyphOutlines")
+private func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, [CGPoint])])
+
+/// Single-line text and font storage, drawing, and inherited view behavior.
 @MainActor
 @objc(UILabel)
 open class UILabel: UIView {
     public override init(frame: CGRect) { super.init(frame: frame) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UILabel.init(coder:)") }
     internal init(navigationFrame: CGRect) { super.init(frame: navigationFrame) }
-    open var text: String?
+    open var text: String? { didSet { setNeedsLayout() } }
     private var storedFont = UIFont.systemFont(ofSize: 17)
     open var font: UIFont! {
         get { storedFont }
-        set { storedFont = newValue ?? UIFont.systemFont(ofSize: 17) }
+        set {
+            storedFont = newValue ?? UIFont.systemFont(ofSize: 17)
+            setNeedsLayout()
+        }
+    }
+
+    open override func layoutSubviews() {
+        super.layoutSubviews()
+        layer.contents = nil
+        guard let text, !text.isEmpty, !bounds.isEmpty, font.pointSize.isFinite, font.pointSize > 0 else { return }
+        let scale = window?.screen.scale ?? UIScreen.main.scale
+        guard let width = Int(exactly: ceil(bounds.width * scale)),
+              let height = Int(exactly: ceil(bounds.height * scale)),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return }
+        let line = String(text.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).first ?? "")
+        context.scaleBy(x: scale, y: scale)
+        context.setFillColor(UIColor.label.cgColor)
+        context.translateBy(x: 0, y: (bounds.height - font.ascender - font.descender) / 2)
+        let ratio = font.pointSize / CGFloat(font.face.units)
+        context.scaleBy(x: ratio, y: ratio)
+        nashiFillGlyphOutlines(context, font.face.outlines(line))
+        layer.contentsScale = scale
+        layer.contents = context.makeImage()
     }
 }
 
