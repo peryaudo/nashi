@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_cubic_boundary",
+  "records": [
+    {
+      "key": "forwardWinding",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "forwardEvenOdd",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "reverseWinding",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "reverseEvenOdd",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7011f830e9da1942311b2864abec16f7bed2e3d2542d600a9b1733088b31a118"
+}

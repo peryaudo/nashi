@@ -1,0 +1,73 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_oblique_rectangle",
+  "records": [
+    {
+      "key": "copyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerRectangleElements",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initializerEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initializerHashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableRectangleElements",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableHashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyRectangleElements",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyHashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f10f5ecaae34569a49527957daff5088d315afb23a6b0f7adc8a0533fea5e54a"
+}
