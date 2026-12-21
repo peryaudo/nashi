@@ -582,15 +582,19 @@ as in U42. The fused accumulation preserves the small nonzero divisor in
 the offset example. The purely non-perspective edge-on cases in U43 still
 use the projected linear solve.
 
-## Not probed
+The supplemental `convert_zero_y_z_own_perspective_*` and
+`convert_zero_y_z_parent_perspective_*` public probes extend U43 to scales
+(2, 0, 1) and (2, 3, 0). Each scale is concatenated with perspective
+m34 = -1/200, either directly or after a rotation of pi/6 about (1, 2, 3),
+a depth translation of 50, or both in that order. The resulting matrix is
+assigned to the child's transform or the parent's sublayerTransform. Both
+point and rectangle overloads of `convert`, with `to` and `from`, record
+each component's classification and finite value in both directions between
+the child and parent and between the child and a scaled sibling. These
+observations are pending oracle results and distinguish spatial singular
+fallback from degenerate ray intersection.
 
-- The zero-scale perspective probes cover the child's zero x scale, and
-  the zero z scale probes cover a non-perspective matrix. Probe both point
-  and rectangle conversion directions with scale (2, 0, 1) and (2, 3, 0)
-  concatenated with perspective, including a mixed-axis rotation and depth
-  translation, on both the child's transform and the parent's sublayerTransform.
-  Record nonfinite component classifications and finite coordinates to
-  distinguish spatial singular fallback from a degenerate ray intersection.
+## Not probed
 
 - Temporary retention of a detached child or a parent before the implicit
   transaction commits awaits the transaction area. The existing lifetime
