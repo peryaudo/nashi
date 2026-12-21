@@ -88,16 +88,10 @@ declaration only.
 
 The hierarchy, layout pass and layer-backed model are present on the target.
 The release, reentrant hierarchy mutation, non-finite geometry and singular
-conversion cases recorded in the UIView memo pass, apart from the probe
-compilation issue below. The structural snapshots also pass.
-`make conform FILTER=UIKit/UIView` reported **505/605 PASS (100 FAIL)**.
-Six of the seven supplemental teardown and conversion probes pass.
-
-`callbacks_parent_release_will_reparent_self` has an oracle golden but
-fails to build on the target because its nested `layerParent` helper is
-nonisolated and accesses the main-actor-isolated `UIView.layer` property.
-The probe needs a main-actor-isolated helper before its behavior can be judged.
-The other remaining failures are listed below.
+conversion cases recorded in the UIView memo pass, as do the structural
+snapshots. `make conform FILTER=UIKit/UIView` reported **506/605 PASS (99 FAIL)**.
+All seven supplemental teardown and conversion probes pass. The remaining
+failures are listed below.
 
 ## Target dependencies
 
