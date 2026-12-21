@@ -4,7 +4,7 @@
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6).
 "Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
-goldens of this area say. The latest oracle run (7eba2a7d81) is incorporated below.
+goldens of this area say. The latest oracle run (3dfecddec0) is incorporated below.
 
 ## Sources
 
@@ -299,6 +299,9 @@ Rounded rectangles (both constructions gave the same elements except for `.null`
   from the plain box and hand-drawn sequence (`recognition_exact_half_turn_copy`). The reflected
   copy is not recognized and leaves the output untouched. It still equals the reflected builder
   and differs from the equivalent hand-drawn path (`recognition_exact_reflection_copy`).
+  A second copy through the same reflection restores recognition, the input rectangle
+  (10, 20, 30, 40), equality with the original and hash agreement
+  (`recognition_reflection_roundtrip`).
 
 Arcs by angles (U23–U29)
 - A 135-degree sweep has a quarter then a 45-degree cubic. An arc beginning at 45 degrees
@@ -478,7 +481,9 @@ Equality (hashes agreed in every pair found equal)
   all six builder and hand-drawn combinations compare equal with agreeing hashes
   (`recognition_mixed_rectangles`). Appending an identical triangle with two lines to both the
   generated and hand-drawn rectangles restores equality even while the triangle is open,
-  and closing it preserves equality (`equality_rectangle_triangle_subpath`).
+  and closing it preserves equality (`equality_rectangle_triangle_subpath`). The same
+  answers hold after a single quadratic in the second subpath
+  (`equality_rectangle_quadratic_subpath`).
 - Not equal: another start corner, the other direction, no close, one more final move, a straight
   curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
   `equality_straight_curve`).
@@ -525,7 +530,8 @@ To compare the recordings with; none is an oracle answer.
   when copying a builder rectangle. The two-rectangle equality comparison is consistent
   with discarding construction distinctions when a second subpath has enough elements to
   enclose an area, even if it has not been closed. Reflection preserves construction
-  information for equality but disables recognition.
+  information for equality but disables recognition while its orientation is negative.
+  Two exact reflections restore recognition (`recognition_reflection_roundtrip`).
 - The constructed ellipse can use a unit-circle template whose center is computed from the
   transformed minimum corner and the transformed half extents. This explains why
   `ellipse_rotation_control_points` distinguishes construction from a pointwise transform.
@@ -707,7 +713,8 @@ Rectangles recognized
   `recognition_reflection_roundtrip` applies the same exact reflection matrix (-1, 1)
   twice through transformed mutable copies. It records recognition after each reflection,
   the restored output rectangle, equality with the original, and hash agreement when equal.
-  The oracle answer is pending.
+  The first copy is not recognized. The second is recognized with the original rectangle
+  (10, 20, 30, 40), compares equal to the original, and has an agreeing hash.
 - U40. The same for a zero-width rectangle, an empty path, a move only, a rectangle with a lone move before
   or after it, and two equal rectangles.
 - U41. The stored rectangle is standardized? (Negative size, other start corner.) Is it left alone when the
@@ -779,7 +786,8 @@ Equality
   rectangles but adds a single quadratic from (60, 70) to (80, 70) with control (70, 85).
   Equality and hash agreement for equal pairs before and after closing the second
   subpath distinguish the single curved contour from the two-line triangle.
-  The oracle answer is pending.
+  The paths compare unequal before appending, equal after adding the open quadratic,
+  and equal after closing it. Hashes agree at both equal comparisons.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN

@@ -1001,8 +1001,12 @@ public class CGPath: Hashable {
     fileprivate var core = PathCore()
     fileprivate var unboundedRectangles: [UnboundedRectangle] = []
     fileprivate var boundPoints: [CGPoint] = []
-    fileprivate var recognizedRect: CGRect?
+    fileprivate var rectangleDescriptor: (bounds: CGRect, positiveOrientation: Bool)?
     fileprivate var rectangleStarts: [Int] = []
+    fileprivate var recognizedRect: CGRect? {
+        guard let rectangleDescriptor, rectangleDescriptor.positiveOrientation else { return nil }
+        return rectangleDescriptor.bounds
+    }
     fileprivate var exactShapeBounds: CGRect?
     fileprivate var shapeControlBounds: CGRect?
     fileprivate var arcEnd: CGPoint?
@@ -1021,7 +1025,7 @@ public class CGPath: Hashable {
         return .zero
     }
     fileprivate func invalidateShape() {
-        recognizedRect = nil
+        rectangleDescriptor = nil
         exactShapeBounds = nil
         shapeControlBounds = nil
         arcEnd = nil
@@ -1066,11 +1070,12 @@ public class CGPath: Hashable {
         if wasEmpty && !rect.isNull {
             shapeControlBounds = Self.shapeBounds(rect, transform: transform)
         }
+        if wasEmpty && rectangle && Self.preservesRectangleEncoding(transform) {
+            let bounds = rect.isNull && transformed.elements[0].pointList[0].x.isNaN ?
+                CGRect(origin: transformed.elements[0].pointList[0], size: .zero) : rect.standardized.applying(transform)
+            rectangleDescriptor = (bounds, Self.preservesRectangle(transform))
+        }
         if wasEmpty && Self.preservesRectangle(transform) {
-            if rectangle {
-                recognizedRect = rect.isNull && transformed.elements[0].pointList[0].x.isNaN ?
-                    CGRect(origin: transformed.elements[0].pointList[0], size: .zero) : rect.standardized.applying(transform)
-            }
             exactShapeBounds = transform.isIdentity ? rect.standardized : rect.applying(transform)
         }
         guard !transformed.finiteContours.elements.isEmpty else { return }
@@ -1199,14 +1204,16 @@ public class CGPath: Hashable {
             }
             if Self.preservesRectangleEncoding(t) {
                 result.rectangleStarts = rectangleStarts
+                result.rectangleDescriptor = rectangleDescriptor.map {
+                    ($0.bounds.applying(t), $0.positiveOrientation == Self.preservesRectangle(t))
+                }
             }
             if Self.preservesRectangle(t) {
-                result.recognizedRect = recognizedRect.map { $0.applying(t) }
                 result.exactShapeBounds = exactShapeBounds.map { t.isIdentity ? $0 : $0.applying(t) }
             }
         } else {
             result.rectangleStarts = rectangleStarts
-            result.recognizedRect = recognizedRect
+            result.rectangleDescriptor = rectangleDescriptor
             result.exactShapeBounds = exactShapeBounds
             result.shapeControlBounds = shapeControlBounds
         }
@@ -1303,7 +1310,7 @@ public final class CGMutablePath: CGPath {
         unboundedRectangles += snapshot.unboundedRectangles
         arcEnd = snapshot.arcEnd
         if wasEmpty {
-            recognizedRect = snapshot.recognizedRect
+            rectangleDescriptor = snapshot.rectangleDescriptor
             exactShapeBounds = snapshot.exactShapeBounds
             shapeControlBounds = snapshot.shapeControlBounds
         }
