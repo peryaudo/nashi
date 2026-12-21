@@ -6413,7 +6413,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cggradient",
       "area": "CoreGraphics/Gradients",
-      "compileProbe": "CoreGraphics/Gradients/compile_type_CGGradient"
+      "compileProbe": "CoreGraphics/Gradients/compile_type_CGGradient",
+      "membersTranscribed": true
     },
     {
       "name": "CGGradient:Equatable",
@@ -6530,7 +6531,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
       "area": "CoreGraphics/Gradients",
-      "compileProbe": "CoreGraphics/Gradients/compile_type_CGGradientDrawingOptions"
+      "compileProbe": "CoreGraphics/Gradients/compile_type_CGGradientDrawingOptions",
+      "membersTranscribed": true
     },
     {
       "name": "CGGradientDrawingOptions:BitwiseCopyable",
