@@ -25,7 +25,7 @@ def manifest(directory):
         return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]+", value)
     def element(value):
         return (isinstance(value, dict) and value.keys() <= {"type", "label", "labelPrefix"}
-                and value.get("type") in ("staticText", "button", "searchField", "image", "any")
+                and value.get("type") in ("staticText", "button", "searchField", "textField", "image", "any")
                 and not ("label" in value and "labelPrefix" in value)
                 and all(isinstance(value[key], str) and value[key]
                         for key in ("label", "labelPrefix") if key in value))
@@ -58,8 +58,10 @@ def manifest(directory):
                 and all(type(i) is int and 0 <= i < len(doc["fixtures"]) for i in fixtures)
                 and len(set(fixtures)) == len(fixtures)
                 and ("match" not in value or selectors(value["match"])))
-    require(isinstance(doc, dict) and set(doc) == {"version", "project", "target", "fixtures", "steps"}
+    require(isinstance(doc, dict) and {"version", "project", "target", "fixtures", "steps"} <= set(doc) <= {"version", "project", "target", "fixtures", "steps", "logPrefix"}
             and type(doc.get("version")) is int and doc["version"] == 1, "version or fields")
+    require("logPrefix" not in doc or (isinstance(doc["logPrefix"], str) and bool(doc["logPrefix"])
+            and "\n" not in doc["logPrefix"] and "\r" not in doc["logPrefix"]), "log prefix")
     require(isinstance(doc.get("project"), str) and doc["project"].endswith(".xcodeproj")
             and name(doc["project"][:-10]) and name(doc.get("target")), "project or target")
     require(isinstance(doc.get("fixtures"), list) and len(doc["fixtures"]) <= 1024, "fixtures")
@@ -88,7 +90,11 @@ def manifest(directory):
             fields.add("reactivate")
             require(type(step["reactivate"]) is bool, "launch reactivation")
         if index:
-            require("element" in step or "coordinate" in step, "action target")
+            require("element" in step or "coordinate" in step or "point" in step, "action target")
+            if "point" in step:
+                fields.add("point")
+                require(numbers(step["point"], 2, 1) and all(n < 1 for n in step["point"])
+                        and "coordinate" not in step, "action point")
             if "element" in step:
                 fields.add("element")
                 require(element(step["element"]), "action element")
@@ -100,6 +106,12 @@ def manifest(directory):
             require(isinstance(step.get("text"), str) and step["text"], "typed text")
         require(set(step) == fields, "step fields")
     return doc, data
+
+
+def log_lines(path, prefix):
+    data = run.read_regular(str(path), "app log")
+    return [line.decode("utf-8") for line in data.split(b"\n")[:-1]
+            if line.startswith(prefix.encode("utf-8"))]
 
 
 def command(argv, timeout=900, env=None):
@@ -329,8 +341,8 @@ def failure_diagnostics(exchange, crashes, target, message):
             + diagnostic(lambda: failed_wait_snapshot(exchange)) + message)
 
 
-def execute(root, work, app_name, pin, limit=None, *, fixture=False):
-    directory = root / (".build/app-scenarios" if fixture else "apps") / app_name
+def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_directory=None):
+    directory = root / run.scenario_directory(app_name, fixture, source_directory)
     doc, data = manifest(directory)
     if limit is not None and (type(limit) is not int or not 1 <= limit <= len(doc["steps"])):
         raise ValueError("invalid scenario step count")
@@ -379,7 +391,10 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False):
                 value = snapshot_value(tree)
             except ValueError as error:
                 raise ValueError("invalid step snapshot for " + step["id"]) from error
-            snapshots.append({"id": step["id"], "tree": value})
+            record = {"id": step["id"], "tree": value}
+            if "logPrefix" in doc:
+                record["logs"] = log_lines(exchange / ("log-%d.txt" % index), doc["logPrefix"])
+            snapshots.append(record)
         return snapshots, run.sha256(data), unmatched_requests(exchange)
     except (run.Stop, ValueError) as error:
         served = [fixture["url"] for index, fixture in enumerate(doc["fixtures"])
@@ -396,20 +411,20 @@ def main(argv):
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", required=True, type=Path)
     parser.add_argument("--work", required=True, type=Path)
-    parser.add_argument("--app", required=True)
+    parser.add_argument("--app")
+    parser.add_argument("--source-directory")
     parser.add_argument("--fixture", action="store_true")
     parser.add_argument("--steps", type=int, choices=range(1, 31))
     args = parser.parse_args(argv)
     result = {"result": 1, "ok": False}
     try:
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", args.app):
-            raise ValueError("invalid app name")
+        run.scenario_directory(args.app, args.fixture, args.source_directory)
         root, work = args.root.resolve(), args.work.resolve()
         pin, digest = run.load_pin(str(root))
         differences = run.environment_differences(str(root), pin)
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
-        steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture)
+        steps, scenario_digest, unmatched = execute(root, work, args.app, pin, args.steps, fixture=args.fixture, source_directory=args.source_directory)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
                       scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:

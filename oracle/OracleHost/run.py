@@ -173,6 +173,26 @@ def read_regular(path, what):
         raise ValueError("%s: %s cannot be read (%s)" % (path, what, type(error).__name__))
 
 
+def scenario_directory(name, fixture=False, source_directory=None):
+    # Only own test-app directories can be named directly by a scenario job.
+    if source_directory is not None:
+        if (name is not None or fixture or not isinstance(source_directory, str)
+                or not re.fullmatch(r"(?:Tests|\.build/app-scenarios)(?:/[A-Za-z0-9_-]+)+", source_directory)):
+            raise ValueError("invalid scenario source directory")
+        return source_directory
+    if not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+        raise ValueError("invalid app name")
+    return (".build/app-scenarios/" if fixture else "apps/") + name
+
+
+def scenario_logs_valid(step, prefix):
+    if prefix is None:
+        return "logs" not in step
+    logs = step.get("logs")
+    return isinstance(logs, list) and all(isinstance(line, str) and line.startswith(prefix)
+                                         and "\n" not in line for line in logs)
+
+
 def strict_json(data, what):
     """A JSON document in which no object states a key twice and no literal is outside JSON."""
     def pairs(items):

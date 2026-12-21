@@ -43,6 +43,10 @@ private func captureRequests(_ directory: URL, next: Int) {
                                        encoding: .utf8).split(separator: "\n").map(String.init)
                 let recorder = Recorder(probeID: "App/Scenario/Step", publicClassNames: Set(names))
                 recorder.snapshotCurrent("tree", window)
+                if ProcessInfo.processInfo.environment["NASHI_SCENARIO_LOGS"] != nil {
+                    let log = try Data(contentsOf: directory.appendingPathComponent("app-stdout.txt"))
+                    try log.write(to: directory.appendingPathComponent("sample-log-\(next).txt"), options: .atomic)
+                }
                 try Data(recorder.resultJSON().utf8).write(
                     to: directory.appendingPathComponent("sample-tree-\(next).json"), options: .atomic)
                 index += 1

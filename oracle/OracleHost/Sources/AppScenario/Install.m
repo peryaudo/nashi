@@ -46,6 +46,13 @@ static void interceptSessionCreation(void) {
 __attribute__((constructor)) static void installScenario(void) {
     const char *exchange = getenv("NASHI_SCENARIO_EXCHANGE");
     if (exchange) {
+        if (getenv("NASHI_SCENARIO_LOGS")) {
+            NSString *stdoutPath = [@(exchange) stringByAppendingPathComponent:@"app-stdout.txt"];
+            int stdoutFD = open(stdoutPath.fileSystemRepresentation, O_WRONLY | O_CREAT | O_APPEND, 0600);
+            if (stdoutFD < 0 || dup2(stdoutFD, STDOUT_FILENO) < 0) abort();
+            if (stdoutFD != STDOUT_FILENO && close(stdoutFD) < 0) abort();
+            if (setvbuf(stdout, NULL, _IOLBF, 0) != 0) abort();
+        }
         NSString *path = [@(exchange) stringByAppendingPathComponent:@"app-stderr.txt"];
         int fd = open(path.fileSystemRepresentation, O_WRONLY | O_CREAT | O_APPEND, 0600);
         if (fd < 0) {

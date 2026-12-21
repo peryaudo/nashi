@@ -12,6 +12,7 @@ final class ScenarioTests: XCTestCase {
         let action: String
         let element: Element?
         let coordinate: [SnapshotSelector]?
+        let point: [Double]?
         let text: String?
         let reactivate: Bool?
         let wait: Wait
@@ -32,13 +33,14 @@ final class ScenarioTests: XCTestCase {
     }
     struct Manifest: Decodable {
         let steps: [Step]
+        let logPrefix: String?
     }
 
     @MainActor
     private func element(_ spec: Element, in app: XCUIApplication) -> XCUIElement {
         let queries: [String: XCUIElementQuery] = [
             "staticText": app.staticTexts, "button": app.buttons,
-            "searchField": app.searchFields, "image": app.images,
+            "searchField": app.searchFields, "textField": app.textFields, "image": app.images,
             "any": app.descendants(matching: .any)
         ]
         let query = queries[spec.type]!
@@ -88,6 +90,7 @@ final class ScenarioTests: XCTestCase {
             from: Data(contentsOf: directory.appendingPathComponent("scenario.json")))
         let app = XCUIApplication()
         app.launchEnvironment["NASHI_SCENARIO_EXCHANGE"] = directory.path
+        if manifest.logPrefix != nil { app.launchEnvironment["NASHI_SCENARIO_LOGS"] = "1" }
         let locale = try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_LOCALE"])
         let language = locale.split(whereSeparator: { $0 == "_" || $0 == "-" }).first ?? "en"
         app.launchEnvironment["TZ"] = try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_TZ"])
@@ -119,6 +122,10 @@ final class ScenarioTests: XCTestCase {
                 decoder.nonConformingFloatDecodingStrategy = .convertFromString(
                     positiveInfinity: "+Infinity", negativeInfinity: "-Infinity", nan: "NaN")
                 let snapshot = try decoder.decode(SnapshotDocument.self, from: data).tree()
+                if manifest.logPrefix != nil {
+                    try Data(contentsOf: directory.appendingPathComponent("sample-log-\(serial).txt")).write(
+                        to: directory.appendingPathComponent("log-\(index).txt"), options: .atomic)
+                }
                 try data.write(to: directory.appendingPathComponent("tree-\(index).json"), options: .atomic)
                 serial += 1
                 return snapshot
@@ -190,11 +197,17 @@ final class ScenarioTests: XCTestCase {
                 }
             case "tap", "type":
                 let target = step.element.map { element($0, in: app) }
-                if let target, target.waitForExistence(timeout: step.coordinate == nil ? 20 : 2), target.isHittable {
+                if let target, target.waitForExistence(timeout: step.coordinate == nil && step.point == nil ? 20 : 2), target.isHittable {
                     let snapshot = try requestSnapshot(timeout: 5)
                     try tap(target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), snapshot: snapshot)
                     if step.action == "type" {
                         target.typeText(try XCTUnwrap(step.text))
+                    }
+                } else if let point = step.point {
+                    let snapshot = try requestSnapshot(timeout: 5)
+                    try tap(app.coordinate(withNormalizedOffset: CGVector(dx: point[0], dy: point[1])), snapshot: snapshot)
+                    if step.action == "type" {
+                        typeAtCoordinate(try XCTUnwrap(step.text), in: app)
                     }
                 } else if let selectors = step.coordinate,
                           let (point, snapshot) = try coordinateTarget(selectors) {

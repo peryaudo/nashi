@@ -346,6 +346,14 @@ to the job. When true, the request, daemon, and Mac runner use
 `.build/app-scenarios/<name>` in place of `apps/<name>`. The same manifest
 and source layout apply. This keeps generated inputs outside the pinned app
 inventory, including when an interrupted judge leaves its fixture behind.
+An item can name its own scenario directory directly with
+`harness/oracle-request --kind app-scenario --source-directory Tests/OwnScenario`
+(or a directory below `.build/app-scenarios/`). This sets the job field
+`source_directory` in place of `app` and `fixture`. The path is worktree-relative,
+with ASCII alphanumeric, underscore or hyphen components under those two roots.
+The directory contains `scenario.json`, `src/` (the app source and Xcode project)
+and `fixtures/` (empty for an app without network requests). The daemon rejects
+symlinks and nonregular files in the transferred inputs.
 The checkout-daemon option uses the same shared lock as app-tree verification.
 
 The scenario at `apps/<name>/scenario.json` is an object with integer
@@ -360,7 +368,7 @@ target name (`target`), and two arrays:
   by the selected snapshot waits must be served.
 - `steps` entries have a unique `id`, an `action` (`launch` first,
   followed by `tap` or `type`), and a `wait` element query or snapshot wait.
-  Tap and type specify an `element` or `coordinate` (or both), and type
+  Tap and type specify an `element`, `coordinate`, or direct `point`, and type
   specifies nonempty `text`. Launch may specify
   Boolean `reactivate` to press Home after launch, wait for the app to enter
   the background, then activate the same app before waiting for its content.
@@ -370,7 +378,7 @@ target name (`target`), and two arrays:
   only the environment controls (DECISIONS.md, ADR-0261 amendment of
   2026-12-20). Its waits therefore use snapshot structure.
   An element
-  query has a `type` (`staticText`, `button`, `searchField`, `image`, or `any`),
+  query has a `type` (`staticText`, `button`, `searchField`, `textField`, `image`, or `any`),
   and optionally either a `label` identifying the element or a `labelPrefix`
   matching the start of its accessibility label. There are at most 30 steps.
 - A snapshot wait is `{"snapshot": {"fixtures": [0], "changed": false}}`.
@@ -382,6 +390,9 @@ target name (`target`), and two arrays:
   hundredths) and child order. Optional `match` is an array of geometry
   selectors, at least one of which must find a visible view at each capture.
   Text and accessibility data do not participate in these waits.
+- A direct `point` is `[x, y]` in normalized window coordinates, with each
+  finite fraction in `[0, 1)`. An optional element query takes precedence.
+  A direct point and a geometry selector cannot appear in the same step.
 - A `coordinate` target is an array of geometry selectors tried in order.
   If an element query is supplied, a hittable element takes precedence.
   Each selector has inclusive `width` and `height` ranges in points and a
@@ -410,6 +421,15 @@ target name (`target`), and two arrays:
   descendant. For coordinate-based letter input the runner taps visible
   keyboard keys, including shift when needed, through XCUITest.
   The exact later-step geometry still requires the live judge.
+
+- An optional nonempty string `logPrefix` selects app-owned lines written to
+  standard output. The app should write complete UTF-8 lines and flush them
+  before the step settles (for example, use `FileHandle.standardOutput.write`).
+  Each captured step records all complete lines starting with that prefix since
+  launch, in order and without the newline. This allows assertions about which
+  view handled input even when the view tree does not change. The prefix excludes
+  unrelated process output. Existing scenarios without the field retain the
+  tree-only recording format.
 
 The Mac runner copies the app source to its work directory, adds a UI-testing
 target and test-only recording and fixture sources to the copied Xcode project,
@@ -442,7 +462,10 @@ AppEnvironment.swift and shares that session across its web repositories.
 A successful result contains `result: 1`, `ok: true`, `exit: 0`,
 the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
 `steps: [{"id": "...", "tree": {...}}, ...]`, in scenario order, and
-`unmatched_requests`, an array of objects with `method` and `url`. The daemon
+`unmatched_requests`, an array of objects with `method` and `url`. For a scenario
+with `logPrefix`, each step also contains a `logs` array of strings. The app
+recorder captures its standard output alongside each snapshot and publishes the
+log from the accepted sample. The daemon
 checks the original manifest digest, selected step sequence and snapshot nodes. Failures have
 `ok: false`, an exit status from the app-tree table and a diagnostic. For a failed
 scenario step following input the diagnostic starts with the tapped screen
@@ -467,7 +490,10 @@ No probe goldens are written. The landing judge runs
 full six-step scenario and requires the committed inventory to cover all six
 steps. After the Linux build succeeds, the same live judge
 also creates an own-source minimal UIKit app, records its launch through XCUITest,
-and gives the exact response to `tools/app-scenario --steps 0 --fixture`. The live
+and gives the exact response to `tools/app-scenario --steps 0 --fixture`. It also
+runs a named own-source scenario through launch and tap, requires exactly one
+`Scenario: hit` line on the tap step, and compares the oracle recording against
+the Linux replay of that source. The live
 scenario runs in its own phase after the other build-dependent checks. Its temporary
 app and recording are removed when the judge ends. The ordinary test mode checks the fixture
 and scenario format without a Mac. The text-input fixture is retained for UIKit/TextInput.
@@ -497,7 +523,9 @@ app-scenario response saved verbatim as `apps/<name>/recorded-trees.json`.
 For the first app, this is the committed response described above. The recording
 may cover a prefix of the manifest. With `--fixture`, the replay instead uses
 `.build/app-scenarios/<name>/recorded-trees.json` and the source and fixtures in
-that directory.
+that directory. With `--source-directory Tests/OwnScenario`, the replay uses
+`recorded-trees.json`, `src/`, and `fixtures/` from that named directory, just as
+the oracle request does.
 Replay validates the manifest and pinned environment digests and requires the
 selected step IDs in order. The replay count excludes launch, so `--steps 0`
 requires a recording of launch (oracle `--steps 1`), and omitting the option
@@ -515,7 +543,10 @@ Snapshot waits use the same four stable captures and structure conditions;
 fixture request completion is not yet observable through the Linux CLI.
 Each captured tree is compared by the shared snapshot comparator in
 `tools/comparator/compare.py` at the default three-times screen scale. The
-first difference is printed for each failing step. Failures to build, launch,
+first difference is printed for each failing step. For a `logPrefix` scenario,
+the replay reads the session output log after each settled capture and compares
+the complete selected lines exactly against that step's recorded `logs` array.
+Failures to build, launch,
 interact, settle, or compare cause a nonzero exit. Launch reactivation requires
 a future CLI operation. The CLI delivers point taps to UIKit and text to an explicit NashiHost input provider.
 UIKit text requests fail until UIKit/TextInput provides focus and key input.

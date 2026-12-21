@@ -52,6 +52,73 @@ class ScenarioTests(unittest.TestCase):
             result = runner["replay_steps"](Mock(), [step], [{"tree": expected}])
         return result, output.getvalue()
 
+    def test_replay_point_and_element_type_compare_cumulative_logs(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        tree = runner["compare"].loads(json.dumps(snapshot_node("UIWindow", [self.label_tree()["children"][0]])))
+        steps = [{"id": "launch", "action": "launch", "wait": {}},
+                 {"id": "tap", "action": "tap", "point": [0.25, 0.75], "wait": {}},
+                 {"id": "type", "action": "type", "element": {"type": "staticText", "label": "Example"},
+                  "text": "café", "wait": {}}]
+        logs = [[], ["Scenario: hit"], ["Scenario: hit", "Scenario: café"]]
+        records = [{"tree": tree, "logs": lines} for lines in logs]
+        for actual, expected_status in ((logs, 0), ([[], [], logs[2]], 1)):
+            command = Mock()
+            with patch.dict(runner["replay_steps"].__globals__, {"capture": Mock(return_value=(tree, True))}), \
+                    redirect_stdout(io.StringIO()) as output:
+                status = runner["replay_steps"](command, steps, records, Mock(side_effect=actual))
+            self.assertEqual(status, expected_status)
+            self.assertEqual(command.call_args_list, [unittest.mock.call("tap", "25.0,30.0"),
+                                                       unittest.mock.call("tap", "50.0,20.0"),
+                                                       unittest.mock.call("type", "--", "café")])
+            self.assertEqual("tap: FAIL: logs:" in output.getvalue(), bool(expected_status))
+
+    def test_named_source_directory_and_log_validation(self):
+        request = load("source_directory_request", ROOT / "harness/oracle-request")
+        daemon = load("source_directory_daemon", ROOT / "harness/oracle-daemon")
+        relative = "Tests/OwnScenario"
+        args = request.arguments(["--kind", "app-scenario", "--source-directory", relative])
+        self.assertEqual(request.app_job_fields(args, str(ROOT)), {"worktree": str(ROOT), "source_directory": relative})
+        for bad in ("Tests/../oracle", "conformance/probes", "Tests/.hidden", "/Tests/App", "Tests/App;echo"):
+            with redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                request.arguments(["--kind", "app-scenario", "--source-directory", bad])
+            with self.assertRaises(ValueError):
+                app_scenario.run.scenario_directory(None, source_directory=bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            app = root / relative
+            app.mkdir(parents=True)
+            minimal_scenario.create(app, tap_only=True)
+            manifest, data = app_scenario.manifest(app)
+            path = relative + "/scenario.json"
+            digest = app_scenario.run.sha256(data)
+            report = {"result": 1, "exit": 0, "ok": True, "schema": app_scenario.run.RESULT_SCHEMA,
+                      "scenario_sha256": digest, "oracle_env_sha256": "env", "unmatched_requests": [],
+                      "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", []), "logs": []},
+                                {"id": "tap", "tree": snapshot_node("UIWindow", []), "logs": ["Scenario: hit"]}]}
+            def snapshot(run, worktree, archive_path, synced):
+                self.assertEqual(synced[-3:], (relative + "/src", path, relative + "/fixtures"))
+                with tarfile.open(archive_path, "w") as archive:
+                    archive.add(root / path, arcname=path)
+                return {path: digest, "oracle/ORACLE_ENV.json": "env"}
+            job = {"probes": [], "source_directory": relative}
+            with patch.object(daemon, "asking_worktree", return_value=str(root)), \
+                    patch.object(daemon, "snapshot", side_effect=snapshot), patch.object(daemon, "reached"), \
+                    patch.object(daemon, "remote_raw") as remote:
+                remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
+                self.assertEqual(daemon.job_app_scenario(job), report)
+                self.assertTrue(remote.call_args.args[0].endswith("--source-directory " + relative))
+                for bad in (None, "Scenario: hit", [42], ["other"], ["Scenario: hit\nextra"]):
+                    report["steps"][1]["logs"] = bad
+                    remote.side_effect = [(0, b"", ""), (0, b"", ""), (0, json.dumps(report).encode(), "")]
+                    self.assertEqual(daemon.job_app_scenario(job)["error"], "invalid logs for step tap")
+            log = app / "log.txt"
+            log.write_text("other\nScenario: hit\nScenario: partial")
+            self.assertEqual(app_scenario.log_lines(log, manifest["logPrefix"]), ["Scenario: hit"])
+            log.unlink()
+            log.symlink_to(app / "scenario.json")
+            with self.assertRaisesRegex(ValueError, "regular file"):
+                app_scenario.log_lines(log, manifest["logPrefix"])
+
     def label_tree(self, name="UILabel"):
         label = snapshot_node(name, [])
         label["text"] = {"string": "Example", "pointSize": 17.0}
@@ -194,7 +261,8 @@ class ScenarioTests(unittest.TestCase):
                 compared.assert_not_called()
                 document.write_text(first_app_trees.render(report, manifest))
                 self.assertEqual(live(), 0)
-                compared.assert_called_once_with(root / '.build/oracle-app-scenario-live-failure.txt')
+                self.assertEqual(compared.call_args_list, [unittest.mock.call(root / '.build/oracle-app-scenario-live-failure.txt'),
+                                                          unittest.mock.call(root / '.build/oracle-app-scenario-live-failure.txt', tap=True)])
 
     def test_live_retains_failed_and_incomplete_responses(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -551,6 +619,21 @@ fi
                    "wait": {"snapshot": dict(snapshot, changed=True)}}
             scenario.write_text(json.dumps(dict(base, steps=[structural, tap])))
             self.assertEqual(app_scenario.manifest(directory)[0]["steps"], [structural, tap])
+            direct = {"id": "tap", "action": "tap", "point": [0, 0.75], "wait": {"type": "button"}}
+            scenario.write_text(json.dumps(dict(base, steps=[launch, direct], logPrefix="Scenario: ")))
+            self.assertEqual(app_scenario.manifest(directory)[0]["steps"], [launch, direct])
+            for invalid in ([1, 0], [-0.01, 0], [0, 1.01], [True, 0], [0], [0, 0, 0],
+                            [float("nan"), 0], [0, float("inf")], "0,0"):
+                scenario.write_text(json.dumps(dict(base, steps=[launch, dict(direct, point=invalid)])))
+                with self.assertRaises(ValueError):
+                    app_scenario.manifest(directory)
+            for invalid in (None, "", 1, "line\nbreak", "line\rbreak"):
+                scenario.write_text(json.dumps(dict(base, logPrefix=invalid)))
+                with self.assertRaises(ValueError):
+                    app_scenario.manifest(directory)
+            scenario.write_text(json.dumps(dict(base, steps=[launch, dict(direct, coordinate=[selector])])))
+            with self.assertRaises(ValueError):
+                app_scenario.manifest(directory)
             for invalid in (dict(snapshot, fixtures=[1]), dict(snapshot, fixtures=[True]),
                             dict(snapshot, fixtures=[0, 0]), dict(snapshot, changed=True),
                             dict(snapshot, match=[dict(selector, label="Canada")]),
@@ -811,9 +894,10 @@ fi
             self.assertEqual((fixture / "src/Example.xcodeproj/project.pbxproj").read_bytes(), original)
 
 
-def request_live(app, *, steps=None, fixture=False):
-    args = [str(ROOT / "harness/oracle-request"), "--kind", "app-scenario", "--app", app,
+def request_live(app, *, steps=None, fixture=False, source_directory=None):
+    args = [str(ROOT / "harness/oracle-request"), "--kind", "app-scenario",
             "--checkout-daemon", "--timeout", "21600"]
+    args += ["--source-directory", source_directory] if source_directory else ["--app", app]
     if steps is not None:
         args += ["--steps", str(steps)]
     if fixture:
@@ -821,28 +905,37 @@ def request_live(app, *, steps=None, fixture=False):
     return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=21660)
 
 
-def compare_live_minimal(diagnostic):
+def compare_live_minimal(diagnostic, *, tap=False):
     # The landing flow owns this invocation. The directory and recording are temporary,
     # and the recording is written only from the successful oracle response.
     fixtures = ROOT / ".build/app-scenarios"
     fixtures.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="minimal-scenario-", dir=fixtures) as scratch:
         app = Path(scratch)
-        minimal_scenario.create(app, launch_only=True)
-        captured = request_live(app.name, steps=1, fixture=True)
+        minimal_scenario.create(app, launch_only=not tap, tap_only=tap)
+        if tap:
+            relative = str(app.relative_to(ROOT))
+            captured = request_live(None, steps=2, source_directory=relative)
+        else:
+            captured = request_live(app.name, steps=1, fixture=True)
         if captured.returncode:
             return failed_live(captured, diagnostic)
         try:
             steps = json.loads(captured.stdout)["steps"]
-            if [step["id"] for step in steps] != ["launch"]:
-                raise ValueError("expected exactly the launch step")
+            expected = ["launch", "tap"] if tap else ["launch"]
+            if [step["id"] for step in steps] != expected:
+                raise ValueError("unexpected own-app step IDs")
+            if tap and [step.get("logs") for step in steps] != [[], ["Scenario: hit"]]:
+                raise ValueError("the oracle app did not log exactly one hit after the tap")
         except (ValueError, KeyError, TypeError) as error:
             diagnostic.parent.mkdir(parents=True, exist_ok=True)
             diagnostic.write_text(captured.stdout, encoding="utf-8")
             print(f"Oracle launch: {error}")
             return 1
         (app / "recorded-trees.json").write_text(captured.stdout, encoding="utf-8")
-        result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name, "--steps", "0", "--fixture"], cwd=ROOT,
+        args = (["--source-directory", relative, "--steps", "1"] if tap else
+                [app.name, "--steps", "0", "--fixture"])
+        result = subprocess.run([str(ROOT / "tools/app-scenario"), *args], cwd=ROOT,
                                 capture_output=True, text=True, timeout=300)
         print(result.stdout, end="")
         if result.stderr:
@@ -852,7 +945,7 @@ def compare_live_minimal(diagnostic):
             diagnostic.write_text(captured.stdout + "\n" + result.stdout + result.stderr, encoding="utf-8")
             print("Complete oracle app-scenario replay failure: " + str(diagnostic))
             return result.returncode
-        print("oracle minimal app: launch snapshot matched")
+        print("oracle minimal app: tap snapshot and logs matched" if tap else "oracle minimal app: launch snapshot matched")
         return 0
 
 
@@ -914,7 +1007,8 @@ def live():
         print(live_inventory)
         return 1
     print("oracle app-scenario: all step snapshots validated")
-    return compare_live_minimal(diagnostic)
+    status = compare_live_minimal(diagnostic)
+    return status or compare_live_minimal(diagnostic, tap=True)
 
 
 if __name__ == "__main__":

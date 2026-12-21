@@ -5,7 +5,7 @@
 Usage:
   harness/oracle-request --kind ping|env [--timeout <seconds>]
   harness/oracle-request --kind app-tree --app-source <file.swift> [--timeout <seconds>] [--checkout-daemon]
-  harness/oracle-request --kind app-scenario --app <name> [--fixture] [--steps <count>] [--timeout <seconds>] [--checkout-daemon]
+  harness/oracle-request --kind app-scenario (--app <name> [--fixture] | --source-directory <path>) [--steps <count>] [--timeout <seconds>] [--checkout-daemon]
   harness/oracle-request <probe-id>... [--timeout <seconds>]
   harness/oracle-request --area <Module>/<Area> [--timeout <seconds>] [--unreachable <seconds>]
 Prints the result JSON. The probes are those of the worktree this script is in, and their goldens
@@ -158,7 +158,10 @@ def app_job_fields(args, worktree):
     if args.kind == "app-tree":
         fields["source"] = args.app_source_text
     else:
-        fields["app"] = args.app
+        if args.source_directory is not None:
+            fields["source_directory"] = args.source_directory
+        else:
+            fields["app"] = args.app
         if args.fixture:
             fields["fixture"] = True
         if args.steps is not None:
@@ -241,6 +244,7 @@ def arguments(argv=None):
     parser.add_argument("--kind", choices=["ping", "env", "run", "app-tree", "app-scenario"], default="run")
     parser.add_argument("--app-source")
     parser.add_argument("--app")
+    parser.add_argument("--source-directory")
     parser.add_argument("--fixture", action="store_true", help="use an app under .build/app-scenarios")
     parser.add_argument("--steps", type=int, choices=range(1, 31))
     parser.add_argument("--checkout-daemon", action="store_true",
@@ -257,10 +261,17 @@ def arguments(argv=None):
             parser.error("--kind app-tree requires --app-source and takes no probe ids or area")
         args.app_source_text = app_source(args.app_source)
     elif args.kind == "app-scenario":
-        if not args.app or not re.fullmatch(r"[A-Za-z0-9_-]+", args.app) or args.probes or args.area is not None or args.app_source:
-            parser.error("--kind app-scenario requires --app and takes no probe ids or area")
+        if args.source_directory is not None:
+            valid_app = (args.app is None and not args.fixture and
+                         re.fullmatch(r"(?:Tests|\.build/app-scenarios)(?:/[A-Za-z0-9_-]+)+", args.source_directory))
+        else:
+            valid_app = args.app and re.fullmatch(r"[A-Za-z0-9_-]+", args.app)
+        if not valid_app or args.probes or args.area is not None or args.app_source:
+            parser.error("--kind app-scenario requires --app or --source-directory and takes no probe ids or area")
     elif args.app_source is not None or args.checkout_daemon:
         parser.error("--app-source and --checkout-daemon require --kind app-tree")
+    if args.source_directory is not None and args.kind != "app-scenario":
+        parser.error("--source-directory requires --kind app-scenario")
     if args.fixture and args.kind != "app-scenario":
         parser.error("--fixture requires --kind app-scenario")
     if args.steps is not None and args.kind != "app-scenario":

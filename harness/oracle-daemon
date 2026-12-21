@@ -1097,8 +1097,7 @@ def job_app_scenario(job):
     try:
         worktree = asking_worktree(job)
         name = job.get("app")
-        if (not isinstance(name, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", name)
-                or job.get("probes") != [] or "area" in job):
+        if job.get("probes") != [] or "area" in job:
             raise Refused(EXIT_UNUSABLE, "invalid app-scenario job")
         limit = job.get("steps")
         if "steps" in job and (type(limit) is not int or not 1 <= limit <= 30):
@@ -1106,7 +1105,13 @@ def job_app_scenario(job):
         fixture = job.get("fixture", False)
         if type(fixture) is not bool:
             raise Refused(EXIT_UNUSABLE, "invalid app-scenario fixture flag")
-        relative = (".build/app-scenarios/" if fixture else "apps/") + name
+        try:
+            if "source_directory" in job and not isinstance(job["source_directory"], str):
+                raise ValueError("invalid scenario source directory")
+            relative = run.scenario_directory(name, fixture, job.get("source_directory"))
+        except ValueError as error:
+            raise Refused(EXIT_UNUSABLE, str(error)) from error
+        app_option = "--source-directory " + relative if "source_directory" in job else "--app " + name
         scenario_path = relative + "/scenario.json"
         synced = APP_TREE_SYNCED + ("oracle/OracleHost/app_scenario.py",
                                      "oracle/OracleHost/Sources/AppScenario",
@@ -1136,7 +1141,7 @@ def job_app_scenario(job):
                 raise Refused(EXIT_FAILED, "sending the scenario inputs failed: %s" % err)
             status, out, err = remote_raw(
                 "echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-scenario "
-                "--root tree --work work/app-scenario --app " + name + step_option + fixture_option, timeout=1800, timeout_fails=True)
+                "--root tree --work work/app-scenario " + app_option + step_option + fixture_option, timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-scenario report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
                     or type(report.get("exit")) is not int or report["exit"] != status or status not in (0, 2, 3, 4)
@@ -1151,6 +1156,8 @@ def job_app_scenario(job):
                     raise ValueError("scenario report has the wrong inputs or steps")
                 for step in report["steps"]:
                     check_app_node(step.get("tree"), "step " + step["id"] + ".tree")
+                    if not run.scenario_logs_valid(step, manifest.get("logPrefix")):
+                        raise ValueError("invalid logs for step " + step["id"])
                 unmatched = report.get("unmatched_requests")
                 if (not isinstance(unmatched, list) or any(
                         not isinstance(request, dict) or set(request) != {"method", "url"}
