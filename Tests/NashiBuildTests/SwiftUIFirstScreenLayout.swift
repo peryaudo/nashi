@@ -216,8 +216,13 @@ private extension View {
             precondition(first.width == scroll.bounds.width - 32 && second.width == first.width)
             precondition(first.minX == second.minX && second.minY == first.maxY)
             let bar = descendants(host.view, of: UINavigationBar.self).first!
+            let barFrame = bar.convert(bar.bounds, to: host.view)
+            precondition(first.minY == barFrame.maxY)
             let refreshLabels = descendants(bar, of: UILabel.self).filter { $0.font.pointSize == 12 }
             precondition(refreshLabels.count == 1 && refreshLabels[0].text == nil && refreshLabels[0].bounds.height == 0)
+            let status = refreshLabels[0].convert(refreshLabels[0].bounds, to: host.view)
+            precondition(abs(status.minY - barFrame.minY - 54 - 146.0 / 3) < 0.00001)
+            precondition(status.minX == barFrame.minX + 10 && status.width == barFrame.width - 20)
             let drawn = images(scroll.layer)
             precondition(drawn.count == 4, "Each stacked label must paint both texts")
             precondition(drawn.allSatisfy { image in

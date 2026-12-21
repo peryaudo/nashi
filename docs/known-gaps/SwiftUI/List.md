@@ -103,3 +103,9 @@ comparison still reports the public class sequence difference at
 `tree[0].children`; painting the text changes layers without adding a UIKit
 child, so the remaining tree discrepancy requires evidence of the missing
 public nodes.
+
+The corrected build was also used by the Text judge, which reported 52/53
+PASS with the previously documented `SwiftUI/Text/height_constraint` failure.
+The independent `test_swiftui_first_screen_layout` test passes, including the
+two 90-point row backings, placement below the navigation bar, refresh-label
+geometry, four nonempty text images, distinct titles and identical captions.
