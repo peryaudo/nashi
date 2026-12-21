@@ -1,0 +1,168 @@
+{
+  "probe": "UIKit/UIView/convert_rank_one_affine",
+  "records": [
+    {
+      "key": "pointIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointIntoToFiniteValues",
+      "kind": "value",
+      "value": [136.0, 97.0]
+    },
+    {
+      "key": "pointIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointIntoFromFiniteValues",
+      "kind": "value",
+      "value": [136.0, 97.0]
+    },
+    {
+      "key": "pointOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointOutToFiniteValues",
+      "kind": "value",
+      "value": [108.0, 49.0]
+    },
+    {
+      "key": "pointOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "pointOutFromFiniteValues",
+      "kind": "value",
+      "value": [108.0, 49.0]
+    },
+    {
+      "key": "rectIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectIntoToFiniteValues",
+      "kind": "value",
+      "value": [136.0, 91.0, 0.0, 80.0]
+    },
+    {
+      "key": "rectIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectIntoFromFiniteValues",
+      "kind": "value",
+      "value": [136.0, 91.0, 0.0, 80.0]
+    },
+    {
+      "key": "rectOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectOutToFiniteValues",
+      "kind": "value",
+      "value": [108.0, 43.0, 0.0, 80.0]
+    },
+    {
+      "key": "rectOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "rectOutFromFiniteValues",
+      "kind": "value",
+      "value": [108.0, 43.0, 0.0, 80.0]
+    },
+    {
+      "key": "layerPointIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "layerPointIntoToFiniteValues",
+      "kind": "value",
+      "value": [136.0, 97.0]
+    },
+    {
+      "key": "layerPointIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "layerPointIntoFromFiniteValues",
+      "kind": "value",
+      "value": [136.0, 97.0]
+    },
+    {
+      "key": "layerPointOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "layerPointOutToFiniteValues",
+      "kind": "value",
+      "value": [108.0, 49.0]
+    },
+    {
+      "key": "layerPointOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "layerPointOutFromFiniteValues",
+      "kind": "value",
+      "value": [108.0, 49.0]
+    },
+    {
+      "key": "layerRectIntoToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectIntoToFiniteValues",
+      "kind": "value",
+      "value": [136.0, 91.0, 0.0, 80.0]
+    },
+    {
+      "key": "layerRectIntoFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectIntoFromFiniteValues",
+      "kind": "value",
+      "value": [136.0, 91.0, 0.0, 80.0]
+    },
+    {
+      "key": "layerRectOutToClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectOutToFiniteValues",
+      "kind": "value",
+      "value": [108.0, 43.0, 0.0, 80.0]
+    },
+    {
+      "key": "layerRectOutFromClasses",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "layerRectOutFromFiniteValues",
+      "kind": "value",
+      "value": [108.0, 43.0, 0.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd1a0c62d1b25f002f2610faeb3a5bfda3f22807e8baba7562d4dc6114778bb"
+}

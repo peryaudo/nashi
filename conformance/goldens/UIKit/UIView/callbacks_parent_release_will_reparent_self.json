@@ -1,0 +1,111 @@
+{
+  "probe": "UIKit/UIView/callbacks_parent_release_will_reparent_self",
+  "records": [
+    {
+      "key": "destinationBefore",
+      "kind": "value",
+      "value": ["existing"]
+    },
+    {
+      "key": "destinationLayersBefore",
+      "kind": "value",
+      "value": ["existing"]
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["parent", "willRemove", "A", "nil", "nil"],
+        ["A", "willSuper", "nil", "parent", "nil"],
+        ["parent", "willRemove", "A", "nil", "nil"],
+        ["A", "willSuper", "destination", "parent", "nil"],
+        ["A", "didSuper", "nil", "destination", "nil"],
+        ["destination", "didAdd", "A", "nil", "nil"],
+        ["parent", "willRemove", "B", "nil", "nil"],
+        ["B", "willSuper", "nil", "parent", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "bEvents",
+      "kind": "value",
+      "value": [
+        ["B", "willSuper", "nil", "parent", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "aSuperview",
+      "kind": "value",
+      "value": "destination"
+    },
+    {
+      "key": "bSuperview",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "layerParentsBefore",
+      "kind": "value",
+      "value": ["other", "other"]
+    },
+    {
+      "key": "layerParentsAtMove",
+      "kind": "value",
+      "value": ["destination", "other"]
+    },
+    {
+      "key": "parentsBefore",
+      "kind": "value",
+      "value": ["parent", "parent"]
+    },
+    {
+      "key": "parentsAtMove",
+      "kind": "value",
+      "value": ["destination", "parent"]
+    },
+    {
+      "key": "destinationLayersAtMove",
+      "kind": "value",
+      "value": ["existing", "A"]
+    },
+    {
+      "key": "aLayerParent",
+      "kind": "value",
+      "value": "destination"
+    },
+    {
+      "key": "bLayerParent",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "destinationAtMove",
+      "kind": "value",
+      "value": ["existing", "A"]
+    },
+    {
+      "key": "destinationAfter",
+      "kind": "value",
+      "value": ["existing", "A"]
+    },
+    {
+      "key": "destinationLayers",
+      "kind": "value",
+      "value": ["existing", "A"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2baf5a4f7e5fe99109850ff8f857fa27810c1929953d79b7719ca2bec7cb97c"
+}

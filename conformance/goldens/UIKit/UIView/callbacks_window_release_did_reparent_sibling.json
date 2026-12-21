@@ -1,0 +1,109 @@
+{
+  "probe": "UIKit/UIView/callbacks_window_release_did_reparent_sibling",
+  "records": [
+    {
+      "key": "destinationBefore",
+      "kind": "value",
+      "value": ["existing"]
+    },
+    {
+      "key": "destinationLayersBefore",
+      "kind": "value",
+      "value": ["existing"]
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["parent", "willRemove", "A", "nil", "nil"],
+        ["A", "willSuper", "nil", "parent", "nil"],
+        ["A", "willWindow", "nil", "parent", "nil"],
+        ["A", "didWindow", "nil", "nil", "nil"],
+        ["A", "didSuper", "nil", "nil", "nil"],
+        ["B", "willWindow", "destination", "parent", "nil"],
+        ["parent", "willRemove", "B", "nil", "nil"],
+        ["B", "willSuper", "destination", "parent", "nil"],
+        ["B", "didWindow", "nil", "destination", "destination"],
+        ["B", "didSuper", "nil", "destination", "destination"],
+        ["destination", "didAdd", "B", "nil", "nil"],
+        ["destination", "willRemove", "B", "nil", "nil"],
+        ["B", "willSuper", "nil", "destination", "destination"],
+        ["B", "willWindow", "nil", "destination", "destination"],
+        ["B", "didWindow", "nil", "nil", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "bEvents",
+      "kind": "value",
+      "value": [
+        ["B", "willWindow", "destination", "parent", "nil"],
+        ["B", "willSuper", "destination", "parent", "nil"],
+        ["B", "didWindow", "nil", "destination", "destination"],
+        ["B", "didSuper", "nil", "destination", "destination"],
+        ["B", "willSuper", "nil", "destination", "destination"],
+        ["B", "willWindow", "nil", "destination", "destination"],
+        ["B", "didWindow", "nil", "nil", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "aSuperview",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "bSuperview",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "bLayerParent",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "destinationAtMove",
+      "kind": "value",
+      "value": ["existing", "B"]
+    },
+    {
+      "key": "gettersAtMove",
+      "kind": "value",
+      "value": ["destination", "destination"]
+    },
+    {
+      "key": "layersAtMove",
+      "kind": "value",
+      "value": ["existing", "B"]
+    },
+    {
+      "key": "windowsAfter",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "destinationAfter",
+      "kind": "value",
+      "value": ["existing"]
+    },
+    {
+      "key": "destinationLayers",
+      "kind": "value",
+      "value": ["existing"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1812abfc0132485d1c61c5953e3101040581815669585047ec1b175380ae6ed1"
+}
