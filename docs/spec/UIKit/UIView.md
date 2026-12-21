@@ -806,3 +806,15 @@ arrays, retaining the same coordinates and comparison kind.
   are negative infinity and NaN, while out of it both are NaN. The
   NaN-affine layer returns two NaNs in both directions. All paired
   layer rectangles return CGRect.infinite.
+
+### Further observation needed for V65
+
+- `convert_point_infinite_center_parent` converts a finite point directly
+  between a child and its parent with each signed infinite center coordinate.
+  `convert_point_nonfinite_input` converts points between finite siblings
+  and directly to their parent, covering finite, positive infinity, negative
+  infinity and NaN for each input component. Each records the corresponding
+  layer conversion, the classifications of both result components and the
+  finite values. These distinguish whether a layer point with infinity and
+  no NaN is preserved by UIView conversion or replaced by the origin of
+  CGRect.infinite, an outcome the earlier sibling observations do not settle.
