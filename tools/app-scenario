@@ -203,7 +203,7 @@ def replay_steps(command, steps, recordings):
             raise ValueError(f"{step['id']}: {error}") from error
         previous = structure(tree)
         differences = []
-        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel)
+        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel, app_labels=True)
         if differences or not ready:
             print(f"{step['id']}: FAIL: " + (differences[0] if differences else "wait did not settle"))
             passed = False

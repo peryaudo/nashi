@@ -233,6 +233,13 @@ node it is compared under is compared by `rootFrame` (the window frame, or root 
 detached hierarchy, which it must then carry) instead of `frame`, and its `layer.position` is not compared.
 Elsewhere `rootFrame` is ignored.
 
+App scenario replay selects the label exception in ADR-0275. For paired `UILabel` nodes
+carrying `text`, it compares all three of `frame`, `bounds` and `rootFrame`, as well as
+`accessibility.frame`, with a per-component limit of max(5% of the absolute recorded
+component, 2 points). Integer and decimal spellings of these coordinates are treated
+as numbers. The text string and point size must match exactly. The usual rules apply
+to the remaining fields and to all other nodes; probe snapshots retain their usual rules.
+
 ## Results
 
 Decided in this order: `QUARANTINED` (listed in either quarantine list); `NO_GOLDEN` (no golden, or one

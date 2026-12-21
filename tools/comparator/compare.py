@@ -6,7 +6,8 @@ of human-readable differences; an empty list means the two documents agree under
 
 Numbers are compared as exact decimals against the limits of the §7.3 table as they stand; no
 limit is widened for the 6-decimal rounding of recorded values (§7.1). An integer matches only the
-same integer under every rule, so a tolerance never reaches a count or an index.
+same integer in probe documents, so a tolerance never reaches a count or an index. App scenario
+label coordinates are the exception described in ADR-0275.
 """
 import decimal
 import json
@@ -74,6 +75,7 @@ COLOR = absolute(CONTEXT.divide(Decimal(1), Decimal(255)))
 SAMPLE = absolute(CONTEXT.divide(Decimal(2), Decimal(255)))
 TEXT_SIZE = absolute(Decimal("0.5"))
 SYSTEM_FONT_SIZE = ("system-font-size",)
+APP_LABEL_FRAME = ("app-label-frame",)
 
 
 def is_number(value):
@@ -81,6 +83,9 @@ def is_number(value):
 
 
 def numbers_match(golden, actual, rule):
+    if rule is APP_LABEL_FRAME:
+        golden, actual = Decimal(golden), Decimal(actual)
+        rule = SYSTEM_FONT_SIZE
     if type(golden) is int or type(actual) is int:
         return type(golden) is type(actual) and golden == actual
     if not (golden.is_finite() and actual.is_finite()):
@@ -110,9 +115,10 @@ def type_name(value):
     return {str: "string", list: "array", dict: "object"}.get(type(value), type(value).__name__)
 
 
-def walk(golden, actual, path, out, rule=GENERIC, key_rule=None):
+def walk(golden, actual, path, out, rule=GENERIC, key_rule=None, path_rules=None):
     """Structural comparison. `rule` applies to every number at or below this point; while it is
-    GENERIC, `key_rule(key)` may select a tolerance for everything stored under an object key."""
+    GENERIC, `key_rule(key)` may select a tolerance for everything stored under an object key.
+    `path_rules` overrides the rule at individual fields of an app label."""
     if len(out) >= MAX_DIFFS:
         return
     if is_number(golden) and is_number(actual):
@@ -134,7 +140,10 @@ def walk(golden, actual, path, out, rule=GENERIC, key_rule=None):
             below = rule
             if rule is GENERIC and key_rule is not None:
                 below = key_rule(key) or GENERIC
-            walk(golden[key], actual[key], "%s.%s" % (path, key), out, below, key_rule)
+            child_rules = path_rules.get(key) if path_rules else None
+            if type(child_rules) is tuple:
+                below, child_rules = child_rules, None
+            walk(golden[key], actual[key], "%s.%s" % (path, key), out, below, key_rule, child_rules)
         return
     if type(golden) is list:
         if len(golden) != len(actual):
@@ -187,18 +196,19 @@ def effective(nodes, side, hoisted=False):
     return result
 
 
-def node_fields(node, hoisted):
+def node_fields(node, hoisted, all_frames=False):
     fields = {k: v for k, v in node.items() if k != "children"}
     if hoisted:
-        fields.pop("frame", None)
+        if not all_frames:
+            fields.pop("frame", None)
         if type(fields.get("layer")) is dict:
             fields["layer"] = {k: v for k, v in fields["layer"].items() if k != "position"}
-    else:
+    elif not all_frames:
         fields.pop("rootFrame", None)
     return fields
 
 
-def compare_nodes(golden, actual, path, out, key_rule):
+def compare_nodes(golden, actual, path, out, key_rule, app_labels=False):
     if len(out) >= MAX_DIFFS:
         return
     if len(golden) != len(actual):
@@ -209,16 +219,24 @@ def compare_nodes(golden, actual, path, out, key_rule):
         hoisted = g_hoisted or a_hoisted
         if hoisted and "rootFrame" not in g:
             raise Malformed("golden: %s lies beneath a <private> node and needs \"rootFrame\"" % here)
-        walk(node_fields(g, hoisted), node_fields(a, hoisted), here, out, GENERIC, key_rule)
+        label = app_labels and g["class"] == a["class"] == "UILabel" and "text" in g and "text" in a
+        path_rules = None
+        if label:
+            here += " UILabel"
+            path_rules = {field: APP_LABEL_FRAME for field in ("frame", "bounds", "rootFrame")}
+            path_rules["accessibility"] = {"frame": APP_LABEL_FRAME}
+            path_rules["text"] = {"pointSize": absolute(Decimal(0))}
+        walk(node_fields(g, hoisted, label), node_fields(a, hoisted, label), here, out,
+             GENERIC, key_rule, path_rules)
         compare_nodes(effective(g.get("children", []), "golden"), effective(a.get("children", []), "result"),
-                      here + ".children", out, key_rule)
+                      here + ".children", out, key_rule, app_labels)
 
 
-def compare_snapshot(golden, actual, path, out, pixel):
+def compare_snapshot(golden, actual, path, out, pixel, *, app_labels=False):
     roots = []
     for value, side in ((golden, "golden"), (actual, "result")):
         roots.append(effective(value if type(value) is list else [value], side))
-    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel))
+    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel), app_labels)
 
 
 def text_lines(value, side):

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Scenario format and live contract (oracle/README.md)."""
+import copy
 import json
 import os
 import io
@@ -41,6 +42,98 @@ def replay_fixture(app):
 
 
 class ScenarioTests(unittest.TestCase):
+    def compare_replay(self, expected, actual):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        parse = runner["compare"].loads
+        expected, actual = (parse(json.dumps(tree)) for tree in (expected, actual))
+        step = {"id": "launch", "action": "launch", "wait": {}}
+        with patch.dict(runner["replay_steps"].__globals__, {"capture": Mock(return_value=(actual, True))}), \
+                redirect_stdout(io.StringIO()) as output:
+            result = runner["replay_steps"](Mock(), [step], [{"tree": expected}])
+        return result, output.getvalue()
+
+    def label_tree(self, name="UILabel"):
+        label = snapshot_node(name, [])
+        label["text"] = {"string": "Example", "pointSize": 17.0}
+        label["accessibility"] = {"label": "Example", "frame": [0, 0, 100, 40],
+                                  "traits": 1, "value": None}
+        return snapshot_node("UIWindow", [label])
+
+    def test_label_frames_within_system_font_allowance_pass(self):
+        expected = self.label_tree()
+        actual = copy.deepcopy(expected)
+        label = actual["children"][0]
+        for field in ("frame", "bounds", "rootFrame"):
+            label[field] = [2, -2, 105, 38]
+        label["accessibility"]["frame"] = [2, -2, 105, 38]
+        self.assertEqual(self.compare_replay(expected, actual), (0, "launch: PASS\n"))
+
+    def test_label_frames_outside_system_font_allowance_fail(self):
+        expected = self.label_tree()
+        for field in ("frame", "bounds", "rootFrame", "accessibility.frame"):
+            for index, value, recorded in ((0, 2.01, 0), (2, 105.01, 100), (3, 37.99, 40)):
+                with self.subTest(field=field, index=index):
+                    actual = copy.deepcopy(expected)
+                    label = actual["children"][0]
+                    vector = label["accessibility"]["frame"] if field == "accessibility.frame" else label[field]
+                    vector[index] = value
+                    self.assertEqual(self.compare_replay(expected, actual),
+                                     (1, f"launch: FAIL: tree[0].children[0] UILabel.{field}[{index}]: "
+                                         f"expected {recorded}, got {value}\n"))
+
+    def test_non_label_and_textless_label_frames_remain_strict(self):
+        for name in ("UIView", "UILabel"):
+            with self.subTest(name=name):
+                expected = self.label_tree(name)
+                if name == "UILabel":
+                    del expected["children"][0]["text"]
+                expected["children"][0]["frame"][2] = 100.0
+                actual = copy.deepcopy(expected)
+                actual["children"][0]["frame"][2] = 105.0
+                self.assertEqual(self.compare_replay(expected, actual),
+                                 (1, "launch: FAIL: tree[0].children[0].frame[2]: expected 100.0, got 105.0\n"))
+
+    def test_label_allowance_is_opt_in_for_app_scenarios(self):
+        runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
+        comparator = runner["compare"]
+        expected = self.label_tree()
+        expected["children"][0]["frame"][2] = 100.0
+        actual = copy.deepcopy(expected)
+        actual["children"][0]["frame"][2] = 105.0
+        self.assertEqual(self.compare_replay(expected, actual), (0, "launch: PASS\n"))
+        differences = []
+        comparator.compare_snapshot(comparator.loads(json.dumps(expected)), comparator.loads(json.dumps(actual)),
+                                    "tree", differences, comparator.absolute(comparator.Decimal("0.333333")))
+        self.assertEqual(differences, ["tree[0].children[0].frame[2]: expected 100.0, got 105.0"])
+
+    def test_label_text_and_other_fields_remain_strict(self):
+        expected = self.label_tree()
+        for field, key, value, diagnostic in (
+                ("text", "string", "Other", 'text.string: expected "Example", got "Other"'),
+                ("text", "pointSize", 17.000001, "text.pointSize: expected 17.0, got 17.000001"),
+                ("layer", "bounds", [0, 0, 105, 40], "layer.bounds[2]: expected 100, got 105"),
+                ("accessibility", "label", "Other", 'accessibility.label: expected "Example", got "Other"')):
+            with self.subTest(field=field, key=key):
+                actual = copy.deepcopy(expected)
+                actual["children"][0][field][key] = value
+                self.assertEqual(self.compare_replay(expected, actual),
+                                 (1, f"launch: FAIL: tree[0].children[0] UILabel.{diagnostic}\n"))
+
+    def test_label_nonfinite_frame_components_match_only_the_same_string(self):
+        for special in ("NaN", "+Infinity", "-Infinity"):
+            expected = self.label_tree()
+            expected["children"][0]["frame"][0] = special
+            for value in ("NaN", "+Infinity", "-Infinity", 0):
+                with self.subTest(special=special, value=value):
+                    actual = copy.deepcopy(expected)
+                    actual["children"][0]["frame"][0] = value
+                    result, output = self.compare_replay(expected, actual)
+                    if special == value:
+                        self.assertEqual((result, output), (0, "launch: PASS\n"))
+                    else:
+                        self.assertEqual(result, 1)
+                        self.assertIn("tree[0].children[0] UILabel.frame[0]:", output)
+
     def test_tree_inventory(self):
         manifest = (ROOT / first_app_trees.APP / 'scenario.json').read_bytes()
         report = {"result": 1, "exit": 0, "ok": True, "schema": 1,
