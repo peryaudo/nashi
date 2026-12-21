@@ -33,8 +33,8 @@ and U13. A finite negative radius uses a rectangle (U12–U13). Nonfinite
 radii omit the background, with rectangular clipping for negative infinity and
 no additional clip for NaN or positive infinity (SolidColorViews U21). The same
 contour applies to empty bounds (U22), and at unit context scale positive
-radii outside the finite single-precision range render as positive infinity
-(U23). The exterior
+radii outside the finite single-precision range record the same sampled
+coverage as positive infinity (U23). The exterior
 antialiasing of oversized radii remains unresolved in that memo. Borders,
 non-affine transforms, nonzero descendant `zPosition`, and image contents
 require their own rendering work.
@@ -108,12 +108,9 @@ alpha interaction using other geometry and colors.
   omission therefore depends on device-space geometry, and the clip can
   retain a contour whose background is omitted. These observations do
   not establish the exact transition for other geometry or the numeric
-  operation that produces it. The target models the transition as a limit
-  on either axis of the rounded contour's device-space control bounds. For
-  the centered 40-point square at unit scale, the span is twice the radius
-  minus 40, so the adjacent radii imply a first excluded span of
-  654165548.9289021. This is a working model of the local measurement;
-  refining the transition at other geometry would test the span rule.
+  operation that produces it. The refinements in U8 establish a radius
+  and dimension relation consistent with all the measured transitions,
+  superseding the earlier control-span model of this first observation.
 - U5. The `geometry_receiver_position_*`, `geometry_receiver_anchor_*`,
   `geometry_receiver_affine_scale_*` and `geometry_receiver_affine_translation_*`
   goldens retain the sampled ordinary receiver coverage across the extreme
@@ -142,8 +139,66 @@ alpha interaction using other geometry and colors.
   descendant, and clear samples for the other three radius/mask combinations.
   The target preserves a rectangular fill's stored extent when addition of
   the origin would otherwise collapse it, while clipping uses the original
-  contour. The separate limits of large-coordinate fill and clip remain
-  to be determined.
+  contour. U9 refines the rectangular fill boundary.
+
+- U8. The goldens of the transition refinement probes at `d786ea7f58`
+  record the following exact adjacent radii. All eleven child samples at
+  the four neighboring radii in each probe retain coverage at unit or
+  fixed scale, regardless of background omission.
+
+  | Geometry | Last drawn Double bits | First absent Double bits |
+  |---|---|---|
+  | 80×40 | `41b37ee32a76e643` | `41b37ee32a76e644` |
+  | 24×40 | `41b37ee3253b2b1b` | `41b37ee3253b2b1c` |
+  | 40×40, compensated shifted origin | `41b37ee32a76e643` | `41b37ee32a76e644` |
+  | 40×40, scale 0.5 | `41c37ee323ec3c51` | `41c37ee323ec3c52` |
+  | 40×40, scale 2 | `41a37ee3378c3a26` | `41a37ee3378c3a27` |
+
+  Combined with the rectangular observations in U9, these data fit the
+  inclusive device range of 1,000,000,000 for each local axis. For a
+  uniform context scale `s`, model the additional rounded-fill extent as
+  `(radius * s) * 3.05733 - (dimension * s)` for each bounds dimension.
+  The ratios `(1e9 / s + min(width,height)) / radius` at the observed
+  changes agree with 3.05733 to Double precision. Evaluating the stated
+  multiplication and subtraction in that order gives at most 1e9 for
+  every recorded last-drawn radius and greater than 1e9 for every recorded
+  first-absent radius. The wider rectangle leaves the limiting
+  height unchanged, and the narrower variant changes the limiting width.
+  The model also tests the original transformed rectangular extent (U9),
+  so a small positive radius on a large rectangle retains the same
+  rectangular range restriction. For a nonuniform transform, the model
+  uses the device length of each transformed local basis vector for the
+  corresponding radius and dimension. The exact limit under shear or
+  rotation has not been measured.
+- U9. The `rectangular_fill_transition` golden records widths 2^24 through
+  2^29 drawing the red samples and widths 2^30 and 2^31 omitting the
+  background; the corresponding masked blue samples persist. The last
+  drawn width is exactly 999999992 (`41cdcd64fc000000`) and the first absent
+  width is its nextUp (`41cdcd64fc000001`). The origin is (8,8), so the
+  last drawn right endpoint is 1,000,000,000. In the centered companion
+  `rectangular_fill_centered_transition`, the background also draws up to
+  2^29 and becomes clear at 2^30 through 2^33, while the masked child
+  remains visible. The last drawn width is exactly 1,000,000,000
+  (`41cdcd6500000000`), followed by first absence at its nextUp
+  (`41cdcd6500000001`), even though each endpoint is only half the width.
+  These two boundaries support a limit on both transformed rectangle
+  dimensions and the absolute position of their endpoints. Equivalently,
+  the target measures the bounding rectangle including the device origin
+  and permits spans up to 1,000,000,000, inclusive. The calculation uses
+  the stored size and transformed origin separately to retain U7's large
+  origin behavior. This replaces the earlier unsupported signed-integer
+  range assumption. Clip construction does not use the fill range.
+- U10. `extreme_radius_transition_reciprocal_scale` records one opaque
+  center background sample, one opaque clipped child center sample, and
+  all eleven opaque unmasked child samples at all powers 2^27…2^40; no
+  transition bracket exists. The reciprocal Float-range companion records
+  the same patterns at 2^40, 2^80, 2^120, 2^126, 2^127, 2^128 and 2^129,
+  including finite radii outside Float range. Thus Float classification
+  of the stored radius is unsuitable. The target retains finite-radius
+  geometry through the context transform and applies the fill range in
+  device units. The unit-scale patterns in SolidColorViews U21–U24 are
+  preserved. The exact clip limit when a device radius itself exceeds
+  Float range is not separated by the ordinary-sized unscaled samples.
 
 ## Extreme rendering probes
 
@@ -192,11 +247,10 @@ The holdout coverage also repeats the radius geometry and scaling experiments
 and the extreme-geometry rendering experiments with other input values and
 geometry. Its files are under `conformance/holdout/`.
 
-## Pending transition refinements
+## Transition refinement probes
 
-These new public probes await oracle observations. They measure local
-transitions rather than assuming the working span and coordinate rules
-described in U4 and U7.
+The goldens of these probes are recorded at `d786ea7f58`. The observations
+are summarized in U8–U10. The target conformance run reported 90/90 PASS.
 
 - The `extreme_radius_transition_wide` and
   `extreme_radius_transition_narrow` probes retain the 40-point height
@@ -233,3 +287,17 @@ described in U4 and U7.
   an absolute coordinate limit. Both probes record exact bit patterns
   and samples on either side of a measured boundary, or record that no
   bracket was observed.
+
+## Not probed
+
+- Refine U8 with nonuniform scales, rotation and shear near the derived
+  extent transition. Record the same adjacent-radius bit patterns and
+  background, clipped child and unmasked child samples. This would
+  distinguish independent transformed local-axis lengths from a
+  device-axis bounding estimate for the rounded extent.
+- To refine the clip range in U10, use extreme device radii around the
+  Float conversion boundary with a second, small local geometry scale
+  along only one axis and an overflowing child across the narrow axis.
+  Unmasked controls and the masked sample coverage would distinguish a
+  retained anisotropic contour from an omitted clip, because the original
+  unit-scale ordinary viewport fits inside either pattern.

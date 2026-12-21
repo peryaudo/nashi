@@ -649,8 +649,7 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         // SolidColorViews U24: even negative finite radii beyond Float's
         // range draw a rectangular background. U21 excludes negative infinity.
-        let finiteRenderingRadius = cornerRadius.isFinite &&
-            (cornerRadius <= 0 || Float(cornerRadius).isFinite)
+        let finiteRenderingRadius = cornerRadius.isFinite
         if finiteRenderingRadius, let backgroundColor {
             ctx.setFillColor(backgroundColor)
             ctx.fillLayerBounds(bounds, radius: cornerRadius)

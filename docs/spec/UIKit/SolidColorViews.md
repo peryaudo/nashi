@@ -22,7 +22,8 @@ the target reported 444/460 PASS (16 FAIL). With U25 the target reported
 failures involved extreme positive finite radii. The subsequent radius power sweeps
 received oracle goldens at `ff44463d4b`. With the device-space fill model
 described in LayerRender U4, the target run reported 478/478 PASS, resolving
-the previously recorded extreme-radius failures.
+the previously recorded extreme-radius failures. After the U8–U10 refinement
+of the device-space limits, a second run reported 478/478 PASS.
 
 ## Sources
 
@@ -140,9 +141,9 @@ zero (U22). U24 rules out the finite single-precision range as a sufficient
 criterion for drawing a positive radius and observes rectangular coverage for
 the tested large negative finite radii. The target uses rectangular backgrounds
 for finite nonpositive radii without converting them to Float. Positive
-radii retain the unclamped contour for clipping within finite Float range,
-while background filling additionally depends on device-space geometry
-(see LayerRender U4).
+radii retain the unclamped contour for clipping, while background filling
+uses the measured
+device-space limits (see LayerRender U8–U10).
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
@@ -183,8 +184,8 @@ follow the answers.
 | U20 | The transformed frame matches the axis-aligned bounding rectangle in the observed examples, including `transform_rotation_4` (`[41, 24, 32, 44]`), `transform_composition_0` (`[36, 43, 66, 24]`) and the singular transforms in U10. D11 still leaves the general transformed-frame contract undefined. |
 | U21 | All six `radius_nonfinite_*` goldens preserve the assigned NaN or signed infinity in the getter and tree. The three background-only probes record white at all five points. The `nan_clip` and `positive_infinity_clip` probes record blue at all four points within the overflowing child, including the point outside the parent. `negative_infinity_clip` records blue at the three interior points and white outside. Both clip flags remain true in each case. Positive infinity is an exception to the positive-radius rule in D13–D14. The rendering model omits the background for a nonfinite radius, uses a rectangular clip for negative infinity, and adds no clip for NaN or positive infinity. |
 | U22 | All twelve `radius_empty_*` goldens preserve the tested radius. With radius zero, all seven sample points are white for each of the three collapsed bounds shapes, both with and without a clipping child. With radius 32, the first four sampled points are red in the background probes and blue in the clipped-child probes, and the last three are white. This supports retaining the unclamped contour even when a bounds axis is zero. |
-| U23 | The eight `radius_extreme_*` goldens preserve the assigned finite radius. At 1000 and 1e6 all eight background samples are red, and the clip samples are blue at the first seven points and red at the last point. At 1e39 and `CGFloat.greatestFiniteMagnitude`, all background samples are white, and clipping gives blue at the first seven points and white at the last point, consistent with the positive-infinity behavior in U21. The model classifies the radius using a single-precision conversion while retaining the original radius for finite contour geometry. The observed values do not locate the transition precisely. |
-| U24 | `radius_range_1e8_background` and `radius_range_1e8_clip` retain the filled-background pattern of U23. The paired `radius_range_*` goldens for 1e12, 1e16, 1e17, 1e18, 1e25, 1e37, `float_max`, `float_midpoint_below`, `float_midpoint` and `float_midpoint_above` all have white background samples and seven blue followed by one white clip sample. The background is absent at tested positive radii well within finite Float range. All seven `radius_range_negative_*` pairs record three red followed by five white background samples, and three blue followed by five white clip samples, including `negative_greatest_finite`. The sampled positive transition lies between 1e8 and 1e12, and the tested negative finite radii give rectangular coverage even beyond Float range. |
+| U23 | The eight `radius_extreme_*` goldens preserve the assigned finite radius. At 1000 and 1e6 all eight background samples are red, and the clip samples are blue at the first seven points and red at the last point. At 1e39 and `CGFloat.greatestFiniteMagnitude`, all background samples are white, and clipping gives blue at the first seven points and white at the last point, consistent with the positive-infinity behavior in U21. These unit-scale observations do not distinguish an omitted clip from an enormous retained contour. The later LayerRender U8–U10 refinements supersede the earlier single-precision conversion model. |
+| U24 | `radius_range_1e8_background` and `radius_range_1e8_clip` retain the filled-background pattern of U23. The paired `radius_range_*` goldens for 1e12, 1e16, 1e17, 1e18, 1e25, 1e37, `float_max`, `float_midpoint_below`, `float_midpoint` and `float_midpoint_above` all have white background samples and seven blue followed by one white clip sample. The background is absent at tested positive radii well within finite Float range. All seven `radius_range_negative_*` pairs record three red followed by five white background samples, and three blue followed by five white clip samples, including `negative_greatest_finite`. These samples bracket the positive transition between 1e8 and 1e12, and the tested negative finite radii give rectangular coverage even beyond Float range. LayerRender U8 refines the positive transition. |
 | U25 | The sixteen `ordinary_radius_*` goldens record binary coverage at their sampled positions, and the current unclamped cubic contour matches them in the target judge. See "Ordinary finite radii" below for the geometries and limits. |
 
 | Id | Question | What tells the answers apart |
@@ -551,16 +552,14 @@ all-around clip, set clipping before adding the child and compare with the later
 
 ## Not probed
 
-- The precise finite-radius transition for different device-space contours.
-  The paired `radius_power_sweep_background` and `radius_power_sweep_clip`
-  goldens at `ff44463d4b` show eight red background samples and seven blue
-  then red clip samples at 2^27 and 2^28. At 2^29 through 2^40 the background
-  samples are white and the clip samples are seven blue then white. Direct
-  CALayer probes establish the local transition for one geometry and
-  demonstrate its dependence on context scale (LayerRender U4). Bisection
-  at varied bounds dimensions, origins and context scales is needed to
-  determine the numerical contour limit without assuming the measured radius
-  applies to all geometry.
+- The unit-scale radius power sweeps have goldens at `ff44463d4b`. They
+  show eight red background samples and seven blue then red clip samples at
+  2^27 and 2^28, switching to white background samples and seven blue then
+  white clip samples at 2^29 through 2^40. Direct CALayer refinement probes
+  measure the finite-radius and rectangular transitions for additional
+  dimensions and context scales, and reciprocal scaling beyond Float range
+  (LayerRender U8–U10). The exact limit for nonuniform affine transformations
+  and the clip limit for enormous device radii remain unprobed.
 - Rendering layers with nonfinite affine transforms is observed in
   [LayerRender](../QuartzCore/LayerRender.md) U5.
 - Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3. UIView alpha

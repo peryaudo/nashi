@@ -2,13 +2,13 @@
 # QuartzCore/LayerRender
 
 The focused target conformance run for QuartzCore/CornerRadiusExtremes
-reported 81/81 PASS, including the eight earlier direct-render probes
-and all 73 extreme-radius and geometry additions. The declaration probe
+reported 90/90 PASS, including all 81 previously passing probes and the
+nine transition refinement probes. The declaration probe
 `QuartzCore/CALayer/compile_CALayer_render_in` previously passed on target.
 
 The solid-color rendering model covers rectangular and rounded backgrounds
 and clips, affine descendant geometry, and context alpha and blend mode.
-The measured extreme-radius transition, the working device-space extent
+The measured radius and rectangle transitions, the device-space extent
 model, and the remaining unprobed cases are described in the
 [spec memo](../../spec/QuartzCore/LayerRender.md#extreme-rendering-oracle-answers).
 Borders, non-affine descendant transforms, and depth ordering by nonzero

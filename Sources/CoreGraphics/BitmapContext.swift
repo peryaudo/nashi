@@ -732,22 +732,27 @@ public final class CGContext: Hashable {
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
         UInt8((Int(a) * Int(amount) + Int(b) * (255 - Int(amount)) + 127) / 255)
     }
-    // LayerRender U4 locates the rounded contour's fill boundary in device space.
-    // Clips use the full contour independently of the fill limit.
-    private static let roundedLayerFillExtentLimit: CGFloat = 654_165_548.9289021
+    // LayerRender U8–U9: the measured fill range is one billion device units.
+    private static let layerFillLimit: CGFloat = 1_000_000_000
+    private static let layerRadiusExtentFactor: CGFloat = 3.05733
 
-    private func layerFillExtentFits(width: CGFloat, height: CGFloat) -> Bool {
-        let limit = CGFloat(Int32.max)
-        return width.isFinite && height.isFinite && width <= limit && height <= limit
+    private func layerFillExtentFits(_ rect: CGRect) -> Bool {
+        let origin = rect.origin.applying(ctm)
+        let x = ctm.a * rect.width, y = ctm.b * rect.width
+        let u = ctm.c * rect.height, v = ctm.d * rect.height
+        guard [origin.x, origin.y, x, y, u, v].allSatisfy({ $0.isFinite }) else { return false }
+        let minX = min(0, origin.x + min(0, x) + min(0, u))
+        let maxX = max(0, origin.x + max(0, x) + max(0, u))
+        let minY = min(0, origin.y + min(0, y) + min(0, v))
+        let maxY = max(0, origin.y + max(0, y) + max(0, v))
+        return maxX - minX <= Self.layerFillLimit && maxY - minY <= Self.layerFillLimit
     }
 
     package func fillLayerBounds(_ rect: CGRect, radius: CGFloat) {
         beginPath()
         guard validTransform, rect.origin.x.isFinite, rect.origin.y.isFinite else { return }
         if radius <= 0 {
-            let width = abs(ctm.a) * rect.width + abs(ctm.c) * rect.height
-            let height = abs(ctm.b) * rect.width + abs(ctm.d) * rect.height
-            guard layerFillExtentFits(width: width, height: height) else { return }
+            guard layerFillExtentFits(rect) else { return }
             // Preserve the stored extent when adding it to the origin loses precision.
             if (rect.width > 0 && rect.minX == rect.maxX) || (rect.height > 0 && rect.minY == rect.maxY) {
                 saveGState()
@@ -759,11 +764,16 @@ public final class CGContext: Hashable {
             }
             return
         }
+        if rect.width.isFinite && rect.height.isFinite {
+            guard layerFillExtentFits(rect) else { return }
+            let sx = CGFloat(hypot(Double(ctm.a), Double(ctm.b)))
+            let sy = CGFloat(hypot(Double(ctm.c), Double(ctm.d)))
+            let x = radius * sx * Self.layerRadiusExtentFactor - rect.width * sx
+            let y = radius * sy * Self.layerRadiusExtentFactor - rect.height * sy
+            guard x <= Self.layerFillLimit && y <= Self.layerFillLimit else { return }
+        }
         let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius,
                                               clampingRadii: false, omittingNonfiniteCorners: true).applying(ctm)
-        let extent = shape.finiteContours.controlBounds
-        let limit = Self.roundedLayerFillExtentLimit
-        guard extent.width < limit && extent.height < limit else { return }
         draw(shape, rule: .winding, clear: false)
     }
 
