@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_rectangle_triangle_subpath",
+  "records": [
+    {
+      "key": "beforeEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "openEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "openHashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closedHashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "564acec71b2735defb6917dab02e816bfedc96c4868a0a43d59b7c7ea12345de"
+}

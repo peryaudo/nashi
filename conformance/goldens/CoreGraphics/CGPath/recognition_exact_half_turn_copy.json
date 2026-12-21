@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_exact_half_turn_copy",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [-40.0, -60.0, 30.0, 40.0]
+    },
+    {
+      "key": "equalBuilder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalHand",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c4f5f94524390b1965f1c4100454b41c6bed3309d52ec71893f3c2a3625d669"
+}

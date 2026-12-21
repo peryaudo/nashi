@@ -1,0 +1,73 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_exact_quarter_builders",
+  "records": [
+    {
+      "key": "copyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerRecognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerOutput",
+      "kind": "value",
+      "value": [-60.0, 10.0, 40.0, 30.0]
+    },
+    {
+      "key": "initializerEqualPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initializerEqualCopy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableRecognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableOutput",
+      "kind": "value",
+      "value": [-60.0, 10.0, 40.0, 30.0]
+    },
+    {
+      "key": "mutableEqualPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableEqualCopy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "buildersEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buildersHashAgree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcea725ec1c10c19ea96e9a9ada3b045b164c47d3b4e755d3a5a1b42056bd216"
+}

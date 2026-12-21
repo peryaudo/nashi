@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_exact_reflection_copy",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "equalBuilder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalHand",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a4a5432dc5f837afa5a539cbffa6726f078ae02eb0ca7d6109ef1675093e018"
+}
