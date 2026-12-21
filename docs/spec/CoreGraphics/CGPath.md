@@ -4,7 +4,7 @@
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6).
 "Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
-goldens of this area say. The latest oracle run (18037527fd) is incorporated below.
+goldens of this area say. The latest oracle run (7eba2a7d81) is incorporated below.
 
 ## Sources
 
@@ -292,6 +292,13 @@ Rounded rectangles (both constructions gave the same elements except for `.null`
 - A mutable copy using the exact quarter-turn matrix with a = d = 0, b = 1, c = -1
   is recognized. Copying it through the exact inverse restores recognition, the input
   rectangle and equality with the original (`recognition_rotation_roundtrip`).
+- With that exact quarter-turn matrix, both builders recognize the box (-60, 10, 40, 30),
+  agree with the transformed copy and each other, and differ from both the plain rectangle and
+  the hand-drawn transformed sequence (`recognition_exact_quarter_builders`). The exact half-turn
+  copy is recognized with box (-40, -60, 30, 40), equals the transformed builder, and differs
+  from the plain box and hand-drawn sequence (`recognition_exact_half_turn_copy`). The reflected
+  copy is not recognized and leaves the output untouched. It still equals the reflected builder
+  and differs from the equivalent hand-drawn path (`recognition_exact_reflection_copy`).
 
 Arcs by angles (U23–U29)
 - A 135-degree sweep has a quarter then a 45-degree cubic. An arc beginning at 45 degrees
@@ -469,7 +476,9 @@ Equality (hashes agreed in every pair found equal)
   and hand-drawn rectangles: the two paths still compare unequal
   (`equality_rectangle_second_subpath`). When the second subpath is another closed rectangle,
   all six builder and hand-drawn combinations compare equal with agreeing hashes
-  (`recognition_mixed_rectangles`).
+  (`recognition_mixed_rectangles`). Appending an identical triangle with two lines to both the
+  generated and hand-drawn rectangles restores equality even while the triangle is open,
+  and closing it preserves equality (`equality_rectangle_triangle_subpath`).
 - Not equal: another start corner, the other direction, no close, one more final move, a straight
   curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
   `equality_straight_curve`).
@@ -514,7 +523,9 @@ To compare the recordings with; none is an oracle answer.
   accounts for the coordinate rounding in `rounded_initializer_normal` and `rounded_mutable_normal`.
 - Rectangle recognition can be preserved by an exact orientation-preserving axis exchange
   when copying a builder rectangle. The two-rectangle equality comparison is consistent
-  with discarding construction distinctions after a second completed contour.
+  with discarding construction distinctions when a second subpath has enough elements to
+  enclose an area, even if it has not been closed. Reflection preserves construction
+  information for equality but disables recognition.
 - The constructed ellipse can use a unit-circle template whose center is computed from the
   transformed minimum corner and the transformed half extents. This explains why
   `ellipse_rotation_control_points` distinguishes construction from a pointwise transform.
@@ -689,7 +700,10 @@ Rectangles recognized
   matrices (-1, -1) and (-1, 1) in mutable copies. Each records recognition and its output
   rectangle, and equality with the same transform passed to the initializer and with the
   plain transformed rectangle and the hand-drawn transformed element sequence.
-  The three oracle answers are pending.
+  The exact quarter-turn builders and half-turn copy are recognized with standardized boxes
+  and agree with their corresponding transformed copies or builders. None equals the plain
+  or hand-drawn comparison. The reflected copy is not recognized, leaves the output
+  untouched, and retains the distinction from the hand-drawn path.
 - U40. The same for a zero-width rectangle, an empty path, a move only, a rectangle with a lone move before
   or after it, and two equal rectangles.
 - U41. The stored rectangle is standardized? (Negative size, other start corner.) Is it left alone when the
@@ -755,7 +769,8 @@ Equality
   with its hand-drawn equivalent before and after appending a triangle at (60, 70),
   (80, 70), (70, 85), first open and then closed. Equality and hash agreement for equal
   pairs distinguish whether closing any second contour removes the construction distinction.
-  The oracle answer is pending.
+  The paths compare unequal before appending, equal after adding the open triangle, and
+  equal after closing it. Hashes also agree at both equal comparisons.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -769,6 +784,14 @@ Equality
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
 - Exact interior boundary points of curve segments beyond the circle and quadratic samples in U48.
+- Whether a second subpath containing a single curved segment that can enclose an area
+  removes the construction distinction in the same way as the open triangle. Compare
+  a generated (10, 20, 30, 40) rectangle with its hand-drawn equivalent after adding
+  a quadratic from (60, 70) to (80, 70) with control (70, 85).
+- Whether a builder rectangle transformed by an oblique rotation retains construction
+  information in equality with a hand-drawn transformed element sequence. Whether a second
+  exact reflection restores rectangle recognition and equality with the original after the
+  first reflection made recognition false.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage

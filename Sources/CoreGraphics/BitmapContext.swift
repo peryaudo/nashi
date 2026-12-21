@@ -1031,14 +1031,17 @@ public class CGPath: Hashable {
         core.elements.append(element)
     }
 
-    // Exact axis alignment and positive orientation preserve the rectangle
-    // representation even when the coordinate axes exchange places.
-    private static func preservesRectangle(_ t: CGAffineTransform) -> Bool {
+    // Exact axis alignment retains construction information. The reflected
+    // rectangle is not recognized by isRect, although equality distinguishes it.
+    private static func preservesRectangleEncoding(_ t: CGAffineTransform) -> Bool {
         guard t.a.isFinite, t.b.isFinite, t.c.isFinite, t.d.isFinite else { return false }
-        if t.b == 0 && t.c == 0 {
-            return t.a != 0 && t.d != 0 && (t.a > 0) == (t.d > 0)
-        }
-        return t.a == 0 && t.d == 0 && t.b != 0 && t.c != 0 && (t.b > 0) != (t.c > 0)
+        return (t.b == 0 && t.c == 0 && t.a != 0 && t.d != 0) ||
+            (t.a == 0 && t.d == 0 && t.b != 0 && t.c != 0)
+    }
+
+    private static func preservesRectangle(_ t: CGAffineTransform) -> Bool {
+        guard preservesRectangleEncoding(t) else { return false }
+        return t.b == 0 ? (t.a > 0) == (t.d > 0) : (t.b > 0) != (t.c > 0)
     }
 
     private static func valid(_ rect: CGRect) -> Bool {
@@ -1056,7 +1059,7 @@ public class CGPath: Hashable {
         if case .move = core.elements.last { core.elements.removeLast() }
         let transformed = transformedShape ?? (applyTransform ? shape.applying(transform) : shape)
         let rectangle = shape.elements == PathCore.rectangle(rect).elements
-        if rectangle && Self.preservesRectangle(transform) {
+        if rectangle && Self.preservesRectangleEncoding(transform) {
             rectangleStarts.append(core.elements.count)
         }
         core.elements += transformed.elements
@@ -1194,8 +1197,10 @@ public class CGPath: Hashable {
             else if let exactShapeBounds, !exactShapeBounds.isNull {
                 result.shapeControlBounds = Self.shapeBounds(exactShapeBounds, transform: t)
             }
-            if Self.preservesRectangle(t) {
+            if Self.preservesRectangleEncoding(t) {
                 result.rectangleStarts = rectangleStarts
+            }
+            if Self.preservesRectangle(t) {
                 result.recognizedRect = recognizedRect.map { $0.applying(t) }
                 result.exactShapeBounds = exactShapeBounds.map { t.isIdentity ? $0 : $0.applying(t) }
             }
@@ -1223,10 +1228,30 @@ public class CGPath: Hashable {
         if lhs.rectangleStarts == rhs.rectangleStarts && lhs.recognizedRect == rhs.recognizedRect {
             return true
         }
-        // A second completed contour makes construction information
-        // irrelevant to the equality of otherwise identical elements.
-        return lhs.core.elements.lazy.filter { $0 == .close }.prefix(2).count == 2
+        // A second subpath capable of enclosing an area makes the paths
+        // compare by their elements, even before the subpath is closed.
+        return lhs.hasMultipleFillableSubpaths
     }
+
+    private var hasMultipleFillableSubpaths: Bool {
+        var pointCount = 0
+        var subpathCount = 0
+        for element in core.elements {
+            switch element {
+            case .move, .close:
+                pointCount = 1
+            default:
+                guard pointCount < 3 else { continue }
+                pointCount += element.pointList.count
+                if pointCount >= 3 {
+                    subpathCount += 1
+                    if subpathCount == 2 { return true }
+                }
+            }
+        }
+        return false
+    }
+
     public func hash(into hasher: inout Hasher) { hasher.combine(core.elements) }
 }
 
