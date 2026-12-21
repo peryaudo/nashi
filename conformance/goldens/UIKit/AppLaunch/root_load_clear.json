@@ -1,0 +1,257 @@
+{
+  "probe": "UIKit/AppLaunch/root_load_clear",
+  "records": [
+    {
+      "key": "returnedEvents",
+      "kind": "value",
+      "value": ["original.loadView", "mutation.begin", "mutation.end", "original.didLoad"]
+    },
+    {
+      "key": "returnedStates",
+      "kind": "value",
+      "value": [
+        [false, false, true, false, false, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false],
+        [false, false, false, false, true, false, false, true, false, false, false],
+        [false, false, false, false, true, false, false, true, false, false, false]
+      ]
+    },
+    {
+      "key": "returnedState",
+      "kind": "value",
+      "value": [false, true, false, false, true, false, false, true, false, false, false]
+    },
+    {
+      "key": "returnedMutation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returnedHierarchy0",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 129.0, 181.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 129.0, 181.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 129.0, 181.0],
+                "children": [],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 129.0, 181.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 129.0, 181.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [64.5, 90.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 129.0, 181.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 129.0, 181.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 129.0, 181.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [64.5, 90.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 129.0, 181.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 129.0, 181.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 129.0, 181.0],
+                "children": [],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 129.0, 181.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 129.0, 181.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [64.5, 90.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 129.0, 181.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 129.0, 181.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 129.0, 181.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [64.5, 90.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 129.0, 181.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIWindow",
+        "frame": [3.0, 7.0, 129.0, 181.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 129.0, 181.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [67.5, 97.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 129.0, 181.0],
+        "tintColor": null
+      }
+    },
+    {
+      "key": "afterSnapshotEvents",
+      "kind": "value",
+      "value": ["original.loadView", "mutation.begin", "mutation.end", "original.didLoad"]
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["original.loadView", "mutation.begin", "mutation.end", "original.didLoad"]
+    },
+    {
+      "key": "settledStates",
+      "kind": "value",
+      "value": [
+        [false, false, true, false, false, false, false, true, false, false, false],
+        [false, false, true, false, false, false, false, true, false, false, false],
+        [false, false, false, false, true, false, false, true, false, false, false],
+        [false, false, false, false, true, false, false, true, false, false, false]
+      ]
+    },
+    {
+      "key": "settledState",
+      "kind": "value",
+      "value": [false, true, false, false, true, false, false, true, false, false, false]
+    },
+    {
+      "key": "settledMutation",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "settledHierarchy0",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 129.0, 181.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 129.0, 181.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 129.0, 181.0],
+                "children": [],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 129.0, 181.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 129.0, 181.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [64.5, 90.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 129.0, 181.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 129.0, 181.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 129.0, 181.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [64.5, 90.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 129.0, 181.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 129.0, 181.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 129.0, 181.0],
+                "children": [],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 129.0, 181.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 129.0, 181.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [64.5, 90.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 129.0, 181.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 129.0, 181.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 129.0, 181.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [64.5, 90.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 129.0, 181.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIWindow",
+        "frame": [3.0, 7.0, 129.0, 181.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 129.0, 181.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [67.5, 97.5],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 129.0, 181.0],
+        "tintColor": null
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fac1b789a6c60f7ba49fa803a5858fda8b9e67a68f2de01eb1d6ecb8898292f8"
+}
