@@ -125,6 +125,22 @@ Read from this:
 - U1. A state change of the presenter that the closure captures, made while the sheet is shown: whether the closure and the content's `body` run again (count after settle) and whether the content's frames follow.
 - U2. The presenter's `body` count after each step: whether a presentation or dismissal alone, with no state read by the presenter, makes it run again.
 
+## Probe coverage
+
+The compile probe checks the omitted callback, an explicit nil callback with multiple builder children, and an explicit callback. The public behavioral probes mount in a visible window and record the window tree, controller existence, style and frame, local and outer preference frames, body counts, environment readings, and the binding and lifecycle journal after each settled step. Animations are disabled for the duration of each scenario and restored afterward, so these records describe the settled presentation rather than the transition.
+
+| Public scenarios | Open points observed |
+|---|---|
+| `flexible_round_trip` | P1–P3, X1–X3, G1–G2, G4–G5, U2 |
+| `fixed_content`, `safe_area_ignored` | G1–G3, G5 |
+| `redundant_writes`, `coalesced_writes` | P4–P5 |
+| `state_after_reopening` | X4 |
+| `captured_revision` | U1 |
+| `environment_inheritance` | G6 |
+| `navigation_content` | G1, G2 and G5 with a navigation stack |
+
+The holdout coverage in SwiftUI/Sheet (under `conformance/holdout/`) repeats the ordinary fixed-size round trip and the captured revision update using different dimensions. All scenarios use colors without text.
+
 ## Not probed
 
 No golden exists yet. Every point above is open until the oracle has run the area's probes, and nothing above is an oracle answer except what [trees] records (R1 to R4).
