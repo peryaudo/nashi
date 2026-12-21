@@ -14,7 +14,19 @@ The Searchable review adds the transition snapshots listed in [Searchable.md](Se
 
 ## Quarantined search transitions
 
-The SystemFontQuarantined implementation-phase judge again reports 17/68 passing, 49 failures and two quarantined public probes. The two quarantine entries say that three oracle runs did not agree. Neither has a public golden yet.
+Current public quarantine comprises the following seven recordings. Exact counts remain nonrepeatable under §7.2, including after independently recording appearances and adding a further settling interval:
+
+- `search_transition_dismiss_inactive_body_counts`
+- `search_transition_clear_binding_body_counts`
+- `search_transition_clear_ch_row_lifecycle`
+- `search_transition_clear_ap_row_body_counts`
+- `search_transition_clear_ap_reordered_row_body_counts`
+- `search_transition_clear_ch_row_body_counts`
+- `search_transition_clear_ch_reordered_row_body_counts`
+
+The original two combined transition probes have been replaced. Ten independent replacement probes now pass on the target, covering field state, UIKit layout, view frames and returning-row appearances. The two structural replacements have repeatable goldens but retain the navigation title metric differences described below. The remaining combined lifecycle case includes appearance counts as well as the nonrepeatable body-count family, with the appearance counts independently verified by `search_transition_clear_ch_row_appearances`.
+
+Before the probe repair, the SystemFontQuarantined implementation-phase judge reported 17/68 passing, 49 failures and two quarantined public probes. The two quarantine entries said that three oracle runs did not agree. Neither had a public golden.
 
 - `search_transition_clear_binding` observes an initially empty `searchable(text:)` binding, assigns `"ap"`, then assigns `""`.
 - `search_transition_dismiss_inactive` observes an initially empty searchable binding, assigns `"ap"`, then calls `dismissSearch()` while inactive.
