@@ -158,8 +158,9 @@ When a candidate asks while another responder of the same window is first respon
 - The base `resignFirstResponder()` on the first responder answers what `canResignFirstResponder` answers: `true` gives
   the role up, `false` keeps it.
 - A successful acquisition by a custom key-input view includes four passes over the visible hierarchy in the same
-  window, reading custom key-input views in subview order and stopping descent at those views. A hidden subtree is
-  skipped, including the whole window if hidden. Plain views, text fields and views of other windows receive no reads.
+  window, reading custom key-input views in subview order and stopping descent at those views. Descendants of a
+  hidden plain container and views of a hidden window are skipped. Plain views, text fields and views of other windows
+  receive no reads. Whether a hidden or ineligible key-input view is itself skipped remains open below.
   An acquisition by a plain view makes no such passes. The passes follow successful incumbent resignation on transfer.
   The initial eligibility read is the only candidate read on refusal. `focus_control_candidate_refusal` confirms 5
   candidate reads for an acquisition without an incumbent and 1 when the incumbent refuses. For a field subclass
@@ -181,6 +182,10 @@ When a candidate asks while another responder of the same window is first respon
   after reordering, four repeats of sibling, parent. The candidate and its siblings under the key-input parent and
   the child of a hidden plain container receive no further reads. Hidden and ineligible key-input views under that
   parent are also omitted; this setup does not distinguish a filter on those views themselves from stopping descent.
+- Unspecified: confirm with a probe — whether a directly reachable hidden key-input view and a directly reachable
+  ineligible key-input view are each queried. `focus_plain_parent_eligibility_order` and
+  `focus_plain_parent_eligibility_reversed` place both alongside the acquiring view in a visible plain parent,
+  reversing sibling order between the two cases. They record the ordered eligibility reads and focus result.
 - `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
   permission transferring it, and one should-begin-editing call on transfer back.
 
@@ -275,8 +280,6 @@ When a candidate asks while another responder of the same window is first respon
 
 - A candidate whose eligibility changes during acquisition, or overrides that acquire or resign another responder
   reentrantly: record the call log, the answers and both responders' `isFirstResponder`.
-- Put a hidden and an ineligible key-input view directly under a visible plain parent, alongside the acquiring view;
-  record the ordered eligibility log and focus result to distinguish their own filtering from stopping descent.
 - Typing through the system or a hardware keyboard into a focused field (only via the XCUITest route of
   `harness/tests/minimal_scenario.py`, see the TouchEvents memo): log each `insertText(_:)` argument per typed key.
 - `attributedText` after `text` is set (D11), and the field's display of the text.
