@@ -1,0 +1,107 @@
+{
+  "probe": "SwiftUI/SystemFont/search_transition_dismiss_inactive_field_state",
+  "records": [
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialIsSearching",
+      "kind": "value",
+      "value": {
+        "child": false,
+        "owner": false
+      }
+    },
+    {
+      "key": "initialFieldTexts",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "initialPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "initialSearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0Text",
+      "kind": "value",
+      "value": "ap"
+    },
+    {
+      "key": "step0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0IsSearching",
+      "kind": "value",
+      "value": {
+        "child": false,
+        "owner": false
+      }
+    },
+    {
+      "key": "step0FieldTexts",
+      "kind": "value",
+      "value": ["ap"]
+    },
+    {
+      "key": "step0Placeholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "step0SearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "dismissedText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "dismissedWrites",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "dismissedIsSearching",
+      "kind": "value",
+      "value": {
+        "child": false,
+        "owner": false
+      }
+    },
+    {
+      "key": "dismissedFieldTexts",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "dismissedPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "dismissedSearchBarCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13a126485a910f8b54ef0916f55d0221c4b6a60e0234614076eb31811f073452"
+}

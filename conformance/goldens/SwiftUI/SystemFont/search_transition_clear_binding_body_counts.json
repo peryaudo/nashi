@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftUI/SystemFont/search_transition_clear_binding_body_counts",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 1,
+        "content": 1,
+        "owner": 1
+      }
+    },
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 1,
+        "content": 2,
+        "owner": 2
+      }
+    },
+    {
+      "key": "step1Counts",
+      "kind": "value",
+      "value": {
+        "Apple": 1,
+        "Apricot": 1,
+        "Banana": 1,
+        "Cherry": 2,
+        "content": 3,
+        "owner": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa6ffa4c735adfdb61fffd59edb220fec5c1727d08e8393e06c59ea89dab8b66"
+}

@@ -1,0 +1,83 @@
+{
+  "probe": "SwiftUI/SystemFont/copper_meadow_lantern",
+  "records": [
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialFieldTexts",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "initialPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "initialSearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0Text",
+      "kind": "value",
+      "value": "ba"
+    },
+    {
+      "key": "step0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0FieldTexts",
+      "kind": "value",
+      "value": ["ba"]
+    },
+    {
+      "key": "step0Placeholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "step0SearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step1Text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "step1Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1FieldTexts",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "step1Placeholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "step1SearchBarCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6875ca9e982e51d4c87199ad51390364179e74e57adbb84de8a3d0bb0fac8e0c"
+}

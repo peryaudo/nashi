@@ -1,0 +1,70 @@
+{
+  "probe": "SwiftUI/SystemFont/search_transition_clear_binding_view_frames",
+  "records": [
+    {
+      "key": "initialOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "Banana": [32.0, 303.0, 51.0, 30.0],
+        "Cherry": [32.0, 363.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "initialLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "Banana": [32.0, 303.0, 51.0, 30.0],
+        "Cherry": [32.0, 363.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step0OuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step0LocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step1OuterFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "Banana": [32.0, 303.0, 51.0, 30.0],
+        "Cherry": [32.0, 363.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    },
+    {
+      "key": "step1LocalFrames",
+      "kind": "geometry",
+      "value": {
+        "Apple": [32.0, 183.0, 42.666667, 30.0],
+        "Apricot": [32.0, 243.0, 59.666667, 30.0],
+        "Banana": [32.0, 303.0, 51.0, 30.0],
+        "Cherry": [32.0, 363.0, 51.0, 30.0],
+        "content": [0.0, 168.0, 402.0, 620.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3f070310fa054adadbe32878f7929ebef70e6f67cd8444c02ca25820c7335af"
+}
