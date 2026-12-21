@@ -28,7 +28,7 @@ func probe_CoreGraphics_BitmapContext_clip_infinite_extent_dimensions(_ r: Recor
                         c.fill(CGRect(x: 0, y: 0, width: bitmapWidth, height: bitmapHeight))
                         let key = "\(width)x\(height)_\(larger ? "restricted" : "fresh")_\(infiniteWidth ? "width" : "height")_\(scaled ? "scale" : "identity")"
                         let bounds = c.boundingBoxOfClipPath
-                        r.record(key + "_bounds", bounds)
+                        r.record(key + "_bounds", [Double(bounds.origin.x), Double(bounds.origin.y), Double(bounds.size.width), Double(bounds.size.height)])
                         let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
                         // Store every nonzero constant-alpha run as [column, length, alpha],
                         // with rows ordered from the first bitmap memory row.

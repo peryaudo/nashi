@@ -656,8 +656,28 @@ The public target run after retaining the nonfinite path elements reports
 original coverage failures and the finite-control probe still disagree on the
 drifting diagonal bytes. The dimensions probe stops in ProbeKit when recording
 its `CGRect` bounds directly, before comparing its coverage. An explicit array of
-the four components, as in `clip_infinite_extent_coverage`, can record that value
-on both targets.
+the four numeric components, as in `clip_infinite_extent_coverage`, now replaces
+the rectangle record. A fresh oracle answer is needed for the changed format.
+
+Two further public controls await oracle answers:
+
+- `clip_infinite_extent_origins` holds the device size at 48 square and uses prior
+  finite clips of 16 or 32 square. It moves the clip origin from (0, 0) to (6, 0),
+  (0, 3), (6, 3) and (12, 9), with the same device-space displacement applied to
+  each infinite-width or infinite-height rectangle. Under nonuniform scale the
+  rectangle origin is shifted by the corresponding inverse-scaled distance.
+  Bounds and full alpha maps in bitmap memory order allow the maps to be compared
+  after compensating for that displacement, separating a clip-relative endpoint
+  conversion from an absolute device-coordinate conversion.
+- `clip_infinite_extent_construction` compares explicit immutable and mutable
+  builder transforms, rectangles added under a context transform (directly or
+  from either default path builder), and copies of those context paths added to
+  fresh identity contexts. Identity, translation and nonuniform scale are applied
+  to both infinite axes with finite-axis origins 4, 7.25 and 8. Each context
+  has identity CTM at clipping. Element types and classified coordinates are
+  recorded before clipping, followed by clip bounds and the complete alpha map.
+  Thus paths with matching observable elements can be compared for differences
+  attributable to their construction and copying history.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still

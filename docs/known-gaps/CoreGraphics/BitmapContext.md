@@ -25,13 +25,16 @@ The remaining failing public probes are:
   in `width_identity_integral_infinite` are 129, 131, 134, 137 and 139 on the
   oracle, versus 128 throughout on the target.
 - `clip_infinite_extent_dimensions`: the target probe crashes in ProbeKit while
-  recording the first `CGRect` bounds value. It needs explicit component arrays
-  as used by `clip_infinite_extent_coverage` to compare the coverage on Linux.
+  recording the first `CGRect` bounds value. The probe now uses explicit numeric
+  component arrays as in `clip_infinite_extent_coverage`. A new oracle answer and
+  target run are needed to compare the coverage on Linux.
 
 The coverage failures concern exact alpha bytes of clips with one positive infinite
 path extent. The follow-up oracle controls establish the stored path elements and
 dependence on the current clip extent. They leave the general conversion of endpoints
-and last-byte rounding unresolved, as described in the spec memo. The three original
+and last-byte rounding unresolved, as described in the spec memo. Further controls
+vary the prior clip origin jointly with the infinite rectangle and compare clips of
+paths with matching elements obtained through different construction routes. The three original
 coverage failures were explicitly allowed by `CoreGraphics/BitmapContextPaths`.
 
 Unsupported creation inputs trap pending implementation and oracle coverage:
