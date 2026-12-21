@@ -154,7 +154,7 @@ The `LocalizedStringResource` overload is not declared; see the gaps file. Compi
 
 ## Oracle answers
 
-None yet. No golden of this area exists; every question above stays open until the oracle records it.
+The first Searchable oracle request recorded goldens except for `clear_binding` and `dismiss_inactive`, which were quarantined because three runs disagreed. Those cases were discarded through `tools/conform --discard`. Replacement public probes start with a non-empty query at mount before performing the clearing or dismissal step. Their answers and the SystemFont snapshots await an oracle run.
 
 ## Not probed
 
