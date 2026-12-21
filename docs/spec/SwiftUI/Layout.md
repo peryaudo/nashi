@@ -318,9 +318,10 @@ its axis. The vertical stack measures 58 by 104 and has content gaps of 32 and
 two 58-by-40 background frames coincide with the padded member boxes, and the
 stack, member and neighbor frames remain unchanged. Distribute the background
 on each member as well, preserving the enclosing stack's explicit spacing and
-axis. The target public judge records a setup compilation error for this probe
-because its builder overload of overlay is absent from the API inventory. The
-unit tests exercise the existing view-taking overload.
+axis. The repaired probe uses `overlay(_:alignment:)` with its conditional content
+built separately. The fresh oracle golden retains the frame and spacing results
+for all four cases, and the target Layout judge reports 157/157 PASS, including
+`overlay_group_modifiers`.
 
 Unprobed are a Group with no members or one member under chained frame and padding
 modifiers, and deeply nested explicit stacks inside overlays with flexible children

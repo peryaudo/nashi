@@ -47,15 +47,6 @@ missing stays so until the type's own area is queued:
 `Rectangle.body` gives `EmptyView` on the target in place of `_ShapeView`, which has no page
 ([WitnessInventory](WitnessInventory.md)).
 
-## Compilation repairs awaiting verification
+## Resolved compilation repairs
 
-The initial local layout judge reported 81/154 PASS and 73 FAIL, all Linux compile errors. The affected probes have since been repaired by constructing the colors with `Color(UIColor.blue)` or `Color(UIColor.green)` and giving the mixed ratio arrays an explicit `[CGFloat]` type. Fresh oracle recordings and target verification are pending. These are layout probes of ordinary cases.
-
-### Group modifier overlay probe setup
-
-`overlay_group_modifiers` records per-member frames, spacing and background frames
-on both explicit axes, as described in the memo. The target's public judge reports
-that the probe cannot compile because `overlay(alignment:content:)` is unavailable.
-The target has `overlay(_:alignment:)`, which can take the resulting conditional
-View from a separate ViewBuilder. The probe is unchanged and the layout unit tests
-exercise the available entry point.
+The initial local layout judge reported 81/154 PASS and 73 FAIL, all Linux compile errors. The affected probes have since been repaired by constructing the colors with `Color(UIColor.blue)` or `Color(UIColor.green)` and giving the mixed ratio arrays an explicit `[CGFloat]` type. The fresh oracle recordings are in place. The current public Layout judge reports 157/157 PASS, including the repaired `overlay_group_modifiers` probe.
