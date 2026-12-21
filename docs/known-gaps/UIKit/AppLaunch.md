@@ -63,7 +63,8 @@ request for these points.
 
 The `UIKit/AppLaunchReentrantPresentation` conformance run reported 110 of 111 passing, with only the reflected-class gap above.
 The interrupted first-appearance, superview movement and nested key-transfer cases now pass. The memo's
-"Not probed" section describes additional callback mutations that need oracle observations.
+"Probe coverage" section describes additional root replacement, removal, transfer and window mutations
+from lifecycle and key callbacks. Those probes await oracle observations and target verification.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.

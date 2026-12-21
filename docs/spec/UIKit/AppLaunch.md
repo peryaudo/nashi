@@ -341,17 +341,6 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window hidden and shown again after its root completed its first appearance while visible. Record the appearance
   log and hierarchy after each transition.
-- Replacing or clearing the root from `loadView`, `viewDidLoad`, `viewWillAppear`, `viewIsAppearing`,
-  `viewWillLayoutSubviews`, `viewDidLayoutSubviews` or `viewDidAppear`. For each callback, record
-  both controllers' ordered appearance and disappearance callbacks, immediate and settled root identity,
-  window attachment and hierarchy. The superview movement observations in Q17 give no answer for these stages.
-- Assigning the same root controller to another hidden or visible window from its superview movement
-  or appearance callbacks. Record the root identity, view attachment and hierarchy of both windows,
-  the callback sequence, and key and visibility state before and after the run loop.
-- Showing, hiding or making either window key from `becomeKey()` or `resignKey()`, including a nested
-  `makeKeyAndVisible()` and a repeat `makeKeyAndVisible()` on the window being shown. Record callback order,
-  loaded and attached state, and key and visibility state at each callback and on return. Q19 observes only
-  a nested transfer to a third visible window in `resignKey()`.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
@@ -372,15 +361,36 @@ The additional public probes record interrupted first presentation (`appearance_
 (`root_move_will_replace`, `root_move_will_clear`, `root_move_will_hide`, `root_move_did_replace`,
 `root_move_did_clear`, `root_move_did_hide`), and a nested key-window transfer (`key_transfer_reentrant_resign`).
 The appearance and movement probes record immediate and run-loop-settled state, followed by a structural snapshot
-after the callback logs have been recorded, since taking a snapshot can itself drive layout. The disappearance callbacks
-remain outside the scope of AppLaunch. Their oracle answers are under Q16, Q17 and Q19 above. All these probes passed
+after the callback logs have been recorded, since taking a snapshot can itself drive layout. These earlier probes
+do not record disappearance callbacks. Their oracle answers are under Q16, Q17 and Q19 above. All these probes passed
 in the `UIKit/AppLaunchReentrantPresentation` conformance run. Further callback mutations requiring oracle observations
-are listed under "Not probed".
+are covered by the following new probes, awaiting oracle answers.
+
+- Root replacement and removal are separate cases at each of `loadView`, `viewDidLoad`, `viewWillAppear`,
+  `viewIsAppearing`, `viewWillLayoutSubviews`, `viewDidLayoutSubviews` and `viewDidAppear`. The load callback
+  assigns the controller's view before mutating the root, so inspecting state does not force a recursive load.
+- Root transfer assigns the original controller to a second window from either superview attachment callback
+  or any of the three first-appearance callbacks. The destination is already visible or still hidden in
+  separate cases. Its initial root is nil.
+- Window mutations from `becomeKey()`, `resignKey()` and each of the three first-appearance callbacks
+  include showing the other hidden window, hiding the first window or the already visible other window,
+  making the other window key, making it key and visible, and repeating `makeKeyAndVisible()` on the first.
+  There is also a nested transfer back to the resigning window using `makeKey()`. Each callback's mutation
+  fires only once to bound recursion. In the resign cases the first window is previously shown, and the
+  second is made key to trigger the callback.
+
+The new probes record ordered callbacks including disappearance, superview movement, and, for window
+mutations, key callbacks. Each event records visibility, key state, root identity, attachment to each
+window, load state and parentage. Mutation entry and exit and the return from the outer call have their
+own observations. The returned hierarchy snapshot may drive layout, so the return values are recorded
+first and the subsequent callback log is recorded separately before the run loop advances. Settled
+state and hierarchy are recorded after the bounded run-loop interval. The oracle must establish the answers.
 
 The holdout samples the public behaviors of window construction, hidden root installation, root
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the
 controller view, and string keys, with other inputs. Hidden root installation also samples the preloaded controller case.
 Interrupted first appearance, root mutation from a movement callback, and nested key transfer are sampled with other window sizes.
+The new root mutation, transfer, and window mutation cases are also sampled with different window frames.
 
 ## Standalone launch
 
