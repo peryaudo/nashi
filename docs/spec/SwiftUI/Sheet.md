@@ -137,7 +137,9 @@ The compile probe checks the omitted callback, an explicit nil callback with mul
 | `state_after_reopening` | X4 |
 | `captured_revision` | U1 |
 | `environment_inheritance` | G6 |
-| `navigation_content` | G1, G2 and G5 with a navigation stack |
+| `navigation_content` | G1, G2 and G5 with a navigation stack without bar items |
+| `navigation_bar_content` | G1, G2 and G5 with a visible navigation bar and a nontext toolbar item; includes global navigation bar frames |
+| `initially_presented` | Presentation from an initially true binding and subsequent dismissal, including closure counts, lifecycle events and writes |
 
 The holdout coverage in SwiftUI/Sheet (under `conformance/holdout/`) repeats the ordinary fixed-size round trip and the captured revision update using different dimensions. All scenarios use colors without text.
 
@@ -154,7 +156,7 @@ The public goldens now record these answers:
 
 ## Not probed
 
-A binding change without any observable dependency in the presenter, initial true at mount, and changes to the window size while presented remain unprobed. The probes use a navigation stack without bar items or title; the titled navigation bar frame is recorded only by [trees].
+A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The additional initial-true and nontext toolbar scenarios await oracle observations. The titled navigation bar frame is recorded by [trees].
 
 ## Ended the process
 
