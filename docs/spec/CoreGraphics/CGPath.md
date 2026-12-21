@@ -4,7 +4,7 @@
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6).
 "Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
-goldens of this area say. The latest oracle run (54be72ad94) is incorporated below.
+goldens of this area say. The latest oracle run (18037527fd) is incorporated below.
 
 ## Sources
 
@@ -284,10 +284,14 @@ Rounded rectangles (both constructions gave the same elements except for `.null`
   (`recognition_hand`, `recognition_other_start`, `recognition_clockwise`, `recognition_open`,
   `recognition_returned`, `recognition_returned_closed`, `recognition_extra_side_point`,
   `recognition_near_corner`, `recognition_straight_curve`, `recognition_three_sides`).
-  Also false for reflection, a quarter turn or oblique rotation, empty or move-only paths,
+  Also false for reflection, a quarter turn made with `CGAffineTransform(rotationAngle: .pi / 2)`,
+  or oblique rotation, empty or move-only paths,
   moves added before or after a rectangle, and doubled rectangles (`recognition_mirror`,
   `recognition_quarter`, `recognition_oblique`, `recognition_empty`, `recognition_move`,
   `recognition_move_before`, `recognition_move_after`, `recognition_double`).
+- A mutable copy using the exact quarter-turn matrix with a = d = 0, b = 1, c = -1
+  is recognized. Copying it through the exact inverse restores recognition, the input
+  rectangle and equality with the original (`recognition_rotation_roundtrip`).
 
 Arcs by angles (U23–U29)
 - A 135-degree sweep has a quarter then a 45-degree cubic. An arc beginning at 45 degrees
@@ -304,7 +308,10 @@ Arcs by angles (U23–U29)
   retained at 1e-7. Even when omitted, the requested endpoint can be reflected
   in `currentPoint`: the 1e-8 case reports (-1e-6, 100), although the last
   reported element ends at (0, 100). These current-point coordinates are
-  recorded to six decimal places.
+  recorded to six decimal places. Adding a line to zero and closing uses the reported
+  cubic endpoint for the geometric continuation: the two sampled points to the left
+  of x = 0 at y = 50 are outside, and the point to its right is inside. Both bounds
+  remain unchanged in the recorded bits (`relative_quarter_following_line`).
 - Below π/2 by 1e-9, 1e-8, 1e-7 or 1e-6, all four sweeps emit one cubic
   ending at the requested angle, with a different handle from the exact
   quarter. Already at 1e-9 below, the first control y has bits
@@ -458,8 +465,11 @@ Equality (hashes agreed in every pair found equal)
   in the same order, starting at the minimum corner (`rectangle_initializer_normal`,
   `recognition_hand`). The hand-drawn rectangle is also not recognized by `isRect`.
   Reading: equality depends on construction information beyond the reported elements, against [eq].
-  This distinction survives appending an identical second subpath to the generated and hand-drawn
-  rectangles: the two paths still compare unequal (`equality_rectangle_second_subpath`).
+  This distinction survives appending an identical open move-and-line subpath to the generated
+  and hand-drawn rectangles: the two paths still compare unequal
+  (`equality_rectangle_second_subpath`). When the second subpath is another closed rectangle,
+  all six builder and hand-drawn combinations compare equal with agreeing hashes
+  (`recognition_mixed_rectangles`).
 - Not equal: another start corner, the other direction, no close, one more final move, a straight
   curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
   `equality_straight_curve`).
@@ -502,6 +512,9 @@ To compare the recordings with; none is an oracle answer.
   recorded control bits of `tangent_right_angle` and `tangent_obtuse`. Normalizing a rounded
   rectangle to unit corner radii, constructing these tangent arcs, and scaling the results back
   accounts for the coordinate rounding in `rounded_initializer_normal` and `rounded_mutable_normal`.
+- Rectangle recognition can be preserved by an exact orientation-preserving axis exchange
+  when copying a builder rectangle. The two-rectangle equality comparison is consistent
+  with discarding construction distinctions after a second completed contour.
 - The constructed ellipse can use a unit-circle template whose center is computed from the
   transformed minimum corner and the transformed half extents. This explains why
   `ellipse_rotation_control_points` distinguishes construction from a pointwise transform.
@@ -600,7 +613,10 @@ Arcs by angles
   (0, 0) and close. At y = 50 the line would lie at x = 0 using the last cubic endpoint,
   or near x = -5e-7 using the reported current point. Record containment at x = -7.5e-7,
   -2.5e-7 and 2.5e-7 under both rules, along with the control and path boxes and their bits.
-  The oracle answer is pending.
+  The samples at x = -7.5e-7 and -2.5e-7 are outside while x = 2.5e-7 is inside under both
+  rules. Both boxes remain (0, 0, 100, 100) in the recorded bits. Reading: the line continues
+  from the listed cubic endpoint, even though currentPoint was the requested endpoint
+  (`relative_quarter_following_line`).
 - U24. Handle length for `.pi/6` and for 67.5 or 90 degrees, with bits, against the candidate formula.
   End points with bits: against `cos` and `sin` of the angle times the radius plus the center.
   The recorded quarter handle and the 30-degree case are in `relative_sweep_10`
@@ -662,7 +678,9 @@ Rectangles recognized
   `recognition_rotation_roundtrip` copies a builder rectangle through exact quarter-turn
   and inverse matrices, then tests recognition and equality against the original. The
   exact matrices restore the original coordinates, distinguishing whether construction
-  information survives the two copies. The oracle answer is pending.
+  information survives the two copies. Both copies are recognized as rectangles; the restored
+  rectangle is (10, 20, 30, 40), compares equal to the original, and has agreeing hashes.
+  The approximate quarter-turn constructor in `recognition_quarter` differs: isRect is false.
 - U40. The same for a zero-width rectangle, an empty path, a move only, a rectangle with a lone move before
   or after it, and two equal rectangles.
 - U41. The stored rectangle is standardized? (Negative size, other start corner.) Is it left alone when the
@@ -721,7 +739,9 @@ Equality
   drawn by hand, and whether they were appended or constructed directly. It records
   recognition and the pairwise equality and hash agreement among equal pairs, distinguishing
   whether construction information is retained at each subpath position after appending.
-  The oracle answer is pending.
+  Every pair compares equal and has agreeing hashes, and none is recognized as a rectangle.
+  Thus the construction distinction of `equality_rectangle_second_subpath` does not persist
+  for the two completed rectangle subpaths in `recognition_mixed_rectangles`.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -735,6 +755,14 @@ Equality
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
 - Exact interior boundary points of curve segments beyond the circle and quadratic samples in U48.
+- Whether the equality rule for two completed rectangles also applies when the same second
+  subpath is a closed triangle or an open triangle with two lines. Compare a generated
+  (10, 20, 30, 40) rectangle and its hand-drawn equivalent after adding that contour at
+  (60, 70), (80, 70), (70, 85).
+- The exact axis-swap matrix used in `recognition_rotation_roundtrip` is only recorded on
+  a copy. Whether passing it directly to either rectangle builder gives the same recognition
+  and equality, and whether an exact half turn or a reflection is recognized on a copy,
+  are unobserved.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage
