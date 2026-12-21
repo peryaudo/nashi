@@ -9,16 +9,16 @@ Exact glyph shape and advances depend on the substitute font. Long-title
 truncation, multiline layout and dark appearance remain unverified, as described
 in [the UIKit memo](../../spec/UIKit/UINavigationController.md).
 
-The launch comparison of `clean-architecture-swiftui` before the drawing fix
+The launch comparison of `clean-architecture-swiftui` before and after the drawing fix
 reported `tree[0].children[2] UILabel: key "accessibility" is missing`. The
 accessibility tree and other structural comparisons are separate work.
 
 The focused `SwiftUI/NavigationStack` public judge reported 33/81 PASS and
 48 FAIL, the same counts as the earlier baseline. The baseline failing names
 and their causes are listed in [NavigationStack](NavigationStack.md) and
-[NavigationTitleInAppRoot](NavigationTitleInAppRoot.md). The pre-existing
-UIKit navigation failures are documented in
-[UINavigationController](../UIKit/UINavigationController.md).
+[NavigationTitleInAppRoot](NavigationTitleInAppRoot.md). The `UIKit/UINavigationController` public judge likewise reported its baseline
+347/360 PASS and 13 FAIL. The missing declarations and back-indicator
+structure are documented in [UINavigationController](../UIKit/UINavigationController.md).
 
 The earlier 48 NavigationStack failures are:
 
@@ -37,3 +37,13 @@ The earlier 48 NavigationStack failures are:
   `title_change`, `title_toggle`, `titled_flexible`, `titled_list`,
   `toolbar_destination`, `toolbar_push_pop`, `toolbar_titled`, `value_link`,
   `vertical_content`.
+
+The 13 UIKit navigation failures are:
+
+- `compile_UINavigationBar_delegate`, `compile_protocols_UINavigationBar`,
+  `compile_protocols_UINavigationController`, `compile_UINavigationController_toolbar`,
+  `compile_UINavigationController_barHideOnSwipeGestureRecognizer`,
+  `compile_UINavigationItem_backAction`, `compile_UINavigationItem_additionalOverflowItems`,
+  `compile_UINavigationItem_overflowPresentationSource`, `compile_UINavigationItem_titleMenuProvider`,
+  `compile_UINavigationItem_documentProperties`, `compile_UINavigationItem_renameDelegate`,
+  `compile_UINavigationItem_searchController`, `snapshot_pushed_back`.
