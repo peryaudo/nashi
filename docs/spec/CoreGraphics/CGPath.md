@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/CGPath
 
-Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6, a baseline
-area: nothing under `Sources/`). "Documented behavior" is an own-words summary of the cited pages.
+Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6).
+"Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
 goldens of this area say. The latest oracle run (ff82d72b2a) is incorporated below.
 
@@ -315,7 +315,10 @@ Arcs by angles (U23–U29)
   turns. Opposite sweeps wrap to the requested direction; +2π clockwise is a full clockwise
   circle while -2π counterclockwise gives zero. The respective cubic counts for false/true, by the probe
   indices 0 through 11, are (0,0), (1,4), (1,3), (2,3), (2,2), (3,1), (4,4),
-  (3,1), (0,4), (5,3), (3,5), (8,0) (`angular_sweep_*`).
+  (3,1), (0,4), (5,3), (3,5), (8,0) (`angular_sweep_*`). In
+  `angular_sweep_1_true`, `angular_sweep_2_true` and `angular_sweep_3_true`, the initial
+  move at nominal angle zero has y = 100 times sin(2π) to the recorded bits.
+  Reading: the clockwise wrapping adjusts the initial angle by a revolution.
 - Relative arcs preserve multiple turns: 2.5π gives five cubics and 6π gives twelve; ±2π
   give four, ±π/2 one, and zero none (`relative_sweep_0` through `relative_sweep_6`).
   The equivalent relative and absolute sweeps agree bit for bit for center (13, -7),
@@ -364,7 +367,11 @@ Arcs by tangents, from (0, 0) unless said otherwise
 Appending (U35–U36)
 - Appending an empty path has no effect. Appending a lone move after a move retains both,
   unlike two direct moves; both boxes include both points (`append_empty`,
-  `append_empty_to_empty`, `append_move`).
+  `append_empty_to_empty`, `append_move`). When a trailing move precedes a whole appended
+  subpath, the move is removed (`append_open`, `append_closed`, `append_mutation`,
+  `append_transformed`); likewise a rectangle builder removes it
+  (`recognition_move_before`, `rectangles_transformed`). Rectangle recognition in
+  `recognition_move_before` still returns false.
 - Appending an open path allows the next line to continue from the endpoint. After a closed
   appended rectangle a repeated close adds nothing and a line continues from the start
   (`append_open`, `append_closed`). Self-append duplicates the elements; transformed append
@@ -472,13 +479,23 @@ To compare the recordings with; none is an oracle answer.
 
 - For non-quarter cubics, the mathematical tangent handle length is
   `(4/3) * tan(a/4) * r`. Exact arithmetic and rounding for general sweeps remain to be
-  inferred from the recorded bits. The recorded quarter constant for ellipses, arcs and
+  inferred from the recorded bits. A canonical unit arc mapped through scaled sine and cosine
+  axes using a fused sum accounts for the element bits of `arc_axis_crossing` and
+  `relative_absolute_arc_precision`. Computing the residual cubic's endpoint using the full
+  sweep also accounts for the bits in `relative_quarter_above_1e7` and
+  `relative_quarter_above_1e6`. The recorded quarter constant for ellipses, arcs and
   rounded rectangles is 0.5522847498. For the sampled positive sweeps, generate
   whole quarters before a remainder, and omit a sufficiently small positive
   remainder from the reported elements while preserving the requested current
   point. The observed cutoff lies between 1e-8 and 1e-7 radians. Sweeps below
   a quarter use a non-quarter cubic even 1e-9 below it.
 - Extremes of a curve: where the derivative of a coordinate is zero inside the segment.
+  The derivative can be formed from successive differences of the control points; evaluate the
+  resulting polynomial at its roots. The exact extent in `bounds_cubic_two_extrema` constrains
+  both root and polynomial evaluation rounding.
+- The constructed ellipse can use a unit-circle template whose center is computed from the
+  transformed minimum corner and the transformed half extents. This explains why
+  `ellipse_rotation_control_points` distinguishes construction from a pointwise transform.
 - Containment: open subpaths count as closed, as they do in a fill.
   The circle result at 45 degrees is consistent with the cubic midpoint
   lying slightly inside the nominal radius when using the recorded truncated
@@ -503,10 +520,10 @@ bits, U48 near-boundary containment samples and U54 finite equality controls. Th
 general rules to the recorded precision and inputs.
 
 Declarations
-- U1. `apply(info:function:)`: is the function type a C function pointer (a literal that captures a local
-  does not compile) or a closure? Bind a non-capturing literal to `CGPathApplierFunction` and pass it.
-  Is the block of `applyWithBlock` non-escaping, as its page prints it: pass a function's non-escaping
-  parameter on. Does `info` arrive as the same pointer, and does nil arrive as nil?
+- U1. `apply(info:function:)`: the noncapturing literal in
+  `compile_CGPath_apply_info_function` compiles, and `callback_info` records the two info-pointer
+  cases, with nil preserved. Whether a literal that captures a local compiles is unobserved.
+  `block_forwarding` accepts a non-escaping parameter and records both points through it.
 - U2. Raw values of the five element types, and whether `init(rawValue:)` gives nil or a value for 5, -1
   and `Int32.max`. The declared raw type is `Int32`: bind it.
 - U3. `CGPathElement(type:points:)` keeps the pointer it is given: compare addresses and read the points
@@ -689,6 +706,12 @@ Equality
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
+- For an arc with an omitted short final segment, whether appending a line uses the reported
+  current point or the final listed cubic endpoint as its geometric start.
+- Whether a curve segment contains points exactly on its interior, beyond the recorded near-boundary
+  circle and quadratic samples.
+- Recognition and equality of paths mixing builder-generated subpaths and equivalent hand-drawn
+  subpaths, and recognition after a transform that undoes an earlier rotation.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage

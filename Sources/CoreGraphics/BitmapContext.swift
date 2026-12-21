@@ -988,11 +988,47 @@ internal func nashiFillGlyphOutlines(_ context: CGContext, _ commands: [(UInt8, 
     context.fillPath()
 }
 
+// Value semantics observed in docs/spec/CoreGraphics/CGPath.md.
+extension CGPathElementType: RawRepresentable {
+    public init?(rawValue: Int32) {
+        self = unsafeBitCast(rawValue, to: CGPathElementType.self)
+    }
+}
+
+public typealias CGPathApplyBlock = (UnsafePointer<CGPathElement>) -> Void
+
 public class CGPath: Hashable {
     fileprivate var core = PathCore()
     fileprivate var unboundedRectangles: [UnboundedRectangle] = []
     fileprivate var boundPoints: [CGPoint] = []
+    fileprivate var recognizedRect: CGRect?
+    fileprivate var exactShapeBounds: CGRect?
+    fileprivate var shapeControlBounds: CGRect?
+    fileprivate var arcEnd: CGPoint?
     fileprivate init() {}
+
+    public var isEmpty: Bool { core.elements.isEmpty }
+    public var currentPoint: CGPoint {
+        if let arcEnd { return arcEnd }
+        if core.elements.last == .close { return subpathStart }
+        return core.elements.last?.pointList.last ?? .zero
+    }
+    fileprivate var subpathStart: CGPoint {
+        for element in core.elements.reversed() {
+            if case .move(let p) = element { return p }
+        }
+        return .zero
+    }
+    fileprivate func invalidateShape() {
+        recognizedRect = nil
+        exactShapeBounds = nil
+        shapeControlBounds = nil
+        arcEnd = nil
+    }
+    fileprivate func appendElement(_ element: PathCore.Element) {
+        invalidateShape()
+        core.elements.append(element)
+    }
 
     private static func valid(_ rect: CGRect) -> Bool {
         !rect.isNull && [rect.minX, rect.minY, rect.maxX, rect.maxY, rect.width, rect.height].allSatisfy { $0.isFinite }
@@ -1002,12 +1038,21 @@ public class CGPath: Hashable {
         guard [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy({ $0.isFinite }) else { return }
         appendShape(shape(rect), rect: rect, transform: transform)
     }
-    private func appendShape(_ shape: PathCore, rect: CGRect, transform: CGAffineTransform, applyTransform: Bool = true) {
-        let transformed = applyTransform ? shape.applying(transform) : shape
+    private func appendShape(_ shape: PathCore, rect: CGRect, transform: CGAffineTransform,
+                             applyTransform: Bool = true, transformedShape: PathCore? = nil) {
+        let wasEmpty = isEmpty
+        invalidateShape()
+        if case .move = core.elements.last { core.elements.removeLast() }
+        let transformed = transformedShape ?? (applyTransform ? shape.applying(transform) : shape)
         core.elements += transformed.elements
+        if wasEmpty && !rect.isNull {
+            shapeControlBounds = Self.shapeBounds(rect, transform: transform)
+        }
+        if wasEmpty && transform.b == 0 && transform.c == 0 && transform.a > 0 && transform.d > 0 {
+            if shape.elements == PathCore.rectangle(rect).elements { recognizedRect = rect.standardized.applying(transform) }
+            exactShapeBounds = transform.isIdentity ? rect.standardized : rect.applying(transform)
+        }
         guard !transformed.finiteContours.elements.isEmpty else { return }
-        // The shape builders retain the defining rectangle for their control
-        // bounds, even when its transformed corners lie outside the curve.
         boundPoints += [
             CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
             CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY)
@@ -1029,73 +1074,255 @@ public class CGPath: Hashable {
         }
     }
     fileprivate func bounds(applying transform: CGAffineTransform) -> CGRect {
-        boundPoints.reduce(CGRect.null) { bounds, point in
-            bounds.union(CGRect(origin: point.applying(transform), size: .zero))
+        let points = boundPoints + core.elements.flatMap { $0.pointList }
+        return points.reduce(CGRect.null) { bounds, point in
+            guard point.x.isFinite && point.y.isFinite else { return bounds }
+            return bounds.union(CGRect(origin: point.applying(transform), size: .zero))
         }
     }
-    public var boundingBox: CGRect { bounds(applying: .identity) }
-    public var boundingBoxOfPath: CGRect { core.finiteContours.curveBounds }
-    public func copy() -> CGPath? {
-        let result = CGPath()
-        result.core = core
-        result.unboundedRectangles = unboundedRectangles
-        result.boundPoints = boundPoints
-        return result
+    private static func shapeBounds(_ rect: CGRect, transform t: CGAffineTransform) -> CGRect {
+        let origin = CGPoint(x: rect.minX, y: rect.minY).applying(t)
+        let horizontal = CGSize(width: rect.width * t.a, height: rect.width * t.b)
+        let vertical = CGSize(width: rect.height * t.c, height: rect.height * t.d)
+        return CGRect(x: origin.x + (min(0, horizontal.width) + min(0, vertical.width)),
+                      y: origin.y + (min(0, horizontal.height) + min(0, vertical.height)),
+                      width: abs(horizontal.width) + abs(vertical.width),
+                      height: abs(horizontal.height) + abs(vertical.height))
     }
-    public func applyWithBlock(_ block: (UnsafePointer<CGPathElement>) -> Void) {
-        for element in core.elements {
-            let type: CGPathElementType
-            switch element {
-            case .move: type = .moveToPoint
-            case .line: type = .addLineToPoint
-            case .quad: type = .addQuadCurveToPoint
-            case .cubic: type = .addCurveToPoint
-            case .close: type = .closeSubpath
-            }
-            var points = element.points
-            if points.isEmpty { points.append(.zero) }
-            points.withUnsafeMutableBufferPointer { buffer in
-                var value = CGPathElement(type: type, points: buffer.baseAddress!)
-                withUnsafePointer(to: &value, block)
-            }
+    // Rectangles of infinite extent report the bounds of their finite points.
+    public var boundingBox: CGRect {
+        if !unboundedRectangles.isEmpty { return bounds(applying: .identity) }
+        if let shapeControlBounds { return shapeControlBounds }
+        if let exactShapeBounds, !exactShapeBounds.isNull || core.elements.first?.pointList.first?.x == .infinity {
+            return exactShapeBounds
         }
+        return PathCore.pointBounds(boundPoints + core.elements.flatMap { $0.pointList })
+    }
+    public var boundingBoxOfPath: CGRect {
+        if !unboundedRectangles.isEmpty { return core.finiteContours.curveBounds }
+        if let exactShapeBounds, !exactShapeBounds.isNull || core.elements.first?.pointList.first?.x == .infinity {
+            return exactShapeBounds
+        }
+        return core.valueCurveBounds
     }
     public init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
         appendRectangle(rect, transform: transform?.pointee ?? .identity, applyTransform: transform != nil)
     }
     public init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
-        append(rect, transform: transform?.pointee ?? .identity, shape: PathCore.ellipse)
+        appendEllipse(rect, transform: transform?.pointee ?? .identity, preserveNull: transform == nil)
+    }
+    fileprivate func appendEllipse(_ rect: CGRect, transform: CGAffineTransform, preserveNull: Bool = false) {
+        if rect.isNull {
+            let p = rect.origin
+            let shape = PathCore(elements: [.move(p)] + Array(repeating: .cubic(control1: p, control2: p, end: p), count: 4) + [.close])
+            appendShape(shape, rect: rect, transform: transform, transformedShape: preserveNull ? shape : nil)
+            return
+        }
+        guard Self.valid(rect) else { return }
+        let shape = PathCore.valueEllipse(rect)
+        appendShape(shape, rect: rect, transform: transform,
+                    transformedShape: transform.isIdentity ? nil : PathCore.valueEllipse(rect, transform: transform))
     }
     public init(roundedRect rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat,
                 transform: UnsafePointer<CGAffineTransform>?) {
-        addRounded(rect, width: cornerWidth, height: cornerHeight, transform: transform?.pointee ?? .identity)
-    }
-
-    fileprivate func addRounded(_ rect: CGRect, width: CGFloat, height: CGFloat, transform: CGAffineTransform) {
-        append(rect, transform: transform) {
-            PathCore.roundedRectangle($0, radiusX: width, radiusY: height, allowingNonfiniteRadii: true)
+        if rect.isNull {
+            appendRectangle(rect, transform: transform?.pointee ?? .identity, applyTransform: transform != nil)
+        } else {
+            addRounded(rect, width: cornerWidth, height: cornerHeight, transform: transform?.pointee ?? .identity)
         }
     }
 
+    fileprivate func addRounded(_ rect: CGRect, width: CGFloat, height: CGFloat, transform: CGAffineTransform) {
+        if rect.isNull {
+            appendRectangle(rect, transform: transform)
+            return
+        }
+        append(rect, transform: transform) {
+            PathCore.valueRoundedRectangle($0, radiusX: width, radiusY: height)
+        }
+    }
+
+    public func isRect(_ rect: UnsafeMutablePointer<CGRect>?) -> Bool {
+        guard let recognizedRect else { return false }
+        rect?.pointee = recognizedRect
+        return true
+    }
+
+    public func applyWithBlock(_ block: CGPathApplyBlock) {
+        for element in core.elements {
+            var points = element.pointList
+            if points.isEmpty { points.append(.zero) }
+            points.withUnsafeMutableBufferPointer { buffer in
+                var value = CGPathElement(type: element.elementType, points: buffer.baseAddress!)
+                withUnsafePointer(to: &value, block)
+            }
+        }
+    }
+    public func apply(info: UnsafeMutableRawPointer?, function: CGPathApplierFunction) {
+        applyWithBlock { function(info, $0) }
+    }
+    public func contains(_ point: CGPoint, using rule: CGPathFillRule = .winding,
+                         transform: CGAffineTransform = .identity) -> Bool {
+        core.finiteContours.contains(point.applying(transform), rule: rule == .winding ? .winding : .evenOdd,
+                                     includingBoundary: true)
+    }
+    fileprivate func transfer(to result: CGPath, transform: CGAffineTransform?) {
+        result.core = transform.map { core.applying($0) } ?? core
+        result.boundPoints = transform.map { t in boundPoints.map { $0.applying(t) } } ?? boundPoints
+        result.unboundedRectangles = transform.map { t in unboundedRectangles.map { $0.applying(t) } } ?? unboundedRectangles
+        result.arcEnd = arcEnd.map { p in transform.map { p.applying($0) } ?? p }
+        if let t = transform {
+            if t.isIdentity { result.shapeControlBounds = shapeControlBounds }
+            else if let exactShapeBounds, !exactShapeBounds.isNull {
+                result.shapeControlBounds = Self.shapeBounds(exactShapeBounds, transform: t)
+            }
+            if t.b == 0 && t.c == 0 && t.a > 0 && t.d > 0 {
+                result.recognizedRect = recognizedRect.map { $0.applying(t) }
+                result.exactShapeBounds = exactShapeBounds.map { t.isIdentity ? $0 : $0.applying(t) }
+            }
+        } else {
+            result.recognizedRect = recognizedRect
+            result.exactShapeBounds = exactShapeBounds
+            result.shapeControlBounds = shapeControlBounds
+        }
+    }
+    public func copy() -> CGPath? {
+        let result = CGPath()
+        transfer(to: result, transform: nil)
+        return result
+    }
+    public func mutableCopy() -> CGMutablePath? { mutableCopy(using: nil) }
+    public func mutableCopy(using transform: UnsafePointer<CGAffineTransform>?) -> CGMutablePath? {
+        let result = CGMutablePath()
+        transfer(to: result, transform: transform?.pointee)
+        return result
+    }
     public static func == (lhs: CGPath, rhs: CGPath) -> Bool {
-        lhs === rhs || lhs.core.elements == rhs.core.elements
+        lhs === rhs || (lhs.recognizedRect == rhs.recognizedRect && lhs.core.elements == rhs.core.elements)
     }
     public func hash(into hasher: inout Hasher) { hasher.combine(core.elements) }
 }
 
 public final class CGMutablePath: CGPath {
     public override init() { super.init() }
+    public func move(to point: CGPoint, transform: CGAffineTransform = .identity) {
+        let p = point.applying(transform)
+        guard p.x.isFinite && p.y.isFinite else { return }
+        if case .move = core.elements.last { core.elements.removeLast() }
+        appendElement(.move(p))
+    }
+    public func addLine(to point: CGPoint, transform: CGAffineTransform = .identity) {
+        let p = point.applying(transform)
+        guard !isEmpty, p.x.isFinite && p.y.isFinite else { return }
+        appendElement(.line(p))
+    }
+    public func addQuadCurve(to point: CGPoint, control: CGPoint, transform: CGAffineTransform = .identity) {
+        let p = point.applying(transform)
+        guard !isEmpty, p.x.isFinite && p.y.isFinite else { return }
+        appendElement(.quad(control: control.applying(transform), end: p))
+    }
+    public func addCurve(to point: CGPoint, control1: CGPoint, control2: CGPoint, transform: CGAffineTransform = .identity) {
+        let p = point.applying(transform)
+        guard !isEmpty, p.x.isFinite && p.y.isFinite else { return }
+        appendElement(.cubic(control1: control1.applying(transform), control2: control2.applying(transform), end: p))
+    }
+    public func closeSubpath() {
+        guard !isEmpty, core.elements.last != .close else { return }
+        appendElement(.close)
+    }
+    public func addLines(between points: [CGPoint], transform: CGAffineTransform = .identity) {
+        guard let first = points.first else { return }
+        // The array operation starts a distinct subpath.
+        let p = first.applying(transform)
+        if p.x.isFinite && p.y.isFinite { appendElement(.move(p)) }
+        for point in points.dropFirst() { addLine(to: point, transform: transform) }
+    }
+    public func addPath(_ path: CGPath, transform: CGAffineTransform = .identity) {
+        guard !path.isEmpty else { return }
+        let snapshot = CGPath()
+        path.transfer(to: snapshot, transform: transform)
+        let wasEmpty = isEmpty
+        invalidateShape()
+        if snapshot.core.elements.count > 1, case .move = core.elements.last { core.elements.removeLast() }
+        core.elements += snapshot.core.elements
+        boundPoints += snapshot.boundPoints
+        unboundedRectangles += snapshot.unboundedRectangles
+        arcEnd = snapshot.arcEnd
+        if wasEmpty {
+            recognizedRect = snapshot.recognizedRect
+            exactShapeBounds = snapshot.exactShapeBounds
+            shapeControlBounds = snapshot.shapeControlBounds
+        }
+    }
     public func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
         appendRectangle(rect, transform: transform)
     }
+    public func addRects(_ rects: [CGRect], transform: CGAffineTransform = .identity) {
+        for rect in rects { addRect(rect, transform: transform) }
+    }
     public func addEllipse(in rect: CGRect, transform: CGAffineTransform = .identity) {
-        append(rect, transform: transform, shape: PathCore.ellipse)
+        appendEllipse(rect, transform: transform)
     }
     public func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat,
                                transform: CGAffineTransform = .identity) {
-        // The mutable builder clamps an unordered radius to the half extent.
         addRounded(rect, width: cornerWidth.isNaN ? rect.width / 2 : cornerWidth,
                    height: cornerHeight.isNaN ? rect.height / 2 : cornerHeight, transform: transform)
+    }
+    public func addRelativeArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, delta: CGFloat,
+                               transform: CGAffineTransform = .identity) {
+        guard startAngle.isFinite, !delta.isInfinite else { return }
+        let shape = PathCore.valueArc(center: center, radiusX: radius, radiusY: radius,
+                                      start: startAngle, sweep: delta.isNaN ? 0 : delta)
+        guard let first = shape.elements.first?.pointList.first else { return }
+        appendElement(isEmpty ? .move(first.applying(transform)) : .line(first.applying(transform)))
+        core.elements += shape.elements.dropFirst().map { $0.applying(transform) }
+        if delta.isFinite {
+            arcEnd = CGPoint(x: center.x + radius * CGFloat(cos(Double(startAngle + delta))),
+                             y: center.y + radius * CGFloat(sin(Double(startAngle + delta)))).applying(transform)
+        }
+    }
+    public func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat,
+                       clockwise: Bool, transform: CGAffineTransform = .identity) {
+        var start = startAngle
+        var delta = endAngle - startAngle
+        if delta.isFinite {
+            if clockwise && delta > 0 {
+                let remainder = delta.truncatingRemainder(dividingBy: 2 * .pi)
+                delta = remainder == 0 && delta > 2 * .pi ? 0 : remainder - 2 * .pi
+                start = endAngle - delta
+            } else if !clockwise && delta < 0 {
+                delta = delta.truncatingRemainder(dividingBy: 2 * .pi)
+                if delta < 0 { delta += 2 * .pi }
+            }
+        }
+        addRelativeArc(center: center, radius: radius, startAngle: start, delta: delta, transform: transform)
+    }
+    public func addArc(tangent1End t1: CGPoint, tangent2End t2: CGPoint, radius: CGFloat,
+                       transform: CGAffineTransform = .identity) {
+        guard !isEmpty else { return }
+        let start = currentPoint.applying(transform.inverted())
+        let ax = t1.x - start.x, ay = t1.y - start.y
+        let bx = t2.x - t1.x, by = t2.y - t1.y
+        let aLength = CGFloat(hypot(Double(ax), Double(ay)))
+        let bLength = CGFloat(hypot(Double(bx), Double(by)))
+        if aLength == 0 {
+            addLine(to: t1, transform: transform)
+            addCurve(to: t1, control1: t1, control2: t1, transform: transform)
+            return
+        }
+        let cross = ax * by - ay * bx
+        guard bLength != 0, cross != 0 else {
+            addLine(to: t1, transform: transform)
+            return
+        }
+        let angle = CGFloat(atan2(Double(cross), Double(ax * bx + ay * by)))
+        let direction: CGFloat = angle > 0 ? 1 : -1
+        let distance = radius * CGFloat(tan(Double(abs(angle) / 2)))
+        let tangent = CGPoint(x: t1.x - ax / aLength * distance, y: t1.y - ay / aLength * distance)
+        let center = CGPoint(x: tangent.x - direction * ay / aLength * radius,
+                             y: tangent.y + direction * ax / aLength * radius)
+        let startAngle = CGFloat(atan2(Double(-direction * ax), Double(direction * ay)))
+        addRelativeArc(center: center, radius: radius, startAngle: startAngle, delta: angle, transform: transform)
     }
 }
 

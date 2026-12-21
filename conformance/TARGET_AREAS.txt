@@ -172,3 +172,4 @@ SwiftUI/Searchable
 SwiftUI/SearchableField
 SwiftUI/Sheet
 UIKit/AccessibilityBasics
+CoreGraphics/CGPath

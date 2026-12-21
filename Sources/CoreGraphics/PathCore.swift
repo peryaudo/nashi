@@ -218,13 +218,18 @@ struct PathCore {
         }
     }
 
-    func contains(_ point: CGPoint, rule: FillRule) -> Bool {
+    func contains(_ point: CGPoint, rule: FillRule, includingBoundary: Bool = false) -> Bool {
         guard point.x.isFinite && point.y.isFinite else { return false }
         var winding = 0
         for subpath in subpaths {
-            for curve in subpath.curves { winding += curve.crossings(at: point) }
+            for curve in subpath.curves {
+                if includingBoundary && curve.onBoundary(point) { return true }
+                winding += curve.crossings(at: point)
+            }
             // Filling implicitly closes open subpaths as well.
-            winding += Bezier(points: [subpath.end, subpath.start]).crossings(at: point)
+            let closing = Bezier(points: [subpath.end, subpath.start])
+            if includingBoundary && closing.onBoundary(point) { return true }
+            winding += closing.crossings(at: point)
         }
         return rule == .evenOdd ? winding % 2 != 0 : winding != 0
     }
@@ -330,6 +335,15 @@ private struct Bezier {
         }
     }
 
+    func onBoundary(_ point: CGPoint) -> Bool {
+        if point == points.first || point == points.last { return true }
+        guard points.count == 2 else { return false }
+        let a = points[0], b = points[1]
+        return point.x >= min(a.x, b.x) && point.x <= max(a.x, b.x)
+            && point.y >= min(a.y, b.y) && point.y <= max(a.y, b.y)
+            && (point.x - a.x) * (b.y - a.y) == (point.y - a.y) * (b.x - a.x)
+    }
+
     // Split the parameter interval at horizontal tangencies. On each monotone
     // interval, a half-open ray crossing has a unique parameter value.
     func crossings(at point: CGPoint) -> Int {
@@ -378,4 +392,183 @@ internal func nashiSwiftUIPathBounds(_ commands: [(UInt8, [CGPoint])]) -> CGRect
 @usableFromInline
 internal func nashiSwiftUIPathContains(_ commands: [(UInt8, [CGPoint])], _ point: CGPoint, _ evenOdd: Bool) -> Bool {
     pathCore(from: commands).finiteContours.contains(point, rule: evenOdd ? .evenOdd : .winding)
+}
+
+extension PathCore.Element {
+    var pointList: [CGPoint] {
+        switch self {
+        case .move(let p), .line(let p): return [p]
+        case .quad(let c, let p): return [c, p]
+        case .cubic(let a, let b, let p): return [a, b, p]
+        case .close: return []
+        }
+    }
+    var elementType: CGPathElementType {
+        switch self {
+        case .move: return .moveToPoint
+        case .line: return .addLineToPoint
+        case .quad: return .addQuadCurveToPoint
+        case .cubic: return .addCurveToPoint
+        case .close: return .closeSubpath
+        }
+    }
+}
+
+extension PathCore {
+    // The value API uses the observed quarter-circle handle constant.
+    static func valueArc(center: CGPoint, radiusX: CGFloat, radiusY: CGFloat,
+                         start: CGFloat, sweep: CGFloat, transform: CGAffineTransform = .identity) -> PathCore {
+        let cosine = CGFloat(cos(Double(start)))
+        let sine = CGFloat(sin(Double(start)))
+        let linear = CGAffineTransform(a: transform.a, b: transform.b, c: transform.c, d: transform.d, tx: 0, ty: 0)
+        let axisX = CGPoint(x: radiusX * cosine, y: radiusY * sine).applying(linear)
+        let axisY = CGPoint(x: -radiusX * sine, y: radiusY * cosine).applying(linear)
+        let origin = center.applying(transform)
+        func point(_ u: CGPoint) -> CGPoint {
+            CGPoint(x: origin.x + (u.y * axisY.x).addingProduct(u.x, axisX.x),
+                    y: origin.y + (u.y * axisY.y).addingProduct(u.x, axisX.y))
+        }
+        var u = CGPoint(x: 1, y: 0)
+        var path = PathCore(elements: [.move(point(u))])
+        guard sweep.isFinite else { return path }
+        let quarter = CGFloat.pi / 2
+        let sign: CGFloat = sweep < 0 ? -1 : 1
+        var remaining = abs(sweep)
+        while remaining > 0 {
+            let angle = min(quarter, remaining)
+            // A remainder whose cosine rounds to unity has no distinguishable
+            // radial deviation from the preceding quarter.
+            if angle < quarter && cos(Double(angle)) == 1 && path.elements.count > 1 { break }
+            let step = angle * sign
+            let v: CGPoint
+            if angle == quarter {
+                v = CGPoint(x: -sign * u.y, y: sign * u.x)
+            } else {
+                v = CGPoint(x: CGFloat(cos(Double(sweep))), y: CGFloat(sin(Double(sweep))))
+            }
+            let factor = angle == quarter ? sign * 0.5522847498 :
+                CGFloat(4.0 / 3.0 * (sin(Double(step / 4)) / cos(Double(step / 4))))
+            let a = CGPoint(x: u.x.addingProduct(-factor, u.y), y: u.y.addingProduct(factor, u.x))
+            let b = CGPoint(x: v.x.addingProduct(factor, v.y), y: v.y.addingProduct(-factor, v.x))
+            path.elements.append(.cubic(control1: point(a), control2: point(b), end: point(v)))
+            u = v
+            let next = remaining - angle
+            guard next < remaining else { break }
+            remaining = next
+        }
+        return path
+    }
+
+    static func valueEllipse(_ rect: CGRect, transform: CGAffineTransform = .identity) -> PathCore {
+        let rx = rect.width / 2, ry = rect.height / 2
+        let minimum = CGPoint(x: rect.minX, y: rect.minY).applying(transform)
+        var frame = transform
+        frame.tx = minimum.x + (rx * transform.a + ry * transform.c)
+        frame.ty = minimum.y + (rx * transform.b + ry * transform.d)
+        var path = valueArc(center: .zero, radiusX: rx, radiusY: ry,
+                            start: 0, sweep: 2 * .pi, transform: frame)
+        path.elements.append(.close)
+        return path
+    }
+
+    static func valueRoundedRectangle(_ rect: CGRect, radiusX: CGFloat, radiusY: CGFloat) -> PathCore {
+        if radiusX.isNaN || radiusY.isNaN {
+            return roundedRectangle(rect, radiusX: radiusX, radiusY: radiusY, allowingNonfiniteRadii: true)
+        }
+        let rx = min(radiusX, rect.width / 2), ry = min(radiusY, rect.height / 2)
+        guard rx > 0, ry > 0 else { return rectangle(rect) }
+        var path = PathCore(elements: [.move(CGPoint(x: rect.maxX, y: rect.midY))])
+        for (center, angle) in [
+            (CGPoint(x: rect.maxX - rx, y: rect.maxY - ry), CGFloat(0)),
+            (CGPoint(x: rect.minX + rx, y: rect.maxY - ry), CGFloat.pi / 2),
+            (CGPoint(x: rect.minX + rx, y: rect.minY + ry), CGFloat.pi),
+            (CGPoint(x: rect.maxX - rx, y: rect.minY + ry), 3 * CGFloat.pi / 2)
+        ] {
+            let arc = valueArc(center: center, radiusX: rx, radiusY: ry, start: angle, sweep: .pi / 2)
+            path.elements.append(.line(arc.elements[0].pointList[0]))
+            path.elements += arc.elements.dropFirst()
+        }
+        path.elements.append(.close)
+        return path
+    }
+}
+
+extension PathCore {
+    static func pointBounds(_ points: [CGPoint]) -> CGRect {
+        guard let first = points.first else { return .null }
+        var minX = first.x, maxX = first.x, minY = first.y, maxY = first.y
+        for point in points.dropFirst() {
+            if point.x < minX { minX = point.x }
+            if point.x > maxX { maxX = point.x }
+            if point.y < minY { minY = point.y }
+            if point.y > maxY { maxY = point.y }
+        }
+        return CGRect(x: minX, y: minY,
+                      width: minX == maxX || (minX.isNaN && maxX.isNaN) ? 0 : maxX - minX,
+                      height: minY == maxY || (minY.isNaN && maxY.isNaN) ? 0 : maxY - minY)
+    }
+
+    var valueCurveBounds: CGRect {
+        var points: [CGPoint] = []
+        var current = CGPoint.zero
+        var start = CGPoint.zero
+        for element in elements {
+            switch element {
+            case .move(let p):
+                current = p
+                start = p
+                points.append(p)
+            case .line(let p):
+                current = p
+                points.append(p)
+            case .close:
+                current = start
+            case .quad(let c, let p):
+                points += Self.valueExtrema([current, c, p])
+                current = p
+            case .cubic(let a, let b, let p):
+                points += Self.valueExtrema([current, a, b, p])
+                current = p
+            }
+        }
+        return Self.pointBounds(points)
+    }
+
+    private static func valueExtrema(_ points: [CGPoint]) -> [CGPoint] {
+        var result = [points[0], points.last!]
+        guard points.allSatisfy({ $0.x.isFinite && $0.y.isFinite }) else { return result }
+        func coefficients(_ values: [CGFloat]) -> (a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat) {
+            let d0 = values[1] - values[0]
+            let d1 = values[2] - values[1]
+            if values.count == 3 { return (0, d1 - d0, d0, values[0]) }
+            let d2 = values[3] - values[2]
+            return (d0 - 2 * d1 + d2, d1 - d0, d0, values[0])
+        }
+        let x = coefficients(points.map { $0.x }), y = coefficients(points.map { $0.y })
+        let cubic = points.count == 4
+        func roots(_ a: CGFloat, _ b: CGFloat, _ c: CGFloat) -> [CGFloat]? {
+            guard a.isFinite, b.isFinite, c.isFinite else { return nil }
+            if a == 0 { return b == 0 ? [] : [-c / (cubic ? 2 * b : b)] }
+            let discriminant = b * b - a * c
+            guard discriminant.isFinite else { return nil }
+            guard discriminant >= 0 else { return [] }
+            let root = CGFloat(sqrt(Double(discriminant)))
+            return [(-b - root) / a, (-b + root) / a]
+        }
+        guard let xr = roots(x.a, x.b, x.c), let yr = roots(y.a, y.b, y.c) else {
+            return Bezier(points: points).extremePoints
+        }
+        func evaluate(_ c: (a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat), _ t: CGFloat) -> CGFloat {
+            if cubic {
+                return c.d.addingProduct(t, (3 * c.c).addingProduct(t, (3 * c.b).addingProduct(t, c.a)))
+            }
+            return c.d.addingProduct(t, (2 * c.c).addingProduct(t, c.b))
+        }
+        // An extremum rounded within one machine epsilon of an endpoint is
+        // indistinguishable from the endpoint at the parameter's precision.
+        for t in xr + yr where t > CGFloat.ulpOfOne && t < 1 - CGFloat.ulpOfOne {
+            result.append(CGPoint(x: evaluate(x, t), y: evaluate(y, t)))
+        }
+        return result
+    }
 }
