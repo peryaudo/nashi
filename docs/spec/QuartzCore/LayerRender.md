@@ -192,17 +192,44 @@ The holdout coverage also repeats the radius geometry and scaling experiments
 and the extreme-geometry rendering experiments with other input values and
 geometry. Its files are under `conformance/holdout/`.
 
-## Not probed
+## Pending transition refinements
 
-- Refine the U4 transition at other bounds sizes, shifted origins, and
-  context scales, recording the adjacent Double bit patterns as in
-  `extreme_radius_transition`. A limit on control span is consistent with
-  the sampled scaling and geometry comparisons, but the precise rule
-  remains a model. Also test reciprocal scaling when a finite radius
-  exceeds Float range, where U23 only establishes unit-scale results.
-- The U5 and U7 finite rectangular fill limit is bracketed between the
-  device extents of the drawn and omitted rectangles. The implementation
-  uses the signed 32-bit coordinate range for rectangular fills. A
-  fixed bitmap with a rectangle intersecting the viewport and an
-  independently varied extent, swept through the bracket, would locate
-  the boundary for fills and compare it with the rounded contour limit.
+These new public probes await oracle observations. They measure local
+transitions rather than assuming the working span and coordinate rules
+described in U4 and U7.
+
+- The `extreme_radius_transition_wide` and
+  `extreme_radius_transition_narrow` probes retain the 40-point height
+  and original bounds origin at widths 80 and 24 respectively. The
+  `extreme_radius_transition_shifted` probe uses the original 40×40 size,
+  shifts the bounds origin by radius/8 and compensates for that shift in
+  the context translation.
+- `extreme_radius_transition_scale_half` and
+  `extreme_radius_transition_scale_double` use the original 40×40
+  geometry at fixed context scales 0.5 and 2. The
+  `extreme_radius_transition_reciprocal_scale` probe uses scale
+  16/radius, preserving the approximate sampled device extent as the
+  radius changes. Each variant samples every power from 2^27 through
+  2^40, records whether a drawn-to-absent background bracket exists,
+  and bisects the first bracket to adjacent Double bit patterns.
+  Background, clipped child, and unmasked child samples at each power
+  and near each measured transition distinguish contour coverage from
+  loss of child drawing. The child spans the fixed viewport at each
+  scale. All contexts remain 64×64.
+- `extreme_radius_transition_reciprocal_float_range` makes the same
+  reciprocal-scale measurements at selected powers from 2^40 through
+  2^129, including the powers immediately below and above the finite
+  Float exponent limit. This independently tests whether reciprocal
+  scaling still retains coverage when the stored radius exceeds Float
+  range.
+- `rectangular_fill_transition` sweeps a radius-zero rectangle of
+  height 32 and origin (8,8) through widths 2^24 to 2^31 at unit scale,
+  keeping part of the rectangle inside a 64×64 bitmap at every extent.
+  It records background and masked-child coverage at each power and
+  bisects the first draw-to-absence bracket to adjacent Double values.
+  `rectangular_fill_centered_transition` repeats the sweep with the
+  horizontal origin equal to minus half the extent, through 2^33. Its
+  endpoints grow in both directions, distinguishing a width limit from
+  an absolute coordinate limit. Both probes record exact bit patterns
+  and samples on either side of a measured boundary, or record that no
+  bracket was observed.
