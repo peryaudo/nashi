@@ -1,0 +1,187 @@
+{
+  "probe": "SwiftUI/Searchable/amber_grove",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialVisibleRows",
+      "kind": "value",
+      "value": ["Apple", "Apricot", "Banana", "Cherry"]
+    },
+    {
+      "key": "initialText",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "initialFieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "initialFieldTexts",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "initialPlaceholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "initialSearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initialScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "initialScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "step0VisibleRows",
+      "kind": "value",
+      "value": ["Banana"]
+    },
+    {
+      "key": "step0Text",
+      "kind": "value",
+      "value": "ba"
+    },
+    {
+      "key": "step0Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step0BarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "step0FieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "step0FieldTexts",
+      "kind": "value",
+      "value": ["ba"]
+    },
+    {
+      "key": "step0Placeholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "step0SearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step0ScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step0ScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "step1VisibleRows",
+      "kind": "value",
+      "value": ["Apple", "Apricot", "Banana", "Cherry"]
+    },
+    {
+      "key": "step1Text",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "step1Writes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step1BarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "step1FieldFrames",
+      "kind": "geometry",
+      "value": [
+        [33.0, 803.0, 336.0, 38.0]
+      ]
+    },
+    {
+      "key": "step1FieldTexts",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "step1Placeholders",
+      "kind": "value",
+      "value": ["Search"]
+    },
+    {
+      "key": "step1SearchBarCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step1ScrollFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    },
+    {
+      "key": "step1ScrollInsets",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4fefe1e7574db060332b917d89fbaf316f8e27510c19f6ead87aa214e3e4c3d"
+}
