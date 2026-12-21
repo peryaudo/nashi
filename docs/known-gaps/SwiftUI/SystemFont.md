@@ -20,3 +20,13 @@ The SystemFontQuarantined implementation-phase judge again reports 17/68 passing
 - `search_transition_dismiss_inactive` observes an initially empty searchable binding, assigns `"ap"`, then calls `dismissSearch()` while inactive.
 
 The corresponding strict Searchable probes, `clear_initial_query` and `dismiss_initial_query`, begin with a nonempty query and record successful oracle observations, as described in [the Searchable memo](../../spec/SwiftUI/Searchable.md#oracle-answers). Those observations do not establish which records vary in the quarantined SystemFont sequences. The probe author needs to isolate the varying records and retain stable observations of the transitions, with three matching oracle runs required under PROMPT.md §7.2 before quarantine can be cleared. Until then, there is no SystemFont golden against which to judge these cases.
+
+The probe repair discards the two quarantined public ids through `tools/conform --discard` and asks the same transitions under new names, each with one independent recording family. The `search_transition_clear_binding_*` and `search_transition_dismiss_inactive_*` probes retain the original setup and step sequence. Their suffixes identify the records:
+
+- `field_state` records the bound text, writes, public field text and placeholder, search bar count, and, for dismissal, the owner and child activation readings.
+- `uikit_layout` records navigation bar, search field and scroll view frames and scroll insets.
+- `body_counts` records the cumulative body evaluations.
+- `view_frames` records the local and outer geometry preferences.
+- `structure` records the complete structural snapshots.
+
+The quarantine report identifies disagreement of the combined records, without identifying which individual family varied. Independent three-run oracle judgments can now identify disagreement by family while giving the other observations their own goldens. The transitions and every original recording key are retained across these probes. The holdout coverage for the area is also repaired under `conformance/holdout/`. The new oracle result is still required to determine which recording families are repeatable and whether any remaining disagreement needs further narrowing.

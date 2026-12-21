@@ -140,27 +140,6 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
         ProbeRunLoop.run(for: 0.12)
         window.layoutIfNeeded()
         r.record(phase + "Counts", journal.counts)
-        r.record(phase + "Text", journal.text)
-        r.record(phase + "Writes", journal.writes)
-
-        let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) }, uniquingKeysWith: { _, new in new })
-        r.record(phase + "OuterFrames", outer, as: outer.isEmpty ? .value : .geometry)
-        r.record(phase + "LocalFrames", journal.frames, as: journal.frames.isEmpty ? .value : .geometry)
-        let views = descendants(host.view)
-        let bars = views.compactMap { $0 as? UINavigationBar }
-        let fields = views.compactMap { $0 as? UISearchTextField }
-        let scrolls = views.compactMap { $0 as? UIScrollView }
-        r.record(phase + "BarFrames", bars.map { frame($0, in: window) }, as: bars.isEmpty ? .value : .geometry)
-        r.record(phase + "FieldFrames", fields.map { frame($0, in: window) }, as: fields.isEmpty ? .value : .geometry)
-        r.record(phase + "FieldTexts", fields.map { $0.text })
-        r.record(phase + "Placeholders", fields.map { $0.placeholder })
-        r.record(phase + "SearchBarCount", views.compactMap { $0 as? UISearchBar }.count)
-        r.record(phase + "ScrollFrames", scrolls.map { frame($0, in: window) }, as: scrolls.isEmpty ? .value : .geometry)
-        r.record(phase + "ScrollInsets", scrolls.map { scroll -> [Double] in
-            let inset = scroll.contentInset
-            return [Double(inset.top), Double(inset.left), Double(inset.bottom), Double(inset.right)]
-        }, as: scrolls.isEmpty ? .value : .geometry)
-        r.snapshotCurrent(phase + "Tree", host.view)
     }
     capture("initial")
     for (index, step) in steps.enumerated() {
@@ -174,6 +153,6 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_distant_orchard_harvest(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_granite_valley_sparrow(_ r: Recorder) {
     observe(r, steps: [["ba"], [""]])
 }

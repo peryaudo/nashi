@@ -1,3 +1,1 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
-SwiftUI/SystemFont/search_transition_clear_binding oracle: 3 runs did not agree
-SwiftUI/SystemFont/search_transition_dismiss_inactive oracle: 3 runs did not agree
