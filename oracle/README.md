@@ -424,7 +424,7 @@ target name (`target`), and two arrays:
 
 - An optional nonempty string `logPrefix` selects app-owned lines written to
   standard output. The app should write complete UTF-8 lines and flush them
-  before the step settles (for example, use `FileHandle.standardOutput.write`).
+  before the step settles (for example, use `print` followed by `fflush(nil)`).
   Each captured step records all complete lines starting with that prefix since
   launch, in order and without the newline. This allows assertions about which
   view handled input even when the view tree does not change. The prefix excludes
@@ -491,9 +491,11 @@ full six-step scenario and requires the committed inventory to cover all six
 steps. After the Linux build succeeds, the same live judge
 also creates an own-source minimal UIKit app, records its launch through XCUITest,
 and gives the exact response to `tools/app-scenario --steps 0 --fixture`. It also
-runs a named own-source scenario through launch and tap, requires exactly one
-`Scenario: hit` line on the tap step, and compares the oracle recording against
-the Linux replay of that source. The live
+runs a named own-source scenario through launch, direct point tap, element tap,
+and direct point text entry. It requires one `Scenario: hit` line after each
+of the two taps, followed by one `Scenario: typed ` line per character of `abc`.
+The app's byte bars must also decode to that text. The judge compares the
+complete oracle recording against the Linux replay of that source. The live
 scenario runs in its own phase after the other build-dependent checks. Its temporary
 app and recording are removed when the judge ends. The ordinary test mode checks the fixture
 and scenario format without a Mac. The text-input fixture is retained for UIKit/TextInput.

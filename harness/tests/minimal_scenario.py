@@ -71,7 +71,7 @@ def input_text(tree):
     return encoded.decode("utf-8")
 
 
-def create(app, *, launch_only=False, tap_only=False):
+def create(app, *, launch_only=False, tap_only=False, live_interactions=False):
     source = app / "src"
     shutil.copytree(ROOT / "Tests/NashiBuildTests/MinimalApp", source)
     # One source builds on both hosts. The gesture changes real view geometry so the
@@ -79,6 +79,7 @@ def create(app, *, launch_only=False, tap_only=False):
     swift = app_source().replace("y: 20, width: 100", "y: 180, width: 100").replace(
         "class TreeAppDelegate:", """final class ScenarioInputView: UIView, UIKeyInput {
     private var received = ""
+    var autocapitalizationType: UITextAutocapitalizationType = .none
     private let marker = UIView()
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -92,6 +93,9 @@ def create(app, *, launch_only=False, tap_only=False):
     var hasText: Bool { !received.isEmpty }
     func insertText(_ text: String) {
         received.append(contentsOf: text)
+        for character in text {
+            scenarioLog("typed \\(character)")
+        }
         renderReceivedText()
     }
     func deleteBackward() {
@@ -120,7 +124,7 @@ class TreeAppDelegate:""").replace(
         "    var window: UIWindow?", """    var window: UIWindow?
     @objc func tapped(_ recognizer: UITapGestureRecognizer) {
         guard let view = recognizer.view else { return }
-        FileHandle.standardOutput.write(Data("Scenario: hit\\n".utf8))
+        scenarioLog("hit")
         view.frame.size.width = 120
         view.backgroundColor = .blue
     }""").replace("        controller.view.addSubview(view)", """        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(_:))))
@@ -134,12 +138,29 @@ class TreeAppDelegate:""").replace(
         swift = app_source().replace("y: 20, width: 100", "y: 180, width: 100").replace(
             "    var window: UIWindow?", """    var window: UIWindow?
     @objc func tapped(_ recognizer: UITapGestureRecognizer) {
-        FileHandle.standardOutput.write(Data("Scenario: hit\\n".utf8))
+        scenarioLog("hit")
         recognizer.view?.frame.size.width = 120
     }""").replace("        controller.view.addSubview(view)", """        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(_:))))
         controller.view.addSubview(view)""")
+    if live_interactions:
+        swift = swift.replace("view.frame.size.width = 120", """view.frame.size.width += 20
+        view.accessibilityFrame = view.frame""").replace(
+            "        controller.view.addSubview(view)", """        view.isAccessibilityElement = true
+        view.accessibilityLabel = "Tap target"
+        view.accessibilityFrame = view.frame
+        controller.view.addSubview(view)""").replace("        input.acquireFocus()\n", "")
     if not launch_only:
-        swift = swift.replace("import UIKit", "import Foundation\nimport UIKit", 1)
+        swift = swift.replace("import UIKit", """import UIKit
+#if canImport(Darwin)
+import Darwin
+#else
+import Glibc
+#endif
+
+func scenarioLog(_ message: String) {
+    print("Scenario: " + message)
+    fflush(nil)
+}""", 1)
     (source / "Sources/MinimalApp/main.swift").write_text(swift)
     (source / "Package.swift").write_text("""// swift-tools-version: 6.0
 // SPDX-License-Identifier: Apache-2.0
@@ -164,6 +185,20 @@ let package = Package(name: "MinimalApp", platforms: [.iOS(.v18)], targets: [.ex
                         "fixtures": [], "changed": True, "match": [changed, input_field]}}},
                     {"id": "type", "action": "type", "coordinate": [input_field], "text": "café",
                      "wait": {"snapshot": {"fixtures": [], "changed": True, "match": [input_field]}}}]}
+    if live_interactions:
+        # The pinned iPhone 17's 402-by-874 point window is recorded in the
+        # scenario snapshot selection tests. These points are inside the app's views.
+        scenario["steps"][1].pop("coordinate")
+        scenario["steps"][1]["point"] = [60 / 402, 200 / 874]
+        scenario["steps"][1]["wait"]["snapshot"]["match"] = [changed]
+        scenario["steps"].insert(2, {"id": "element-tap", "action": "tap",
+                                     "element": {"type": "any", "label": "Tap target"},
+                                     "wait": {"snapshot": {"fixtures": [], "changed": True,
+                                                           "match": [dict(selector, width=[140, 140])]}}})
+        typed = scenario["steps"][3]
+        typed.pop("coordinate")
+        typed["point"] = [100 / 402, 270 / 874]
+        typed["text"] = "abc"
     if tap_only:
         scenario["steps"] = scenario["steps"][:2]
         scenario["steps"][0]["wait"]["snapshot"]["match"] = [selector]

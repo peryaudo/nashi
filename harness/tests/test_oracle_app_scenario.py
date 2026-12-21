@@ -262,7 +262,7 @@ class ScenarioTests(unittest.TestCase):
                 document.write_text(first_app_trees.render(report, manifest))
                 self.assertEqual(live(), 0)
                 self.assertEqual(compared.call_args_list, [unittest.mock.call(root / '.build/oracle-app-scenario-live-failure.txt'),
-                                                          unittest.mock.call(root / '.build/oracle-app-scenario-live-failure.txt', tap=True)])
+                                                          unittest.mock.call(root / '.build/oracle-app-scenario-live-failure.txt', interactions=True)])
 
     def test_live_retains_failed_and_incomplete_responses(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -369,6 +369,60 @@ class ScenarioTests(unittest.TestCase):
                     patch.object(subprocess, "run") as compared, redirect_stdout(io.StringIO()):
                 self.assertEqual(compare_live_minimal(diagnostic), 6)
                 compared.assert_not_called()
+
+    def test_live_interactions_require_every_step_and_replay_full_recording(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            diagnostic = root / "diagnostic.txt"
+            marker = snapshot_node("UIView", [])
+            marker["rootFrame"] = [10, 250, 180, 40]
+            marker["backgroundColor"] = [0, 1, 0, 1]
+            for index, byte in enumerate(b"abc"):
+                bar = snapshot_node("UIView", [])
+                bar["frame"] = [0, index * 5, byte + 1, 3]
+                marker["children"].append(bar)
+            hit = "Scenario: hit"
+            report = {"steps": [
+                {"id": "launch", "logs": []}, {"id": "tap", "logs": [hit]},
+                {"id": "element-tap", "logs": [hit, hit]},
+                {"id": "type", "logs": [hit, hit, "Scenario: typed a", "Scenario: typed b", "Scenario: typed c"],
+                 "tree": snapshot_node("UIWindow", [marker])}]}
+
+            def replay(argv, **kwargs):
+                self.assertEqual(argv[0], str(root / "tools/app-scenario"))
+                self.assertEqual(argv[1], "--source-directory")
+                self.assertEqual(len(argv), 3)
+                app = root / argv[2]
+                self.assertEqual(json.loads((app / "recorded-trees.json").read_text()), report)
+                manifest, _ = app_scenario.manifest(app)
+                self.assertEqual([step["id"] for step in manifest["steps"]], ["launch", "tap", "element-tap", "type"])
+                self.assertIn("point", manifest["steps"][1])
+                self.assertIn("element", manifest["steps"][2])
+                self.assertIn("point", manifest["steps"][3])
+                self.assertEqual(manifest["steps"][3]["text"], "abc")
+                return subprocess.CompletedProcess(argv, 0, "", "")
+
+            with patch(__name__ + ".ROOT", root), redirect_stdout(io.StringIO()), \
+                    patch(__name__ + ".request_live", return_value=subprocess.CompletedProcess([], 0, json.dumps(report), "")) as request, \
+                    patch.object(subprocess, "run", side_effect=replay) as compared:
+                self.assertEqual(compare_live_minimal(diagnostic, interactions=True), 0)
+                self.assertEqual(request.call_args.kwargs, {"source_directory": compared.call_args.args[0][2]})
+                compared.assert_called_once()
+
+            for defect in ("missing-step", "missing-log", "wrong-text"):
+                broken = copy.deepcopy(report)
+                if defect == "missing-step":
+                    broken["steps"].pop()
+                elif defect == "missing-log":
+                    broken["steps"][-1]["logs"].pop()
+                else:
+                    broken["steps"][-1]["tree"]["children"][0]["children"].pop()
+                with self.subTest(defect=defect), patch(__name__ + ".ROOT", root), redirect_stdout(io.StringIO()), \
+                        patch(__name__ + ".request_live", return_value=subprocess.CompletedProcess([], 0, json.dumps(broken), "")), \
+                        patch.object(subprocess, "run") as compared:
+                    self.assertEqual(compare_live_minimal(diagnostic, interactions=True), 1)
+                    compared.assert_not_called()
+                    self.assertEqual(json.loads(diagnostic.read_text()), broken)
 
     def test_the_app_runs_with_the_test_fonts_as_the_system_font(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
@@ -905,35 +959,41 @@ def request_live(app, *, steps=None, fixture=False, source_directory=None):
     return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=21660)
 
 
-def compare_live_minimal(diagnostic, *, tap=False):
+def compare_live_minimal(diagnostic, *, interactions=False):
     # The landing flow owns this invocation. The directory and recording are temporary,
     # and the recording is written only from the successful oracle response.
     fixtures = ROOT / ".build/app-scenarios"
     fixtures.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="minimal-scenario-", dir=fixtures) as scratch:
         app = Path(scratch)
-        minimal_scenario.create(app, launch_only=not tap, tap_only=tap)
-        if tap:
+        minimal_scenario.create(app, launch_only=not interactions, live_interactions=interactions)
+        if interactions:
             relative = str(app.relative_to(ROOT))
-            captured = request_live(None, steps=2, source_directory=relative)
+            captured = request_live(None, source_directory=relative)
         else:
             captured = request_live(app.name, steps=1, fixture=True)
         if captured.returncode:
             return failed_live(captured, diagnostic)
         try:
             steps = json.loads(captured.stdout)["steps"]
-            expected = ["launch", "tap"] if tap else ["launch"]
+            expected = ["launch", "tap", "element-tap", "type"] if interactions else ["launch"]
             if [step["id"] for step in steps] != expected:
                 raise ValueError("unexpected own-app step IDs")
-            if tap and [step.get("logs") for step in steps] != [[], ["Scenario: hit"]]:
-                raise ValueError("the oracle app did not log exactly one hit after the tap")
+            if interactions:
+                hit = "Scenario: hit"
+                typed = ["Scenario: typed " + character for character in "abc"]
+                expected_logs = [[], [hit], [hit, hit], [hit, hit] + typed]
+                if [step.get("logs") for step in steps] != expected_logs:
+                    raise ValueError("the oracle app did not log the two hits and typed text in order")
+                if minimal_scenario.input_text(steps[-1]["tree"]) != "abc":
+                    raise ValueError("the oracle app did not display the typed text")
         except (ValueError, KeyError, TypeError) as error:
             diagnostic.parent.mkdir(parents=True, exist_ok=True)
             diagnostic.write_text(captured.stdout, encoding="utf-8")
-            print(f"Oracle launch: {error}")
+            print(f"Oracle own-app scenario: {error}")
             return 1
         (app / "recorded-trees.json").write_text(captured.stdout, encoding="utf-8")
-        args = (["--source-directory", relative, "--steps", "1"] if tap else
+        args = (["--source-directory", relative] if interactions else
                 [app.name, "--steps", "0", "--fixture"])
         result = subprocess.run([str(ROOT / "tools/app-scenario"), *args], cwd=ROOT,
                                 capture_output=True, text=True, timeout=300)
@@ -945,7 +1005,7 @@ def compare_live_minimal(diagnostic, *, tap=False):
             diagnostic.write_text(captured.stdout + "\n" + result.stdout + result.stderr, encoding="utf-8")
             print("Complete oracle app-scenario replay failure: " + str(diagnostic))
             return result.returncode
-        print("oracle minimal app: tap snapshot and logs matched" if tap else "oracle minimal app: launch snapshot matched")
+        print("oracle minimal app: point tap, element tap and type snapshots and logs matched" if interactions else "oracle minimal app: launch snapshot matched")
         return 0
 
 
@@ -1008,7 +1068,7 @@ def live():
         return 1
     print("oracle app-scenario: all step snapshots validated")
     status = compare_live_minimal(diagnostic)
-    return status or compare_live_minimal(diagnostic, tap=True)
+    return status or compare_live_minimal(diagnostic, interactions=True)
 
 
 if __name__ == "__main__":
