@@ -138,7 +138,7 @@ The compile probe checks the omitted callback, an explicit nil callback with mul
 | `captured_revision` | U1 |
 | `environment_inheritance` | G6 |
 | `navigation_content` | G1, G2 and G5 with a navigation stack without bar items |
-| `navigation_bar_content` | G1, G2 and G5 with a visible navigation bar and a nontext toolbar item; includes global navigation bar frames |
+| `navigation_bar_geometry` | G1, G2 and G5 with a visible navigation bar and a nontext toolbar item; includes global navigation bar frames and settled presentation and dismissal state |
 | `initially_presented` | Presentation from an initially true binding and subsequent dismissal, including closure counts, lifecycle events and writes |
 
 The holdout coverage in SwiftUI/Sheet (under `conformance/holdout/`) repeats the ordinary fixed-size round trip and the captured revision update using different dimensions. All scenarios use colors without text.
@@ -157,7 +157,7 @@ The public goldens now record these answers:
 
 ## Not probed
 
-A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. `navigation_bar_content` has no golden because the oracle quarantined it after three inconsistent runs. The navigation bar frame in a titled sheet remains recorded by [trees]. The target run of the quarantined toolbar-only probe reports a sheet at (0, 62, 402, 812) and its bar at (0, 78, 402, 54). These target observations agree with the first app’s sheet and upper bar row frames. The lack of a stable same-scenario oracle result and the unverified large-title row are open in the gaps file.
+A binding change without any observable dependency in the presenter and changes to the window size while presented remain unprobed. The former `navigation_bar_content` probe was quarantined after three inconsistent oracle runs. The oracle report recorded only the disagreement, with no golden or individual run records retained in the worktree. Consequently the varying fields cannot be attributed from the available oracle evidence. The replacement `navigation_bar_geometry` records each settled sheet, presenter, content and toolbar item frame separately, the visible navigation bar frames in coordinate order, the binding writes, dismissal count, modal visibility and controller presence and style. It omits body evaluation counts, shared lifecycle event ordering, environment and outer preferences, window subview details and the full hierarchy snapshot in this scenario. Those broader observations remain in the ordinary sheet probes. Three matching oracle runs are required to establish whether the focused records are stable. The navigation bar frame in a titled sheet remains recorded by [trees].
 
 ## Ended the process
 
