@@ -198,3 +198,226 @@ name remain private. The independent session form-control test checks the
 class sequence, root frames and retained children through the `nashi tree`
 entry point. This follows the public class observations cited in
 [FormControls](../SwiftUI/FormControls.md) and the app's recorded launch tree.
+
+### Standalone accessibility fixture for the first-screen finding
+
+The ten public goldens in `SwiftUI/FormControls` and `SwiftUI/SystemFont`
+record the same inactive accessibility state, including zero traits and
+frames, even when the probe creates a visible key window. The first-app
+recording uses a different launch path. `oracle/README.md`, "App scenario
+(version 1)", describes the XCUITest-driven standalone app and in-process
+snapshot, and `docs/spec/UIKit/AppLaunch.md`, "Standalone launch", describes
+why an already-running probe host cannot reproduce standalone launch. The
+observed difference is between those two contexts; these recordings do not
+identify what activates accessibility or establish which properties change
+when it is activated.
+
+The app-scenario runner already accepts generated own-source fixtures under
+`.build/app-scenarios/<name>` (`--fixture`). The probe repair flow, however,
+only requests `harness/oracle-request --area <Module>/<Area>` for the returned
+areas (`harness/flows/fix.py`). That request launches the probe host, never
+an app-scenario fixture. A standalone recording requires the flow or console
+to submit an app-scenario request. The probe author cannot submit that
+request or change the flow. Re-recording the ten existing goldens through an
+area request would repeat the wrong context. Their inactive observations
+remain evidence for that context.
+
+The following standalone fixture is the capture input for the four cases.
+It creates a titled SwiftUI list in a standalone scene window, containing
+unlabelled off/on and disabled off/on toggles, a toggle with text, and a
+switch with an explicit UIKit accessibility label. The two booleans select
+inline versus expanded title and full-screen versus offset window. The
+snapshot records the element fields where the view is an element. A hidden,
+zero-sized app-owned label also records the direct property reads as JSON
+under the `standalone-ax:` prefix, regardless of element activation. It does
+not participate in the layout. The raw traits in this auxiliary record are
+decimal strings to retain the full integer. The app samples on its main run
+loop after launch so XCUITest can activate the app before the snapshot wait
+finishes. It does not set an accessibility activation flag.
+
+<!-- standalone-accessibility-source -->
+```swift
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import SwiftUI
+
+private let fixtureInline = false
+private let fixtureOffsetWindow = false
+
+private struct FixtureContent: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                Toggle(isOn: .constant(false)) { Color.red.frame(width: 20, height: 14) }
+                Toggle(isOn: .constant(true)) { Color.red.frame(width: 20, height: 14) }
+                Toggle(isOn: .constant(false)) { Color.red.frame(width: 20, height: 14) }.disabled(true)
+                Toggle(isOn: .constant(true)) { Color.red.frame(width: 20, height: 14) }.disabled(true)
+                Toggle(isOn: .constant(true)) { Text(verbatim: "Named option") }
+                Toggle(isOn: .constant(true)) { Color.red.frame(width: 20, height: 14) }
+            }
+            .navigationTitle("Fixture")
+            .navigationBarTitleDisplayMode(fixtureInline ? .inline : .large)
+        }
+        .environment(\.locale, Locale(identifier: "en_US"))
+    }
+}
+
+@MainActor
+private final class FixtureHost: UIHostingController<FixtureContent> {
+    private let observation = UILabel(frame: .zero)
+    private var sampler: Timer?
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        observation.isHidden = true
+        observation.isAccessibilityElement = false
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        if let window = view.window, observation.superview !== window {
+            window.addSubview(observation)
+        }
+        sample()
+        if sampler == nil {
+            let timer = Timer(timeInterval: 0.1, target: self, selector: #selector(sample),
+                              userInfo: nil, repeats: true)
+            sampler = timer
+            RunLoop.main.add(timer, forMode: .common)
+        }
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        sampler?.invalidate()
+        sampler = nil
+        observation.removeFromSuperview()
+    }
+
+    private func descendants(_ node: UIView) -> [UIView] {
+        [node] + node.subviews.flatMap { descendants($0) }
+    }
+
+    private func rect(_ value: CGRect) -> [Any] {
+        [Double(value.minX), Double(value.minY), Double(value.width), Double(value.height)].map { number -> Any in
+            if number.isNaN { return "NaN" }
+            if number.isInfinite { return number < 0 ? "-Infinity" : "+Infinity" }
+            return number
+        }
+    }
+
+    private func fields(_ node: UIView, window: UIWindow) -> [String: Any] {
+        ["isElement": node.isAccessibilityElement,
+         "label": node.accessibilityLabel as Any? ?? NSNull(),
+         "value": node.accessibilityValue as Any? ?? NSNull(),
+         "traits": String(node.accessibilityTraits.rawValue),
+         "accessibilityFrame": rect(node.accessibilityFrame),
+         "rootFrame": rect(node.convert(node.bounds, to: window)),
+         "hidden": node.isHidden]
+    }
+
+    @objc private func sample() {
+        guard let window = view.window else { return }
+        let nodes = descendants(view)
+        let switches = nodes.compactMap { $0 as? UISwitch }.sorted {
+            $0.convert($0.bounds, to: window).minY < $1.convert($1.bounds, to: window).minY
+        }
+        if switches.count == 6, switches[5].accessibilityLabel != "Custom switch" {
+            switches[5].accessibilityLabel = "Custom switch"
+        }
+        let titleFields = nodes.compactMap { $0 as? UILabel }.filter { $0.text == "Fixture" }.map { label in
+            var result = fields(label, window: window)
+            result["text"] = label.text as Any? ?? NSNull()
+            result["pointSize"] = label.font.map { Double($0.pointSize) } as Any? ?? NSNull()
+            return result
+        }
+        let switchFields = switches.map { control in
+            var result = fields(control, window: window)
+            result["isOn"] = control.isOn
+            result["isEnabled"] = control.isEnabled
+            return result
+        }
+        let document: [String: Any] = ["windowFrame": rect(window.frame),
+                                       "titles": titleFields, "switches": switchFields]
+        if let data = try? JSONSerialization.data(withJSONObject: document, options: [.sortedKeys]),
+           let text = String(data: data, encoding: .utf8) {
+            observation.text = "standalone-ax:" + text
+        }
+    }
+}
+
+@MainActor
+final class FixtureSceneDelegate: UIResponder, UIWindowSceneDelegate {
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene, willConnectTo session: UISceneSession,
+               options: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+        let window = UIWindow(windowScene: windowScene)
+        if fixtureOffsetWindow {
+            window.frame = CGRect(x: 30, y: 100, width: 340, height: 650)
+        }
+        window.rootViewController = FixtureHost(rootView: FixtureContent())
+        self.window = window
+        window.makeKeyAndVisible()
+    }
+}
+
+@MainActor
+final class FixtureDelegate: UIResponder, UIApplicationDelegate {
+    func application(_ application: UIApplication,
+                     configurationForConnecting session: UISceneSession,
+                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        let configuration = UISceneConfiguration(name: "Fixture", sessionRole: session.role)
+        configuration.delegateClass = FixtureSceneDelegate.self
+        return configuration
+    }
+}
+
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(FixtureDelegate.self))
+```
+<!-- end-standalone-accessibility-source -->
+
+Generate the four launch-only fixtures from the source block with the existing
+`minimal_scenario.create` helper, which supplies a project and manifest accepted
+by the installed app-scenario runner. Run from this item's worktree:
+
+```python
+import plistlib
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path("harness/tests").resolve()))
+from minimal_scenario import create
+
+memo = Path("docs/spec/NashiHost/SessionRequests.md").read_text()
+source = memo.split("<!-- standalone-accessibility-source -->\n```swift\n", 1)[1].split("\n```\n<!-- end-standalone-accessibility-source -->", 1)[0] + "\n"
+for inline in (False, True):
+    for offset in (False, True):
+        mode = "inline" if inline else "expanded"
+        position = "offset" if offset else "full"
+        app = Path(".build/app-scenarios") / f"first-screen-ax-{mode}-{position}"
+        if not app.exists():
+            create(app, launch_only=True)
+        swift = source.replace("fixtureInline = false", f"fixtureInline = {str(inline).lower()}")
+        swift = swift.replace("fixtureOffsetWindow = false", f"fixtureOffsetWindow = {str(offset).lower()}")
+        (app / "src/Sources/MinimalApp/main.swift").write_text(swift)
+        info = app / "src/OracleInfo.plist"
+        plist = plistlib.loads(info.read_bytes())
+        plist["UIApplicationSceneManifest"] = {"UIApplicationSupportsMultipleScenes": False}
+        info.write_bytes(plistlib.dumps(plist))
+```
+
+The authorized app-scenario request for each generated name is
+`harness/oracle-request --kind app-scenario --app <name> --fixture --steps 1`.
+Retain the four response documents from the oracle. Check that the actual
+window frame corresponds to the selected position, that all six switches
+and each title are recorded, and that the app-owned marker records direct
+fields for the same views as the final snapshot. Compare the expanded and
+inline title fields, the enabled versus disabled and off versus on fields,
+the text and explicit custom labels, and the root-relative versus
+accessibility frames at both window origins. The marker's direct readings
+also distinguish an inactive element's default property values from an
+active element whose snapshot supplies its fields. No standalone response
+has yet been obtained for these fixtures.
