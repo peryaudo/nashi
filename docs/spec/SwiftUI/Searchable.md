@@ -134,7 +134,7 @@ The target-only `BuildTests.test_searchable_session_typing` checks these outcome
 - Mount as [SearchableField](SearchableField.md) says: a hosting controller that is the root of a visible window of the screen's size, a `NavigationStack` with a titled `List`,
   `GeometryReader`s in the backgrounds whose frames a `PreferenceKey` collects, and `ProbeRunLoop` until no change comes, before each record.
 - Own the text in `@State` and expose its setter through the journal. Pass `Binding(get:set:)` that counts each call of the setter, so writes by the field are counted apart from the probe's own sets. The observable-model example in [perform] uses wrappers that are listed as gaps in [ViewCore](../../known-gaps/SwiftUI/ViewCore.md) and [Updates](../../known-gaps/SwiftUI/Updates.md). The state-backed setup exercises the same binding and filtering behavior.
-- Name the test font explicitly on every `Text` the probe places (`BIZUDGothic-Regular` from `conformance/fonts`), and give rows a fixed height.
+- Register `BIZUDGothic-Regular` from `conformance/fonts` for each observation using CoreText as in `SwiftUI/List/multiline_text_rows`, verify that UIKit resolves the face, and name it explicitly on every row `Text`. Give rows a fixed height. Restore registration after the observation on Darwin.
 - Reach UIKit by public API only: walk the views with `as?` to the one `UISearchTextField`, and record its `text`, `placeholder` and global frame, and the count of
   `UISearchBar`s. Read the private nodes (placeholder label, glass) only through the structural snapshot.
 - Read `isSearching` in a counted child view and in the owner; call `dismissSearch` from a child that captured it.
@@ -170,9 +170,13 @@ The public goldens in Searchable record the following answers.
 
 The first clear and inactive-dismissal probes disagreed between oracle runs and were discarded via conform; their replacements begin with nonempty text.
 
-## Not probed
+## Review-round observations awaiting oracle
 
-- The separate body evaluation effects of reading only isSearching, only dismissSearch, or both in otherwise identical child views, at mount and after a binding assignment. The combined environment probe records counts but does not isolate which property accounts for the additional evaluations.
+- Compare `binding_update` (neither search environment property), `is_searching_only` (owner and child), `dismiss_search_only` (child), and `search_environment` (both properties), with the same list and assignment. The isolated readers distinguish whether either property alone changes the owner, content, or row counts. The dismissal action is read during body without invoking it.
+- `state_on_appear` now records the ordered owner, content, row and appearance events and each preference subscriber’s own sequence of event-log snapshots. This distinguishes whether the first content evaluation defers row bodies until after the appearance assignment and when preference delivery takes place. Subscriber delivery order relative to other subscribers is omitted.
+- The active probes and their SystemFont counterparts register the test face before mounting. Their revised goldens are pending.
+
+## Not probed
 
 - Typed text, focus by touch, the cancel button and `dismissSearch` during interaction: the oracle's host app cannot drive them (U1–U5 only on the target).
 - A binding whose setter rewrites the value it receives (for example to upper case) so that the field and the state may keep feeding each other; at most the probes the first

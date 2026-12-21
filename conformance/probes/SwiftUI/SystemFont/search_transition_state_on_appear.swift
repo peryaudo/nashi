@@ -3,6 +3,7 @@ import Foundation
 import UIKit
 import SwiftUI
 import ProbeKit
+import CoreText
 
 private struct Reading: Equatable, Sendable {
     let name: String
@@ -24,6 +25,8 @@ private final class Journal: @unchecked Sendable {
     var text = ""
     var change: ((String) -> Void)?
     var appeared = false
+    var events: [String] = []
+    var preferenceEvents: [String: [[String]]] = [:]
     var active: [String: Bool] = [:]
     var dismiss: (() -> Void)?
 }
@@ -44,10 +47,12 @@ private struct Row: View {
     let name: String
     var body: some View {
         journal.counts[name, default: 0] += 1
+        journal.events.append("row:" + name)
         return Text(verbatim: name).font(.custom("BIZUDGothic-Regular", fixedSize: 17))
             .frame(height: 30)
             .background { Marker(name: name) }
             .onPreferenceChange(Frames.self) { readings in
+                journal.preferenceEvents[name, default: []].append(journal.events)
                 for reading in readings { journal.frames[reading.name] = reading.frame }
             }
             .onDisappear { journal.frames.removeValue(forKey: name) }
@@ -60,6 +65,7 @@ private struct Results: View {
 
     var body: some View {
         journal.counts["content", default: 0] += 1
+        journal.events.append("content:" + query)
 
         let matches = ["Apple", "Apricot", "Banana", "Cherry"].filter {
             query.isEmpty || $0.range(of: query, options: .caseInsensitive, locale: Locale(identifier: "en_US")) != nil
@@ -69,6 +75,7 @@ private struct Results: View {
         }
         .background { Marker(name: "content") }
         .onPreferenceChange(Frames.self) { readings in
+            journal.preferenceEvents["content", default: []].append(journal.events)
             for reading in readings { journal.frames[reading.name] = reading.frame }
         }
     }
@@ -81,6 +88,7 @@ private struct Owner: View {
 
     var body: some View {
         journal.counts["owner", default: 0] += 1
+        journal.events.append("owner:" + query)
         journal.text = query
         journal.change = { query = $0 }
 
@@ -94,6 +102,7 @@ private struct Owner: View {
                 .searchable(text: binding)
                 .onAppear {
                     if let appearQuery, !journal.appeared {
+                        journal.events.append("appear:" + appearQuery)
                         journal.appeared = true
                         query = appearQuery
                     }
@@ -119,7 +128,10 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     let journal = Journal()
     let host = UIHostingController(rootView: Owner(journal: journal, query: initial, appearQuery: appear)
         .environment(\.locale, Locale(identifier: "en_US"))
-        .onPreferenceChange(Frames.self) { journal.outer = $0 })
+        .onPreferenceChange(Frames.self) { readings in
+            journal.preferenceEvents["outer", default: []].append(journal.events)
+            journal.outer = readings
+        })
     let originals = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
     let original = originals.count == 1 ? originals.first : nil
     let window = UIWindow(frame: UIScreen.main.bounds)
@@ -142,6 +154,8 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
         r.record(phase + "Counts", journal.counts)
         r.record(phase + "Text", journal.text)
         r.record(phase + "Writes", journal.writes)
+        r.record(phase + "Events", journal.events)
+        r.record(phase + "PreferenceEvents", journal.preferenceEvents)
 
         let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) }, uniquingKeysWith: { _, new in new })
         r.record(phase + "OuterFrames", outer, as: outer.isEmpty ? .value : .geometry)
@@ -173,7 +187,37 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     }
 }
 
+private func withFace(_ r: Recorder, _ observe: () -> Void) {
+    let name = "BIZUDGothic-Regular"
+    let manager = FileManager.default
+    var url = Bundle.main.url(forResource: name, withExtension: "ttf")
+    if url == nil {
+        var directory = URL(fileURLWithPath: manager.currentDirectoryPath, isDirectory: true)
+        for _ in 0..<32 {
+            let candidate = directory.appendingPathComponent("conformance/fonts/" + name + ".ttf")
+            if manager.fileExists(atPath: candidate.path) { url = candidate; break }
+            let parent = directory.deletingLastPathComponent()
+            if parent == directory { break }
+            directory = parent
+        }
+    }
+    guard let url else { r.record("testFontAvailable", false); return }
+    let registered = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+    defer {
+        #if canImport(Darwin)
+        if registered { _ = CTFontManagerUnregisterFontsForURL(url as CFURL, .process, nil) }
+        #endif
+    }
+    guard UIFont(name: name, size: 17)?.fontName == name else {
+        r.record("testFontAvailable", false); return
+    }
+    r.record("testFontAvailable", true)
+    observe()
+}
+
 @MainActor
 func probe_SwiftUI_SystemFont_search_transition_state_on_appear(_ r: Recorder) {
-    observe(r, appear: "ap")
+    withFace(r) {
+        observe(r, appear: "ap")
+    }
 }
