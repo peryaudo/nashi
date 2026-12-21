@@ -30,7 +30,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
     }
     r.record("elements", elements)
     r.record("empty", p.isEmpty)
-    r.record("current", p.currentPoint)
+    r.record("current", [Double(p.currentPoint.x), Double(p.currentPoint.y)])
     for (key, box) in [("controlBox", p.boundingBox), ("pathBox", p.boundingBoxOfPath)] {
         let values = [box.origin.x, box.origin.y, box.size.width, box.size.height].map { Double($0) }
         r.record(key, values)
@@ -47,7 +47,7 @@ func probe_CoreGraphics_CGPath_rounded_mutable_zero_width(_ r: Recorder) {
     p.addRoundedRect(in: CGRect(x: 0, y: 0, width: 100, height: 60), cornerWidth: 0, cornerHeight: 10)
     var output = CGRect(x: 1, y: 2, width: 3, height: 4)
     r.record("recognized", p.isRect(&output))
-    r.record("output", output)
+    r.record("output", [Double(output.origin.x), Double(output.origin.y), Double(output.size.width), Double(output.size.height)])
     r.record("nilPointer", p.isRect(nil))
     observe(p, r)
 }

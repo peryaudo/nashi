@@ -671,7 +671,8 @@ Containment
   followed? The finer circle samples at radii 100 ± 1e-3, ± 1e-5 and ± 1e-7,
   and exactly 100, are recorded under both rules in `containment_circle_near_boundary`.
   All three below-radius samples are inside and all four at or above radius 100
-  are outside.
+  are outside. The public probe `containment_quadratic_boundary` records containment under both
+  rules at the exact quadratic boundary points (25, 37.5) and (50, 50). Its oracle answer is pending.
 - U49. The transform: the path (100, 0, 10, 10), point (5, 5), translation (100, 0): true if the point
   moves. A scale and rotation; a singular transform.
 - U50. A point with NaN or infinity.
@@ -694,6 +695,9 @@ Equality
   builder. Compare `copy()` and `mutableCopy()` of a hand-drawn rectangle and an ellipse with
   their originals. Record hash agreement for every equal pair. All fourteen additional
   comparisons are equal with agreeing hashes, as recorded under "Equality" above.
+  The public probe `equality_rectangle_second_subpath` compares a mutable rectangle builder
+  with the equivalent hand-drawn rectangle after both receive the same move and line in a
+  second subpath. It records equality and whether the hashes agree. Its oracle answer is pending.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
@@ -708,10 +712,9 @@ Equality
 - Use from several threads.
 - For an arc with an omitted short final segment, whether appending a line uses the reported
   current point or the final listed cubic endpoint as its geometric start.
-- Whether a curve segment contains points exactly on its interior, beyond the recorded near-boundary
-  circle and quadratic samples.
-- Recognition and equality of paths mixing builder-generated subpaths and equivalent hand-drawn
-  subpaths, and recognition after a transform that undoes an earlier rotation.
+- Exact interior boundary points of curve segments beyond the circle and quadratic samples in U48.
+- Recognition of paths mixing builder-generated subpaths and equivalent hand-drawn subpaths,
+  and recognition after a transform that undoes an earlier rotation.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
 
 ## Holdout coverage

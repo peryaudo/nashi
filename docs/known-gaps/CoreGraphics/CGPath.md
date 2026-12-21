@@ -5,8 +5,8 @@
 - 2026-12-18 (spec) The C functions that build and query paths (`CGPathAddArc`, `CGPathContainsPoint`, `CGPathEqualToPath` and the like) have no `api-docs` entry: their pages show an Objective-C declaration only, and the members of `CGPath` and `CGMutablePath` cover what they do (`docs/spec/CoreGraphics/CGPath.md`, "Scope").
 
 - The target conformance run reports ProbeKit Recorder crashes on direct geometry values. The
-  affected probes need to record numeric components in the same format as the other area probes
-  before their path behavior can be judged. This is a probe finding:
+  following probes now record numeric components in the same array format as their existing oracle
+  observations. Their repaired sources await a fresh oracle run and target conformance judgment:
   - `rounded_initializer_empty`, `rounded_initializer_excess_both`, `rounded_initializer_excess_width`,
     `rounded_initializer_half_both`, `rounded_initializer_half_width`, `rounded_initializer_negative`,
     `rounded_initializer_negative_height`, `rounded_initializer_normal`, `rounded_initializer_null`,
