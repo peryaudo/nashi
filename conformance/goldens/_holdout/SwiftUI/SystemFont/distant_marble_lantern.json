@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/distant_marble_lantern",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -4717,5 +4722,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b21b0d030d787be5aad678af394455bc77649c2936c48b756253ab85f3b14ac8"
+  "source_sha256": "f935e86df2dbb1c998935fe39508763911e6e697e2c1fb46899bfa401bd50832"
 }

@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_dismiss_empty",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -3532,5 +3537,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "090fb0f0bf34e956ac19c5e496ef8dacc16986511051ae6a101c9588fc9d66cb"
+  "source_sha256": "b3a1260b23c9a3d85407200ea8d1ba291d5a6fca3342554fd93fe0938253f709"
 }

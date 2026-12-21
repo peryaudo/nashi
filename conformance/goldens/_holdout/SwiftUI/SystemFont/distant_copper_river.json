@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/distant_copper_river",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -3529,5 +3534,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "45108d0e5452511cad1dda62df1cf6d71e4206ebec7b536aa76f165e1ec85cca"
+  "source_sha256": "c650d29e82588bf1bb9d9bd3e0f0ca4aa33423fc0437de936f3ce6b5b00b865a"
 }

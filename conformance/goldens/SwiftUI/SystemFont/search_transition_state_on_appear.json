@@ -2,6 +2,11 @@
   "probe": "SwiftUI/SystemFont/search_transition_state_on_appear",
   "records": [
     {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
@@ -20,6 +25,37 @@
       "key": "initialWrites",
       "kind": "value",
       "value": []
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": ["owner:", "content:", "appear:ap", "owner:ap", "content:ap", "row:Apple", "row:Apricot"]
+    },
+    {
+      "key": "initialPreferenceEvents",
+      "kind": "value",
+      "value": {
+        "Apple": [
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap", "row:Apple", "row:Apricot"]
+        ],
+        "Apricot": [
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap", "row:Apple", "row:Apricot"]
+        ],
+        "content": [
+          ["owner:", "content:"],
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap"],
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap"],
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap"],
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap", "row:Apple", "row:Apricot"]
+        ],
+        "outer": [
+          ["owner:", "content:"],
+          ["owner:", "content:"],
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap"],
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap"],
+          ["owner:", "content:", "appear:ap", "owner:ap", "content:ap", "row:Apple", "row:Apricot"]
+        ]
+      }
     },
     {
       "key": "initialOuterFrames",
@@ -1549,5 +1585,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "beb9af921a9201bbc4c01248f21b5d65b74520f0d9c03933e5d953a90bd8bacd"
+  "source_sha256": "e93187acf7aacff76d1ed552495c3dab6e8167b791cccb5e811b5c36db4a1867"
 }
