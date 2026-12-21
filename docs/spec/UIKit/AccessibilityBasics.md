@@ -258,5 +258,8 @@ have not been run in this implementation step. Until those results exist, the
 fixture establishes no additional oracle behavior. The target also lacks
 `UISegmentedControl.init(items:)` and `View.navigationBarTitleDisplayMode(_:)`,
 used to construct the segmented control and specify the SwiftUI title modes.
-The worker hook refused adding the fixture-specific `Package.swift`; the Xcode
-project is included for the oracle requests.
+The fixture’s Xcode project is also accepted by `nashi build`. The actual
+`nashi build Tests/AccessibilitySessionApp/src` exited 3 on the two missing
+members above. Neither is listed in the target API inventories. The CLI
+requires a Swift package manifest for project-path `nashi run`; the worker
+hook refused adding the fixture-specific manifest.

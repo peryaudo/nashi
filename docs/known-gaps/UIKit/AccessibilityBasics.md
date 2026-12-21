@@ -130,7 +130,10 @@ also lack a public view type from which to derive their properties. The frame is
 `Tests/AccessibilitySessionApp` contains the Xcode project and source for the
 flow's separate scenario and launch-log recordings. The direct reads and settled tree entries are still
 unobserved. Target replay also requires the segmented control initializer and
-SwiftUI title display mode listed in the setup gaps above. The worker hook
-refused the fixture-specific Swift package manifest. The latest
+SwiftUI title display mode listed in the setup gaps above.
+`nashi build Tests/AccessibilitySessionApp/src` accepted the Xcode project
+and exited 3 on those two missing members. Neither appears in the target
+API inventories. Project-path `nashi run` also requires a Swift package
+manifest, which the worker hook refused to add. The latest
 `make conform FILTER=UIKit/AccessibilityBasics` reports 52 of 59 passing and
 the same seven setup build errors. None of those seven is in the passing list.
