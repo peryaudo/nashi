@@ -11,3 +11,12 @@ System-font probes accompany [SwiftUI/Text](Text.md). The refreshed probe set es
 The preceding SearchableField run also includes nineteen resting search, toolbar and refresh snapshots. `resting_searchable_untitled` passes and eighteen titled snapshots retain the large and inline navigation title width discrepancies. Their names, expected and actual measurements are recorded in [SearchableField.md](SearchableField.md#revised-probe-results). The judge reports 17/38 passing overall.
 
 The Searchable review adds the transition snapshots listed in [Searchable.md](Searchable.md#public-probe-differences). The final SystemFont judge reports 17/68 passing, 49 failures and 2 quarantined. The untitled resting search snapshot still passes; the titled transitions retain the system-font title width differences, and the appearance transition also records the preference-delivery difference detailed there.
+
+## Quarantined search transitions
+
+The SystemFontQuarantined implementation-phase judge again reports 17/68 passing, 49 failures and two quarantined public probes. The two quarantine entries say that three oracle runs did not agree. Neither has a public golden yet.
+
+- `search_transition_clear_binding` observes an initially empty `searchable(text:)` binding, assigns `"ap"`, then assigns `""`.
+- `search_transition_dismiss_inactive` observes an initially empty searchable binding, assigns `"ap"`, then calls `dismissSearch()` while inactive.
+
+The corresponding strict Searchable probes, `clear_initial_query` and `dismiss_initial_query`, begin with a nonempty query and record successful oracle observations, as described in [the Searchable memo](../../spec/SwiftUI/Searchable.md#oracle-answers). Those observations do not establish which records vary in the quarantined SystemFont sequences. The probe author needs to isolate the varying records and retain stable observations of the transitions, with three matching oracle runs required under PROMPT.md §7.2 before quarantine can be cleared. Until then, there is no SystemFont golden against which to judge these cases.
