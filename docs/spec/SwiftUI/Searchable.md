@@ -186,9 +186,16 @@ The independent replacement recording families for the original empty → `"ap"`
 
 The inactive-dismissal body-count family remains quarantined because three oracle runs did not agree.
 
-## Not probed
+## Returning row observations awaiting oracle answers
 
-- The clear-binding count golden does not establish the rule for retaining or reevaluating returning row bodies. Clearing other filters, such as `"ch"`, or reordering the original rows before filtering, and recording per-row evaluations and appearances would distinguish identity retention from reuse by position.
+The clear-binding count golden does not establish the rule for retaining or reevaluating returning row bodies. The new SystemFont probes keep the original searchable list, named row identity, layout and three capture phases. They also count each row's `onAppear` callbacks independently of its `body` evaluations. Both counts are cumulative and keyed by row name, with the query recorded at each capture. The original and reverse starting orders are tested with both `"ap"` (two matching rows) and `"ch"` (one matching row):
+
+- `search_transition_clear_ap_row_lifecycle` and `search_transition_clear_ch_row_lifecycle` start with Apple, Apricot, Banana, Cherry.
+- `search_transition_clear_ap_reordered_row_lifecycle` and `search_transition_clear_ch_reordered_row_lifecycle` start with Cherry, Banana, Apricot, Apple.
+
+If returning rows always receive a new body evaluation, their per-name counts increase on clearing along with their appearance counts. If bodies are retained by identity, a returning row may appear again without an additional body evaluation. Changing the starting positions while keeping the filter and identities fixed distinguishes observations tied to row identity from those tied to row position. A further starting order covers the same behavior in the SystemFont holdout set. These probes await oracle answers before either explanation can be adopted.
+
+## Not probed
 
 - Typed text, focus by touch, the cancel button and `dismissSearch` during interaction: the oracle's host app cannot drive them (U1–U5 only on the target).
 - A binding whose setter rewrites the value it receives (for example to upper case) so that the field and the state may keep feeding each other; at most the probes the first
