@@ -112,6 +112,21 @@ check(dashedCorner.elements == line([p(0, 0), p(10, 0), p(10, 2)]).elements, "da
 let dashedSquare = square.dashed(lengths: [15, 10], phase: 0)
 check(dashedSquare.elements == line([p(0, 0), p(10, 0), p(10, 5)]).elements +
       line([p(5, 10), p(0, 10), p(0, 0)]).elements, "closed dash traverses closing edge")
+// The two painted intervals of the 40-unit closed square meet at
+// its origin. The butt ends cover the adjacent strips, but the outside
+// diagonal is unpainted. The other painted corner retains its miter.
+let meetingOutline = square.dashed(lengths: [16, 10], phase: 0)
+    .stroked(width: 4, cap: .butt, join: .miter, miterLimit: 10)
+check(!inside(meetingOutline, -1.5, -1.5) &&
+      inside(meetingOutline, 1, -1) && inside(meetingOutline, -1, 1) &&
+      inside(meetingOutline, 11.5, -1.5), "meeting dashes have separate seam caps")
+let fullDash = square.dashed(lengths: [45, 5], phase: 0)
+check(fullDash.elements == line([p(0, 0), p(10, 0), p(10, 10), p(0, 10), p(0, 0)]).elements,
+      "one full-perimeter dash is open")
+let fullOutline = fullDash.stroked(width: 4, cap: .butt, join: .miter, miterLimit: 10)
+check(!inside(fullOutline, -1.5, -1.5) && inside(fullOutline, 1.5, -1.5) &&
+      inside(fullOutline, -1.5, 1.5) && inside(fullOutline, 11.5, -1.5) &&
+      !inside(fullOutline, 5, 5), "full dash has butt seam and joined remaining corners")
 let multiple = PathCore(elements: long.elements + long.elements)
 check(multiple.dashed(lengths: [3, 2], phase: 0).elements ==
       long.dashed(lengths: [3, 2], phase: 0).elements + long.dashed(lengths: [3, 2], phase: 0).elements, "restart pattern")

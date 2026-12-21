@@ -25,8 +25,10 @@ U23–U30. The public context state and rasterization are separate items.
   array twice. Zero painted intervals generate equal-point segments and zero
   gaps preserve connectivity. A positive gap terminates the current painted
   interval. Closed paths include their closing edge, with separate ends at
-  the seam for a non-solid dashed path (U30). Empty patterns and patterns
-  with only zero gaps preserve the original path.
+  the seam for a non-solid dashed path. This also applies when painted
+  intervals meet at the seam or one dash covers the entire perimeter
+  (Stroke U30, PathDerived U24). Empty patterns and patterns with only zero
+  gaps preserve the original path.
 - The internal inputs are validated: finite nonnegative width, finite miter
   limit, positive finite tolerance, finite phase and finite nonnegative dash
   lengths with a finite positive period for nonempty patterns. Invalid
@@ -36,18 +38,20 @@ U23–U30. The public context state and rasterization are separate items.
   the geometry contract. State retention for invalid public setters belongs
   to the caller (U2, U25, U26).
 
+## Oracle confirmation
+
+Stroke `u30_seam_meeting` and `u30_seam_full` record the outward starting
+diagonal clear and samples on both adjacent painted sides and the inner
+diagonal painted. PathDerived `pattern_outline_seam_meeting` and
+`pattern_outline_seam_full` record the corresponding winding containment
+as false, true, true and true. The full-perimeter probes also record the
+outward diagonal of the next corner painted or contained. This confirms
+the internal choice to retain open ends at the seam for these patterns.
+
 ## Not probed
 
 The exact returned outline element sequence and control points for a curved
-path, the approximation accuracy on highly curved segments, and whether a
-closed path whose initial and final painted intervals meet always retains
-separate caps (including when a single dash spans the full perimeter) are
-not established by the original sampled pixels in Stroke. PathDerived U24
-observes separate open pieces for a closed square painted on both sides of
-the seam, and one open piece returning to the start for a dash longer than
-the perimeter. New public probes in Stroke and PathDerived compare the
-outward seam corner with points on both adjacent painted sides for a
-64-unit square, using [50, 30] and [300, 20] at phase zero. The context
-probes sample drawn pixels and the path probes record containment after
-dashing and stroking with butt caps and miter joins. Their oracle results
-are pending. The curve questions remain open.
+path and the approximation accuracy on highly curved segments remain open.
+These questions can be observed with CGPath copying methods on quadratic and
+cubic segments, recording the returned elements and containment near the
+curved edges.

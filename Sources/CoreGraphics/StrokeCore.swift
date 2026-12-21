@@ -106,7 +106,9 @@ extension PathCore {
     }
 
     // Cut each flattened contour independently, retaining vertices inside
-    // a painted interval so subsequent stroking joins them.
+    // a painted interval so subsequent stroking joins them. A non-solid dashed closed
+    // contour keeps open ends at its seam, even if one interval traverses
+    // the entire perimeter (Stroke U30 and PathDerived U24).
     func dashed(lengths: [CGFloat], phase: CGFloat, tolerance: CGFloat = 1 / 64) -> PathCore {
         precondition(phase.isFinite && tolerance.isFinite && tolerance > 0)
         precondition(lengths.allSatisfy { $0.isFinite && $0 >= 0 })

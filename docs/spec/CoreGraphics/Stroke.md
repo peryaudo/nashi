@@ -283,9 +283,13 @@ Dashes
   clear, consistent with separate butt ends (`u30_dashed_seam`).
   Additional probes on the same square use [50,30] (paint on both sides
   of the seam with the closing point inside a painted interval) and
-  [300,20] (one painted interval longer than the perimeter). They sample
-  the outer starting corner and both adjacent sides with butt caps and
-  miter joins (`u30_seam_meeting`, `u30_seam_full`; oracle results pending).
+  [300,20] (one painted interval longer than the perimeter). With butt
+  caps and miter joins, both record the outward starting diagonal clear
+  and the two adjacent side samples and inner diagonal painted
+  (`u30_seam_meeting`, `u30_seam_full`). The latter also records the
+  outward diagonal at the next corner painted. Both patterns are consistent
+  with separate ends at the starting point, even when one dash traverses
+  the entire closed contour.
 - U31. Square at (64,64) of side 48 with first dash 30: direct stroke
   paints bottom-side samples x=84,92,102,108, while addRect plus
   strokePath paints x=68,74,84,92. Other sides are clear. This is
