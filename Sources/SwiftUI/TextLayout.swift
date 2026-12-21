@@ -190,7 +190,7 @@ extension Text {
         let fallback = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? SystemFontFaces.bold : SystemFontFaces.regular
         for (line, frame) in layout.lines {
             var x = rect.minX - visible.minX + frame.minX
-            let baseline = visible.maxY - rect.minY - frame.minY - font.ascender
+            let baseline = visible.height + (visible.minY - rect.minY) - frame.minY - font.ascender
             var run = ""
             var current = face
             func flush() {

@@ -225,7 +225,7 @@ private extension View {
                 return bytes.contains { $0 != 0 }
             }, "Each text image must contain painted pixels")
             precondition(drawn[0].dataProvider!.data != drawn[2].dataProvider!.data)
-            precondition(drawn[1].dataProvider!.data == drawn[3].dataProvider!.data)
+            precondition(drawn[1].dataProvider!.data == drawn[3].dataProvider!.data, "caption sizes: \(drawn[1].width)x\(drawn[1].height), \(drawn[3].width)x\(drawn[3].height)")
         }
     }
 

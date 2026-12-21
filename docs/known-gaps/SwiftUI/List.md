@@ -94,3 +94,12 @@ the oracle by the launch tree or public goldens. In particular a recording of
 a collection list with stacked, padded labels at rest, including public class
 paths and frames of any disclosure image and separators, would settle the
 missing geometry.
+
+The repaired build succeeded with zero errors and warnings. The List public
+judge returned 58/62 PASS, with the same four scrolling failures listed above:
+`scroll_generated_headers`, `scroll_round_trips`, `scroll_rows`, and
+`scroll_static_rows`. None is listed in `conformance/PASSING.txt`. The launch
+comparison still reports the public class sequence difference at
+`tree[0].children`; painting the text changes layers without adding a UIKit
+child, so the remaining tree discrepancy requires evidence of the missing
+public nodes.
