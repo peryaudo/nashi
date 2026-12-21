@@ -179,6 +179,7 @@ When a candidate asks while another responder of the same window is first respon
   `focus_transfer_plain_bystanders` records the initial candidate read and incumbent resignation only, with no
   post-resignation eligibility reads. These observations explain the combined logs together with
   `focus_transfer_queries`, which records five total candidate reads in an isolated successful transfer.
+- What these goldens leave open about the passes is listed under "Open" (O1, O2) below.
 - `focus_nested_eligibility_traversal` records one initial candidate read and then four repeats of parent, sibling;
   after reordering, four repeats of sibling, parent. The candidate and its siblings under the key-input parent and
   the child of a hidden plain container receive no further reads. Hidden and ineligible key-input views under that
@@ -274,6 +275,36 @@ When a candidate asks while another responder of the same window is first respon
 - `key_input_leading_combining_mark` confirms that inserting a base before an initial combining mark advances the
   insertion point past the joined cluster. Deletion removes both scalars, and the next insertion is at the start.
 
+## Open: eligibility passes not settled by the goldens
+
+The R4 passes are recorded only for the setups below. Everything outside them is open: it is not verified against the
+oracle, and nobody may treat the target's answer there as matching. Where a point is open, the target makes the fewest
+eligibility reads that every recorded golden still allows. It never adds reads to cover a case nobody observed.
+
+- O1 Transfer to a non-control view that adopts `UIKeyInput`, counted apart from the first acquisition.
+  Recorded: `focus_transfer_key_input_bystanders` resets its counts after the incumbent's acquisition. It shows one
+  candidate read before the incumbent's resignation, none during it, and four passes after it returns. In those passes
+  the incumbent and the candidate alternate, and the other key-input view of the same container is read. The incumbent
+  there is itself a key-input custom view, and every view is a direct subview of the controller's view with a zero frame.
+  `focus_view_candidate_order` adds up the logs of both acquisitions, so it does not separate them on its own.
+  Unspecified: confirm with a probe. Two cases are open. (a) The incumbent is a field or a plain eligible view: are
+  there still four passes after resignation, and are any of the incumbent's reads among them? (b) The incumbent is in
+  another container, deeper than the candidate: what is the order of reads? A probe tells these answers apart by
+  logging each read against the incumbent's resignation (before, during or after it). It resets the log after the first
+  acquisition, and it records the counts for each view.
+- O2 Hidden key-input views, and ineligible ones, under a visible plain parent.
+  Recorded: `focus_plain_parent_eligibility_order` and `focus_plain_parent_eligibility_reversed` cover one plain parent
+  that holds the candidate, a hidden key-input view and an ineligible key-input view. Leaves only, with no window
+  change during the call. In both sibling orders the hidden view gets no read and the ineligible view gets four.
+  Unspecified: confirm with a probe. Four cases are open. (a) The hidden or ineligible key-input view has key-input
+  children of its own: does the walk descend below a hidden key-input view, or below an ineligible one? (b) The plain
+  parent itself is visible but has `alpha == 0`, or it lies under a hidden plain grandparent. (c) The view becomes
+  hidden or eligible during one of the four passes. (d) Under a key-input parent, `focus_nested_eligibility_traversal`
+  cannot tell two answers apart: are hidden and ineligible children filtered out themselves, or does the walk stop at
+  the key-input parent? A probe for each case records the order of reads per view and which view ends up focused.
+
+The gaps file names O1 and O2 under "Not verified against the oracle".
+
 ## Unspecified (outside the rules)
 
 - U10: editing events, notifications and change delegate calls during insertion and deletion; count each for a focused
@@ -292,40 +323,22 @@ When a candidate asks while another responder of the same window is first respon
 ## Probe coverage
 
 The member and type compile probes in TouchEvents and KeyboardNotifications stay the compile probes that
-`api-docs/UIKit.json` names; TextInput adds compile probes for subclass overrides of the five responder members, for the
-inherited frame initializer of the field, and for `UIControl.isEnabled`. The public behavior probes listed in each rule's
-evidence line cover R1–R9.
+`api-docs/UIKit.json` names. TextInput adds compile probes for subclass overrides of the five responder members, for
+the field's inherited frame initializer, and for `UIControl.isEnabled`. The public behavior probes in each rule's
+evidence line cover R1–R9. The set of public probes is closed. Points that would need a new probe go under "Open",
+"Unspecified" or "Not probed", and the gaps file names them.
 
-Further public cases with oracle goldens:
+The public cases beyond the first evidence line of each rule, all with oracle goldens under
+`conformance/goldens/UIKit/TextInput/`:
 
 | Rule | Public cases |
 |---|---|
-| R1 | `focus_plain_kinds` checks additional responder subclasses, and `focus_never_focused_field` checks resignation before acquisition both attached and detached. |
-| R2 | `focus_hidden_ancestor`, `focus_zero_alpha`, and `focus_detached_field_acquisition` vary hierarchy visibility, transparency and window membership. |
-| R3 | `focus_repeated_field_delegate_refusal` changes the delegate's decision after acquisition, and `focus_independent_mixed_windows` mixes field and custom-view focus across windows. |
-| R4 | `focus_plain_candidate_order` and `focus_control_candidate_order` record candidate eligibility reads relative to incumbent resignation. `focus_field_transfer_delegate` records transfer refusal, permission and return to a field with a delegate. |
-| R5 | `focus_disabled_delegate_queries`, `focus_detached_delegate_queries`, and `focus_disable_incumbent` distinguish eligibility, delegate calls and loss of existing focus. |
-| R6 | `focus_removal_willing_order`, `focus_hide_incumbent_window`, `focus_move_same_window`, and `focus_remove_field_order` record resignation and window callback order or focus after each hierarchy change. |
-| R7 | `focus_action_field_receiver` and `focus_action_field_sender_parent` distinguish a focused field's selector from one implemented only by the sender's parent. |
-| R8 | `key_input_separator_scalars` records the exact scalars after assignment and insertion of each separator, and `key_input_storage_transitions` checks the getter and presence of text across successive assignments. |
-| R9 | `key_input_unfocused_cursor`, `key_input_cursor_after_resignation`, `key_input_joining_scalar`, and `key_input_zwj_empty_insert` vary the insertion point, separate combining-scalar insertion, empty insertion and cluster deletion. |
-
-The additional holdout coverage in this area samples transparent-view acquisition, detached field delegate
-eligibility, removal and reattachment with willing resignation, separator normalization, and unfocused
-cursor operations with other inputs. These cases await oracle observation along with the public cases.
-
-
-Further public cases with oracle goldens:
-
-- R2: `focus_attached_controller` records whether an eligible view controller whose view is attached to a shown window can acquire focus.
-- R4: `focus_control_candidate_refusal` counts eligibility reads by a key-input control when no incumbent exists and when an incumbent refuses. `focus_view_candidate_order` records eligibility reads of a key-input view relative to entry into and return from the incumbent's successful resignation.
-- R5: `focus_disable_refusing_field` records resignation eligibility and delegate calls before and after disabling a focused field whose delegate refuses to end editing, together with the focus and resignation calls made by disabling.
-- R9: `key_input_leading_combining_mark` records scalars when a base scalar is inserted before an initial combining mark, followed by deletion and another insertion to locate the resulting insertion point.
-
-
-Further public cases with oracle goldens:
-
-- R4: `focus_transfer_key_input_bystanders` and `focus_transfer_plain_bystanders` isolate a successful transfer
-  with eligibility read counts for six responders, partitioned around the incumbent's resignation.
-- R2 and R5: `focus_detached_acquisition_queries` and `focus_hidden_window_acquisition_queries` isolate
-  acquisition attempts, recording custom-view and field eligibility reads and field delegate calls.
+| R1 | `focus_plain_kinds`, `focus_never_focused_field` |
+| R2 | `focus_hidden_ancestor`, `focus_zero_alpha`, `focus_detached_field_acquisition`, `focus_attached_controller`, `focus_detached_acquisition_queries`, `focus_hidden_window_acquisition_queries`, `focus_previously_shown_window_queries` |
+| R3 | `focus_repeated_field_delegate_refusal`, `focus_independent_mixed_windows` |
+| R4 | `focus_plain_candidate_order`, `focus_control_candidate_order`, `focus_view_candidate_order`, `focus_control_candidate_refusal`, `focus_transfer_key_input_bystanders`, `focus_transfer_plain_bystanders`, `focus_nested_eligibility_traversal`, `focus_plain_parent_eligibility_order`, `focus_plain_parent_eligibility_reversed`, `focus_plain_field_bystander_queries`, `focus_subclass_field_bystander_queries`, `focus_field_transfer_delegate` |
+| R5 | `focus_disabled_delegate_queries`, `focus_detached_delegate_queries`, `focus_disable_incumbent`, `focus_disable_refusing_field` |
+| R6 | `focus_removal_willing_order`, `focus_hide_incumbent_window`, `focus_move_same_window`, `focus_remove_field_order` |
+| R7 | `focus_action_field_receiver`, `focus_action_field_sender_parent` |
+| R8 | `key_input_separator_scalars`, `key_input_storage_transitions` |
+| R9 | `key_input_unfocused_cursor`, `key_input_cursor_after_resignation`, `key_input_joining_scalar`, `key_input_zwj_empty_insert`, `key_input_leading_combining_mark` |

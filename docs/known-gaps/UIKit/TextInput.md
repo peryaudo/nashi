@@ -34,9 +34,24 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 - Declared with `UIKeyInput` (KeyboardNotifications) and unimplemented; no probe covers it.
 
+## Not verified against the oracle
+
+The goldens record the eligibility passes that follow a successful acquisition by a key-input view only in the setups
+that memo R4 cites. Outside those setups the target does the fewest reads the recorded goldens allow. It is not
+verified against the oracle, and nobody may count it as matching:
+
+- Memo O1. When focus moves to a non-control view that adopts `UIKeyInput`, the order of eligibility reads against the
+  incumbent's resignation, counted apart from the reads of the first acquisition. The order is recorded only for a
+  key-input incumbent among sibling views of one container. A field or plain incumbent is open, and so is an incumbent
+  in another container.
+- Memo O2. The eligibility reads of hidden and ineligible key-input views under a visible plain parent. They are
+  recorded only for childless views and a plain parent that is visible and opaque. Open: whether the walk descends
+  below a hidden or ineligible key-input view; a transparent parent, or one under a hidden grandparent; a view that
+  changes during the passes; and, under a key-input parent, whether such children are filtered out or the walk stops
+  at the parent.
+
+A review finding that would need a new probe is listed here as open.
+
 ## Not established
 
 The memo's Not probed section records the remaining focus and cursor cases. U10 and U12 remain outside the rules.
-
-`make conform FILTER=UIKit/TextInput` reported 64/64 public probes passing, and
-`make conform FILTER=UIKit/TouchEvents` reported 213/213 public probes passing.
