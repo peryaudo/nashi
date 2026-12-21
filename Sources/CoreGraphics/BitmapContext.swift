@@ -732,18 +732,46 @@ public final class CGContext: Hashable {
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
         UInt8((Int(a) * Int(amount) + Int(b) * (255 - Int(amount)) + 127) / 255)
     }
-    // Layer corners retain their radius even when the contour crosses itself.
+    // LayerRender U4 locates the rounded contour's fill boundary in device space.
+    // Clips use the full contour independently of the fill limit.
+    private static let roundedLayerFillExtentLimit: CGFloat = 654_165_548.9289021
+
+    private func layerFillExtentFits(width: CGFloat, height: CGFloat) -> Bool {
+        let limit = CGFloat(Int32.max)
+        return width.isFinite && height.isFinite && width <= limit && height <= limit
+    }
+
     package func fillLayerBounds(_ rect: CGRect, radius: CGFloat) {
         beginPath()
-        guard validTransform else { return }
-        let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius, clampingRadii: false)
-        draw(shape.applying(ctm), rule: .winding, clear: false)
+        guard validTransform, rect.origin.x.isFinite, rect.origin.y.isFinite else { return }
+        if radius <= 0 {
+            let width = abs(ctm.a) * rect.width + abs(ctm.c) * rect.height
+            let height = abs(ctm.b) * rect.width + abs(ctm.d) * rect.height
+            guard layerFillExtentFits(width: width, height: height) else { return }
+            // Preserve the stored extent when adding it to the origin loses precision.
+            if (rect.width > 0 && rect.minX == rect.maxX) || (rect.height > 0 && rect.minY == rect.maxY) {
+                saveGState()
+                translateBy(x: rect.origin.x, y: rect.origin.y)
+                fill(CGRect(origin: .zero, size: rect.size))
+                restoreGState()
+            } else {
+                fill(rect)
+            }
+            return
+        }
+        let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius,
+                                              clampingRadii: false, omittingNonfiniteCorners: true).applying(ctm)
+        let extent = shape.finiteContours.controlBounds
+        let limit = Self.roundedLayerFillExtentLimit
+        guard extent.width < limit && extent.height < limit else { return }
+        draw(shape, rule: .winding, clear: false)
     }
 
     package func clipLayerBounds(_ rect: CGRect, radius: CGFloat) {
         beginPath()
-        guard finiteTransform else { return }
-        let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius, clampingRadii: false).applying(ctm)
+        guard finiteTransform, rect.origin.x.isFinite, rect.origin.y.isFinite else { return }
+        let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius,
+                                              clampingRadii: false, omittingNonfiniteCorners: true).applying(ctm)
         intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
     }
 

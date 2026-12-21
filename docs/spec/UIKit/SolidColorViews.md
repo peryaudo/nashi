@@ -6,7 +6,7 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-19): all 476 public probes have oracle goldens. The Linux baseline
+State of this memo (2026-12-20): all 478 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 The target conformance run on 2026-12-19 reported 398/398 public probes passing.
@@ -19,8 +19,10 @@ reported 441/460 PASS (19 FAIL), with all 398 baseline probes passing. After
 correcting rectangular fills for finite negative radii beyond Float range,
 the target reported 444/460 PASS (16 FAIL). With U25 the target reported
 460/476 PASS (16 FAIL), including all sixteen new ordinary-radius probes. The remaining
-failures involve extreme positive finite radii and are recorded in
-[known gaps](../../known-gaps/UIKit/SolidColorViews.md).
+failures involved extreme positive finite radii. The subsequent radius power sweeps
+received oracle goldens at `ff44463d4b`. With the device-space fill model
+described in LayerRender U4, the target run reported 478/478 PASS, resolving
+the previously recorded extreme-radius failures.
 
 ## Sources
 
@@ -137,8 +139,10 @@ nonfinite behavior is in U21. The same contour can enclose area when a bounds ax
 zero (U22). U24 rules out the finite single-precision range as a sufficient
 criterion for drawing a positive radius and observes rectangular coverage for
 the tested large negative finite radii. The target uses rectangular backgrounds
-for finite nonpositive radii without converting them to Float. For positive
-radii it retains the U23 model outside this item's required range.
+for finite nonpositive radii without converting them to Float. Positive
+radii retain the unclamped contour for clipping within finite Float range,
+while background filling additionally depends on device-space geometry
+(see LayerRender U4).
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
@@ -547,17 +551,18 @@ all-around clip, set clipping before adding the child and compare with the later
 
 ## Not probed
 
-- The precise finite-radius transition remains awaiting oracle answers.
+- The precise finite-radius transition for different device-space contours.
   The paired `radius_power_sweep_background` and `radius_power_sweep_clip`
-  probes repeat U24's view geometry and sample positions at all powers
-  from 2^27 through 2^40. They record the stored radii, tree and RGBA
-  coverage for each power. Independent direct CALayer probes refine the
-  observed transition around adjacent representable inputs, vary bounds
-  origin and dimensions, and test reciprocal-radius context scaling with
-  an unmasked child control. See [LayerRender](../QuartzCore/LayerRender.md)
-  under Pending oracle observations.
-- Rendering layers with nonfinite affine transforms is covered by the pending
-  direct CALayer observations in [LayerRender](../QuartzCore/LayerRender.md).
+  goldens at `ff44463d4b` show eight red background samples and seven blue
+  then red clip samples at 2^27 and 2^28. At 2^29 through 2^40 the background
+  samples are white and the clip samples are seven blue then white. Direct
+  CALayer probes establish the local transition for one geometry and
+  demonstrate its dependence on context scale (LayerRender U4). Bisection
+  at varied bounds dimensions, origins and context scales is needed to
+  determine the numerical contour limit without assuming the measured radius
+  applies to all geometry.
+- Rendering layers with nonfinite affine transforms is observed in
+  [LayerRender](../QuartzCore/LayerRender.md) U5.
 - Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3. UIView alpha
   assignments with nonfinite values have no separate observation here.
 - `isOpaque` set by hand with a translucent color (D17): the same tree with both values.

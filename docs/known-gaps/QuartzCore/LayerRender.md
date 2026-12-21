@@ -1,16 +1,16 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # QuartzCore/LayerRender
 
-The direct-render public probes cover receiver placement, context alpha
-and blend mode, and nonfinite opacity. The target area's focused conformance
-run reported 8/8 PASS, with no public probes left failing. The declaration probe
-`QuartzCore/CALayer/compile_CALayer_render_in` previously passed on target (1/1).
-The public solid-color observations belong to `UIKit/SolidColorViews`;
-that area's target work is tracked separately.
+The focused target conformance run for QuartzCore/CornerRadiusExtremes
+reported 81/81 PASS, including the eight earlier direct-render probes
+and all 73 extreme-radius and geometry additions. The declaration probe
+`QuartzCore/CALayer/compile_CALayer_render_in` previously passed on target.
 
-The rectangular solid-color renderer leaves positive corner radii, borders,
-image contents, non-affine descendant transforms, and depth ordering by
-nonzero descendant `zPosition` to the subsequent rendering work. Rendering
-a visible child with nonzero `zPosition` traps. The direct receiver/context
-observations are summarized in
-[the spec memo](../../spec/QuartzCore/LayerRender.md#oracle-answers).
+The solid-color rendering model covers rectangular and rounded backgrounds
+and clips, affine descendant geometry, and context alpha and blend mode.
+The measured extreme-radius transition, the working device-space extent
+model, and the remaining unprobed cases are described in the
+[spec memo](../../spec/QuartzCore/LayerRender.md#extreme-rendering-oracle-answers).
+Borders, non-affine descendant transforms, and depth ordering by nonzero
+descendant `zPosition` remain separate rendering work. Rendering a visible
+child with nonzero `zPosition` traps.

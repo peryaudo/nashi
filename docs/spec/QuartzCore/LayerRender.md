@@ -32,8 +32,9 @@ unclamped nonzero-winding rounded contour described in SolidColorViews U11
 and U13. A finite negative radius uses a rectangle (U12–U13). Nonfinite
 radii omit the background, with rectangular clipping for negative infinity and
 no additional clip for NaN or positive infinity (SolidColorViews U21). The same
-contour applies to empty bounds (U22), and positive radii outside the modeled
-finite single-precision range render as positive infinity (U23). The exterior
+contour applies to empty bounds (U22), and at unit context scale positive
+radii outside the finite single-precision range render as positive infinity
+(U23). The exterior
 antialiasing of oversized radii remains unresolved in that memo. Borders,
 non-affine transforms, nonzero descendant `zPosition`, and image contents
 require their own rendering work.
@@ -87,10 +88,69 @@ The following observations come from the public LayerRender goldens.
 Holdout coverage repeats receiver coordinate placement and context global
 alpha interaction using other geometry and colors.
 
-## Pending oracle observations
+## Extreme rendering oracle answers
+
+- U4. In `extreme_radius_powers_background`, all eleven samples are opaque
+  at 2^27 and 2^28, and clear at 2^29 through 2^40. The paired clip probe
+  records eleven opaque child samples at every power. In
+  `extreme_radius_transition`, the local unit-scale, 40×40 background
+  transition is between Double bit patterns `41b37ee32a76e643` and
+  `41b37ee32a76e644` (about 327082794.464451). These adjacent values round
+  to the same Float. The unscaled clips retain all eleven samples across
+  this transition, and at scale 16/radius retain only the center sample;
+  the corresponding unmasked children retain all eleven samples.
+  `extreme_radius_geometry_background` and its clip counterpart show
+  that at 2^27, 2^30, 2^32, 2^35 and 2^40, reciprocal-radius scaling
+  retains the center background and clip sample and clears the ten
+  exterior samples, for all three tested origin and width combinations.
+  At unit scale, each background is opaque at 2^27 and clear at the four
+  larger powers, while each clip retains all samples. The background
+  omission therefore depends on device-space geometry, and the clip can
+  retain a contour whose background is omitted. These observations do
+  not establish the exact transition for other geometry or the numeric
+  operation that produces it. The target models the transition as a limit
+  on either axis of the rounded contour's device-space control bounds. For
+  the centered 40-point square at unit scale, the span is twice the radius
+  minus 40, so the adjacent radii imply a first excluded span of
+  654165548.9289021. This is a working model of the local measurement;
+  refining the transition at other geometry would test the span rule.
+- U5. The `geometry_receiver_position_*`, `geometry_receiver_anchor_*`,
+  `geometry_receiver_affine_scale_*` and `geometry_receiver_affine_translation_*`
+  goldens retain the sampled ordinary receiver coverage across the extreme
+  values, consistent with U1. The descendant position, anchor and affine
+  translation series record clear samples. The descendant affine scale
+  series records ordinary-color horizontal coverage at both signs of 2^24
+  and clear samples at both signs of 2^31 and 2^40, greatest finite values,
+  signed infinities and NaN. The exact finite transition is unmeasured.
+- U6. `geometry_receiver_bounds_origin_positive_infinity` and its negative
+  counterpart record the overflowing child with and without masking and no
+  red background, for radius zero and 8. Finite extreme receiver origins
+  also omit red background but masking clears the child samples.
+  `geometry_receiver_bounds_size_positive_infinity` records no red for
+  radius zero and no child when masked. At radius 8, sample (12,12) is red
+  with and without masking, and the masked child is absent. Negative infinite
+  width standardizes to negative infinite origin, leaving the child
+  unmasked. The target omits corners with nonfinite centers when building a
+  rounded contour and ignores masks whose bounds origin is nonfinite.
+- U7. The receiver finite bounds-size series paints red at positive 2^24,
+  omits red at positive 2^31 and 2^40 and the greatest finite width, and
+  retains clipping of the child to the remaining finite sides. Descendant
+  finite bounds sizes at either sign of 2^24 likewise paint red, with no
+  observed blue samples; both signs of 2^31 and 2^40 are clear. The
+  `geometry_descendant_bounds_origin_greatest_positive` and negative
+  counterpart record red at five samples for an unmasked radius-zero
+  descendant, and clear samples for the other three radius/mask combinations.
+  The target preserves a rectangular fill's stored extent when addition of
+  the origin would otherwise collapse it, while clipping uses the original
+  contour. The separate limits of large-coordinate fill and clip remain
+  to be determined.
+
+## Extreme rendering probes
 
 The following public probe additions address the transition in SolidColorViews
-U24 and rendering of extreme geometry. Their results are still pending.
+U24 and rendering of extreme geometry. Oracle goldens are recorded at
+`2125f5e9e2`. The target run for QuartzCore/CornerRadiusExtremes reported
+81/81 PASS.
 
 - The paired `extreme_radius_powers_*` probes use each power from 2^27 through
   2^40 on a 40×40 receiver with a fixed 64×64 bitmap. One draws the
@@ -131,3 +191,18 @@ U24 and rendering of extreme geometry. Their results are still pending.
 The holdout coverage also repeats the radius geometry and scaling experiments
 and the extreme-geometry rendering experiments with other input values and
 geometry. Its files are under `conformance/holdout/`.
+
+## Not probed
+
+- Refine the U4 transition at other bounds sizes, shifted origins, and
+  context scales, recording the adjacent Double bit patterns as in
+  `extreme_radius_transition`. A limit on control span is consistent with
+  the sampled scaling and geometry comparisons, but the precise rule
+  remains a model. Also test reciprocal scaling when a finite radius
+  exceeds Float range, where U23 only establishes unit-scale results.
+- The U5 and U7 finite rectangular fill limit is bracketed between the
+  device extents of the drawn and omitted rectangles. The implementation
+  uses the signed 32-bit coordinate range for rectangular fills. A
+  fixed bitmap with a rectangle intersecting the viewport and an
+  independently varied extent, swept through the bracket, would locate
+  the boundary for fills and compare it with the rounded contour limit.

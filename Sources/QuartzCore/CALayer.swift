@@ -653,8 +653,7 @@ open class CALayer: NSObject, NSSecureCoding {
             (cornerRadius <= 0 || Float(cornerRadius).isFinite)
         if finiteRenderingRadius, let backgroundColor {
             ctx.setFillColor(backgroundColor)
-            if cornerRadius > 0 { ctx.fillLayerBounds(bounds, radius: cornerRadius) }
-            else { ctx.fill(bounds) }
+            ctx.fillLayerBounds(bounds, radius: cornerRadius)
         }
         if masksToBounds && finiteRenderingRadius && cornerRadius > 0 {
             ctx.clipLayerBounds(bounds, radius: cornerRadius)

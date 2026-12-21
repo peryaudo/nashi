@@ -83,7 +83,8 @@ struct PathCore {
     }
 
     static func roundedRectangle(_ rect: CGRect, radiusX: CGFloat, radiusY: CGFloat,
-                                 allowingNonfiniteRadii: Bool = false, clampingRadii: Bool = true) -> PathCore {
+                                 allowingNonfiniteRadii: Bool = false, clampingRadii: Bool = true,
+                                 omittingNonfiniteCorners: Bool = false) -> PathCore {
         precondition(allowingNonfiniteRadii || (radiusX.isFinite && radiusY.isFinite))
         let rx = clampingRadii && !radiusX.isNaN ? min(max(0, radiusX), rect.width / 2) : radiusX
         let ry = clampingRadii && !radiusY.isNaN ? min(max(0, radiusY), rect.height / 2) : radiusY
@@ -95,6 +96,7 @@ struct PathCore {
             (CGPoint(x: rect.minX + rx, y: rect.maxY - ry), CGFloat.pi / 2),
             (CGPoint(x: rect.minX + rx, y: rect.minY + ry), CGFloat.pi)
         ] {
+            if omittingNonfiniteCorners && (!center.x.isFinite || !center.y.isFinite) { continue }
             path.addArc(center: center, radiusX: rx, radiusY: ry, start: start, sweep: .pi / 2, allowingNonfiniteGeometry: allowingNonfiniteRadii)
         }
         path.elements.append(.close)
