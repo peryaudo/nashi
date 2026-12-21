@@ -177,7 +177,18 @@ The first clear and inactive-dismissal probes disagreed between oracle runs and 
 - The revised `state_on_appear` records the event order owner with empty query, content with empty query, appearance assignment to "ap", owner and content with "ap", Apple row, Apricot row. Before the appearance assignment the content observer records one event-log snapshot and the outer observer two. After the second content evaluation but before the row bodies, content records three and outer two. After the rows, each observer (including both row observers) records one. The probe records the event-log snapshots without the intermediate preference values.
 - The full SystemFont trees record an initial nonempty query with a 20-by-20 clear image before the magnifier (e.g. `search_transition_initial_binding`). When a previously empty field is assigned a nonempty query, the clear image is 19.666667 by 19 and follows the magnifier (`search_transition_binding_update`). In `search_transition_key_clear_prompt` the initial clear image remains in the tree after clearing and the magnifier measures 20.333333 by 18.666667. These dimensions exclude the surrounding private containers.
 
+## SystemFont quarantine repair observations
+
+The independent replacement recording families for the original empty → `"ap"` → empty transitions establish these additional answers:
+
+- T7: `search_transition_clear_binding_field_state` records the bound and field text returning to empty, no writes, the placeholder property remaining `"Search"` and zero search bars throughout. `search_transition_clear_binding_view_frames` records all four rows returning at their original frames. `search_transition_clear_binding_uikit_layout` records unchanged bar, field and scroll frames and zero scroll insets. `search_transition_clear_binding_body_counts` records owner and content counts of 3 after clearing, Apple, Apricot and Banana counts of 1, and Cherry count of 2.
+- T14: `search_transition_dismiss_inactive_field_state` records empty bound and field text after dismissal, one write of `""` and false activation in both owner and child throughout. This extends the observed contradiction of D9 to a query assigned after mount. `search_transition_dismiss_inactive_view_frames` records all four rows returning to their original frames, and `search_transition_dismiss_inactive_uikit_layout` records unchanged UIKit frames and zero scroll insets.
+
+The inactive-dismissal body-count family remains quarantined because three oracle runs did not agree.
+
 ## Not probed
+
+- The clear-binding count golden does not establish the rule for retaining or reevaluating returning row bodies. Clearing other filters, such as `"ch"`, or reordering the original rows before filtering, and recording per-row evaluations and appearances would distinguish identity retention from reuse by position.
 
 - Typed text, focus by touch, the cancel button and `dismissSearch` during interaction: the oracle's host app cannot drive them (U1–U5 only on the target).
 - A binding whose setter rewrites the value it receives (for example to upper case) so that the field and the state may keep feeding each other; at most the probes the first

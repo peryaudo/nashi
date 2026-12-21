@@ -29,4 +29,9 @@ The probe repair discards the two quarantined public ids through `tools/conform 
 - `view_frames` records the local and outer geometry preferences.
 - `structure` records the complete structural snapshots.
 
-The quarantine report identifies disagreement of the combined records, without identifying which individual family varied. Independent three-run oracle judgments can now identify disagreement by family while giving the other observations their own goldens. The transitions and every original recording key are retained across these probes. The holdout coverage for the area is also repaired under `conformance/holdout/`. The new oracle result is still required to determine which recording families are repeatable and whether any remaining disagreement needs further narrowing.
+The oracle produced goldens for nine of the ten public replacement probes. `search_transition_dismiss_inactive_body_counts` remains quarantined because its three oracle runs did not agree. The independent count recording already excludes frames, field state and snapshots, so the remaining disagreement is within cumulative body evaluations. Without repeatable counts, exact inactive-dismissal evaluation counts for this sequence cannot be judged under §7.2.
+
+The new SystemFont judge reports 23/76 passing, 52 failures and one quarantined. Both `field_state`, both `uikit_layout` and both `view_frames` replacements pass. Three new failures accompany the 49 pre-existing differences described above:
+
+- `search_transition_clear_binding_body_counts`: after clearing, the oracle records Banana evaluated once and Cherry twice. The target evaluates both twice. The observations do not establish which returning rows are reevaluated or retained in other filtered lists.
+- `search_transition_clear_binding_structure` and `search_transition_dismiss_inactive_structure`: the initial large title width is 74.333333 points on the oracle and 77.666667 on the target, and the inline title measures 37 versus 39. These are the existing system-font metric differences.
