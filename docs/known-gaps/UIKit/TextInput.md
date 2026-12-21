@@ -38,5 +38,5 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 The memo's Not probed section records the remaining focus and cursor cases. U10 and U12 remain outside the rules.
 
-`make conform FILTER=UIKit/TextInput` reported 62/62 public probes passing, and
+`make conform FILTER=UIKit/TextInput` reported 64/64 public probes passing, and
 `make conform FILTER=UIKit/TouchEvents` reported 213/213 public probes passing.

@@ -60,10 +60,10 @@ open class UIResponder: NSObject {
         window.focusedResponder = self
         focusOwner = window
         didAcquireFocus()
-        if participatesInKeyInputEligibilityScan {
+        if self is UIView && self is UIKeyInput {
             for _ in 0..<4 { window.scanKeyInputEligibility(in: window) }
         }
-        return true
+        return focusOwner?.focusedResponder === self
     }
     open func resignFirstResponder() -> Bool {
         guard let window = focusOwner, window.focusedResponder === self,

@@ -157,11 +157,12 @@ When a candidate asks while another responder of the same window is first respon
 
 - The base `resignFirstResponder()` on the first responder answers what `canResignFirstResponder` answers: `true` gives
   the role up, `false` keeps it.
-- A successful acquisition by a custom key-input view includes four passes over the visible hierarchy in the same
+- A successful acquisition by a key-input view, including a text field, includes four passes over the visible hierarchy in the same
   window, reading custom key-input views in subview order and stopping descent at those views. Hidden views and their
   descendants, including views of a hidden window, are skipped. Visible ineligible custom key-input views are read
   in each pass; their refusal does not change focus. Plain views, text fields and views of other windows receive no reads.
   An acquisition by a plain view makes no such passes. The passes follow successful incumbent resignation on transfer.
+  The acquisition's return value reflects the receiver's focus after the eligibility callbacks, as required by D1.
   The initial eligibility read is the only candidate read on refusal. `focus_control_candidate_refusal` confirms 5
   candidate reads for an acquisition without an incumbent and 1 when the incumbent refuses. For a field subclass
   whose override returns `super.canBecomeFirstResponder`, 1 for a successful acquisition and 1 for a refused one, with one
@@ -185,12 +186,10 @@ When a candidate asks while another responder of the same window is first respon
 - `focus_plain_parent_eligibility_order` and `focus_plain_parent_eligibility_reversed` confirm a directly reachable
   hidden custom key-input view receives no reads, while a visible ineligible custom key-input view receives four.
   The four passes follow sibling order in both arrangements, and the candidate remains the only focused view.
-- Unspecified: confirm with a probe — whether acquisition by a field or a field subclass causes the same-window
-  custom key-input eligibility passes. `focus_plain_field_bystander_queries` and
-  `focus_subclass_field_bystander_queries` record eligibility calls on two visible custom key-input views,
-  the field's begin-editing delegate calls, and, for the subclass, its eligibility getter reads. Both record the
-  isolated acquisition with no incumbent and the isolated transfer from one custom view, together with focus results.
-  For a plain field, the delegate callback provides the public observation of eligibility without subclassing it.
+- `focus_plain_field_bystander_queries` and `focus_subclass_field_bystander_queries` confirm that both plain fields and
+  field subclasses cause four passes over the visible custom key-input views after acquisition, with or without an
+  incumbent. The field's begin-editing delegate is consulted once; the subclass's eligibility getter is read once.
+  On transfer these initial reads precede the incumbent's resignation, and the passes follow its return.
 - `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
   permission transferring it, and one should-begin-editing call on transfer back.
 
