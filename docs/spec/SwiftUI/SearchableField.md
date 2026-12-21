@@ -237,4 +237,54 @@ item with an empty item to distinguish the presence of the toolbar modifier
 from the presence of its rendered content. All seven use the same window,
 rows, title, destination registration, and settling interval. Navigation chrome
 uses the system font, so the snapshots belong to `SwiftUI/SystemFont`.
-The answers are pending the oracle recordings.
+The seven oracle recordings are now present. In `first_screen_links_combined`,
+the two row backgrounds at y=168 and 258 precede the 34-point title at y=119.666667.
+The top and bottom material nodes, indicator, refresh region, inline title and
+search icon follow in that order. `first_screen_links_refresh_first` and
+`first_screen_links_toolbar_before_refresh` retain the same public class sequence.
+`first_screen_links_without_refresh` removes the refresh region and its two
+public descendants. `first_screen_links_without_search` removes the bottom
+material's three public nodes and the search icon. Both
+`first_screen_links_without_toolbar` and `first_screen_links_empty_toolbar`
+retain the combined case's public class sequence. These observations settle
+the ordering for the sampled modifier permutations and item contents.
+
+The target run of `make conform FILTER=SwiftUI/SystemFont` reported 17/58 PASS.
+All seven added probes fail to compile because their setup uses `Color.blue`
+and, for the visible toolbar cases, `Color.green`. Those members are not in
+the target's current Color inventory. The hierarchy can instead be measured
+with colors constructed through the available initializer.
+
+### First-screen replay changes
+
+The launch recording in `docs/first-app-trees.md` places the navigation bar
+at y=62 even though the app applies `ignoresSafeArea()` outside the navigation
+stack. Its expanded title is inside the list subtree, after the two row
+backgrounds and before the material nodes. On the target the expanded proposal
+had moved the bar to y=0 and the conditional list had lost its scrolling-list
+layout marker. The navigation container now distinguishes its full frame from
+the safe content region, and an implicit container with a single scrolling
+list retains that marker. The window's effective public child sequence now
+matches in the scenario.
+The `SearchableField` public judge reports 23/23 PASS. `NavigationStack` retains
+33/81 PASS, `FormControls` retains 59/65 PASS, and `ViewCore` retains 234/235
+PASS. The `SystemFont` rerun after these layout changes still reports 17/58
+PASS with the same 41 failing public probes.
+
+The app also mounts a group of controls in a VStack inside a bottom-trailing
+overlay. The app oracle records distinct control origins. Explicit horizontal
+and vertical stacks now establish their own layout mode when built within an
+overlay. The target control origins are distinct, but their y positions and
+the segmented control and slider widths still differ from the recorded tree.
+
+The scenario now reaches the navigation title's accessibility frame comparison.
+Its large title is 155.333333 points wide in the oracle and 159 points wide
+on the target. The existing system-font observations do not establish how to
+derive arbitrary title widths for the simulator's font from the target face.
+
+Not probed: the navigation container's frame and title order with an outer
+`ignoresSafeArea()` applied to a conditional list; the top material image's
+visibility and frame when the same list varies its row height, count and
+whether rows are links; and the geometry of a VStack with a padded Group of
+controls in a bottom-trailing overlay, including the effect of a measured
+width preference on the maximum width offered to the controls.

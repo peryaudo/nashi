@@ -65,6 +65,22 @@ the target begins `UIView, UIView, UIView, UIView, UIImageView`.
 Tree capture succeeds, but the first screen's public node hierarchy and
 order still differed in that replay.
 
+The subsequent navigation and overlay layout changes preserve the full window
+frame while placing the list and bar inside the safe region. Public `UISwitch`,
+`UISlider`, and `UISegmentedControl` nodes are named in the session tree. The
+first-screen oracle recording also exposes both navigation title labels as
+accessibility headers (raw traits 65536, their text as label, null value and
+the title frame). The session snapshot now emits those fields for navigation
+titles. The subsequent build exited 0 (zero errors and warnings) and the
+scenario exited 1 at `tree[0].children[2].accessibility.frame[2]`, expected
+155.333333, got 159.0. The window's effective public child sequence matches; strict title width
+comparison remains open along with the controls' geometry. The app's recorded
+scenario trees also observe public switches with null labels, their control
+frame, raw traits 9007199254740993, and values `"0"` and `"1"` in different
+states. Session snapshots preserve these fields from the mounted switch state.
+Not probed: the accessibility fields for a disabled switch, a custom label,
+or a navigation title whose accessibility frame differs from its root frame.
+
 Oracle record `001797679586372-f1a257b6` in
 `Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key
 window after the minimal app launches. Its screen-sized root view and red child

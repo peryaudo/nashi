@@ -97,3 +97,34 @@ The oracle produced goldens for all six settled-state replacements:
 Each records false for the owner, content, Apple, Apricot, Banana and Cherry during the second 0.12-second interval. These observations establish quiescence for the tested sequences after settling. They leave the cumulative transition evaluation counts unspecified. The only remaining public quarantine for this repair is `search_transition_clear_ch_row_lifecycle`.
 
 The follow-up SystemFont judge reports 33/85 passing, 51 failures and one quarantined. This is six more passes than the preceding judge with the same number of failures. The existing implementation already exhibits the settled-state behavior. The earlier system-font metric and preference-delivery differences remain as recorded above and in the linked area memos.
+
+## First-screen hierarchy replay
+
+The seven first-screen hierarchy probes `first_screen_links_combined`,
+`first_screen_links_empty_toolbar`, `first_screen_links_refresh_first`,
+`first_screen_links_toolbar_before_refresh`, `first_screen_links_without_refresh`,
+`first_screen_links_without_search`, and `first_screen_links_without_toolbar`
+have oracle recordings but fail target compilation on `Color.blue` and, in
+some cases, `Color.green`. They need a setup using the available Color initializer
+before the public hierarchy can be compared. The area run reported 17/58 passing.
+
+The other failures in that run retain the earlier font differences described
+above (`bold_styles`, `unknown_face_comparison`, `list_section_titles`) and
+in the linked area memos:
+
+- `navigation_view_fixed_flag_content`, `navigation_view_fixed_flag_default`,
+  `navigation_view_inner_style`, `navigation_view_item_resize`,
+  `navigation_view_stack_flag_default`, `navigation_view_stack_flag_explicit_style`,
+  `navigation_view_title_change_default`, `navigation_view_title_change_styled`,
+  `navigation_view_titled_default`, `navigation_view_titled_explicit_style`,
+  `navigation_view_titled_stack_style`, `navigation_view_untitled_default`,
+  `navigation_view_untitled_fixed`.
+- `resting_first_screen_chain`, `resting_first_screen_reordered`,
+  `resting_refreshable_fixed`, `resting_refreshable_idle_flag`,
+  `resting_refreshable_titled`, `resting_refreshable_uikit_fixed`,
+  `resting_refreshable_uikit_list`, `resting_searchable_automatic`,
+  `resting_searchable_fixed`, `resting_searchable_prompt`,
+  `resting_searchable_stack`, `resting_searchable_titled`,
+  `resting_searchable_uikit_default`, `resting_searchable_uikit_prompt`,
+  `resting_toolbar_counted_empty`, `resting_toolbar_empty_builder`,
+  `resting_toolbar_empty_view`, `resting_unmodified_list`.
