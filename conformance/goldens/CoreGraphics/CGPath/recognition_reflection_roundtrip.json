@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_reflection_roundtrip",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reflectedRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restoredRecognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "restoredEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e41d0b4d816315da8896c832de0188c8e666747b0e8e3ad7b0c69aa33bf5f0e7"
+}

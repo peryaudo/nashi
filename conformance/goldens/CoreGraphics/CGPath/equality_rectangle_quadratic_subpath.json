@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_rectangle_quadratic_subpath",
+  "records": [
+    {
+      "key": "beforeEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "openEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "openHashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closedHashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df865f87d08f304e708d32a5346a94dacd39e9c47732a2eb5af145e8eeb0835"
+}
