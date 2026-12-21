@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Sheet/compile_sheet",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ec14e328e13b4a7536221d9ec74d6be36e7b32758ed8c3571cf734baa02cf34"
+}
