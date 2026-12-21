@@ -185,6 +185,12 @@ When a candidate asks while another responder of the same window is first respon
 - `focus_plain_parent_eligibility_order` and `focus_plain_parent_eligibility_reversed` confirm a directly reachable
   hidden custom key-input view receives no reads, while a visible ineligible custom key-input view receives four.
   The four passes follow sibling order in both arrangements, and the candidate remains the only focused view.
+- Unspecified: confirm with a probe — whether acquisition by a field or a field subclass causes the same-window
+  custom key-input eligibility passes. `focus_plain_field_bystander_queries` and
+  `focus_subclass_field_bystander_queries` record eligibility calls on two visible custom key-input views,
+  the field's begin-editing delegate calls, and, for the subclass, its eligibility getter reads. Both record the
+  isolated acquisition with no incumbent and the isolated transfer from one custom view, together with focus results.
+  For a plain field, the delegate callback provides the public observation of eligibility without subclassing it.
 - `focus_field_transfer_delegate` records one should-end-editing call per transfer attempt, refusal keeping focus,
   permission transferring it, and one should-begin-editing call on transfer back.
 
