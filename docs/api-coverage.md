@@ -18,8 +18,8 @@ Unattributed member references excluded: 716367.
 | ImageIO | 171 | 163 | 105 | 64.4% | 14/20 | 70.0% |
 | QuartzCore | 47 | 45 | 45 | 100.0% | 4/4 | 100.0% |
 | SwiftData | 447 | 425 | 389 | 91.5% | 15/21 | 71.4% |
-| SwiftUI | 73426 | 69823 | 17230 | 24.6% | 23/97 | 23.7% |
-| UIKit | 28518 | 27107 | 16898 | 62.3% | 68/167 | 40.7% |
+| SwiftUI | 73540 | 69891 | 17672 | 25.2% | 25/98 | 25.5% |
+| UIKit | 28625 | 27197 | 16898 | 62.1% | 68/170 | 40.0% |
 | UserNotifications | 404 | 384 | 247 | 64.3% | 6/13 | 46.1% |
 
 ## Combine
@@ -93,7 +93,7 @@ Unimplemented rows in the top 95% (6).
 
 ## SwiftUI
 
-Unimplemented rows in the top 95% (74).
+Unimplemented rows in the top 95% (73).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
@@ -127,25 +127,23 @@ Unimplemented rows in the top 95% (74).
 | Font | types | 357 | SwiftUI/Font: area is not listed in conformance/TARGET_AREAS.txt |
 | Toggle | types | 344 | SwiftUI/Toggle: area is not listed in conformance/TARGET_AREAS.txt |
 | ProgressView | types | 340 | SwiftUI/ProgressView: area is not listed in conformance/TARGET_AREAS.txt |
-| ToolbarItem | types | 334 | SwiftUI/NavigationStack: area is not listed in conformance/TARGET_AREAS.txt |
+| ToolbarItem | types | 334 | SwiftUI/ToolbarItem: area is not listed in conformance/TARGET_AREAS.txt |
 | EmptyView | types | 327 | SwiftUI/EmptyView: area is not listed in conformance/TARGET_AREAS.txt |
-| ToolbarItem.init(placement:) | members | 320 | SwiftUI/NavigationStack: an unimplemented trap names ToolbarItem.init(placement:content:)<br>SwiftUI/NavigationStack: area is not listed in conformance/TARGET_AREAS.txt |
+| ToolbarItem.init(placement:) | members | 320 | SwiftUI/ToolbarItem: area is not listed in conformance/TARGET_AREAS.txt |
 | ProgressView.init() | members | 314 | SwiftUI/ProgressView: area is not listed in conformance/TARGET_AREAS.txt |
 | EmptyView.init() | members | 310 | SwiftUI/EmptyView: area is not listed in conformance/TARGET_AREAS.txt |
-| NavigationLink | types | 308 | SwiftUI/NavigationStack: area is not listed in conformance/TARGET_AREAS.txt |
+| NavigationLink | types | 308 | SwiftUI/NavigationLink: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(action:) | members | 307 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
 | GeometryReader | types | 297 | SwiftUI/GeometryReader: area is not listed in conformance/TARGET_AREAS.txt |
 | GeometryReader.init() | members | 292 | SwiftUI/GeometryReader: area is not listed in conformance/TARGET_AREAS.txt |
 | Section.init() | members | 278 | SwiftUI/Section: area is not listed in conformance/TARGET_AREAS.txt |
 | Transaction | types | 259 | SwiftUI/Animation: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.clear | members | 246 | SwiftUI/Color: area is not listed in conformance/TARGET_AREAS.txt |
-| NavigationStack | types | 243 | SwiftUI/NavigationStack: area is not listed in conformance/TARGET_AREAS.txt |
 | UIHostingController | types | 230 | SwiftUI/UIHostingController: area is not listed in conformance/TARGET_AREAS.txt |
 | ViewModifier | types | 220 | SwiftUI/ViewModifier: area is not listed in conformance/TARGET_AREAS.txt |
 | EdgeInsets | types | 214 | SwiftUI/EdgeInsets: area is not listed in conformance/TARGET_AREAS.txt |
 | EnvironmentValues | types | 211 | SwiftUI/EnvironmentValues: area is not listed in conformance/TARGET_AREAS.txt |
 | Binding.init(get:set:) | members | 210 | SwiftUI/Binding: area is not listed in conformance/TARGET_AREAS.txt |
-| NavigationStack.init() | members | 199 | SwiftUI/NavigationStack: an unimplemented trap names NavigationStack.init(path:root:)<br>SwiftUI/NavigationStack: an unimplemented trap names NavigationStack.init(root:)<br>SwiftUI/NavigationStack: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(action:label:) | members | 179 | SwiftUI/Button: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.PrimaryText | types | 167 | No area: no api-docs entry |
 | Color.init(uiColor:) | members | 167 | No area: no api-docs entry |
@@ -165,16 +163,17 @@ Unimplemented rows in the top 95% (74).
 | Toggle.init(isOn:) | members | 109 | SwiftUI/Toggle: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.white | members | 104 | No area: no api-docs entry |
 | Picker.init(_:selection:) | members | 102 | SwiftUI/Picker: area is not listed in conformance/TARGET_AREAS.txt |
-| NavigationLink.init(value:) | members | 101 | SwiftUI/NavigationStack: an unimplemented trap names NavigationLink.init(value:label:)<br>SwiftUI/NavigationStack: area is not listed in conformance/TARGET_AREAS.txt |
+| NavigationLink.init(value:) | members | 101 | SwiftUI/NavigationLink: area is not listed in conformance/TARGET_AREAS.txt |
 | RoundedRectangle.init(cornerRadius:style:) | members | 101 | SwiftUI/RoundedRectangle: area is not listed in conformance/TARGET_AREAS.txt |
 | Color.init(red:green:blue:) | members | 94 | No area: no api-docs entry |
 | Animation | types | 84 | SwiftUI/Animation: area is not listed in conformance/TARGET_AREAS.txt |
 | Button.init(_:icon:) | members | 84 | No area: no api-docs entry |
-| ToolbarContent | types | 75 | SwiftUI/NavigationStack: area is not listed in conformance/TARGET_AREAS.txt |
+| ToolbarContent | types | 75 | SwiftUI/ToolbarContent: area is not listed in conformance/TARGET_AREAS.txt |
+| Toggle.init(_:icon:isOn:) | members | 68 | No area: no api-docs entry |
 
 ## UIKit
 
-Unimplemented rows in the top 95% (99).
+Unimplemented rows in the top 95% (102).
 
 | Reference | Kind | Count | Cause |
 |---|---|---:|---|
@@ -187,9 +186,9 @@ Unimplemented rows in the top 95% (99).
 | UILabel.lens | members | 262 | No area: no api-docs entry |
 | UITextView | types | 237 | UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
 | UITraitCollection | types | 216 | UIKit/UITraitCollection: area is not listed in conformance/TARGET_AREAS.txt |
-| UILabel.init() | members | 178 | UIKit/UILabel: an unimplemented trap names UILabel.init(coder:)<br>UIKit/UILabel: an unimplemented trap names UILabel.init(frame:)<br>UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
+| UILabel.init() | members | 178 | UIKit/UILabel: an unimplemented trap names UILabel.init(coder:)<br>UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
 | UIWindowScene | types | 178 | UIKit/UIWindowScene: area is not listed in conformance/TARGET_AREAS.txt |
-| UILabel.init(frame:) | members | 174 | UIKit/UILabel: an unimplemented trap names UILabel.init(frame:)<br>UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
+| UILabel.init(frame:) | members | 174 | UIKit/UILabel: area is not listed in conformance/TARGET_AREAS.txt |
 | UIImage.init(systemName:) | members | 169 | UIKit/UIImage: an unimplemented trap names UIImage.init(systemName:) |
 | UIResponder | types | 166 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIWindow | types | 144 | UIKit/UIWindow: area is not listed in conformance/TARGET_AREAS.txt |
@@ -215,11 +214,12 @@ Unimplemented rows in the top 95% (99).
 | UIBarButtonItem.init(barButtonSystemItem:target:action:) | members | 59 | No area: no api-docs entry |
 | UIBezierPath.init(roundedRect:cornerRadius:) | members | 58 | UIKit/UIBezierPath: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIBezierPath: its compile probe UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_cornerRadius is not listed in conformance/PASSING.txt |
 | UIApplication.willEnterForegroundNotification | members | 57 | No area: no api-docs entry |
-| UIGraphicsImageRenderer.init(size:) | members | 50 | UIKit/UIGraphicsImageRenderer: an unimplemented trap names UIGraphicsImageRenderer.init(size:)<br>UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size is not listed in conformance/PASSING.txt |
+| UIGraphicsImageRenderer.init(size:) | members | 50 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size is not listed in conformance/PASSING.txt |
 | UINavigationBarAppearance | types | 45 | UIKit/UINavigationBarAppearance: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextFieldDelegate | types | 44 | UIKit/UITextFieldDelegate: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:options:) | members | 44 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:)<br>UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIApplication.didBecomeActiveNotification | members | 43 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
+| UISearchBar | types | 42 | UIKit/UISearchBar: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UISearchBar: its compile probe UIKit/UISearchBar/compile_UISearchBar is not listed in conformance/PASSING.txt |
 | UIBarButtonItem.init(customView:) | members | 41 | No area: no api-docs entry |
 | UIControl.Event.valueChanged | members | 40 | No area: no api-docs entry |
 | UIImage.init(systemName:withConfiguration:) | members | 39 | UIKit/UIImage: an unimplemented trap names UIImage.init(systemName:withConfiguration:) |
@@ -230,6 +230,7 @@ Unimplemented rows in the top 95% (99).
 | UIApplication.LaunchOptionsKey | types | 36 | UIKit/UIApplication: area is not listed in conformance/TARGET_AREAS.txt |
 | UISceneSession | types | 36 | UIKit/UISceneSession: area is not listed in conformance/TARGET_AREAS.txt |
 | UIScrollViewDelegate | types | 35 | UIKit/UIScrollViewDelegate: area is not listed in conformance/TARGET_AREAS.txt |
+| UIRefreshControl | types | 33 | UIKit/UIRefreshControl: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIRefreshControl: its compile probe UIKit/UIRefreshControl/compile_UIRefreshControl is not listed in conformance/PASSING.txt |
 | UIView.animate(withDuration:delay:options:animations:completion:) | members | 33 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:options:animations:completion:) |
 | UIImage.init(contentsOfFile:) | members | 32 | UIKit/UIImage: an unimplemented trap names UIImage.init(contentsOfFile:) |
 | UIScene.ConnectionOptions | types | 32 | UIKit/UIScene: area is not listed in conformance/TARGET_AREAS.txt |
@@ -269,7 +270,7 @@ Unimplemented rows in the top 95% (99).
 | UIOpenURLContext | types | 17 | UIKit/UIOpenURLContext: area is not listed in conformance/TARGET_AREAS.txt |
 | UITextView.init() | members | 17 | UIKit/UITextView: an unimplemented trap names UITextView.init(coder:)<br>UIKit/UITextView: an unimplemented trap names UITextView.init(frame:)<br>UIKit/UITextView: area is not listed in conformance/TARGET_AREAS.txt |
 | UIControl.Event.editingChanged | members | 16 | No area: no api-docs entry |
-| UIGraphicsImageRenderer.init(size:format:) | members | 16 | UIKit/UIGraphicsImageRenderer: an unimplemented trap names UIGraphicsImageRenderer.init(size:format:)<br>UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size_format is not listed in conformance/PASSING.txt |
+| UIGraphicsImageRenderer.init(size:format:) | members | 16 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size_format is not listed in conformance/PASSING.txt |
 | UIGraphicsImageRendererFormat | types | 16 | UIKit/UIGraphicsImageRenderer: area is not listed in conformance/TARGET_AREAS.txt<br>UIKit/UIGraphicsImageRenderer: its compile probe UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRendererFormat is not listed in conformance/PASSING.txt |
 | UIImage.SymbolConfiguration.init(paletteColors:) | members | 16 | No area: no api-docs entry |
 | UIImage.init(named:in:with:) | members | 16 | UIKit/UIImage: an unimplemented trap names UIImage.init(named:in:with:) |
@@ -277,6 +278,7 @@ Unimplemented rows in the top 95% (99).
 | UIResponder.keyboardWillShowNotification | members | 16 | UIKit/UIResponder: area is not listed in conformance/TARGET_AREAS.txt |
 | UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) | members | 16 | UIKit/UIView: an unimplemented trap names UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:) |
 | UIWindow.init(windowScene:) | members | 16 | UIKit/UIWindow: area is not listed in conformance/TARGET_AREAS.txt |
+| UIKeyboardType | types | 15 | UIKit/UIKeyboardType: area is not listed in conformance/TARGET_AREAS.txt |
 
 ## UserNotifications
 
