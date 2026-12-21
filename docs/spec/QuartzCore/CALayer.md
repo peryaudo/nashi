@@ -590,9 +590,27 @@ a depth translation of 50, or both in that order. The resulting matrix is
 assigned to the child's transform or the parent's sublayerTransform. Both
 point and rectangle overloads of `convert`, with `to` and `from`, record
 each component's classification and finite value in both directions between
-the child and parent and between the child and a scaled sibling. These
-observations are pending oracle results and distinguish spatial singular
-fallback from degenerate ray intersection.
+the child and parent and between the child and a scaled sibling.
+`convert_zero_y_z_own_perspective_point_to` records inward and outward
+(170, 80) for (20, 15) with the direct zero y scale. Adding the mixed-axis
+rotation gives outward (163.428892, 96.036151) and inward
+(167.989898, 96.037467). Adding both rotation and depth translation gives
+outward (173.905404, 101.061831) and inward (152.447731, 100.039609).
+`convert_zero_y_z_parent_perspective_point_to` records (50, 150) in both
+directions with the direct zero y scale and, with both rotation and
+translation, outward (-92.398720, -14.251857) and inward
+(44.508345, 73.814805). These results are consistent with the forward
+spatial fallback applied to each composed parent map, including the
+ray intersection and pivot translations described above.
+For the zero z scale, the same point probes give two NaNs in the inward
+parent-to-child direction for all four suffixes and finite outward points
+for (20, 15). The corresponding `convert_zero_y_z_own_perspective_rect_to`
+and `convert_zero_y_z_parent_perspective_rect_to` goldens record the infinite
+rectangle sentinel inward for all four suffixes with the input rectangle
+(20, 15, 35, 20). With zero y scale and the mixed-axis rotation, the same
+rectangle goldens record finite inward size (66.482321, 28.065568),
+including after the depth translation. The existing spatial inverse fallback
+and ray intersection reproduce all eight supplemental probes.
 
 ## Not probed
 
