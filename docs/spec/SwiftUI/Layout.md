@@ -298,3 +298,18 @@ Names below are public probes in SwiftUI/Layout.
 - `spacer_layered_alone` records the global frames of a ZStack containing only a Spacer and its child, plus the fitted sizes for a 160 by 90 proposal and an unbounded proposal. These observations complement `spacer_layered`, which has a fixed sibling.
 - `spacer_bounded_flexible_shares` measures three spacers with minima 8, 45 and 17 alongside a flexible rectangle bounded to widths 25 through 70. The 150 and 260 point stack proposals distinguish allocation of the remaining space from equal shares among all children.
 - Color setup uses the documented `Color.init(_:)` from `UIColor` in place of the missing Color constants, and the three aspect ratios in each affected probe have an explicit `[CGFloat]` type. The layout questions and recorded quantities are unchanged.
+
+### Group modifiers and overlay stacks
+
+ViewCore D5 describes applying modifiers to each member of a Group. The first-app
+recorded tree (`docs/first-app-trees.md`) shows distinct control origins. The
+public `SwiftUI/SystemFont` oracle goldens `control_overlay_visible_natural`
+and `control_overlay_hidden_natural` from commit `006e26ea6a` show successive
+toggle origins separated by 52 points, including each member's eight-point padding and stack spacing.
+Distribute frame and padding over the members. Explicit horizontal and vertical
+stacks establish their own axis within an overlay, including when modifiers
+consume their grouped content.
+
+Not probed: a Group with no members or one member under chained frame and
+padding modifiers, and deeply nested explicit stacks inside overlays with
+flexible children and noncenter alignment.

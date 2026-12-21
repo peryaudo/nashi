@@ -276,3 +276,17 @@ The first oracle run also found that ProbeKit rejects empty geometry records. Th
 - The empty hidden label observed in `mixed_types` when a titled pushed destination is covered has not been observed on a longer untitled sequence or after returning all the way to the root. For an initially nonempty titled path, separate the cache’s behavior on an equal assignment from that on a later settled observation without an assignment by recording labels at both steps. Record the bar label text, sizes and visibility after pushing two untitled registered destinations over a titled pushed view, then popping to the root.
 - D14 and what a pop by the path does to views pushed by destination: such views come only by a tap, so no probe can make them. A value link of another type inside a stack bound to an array also lacks a tap observation; for example, activate a String link with an Int-array binding and record the array, the presented view, and any writes.
 - The overflow of items (D26), the look of the bar and of the capsule, and frames during a transition.
+
+### Conditional scrolling content and safe-area chrome
+
+The first-app oracle tree (`docs/first-app-trees.md`) places the navigation bar at y = 62 despite an
+outer ignoresSafeArea, with the expanded title in the list subtree. The public
+`titled_list` golden records the scrolling title placement for a direct list,
+and `safe_area_ignored` records the bar at y = 62 with height 106. Preserve
+the scrolling-list layout property through an implicit container with a single
+visible scrolling list and calculate the bar and content region against the
+host safe area, while the enclosing container extends to the host bounds.
+
+Not probed: a conditional list with an outer ignoresSafeArea on a host with
+nonzero horizontal insets, or a navigation stack whose proposed frame lies
+entirely outside the safe area.

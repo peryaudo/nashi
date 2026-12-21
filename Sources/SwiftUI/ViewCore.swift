@@ -618,7 +618,8 @@ extension Environment: MountProperty {
     var preference: Any?
     fileprivate var childViews: [Child]?
     var geometry: CGRect?
-    fileprivate var switchHasBeenOn = false
+    fileprivate var previousSwitchValue: Bool?
+    fileprivate var switchHasChanged = false
     fileprivate var searchSession: SearchSession?
     fileprivate var listScroll: ListScrollContainer?
     fileprivate var listMeasuredSize: CGSize?
@@ -1426,6 +1427,7 @@ private func nashiSetLayerGaussianBlur(_ layer: CALayer, _ radius: CGFloat, _ op
                 : (visible.isEmpty ? 10 : visible.reduce(gaps) { $0 + $1.idealHeight })
             if visible.contains(where: { $0.sizing != nil }) {
                 var layout = stackLayout(visible.flatMap { $0.members ?? [$0] }, axis: overlays ? nil : false, spacing: nil, alignment: .center, environment: environment)
+                layout.isScrollingList = visible.count == 1 && visible[0].isScrollingList
                 layout.members = visible.flatMap { $0.members ?? [$0] }
                 if isBuildingList { layout.listEntries = visible.flatMap(\.rows) }
                 layout.options = visible.flatMap(\.options)
@@ -1812,28 +1814,40 @@ internal nonisolated struct LayoutModifierView<Content: View>: View, LayoutView,
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        func applyToMembers(_ transform: @MainActor (ViewLayout) -> ViewLayout) -> ViewLayout {
+            guard let members = child.members, members.count > 1 else { return transform(child) }
+            let modified = members.map(transform)
+            let axis = EvaluationContext.overlaysContent.value ? nil : stackAxis.value ?? false
+            var layout = stackLayout(modified, axis: axis, spacing: nil, alignment: .center, environment: environment)
+            layout.members = modified
+            return layout
+        }
         switch operation {
         case let .frame(x, y, alignment):
-            func childSize(_ offer: CGSize) -> CGSize {
-                child.size(CGSize(width: x.proposal(offer.width), height: y.proposal(offer.height)))
+            return applyToMembers { child in
+                @MainActor func childSize(_ offer: CGSize) -> CGSize {
+                    child.size(CGSize(width: x.proposal(offer.width), height: y.proposal(offer.height)))
+                }
+                return ViewLayout(count: child.count, sizing: { offer in
+                    let size = childSize(offer)
+                    return CGSize(width: x.answer(offer.width, child: size.width), height: y.answer(offer.height, child: size.height))
+                }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], draw: { rect in
+                    child.render(in: placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment))
+                })
             }
-            return ViewLayout(count: child.count, sizing: { offer in
-                let size = childSize(offer)
-                return CGSize(width: x.answer(offer.width, child: size.width), height: y.answer(offer.height, child: size.height))
-            }, zeroSpacingEdges: engine.isBuildingList && child.spacer ? child.zeroSpacingEdges : [], draw: { rect in
-                child.render(in: placed(childSize(rect.size), in: rect, alignment: alignment, environment: environment))
-            })
         case let .padding(insets):
             let left = environment.layoutDirection == .rightToLeft ? insets.trailing : insets.leading
             let horizontal = insets.leading + insets.trailing
             let vertical = insets.top + insets.bottom
-            return ViewLayout(count: child.count, sizing: { offer in
-                let size = child.size(CGSize(width: max(0, offer.width - horizontal), height: max(0, offer.height - vertical)))
-                return CGSize(width: max(0, size.width + horizontal), height: max(0, size.height + vertical))
-            }, draw: { rect in
-                child.render(in: CGRect(x: rect.minX + left, y: rect.minY + insets.top,
-                                        width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)))
-            })
+            return applyToMembers { child in
+                ViewLayout(count: child.count, sizing: { offer in
+                    let size = child.size(CGSize(width: max(0, offer.width - horizontal), height: max(0, offer.height - vertical)))
+                    return CGSize(width: max(0, size.width + horizontal), height: max(0, size.height + vertical))
+                }, draw: { rect in
+                    child.render(in: CGRect(x: rect.minX + left, y: rect.minY + insets.top,
+                                            width: max(0, rect.width - horizontal), height: max(0, rect.height - vertical)))
+                })
+            }
         case let .aspect(ratio, mode):
             let ideal = child.size(CGSize(width: CGFloat.nan, height: CGFloat.nan))
             let aspect = ratio ?? (ideal.height > 0 ? ideal.width / ideal.height : 1)
@@ -2067,7 +2081,11 @@ private enum dividerAxis {
 extension VStack: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = dividerAxis.$value.withValue(false) {
-            stackAxis.$value.withValue(false) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+            stackAxis.$value.withValue(false) {
+                EvaluationContext.overlaysContent.withValue(false) {
+                    engine.build(content, node: node.child(0), environment: environment, revision: revision)
+                }
+            }
         }
         return stackLayout(child.members ?? [child], axis: false, spacing: spacing, alignment: Alignment(horizontal: alignment, vertical: .center), environment: environment)
     }
@@ -2075,7 +2093,11 @@ extension VStack: LayoutView {
 extension HStack: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let child = dividerAxis.$value.withValue(true) {
-            stackAxis.$value.withValue(true) { engine.build(content, node: node.child(0), environment: environment, revision: revision) }
+            stackAxis.$value.withValue(true) {
+                EvaluationContext.overlaysContent.withValue(false) {
+                    engine.build(content, node: node.child(0), environment: environment, revision: revision)
+                }
+            }
         }
         return stackLayout(child.members ?? [child], axis: true, spacing: spacing, alignment: Alignment(horizontal: .center, vertical: alignment), environment: environment)
     }
@@ -3091,14 +3113,15 @@ extension Toggle: LayoutView {
             let control = UISwitch(frame: .zero)
             control.isOn = value
             nashiConfigureHostedSwitch(control)
-            node.switchHasBeenOn = node.switchHasBeenOn || value
+            if let previous = node.previousSwitchValue, previous != value { node.switchHasChanged = true }
+            node.previousSwitchValue = value
             let bounds = CGRect(origin: .zero, size: controlRect.size)
             let gray = UIColor(red: 60.0 / 255, green: 60.0 / 255, blue: 67.0 / 255, alpha: 76.0 / 255)
             let green = UIColor(red: 52.0 / 255, green: 199.0 / 255, blue: 89.0 / 255, alpha: 1)
             _ = formPart(in: control, frame: bounds, color: gray, radius: 14)
-            let overlay = formPart(in: control, frame: bounds, radius: 14)
+            let overlay = formPart(in: control, frame: bounds, color: value && !node.switchHasChanged ? green : nil, radius: 14)
             let fill = UIImageView(frame: CGRect(x: value ? 0 : -9 * bounds.width, y: 0, width: 10 * bounds.width, height: 31))
-            fill.isHidden = !node.switchHasBeenOn
+            fill.isHidden = !node.switchHasChanged
             overlay.addSubview(fill)
             let symbols = formPart(in: overlay, frame: bounds)
             let off = UIImageView(frame: CGRect(x: 48, y: 14, width: 0, height: 0))
@@ -3956,13 +3979,20 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         }, draw: { rect in
             let safe = engine.detachedSheetInsets ?? engine.host?.safeAreaInsets ?? .zero
             let hostFrame = engine.host.map { $0.convert($0.bounds, to: $0.window) } ?? rect
-            let top = rect.minY <= hostFrame.minY + safe.top ? safe.top : 0
-            let bottom = rect.maxY >= hostFrame.maxY - safe.bottom ? safe.bottom : 0
-            let frame = CGRect(x: rect.minX, y: rect.minY - top, width: rect.width, height: rect.height + top + bottom)
-            let clearance = barHeight > 0 ? min(rect.height, max(0, (engine.inheritedEnvironment == nil ? 10 : 16) - top)) : 0
-            let barFrame = CGRect(x: rect.minX, y: rect.minY + clearance, width: rect.width, height: min(rect.height - clearance, barHeight))
+            let safeTop = hostFrame.minY + safe.top
+            let safeBottom = hostFrame.maxY - safe.bottom
+            let frameTop = rect.minY <= safeTop ? min(rect.minY, hostFrame.minY) : rect.minY
+            let frameBottom = rect.maxY >= safeBottom ? max(rect.maxY, hostFrame.maxY) : rect.maxY
+            let contentTop = max(rect.minY, safeTop)
+            let contentBottom = max(contentTop, min(rect.maxY, safeBottom))
+            let top = contentTop - frameTop
+            let bottom = frameBottom - contentBottom
+            let frame = CGRect(x: rect.minX, y: frameTop, width: rect.width, height: frameBottom - frameTop)
+            let contentHeight = contentBottom - contentTop
+            let clearance = barHeight > 0 ? min(contentHeight, max(0, (engine.inheritedEnvironment == nil ? 10 : 16) - top)) : 0
+            let barFrame = CGRect(x: rect.minX, y: contentTop + clearance, width: rect.width, height: min(contentHeight - clearance, barHeight))
             let searchInset = screen.search == nil ? 0 : NavigationSearchView.additionalInset
-            let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, rect.maxY - barFrame.maxY - searchInset))
+            let region = CGRect(x: rect.minX, y: barFrame.maxY, width: rect.width, height: max(0, contentBottom - barFrame.maxY - searchInset))
             let oldDrawingView = engine.drawingView
             let oldRegion = engine.navigationRegion
             let oldMount = engine.navigationMount
