@@ -1,0 +1,648 @@
+{
+  "probe": "QuartzCore/CALayer/convert_zero_y_z_own_perspective_rect_from",
+  "records": [
+    {
+      "key": "outward-0-0-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-0-0-values",
+      "kind": "value",
+      "value": [170.0, 80.0, 70.0, 0.0]
+    },
+    {
+      "key": "inward-0-0-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-0-0-values",
+      "kind": "value",
+      "value": [170.0, 80.0, 70.0, 0.0]
+    },
+    {
+      "key": "outward-0-0-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-0-1-values",
+      "kind": "value",
+      "value": [390.0, 80.0, 60.0, 0.0]
+    },
+    {
+      "key": "inward-0-0-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-0-1-values",
+      "kind": "value",
+      "value": [390.0, 80.0, 60.0, 0.0]
+    },
+    {
+      "key": "outward-0-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-1-0-values",
+      "kind": "value",
+      "value": [-40.0, -100.0, 35.0, 0.0]
+    },
+    {
+      "key": "inward-0-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-1-0-values",
+      "kind": "value",
+      "value": [710.0, 80.0, 140.0, 0.0]
+    },
+    {
+      "key": "outward-0-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-1-1-values",
+      "kind": "value",
+      "value": [70.0, -100.0, 30.0, 0.0]
+    },
+    {
+      "key": "inward-0-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-1-1-values",
+      "kind": "value",
+      "value": [1150.0, 80.0, 120.0, 0.0]
+    },
+    {
+      "key": "outward-0-1-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-0-0-values",
+      "kind": "value",
+      "value": [163.428892, 96.036151, 51.715315, 24.808318]
+    },
+    {
+      "key": "inward-0-1-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-0-0-values",
+      "kind": "value",
+      "value": [167.989898, 96.037467, 66.482321, 28.065568]
+    },
+    {
+      "key": "outward-0-1-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-0-1-values",
+      "kind": "value",
+      "value": [303.766549, 163.357433, 29.022539, 13.922382]
+    },
+    {
+      "key": "inward-0-1-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-0-1-values",
+      "kind": "value",
+      "value": [376.934335, 184.243537, 56.984847, 24.056201]
+    },
+    {
+      "key": "outward-0-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-1-0-values",
+      "kind": "value",
+      "value": [-43.285554, -67.927698, 25.857657, 49.616637]
+    },
+    {
+      "key": "inward-0-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-1-0-values",
+      "kind": "value",
+      "value": [680.853516, 312.543275, 132.964642, 56.131135]
+    },
+    {
+      "key": "outward-0-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-1-1-values",
+      "kind": "value",
+      "value": [26.883275, 66.714866, 14.511269, 27.844765]
+    },
+    {
+      "key": "inward-0-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-1-1-values",
+      "kind": "value",
+      "value": [1098.742391, 488.955415, 113.969693, 48.112402]
+    },
+    {
+      "key": "outward-0-2-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-2-0-0-values",
+      "kind": "value",
+      "value": [183.333333, 80.0, 93.333333, 0.0]
+    },
+    {
+      "key": "inward-0-2-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-2-0-0-values",
+      "kind": "value",
+      "value": [170.0, 80.0, 70.0, 0.0]
+    },
+    {
+      "key": "outward-0-2-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-2-0-1-values",
+      "kind": "value",
+      "value": [476.666667, 80.0, 80.0, 0.0]
+    },
+    {
+      "key": "inward-0-2-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-2-0-1-values",
+      "kind": "value",
+      "value": [390.0, 80.0, 60.0, 0.0]
+    },
+    {
+      "key": "outward-0-2-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-2-1-0-values",
+      "kind": "value",
+      "value": [-33.333333, -100.0, 46.666667, 0.0]
+    },
+    {
+      "key": "inward-0-2-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-2-1-0-values",
+      "kind": "value",
+      "value": [710.0, 80.0, 140.0, 0.0]
+    },
+    {
+      "key": "outward-0-2-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-2-1-1-values",
+      "kind": "value",
+      "value": [113.333333, -100.0, 40.0, 0.0]
+    },
+    {
+      "key": "inward-0-2-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-2-1-1-values",
+      "kind": "value",
+      "value": [1150.0, 80.0, 120.0, 0.0]
+    },
+    {
+      "key": "outward-0-3-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-3-0-0-values",
+      "kind": "value",
+      "value": [173.905404, 101.061831, 65.394454, 31.370329]
+    },
+    {
+      "key": "inward-0-3-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-3-0-0-values",
+      "kind": "value",
+      "value": [152.447731, 100.039609, 66.482321, 28.065568]
+    },
+    {
+      "key": "outward-0-3-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-3-0-1-values",
+      "kind": "value",
+      "value": [344.744659, 183.015015, 32.842516, 15.754861]
+    },
+    {
+      "key": "inward-0-3-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-3-0-1-values",
+      "kind": "value",
+      "value": [361.392168, 188.245679, 56.984847, 24.056201]
+    },
+    {
+      "key": "outward-0-3-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-3-1-0-values",
+      "kind": "value",
+      "value": [-38.047298, -57.876337, 32.697227, 62.740658]
+    },
+    {
+      "key": "inward-0-3-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-3-1-0-values",
+      "kind": "value",
+      "value": [665.311349, 316.545417, 132.964642, 56.131135]
+    },
+    {
+      "key": "outward-0-3-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-0-3-1-1-values",
+      "kind": "value",
+      "value": [47.37233, 106.030029, 16.421258, 31.509722]
+    },
+    {
+      "key": "inward-0-3-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-0-3-1-1-values",
+      "kind": "value",
+      "value": [1083.200224, 492.957556, 113.969693, 48.112402]
+    },
+    {
+      "key": "outward-1-0-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-0-0-values",
+      "kind": "value",
+      "value": [170.0, 125.0, 70.0, 60.0]
+    },
+    {
+      "key": "inward-1-0-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-0-0-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-0-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-0-1-values",
+      "kind": "value",
+      "value": [390.0, 320.0, 60.0, 60.0]
+    },
+    {
+      "key": "inward-1-0-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-0-0-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-1-0-values",
+      "kind": "value",
+      "value": [-40.0, -10.0, 35.0, 120.0]
+    },
+    {
+      "key": "inward-1-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-0-1-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-1-1-values",
+      "kind": "value",
+      "value": [70.0, 380.0, 30.0, 120.0]
+    },
+    {
+      "key": "inward-1-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-0-1-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-1-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-0-0-values",
+      "kind": "value",
+      "value": [124.658885, 137.224554, 78.062377, 79.699349]
+    },
+    {
+      "key": "inward-1-1-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-0-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-1-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-0-1-values",
+      "kind": "value",
+      "value": [240.526495, 381.834616, 53.102054, 69.911614]
+    },
+    {
+      "key": "inward-1-1-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-0-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-1-0-values",
+      "kind": "value",
+      "value": [-62.670557, 14.449107, 39.031189, 159.398699]
+    },
+    {
+      "key": "inward-1-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-1-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-1-1-values",
+      "kind": "value",
+      "value": [-4.736753, 503.669233, 26.551027, 139.823228]
+    },
+    {
+      "key": "inward-1-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-1-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-2-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-2-0-0-values",
+      "kind": "value",
+      "value": [183.333333, 140.0, 93.333333, 80.0]
+    },
+    {
+      "key": "inward-1-2-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-2-0-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-2-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-2-0-1-values",
+      "kind": "value",
+      "value": [476.666667, 400.0, 80.0, 80.0]
+    },
+    {
+      "key": "inward-1-2-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-2-0-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-2-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-2-1-0-values",
+      "kind": "value",
+      "value": [-33.333333, 20.0, 46.666667, 160.0]
+    },
+    {
+      "key": "inward-1-2-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-2-1-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-2-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-2-1-1-values",
+      "kind": "value",
+      "value": [113.333333, 540.0, 40.0, 160.0]
+    },
+    {
+      "key": "inward-1-2-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-2-1-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-3-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-3-0-0-values",
+      "kind": "value",
+      "value": [122.744261, 156.179995, 101.666248, 104.579001]
+    },
+    {
+      "key": "inward-1-3-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-3-0-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-3-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-3-0-1-values",
+      "kind": "value",
+      "value": [276.247235, 469.442375, 62.711505, 102.447452]
+    },
+    {
+      "key": "inward-1-3-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-3-0-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-3-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-3-1-0-values",
+      "kind": "value",
+      "value": [-63.62787, 52.359991, 50.833124, 209.158001]
+    },
+    {
+      "key": "inward-1-3-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-3-1-0-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "outward-1-3-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "outward-1-3-1-1-values",
+      "kind": "value",
+      "value": [13.123617, 678.88475, 31.355752, 204.894903]
+    },
+    {
+      "key": "inward-1-3-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "inward-1-3-1-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c3ff422e46082fc8916718aa8f2f0d2f78d6dc024615bc9ca4087602d95586b"
+}
