@@ -1,0 +1,175 @@
+{
+  "probe": "SwiftUI/Sheet/navigation_bar_geometry",
+  "records": [
+    {
+      "key": "initialBinding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialWrites",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initialDismissals",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initialModalVisible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialModalStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialSheetFrame",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialRootFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 778.0]
+    },
+    {
+      "key": "initialContentFrame",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialItemFrame",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialBarFrames",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "presentedBinding",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presentedWrites",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "presentedDismissals",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "presentedModalVisible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presentedPresented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "presentedModalStyle",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "presentedSheetFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 812.0]
+    },
+    {
+      "key": "presentedRootFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 778.0]
+    },
+    {
+      "key": "presentedContentFrame",
+      "kind": "geometry",
+      "value": [0.0, 132.0, 402.0, 708.0]
+    },
+    {
+      "key": "presentedItemFrame",
+      "kind": "geometry",
+      "value": [342.0, 85.0, 40.0, 30.0]
+    },
+    {
+      "key": "presentedBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 78.0, 402.0, 54.0]
+      ]
+    },
+    {
+      "key": "dismissedBinding",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dismissedWrites",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "dismissedDismissals",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dismissedModalVisible",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dismissedPresented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dismissedModalStyle",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dismissedSheetFrame",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dismissedRootFrame",
+      "kind": "geometry",
+      "value": [0.0, 62.0, 402.0, 778.0]
+    },
+    {
+      "key": "dismissedContentFrame",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dismissedItemFrame",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dismissedBarFrames",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfe5b4c75e29ac8566040f91d0a322d101bfd3028ad6982719c482c4109e6fa5"
+}
