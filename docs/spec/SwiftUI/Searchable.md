@@ -168,7 +168,7 @@ The public goldens in Searchable record the following answers.
 - T14: `dismiss_empty` records zero writes and unchanged counts. `dismiss_initial_query` records clearing "ap" with one write of "", despite isSearching remaining false. This contradicts the inactive dismissal description in D9 for the nonempty query.
 - T15: `key_prompt` and `string_prompt` record "Find" as the placeholder before and after setting the query. The empty key and string prompt probes (`key_empty_prompt`, `string_empty_prompt`) record a nil placeholder with a nonempty query.
 
-The first clear and inactive-dismissal probes disagreed between oracle runs and were discarded via conform; their replacements begin with nonempty text.
+The first clear and inactive-dismissal probes disagreed between oracle runs and were discarded via conform; their replacements begin with nonempty text. The quarantine repair retains filtering and clearing coverage using settled row membership as well as bound and displayed text, binding writes, and the resting UIKit field and container observations. Its oracle verification is pending.
 
 ## Review-round oracle observations
 

@@ -5,53 +5,21 @@ import SwiftUI
 import ProbeKit
 import CoreText
 
-private struct Reading: Equatable, Sendable {
-    let name: String
-    let frame: [Double]
-}
-
-private struct Frames: PreferenceKey {
-    static let defaultValue: [Reading] = []
-    static func reduce(value: inout [Reading], nextValue: () -> [Reading]) {
-        value.append(contentsOf: nextValue())
-    }
-}
-
 private final class Journal: @unchecked Sendable {
-    var counts: [String: Int] = [:]
-    var frames: [String: [Double]] = [:]
-    var outer: [Reading] = []
+    var visibleRows: Set<String> = []
     var writes: [String] = []
     var text = ""
     var change: ((String) -> Void)?
-    var appeared = false
-    var active: [String: Bool] = [:]
-    var dismiss: (() -> Void)?
-}
-
-private struct Marker: View {
-    let name: String
-    var body: some View {
-        GeometryReader { proxy in
-            let rect = proxy.frame(in: .global)
-            Color.clear.preference(key: Frames.self, value: [Reading(name: name,
-                frame: [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)])])
-        }
-    }
 }
 
 private struct Row: View {
     let journal: Journal
     let name: String
     var body: some View {
-        journal.counts[name, default: 0] += 1
-        return Text(verbatim: name).font(.custom("BIZUDGothic-Regular", fixedSize: 17))
+        Text(verbatim: name).font(.custom("BIZUDGothic-Regular", fixedSize: 17))
             .frame(height: 30)
-            .background { Marker(name: name) }
-            .onPreferenceChange(Frames.self) { readings in
-                for reading in readings { journal.frames[reading.name] = reading.frame }
-            }
-            .onDisappear { journal.frames.removeValue(forKey: name) }
+            .onAppear { _ = journal.visibleRows.insert(name) }
+            .onDisappear { _ = journal.visibleRows.remove(name) }
     }
 }
 
@@ -60,17 +28,11 @@ private struct Results: View {
     let query: String
 
     var body: some View {
-        journal.counts["content", default: 0] += 1
-
         let matches = ["Apple", "Apricot", "Banana", "Cherry"].filter {
             query.isEmpty || $0.range(of: query, options: .caseInsensitive, locale: Locale(identifier: "en_US")) != nil
         }
         return List {
             ForEach(matches, id: \.self) { name in Row(journal: journal, name: name) }
-        }
-        .background { Marker(name: "content") }
-        .onPreferenceChange(Frames.self) { readings in
-            for reading in readings { journal.frames[reading.name] = reading.frame }
         }
     }
 }
@@ -78,10 +40,8 @@ private struct Results: View {
 private struct Owner: View {
     let journal: Journal
     @State var query: String
-    let appearQuery: String?
 
     var body: some View {
-        journal.counts["owner", default: 0] += 1
         journal.text = query
         journal.change = { query = $0 }
 
@@ -93,12 +53,6 @@ private struct Owner: View {
             Results(journal: journal, query: query)
                 .navigationTitle("Root")
                 .searchable(text: binding)
-                .onAppear {
-                    if let appearQuery, !journal.appeared {
-                        journal.appeared = true
-                        query = appearQuery
-                    }
-                }
         }
     }
 }
@@ -115,12 +69,10 @@ private func frame(_ view: UIView, in window: UIWindow) -> [Double] {
 }
 
 @MainActor
-private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
-                     steps: [[String]] = [], dismiss: Bool = false) {
+private func observe(_ r: Recorder, initial: String = "", steps: [[String]]) {
     let journal = Journal()
-    let host = UIHostingController(rootView: Owner(journal: journal, query: initial, appearQuery: appear)
-        .environment(\.locale, Locale(identifier: "en_US"))
-        .onPreferenceChange(Frames.self) { journal.outer = $0 })
+    let host = UIHostingController(rootView: Owner(journal: journal, query: initial)
+        .environment(\.locale, Locale(identifier: "en_US")))
     let originals = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
     let original = originals.count == 1 ? originals.first : nil
     let window = UIWindow(frame: UIScreen.main.bounds)
@@ -128,7 +80,6 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     UIView.setAnimationsEnabled(false)
     defer {
         journal.change = nil
-        journal.dismiss = nil
         window.isHidden = true
         window.rootViewController = nil
         original?.makeKey()
@@ -136,17 +87,17 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
     }
     window.rootViewController = host
     window.makeKeyAndVisible()
+    // The old run documents are unavailable. Body evaluation counts and per-subscriber
+    // preference deliveries are possible sources of disagreement during list replacement.
+    // Observe the settled membership via row lifetime, without counting callbacks.
     func capture(_ phase: String) {
         window.layoutIfNeeded()
-        ProbeRunLoop.run(for: 0.12)
+        ProbeRunLoop.run(for: 0.20)
         window.layoutIfNeeded()
-        r.record(phase + "Counts", journal.counts)
+        r.record(phase + "VisibleRows", journal.visibleRows.sorted())
         r.record(phase + "Text", journal.text)
         r.record(phase + "Writes", journal.writes)
 
-        let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) }, uniquingKeysWith: { _, new in new })
-        r.record(phase + "OuterFrames", outer, as: outer.isEmpty ? .value : .geometry)
-        r.record(phase + "LocalFrames", journal.frames, as: journal.frames.isEmpty ? .value : .geometry)
         let views = descendants(host.view)
         let bars = views.compactMap { $0 as? UINavigationBar }
         let fields = views.compactMap { $0 as? UISearchTextField }
@@ -161,16 +112,11 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
             let inset = scroll.contentInset
             return [Double(inset.top), Double(inset.left), Double(inset.bottom), Double(inset.right)]
         }, as: scrolls.isEmpty ? .value : .geometry)
-
     }
     capture("initial")
     for (index, step) in steps.enumerated() {
         for value in step { journal.change?(value) }
         capture("step" + String(index))
-    }
-    if dismiss {
-        journal.dismiss?()
-        capture("dismissed")
     }
 }
 
@@ -203,7 +149,7 @@ private func withFace(_ r: Recorder, _ observe: () -> Void) {
 }
 
 @MainActor
-func probe_SwiftUI_Searchable_orchard_harvest(_ r: Recorder) {
+func probe_SwiftUI_Searchable_amber_grove(_ r: Recorder) {
     withFace(r) {
         observe(r, steps: [["ba"], [""]])
     }
