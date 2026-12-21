@@ -2,8 +2,8 @@
 # CoreGraphics/BitmapContext
 
 Rectangle drawing, bitmap creation, paths and clipping are judged on the Nashi target.
-The latest public `make conform FILTER=CoreGraphics/BitmapContext` run with the repaired
-dimensions probe and the two added controls reported 228/235 PASS (7 FAIL).
+The public `make conform FILTER=CoreGraphics/BitmapContext` run including the six
+boundary and extreme-endpoint controls reported 228/241 PASS (13 FAIL).
 The previously listed 55 path and clip traps and `clip_mixed_infinite_path` pass.
 `clip_infinite_extent_elements` passes with the C-imported element types, path
 traversal, and distinct handling of explicit and absent path transforms.
@@ -34,13 +34,34 @@ The remaining failing public probes are:
   the diagonal samples at (row, column) indices (26, 6), (27, 5), (28, 4),
   (29, 3) and (30, 2) are 130, 135, 141, 146 and 151 on the oracle, versus
   128 throughout on the target.
+- `clip_infinite_extent_boundary_height_16`: in the first finite control with
+  both endpoints displaced by −1/8, the alpha of the first run in row 43 is
+  130 on the oracle and 129 on the target.
+- `clip_infinite_extent_boundary_height_32`: in the corresponding first finite
+  control the alpha of the first run in row 31 is 99 on the oracle and 98 on
+  the target.
+- `clip_infinite_extent_boundary_width_16`: in the initial identity infinite
+  rectangle map, the first five partial diagonal bytes are 129, 131, 134, 137
+  and 139 on the oracle, versus 128 on the target.
+- `clip_infinite_extent_boundary_width_32`: in the first finite control with
+  both endpoints displaced by −1/8, the first run alpha of row 35 is 127 on
+  the oracle and 126 on the target.
+- `clip_infinite_extent_extreme_height`: in the integral identity absolute
+  controls for exponents 16 through 20, the third run in row 43 has alpha 128
+  on the oracle and 127 on the target.
+- `clip_infinite_extent_extreme_width`: the initial identity infinite map
+  has the same five drifting diagonal byte discrepancies as the width-16
+  boundary probe.
 
 The coverage failures concern exact alpha bytes of clips with one positive infinite
-path extent. The follow-up oracle controls establish agreement of clips made from
-matching stored path elements and dependence on the current clip extent and absolute
-device coordinates. They leave the general conversion of endpoints and last-byte
-rounding unresolved, as described in the spec memo. The three original coverage
-failures were explicitly allowed by `CoreGraphics/BitmapContextPaths`.
+path extent or the last byte of a finite control. The follow-up oracle controls
+establish agreement of clips made from matching stored path elements and dependence
+on the current clip extent and absolute device coordinates. The target rounds the
+first diagonal ray intersection to the nearest eighth and truncates linear polygon
+coverage on the 256-unit scale. The additional shifts at on-grid intersections and
+the remaining finite-edge arithmetic are unresolved, as described in the spec memo.
+The three original coverage failures were explicitly allowed by
+`CoreGraphics/BitmapContextPaths`.
 
 Unsupported creation inputs trap pending implementation and oracle coverage:
 color spaces beyond DeviceRGB, sRGB and DeviceGray, component widths other
