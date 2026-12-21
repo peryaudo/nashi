@@ -110,8 +110,11 @@ handle focus requests.
 For element selectors, the launcher reads request 5, visits visible nodes in
 preorder, matches the selector exactly and uses the center of the matching
 rootFrame. Ambiguity produces a diagnostic listing candidate centers. `--nth`
-selects a one-based candidate. `--count` repeats the tap request at the resolved
-point. `type --into` requests focus before sending text. A failed focus request
+selects a one-based candidate. The launcher accepts `--count` with a positive
+integer, `--long` with finite positive seconds, and `type --submit`. Counts
+above one, long taps and submission report unimplemented (exit 4) before
+sending any input until the corresponding delivery paths exist.
+`type --into` requests focus before sending text. A failed focus request
 prevents text delivery. The regular tree response retains the oracle snapshot
 schema.
 

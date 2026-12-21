@@ -491,6 +491,8 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
                                         capture_output=True, text=True, timeout=120)
                 self.assertEqual(result.returncode, status, result.stderr)
+                if status:
+                    self.assertEqual(result.stdout, "")
                 return json.loads(result.stdout if status == 0 else result.stderr) if status != 2 else result.stderr
 
             def find_target(node):
@@ -514,8 +516,20 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 ambiguous = command("tap", "type=TapView", status=1)
                 self.assertIn("multiple matches", ambiguous["error"]["message"])
                 self.assertAlmostEqual(red_component(), 0.1)
-                command("tap", "type=TapView", "--nth", "1", "--count", "2", "--session", session)
+                for options, message in (
+                    (("--count", "2"), "unimplemented API reached: nashi tap --count (multi-tap delivery)"),
+                    (("--long", "1"), "unimplemented API reached: nashi tap --long (timed touch delivery)"),
+                ):
+                    with self.subTest(options=options):
+                        error = command("tap", "type=TapView", "--nth", "1", *options, status=4)
+                        self.assertEqual(error["error"], {"code": 4, "message": message})
+                        self.assertAlmostEqual(red_component(), 0.1)
+                command("tap", "type=TapView", "--nth", "1", "--count", "1", "--session", session)
+                self.assertAlmostEqual(red_component(), 0.2)
+                command("tap", "type=TapView", "--nth", "1", "--session", session)
                 self.assertAlmostEqual(red_component(), 0.3)
+                error = command("type", "rejected", "--into", 'text="second"', "--submit", status=4)
+                self.assertEqual(error["error"], {"code": 4, "message": "unimplemented API reached: nashi type --submit (return-key delivery)"})
                 command("type", "café")
                 # Text selectors observe the field's actual text through the input tree.
                 command("tap", 'text="café"')
@@ -527,6 +541,10 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 command("tap", "type=MissingView", status=1)
                 command("tap", "type=TapView", "--nth", "3", status=1)
                 command("tap", "type=TapView", "--count", "0", status=2)
+                for invalid in ("nan", "inf", "-inf", "0", "-1", "1e309"):
+                    with self.subTest(duration=invalid):
+                        command("tap", "60,40", "--long=" + invalid, status=2)
+                        self.assertAlmostEqual(red_component(), 0.3)
             finally:
                 os.kill(pid, signal.SIGTERM)
 
