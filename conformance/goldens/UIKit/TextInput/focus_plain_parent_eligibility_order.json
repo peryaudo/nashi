@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/focus_plain_parent_eligibility_order",
+  "records": [
+    {
+      "key": "parentVisible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligibilityOrder",
+      "kind": "value",
+      "value": ["candidate", "candidate", "ineligible", "candidate", "ineligible", "candidate", "ineligible", "candidate", "ineligible"]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d658964f4984ba8bd19570eca31f6ac6a7a555657b9191cb37237f060948bb8"
+}

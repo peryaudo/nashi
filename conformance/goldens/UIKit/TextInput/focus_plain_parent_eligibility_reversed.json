@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/TextInput/focus_plain_parent_eligibility_reversed",
+  "records": [
+    {
+      "key": "parentVisible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "acquired",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eligibilityOrder",
+      "kind": "value",
+      "value": ["candidate", "ineligible", "candidate", "ineligible", "candidate", "ineligible", "candidate", "ineligible", "candidate"]
+    },
+    {
+      "key": "focused",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3647a1fd36ddb985a93fea210ae6691ada5522c1c79db01faaf1880ed159eed4"
+}
