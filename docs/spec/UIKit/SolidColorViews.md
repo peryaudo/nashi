@@ -547,21 +547,17 @@ all-around clip, set clipping before adding the child and compare with the later
 
 ## Not probed
 
-- The exact transition between the finite contour and omitted background for enormous radii.
-  U24 brackets it between 1e8 and 1e12 for the sampled geometry. This is outside
-  the required radius range of the earlier ordinary-radius item. For
-  QuartzCore/CornerRadiusExtremes, paired background and overflowing-child
-  probes at powers of two between 2^27 and 2^40 would narrow the transition.
-  Once adjacent powers differ, sample around the boundary, including adjacent
-  Float values and their CGFloat midpoints. Repeat with different bounds sizes,
-  bounds origins and context scales to distinguish a radius limit from a
-  contour-coordinate or device-space limit. For the clipping-only case, omit
-  the parent background and use a child covering the entire bitmap. Include
-  a context scaled down by the reciprocal radius, with the child sized to
-  cover the fixed bitmap, so a retained enormous contour can be distinguished
-  from an omitted clip even when the unscaled contour covers every sample.
-- A transform with NaN or infinity. A probe assigning each to a child of an opaque
-  root would settle it; the calls may end the process.
+- The precise finite-radius transition remains awaiting oracle answers.
+  The paired `radius_power_sweep_background` and `radius_power_sweep_clip`
+  probes repeat U24's view geometry and sample positions at all powers
+  from 2^27 through 2^40. They record the stored radii, tree and RGBA
+  coverage for each power. Independent direct CALayer probes refine the
+  observed transition around adjacent representable inputs, vary bounds
+  origin and dimensions, and test reciprocal-radius context scaling with
+  an unmasked child control. See [LayerRender](../QuartzCore/LayerRender.md)
+  under Pending oracle observations.
+- Rendering layers with nonfinite affine transforms is covered by the pending
+  direct CALayer observations in [LayerRender](../QuartzCore/LayerRender.md).
 - Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3. UIView alpha
   assignments with nonfinite values have no separate observation here.
 - `isOpaque` set by hand with a translucent color (D17): the same tree with both values.

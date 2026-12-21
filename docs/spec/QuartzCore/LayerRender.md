@@ -87,21 +87,47 @@ The following observations come from the public LayerRender goldens.
 Holdout coverage repeats receiver coordinate placement and context global
 alpha interaction using other geometry and colors.
 
-## Not probed
+## Pending oracle observations
 
-- The finite positive radius transition in SolidColorViews U24 needs the
-  refinement and geometry variations listed in that memo. A finite Float
-  conversion alone does not explain the sampled omission of backgrounds.
-- Rendering with nonfinite or very large geometry is separate from storing
-  it (CALayer U47 and `bounds_size_*_infinity`). Use a fixed small bitmap,
-  contrasting background and overflowing child, with and without
-  `masksToBounds`, and radius zero and an ordinary positive radius. Vary one
-  component at a time: bounds origin, bounds size, position, anchorPoint,
-  affine translation and scale. Use positive and negative infinity where
-  the setter accepts them, NaN for anchorPoint and affine transform, and
-  large finite values of both signs (for example 2^24, 2^31, 2^40 and
-  `CGFloat.greatestFiniteMagnitude`). Record the stored geometry, finite
-  bitmap samples inside and outside the ordinary child, and whether rendering
-  returns. Separate receiver geometry from descendant geometry because U1
-  observes that the receiver's position, anchor and transform do not affect
-  ordinary rendering. Keep bitmap dimensions independent of layer dimensions.
+The following public probe additions address the transition in SolidColorViews
+U24 and rendering of extreme geometry. Their results are still pending.
+
+- The paired `extreme_radius_powers_*` probes use each power from 2^27 through
+  2^40 on a 40×40 receiver with a fixed 64×64 bitmap. One draws the
+  background alone; the other uses a colorless clipping receiver with a
+  blue child extending past the sampled contour. The
+  `extreme_radius_adjacent_*` pairs sample adjacent Float and CGFloat values
+  and the Float midpoints and their immediate CGFloat neighbors at each
+  power. `extreme_radius_transition` locates an adjacent pair of powers
+  whose center coverage changes from drawn to absent, then bisects their
+  positive Double bit patterns in at most 64 steps. It records the exact
+  adjacent Double bit patterns and samples both background and clipping
+  at neighboring radii, including Float rounding boundaries. This locates
+  a local transition within a sampled bracket even if coverage is not
+  globally monotone. If no such power pair exists, the probe records that.
+- The paired `extreme_radius_geometry_*` probes independently change the
+  bounds origin and width at selected powers, and render at unit scale
+  and at 16 divided by the radius. Both use an unchanged 64×64 bitmap.
+  The context translates the bounds origin back to the same device
+  location. With a large child spanning the fixed bitmap at reciprocal
+  scale, exterior controls separate a retained contour from an omitted
+  clip. The clipping probe records unmasked rendering using the very same
+  child dimensions as a control for coordinate limitations on the child.
+- The public `geometry_receiver_*` and `geometry_descendant_*` probes
+  independently vary bounds origin, bounds size, position, anchor point,
+  affine translation, and affine scale. Each uses a fixed 64×64 bitmap,
+  an opaque red layer and an overflowing blue child. Each records stored
+  bounds, position, anchor point, affine matrix components and clip flag,
+  whether rendering returned, and interior, overflow and exterior RGBA
+  samples. Radius zero and radius 8 with and without clipping distinguish
+  the rectangular and rounded paths. The finite series contains both
+  signs at 2^24, 2^31 and 2^40. The greatest finite magnitudes and signed
+  infinities are isolated into independent probes for each component and
+  receiver/descendant role. NaN is independently tested for anchor point
+  and affine scale and translation. Bounds and position NaN assignments
+  already ended the process in CALayer U47, so those setters are omitted.
+  The bitmap dimensions remain fixed even when stored geometry is extreme.
+
+The holdout coverage also repeats the radius geometry and scaling experiments
+and the extreme-geometry rendering experiments with other input values and
+geometry. Its files are under `conformance/holdout/`.
