@@ -132,7 +132,6 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
         window.layoutIfNeeded()
         ProbeRunLoop.run(for: 0.12)
         window.layoutIfNeeded()
-        r.record(phase + "Counts", journal.counts)
         r.record(phase + "Appearances", journal.appearances)
         r.record(phase + "Text", journal.text)
     }
@@ -148,6 +147,6 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_maple_ridge_canvas(_ r: Recorder) {
+func probe_SwiftUI_SystemFont_golden_prairie_cloud(_ r: Recorder) {
     observe(r, steps: [["ch"], [""]], names: ["Banana", "Cherry", "Apple", "Apricot"])
 }

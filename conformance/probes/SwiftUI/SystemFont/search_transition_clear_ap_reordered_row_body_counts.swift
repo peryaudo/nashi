@@ -133,7 +133,6 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
         ProbeRunLoop.run(for: 0.12)
         window.layoutIfNeeded()
         r.record(phase + "Counts", journal.counts)
-        r.record(phase + "Appearances", journal.appearances)
         r.record(phase + "Text", journal.text)
     }
     capture("initial")
@@ -148,6 +147,6 @@ private func observe(_ r: Recorder, initial: String = "", appear: String? = nil,
 }
 
 @MainActor
-func probe_SwiftUI_SystemFont_search_transition_clear_ch_reordered_row_lifecycle(_ r: Recorder) {
-    observe(r, steps: [["ch"], [""]], names: ["Cherry", "Banana", "Apricot", "Apple"])
+func probe_SwiftUI_SystemFont_search_transition_clear_ap_reordered_row_body_counts(_ r: Recorder) {
+    observe(r, steps: [["ap"], [""]], names: ["Cherry", "Banana", "Apricot", "Apple"])
 }
