@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/AppLaunch/saffron_dunlin_clothespin",
+  "records": [
+    {
+      "key": "returnedEvents",
+      "kind": "value",
+      "value": ["later.loadView", "later.didLoad", "later.willAppear", "earlier.loadView", "earlier.didLoad", "earlier.willAppear"]
+    },
+    {
+      "key": "returnedKey",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["later.loadView", "later.didLoad", "later.willAppear", "earlier.loadView", "earlier.didLoad", "earlier.willAppear", "earlier.isAppearing", "earlier.willLayout", "earlier.didLayout", "later.isAppearing", "later.willLayout", "later.didLayout", "later.didAppear", "earlier.didAppear"]
+    },
+    {
+      "key": "settledKey",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ee612b29dffd5954757ddbbc2a8455ebef5ffe98175c9daa25ac3e01271448d"
+}

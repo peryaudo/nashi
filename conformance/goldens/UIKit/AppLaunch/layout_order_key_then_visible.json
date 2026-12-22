@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/AppLaunch/layout_order_key_then_visible",
+  "records": [
+    {
+      "key": "returnedEvents",
+      "kind": "value",
+      "value": ["later.loadView", "later.didLoad", "later.willAppear", "earlier.loadView", "earlier.didLoad", "earlier.willAppear"]
+    },
+    {
+      "key": "returnedKey",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["later.loadView", "later.didLoad", "later.willAppear", "earlier.loadView", "earlier.didLoad", "earlier.willAppear", "earlier.isAppearing", "earlier.willLayout", "earlier.didLayout", "later.isAppearing", "later.willLayout", "later.didLayout", "later.didAppear", "earlier.didAppear"]
+    },
+    {
+      "key": "settledKey",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39dd577dbdf4f8af11098a1fefc6952cc96cd00b49686edfe1ad4561bacf9d7d"
+}
