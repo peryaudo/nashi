@@ -1,0 +1,1108 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_layer_end_range_separable",
+  "records": [
+    {
+      "key": "multiply destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "multiply destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "multiply destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "multiply destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "multiply destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "multiply destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "multiply destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "multiply destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "multiply destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "multiply destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "multiply destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "multiply destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "multiply destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "multiply destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "multiply destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "multiply destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "multiply destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "multiply destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "multiply destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "multiply destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "screen destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "screen destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "screen destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "screen destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "screen destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "screen destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "screen destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "screen destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "screen destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "screen destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "screen destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "screen destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "screen destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "screen destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "screen destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "screen destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "screen destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "screen destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "screen destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "screen destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "overlay destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "overlay destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "overlay destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "overlay destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "overlay destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "overlay destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "overlay destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "overlay destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "overlay destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "overlay destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "overlay destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "overlay destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "overlay destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "overlay destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "overlay destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "overlay destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "overlay destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "overlay destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "overlay destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "overlay destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "darken destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "darken destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "darken destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "darken destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "darken destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "darken destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "darken destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "darken destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "darken destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "darken destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "darken destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "darken destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "darken destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "darken destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "darken destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "darken destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "darken destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "darken destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "darken destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "darken destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "lighten destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "lighten destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "lighten destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "lighten destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "lighten destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "lighten destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "lighten destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "lighten destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "lighten destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "lighten destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "lighten destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "lighten destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "lighten destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "lighten destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "lighten destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "lighten destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "lighten destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "lighten destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "lighten destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "lighten destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorDodge destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorDodge destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorDodge destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorDodge destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorDodge destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "colorDodge destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "colorDodge destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "colorDodge destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "colorDodge destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "colorDodge destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "colorDodge destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "colorDodge destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "colorDodge destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "colorDodge destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "colorDodge destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "colorDodge destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "colorDodge destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorDodge destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorDodge destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorDodge destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorBurn destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorBurn destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorBurn destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorBurn destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "colorBurn destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "colorBurn destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "colorBurn destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "colorBurn destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "colorBurn destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "colorBurn destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "colorBurn destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "colorBurn destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "colorBurn destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "colorBurn destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "colorBurn destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "colorBurn destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "colorBurn destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorBurn destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorBurn destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "colorBurn destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "softLight destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "softLight destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "softLight destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "softLight destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "softLight destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "softLight destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "softLight destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "softLight destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "softLight destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "softLight destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "softLight destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "softLight destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "softLight destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "softLight destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "softLight destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "softLight destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "softLight destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "softLight destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "softLight destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "softLight destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "hardLight destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "hardLight destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "hardLight destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "hardLight destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "hardLight destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "hardLight destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "hardLight destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "hardLight destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "hardLight destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "hardLight destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "hardLight destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "hardLight destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "hardLight destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "hardLight destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "hardLight destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "hardLight destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "hardLight destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "hardLight destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "hardLight destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "hardLight destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "difference destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "difference destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "difference destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "difference destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "difference destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "difference destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "difference destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "difference destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "difference destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "difference destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "difference destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "difference destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "difference destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "difference destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "difference destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "difference destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "difference destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "difference destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "difference destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "difference destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "exclusion destination 0 source 100 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "exclusion destination 0 source 100 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "exclusion destination 0 source 60 global 100",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "exclusion destination 0 source 60 global 50",
+      "kind": "sample",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "exclusion destination 25 source 100 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.435294]
+    },
+    {
+      "key": "exclusion destination 25 source 100 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.341176]
+    },
+    {
+      "key": "exclusion destination 25 source 60 global 100",
+      "kind": "sample",
+      "value": [0.25098, 0.364706]
+    },
+    {
+      "key": "exclusion destination 25 source 60 global 50",
+      "kind": "sample",
+      "value": [0.25098, 0.305882]
+    },
+    {
+      "key": "exclusion destination 50 source 100 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.74902]
+    },
+    {
+      "key": "exclusion destination 50 source 100 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.623529]
+    },
+    {
+      "key": "exclusion destination 50 source 60 global 100",
+      "kind": "sample",
+      "value": [0.501961, 0.65098]
+    },
+    {
+      "key": "exclusion destination 50 source 60 global 50",
+      "kind": "sample",
+      "value": [0.501961, 0.576471]
+    },
+    {
+      "key": "exclusion destination 75 source 100 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.933333]
+    },
+    {
+      "key": "exclusion destination 75 source 100 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.843137]
+    },
+    {
+      "key": "exclusion destination 75 source 60 global 100",
+      "kind": "sample",
+      "value": [0.74902, 0.858824]
+    },
+    {
+      "key": "exclusion destination 75 source 60 global 50",
+      "kind": "sample",
+      "value": [0.74902, 0.803922]
+    },
+    {
+      "key": "exclusion destination 100 source 100 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "exclusion destination 100 source 100 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "exclusion destination 100 source 60 global 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "exclusion destination 100 source 60 global 50",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "260e59671fd724f63fe75a8347f2ff6e3170f7811a6550b46f32c96dcfe0934a"
+}

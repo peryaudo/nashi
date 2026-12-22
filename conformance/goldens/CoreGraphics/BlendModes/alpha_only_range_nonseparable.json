@@ -1,0 +1,208 @@
+{
+  "probe": "CoreGraphics/BlendModes/alpha_only_range_nonseparable",
+  "records": [
+    {
+      "key": "hue destination 0 source 100",
+      "kind": "sample",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "hue destination 0 source 60",
+      "kind": "sample",
+      "value": [0.0, 0.6]
+    },
+    {
+      "key": "hue destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "hue destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.698039]
+    },
+    {
+      "key": "hue destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "hue destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "hue destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "hue destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.898039]
+    },
+    {
+      "key": "hue destination 100 source 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "hue destination 100 source 60",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "saturation destination 0 source 100",
+      "kind": "sample",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "saturation destination 0 source 60",
+      "kind": "sample",
+      "value": [0.0, 0.6]
+    },
+    {
+      "key": "saturation destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "saturation destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.698039]
+    },
+    {
+      "key": "saturation destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "saturation destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "saturation destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "saturation destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.898039]
+    },
+    {
+      "key": "saturation destination 100 source 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "saturation destination 100 source 60",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "color destination 0 source 100",
+      "kind": "sample",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "color destination 0 source 60",
+      "kind": "sample",
+      "value": [0.0, 0.6]
+    },
+    {
+      "key": "color destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "color destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.698039]
+    },
+    {
+      "key": "color destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "color destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "color destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "color destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.898039]
+    },
+    {
+      "key": "color destination 100 source 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "color destination 100 source 60",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "luminosity destination 0 source 100",
+      "kind": "sample",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "luminosity destination 0 source 60",
+      "kind": "sample",
+      "value": [0.0, 0.6]
+    },
+    {
+      "key": "luminosity destination 25 source 100",
+      "kind": "sample",
+      "value": [0.25098, 1.0]
+    },
+    {
+      "key": "luminosity destination 25 source 60",
+      "kind": "sample",
+      "value": [0.25098, 0.698039]
+    },
+    {
+      "key": "luminosity destination 50 source 100",
+      "kind": "sample",
+      "value": [0.501961, 1.0]
+    },
+    {
+      "key": "luminosity destination 50 source 60",
+      "kind": "sample",
+      "value": [0.501961, 0.8]
+    },
+    {
+      "key": "luminosity destination 75 source 100",
+      "kind": "sample",
+      "value": [0.74902, 1.0]
+    },
+    {
+      "key": "luminosity destination 75 source 60",
+      "kind": "sample",
+      "value": [0.74902, 0.898039]
+    },
+    {
+      "key": "luminosity destination 100 source 100",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "luminosity destination 100 source 60",
+      "kind": "sample",
+      "value": [1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47d30e7a0fdacc383d74fbbcd093479447b9f2aa136f8aa7f3101549902d1edd"
+}

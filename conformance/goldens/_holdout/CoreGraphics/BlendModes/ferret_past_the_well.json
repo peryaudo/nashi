@@ -1,0 +1,98 @@
+{
+  "probe": "CoreGraphics/BlendModes/ferret_past_the_well",
+  "records": [
+    {
+      "key": "screen destination 10 source 80",
+      "kind": "sample",
+      "value": [0.101961, 0.819608]
+    },
+    {
+      "key": "screen destination 10 source 30",
+      "kind": "sample",
+      "value": [0.101961, 0.372549]
+    },
+    {
+      "key": "screen destination 40 source 80",
+      "kind": "sample",
+      "value": [0.4, 0.878431]
+    },
+    {
+      "key": "screen destination 40 source 30",
+      "kind": "sample",
+      "value": [0.4, 0.580392]
+    },
+    {
+      "key": "screen destination 90 source 80",
+      "kind": "sample",
+      "value": [0.901961, 0.980392]
+    },
+    {
+      "key": "screen destination 90 source 30",
+      "kind": "sample",
+      "value": [0.901961, 0.929412]
+    },
+    {
+      "key": "xor destination 10 source 80",
+      "kind": "sample",
+      "value": [0.101961, 0.023529]
+    },
+    {
+      "key": "xor destination 10 source 30",
+      "kind": "sample",
+      "value": [0.101961, 0.07451]
+    },
+    {
+      "key": "xor destination 40 source 80",
+      "kind": "sample",
+      "value": [0.4, 0.082353]
+    },
+    {
+      "key": "xor destination 40 source 30",
+      "kind": "sample",
+      "value": [0.4, 0.282353]
+    },
+    {
+      "key": "xor destination 90 source 80",
+      "kind": "sample",
+      "value": [0.901961, 0.180392]
+    },
+    {
+      "key": "xor destination 90 source 30",
+      "kind": "sample",
+      "value": [0.901961, 0.631373]
+    },
+    {
+      "key": "color destination 10 source 80",
+      "kind": "sample",
+      "value": [0.101961, 0.819608]
+    },
+    {
+      "key": "color destination 10 source 30",
+      "kind": "sample",
+      "value": [0.101961, 0.372549]
+    },
+    {
+      "key": "color destination 40 source 80",
+      "kind": "sample",
+      "value": [0.4, 0.878431]
+    },
+    {
+      "key": "color destination 40 source 30",
+      "kind": "sample",
+      "value": [0.4, 0.580392]
+    },
+    {
+      "key": "color destination 90 source 80",
+      "kind": "sample",
+      "value": [0.901961, 0.980392]
+    },
+    {
+      "key": "color destination 90 source 30",
+      "kind": "sample",
+      "value": [0.901961, 0.929412]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdaf89e912d6c63adcdc6ff3f91b956e6db50af1043649502e9692a29631630e"
+}

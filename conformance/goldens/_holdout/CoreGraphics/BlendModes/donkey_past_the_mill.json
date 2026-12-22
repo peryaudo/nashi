@@ -1,0 +1,98 @@
+{
+  "probe": "CoreGraphics/BlendModes/donkey_past_the_mill",
+  "records": [
+    {
+      "key": "multiply destination 10 source 80 global 70",
+      "kind": "sample",
+      "value": [0.101961, 0.152941]
+    },
+    {
+      "key": "multiply destination 10 source 30 global 70",
+      "kind": "sample",
+      "value": [0.101961, 0.121569]
+    },
+    {
+      "key": "multiply destination 40 source 80 global 70",
+      "kind": "sample",
+      "value": [0.4, 0.533333]
+    },
+    {
+      "key": "multiply destination 40 source 30 global 70",
+      "kind": "sample",
+      "value": [0.4, 0.45098]
+    },
+    {
+      "key": "multiply destination 90 source 80 global 70",
+      "kind": "sample",
+      "value": [0.901961, 0.94902]
+    },
+    {
+      "key": "multiply destination 90 source 30 global 70",
+      "kind": "sample",
+      "value": [0.901961, 0.917647]
+    },
+    {
+      "key": "sourceAtop destination 10 source 80 global 70",
+      "kind": "sample",
+      "value": [0.101961, 0.152941]
+    },
+    {
+      "key": "sourceAtop destination 10 source 30 global 70",
+      "kind": "sample",
+      "value": [0.101961, 0.121569]
+    },
+    {
+      "key": "sourceAtop destination 40 source 80 global 70",
+      "kind": "sample",
+      "value": [0.4, 0.533333]
+    },
+    {
+      "key": "sourceAtop destination 40 source 30 global 70",
+      "kind": "sample",
+      "value": [0.4, 0.45098]
+    },
+    {
+      "key": "sourceAtop destination 90 source 80 global 70",
+      "kind": "sample",
+      "value": [0.901961, 0.94902]
+    },
+    {
+      "key": "sourceAtop destination 90 source 30 global 70",
+      "kind": "sample",
+      "value": [0.901961, 0.917647]
+    },
+    {
+      "key": "hue destination 10 source 80 global 70",
+      "kind": "sample",
+      "value": [0.101961, 0.152941]
+    },
+    {
+      "key": "hue destination 10 source 30 global 70",
+      "kind": "sample",
+      "value": [0.101961, 0.121569]
+    },
+    {
+      "key": "hue destination 40 source 80 global 70",
+      "kind": "sample",
+      "value": [0.4, 0.533333]
+    },
+    {
+      "key": "hue destination 40 source 30 global 70",
+      "kind": "sample",
+      "value": [0.4, 0.45098]
+    },
+    {
+      "key": "hue destination 90 source 80 global 70",
+      "kind": "sample",
+      "value": [0.901961, 0.94902]
+    },
+    {
+      "key": "hue destination 90 source 30 global 70",
+      "kind": "sample",
+      "value": [0.901961, 0.917647]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6438251277795bc61943b171658431d911423c2f8413a9ea92d81330dfa35233"
+}
