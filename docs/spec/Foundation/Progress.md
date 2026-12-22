@@ -420,8 +420,8 @@ are exercised by the repaired probes.
   a finished child's fraction increases. `compile_Progress_grandchildFinishesTwice`
   records the credit propagating through both ancestors after a grandchild rewinds
   and finishes again. The parent contribution stays capped at one. The share
-  remembered for a child past its total is not capped
-  (`Foundation/TaskProgress/body_missing_declared_length`).
+  remembered for a child past its total is not capped (`over_total_child_raised_total`,
+  `over_total_child_rewound`, `Foundation/TaskProgress/body_missing_declared_length`).
 - Q5–Q8: `implicit_two_children` contradicts D15's equal-share description:
   the first child receives the portion and the second receives none.
   `current_nested` and `current_second_thread` establish a per-thread stack.
@@ -1140,13 +1140,10 @@ passing. The unresolved results remain listed in `docs/known-gaps.md`.
 
 ## A child past its total that changes again
 
-Awaiting an oracle answer. A parent of 20 with 3 units of its own takes a child of 4 for 8 units;
-the child's count is set to 10, past its total. `over_total_child_raised_total` then raises the
-child's total to 20 and finishes it again; `over_total_child_rewound` then rewinds its count to 1
-and sets it to 4. Both read the parent's completed count and fraction at each step. They tell apart
-a share remembered as the portion (fraction at most 1 of it) from one remembered past the portion,
-which would take back more than the parent was credited. No earlier probe of plain `Progress`
-objects changes a child after it passed its total; the only observation of an uncapped share so far
-is read through a task's progress (`Foundation/TaskProgress/body_missing_declared_length`), whose
-internal structure is an assumption. Until the answer, an uncapped share for every tree is
-unconfirmed.
+A parent of 20 with 3 units of its own takes a child of 4 for 8 units, and the child's count is
+set to 10. The parent reads 11 completed and fraction 0.55, and the child fraction 2.5.
+Raising the child's total to 20 then leaves 11 completed and reads fraction 0; finishing the child
+reads 19 completed and fraction 0 (`over_total_child_raised_total`). Rewinding its count to 1
+instead, then setting it to 4, reads the same parent values (`over_total_child_rewound`). So the
+share remembered for a child past its total is the uncapped one, 2.5 of the portion, and the
+parent's fraction does not go below zero.
