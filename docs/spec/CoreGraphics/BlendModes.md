@@ -715,6 +715,16 @@ tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `gray_alpha_layer_fill_plusDarker`, `_plusLighter`, `_colorBurn` and `_exclusion` fill inside a
+  layer ended under normal, on gray with alpha, over ranges of grays and alphas, at a whole and a
+  half-covered pixel.
+- `gray_alpha_edge_eighths_` of the same four modes fills directly with a left edge at 1/8 to 7/8
+  of a pixel, over ranges of grays and alphas.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
