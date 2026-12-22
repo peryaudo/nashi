@@ -2416,9 +2416,15 @@ precondition(germanSize.width > englishSize.width)
                                  ("secondary-of-color", "ShapeStyle.secondary of a color"),
                                  ("color-name", "ShapeStyle.blue"),
                                  ("font-weight", "Font.Weight.medium"),
-                                 ("dark-switch", "UIView.overrideUserInterfaceStyle"),
-                                 ("dark-navigation", "UIView.overrideUserInterfaceStyle"),
-                                 ("dark-control", "UIView.overrideUserInterfaceStyle")):
+                                 ("dark-switch", "Toggle.body"),
+                                 ("dark-navigation", "NavigationStack.body"),
+                                 ("dark-control", "UIView.overrideUserInterfaceStyle"),
+                                 ("dark-bar", "UIView.overrideUserInterfaceStyle"),
+                                 ("dark-divider", "Divider.body"),
+                                 ("dark-progress", "ProgressView.body"),
+                                 ("dark-toggle", "Toggle.body"),
+                                 ("dark-slider", "Slider.body"),
+                                 ("dark-picker", "Picker.body")):
                 trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=30)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)

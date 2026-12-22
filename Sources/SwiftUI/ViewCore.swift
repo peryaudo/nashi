@@ -2516,6 +2516,7 @@ internal nonisolated struct CircularIndicator: View, LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         requireNoTint(environment)
         return ViewLayout(count: 1, sizing: { _ in CGSize(width: 20, height: 20) }, draw: { rect, _ in
+            environment.requireLightColors("ProgressView.body")
             engine.drawIndicator(in: rect)
             return [:]
         })
@@ -3429,7 +3430,7 @@ private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollecti
 /// A shape without a fill or a stroke takes the foreground color (Shapes D13), which in the label of
 /// an enabled button is the tint (Shapes `pixels_button_foreground`).
 @MainActor private func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
-    var color: UIColor? = environment.shapeColor
+    var color: UIColor? = environment.foregroundColor()
     if environment.isButtonLabel && environment.isEnabled {
         // A tint without a value is a color that has no resolution yet.
         let tint = environment.tint.map(\.color) ?? UIColor.systemBlue
@@ -3575,6 +3576,7 @@ extension Divider: LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             vertical ? CGSize(width: pixel, height: idealDimension(offer.height)) : CGSize(width: idealDimension(offer.width), height: pixel)
         }, draw: { rect, _ in
+            environment.requireLightColors("Divider.body")
             engine.drawColor(.gray, in: rect)
             return [:]
         })
@@ -3602,6 +3604,7 @@ extension Toggle: LayoutView {
             guard !HiddenLayout.active else { return label.render(in: labelRect) }
             let slot = placed(CGSize(width: 61, height: 28), in: rect, alignment: .trailing, environment: environment)
             let controlRect = CGRect(origin: slot.origin, size: CGSize(width: 63, height: 28))
+            environment.requireLightColors("Toggle.body")
             let control = node.hostedSwitch ?? UISwitch(frame: .zero)
             node.hostedSwitch = control
             for subview in control.subviews { subview.removeFromSuperview() }
@@ -3657,6 +3660,7 @@ extension Slider: LayoutView {
         let fraction = EvaluationContext.evaluate(on: node) { readFraction() }
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: 0), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
+            environment.requireLightColors("Slider.body")
             let slider = UISlider(frame: .zero)
             slider.value = Float(fraction)
             // docs/spec/UIKit/AccessibilityBasics.md, D2: the hosted slider is no element.
@@ -3711,6 +3715,7 @@ extension Picker: LayoutView {
         let ideal = max(32, (titleWidth + 20).rounded(.up))
         return ViewLayout(count: 1, sizing: { CGSize(width: formWidth($0.width, ideal: ideal * CGFloat(options.count)), height: 31) }, draw: { rect, _ in
             guard !HiddenLayout.active else { return [:] }
+            environment.requireLightColors("Picker.body")
             let control = UISegmentedControl(frame: .zero)
             let width = options.isEmpty ? 0 : rect.width / CGFloat(options.count)
             let segments = options.indices.map { index in
@@ -4779,6 +4784,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
         return ViewLayout(count: 1, sizing: { offer in
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
         }, draw: { rect, _ in
+            environment.requireLightColors("NavigationStack.body")
             let safe = engine.detachedSheetInsets ?? engine.host?.safeAreaInsets ?? .zero
             let hostFrame = engine.host.map { $0.convert($0.bounds, to: $0.window) } ?? rect
             let safeTop = hostFrame.minY + safe.top

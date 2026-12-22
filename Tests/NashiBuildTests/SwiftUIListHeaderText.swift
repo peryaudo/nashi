@@ -65,6 +65,13 @@ private struct Screen {
         case "dark-switch": _ = screen(Toggle(isOn: .constant(true)) { Text("Marsh") }, dark: true)
         case "dark-navigation": _ = screen(NavigationStack { List { Text("Marsh") }.navigationTitle("Quail") }, dark: true)
         case "dark-control": darkWindow(holding: UISwitch(frame: .zero))
+        case "dark-bar": darkWindow(holding: UINavigationBar(frame: .zero))
+        case "dark-divider": _ = screen(Divider().colorScheme(.dark))
+        case "dark-progress": _ = screen(ProgressView().colorScheme(.dark))
+        case "dark-toggle": _ = screen(Toggle(isOn: .constant(true)) { Text("Marsh") }.colorScheme(.dark))
+        case "dark-slider": _ = screen(Slider(value: .constant(0.5)).colorScheme(.dark))
+        case "dark-picker":
+            _ = screen(Picker("Marsh", selection: .constant(0)) { Text("Quail").tag(0) }.pickerStyle(.segmented).colorScheme(.dark))
         case nil: checks()
         default: preconditionFailure("unknown case")
         }
@@ -82,6 +89,7 @@ private struct Screen {
         appForeground()
         namedColors()
         dynamicBackground()
+        unpaintedShapes()
     }
 
     private static func screen<V: View>(_ root: V, dark: Bool = false) -> Screen {
@@ -162,6 +170,16 @@ private struct Screen {
         }.font(.title))
         precondition(result.frames["inherited"]!.size == result.frames["title"]!.size, "The app's inherited font wins")
         precondition(result.frames["own"]!.size == result.frames["footnote"]!.size, "The header text's own font wins")
+    }
+
+    /// A shape without a paint takes the label color of its color scheme, in a stack and in a list.
+    private static func unpaintedShapes() {
+        for dark in [false, true] {
+            let color = dark ? [255, 255, 255] : [0, 0, 0]
+            let shape = Rectangle().frame(width: 40, height: 20).measured("shape")
+            near(screen(VStack { shape }, dark: dark).ink("shape"), color, "An unpainted shape in a stack")
+            near(screen(List { shape }, dark: dark).ink("shape"), color, "An unpainted shape in a row")
+        }
     }
 
     private static func darkWindow(holding view: UIView) {

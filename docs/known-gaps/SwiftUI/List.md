@@ -41,7 +41,8 @@ The behavior is in [the memo](../../spec/SwiftUI/List.md#section-header-text-m14
 - A plain list's header does not stay at the top while its section scrolls on the target (S7 records that the header leaves the visible set; a pinned header is not probed).
 - A foreground style reaches SwiftUI's text and unpainted shapes only; text fields, controls, bar titles and bar buttons keep their own colors.
 - In a window whose style is dark, SwiftUI content and dynamic backgrounds follow it; a control, a navigation bar (so a `NavigationStack`), a search bar, a text view, a template image and a sheet trap,
-  since the target draws their light colors only. The scroll indicator, spinners and the other fixed colors SwiftUI draws keep their light values. `overrideUserInterfaceStyle` traps on a view other
+  since the target draws their light colors only. `Divider`, `ProgressView`, `Toggle`, `Slider`, a segmented `Picker` and `NavigationStack` trap under a
+  dark color scheme, however it was set. The scroll indicator, invisible at rest, keeps its light value. `overrideUserInterfaceStyle` traps on a view other
   than a window.
 - Open, not verified against the oracle (the probe set is closed): the values of `.blue`, `.brown`, `.cyan`, `.gray`, `.green`, `.indigo`, `.mint`, `.orange`, `.pink`, `.purple`, `.teal` and `.yellow`, and
   the drawing of the `Font.Weight` members `ultraLight`, `thin`, `medium`, `heavy` and `black`. All are declared and trap.
