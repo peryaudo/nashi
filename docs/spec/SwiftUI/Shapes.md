@@ -138,7 +138,9 @@ The pages describe a later SDK than the pinned oracle (Xcode 26.3, iOS 26.2).
 - Mount views in a hosting controller in a window, as the probes of Layout do. Take global frames by a `GeometryReader` and a `PreferenceKey` in the background of the view. A measured background is
   itself a user of the view's size; compare within one probe the plain and the modified view.
 - A shape of the probe's own, whose `path(in:)` notes the rectangle it gets, tells what the framework hands it. Record the set of distinct rectangles after the view came to rest, not the number or the order of the calls.
-- No pixels are recorded. No private view or layer is looked at beyond the snapshot.
+- The `pixels_*` probes draw the hosting view with `drawHierarchy` into an sRGB bitmap of one pixel per point and record samples as `.sample`, at offsets from the top left of measured cells, each at least a point
+  from every painted edge the probe expects, beside the frames and the host's tree. Paths made of lines are built by `Path(_:)` from a text (E12), since `move(to:)` and `addLine(to:)` are left out.
+  No private view or layer is looked at beyond the snapshot.
 
 ## Oracle observations
 
@@ -165,7 +167,10 @@ layers, hidden shapes, custom shapes, content shapes and state changes.
 The holdout set samples rectangle construction, circular and continuous rounded
 corners, inset paths, absolute paths, path composition and style values, along
 with mounted fill, stroke, inset fill, custom shapes, content shapes, and
-updates to the shape or its frame. These are also observed by the public set.
+updates to the shape or its frame. It also samples pixels of fill rules and
+insets, of caps, joins and dashes, and of dynamic colors, mirroring, a
+background under opacity and a button label. These are also observed by the
+public set.
 
 The public goldens record the answers above.
 
@@ -222,7 +227,7 @@ On the target, a tap inside the view's content shape counts and one outside of i
 
 ## Drawing
 
-No golden of this area records a pixel. The target draws from the documentation and from what Core Graphics' own drawing was observed to do.
+The `pixels_*` probes have no golden yet. Until the oracle records them, the target draws from the documentation and from what Core Graphics' own drawing was observed to do.
 
 - A fill covers the path by the nonzero rule, or the even-odd one (D21), and is antialiased unless the style says otherwise.
 - A stroke covers what Core Graphics strokes for the same path, width, cap, join, miter limit, dash and phase ([Stroke](../CoreGraphics/Stroke.md)). It is centered on the path and may reach beyond the frame; the frame does not change (V1–V9).
@@ -234,15 +239,20 @@ No golden of this area records a pixel. The target draws from the documentation 
 
 The target stops with a diagnostic where it has to draw: a path with a coordinate that is not finite; a line width that is negative or not finite; a miter limit that is not finite; what `CGContext.setLineDash` traps on; a `ShapeStyle` other than `Color`; `Color.red`, which has no resolution yet. A line width of zero and an empty path draw nothing.
 
+## Drawing probes, not yet verified against the oracle
+
+| Question | Public probes |
+|---|---|
+| Fill of two nested contours wound the same way, by both rules, of a shape and a `Path` | `pixels_fill_rules` |
+| Rectangles and rounded rectangles of both corner styles, with and without an inset | `pixels_fill_insets` |
+| Stroke reach and the three caps; stroked rectangles and rounded rectangles | `pixels_stroke_caps`, `pixels_stroke_outlines` |
+| The three joins and a miter limit of 1; dashes and positive and negative dash phases | `pixels_stroke_joins`, `pixels_stroke_dashes` |
+| The default color and a dynamic `UIColor` under both color schemes | `pixels_color_schemes` |
+| Shapes in a `ZStack`, a background and an overlay, under `opacity` and `frame` | `pixels_shape_layers` |
+| Redraw after a change of the shape, color, fill rule, line width, dash phase and color scheme, and back | `pixels_state_updates` |
+| Paths and a custom shape from left to right and from right to left | `pixels_right_to_left` |
+| A shape in a button's label, and under a tint | `pixels_button_foreground`, `pixels_tinted_foreground` |
+
 ## Not probed: drawing
 
-Sample points more than a point from every edge would settle each of these, read from a rendering of the hosting view:
-
-- the area of a fill and an even-odd fill of two nested contours wound the same way;
-- inset rectangles and rounded rectangles of both corner styles;
-- a stroke's reach on both sides of the path, the three caps, the three joins, a miter limit of 1, a dash and a dash phase;
-- the default color and a dynamic `UIColor` under both color schemes;
-- a shape over and behind other content, under `opacity` and `frame`, before and after a change of state;
-- a path in a right-to-left environment;
-- the foreground of a shape inside a button or under a tint, which the target draws as elsewhere;
-- a negative line width, and a fill or stroke that reaches far outside of the window.
+No probe samples a fill without antialiasing, a negative line width, or a fill or stroke that reaches far outside of the window. These stay unverified.

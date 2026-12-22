@@ -28,13 +28,14 @@ The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Anima
 ## Drawing
 
 Which pixels a fill or a stroke covers, the default color and the mirroring from right to left are drawn from the documentation and Core Graphics' observed drawing, not verified against the oracle
-(the memo's section "Not probed: drawing").
+(the memo's section "Drawing probes, not yet verified against the oracle"). The `pixels_*` probes ask these and have no golden yet.
 
 - Only `Color` paints. Another `ShapeStyle` stops with a diagnostic, as does `Color.red`.
-- The default foreground is black or white by the color scheme. A tint, as a button gives its label, is not applied.
+- The default foreground is black or white by the color scheme. A tint, as a button gives its label, is not applied; `pixels_button_foreground` records what the oracle does.
+- `pixels_tinted_foreground` calls `View.tint(_:)`, for which the api-docs have no entry. Where the target does not declare it, the probe waits for that member.
 - A dynamic color sees the interface style of the environment's color scheme and no other trait of the hierarchy.
 - A fill or stroke that is wider or taller than the window is drawn only where the window shows it at the time of layout.
-- A negative line width stops with a diagnostic.
+- A negative line width stops with a diagnostic. No probe asks what the oracle does, nor how a fill without antialiasing or one reaching far outside of the window is drawn.
 
 ## Not verified against the oracle
 
