@@ -1,7 +1,7 @@
 ---
 name: nashi-reviewer
 description: "Adversarial reviewer: reviews the diff against the item goal, assumes it is wrong, lists defects and §2.3 violations. Never fixes."
-model: claude-opus-5-5
+model: claude-sonnet-5-6
 disallowedTools: Edit, NotebookEdit
 ---
 

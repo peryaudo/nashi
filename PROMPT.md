@@ -184,16 +184,16 @@ Commit messages: subject `[M<n>][<module>] <summary>` of at most 72 characters, 
 
 ### 4.4 Roles
 
-Each role's model is written in exactly one place, the `model:` field of its definition under `.claude/agents/`; a role that does not run in Claude Code names its harness there too (`harness: codex`), and flows pass neither. Only the models of this table are used, the settings restrict Claude Code to its three, and no model is substituted for a role that waits on a limit. Agents are launched only as these `nashi-*` types, and a worker only by `harness/agent-run` (§4.5).
+Each role's model is written in exactly one place, the `model:` field of its definition under `.claude/agents/`; a role that does not run in Claude Code names its harness there too (`harness: codex`), and flows pass neither. Only the models of this table are used, the settings restrict Claude Code to them and Haiku 5.5, and no model is substituted for a role that waits on a limit. Agents are launched only as these `nashi-*` types, and a worker only by `harness/agent-run` (§4.5).
 
 | Role | Model | Job |
 |---|---|---|
-| `nashi-planner` | Fable 5.2 | All task decomposition: milestones, fuzz and app results, human requests → `BACKLOG.md` lines, and an ADR for milestone-shaping decisions. Checks a milestone's completion conditions and writes its completion record. Writes only `BACKLOG.md`, `DECISIONS.md`, and `PROMPT.md` and `CLAUDE.md` outside §2 (with an ADR for anything substantive); ends a running item only by its line in `BACKLOG.md`, and stops the starting of items only by the pause line (§4.6) |
-| `nashi-spec-author` | Opus 5.5 | Reads official documentation; writes the spec memo, `api-docs` entries and API declarations. Never reads implementation code |
-| `nashi-reviewer` | Opus 5.5 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
-| `nashi-probe-author` | GPT-6.2-Sol (Codex) | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
-| `nashi-implementer` | GPT-6.2-Sol (Codex) | Implements and applies review findings. Never reads the holdout. Never edits probes |
-| `nashi-console` | Opus 5.5 | The human's console (§4.6); keeps the loop working in a `/loop` and fixes the harness when it breaks |
+| `nashi-planner` | Opus 5.6 | All task decomposition: milestones, fuzz and app results, human requests → `BACKLOG.md` lines, and an ADR for milestone-shaping decisions. Checks a milestone's completion conditions and writes its completion record. Writes only `BACKLOG.md`, `DECISIONS.md`, and `PROMPT.md` and `CLAUDE.md` outside §2 (with an ADR for anything substantive); ends a running item only by its line in `BACKLOG.md`, and stops the starting of items only by the pause line (§4.6) |
+| `nashi-spec-author` | Sonnet 5.6 | Reads official documentation; writes the spec memo, `api-docs` entries and API declarations. Never reads implementation code |
+| `nashi-reviewer` | Sonnet 5.6 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
+| `nashi-probe-author` | Sonnet 5.6 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
+| `nashi-implementer` | Sonnet 5.6 | Implements and applies review findings. Never reads the holdout. Never edits probes |
+| `nashi-console` | Opus 5.6 | The human's console (§4.6); keeps the loop working in a `/loop` and fixes the harness when it breaks |
 
 Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.
 
@@ -614,7 +614,7 @@ As the document a human reads first, place `README.md` at the repository root. T
 - Role-specific rules live in the role's agent definition (§4.4), not here.
 
 **Mechanical enforcement (`.claude/settings.json` and `.claude/hooks/pretool.py`):** `CLAUDE.md` is merely read as context and has no enforcing power. The prohibitions are also stopped by settings and the pre-tool-use hook. A worker's role is its agent type (`nashi-implementer` is role `implementer`), whether it is a session of its own started by `harness/agent-run` or a subagent; an unknown agent type has no privileges; a session without an agent type, or started as `nashi-console`, is the console. A Codex session passes the same rules through `.claude/hooks/codex.py`, its role given by `harness/agent-run`.
-- Settings: the models usable in Claude Code are restricted to its three of §4.4, and the Bash timeout is capped at 240 s.
+- Settings: the models usable in Claude Code are restricted to those of §4.4 and Haiku 5.5, and the Bash timeout is capped at 240 s.
 - Denied for everyone: extraction-type commands targeting the SDK and Apple places (§2.1 item 2); reading third-party reimplementation sources (§2.2 item 1); image files written into `conformance/` or `docs/`; hand edits of goldens, the passing lists, `STATUS.json` or `quarantine.txt`; publishers and external sends; `git push` (only `harness/push-main`), `git reset --hard`, `git clean`, `git stash`, filter-branch and filter-repo, reflog deletion; `ssh`, `scp`, `rsync` (only the oracle daemon, an ordinary process started by `harness/oracle-request`; no tool call is exempt).
 - Denied by role: implementers reading `conformance/holdout/`, `conformance/goldens/_holdout/` or `oracle/queue/`, and editing probes; workers editing `.claude/`, `tools/`, `Makefile` or `harness/`, and writing or committing outside their item worktree; every subagent running Bash in the background or with a timeout above 240000 ms; the Fable roles running builds, tests or oracle requests.
 - The hook and the deny rules have an integration test per prohibited operation (`tools/hook-test`: actually attempt it and confirm that it is rejected). Changes that weaken the settings are detected by `tools/lint-integrity`, which also pins the SHA-256 of §2.1–§2.3 of this file; both are part of `make check`.

@@ -100,13 +100,15 @@ CATS = ["llm", "wait", "build", "test", "oracle", "other"]
 TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens",
               "cache_creation_1h_tokens")
 # List prices in USD per million tokens (input, output, cache read), from the Claude API price table
-# (platform.claude.com pricing, as cached in Claude Code's claude-api skill, 2026-11-03). A cache write
+# (platform.claude.com pricing, as cached in Claude Code's claude-api skill, 2026-11-03; the 5.6
+# models from platform.claude.com/docs/en/about-claude/pricing, read 2026-12-21). A cache write
 # costs 1.25 times the input price for the 5-minute TTL and 2 times for the 1-hour TTL. Haiku 5.5 is
 # priced by prompt size (input, cache read and cache write together): up to 100K tokens the first
 # row, beyond it the second; its cache read is the general 0.1 times the input price. A model not
 # listed here is counted as unpriced.
 PRICES = {"claude-fable-5-2": (8.0, 40.0, 0.20), "claude-opus-5-5": (4.0, 20.0, 0.20),
-          "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
+          "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01),
+          "claude-opus-5-6": (4.0, 20.0, 0.20), "claude-sonnet-5-6": (2.0, 10.0, 0.10)}
 LONG_PROMPT = {"claude-haiku-5-5": (100_000, (0.50, 2.50, 0.05))}
 # The models a Codex session runs: standard list prices in USD per million tokens (input, output,
 # cached input) of OpenAI's API price table (developers.openai.com/api/docs/pricing, read

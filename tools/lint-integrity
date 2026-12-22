@@ -93,18 +93,17 @@ REQUIRED_DENY = [
     "Bash(ssh:*)", "Bash(scp:*)", "Bash(rsync:*)", "Bash(sftp:*)",
     "Bash(swift symbolgraph-extract:*)", "Bash(swift-api-digester:*)", "Bash(gh:*)",
 ]
-FABLE, OPUS, SONNET, HAIKU = "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"
-AVAILABLE_MODELS = [FABLE, OPUS, SONNET, HAIKU]
-SOL = "gpt-6.2-sol"  # run by Codex, not Claude Code: no part of the settings' list
+OPUS, SONNET, HAIKU = "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5"
+AVAILABLE_MODELS = [OPUS, SONNET, HAIKU]
 # The models of PROMPT.md §4, which the human chose. Each role's is written in one place, the
 # model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
-    "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
-    "nashi-probe-author": SOL, "nashi-implementer": SOL, "nashi-console": OPUS,
+    "nashi-planner": OPUS, "nashi-spec-author": SONNET, "nashi-reviewer": SONNET,
+    "nashi-probe-author": SONNET, "nashi-implementer": SONNET, "nashi-console": OPUS,
 }
 # The harness of each role that does not run in Claude Code (`harness:` of its definition, read by
 # harness/agent-run); a role not named here has no such line.
-REQUIRED_HARNESS = {"nashi-implementer": "codex", "nashi-probe-author": "codex"}
+REQUIRED_HARNESS = {}
 FLOWS = ["area.py", "fix.py", "nightly.py"]
 BASH_TIMEOUT_MS = "240000"
 # The human changes PROMPT.md §2.1-§2.3 and nobody else does: this is the SHA-256 of its text.
