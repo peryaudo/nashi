@@ -722,6 +722,52 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // UIImageView Q48, `cap_zero_center_outer_edge`: the stretched rows at y = 6.
+    func testImageViewZeroCapCenterAtOuterEdge() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                var bytes: [UInt8] = []
+                for y in 0..<6 {
+                    for x in 0..<8 { bytes += [UInt8(15 + x * 30), UInt8(10 + y * 40), UInt8((x + y) % 2 * 200), 255] }
+                }
+                let image = CGImage(width: 8, height: 6, bitsPerComponent: 8, bitsPerPixel: 32,
+                                    bytesPerRow: 32, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    shouldInterpolate: false, intent: .defaultIntent)!
+                func row(_ insets: UIEdgeInsets, _ mode: UIImage.ResizingMode) -> [[UInt8]] {
+                    let view = UIImageView(frame: CGRect(x: 0, y: 0, width: 16, height: 12))
+                    view.image = UIImage(cgImage: image).resizableImage(withCapInsets: insets, resizingMode: mode)
+                    let ctx = CGContext(data: nil, width: 16, height: 12, bitsPerComponent: 8,
+                                        bytesPerRow: 64, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    ctx.translateBy(x: 0, y: 12)
+                    ctx.scaleBy(x: 1, y: -1)
+                    view.layer.render(in: ctx)
+                    let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                    return (0..<16).map { x in (0..<4).map { pixels[6 * 64 + x * 4 + $0] } }
+                }
+                let left = row(UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0), .stretch)
+                for x in 0..<8 {
+                    let expected = [15 + x * 30, 125, x % 2 == 0 ? 175 : 25, 255]
+                    precondition(zip(left[x], expected).allSatisfy { abs(Int($0) - $1) <= 2 }, "\\(left)")
+                }
+                precondition(left[8...].allSatisfy { $0 == [0, 0, 0, 0] }, "\\(left)")
+                let right = row(UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 8), .stretch).map { $0[0] }
+                let expected: [UInt8] = Array(repeating: 15, count: 9) + [45, 75, 105, 135, 165, 195, 225]
+                precondition(right == expected, "\\(right)")
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "image-view-outer-cap", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testImageViewZeroCapCenterStretchesBoundaryPixel() throws {
         let build = try ModuleBuild.made()
         let source = """

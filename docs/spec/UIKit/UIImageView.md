@@ -477,7 +477,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-116/135 PASS, with 19 FAIL, as detailed in the known-gaps memo.
+140/154 PASS, with 12 FAIL and 2 TRAP, as detailed in the known-gaps memo.
 Both dynamic range property compile probes pass with unimplemented accessors; neither
 records a runtime range value.
 
@@ -627,51 +627,60 @@ of a band in a zero-center image are unsupported.
   ([UIImage](UIImage.md) U28).
 - A dimmed tint is read as the gray of the color in gamma 2.2 gray, the conversion of
   `CoreGraphics/CGColor`, at four fifths of its alpha. `tint_samples_alwaysTemplate`
-  records one input, (0.2, 0.4, 0.8, 0.5), as premultiplied gray 42/255 at alpha 102/255.
-  That the rule holds for other colors is an inference.
+  records (0.2, 0.4, 0.8, 0.5) as premultiplied gray 42/255 at alpha 102/255, and Q41 six
+  opaque colors.
 - `tintAdjustmentMode` reads the inherited mode while automatic, and normal at the top
   [Vtint]. A change calls `tintColorDidChange()`.
 
 ### Animation on the target
 
-- Q34–Q35: `startAnimating()` starts when the array for the highlight state is not nil,
+- Q34–Q35, Q42–Q43: `startAnimating()` starts when the array for the highlight state is not nil,
   even when empty. Highlighted, that is `highlightedAnimationImages`, or the ordinary
   array when both highlighted properties are nil (D6). Setting either array, the duration
-  or the repeat count, and a change of highlight, stop the animation.
+  or the repeat count, and a change of highlight, stop the animation; the highlighted array
+  does so only while highlighted.
 - Q36 (`animation_model_pixels`) contradicts D4 and D7 for the model layer: it keeps the
   still image before, during and after the animation, and `render(in:)` draws that.
   The target draws no frames. `drawHierarchy` and the session screenshot trap when a
   visible image view would be showing frames that differ from its layer.
 - A finite repeat count ends the animation after that many durations on the run loop's
-  timers [count] [run].
-- Q37: an animated image keeps its frames, reports duration 1/30 per frame for a
-  duration of zero, and otherwise reads as its first frame.
+  timers [count] [run], or at the next turn for a view outside a window (Q44).
+- Q37, Q45–Q46: an animated image keeps its frames, reports duration 1/30 per frame for
+  a duration that is not positive, and otherwise reads as its first frame.
 
-### Questions awaiting the oracle
+### Answers to Q41–Q48
 
-Added 2026-12-22. Their goldens have not been read into this memo yet.
-
-- Q41. `dimmed_tint_components`, `dimmed_template_samples`: `tintColor` components and template
-  pixels under `.dimmed` for opaque red, green, blue, white, black and one mixed color. This tests
-  the gray rule of "Tinting on the target".
-- Q42. `animation_highlighted_still_fallback`: `isAnimating` when highlighted with
-  `highlightedImage` set and only `animationImages`.
-- Q43. `animation_change_highlighted_array`, `animation_reassign_same_value`: whether setting
-  `highlightedAnimationImages`, or a property to the value it has, stops a running animation.
-- Q44. `finite_repeat_once`, `finite_repeat_twice`: `isAnimating` before and after the total duration
-  of a finite repeat count, in a shown window and detached. The readings depend on the run loop's
-  elapsed time, with margins of at least 0.1 s from each end of the animation.
-- Q45. `animated_differing_frames_properties`, `animated_differing_frames_layer`: `cgImage`, `size`,
-  `scale`, `renderingMode` and the view's layer contents for frames that differ.
-- Q46. `animated_duration_negative`, `animated_duration_nan`, `animated_duration_infinity`,
-  `animated_empty_frames`, `animated_rendering_mode_copy`: other durations, no frames, and
-  `withRenderingMode(_:)` of an animated image.
-- Q47. `reduction_one_pixel_columns`, `reduction_one_pixel_short_sources`,
-  `reduction_one_pixel_rows`: interpolated reduction to an axis of one destination pixel.
-- Q48. `cap_zero_center_outer_edge`, `cap_zero_center_reduced`: complete rows and columns for a
-  zero-width cap center at an outer source edge, and for zero centers drawn smaller than the source.
+- Q41, `dimmed_tint_components`, `dimmed_template_samples`: the dimmed tint of opaque red,
+  green, blue, white, black and a mixed color is a gray at alpha 0.8, agreeing with the rule
+  under "Tinting on the target".
+- Q42, `animation_highlighted_still_fallback`: with `highlightedImage` set and only
+  `animationImages`, starting reads true unhighlighted and false highlighted.
+- Q43, `animation_change_highlighted_array`: setting `highlightedAnimationImages` stops a
+  running animation only when the view is highlighted. `animation_reassign_same_value`:
+  assigning the duration, repeat count or `animationImages` the value it has stops it;
+  `highlightedAnimationImages = nil` and `isHighlighted = false`, unhighlighted, do not.
+- Q44, `finite_repeat_once`, `finite_repeat_twice`: a view in a shown window still reads
+  true before the total duration and false after it. A detached view reads true at once
+  and false at the first later reading, before the total duration.
+- Q45, `animated_differing_frames_properties`, `animated_differing_frames_layer`: `cgImage`,
+  size, scale and rendering mode are the first frame's, and the view's layer holds the
+  first frame's CGImage. Its `contentsScale` is 1 also when the first frame has scale 2.
+- Q46: a duration that is negative or NaN reads as 1/30 per frame, an infinite one stays.
+  An empty array gives nil. `withRenderingMode(_:)` changes the image's mode and keeps the
+  frames, their modes and the duration.
+- Q47, `reduction_one_pixel_columns`, `_short_sources`, `_rows`: an interpolated reduction
+  of an axis to one destination pixel gives the average of all its source pixels.
+- Q48, `cap_zero_center_outer_edge`, at natural and double size: a zero center at a leading
+  edge repeats the edge pixel before the cap. At a trailing edge, stretch mode draws nothing
+  after the cap. Tile mode repeats the source along the axes that have no caps and the edge
+  pixel after the cap. The target draws the stretch cases and traps on tile ones.
+  The smaller sizes, and `cap_zero_center_reduced`, give complete rows and columns for
+  zero centers drawn smaller than the source. No placement rule has been derived from them.
 
 ### Not probed
 
+- An animated image on a view whose layer had another scale: the target sets 1.
+  Setting `animationImages` while highlighted, a finite animation started detached and then
+  shown, or removed from its window, and reductions to between one and two pixels.
 - A resizable image with caps on an oriented image, and overlapping, negative or fractional
   source-pixel caps. The sampled rectangles of Q17 use an upright image and nonoverlapping caps.

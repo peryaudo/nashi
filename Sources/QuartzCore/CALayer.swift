@@ -553,21 +553,32 @@ open class CALayer: NSObject, NSSecureCoding {
             var sourceY = [0, leadingY, pixelHeight - trailingY, pixelHeight]
             let zeroX = sourceX[1] == sourceX[2], zeroY = sourceY[1] == sourceY[2]
             // U21: a zero center selects a whole pixel centered on the boundary.
-            // The adjoining cap intervals each contribute half a pixel.
+            // The adjoining cap intervals each contribute half a pixel. A cap
+            // interval that would then start outside the image has no extent.
+            // At an outer edge only a stretched center (Q48: negative extent in
+            // contentsCenter) is supported; a tiled one repeats its pixels.
             if zeroX {
-                guard leadingX > 0, trailingX > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+                guard leadingX > 0 && trailingX > 0 || contentsCenter.size.width < 0 else {
+                    nashiUnimplemented("CALayer.render(in:)")
+                }
                 sourceX[1] -= 0.5
                 sourceX[2] += 0.5
             }
             if zeroY {
-                guard leadingY > 0, trailingY > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+                guard leadingY > 0 && trailingY > 0 || contentsCenter.size.height < 0 else {
+                    nashiUnimplemented("CALayer.render(in:)")
+                }
                 sourceY[1] -= 0.5
                 sourceY[2] += 0.5
             }
-            let left = sourceX[1] / scale, right = (pixelWidth - sourceX[2]) / scale
-            let top = sourceY[1] / scale, bottom = (pixelHeight - sourceY[2]) / scale
+            let left = max(0, sourceX[1]) / scale, right = max(0, pixelWidth - sourceX[2]) / scale
+            let top = max(0, sourceY[1]) / scale, bottom = max(0, pixelHeight - sourceY[2]) / scale
             let destX = [0, left / size.width, 1 - right / size.width, 1]
             let destY = [0, top / size.height, 1 - bottom / size.height, 1]
+            // UIImageView Q48: a stretched center that starts past the image (a
+            // zero center at its trailing edge) draws nothing after the cap.
+            let endX = contentsCenter.origin.x > 1 ? pixelWidth / scale / size.width : 1
+            let endY = contentsCenter.origin.y > 1 ? pixelHeight / scale / size.height : 1
             // All parts share the image's outer coverage. The sampling interval
             // changes at each cap boundary, but coverage is applied only once.
             let transform = ctx.ctm
@@ -626,6 +637,7 @@ open class CALayer: NSObject, NSSecureCoding {
                                                   deviceScale: deviceScale)
                 return (sample, index)
             }
+            if endX < 1 || endY < 1 { ctx.clip(to: CGRect(x: 0, y: 1 - endY, width: endX, height: endY)) }
             ctx.drawLayerImage(image, in: unit) { u, v in
                 let (horizontal, column) = map(u, source: sourceX, destination: destX,
                                                nominalExtent: size.width * scale, deviceExtent: deviceWidth)

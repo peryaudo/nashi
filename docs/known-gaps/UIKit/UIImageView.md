@@ -8,15 +8,15 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 ## Target run
 
 The area is on the target. On 2026-12-22 `make build` succeeded with zero errors and
-warnings, and `make conform FILTER=UIKit/UIImageView` reported `116/135 PASS (19 FAIL)`.
+warnings, and `make conform FILTER=UIKit/UIImageView` reported `140/154 PASS (12 FAIL, 2 TRAP)`.
 The nonpassing probes follow, grouped by cause. Oracle answers are cited from the area memo.
 
-### Probes changed or added since this run
+### Zero-width caps drawn smaller than the source
 
-The seven probes that imported CoreFoundation unconditionally (`animated_image_in_window`,
-`animation_model_pixels`, `cap_template`, `shown_window_template` and the three `tint_samples_*`)
-now guard the import and use `as? CGImage` elsewhere. They need a fresh oracle answer and target
-run; the counts above predate the change. The probes of memo Q41–Q48 have not had a target run.
+- `cap_zero_center_outer_edge` and `cap_zero_center_reduced` trap in `CALayer.render(in:)`.
+  Cause: no rule for placing the two cap intervals in a destination smaller than the source
+  has been derived from their rows (memo Q48). The outer-edge probe also needs tile mode,
+  which the target draws by stretching.
 
 ### Not matched
 
@@ -102,10 +102,10 @@ types of the Symbols framework.
 
 - Reduction filter: coefficient rounding and phase boundaries are inferred from the Q13
   impulse, periodic and mixed scaling goldens. No golden separates further candidates.
-- Interpolated reduction of an axis to less than two destination pixels traps: the
-  inferred model aligns the first and last pixel centers, which needs two, and no golden
-  records such a reduction.
-- Caps: a zero-width center at an outer source edge, reduction of a zero-center image,
-  overlapping, negative or fractional source-pixel caps, and caps on an oriented image
-  trap. No golden records their pixels.
-- The questions of memo Q41–Q48, and the cases under "Not probed" in the memo.
+  A reduction to between one and two destination pixels traps; none is recorded.
+- Caps: zero centers drawn smaller than the source, tiled zero centers at an outer source
+  edge, overlapping, negative or fractional source-pixel caps, and caps on an oriented
+  image trap.
+- Tile mode with a center of nonzero width is drawn by stretching it. The flat cells of
+  Q17 cannot tell the two apart; Q48 shows that the oracle repeats pixels in tile mode.
+- The cases under "Not probed" in the memo.

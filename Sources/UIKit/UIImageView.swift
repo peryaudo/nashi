@@ -35,7 +35,8 @@ open class UIImageView: UIView {
         updateTint(shown)
         layer.isOpaque = shown?.cgImage == nil
         if let shown, shown.cgImage != nil {
-            layer.contentsScale = shown.scale
+            // Q45: the layer of an animated image keeps scale 1.
+            layer.contentsScale = shown.images == nil ? shown.scale : 1
             let orientation = shown.imageOrientation
             layer.contentsSwapsAxes = [.left, .right, .leftMirrored, .rightMirrored].contains(orientation)
             // Orientations act on the layer's upright, normalized contents.
@@ -86,10 +87,10 @@ open class UIImageView: UIView {
 
     internal var sizingImage: UIImage? { animationImages?.first ?? highlightedAnimationImages?.first ?? image ?? highlightedImage }
 
-    // UIImageView Q32–Q36: a change of the arrays, the timing or the highlight
-    // stops the animation; the layer keeps the still image throughout.
+    // UIImageView Q32–Q36, Q43: a change of the timing, the highlight or the array
+    // in use stops the animation; the layer keeps the still image throughout.
     open var animationImages: [UIImage]? { didSet { endAnimation() } }
-    open var highlightedAnimationImages: [UIImage]? { didSet { endAnimation() } }
+    open var highlightedAnimationImages: [UIImage]? { didSet { if isHighlighted { endAnimation() } } }
     open var animationDuration: TimeInterval = 0 { didSet { endAnimation() } }
     open var animationRepeatCount: Int = 0 { didSet { endAnimation() } }
     open private(set) var isAnimating = false
@@ -107,7 +108,8 @@ open class UIImageView: UIView {
         isAnimating = true
         guard animationRepeatCount > 0, !images.isEmpty else { return }
         let cycle = animationDuration > 0 ? animationDuration : TimeInterval(images.count) / 30
-        let total = cycle * TimeInterval(animationRepeatCount)
+        // Q44: outside a window a finite animation is over at the next run loop turn.
+        let total = window == nil ? 0 : cycle * TimeInterval(animationRepeatCount)
         guard total.isFinite else { return }
         let timer = Timer(timeInterval: total, repeats: false) { [weak self] _ in
             MainActor.assumeIsolated { self?.endAnimation() }

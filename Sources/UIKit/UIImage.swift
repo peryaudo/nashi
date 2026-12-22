@@ -64,7 +64,8 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     open func loadData(withTypeIdentifier typeIdentifier: String, forItemProviderCompletionHandler completionHandler: @escaping @Sendable (Data?, (any Error)?) -> Void) -> Progress? { nashiUnimplemented("UIImage.loadData(withTypeIdentifier:forItemProviderCompletionHandler:)") }
     open class func animatedImageNamed(_ name: String, duration: TimeInterval) -> UIImage? { nashiUnimplemented("UIImage.animatedImageNamed(_:duration:)") }
     open class func animatedImage(with images: [UIImage], duration: TimeInterval) -> UIImage? {
-        guard let first = images.first, first.frames == nil else { nashiUnimplemented("UIImage.animatedImage(with:duration:)") }
+        guard let first = images.first else { return nil }
+        guard first.frames == nil else { nashiUnimplemented("UIImage.animatedImage(with:duration:)") }
         let image = UIImage(backing: first.backing, scale: first.storedScale, orientation: first.orientation, mode: first.mode, alignment: first.alignment, caps: first.storedCaps, resizingMode: first.storedResizingMode)
         image.nashiTint = first.nashiTint
         image.frames = images
@@ -256,7 +257,12 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
     open func withRenderingMode(_ renderingMode: RenderingMode) -> UIImage {
         if mode == renderingMode { return self }
-        return derived("UIImage.withRenderingMode(_:)", mode: renderingMode)
+        // UIImageView.md Q46: the copy of an animated image keeps its frames as they are.
+        let image = UIImage(backing: backing, scale: storedScale, orientation: orientation, mode: renderingMode, alignment: alignment, caps: storedCaps, resizingMode: storedResizingMode)
+        image.nashiTint = nashiTint
+        image.frames = frames
+        image.frameDuration = frameDuration
+        return image
     }
     // UIImage.md D15; UIImageView.md Q28.
     open func withTintColor(_ color: UIColor) -> UIImage {
