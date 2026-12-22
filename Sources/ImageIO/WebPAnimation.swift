@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import CoreGraphics
 internal import CNashiImageCodecs
+internal import NashiRuntime
 
 // libwebp's animation decoder composes the canvas as ImageSource memo U46
 // and U49 record. It reads the file's bytes for as long as it lives.
@@ -8,6 +9,7 @@ final class WebPAnimation: ImageSourceAnimation {
     private let bytes: UnsafeMutableBufferPointer<UInt8>
     let count: Int
     private let declaresAlpha: Bool
+    private let foreignProfile: Bool
     private var decoder: OpaquePointer?
     private var composed = 0
     private var canvas: CFData?
@@ -20,10 +22,18 @@ final class WebPAnimation: ImageSourceAnimation {
         guard let demuxer = WebPDemux(&input) else {
             count = 0
             declaresAlpha = false
+            foreignProfile = false
             return
         }
         count = Int(WebPDemuxGetI(demuxer, WEBP_FF_FRAME_COUNT))
         declaresAlpha = WebPDemuxGetI(demuxer, WEBP_FF_FORMAT_FLAGS) & UInt32(ALPHA_FLAG.rawValue) != 0
+        var chunk = WebPChunkIterator()
+        if WebPDemuxGetChunk(demuxer, "ICCP", 1, &chunk) != 0 {
+            foreignProfile = chunk.num_chunks != 1 || nashi_icc_srgb(chunk.chunk.bytes, chunk.chunk.size) == 0
+            WebPDemuxReleaseChunkIterator(&chunk)
+        } else {
+            foreignProfile = false
+        }
         WebPDemuxDelete(demuxer)
     }
 
@@ -34,6 +44,8 @@ final class WebPAnimation: ImageSourceAnimation {
 
     func image(at index: Int) -> CGImage? {
         guard index >= 0 && index < count else { return nil }
+        // Samples are not converted, so only sRGB ones can be tagged.
+        if foreignProfile { nashiUnimplemented("CGImageSourceCreateImageAtIndex") }
         if decoder == nil {
             var options = WebPAnimDecoderOptions()
             guard WebPAnimDecoderOptionsInit(&options) != 0 else { return nil }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import CoreGraphics
 internal import CNashiImageCodecs
+internal import NashiRuntime
 
 // giflib reads the records; the canvas, disposal and transparency follow
 // ImageSource memo U46–U48.
@@ -15,6 +16,8 @@ final class GIFAnimation: ImageSourceAnimation {
     private final class Reader {
         let input: Input
         let file: UnsafeMutablePointer<GifFileType>
+        // Whether an ICC profile extension read so far is other than sRGB.
+        private(set) var foreignProfile = false
 
         init?(_ bytes: [UInt8]) {
             input = Input(bytes)
@@ -49,12 +52,22 @@ final class GIFAnimation: ImageSourceAnimation {
                     var code: Int32 = 0
                     var block: UnsafeMutablePointer<GifByteType>?
                     guard DGifGetExtension(file, &code, &block) == GIF_OK else { return nil }
+                    // The ICC application extension: its name, then the
+                    // profile in the following blocks.
+                    let holdsProfile = code == APPLICATION_EXT_FUNC_CODE && block.map {
+                        $0[0] == 11 && "ICCRGBG1012".utf8.elementsEqual(UnsafeBufferPointer(start: $0 + 1, count: 11))
+                    } == true
+                    var profile: [UInt8] = []
                     while let bytes = block {
                         if code == GRAPHICS_EXT_FUNC_CODE {
                             _ = DGifExtensionToGCB(Int(bytes[0]), bytes + 1, &control)
                         }
                         guard DGifGetExtensionNext(file, &block) == GIF_OK else { return nil }
+                        if holdsProfile, let next = block {
+                            profile += UnsafeBufferPointer(start: next + 1, count: Int(next[0]))
+                        }
                     }
+                    if holdsProfile && nashi_icc_srgb(profile, profile.count) == 0 { foreignProfile = true }
                 default:
                     return nil
                 }
@@ -75,6 +88,7 @@ final class GIFAnimation: ImageSourceAnimation {
 
     private let bytes: [UInt8]
     let count: Int
+    private let foreignProfile: Bool
     private var reader: Reader?
     private var canvas: CFData?
     private var composed = 0
@@ -84,14 +98,19 @@ final class GIFAnimation: ImageSourceAnimation {
     init(_ data: CFData) {
         bytes = [UInt8](data)
         var count = 0
+        var foreignProfile = false
         if let reader = Reader(bytes) {
             while reader.nextImage() != nil && reader.skipImage() { count += 1 }
+            foreignProfile = reader.foreignProfile
         }
+        self.foreignProfile = foreignProfile
         self.count = count
     }
 
     func image(at index: Int) -> CGImage? {
         guard index >= 0 && index < count else { return nil }
+        // Samples are not converted, so only sRGB ones can be tagged.
+        if foreignProfile { nashiUnimplemented("CGImageSourceCreateImageAtIndex") }
         if index < composed - 1 || reader == nil { restart() }
         while composed <= index {
             guard compose() else {

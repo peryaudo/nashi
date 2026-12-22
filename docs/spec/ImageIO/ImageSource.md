@@ -498,6 +498,10 @@ dictionaries, layouts and sample values.
   in otherwise identical PNG and JPEG inputs and record the decoded color space, provider samples
   and drawn sRGB samples. The target presently recognizes the sRGB matrix and transfer curves and
   reports unimplemented for embedded profiles it cannot identify as sRGB.
+  The same holds for a WebP's `ICCP` chunk and a GIF's `ICCRGBG1012`
+  application extension; a GIF and a WebP with a Display P3 profile, with
+  color space, provider and drawn samples, would settle whether each is
+  applied.
 - JPEG with 12 bits or arithmetic coding, lossless JPEG.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.

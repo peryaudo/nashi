@@ -183,7 +183,11 @@ final class FrameworkBuildTests: FrameworkTestCase {
     }
 
     func testAnimatedImageSourcesComposeFramesInAnyOrder() throws {
-        try expectChecks(27, of: try frameworks().program("AnimatedSources", in: runtimePrograms))
+        let program = try frameworks().program("AnimatedSources", in: runtimePrograms)
+        try expectChecks(30, of: program)
+        for argument in ["gif-profile", "webp-profile"] {
+            try expectUnimplemented("CGImageSourceCreateImageAtIndex", of: program, reaching: argument)
+        }
     }
 
     func testBuildHoldsTheModulesTheirLibrariesAndTheFlags() throws {

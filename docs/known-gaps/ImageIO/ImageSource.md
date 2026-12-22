@@ -9,8 +9,8 @@ GIF and WebP probes that neither read properties nor import
 
 | Probe | Oracle records | Target gives |
 | --- | --- | --- |
-| `incremental_gif_shorter` | type com.compuserve.gif, count 1, status -1, index status -1 | type nil, count 0, status -4 |
-| `incremental_webp_shorter` | type org.webmproject.webp, count 1, status -1, index status -1 | type nil, count 0, status -4 |
+| `incremental_gif_shorter` | type com.compuserve.gif, count 1, status -1, index status -1 | type nil, count 0, status -4, index status -3 |
+| `incremental_webp_shorter` | type org.webmproject.webp, count 1, status -1, index status -1 | type nil, count 0, status -4, index status -3 |
 
 An update that is shorter than the last one and not final replaces the
 data on the target; the oracle still answers from the longer data.
@@ -24,6 +24,28 @@ module is missing. The `incremental_{gif,webp}_{fresh,growing}` and
 `incremental_gif_two_frame_*` probes trap in
 `CGImageSourceCopyPropertiesAtIndex`. Property dictionaries and
 thumbnails of GIF and WebP remain unimplemented.
+
+Their image records were compared with the goldens through uncommitted
+copies of the probes that drop the `CoreFoundation` imports, read the
+provider's `Data` directly and leave the property calls out. The image
+records (presence, layout, color space, model, provider and drawn samples)
+and the `created`, type, count and status records of these 46 probes are
+equal to the goldens, with no difference:
+
+- `decode_gif`, `decode_webp`, `decode_webp_lossy`, `decode_webp_translucent`
+- `frame_composition_gif_{0,1,2,background,previous}`,
+  `frame_composition_webp_{0,background,over,source}`
+- `frame_order_gif_{background,previous}`,
+  `frame_order_webp_{background,over,source}`
+- `later_frame_{gif,webp}`
+- `subsample_{gif,webp}_{0,1,2,3,4,8,16,minus2}`
+- `{gif,webp}_{extra,header,middle,short,signature}`
+
+Container and frame dictionaries were not compared. The probes themselves
+still do not build.
+
+An ICC profile other than sRGB in a WebP (`ICCP` chunk) or a GIF
+(`ICCRGBG1012` extension) traps when an image is asked for.
 
 The memo's "Not probed" list names the GIF and WebP inputs for which no
 golden decides the target's answer.
