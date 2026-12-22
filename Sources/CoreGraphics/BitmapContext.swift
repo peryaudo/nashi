@@ -1022,7 +1022,7 @@ public class CGPath: Hashable {
     fileprivate var exactShapeBounds: CGRect?
     fileprivate var shapeControlBounds: CGRect?
     fileprivate var arcEnd: CGPoint?
-    // The box a lone full turn reports, which outlasts a close and a translation.
+    // The box a lone full turn reports, which outlasts a close, a translation and a scale.
     fileprivate var fullTurnBounds: CGRect?
     init() {}
 
@@ -1222,8 +1222,8 @@ public class CGPath: Hashable {
         result.unboundedRectangles = transform.map { t in unboundedRectangles.map { $0.applying(t) } } ?? unboundedRectangles
         result.arcEnd = arcEnd.map { p in transform.map { p.applying($0) } ?? p }
         let t = transform ?? .identity
-        if t.a == 1, t.b == 0, t.c == 0, t.d == 1 {
-            result.fullTurnBounds = fullTurnBounds?.offsetBy(dx: t.tx, dy: t.ty)
+        if t.b == 0, t.c == 0, [t.a, t.d, t.tx, t.ty].allSatisfy(\.isFinite) {
+            result.fullTurnBounds = fullTurnBounds.map { Self.shapeBounds($0, transform: t) }
         }
         if let t = transform {
             if t.isIdentity { result.shapeControlBounds = shapeControlBounds }

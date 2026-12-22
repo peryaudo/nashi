@@ -498,8 +498,7 @@ Arcs in fuzz cases
   and after `mutableCopy(using:)` with a translation, moved with it (`arc_box_sheared_turn_copy`).
   A clockwise turn from 0 to -2π and a full turn that a line follows report the box of their points
   (`arc_box_sheared_negative_turn`, `arc_box_sheared_turn_line`).
-  Awaiting the oracle: whether the transformed box outlasts `mutableCopy(using:)` with a scale
-  (2, 3), which is no translation (`arc_box_sheared_turn_scaled`).
+  A copy under a scale (2, 3) keeps the box too, scaled with it (`arc_box_sheared_turn_scaled`).
 - A tangent arc that turns more than a quarter by 1e-12 or 1e-9 is one cubic, and by 1e-7 or 1e-4
   two (`tangent_excess_1e12`, `tangent_excess_1e9`, `tangent_excess_1e7`, `tangent_excess_1e4`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
@@ -921,8 +920,8 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
-- The box of a full turn after `mutableCopy(using:)` with a transform that is not a translation:
-  Nashi takes the points. A sheared full turn copied under a scale would settle it.
+- The box of a full turn after `mutableCopy(using:)` with a shear or a rotation: Nashi takes the
+  points. A sheared full turn copied under a rotation and under another shear would settle it.
 
 ## Holdout coverage
 
