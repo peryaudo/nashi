@@ -70,3 +70,8 @@ states a choice is under "Choices the target makes" there.
 - A renderer inside `UIGraphicsBeginImageContext`: whether the outer context is current after
   `renderer.image` when its closure calls `UIGraphicsPopContext()` or `UIGraphicsEndImageContext()`
   is not recorded.
+- Automatic range, in-range colors: `png_header` samples `c.fill` for both opacity values through
+  PNG decoding (memo U33), but traps on the target at its extended case (see "Encoders" above). No
+  golden has samples after `cgContext.fill` or a filled path in an automatic-range renderer.
+- `UIColor.set()`, `setFill()` and `setStroke()` with no current context: whether each call returns
+  is not recorded. The target does not declare them yet (above).
