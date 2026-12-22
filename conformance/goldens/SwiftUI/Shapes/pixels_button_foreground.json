@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/Shapes/pixels_button_foreground",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "button": [171.0, 421.0, 60.0, 60.0],
+        "filledButton": [171.0, 511.0, 60.0, 60.0],
+        "plain": [171.0, 331.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0Samples_plain",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_button",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0],
+        [0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_filledButton",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.6, 0.301961, 1.0],
+        [0.098039, 0.6, 0.301961, 1.0],
+        [0.098039, 0.6, 0.301961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "674372e2605921e8be5e55940e50ca9c05511c0e21b81e5e83d01267eefec4e6"
+}

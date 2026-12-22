@@ -1,0 +1,57 @@
+{
+  "probe": "SwiftUI/Shapes/pixels_tinted_foreground",
+  "records": [
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "tintedButton": [171.0, 376.0, 60.0, 60.0],
+        "tintedShape": [171.0, 466.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0Samples_tintedButton",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.501961, 1.0],
+        [0.8, 0.2, 0.501961, 1.0],
+        [0.8, 0.2, 0.501961, 1.0]
+      ]
+    },
+    {
+      "key": "step0Samples_tintedShape",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a6a520f9205c5c7698b19f736fab529d84f26354f3677332a8fcd3b52bc565"
+}
