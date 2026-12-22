@@ -916,13 +916,23 @@ fi
                         "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": {}}]}))
                 return ""
 
+            # Both apps are installed: only the scenario's own may go, with the data it left.
+            removed = []
+            installed = subprocess.CompletedProcess([], 0, plistlib.dumps(
+                {"dev.nashi.OracleScenario": {}, app_tree.BUNDLE_ID: {}}), b"")
+
+            def simctl(arguments, what, timeout=600):
+                if arguments[0] == "uninstall":
+                    removed.append(arguments[1:])
+                return "installed apps"
+
             with patch.object(app_scenario, "command", side_effect=command), \
                     patch.object(app_scenario.run, "public_class_names", return_value={"UIWindow"}), \
                     patch.object(app_scenario.run, "swift_sources", return_value=["ProbeKit.swift"]), \
                     patch.object(app_scenario.run, "swiftc", return_value=(0, "")) as swiftc, \
                     patch.object(app_scenario.run, "prepare_simulator", return_value="device"), \
-                    patch.object(app_tree, "BUNDLE_ID"), \
-                    patch.object(app_tree, "uninstall_if_present"):
+                    patch.object(app_scenario.run, "simctl", side_effect=simctl), \
+                    patch.object(app_tree.subprocess, "run", return_value=installed):
                 steps, digest, unmatched = app_scenario.execute(root, work, "example", pin, limit=1)
                 self.assertEqual(digest, app_scenario.run.sha256((app / "scenario.json").read_bytes()))
                 self.assertEqual(unmatched, [])
@@ -944,6 +954,8 @@ fi
                 self.assertEqual(digest, app_scenario.run.sha256((fixture / "scenario.json").read_bytes()))
                 self.assertEqual(unmatched, [])
             self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"] * 4)
+            # Before and after each of the four runs.
+            self.assertEqual(removed, [["device", "dev.nashi.OracleScenario"]] * 8)
             self.assertEqual(swiftc.call_args.args[0], pin)
             self.assertEqual((fixture / "src/Example.xcodeproj/project.pbxproj").read_bytes(), original)
 

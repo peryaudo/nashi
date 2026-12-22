@@ -375,7 +375,7 @@ with (root / 'harness/state/oracle.lock').open('a+') as lock:
         conversion = subprocess.CompletedProcess([], 0, plistlib.dumps({self.run.BUNDLE_ID: {}}), b"")
         with patch.object(self.run, "simctl", return_value="installed apps") as simctl, \
                 patch.object(runner.subprocess, "run", return_value=conversion):
-            runner.uninstall_if_present("device")
+            runner.uninstall_if_present("device", runner.BUNDLE_ID)
             simctl.assert_called_once_with(["listapps", "device"], "listing installed apps")
 
 

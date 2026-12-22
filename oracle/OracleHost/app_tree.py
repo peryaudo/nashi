@@ -50,7 +50,7 @@ def build(root, work, pin, source):
     return app
 
 
-def uninstall_if_present(udid, bundle_id=BUNDLE_ID):
+def uninstall_if_present(udid, bundle_id):
     """List installed apps first, so an absent app is distinct from a failed uninstall."""
     listed = run.simctl(["listapps", udid], "listing installed apps")
     converted = subprocess.run(["plutil", "-convert", "xml1", "-o", "-", "-"], input=listed.encode("utf-8"),
@@ -66,11 +66,11 @@ def uninstall_if_present(udid, bundle_id=BUNDLE_ID):
 
 def capture(pin, app):
     udid = run.prepare_simulator(pin)
-    uninstall_if_present(udid)
+    uninstall_if_present(udid, BUNDLE_ID)
     try:
         run.simctl(["install", udid, app], "installing the app-tree app")
     except BaseException:
-        uninstall_if_present(udid)
+        uninstall_if_present(udid, BUNDLE_ID)
         raise
     try:
         return capture_installed(pin, udid)

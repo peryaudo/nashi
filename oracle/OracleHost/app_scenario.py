@@ -14,6 +14,9 @@ import xml.etree.ElementTree as ET
 
 import run
 
+# Of the scenario's own, so that its data is apart from the other oracle apps'.
+BUNDLE_ID = "dev.nashi.OracleScenario"
+
 
 def manifest(directory):
     data = run.read_regular(str(directory / "scenario.json"), "scenario")
@@ -157,7 +160,7 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
         resources.append(file(exchange / name, kind))
     for key in objects[app["buildConfigurationList"]]["buildConfigurations"]:
         settings = objects[key]["buildSettings"]
-        settings.update(PRODUCT_BUNDLE_IDENTIFIER="dev.nashi.OracleScenario", CODE_SIGNING_ALLOWED="NO",
+        settings.update(PRODUCT_BUNDLE_IDENTIFIER=BUNDLE_ID, CODE_SIGNING_ALLOWED="NO",
                         ONLY_ACTIVE_ARCH="YES",
                         IPHONEOS_DEPLOYMENT_TARGET=pin["runtime"]["version"],
                         SWIFT_INCLUDE_PATHS=["$(inherited)", str(kit)],
@@ -367,10 +370,9 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
     project = source / doc["project"]
     project_for(project, doc["target"], root / "oracle/OracleHost/Sources/AppScenario", kit, exchange, pin)
     udid = run.prepare_simulator(pin)
-    # The unique bundle id keeps the app's data separate from regular oracle apps.
+    # Data an earlier run left would keep the app from asking for its fixtures.
     import app_tree
-    app_tree.BUNDLE_ID = "dev.nashi.OracleScenario"
-    app_tree.uninstall_if_present(udid)
+    app_tree.uninstall_if_present(udid, BUNDLE_ID)
     existing_crashes = crash_paths(doc["target"])
     try:
         command(["xcodebuild", "-project", project, "-scheme", "NashiScenario", "-destination",
@@ -404,7 +406,7 @@ def execute(root, work, app_name, pin, limit=None, *, fixture=False, source_dire
                                          doc["target"], message + "\nServed fixtures: " + json.dumps(served))
         raise run.Stop(error.status if isinstance(error, run.Stop) else run.EXIT_FAILED, diagnostic) from error
     finally:
-        app_tree.uninstall_if_present(udid)
+        app_tree.uninstall_if_present(udid, BUNDLE_ID)
 
 
 def main(argv):
