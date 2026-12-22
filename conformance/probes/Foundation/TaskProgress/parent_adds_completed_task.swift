@@ -148,7 +148,7 @@ private func begin_parent_adds_completed_task(_ task: URLSessionTask) -> Feed_pa
 }
 
 private func key_parent_adds_completed_task(_ prefix: String, _ name: String) -> String {
-    prefix.isEmpty ? name : prefix + name.prefix(1).uppercased() + name.dropFirst()
+    prefix.isEmpty ? name : prefix + String(name.prefix(1)).uppercased() + String(name.dropFirst())
 }
 
 func probe_Foundation_TaskProgress_parent_adds_completed_task(_ r: Recorder) {

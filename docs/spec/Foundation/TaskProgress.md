@@ -210,19 +210,21 @@ Each names the public probe under `Foundation/TaskProgress` that shows it.
 - U11: `progress.cancel()` on a task. The probe was quarantined because three oracle runs did not
   agree, and it is discarded. Nashi cancels the task.
 
+## Later oracle answers
+
+- A body without a length (`data_many_deliveries`, 150 deliveries of 3 bytes): each delivery adds
+  one hundredth of the receiving part up to the 99th (fraction 0.9905). The 100th and later ones add
+  nothing, so it stays unfinished until the load ends at 100 of 100.
+- Delivery before the end (`Foundation/URLSession/delegate_data_before_end`): a 1-byte chunk with a
+  `Content-Type` and a 600-byte chunk without one both reach the delegate before the load ends, with
+  and without `Content-Length`. So the header alone does not decide it; a short chunk without it is
+  what `suspend_resume_between_chunks` saw held back.
+
 ## Awaiting an oracle answer
 
-These probes have no golden for their present source.
-
-- `data_many_deliveries`: a body without a length in 150 deliveries, read after the 1st, 99th,
-  100th, 120th and 150th and after completion. Nashi counts one hundredth of the receiving part for
-  each delivery and holds it below finished until the load ends.
-- `parent_adds_completed_task`: a completed data, upload and download task and a failed data task,
-  each added to a parent after its end, with the child's own counts read just before. Until it is
-  answered, the U16 answer above covers the data task only.
-- `Foundation/URLSession/delegate_data_before_end`: whether a 1-byte chunk with a `Content-Type`
-  and a 600-byte chunk without one, each with and without `Content-Length`, reach the delegate
-  before the load ends.
+`parent_adds_completed_task` has no golden for its present source: a completed data, upload and
+download task and a failed data task, each added to a parent after its end, with the child's own
+counts read just before. Until it is answered, the U16 answer above covers the data task only.
 
 ## Probes
 
