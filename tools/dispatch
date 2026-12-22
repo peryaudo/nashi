@@ -505,7 +505,7 @@ class Loop:
         meta = dict(id=MAIN_RECHECK, flow=MAIN_RECHECK, item=item, hold_id=hold["id"], tip=tip)
         try:
             start(MAIN_RECHECK, meta,
-                  [os.path.join(ROOT, "harness/failure-origin"), "--recheck", tip],
+                  [os.path.join(ROOT, "harness/failure-origin"), "--recheck", tip, item],
                   stdin=json.dumps(hold["units"]))
         except OSError:
             event("main-recheck-failed", item=item, tip=tip, reason="could not start check")

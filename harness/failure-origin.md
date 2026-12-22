@@ -63,16 +63,18 @@ The whole command is replayed when:
 
 Other failed commands run as reported.
 
-The last rule reads `harness/state/failure-origin/<slug>.json` in the root
+The last rule and `--recheck` read `harness/state/failure-origin/<slug>.json` in the root
 checkout, format version 1: an object with integer `version` 1, integer
 `landing` (the report's modification time in Unix nanoseconds) and string
-arrays `varying` and `previous`. `varying` names the units, by their second
-signature field, that narrow replays of that landing called varying.
+arrays `varying`, `previous` and `main`. `varying` and `main` name the units,
+by their second signature field, that narrow replays of that landing called
+varying and `main`.
 `previous` is the list read for it, which a second reading of the same
 report uses again. A replay that is unavailable leaves the file unchanged.
 A file that cannot be read or is not of this format makes every command
 run whole, is replaced, and is reported in `record_error` with the prefix
-`replay record: `, as is a failure to write it.
+`replay record: `, as is a failure to write it, which also removes the
+older file.
 
 ## Classification
 
@@ -100,13 +102,17 @@ rules. `harness/tests/test_dispatch.py` exercises both sides.
 
 ## Rechecking a main hold
 
-The dispatcher starts `harness/failure-origin --recheck <commit>` with a
-full main commit ID and a nonempty JSON array of distinct check signature
+The dispatcher starts `harness/failure-origin --recheck <commit> <item>`
+with a full main commit ID, the item held and a nonempty JSON array of distinct check signature
 units on standard input. It uses the same main checkout worker and
-builds the pinned tree before replaying the commands. A `tools/conform --changed` whose units are all
-public probes of the pinned tree is replayed by their areas. Any other unit
-of it, such as an area or a redacted name, does not say what failed, so
-the whole command runs. A failed command
+builds the pinned tree before replaying the commands. A `tools/conform --changed` is replayed by the areas
+of its units only where each unit is a public probe of the pinned tree that
+the `main` list of the held item's [replay record](#narrow-replay-of-a-probe-run)
+names, so a narrow replay has shown it failing on main. Otherwise the whole
+command runs: the failure may need another area in the same process, and an
+area or a redacted name does not say what failed. The whole command also
+runs without an item argument, or with a record that is missing or cannot be
+read, the latter with a diagnostic on stderr. A failed command
 without details provides no evidence that any of its named units passed.
 The runner writes `{"resolved":true}` to its run directory's `result.json`
 if every unit clears the check and `{"resolved":false}` if a unit remains

@@ -71,8 +71,8 @@ def narrow_areas(command, lines, report):
     return sorted({named[name] for name in names})
 
 
-def recall(slug, landing):
-    """The units narrow replays called varying at the item's previous landing."""
+def read_record(slug):
+    """The record of the item's last landing, or None before there is one."""
     path = ROOT / MEMORY / (slug + ".json")
     if any(parent.is_symlink() for parent in (path.parent, path.parent.parent)):
         raise ValueError(f"{MEMORY}: expected a directory")
@@ -80,38 +80,53 @@ def recall(slug, landing):
         with regular_stream(path, os.O_RDONLY, "rb") as stream:
             saved = json.load(stream, object_pairs_hook=unique_fields)
     except FileNotFoundError:
-        return []
-    if (not isinstance(saved, dict) or set(saved) != {"version", "landing", "varying", "previous"}
+        return None
+    lists = ("varying", "previous", "main")
+    if (not isinstance(saved, dict) or set(saved) != {"version", "landing", *lists}
             or saved["version"] != 1 or type(saved["landing"]) is not int
             or any(not isinstance(saved[key], list) or not all(isinstance(name, str) for name in saved[key])
-                   for key in ("varying", "previous"))):
+                   for key in lists)):
         raise ValueError(f"{MEMORY}/{slug}.json: invalid record")
+    return saved
+
+
+def recall(slug, landing):
+    """The units narrow replays called varying at the item's previous landing."""
+    saved = read_record(slug)
+    if saved is None:
+        return []
     # A second reading of the same report asks about the landing before it.
     return saved["previous" if saved["landing"] == landing else "varying"]
 
 
-def remember(slug, landing, varying, previous):
+def remember(slug, **fields):
     path = ROOT / MEMORY / (slug + ".json")
     for directory in (path.parent.parent, path.parent):
         directory.mkdir(exist_ok=True)
         if directory.is_symlink():
             raise ValueError(f"{MEMORY}: expected a directory")
     pending = path.with_name(f".{slug}.{os.getpid()}.tmp")
-    with pending.open("x", encoding="utf-8") as stream:
-        json.dump(dict(version=1, landing=landing, varying=varying, previous=previous), stream)
-    pending.replace(path)
+    try:
+        with pending.open("x", encoding="utf-8") as stream:
+            json.dump(dict(version=1, **fields), stream)
+        pending.replace(path)
+    except OSError:
+        # An older landing's record must not speak for this one.
+        path.unlink(missing_ok=True)
+        raise
 
 
-def recheck_request(tree, command, lines, units):
-    """Narrow a main hold only where every unit is a public probe of the tree."""
-    probes = [unit[1] for unit in units if len(unit) == 2 and re.fullmatch(rf"{AREA}/[A-Za-z0-9_]+", unit[1])
+def recheck_request(tree, command, lines, units, reproduced):
+    """Narrow a main hold only where a narrow replay has shown every unit failing on main."""
+    probes = [unit[1] for unit in units if len(unit) == 2 and unit[1] in reproduced
+              and re.fullmatch(rf"{AREA}/[A-Za-z0-9_]+", unit[1])
               and (tree / "conformance/probes" / (unit[1] + ".swift")).is_file()]
     if not CHANGED_PROBES.fullmatch(command) or len(probes) != len(units):
         return lines
     return {"areas": sorted({probe.rsplit("/", 1)[0] for probe in probes})}
 
 
-def recheck(revision, units):
+def recheck(revision, units, item=None):
     """Replay only the commands needed by a main hold."""
     commands = {}
     if not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", revision) or not isinstance(units, list) or not units:
@@ -129,9 +144,16 @@ def recheck(revision, units):
     wanted = {tuple(unit) for unit in units}
     if len(wanted) != len(units):
         raise ValueError("duplicate main recheck unit")
+    # Without the holding item's record, a failure may need the whole command.
+    reproduced = []
+    if item is not None:
+        try:
+            reproduced = (read_record(item.replace("/", "_")) or {}).get("main", [])
+        except (OSError, ValueError, RecursionError):
+            sys.stderr.write("failure-origin: unreadable replay record; replaying whole commands\n")
     signature = load_signature()
     with main_tree(revision) as tree:
-        requests = {command: recheck_request(tree, command, lines, [u for u in units if u[0] == command])
+        requests = {command: recheck_request(tree, command, lines, [u for u in units if u[0] == command], reproduced)
                     for command, lines in commands.items()}
         status, results = worker(tree, "main", requests)
         if status != "results":
@@ -226,9 +248,11 @@ def classify(item):
         if "observations" not in answer:
             answer["unobserved"] = [dict(unit=unit, reason="could not prepare observation rows")
                                     for unit in varying]
+    def shown(found):
+        return sorted(unit[1] for unit in found if len(unit) == 2 and unit[0] in narrowed)
+
     try:
-        remember(slug, landing_time, sorted(unit[1] for unit in varying if len(unit) == 2 and unit[0] in narrowed),
-                 previous or [])
+        remember(slug, landing=landing_time, varying=shown(varying), previous=previous or [], main=shown(answer["main"]))
     except (OSError, ValueError) as error:
         memory_error = str(error)
     if memory_error:
@@ -246,10 +270,12 @@ if __name__ == "__main__":
 
 if __name__ == "__main__" and sys.argv[1:2] == ["--recheck"]:
     try:
-        _, revision = sys.argv[1:]
+        _, revision, *item = sys.argv[1:]
+        if len(item) > 1 or not all(ITEM_ID.fullmatch(name) for name in item):
+            raise ValueError("invalid main recheck item")
         if Path.cwd() != ROOT:
             raise ValueError("main recheck must run from the root checkout")
-        resolved = recheck(revision, json.load(sys.stdin))
+        resolved = recheck(revision, json.load(sys.stdin), *item)
         result = Path(os.environ["NASHI_RUN_DIR"]) / "result.json"
         pending = result.with_suffix(".tmp")
         pending.write_text(json.dumps({"resolved": resolved}), encoding="utf-8")

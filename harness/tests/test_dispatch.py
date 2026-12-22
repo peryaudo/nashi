@@ -4318,26 +4318,45 @@ sys.exit(1 if failed else 0)
                 else:
                     record.unlink(missing_ok=True)
 
-    def test_recheck_runs_the_areas_of_public_units_and_the_whole_command_for_an_area(self):
+    def recheck_hold(self, unit, failing="", needs="", item=(ITEM,)):
+        self.ran.write_text("")
+        run_dir = self.path / ".git/recheck"
+        run_dir.mkdir(exist_ok=True)
+        env = dict(scratch_env(), REPLAYS=str(self.log), RAN=str(self.ran), BUILD_STATUS="0",
+                   ITEM_FAILURES="", MAIN_FAILURES=failing, NEEDS=needs, NASHI_RUN_DIR=str(run_dir))
+        ran = subprocess.run(["harness/failure-origin", "--recheck", git(self.root, "rev-parse", "main").strip(), *item],
+                             cwd=self.root, input=json.dumps([[self.command, unit]]), capture_output=True,
+                             text=True, env=env, timeout=30)
+        self.assertEqual((ran.returncode, ran.stdout), (0, ""))
+        return (json.loads((run_dir / "result.json").read_text())["resolved"],
+                [json.loads(line) for line in self.ran.read_text().splitlines()], ran.stderr)
+
+    def test_recheck_narrows_only_a_unit_a_narrow_replay_showed_on_main(self):
         self.narrow_fixture()
         probe = "Foundation/Demo/p"
-        run_dir = self.path / ".git/recheck"
-        run_dir.mkdir()
-        for unit, failing, mode, probes, resolved in (
-                (probe, "", "--smoke", self.demo, True),
-                (probe, probe, "--smoke", self.demo, False),
-                ("Foundation/Sealed", "", "--changed", self.whole, True)):
-            with self.subTest(unit=unit, failing=failing):
-                self.ran.write_text("")
-                env = dict(scratch_env(), REPLAYS=str(self.log), RAN=str(self.ran), BUILD_STATUS="0",
-                           ITEM_FAILURES="", MAIN_FAILURES=failing, NASHI_RUN_DIR=str(run_dir))
-                ran = subprocess.run(["harness/failure-origin", "--recheck", git(self.root, "rev-parse", "main").strip()],
-                                     cwd=self.root, input=json.dumps([[self.command, unit]]), capture_output=True,
-                                     text=True, env=env, timeout=30)
-                self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "", ""))
-                self.assertEqual(json.loads((run_dir / "result.json").read_text()), {"resolved": resolved})
-                self.assertEqual([json.loads(line) for line in self.ran.read_text().splitlines()],
-                                 [["main", mode, probes]])
+        self.narrow_report([self.ratchet(probe)])
+        self.assertEqual(self.narrow_origin(item=probe, main=probe)[0]["main"], [[self.command, probe]])
+        narrow, whole = [["main", "--smoke", self.demo]], [["main", "--changed", self.whole]]
+        self.assertEqual(self.recheck_hold(probe), (True, narrow, ""))
+        self.assertEqual(self.recheck_hold(probe, failing=probe), (False, narrow, ""))
+        self.assertEqual(self.recheck_hold(probe, item=()), (True, whole, ""))
+        self.assertEqual(self.recheck_hold("Foundation/Demo/q"), (True, whole, ""))
+        self.assertEqual(self.recheck_hold("Foundation/Sealed"), (True, whole, ""))
+        record = self.path / "harness/state/failure-origin" / (self.wt.name + ".json")
+        record.write_text("{}")
+        self.assertEqual(self.recheck_hold(probe), (
+            True, whole, "failure-origin: unreadable replay record; replaying whole commands\n"))
+
+    def test_recheck_keeps_holding_a_failure_that_needs_another_area(self):
+        self.narrow_fixture()
+        probe = "Foundation/Demo/p"
+        needs = f"{probe}:Foundation/Other/o"
+        for expected in ("varying", "main"):
+            self.narrow_report([self.ratchet(probe)])
+            answer, _ = self.narrow_origin(item=probe, main=probe, needs=needs)
+            self.assertEqual(answer[expected], [[self.command, probe]])
+        self.assertEqual(self.recheck_hold(probe, failing=probe, needs=needs),
+                         (False, [["main", "--changed", self.whole]], ""))
 
 
 class FixConflictTest(Scratch):
