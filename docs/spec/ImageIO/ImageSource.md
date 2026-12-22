@@ -67,6 +67,8 @@ own. `SendableMetatype` has no entry.
 Not in this area: `CGImage` as a value and its layouts (`CoreGraphics/CGImage`), drawing it
 (`CoreGraphics/ImageDrawing`), writing files and the PNG filter constants
 (`ImageIO/ImageDestination`), and what `docs/known-gaps/ImageIO/ImageSource.md` lists.
+Of the update functions only `CGImageSourceUpdateData` is among the entries and declared;
+`CGImageSourceUpdateDataProvider(_:_:_:)` is open in that file.
 
 ## Documented behavior
 
