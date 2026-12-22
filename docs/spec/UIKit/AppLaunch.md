@@ -484,6 +484,11 @@ completed its appearance. It records both controllers' and views' callbacks, loa
 child count when the setter returns, after the run loop, and after the window is shown again, with its answers under
 Q17. The holdout samples this case with another window frame.
 
+`key_reshow_after_second_hidden` hides a key window, makes a second window key and visible, hides that one, and shows
+the first again with `isHidden = false`. It records both windows' `isKeyWindow` after each step and the order of
+`resignKey()` and `becomeKey()`. It has no oracle answer yet; until then the target's key status there is not
+verified. The holdout samples this case with other window frames.
+
 ## Standalone launch
 
 Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
