@@ -3576,8 +3576,10 @@ private struct NavigationScreenIdentity: Hashable {
             clearAccessory?.removeFromSuperview()
             clearAccessory = nil
             previousQuery = nil
-            // A field that arrives with a list replacing presented content is compact at launch.
-            usesCompactMagnifier = replacingContent
+            usesCompactMagnifier = false
+        } else if replacingContent {
+            // A presented field turns compact when a list replaces the content above it.
+            usesCompactMagnifier = true
         }
         field.session = search.session
         search.session.present(field: field, query: value)
@@ -3586,7 +3588,7 @@ private struct NavigationScreenIdentity: Hashable {
         label.text = value.isEmpty ? search.prompt : value
         nashiSetSearchLabelShowsQuery(label, !value.isEmpty)
         field.frame = bounds.insetBy(dx: 5, dy: 5)
-        // A field mounted with its screen has compact accessories after the first change of the query.
+        // The compact accessories also follow the first change of the query.
         if let previousQuery, previousQuery != value { usesCompactMagnifier = true }
         let iconSize = usesCompactMagnifier ? CGSize(width: CGFloat(61) / 3, height: CGFloat(56) / 3)
                                            : CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)

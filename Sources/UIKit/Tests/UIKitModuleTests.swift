@@ -2488,8 +2488,8 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
-    // The recorded app launch: a searchable list that replaces other content of a
-    // screen already presented has the compact magnifier; one mounted first does not.
+    // SystemFont/arriving_search_*: a presented field turns compact when a list replaces
+    // the content above it; a field mounted or arriving with its list does not.
     func testSceneSearchListReplacingContentUsesCompactMagnifier() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
@@ -2523,16 +2523,26 @@ final class SwiftUIAppSceneTests: XCTestCase {
             }
 
             struct Ledger: View {
+                let kind: String
                 @State var loaded: Bool
                 @State var query = ""
+                @ViewBuilder var content: some View {
+                    if loaded {
+                        if kind == "arrived" {
+                            List { Color.clear.frame(height: 44) }.searchable(text: $query)
+                        } else {
+                            List { Color.clear.frame(height: 44) }
+                        }
+                    } else {
+                        Color.clear.onAppear { loaded = true }
+                    }
+                }
                 var body: some View {
                     NavigationStack {
-                        if loaded {
-                            List { Color.clear.frame(height: 44) }
-                                .searchable(text: $query)
-                                .navigationTitle("Ledger")
+                        if kind == "arrived" {
+                            content.navigationTitle("Ledger")
                         } else {
-                            Color.clear.onAppear { loaded = true }.navigationTitle("Ledger")
+                            content.searchable(text: $query).navigationTitle("Ledger")
                         }
                     }
                 }
@@ -2543,7 +2553,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
                     WindowGroup {
                         let kind = CommandLine.arguments[1]
                         let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
-                        Ledger(loaded: kind == "initial")
+                        Ledger(kind: kind, loaded: kind == "initial")
                     }
                 }
             }
@@ -2551,7 +2561,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let compiled = try build.compile(source, name: "swiftui-replacing-search", with: flags, parseAsLibrary: true)
         XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
         let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
-        for kind in ["replaced", "initial"] {
+        for kind in ["replaced", "initial", "arrived"] {
             let ran = try execute(["/usr/bin/env",
                                    "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
                                    "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",

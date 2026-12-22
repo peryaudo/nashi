@@ -197,29 +197,34 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
   handler count and the body counts at rest; whether they are those of S1, R1 and T1 combined.
 - F2. The same chain in another order (toolbar first): the same snapshot, or not.
 
-## The magnifier of a field that arrives with its list
+## The magnifier of a field that arrives late
 
-The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the field's image with frame (13, 9.333333, 20.333333,
-18.666667) in its superview and bounds of that size. The app's titled screen first shows other content, and the searchable list replaces it.
-The `resting_searchable_*` and `first_screen_links_*` goldens of `SwiftUI/SystemFont` mount the searchable list first and record 20.666667 by
-19.333333. The smaller size is also the one `search_transition_key_clear_prompt` records after a change of the query.
+The public `SwiftUI/SystemFont/arriving_search_*` goldens record the image inside the `UISearchTextField` after a titled stack replaces its
+content. A field that arrives with its list keeps frame (13, 9, 20.666667, 19.333333): `large_list`, `large_list_on_appear`, `after_list` and
+`inline_list`, as does one arriving with a non-scrolling view (`large_fixed`) and one mounted first (`mounted_large`, `mounted_inline`).
+`outside_modifier` applies `searchable` outside the replaced content, so the field is on screen before a list replaces the non-scrolling view:
+its image changes to (13, 9.333333, 20.333333, 18.666667). The target does the same on a large-title screen. That size is also the one
+`search_transition_key_clear_prompt` records after a change of the query.
 
-The target gives the field the smaller image when the field arrives in the same update in which a scrolling list replaces non-scrolling
-content of a titled large-title screen. Reading the replacement as the cause is an inference from the one recording.
+The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image too, although the app applies
+`searchable` to the list that replaces its first content. `large_list` has that arrangement and records the larger one, so the replacement
+alone does not give the app's size. What does is unsettled, and the target keeps the larger image there.
 
-Which replacements give the smaller image is Unspecified: confirm with a probe — the size follows the replacement of content as such, or only
-some of title mode, scrolling and the place of the modifier. The public `SwiftUI/SystemFont/arriving_search_*` probes record the window's image
-views (frame in the superview, bounds, window frame), those inside a `UISearchTextField` separately. `large_list` replaces a non-scrolling view
-with a searchable list after appearance, `large_list_on_appear` does so from `onAppear`, `inline_list` does so on an inline-title screen,
-`large_fixed` brings a searchable non-scrolling view, `outside_modifier` applies `searchable` outside the replaced content, `after_list` replaces
-a list, and `mounted_large` and `mounted_inline` mount the searchable list first. Their recordings are pending. The holdout samples arrivals of
-this kind with other inputs.
+### Upper material image after a replacement
+
+`large_list`, `large_list_on_appear` and `outside_modifier` record the upper material image hidden with a zero frame after a short list
+replaces other content. The launch recording has it visible, with alpha 0.01. This contradicts the replacement alone as the cause of the
+image, which is what the target uses ([NavigationStack](NavigationStack.md#resting-material-after-replacing-titled-content)).
 
 ## Not probed
 
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
+- A field on an inline-title screen that is presented before a list replaces the content above it. The target keeps the larger image.
+- What gives the launch recording's smaller magnifier and visible upper material image: recordings that add to `arriving_search_large_list`,
+  one at a time, `refreshable`, a toolbar item, rows that are navigation links, an intermediate `ProgressView` before the list, and rows that
+  arrive after the list, and record the image views of the window.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the upper image visibility criterion and the indicator length for arbitrary row heights remain unprobed.
 
 ## Probe coverage
