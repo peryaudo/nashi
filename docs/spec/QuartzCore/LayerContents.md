@@ -452,6 +452,10 @@ and sample coordinates. The observations apply to the tested renderer and inputs
 
 ## Not probed
 
+`QuartzCore/LayerContentsOnTarget` adds and changes no probe, so what follows stays unobserved; each
+entry says what a later probe would record. Where the target traps with `nashiUnimplemented`, a public
+probe added now would fail there.
+
 - `contentsRect`, `contentsCenter` and `contentsScale` with NaN or infinity: setting each, reading it back and
   drawing image A with `resize` and `center` would settle them.
 - What the screen shows as opposed to `render(in:)`. Only a screenshot of a window would tell.
@@ -461,16 +465,25 @@ and sample coordinates. The observations apply to the tested renderer and inputs
 
 - The context `draw(in:)` receives from `display()`: the target gives it layer coordinates with y
   running toward the last row of the image. A layer that fills one corner and records the pixels of
-  `contents` would settle it.
+  `contents` (as a `CGImage`, row 0 first) with their size would settle it, at whole, fractional and empty
+  bounds.
 - `display()` on a plain `CALayer`, on a subclass that does not override `draw(in:)`, on empty bounds
-  and on bounds of a fraction of a pixel; reading `contents` afterwards would settle each.
+  and on bounds of a fraction of a pixel; reading `contents` afterwards would settle each. For the two
+  layers without drawing of their own, do it with `isOpaque` both ways and record `render(in:)` too.
 - Neighbors sampled at the edge of a `contentsRect` (the target reads the whole image): a crop of a
-  ramp magnified, with every pixel recorded.
+  two-color ramp, cropped in its middle and magnified, with every pixel recorded.
 - Unequal fixed parts of a center rectangle that do not fit (the target shrinks them in proportion):
-  center (0.125, 0.125, 0.25, 0.25) in a layer smaller than the fixed parts.
+  a 64×64 image with center (0.125, 0.125, 0.25, 0.25) in a 24×16 layer, with full center traces.
 - Reduction at interpolation `.none` (the target takes one source pixel), and scaling at `.low` and
-  `.medium`: the images of U22 and U23 under each quality.
-- Flipped geometry under `render(in:)` of a sublayer alone, and in point conversion.
+  `.medium`: the images of U22 and U23, magnified and reduced, under each quality, with full traces.
+- Flipped geometry under `render(in:)` of a sublayer alone.
+- `convert(_:to:)` and `convert(_:from:)` across a superlayer whose `isGeometryFlipped` is true: the
+  converted points, both directions.
+- A border together with a corner radius: corner samples of `render(in:)` with `borderWidth` and
+  `cornerRadius` both above zero.
+- `isOpaque` of a custom `UIView` subclass without an override of `draw(_:)`. With an override, and on a
+  plain `UIView`, `init(frame:)` leaves both the view and its layer opaque (`UIKit/DrawRect` goldens
+  `defaults_subclass` and `defaults_plain`; [DrawRect](../UIKit/DrawRect.md), Q1).
 
 ## Probe coverage
 
