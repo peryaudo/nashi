@@ -397,8 +397,10 @@ Curves tighter than the stroke
   under the segment are painted in both directions and the clear samples near
   the curve lie outside it (`u44_quad_crossed_*`, `u44_cubic_crossed_*`).
   Width-40 probes sample their swept-back lobe under the closing line and the
-  crossing segment (`u44_quad_wide_*`, `u44_cubic_wide_*`); they have no golden
-  yet, so whether a Bézier sweep cancels there is open.
+  crossing segment (`u44_quad_wide_*`, `u44_cubic_wide_*`). All six samples near
+  each curve are painted, open, closed and crossed in either direction, at the
+  color's own alpha except one: (62,58) of the closed quadratic has alpha
+  122/255 (`u44_quad_wide_closed`), a partly covered pixel.
 
 ## Not probed
 
@@ -416,8 +418,9 @@ The inputs named below would settle the remaining questions.
 - A dash of no length with square caps paints a square that follows the path's direction
   (`u25_zero_first_square`); a segment of no length added to the path paints the rotated one (U18).
 - Along a curve the outline is what the normal sweeps, with its sign (U22, U44); straight
-  segments, their joins and the caps have positive orientation. Where a Bézier sweep
-  turns back this awaits the goldens named in U44.
+  segments, their joins and the caps have positive orientation. The inner outline where a
+  curve turns back is the sweep's own; the partly covered pixel of `u44_quad_wide_closed`
+  (U44) is not reproduced.
 - Non-finite widths, miter limits, dash phases and lengths, and a dash pattern whose period
   overflows, trap with `nashiUnimplemented`. Not probed.
 

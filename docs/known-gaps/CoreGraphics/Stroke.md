@@ -7,6 +7,10 @@
     have ratio 10 up to the rounding of their coordinates; the oracle bevels and the target keeps
     the miter. Exact equality is retained at another limit (U13), and ratios 9.9999 and 10.01
     agree with the target, so no rule is taken from this one geometry.
+  - `u44_quad_wide_closed`: one pixel inside the closed stroke of a quadratic curve tighter than
+    half the width, (62,58), has alpha 122/255 on the oracle and the full 128/255 on the target.
+    The pixel lies on an edge of the simulator's inner outline, whose approximation no golden
+    gives.
   - `u37_singular`: `strokePath()` under a transform without an inverse. The oracle paints the
     line at its full width; the target traps with `nashiUnimplemented("CGContext.strokePath()")`,
     since the path is held in device space.
