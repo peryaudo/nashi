@@ -697,6 +697,19 @@ tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `gray_alpha_full_range_plusDarker`, `_plusLighter`, `_colorBurn` and `_exclusion` fill and end
+  layers over destination and source grays and alphas including 0 and 1, on gray bitmaps with
+  alpha, with a half-covered column. They are to determine the rule of those modes there.
+- `gray_image_destinationAtop_direct` and `_layer` draw one-pixel premultiplied gray images over
+  a range of destination and source bytes, at a whole and a half-covered pixel.
+- `gray_edge_eighths_multiply`, `_sourceIn`, `_colorDodge`, `_colorBurn` and `_hardLight` record
+  the edge column of fills and one-pixel images whose left edge is 1/8 to 7/8 of a pixel in, on
+  gray bitmaps with and without alpha. They are to fix the byte arithmetic of partial coverage.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -741,12 +754,6 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
 - **Scaled images under quality none.** Nashi draws whole enlargements on device axes, on the
   pixel grid or of a one-pixel image; other mappings end the process as unimplemented.
   See [ImageDrawing](ImageDrawing.md#not-probed).
-- **Gray bitmaps with alpha under plusDarker, plusLighter, colorBurn and exclusion, and images under
-  destinationAtop.** The `gray_alpha_range_` drawing with each of these modes, and the same with a
-  half-covered column and at layer ends, would determine them.
-- **Partial coverage on gray.** Fills and one-pixel images at coverages of 1/8 to 7/8 under
-  multiply, sourceIn, colorDodge, colorBurn and hardLight over a range of destination and source
-  bytes, with and without alpha.
 - **Other context formats.** Whether the modes blend the stored components of the context's own
   color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,
   a CMYK and a Display P3 context, for multiply, difference, hue and luminosity: the two answers
