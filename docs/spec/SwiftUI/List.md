@@ -329,10 +329,12 @@ The goldens of the `list_header_*` probes, recorded after the questions above, a
 - Font: a string header and a `Text` header draw the box of a `.headline` row (`list_header_font_inset_grouped`, `list_header_font_plain`: the `Text` header's frame is 152.333 by 20.333, as
   `.headline` and system 17 semibold; body is 145.667 wide). No case is changed. `header_font_environment` shows that the header's environment font stays nil, so this is the default of its text, not an
   environment value.
-- Color (`list_header_color_*`): an unset header is (133, 133, 139) on (242, 242, 247) in the inset grouped style, (138, 138, 142) on white in the plain style, and (141, 141, 147) on black in the dark
-  style of both, which is `secondaryLabel` over the background. A `Text` set to `.primary` looks the same, and `.secondary` is `tertiaryLabel` over the background.
+- Color (`list_header_color_*`): as first recorded at scale 3, the screen's (the goldens at commit 01541e6739), an unset header is (133, 133, 139) on (242, 242, 247) in the inset grouped style,
+  (138, 138, 142) on white in the plain style, and (141, 141, 147) on black in the dark style of both, which is `secondaryLabel` over the background; a `Text` set to `.primary` looks the same, and
+  `.secondary` is `tertiaryLabel` over the background. The present goldens draw at scale 2, where the darkest point overshoots by the reduction (an unset light header reads (123, 123, 129) inset).
 - The app's settings (`list_header_settings_*`): a font or foreground set on the header's `Text` or on the list replaces the default.
 - Plain style: rows and headers begin 16 points from the side, a header has 22 points before it, the first included, and 10 around its text as in the inset grouped style; the background is white.
+  A separator lies at the end of a section's last row, 16 points from both sides (`list_header_color_plain_dark`: the box above the `.secondary` header reaches from y = 404.5, 369 points wide).
 
 The target follows these: a header's text is in the headline font and one label level below other content, a font or foreground of the app replaces the default, and `.red` is `systemRed`. The color
 scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`. `foregroundStyle(_:)` also colors a shape that is given no paint.
@@ -345,7 +347,7 @@ scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`. `for
 Not probed, with what the target does:
 
 - A section without a header in the plain style: no space before it. A list with such sections in the plain style would settle it.
-- The separators at a section's edges in the plain style: none. A snapshot of a plain list would settle it.
+- A separator before a plain section's first row: none. A snapshot of a plain list would settle it.
 - The row background in the dark style: `systemBackground` in the plain style, `secondarySystemGroupedBackground` otherwise. A sample point of a dark row would settle it.
 - A header of a section nested in a section, which is an ordinary row: it keeps the header's font and color. A recording of its text would settle it.
 - `.secondary` outside a list header: `secondaryLabel`, one level below the label as in a header. A sample point of such a text would settle it.

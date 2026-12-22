@@ -34,11 +34,10 @@ stays so until these areas are queued.
 
 The behavior is in [the memo](../../spec/SwiftUI/List.md#section-header-text-m14).
 
-- The eight `SwiftUI/SystemFont/list_header_*` probes fail on the target. In the four `_color_` probes every color sample agrees and only widths and the place of glyph edges differ: the replacement
-  font's semibold is its bold face, so `HILL Upland` is 100 points wide against 97.333 in the header and 32.333 against 31.667 in the body font.
-- The two `_font_` and the two `_settings_` probes do not finish within the judge's 10 seconds: they draw the whole screen at scale 3, up to three times, and read it point by point in unoptimized
-  code. Their code built and run without the limit differs from the goldens only in widths, in the glyph boxes that follow from them and in the glyph outlines' extents (a title header's box is
-  26.333 points high against 24.667).
+- The eight `SwiftUI/SystemFont/list_header_*` probes fail on the target. Widths and glyph boxes differ, since the replacement font's semibold is its bold face (`HILL Upland` is 100 points wide in a
+  header against 97.333). The goldens draw at scale 2, so the darkest or lightest point of a glyph depends on the reduction: the oracle overshoots (header red reads (255, 36, 40), the target
+  (255, 56, 60)), and in `list_header_color_plain_dark` a separator that is partly above the probe's threshold enlarges one header's box, which the target's does not. The colors at scale 3 are
+  in the memo.
 - The width of a header's text differs by the advance widths of the replacement font, whose semibold is its bold face: `list_section_titles` records 94 points for the `Text` header and the target
   gives 95.333.
 - A plain list's header does not stay at the top while its section scrolls on the target (S7 records that the header leaves the visible set; a pinned header is not probed).

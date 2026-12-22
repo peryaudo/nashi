@@ -128,6 +128,12 @@ private struct Screen {
         let body = result.frames["body"]!
         near(result.color(body.maxX + 40, body.midY), row, "A row's background")
         near(result.ink("body"), dark ? [255, 255, 255] : [0, 0, 0], "A row's text keeps the label color")
+        if style is PlainListStyle {
+            // The section's last row ends 15 points and a fraction below its text, on a line of one point.
+            let bottom = body.maxY + (52 - body.height) / 2 - 0.5
+            precondition(result.color(200, bottom) != row, "A plain section ends on a separator")
+            precondition(result.color(8, bottom) == row && result.color(394, bottom) == row, "The separator is inset")
+        }
     }
 
     private static func appFont() {

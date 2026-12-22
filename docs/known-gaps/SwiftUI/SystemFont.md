@@ -249,6 +249,6 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 
 ## Section header probes (M14)
 
-The eight `list_header_*` probes fail on the target. `list_header_color_inset_grouped_dark`, `list_header_color_inset_grouped_light`, `list_header_color_plain_dark` and
-`list_header_color_plain_light` differ in widths and glyph edges only; `list_header_font_inset_grouped`, `list_header_font_plain`, `list_header_settings_inset_grouped` and
-`list_header_settings_plain` do not finish within 10 seconds. See [List](List.md#section-header-text-and-styles-m14).
+The eight `list_header_*` probes fail on the target: `list_header_color_inset_grouped_dark`, `list_header_color_inset_grouped_light`, `list_header_color_plain_dark`,
+`list_header_color_plain_light`, `list_header_font_inset_grouped`, `list_header_font_plain`, `list_header_settings_inset_grouped` and `list_header_settings_plain`, on widths and glyph boxes
+of the replacement font and on glyph samples of a reduced drawing. See [List](List.md#section-header-text-and-styles-m14).

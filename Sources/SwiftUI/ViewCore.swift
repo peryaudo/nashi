@@ -3186,6 +3186,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                         lines.append(CGRect(x: leading, y: alignPixel(y) - 1, width: width, height: 1))
                     } else if grouped {
                         lines.append(CGRect(x: 0, y: alignPixel(y) - 1, width: viewport.width, height: 1))
+                    } else if plain {
+                        lines.append(CGRect(x: leading, y: alignPixel(y) - 1, width: width, height: 1))
                     }
                 }
             }
