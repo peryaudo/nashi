@@ -17,57 +17,57 @@
     {
       "key": "lightStringHeaderInk",
       "kind": "geometry",
-      "value": [33.333333, 75.666667, 95.0, 15.666667]
+      "value": [33.5, 75.5, 95.0, 16.0]
     },
     {
       "key": "lightStringHeaderColors",
       "kind": "sample",
       "value": [
-        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.482353, 0.482353, 0.505882, 1.0],
         [0.94902, 0.94902, 0.968627, 1.0]
       ]
     },
     {
       "key": "lightTextHeaderInk",
       "kind": "geometry",
-      "value": [33.333333, 185.666667, 95.0, 15.666667]
+      "value": [33.5, 185.5, 95.0, 16.0]
     },
     {
       "key": "lightTextHeaderColors",
       "kind": "sample",
       "value": [
-        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.486275, 0.486275, 0.509804, 1.0],
         [0.94902, 0.94902, 0.968627, 1.0]
       ]
     },
     {
       "key": "lightPrimaryHeaderInk",
       "kind": "geometry",
-      "value": [33.333333, 295.333333, 95.0, 15.666667]
+      "value": [33.5, 295.5, 95.0, 15.5]
     },
     {
       "key": "lightPrimaryHeaderColors",
       "kind": "sample",
       "value": [
-        [0.521569, 0.521569, 0.545098, 1.0],
+        [0.486275, 0.486275, 0.509804, 1.0],
         [0.94902, 0.94902, 0.968627, 1.0]
       ]
     },
     {
       "key": "lightSecondaryHeaderInk",
       "kind": "geometry",
-      "value": [33.666667, 405.333333, 94.333333, 15.666667]
+      "value": [33.5, 405.5, 94.5, 15.5]
     },
     {
       "key": "lightSecondaryHeaderColors",
       "kind": "sample",
       "value": [
-        [0.733333, 0.733333, 0.756863, 1.0],
+        [0.713725, 0.713725, 0.737255, 1.0],
         [0.94902, 0.94902, 0.968627, 1.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9ea0338a300e3855efb0cbedf43ffb9e036972259ce269b90419b9e335826e03"
+  "source_sha256": "f69ad5468138fc9409aa0a57b881076fa5bfb4870021bec49c8540e85a891d04"
 }

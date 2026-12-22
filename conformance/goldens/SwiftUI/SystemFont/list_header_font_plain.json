@@ -20,33 +20,33 @@
     {
       "key": "lightStringHeaderInk",
       "kind": "geometry",
-      "value": [17.333333, 97.333333, 150.0, 16.333333]
+      "value": [17.5, 97.5, 150.0, 16.0]
     },
     {
       "key": "lightStringHeaderColors",
       "kind": "sample",
       "value": [
-        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.505882, 0.505882, 0.521569, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
     {
       "key": "lightTextHeaderInk",
       "kind": "geometry",
-      "value": [17.333333, 575.666667, 150.0, 16.333333]
+      "value": [17.5, 575.5, 150.0, 16.5]
     },
     {
       "key": "lightTextHeaderColors",
       "kind": "sample",
       "value": [
-        [0.541176, 0.541176, 0.556863, 1.0],
+        [0.501961, 0.501961, 0.517647, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
     {
       "key": "lightbodyInk",
       "kind": "geometry",
-      "value": [17.333333, 144.0, 143.0, 16.0]
+      "value": [17.5, 144.0, 143.0, 16.0]
     },
     {
       "key": "lightbodyColors",
@@ -59,7 +59,7 @@
     {
       "key": "lightheadlineInk",
       "kind": "geometry",
-      "value": [17.333333, 195.666667, 150.0, 16.333333]
+      "value": [17.5, 195.5, 150.0, 16.5]
     },
     {
       "key": "lightheadlineColors",
@@ -72,7 +72,7 @@
     {
       "key": "lightsubheadlineInk",
       "kind": "geometry",
-      "value": [17.333333, 248.333333, 128.666667, 14.333333]
+      "value": [17.0, 248.5, 129.0, 14.0]
     },
     {
       "key": "lightsubheadlineColors",
@@ -85,7 +85,7 @@
     {
       "key": "lightfootnoteInk",
       "kind": "geometry",
-      "value": [17.0, 301.333333, 114.0, 12.333333]
+      "value": [17.0, 301.0, 114.0, 12.5]
     },
     {
       "key": "lightfootnoteColors",
@@ -98,7 +98,7 @@
     {
       "key": "lightregular17Ink",
       "kind": "geometry",
-      "value": [17.333333, 352.0, 143.0, 16.0]
+      "value": [17.5, 352.0, 143.0, 16.0]
     },
     {
       "key": "lightregular17Colors",
@@ -111,7 +111,7 @@
     {
       "key": "lightsemibold17Ink",
       "kind": "geometry",
-      "value": [17.333333, 403.666667, 150.0, 16.333333]
+      "value": [17.5, 403.5, 150.0, 16.5]
     },
     {
       "key": "lightsemibold17Colors",
@@ -124,7 +124,7 @@
     {
       "key": "lightregular13Ink",
       "kind": "geometry",
-      "value": [17.0, 457.333333, 114.0, 12.333333]
+      "value": [17.0, 457.0, 114.0, 12.5]
     },
     {
       "key": "lightregular13Colors",
@@ -137,7 +137,7 @@
     {
       "key": "lightsemibold13Ink",
       "kind": "geometry",
-      "value": [17.0, 509.0, 119.0, 12.666667]
+      "value": [17.0, 509.0, 119.0, 12.5]
     },
     {
       "key": "lightsemibold13Colors",
@@ -150,5 +150,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6a12ba7b5ff9072bf01dd54d3cfb3edfe68abf3a80c990ba5238eb2dc6f89341"
+  "source_sha256": "a2f8a6a50362b86aa3a8366c6e2cc92e5388323e22c292f930670843de88debd"
 }

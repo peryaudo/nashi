@@ -17,57 +17,57 @@
     {
       "key": "darkStringHeaderInk",
       "kind": "geometry",
-      "value": [17.333333, 97.666667, 95.0, 15.666667]
+      "value": [17.5, 97.5, 95.0, 16.0]
     },
     {
       "key": "darkStringHeaderColors",
       "kind": "sample",
       "value": [
-        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.603922, 0.603922, 0.631373, 1.0],
         [0.0, 0.0, 0.0, 1.0]
       ]
     },
     {
       "key": "darkTextHeaderInk",
       "kind": "geometry",
-      "value": [17.333333, 212.0, 95.0, 15.666667]
+      "value": [17.5, 212.0, 95.0, 16.0]
     },
     {
       "key": "darkTextHeaderColors",
       "kind": "sample",
       "value": [
-        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.603922, 0.603922, 0.631373, 1.0],
         [0.0, 0.0, 0.0, 1.0]
       ]
     },
     {
       "key": "darkPrimaryHeaderInk",
       "kind": "geometry",
-      "value": [17.333333, 326.333333, 95.0, 15.666667]
+      "value": [17.5, 326.5, 95.0, 15.5]
     },
     {
       "key": "darkPrimaryHeaderColors",
       "kind": "sample",
       "value": [
-        [0.552941, 0.552941, 0.576471, 1.0],
+        [0.596078, 0.596078, 0.623529, 1.0],
         [0.0, 0.0, 0.0, 1.0]
       ]
     },
     {
       "key": "darkSecondaryHeaderInk",
       "kind": "geometry",
-      "value": [17.333333, 440.666667, 94.666667, 15.666667]
+      "value": [16.5, 404.5, 369.0, 52.0]
     },
     {
       "key": "darkSecondaryHeaderColors",
       "kind": "sample",
       "value": [
-        [0.278431, 0.278431, 0.290196, 1.0],
+        [0.305882, 0.305882, 0.317647, 1.0],
         [0.0, 0.0, 0.0, 1.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "cd74bb69ca0ec8a70b5df3ea46f3359289f304609dd6d49490457ec373c399b6"
+  "source_sha256": "44f4e1da8e32512338eb14f08042bd0b891b9a4121f732594d0518aff30083bc"
 }
