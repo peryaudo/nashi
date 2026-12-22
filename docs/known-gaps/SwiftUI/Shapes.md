@@ -33,8 +33,8 @@ would tell.
 
 ## Waiting for `SwiftUI/Path`
 
-The public probe `path_contains_earlier_open` does not compile on the target: `Path.move(to:)`, `Path.addLine(to:)` and `Path.contains(_:eoFill:)` belong to `SwiftUI/Path`, are not declared and have no
-entry in `api-docs/SwiftUI.json`. Its golden has every open subpath closed, as the target's hit testing does.
+The public probe `path_contains_earlier_open` does not compile on the target: `Path.move(to:)`, `Path.addLine(to:)` and `Path.contains(_:eoFill:)` belong to `SwiftUI/Path`, and are not declared. The compile
+probe `compile_path_containment_members` waits for the same three members. Its golden has every open subpath closed, as the target's hit testing does.
 
 ## Beyond the bound of the item
 

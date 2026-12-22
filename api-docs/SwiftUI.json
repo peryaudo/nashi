@@ -5889,6 +5889,60 @@
       "compileProbe": "SwiftUI/FirstAppInventory/compile_Path_addRect"
     },
     {
+      "name": "Path.move(to:)",
+      "kind": "method",
+      "declaration": "mutating func move(to end: CGPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/move(to:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_containment_members"
+    },
+    {
+      "name": "Path.addLine(to:)",
+      "kind": "method",
+      "declaration": "mutating func addLine(to end: CGPoint)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/addline(to:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_containment_members"
+    },
+    {
+      "name": "Path.contains(_:eoFill:)",
+      "kind": "method",
+      "declaration": "func contains(_ p: CGPoint, eoFill: Bool = false) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/path/contains(_:eofill:)",
+      "area": "SwiftUI/Path",
+      "compileProbe": "SwiftUI/Shapes/compile_path_containment_members"
+    },
+    {
       "name": "Path.addRoundedRect(in:cornerSize:style:transform:)",
       "kind": "method",
       "declaration": "mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous, transform: CGAffineTransform = .identity)",

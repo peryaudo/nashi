@@ -909,8 +909,10 @@ Equality
 - Which clockwise `addArc` operands end the process. The differential fuzz run of seeds 0 through
   999 recorded a simulator crash for seeds 238 and 804, both at the assertion `start >= end` in
   path-subpath-arc.cc, and both holding a clockwise arc from -5π/3 to π/3. Nashi draws the full
-  circle onto an empty path and the joining line otherwise; the generator makes no such arc. A
-  probe of those operands alone, onto an empty path and after a move, would settle it.
+  circle onto an empty path and the joining line otherwise; the generator makes no such arc.
+  Awaiting the oracle: those operands alone and after a move (`upward_turn_clockwise_alone`,
+  `upward_turn_clockwise_moved`), and the same arc ending π/12 short of the whole turn
+  (`upward_short_turn_clockwise`).
 
 ## Holdout coverage
 

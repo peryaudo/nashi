@@ -196,6 +196,14 @@ inside the triangle is inside and one left of it is outside, under both rules
 (`path_contains_earlier_open`). `CGPath.contains` differs
 ([CGPath](../CoreGraphics/CGPath.md)).
 
+`Path.move(to:)`, `Path.addLine(to:)` and `Path.contains(_:eoFill:)` are recorded in `api-docs`
+under `SwiftUI/Path`, with `compile_path_containment_members`
+([move](https://developer.apple.com/documentation/swiftui/path/move(to:)),
+[addLine](https://developer.apple.com/documentation/swiftui/path/addline(to:)),
+[contains](https://developer.apple.com/documentation/swiftui/path/contains(_:eofill:))). A move
+starts a subpath, a line continues it, and `contains` answers under the nonzero rule, or the
+even-odd rule with `eoFill`.
+
 ## Not probed: hit testing
 
 No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md), [Controls](Controls.md)). A probe of the modifier sees the layout only. What would settle the rest is a real tap from outside of the process, by XCUITest, with a counter on
