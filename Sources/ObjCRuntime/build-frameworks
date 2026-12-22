@@ -5,6 +5,7 @@
     Sources/ObjCRuntime/build-frameworks --out <dir> [--swiftc <swiftc>] [--timeout <seconds>]
                                          [--third-party <dir>] [--official-swiftc <swiftc>]
                                          [--foundation <dir>] [--value-types <earlier>]
+                                         [--modules <dir>]
     Sources/ObjCRuntime/build-frameworks --threads
 
 The package (Package.swift) is still built with the official toolchain, which has no
@@ -18,7 +19,7 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/objc/            the headers of Sources/ObjCRuntime/include/objc
     include/Foundation/      the headers of every <foundation>/<part>/include/Foundation, and
                              Foundation.h, written here: it includes each of them
-    include/CoreGraphics/    the headers of Sources/CoreGraphics/include/CoreGraphics
+    include/CoreGraphics/    the headers of <modules>/CoreGraphics/include/CoreGraphics
     include/module.modulemap the module maps beside the staged headers
     include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Combine, CoreGraphics, Foundation, ImageIO,
                              CoreFoundation, and the modules of the value types: _FoundationCollections, FoundationEssentials,
@@ -30,9 +31,9 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
                              the assembly of the machine, which hold what the root class needs
                              beyond the runtime library, libobjc
-    lib/libCoreGraphics.so   Sources/CoreGraphics and the derived code of the module
-    lib/libImageIO.so        Sources/ImageIO
-    lib/libCoreFoundation.so Sources/CoreFoundation
+    lib/libCoreGraphics.so   <modules>/CoreGraphics and the derived code of the module
+    lib/libImageIO.so        <modules>/ImageIO
+    lib/libCoreFoundation.so <modules>/CoreFoundation
     lib/libFoundation.so     <foundation>/<part>/*.m, the assembly of the machine, and
                              <foundation>/<part>/*.swift, and the derived code of the module
     lib/lib_FoundationCollections.so, lib/libFoundationEssentials.so,
@@ -66,6 +67,10 @@ Foundation, FoundationEssentials or FoundationInternationalization, and, where i
 (#import "Bridge/Collections.h"). A file there that is compiled into nothing fails the build. The
 same holds for <third-party>/swift-foundation/Sources/Foundation: what Nashi's changes
 to swift-foundation add for the module Foundation.
+
+<modules> is the directory that holds CoreGraphics, ImageIO and CoreFoundation, the sources and
+headers of those three modules, by default Sources/; the C program that tests the image codecs is
+built against Sources/ImageIO whatever it names.
 
 <foundation> is the directory of Foundation's parts, by default Sources/Foundation. With
 --value-types the value types are not built: the modules, the libraries and the C modules of them
@@ -409,7 +414,7 @@ def empty(out):
         f.write("made by Sources/ObjCRuntime/build-frameworks\n")
 
 
-def stage_headers(include, foundation_sources):
+def stage_headers(include, foundation_sources, modules):
     """Put the headers and module maps of the three frameworks together."""
     maps = []
     objc = os.path.join(include, "objc")
@@ -418,13 +423,13 @@ def stage_headers(include, foundation_sources):
     for header in regular_files(os.path.join(runtime_include, "objc"), ".h"):
         shutil.copyfile(header, os.path.join(objc, os.path.basename(header)))
     maps += regular_files(runtime_include, ".modulemap")
-    graphics_include = os.path.join(SOURCES, "CoreGraphics", "include")
+    graphics_include = os.path.join(modules, "CoreGraphics", "include")
     graphics = os.path.join(include, "CoreGraphics")
     os.makedirs(graphics)
     for header in regular_files(os.path.join(graphics_include, "CoreGraphics"), ".h"):
         shutil.copyfile(header, os.path.join(graphics, os.path.basename(header)))
     maps += regular_files(graphics_include, ".modulemap")
-    image_include = os.path.join(SOURCES, "ImageIO", "include")
+    image_include = os.path.join(modules, "ImageIO", "include")
     image = os.path.join(include, "ImageIO")
     os.makedirs(image)
     for header in regular_files(os.path.join(image_include, "ImageIO"), ".h"):
@@ -854,7 +859,7 @@ def build_apple_icu_data(third_party, objects, command, target, timeout):
     run(command(source, target), timeout, cache=False)
 
 
-def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier):
+def build(out, swiftc, timeout, third_party, official, foundation_sources, earlier, modules):
     machine = platform.machine()
     triple = "%s-nashi-linux-gnu" % machine
     clang = os.path.join(os.path.dirname(swiftc), "clang")
@@ -862,6 +867,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         if not (os.path.isfile(tool) and os.access(tool, os.X_OK)):
             raise NoToolchain("%s is not an executable file" % tool)
     foundation_sources = directory_named(foundation_sources, "--foundation")
+    modules = directory_named(modules, "--modules")
     if earlier is not None:
         earlier = directory_named(earlier, "--value-types")
         if not entry_files(earlier):
@@ -904,7 +910,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     os.makedirs(lib)
     os.makedirs(objects)
-    stage_headers(include, foundation_sources)
+    stage_headers(include, foundation_sources, modules)
     if machine not in ASSEMBLY_NAMES:
         raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))
     stage_host_plugins(out, official, timeout)
@@ -968,7 +974,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     combine_module = Step(lambda: swift_library("Combine", "Combine", combine_sources,
                                                ["-swift-version", "6", "-whole-module-optimization"]),
                           threads, runtime[:1])
-    graphics_directory = os.path.join(SOURCES, "CoreGraphics")
+    graphics_directory = os.path.join(modules, "CoreGraphics")
     graphics_sources = [os.path.join(graphics_directory, name) for name in tree_files(graphics_directory, ".swift")]
     # CoreGraphics shares package-only rendering helpers with QuartzCore and UIKit.
     graphics_flags = ["-package-name", "NashiUI", "-import-underlying-module", "-lm", "-I", os.path.join(graphics_directory, "FreeType"),
@@ -1019,18 +1025,18 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     steps.append(Step(lambda: swift_library("NashiFontBackend", "NashiFontBackend", font_sources,
                                             shaper_flags["swiftc_flags"] + shaper_flags["link_flags"]),
                       threads, steps[-1:]))
-    image_directory = os.path.join(SOURCES, "ImageIO")
+    image_directory = os.path.join(modules, "ImageIO")
     image_sources = [os.path.join(image_directory, name) for name in tree_files(image_directory, ".swift")]
     codec_flags = ["-package-name", "NashiUI", "-import-underlying-module", "-lm", "-I", os.path.join(image_directory, "Codecs")]
     codec_flags += [argument for flag in codec_cflags for argument in ("-Xcc", flag)]
     codec_flags += ["-Xlinker", "--no-as-needed", *codec_libraries, "-Xlinker", "--as-needed"]
     steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, codec_flags), threads, steps[-1:]))
-    core_foundation_directory = os.path.join(SOURCES, "CoreFoundation")
+    core_foundation_directory = os.path.join(modules, "CoreFoundation")
     core_foundation_sources = [os.path.join(core_foundation_directory, name) for name in tree_files(core_foundation_directory, ".swift")]
     steps.append(Step(lambda: swift_library("CoreFoundation", "CoreFoundation", core_foundation_sources, []), threads, steps[-1:]))
     codec_test = os.path.join(HERE, "Tests", "Programs", "ImageCodecs", "main.c")
     steps.append(Step(lambda: run([clang, "-target", triple, "-Wall", "-Werror",
-                                  "-I", os.path.join(image_directory, "Codecs"), *codec_cflags,
+                                  "-I", os.path.join(SOURCES, "ImageIO", "Codecs"), *codec_cflags,
                                   codec_test, *codec_libraries, "-Wl,--no-as-needed",
                                   "-L", os.path.join(objects, "objc4", "lib"), "-lobjc",
                                   "-Wl,-rpath,$ORIGIN/objc4/lib", "-o", os.path.join(objects, "image-codecs-test")],
@@ -1056,6 +1062,7 @@ def main():
     parser.add_argument("--third-party", help="the directory that holds swift-foundation, swift-collections and the derived code (default: ThirdParty/)")
     parser.add_argument("--official-swiftc", help="the swiftc of the official toolchain, whose ICU and host plugins are used (default: the first on PATH)")
     parser.add_argument("--foundation", default=os.path.join(SOURCES, "Foundation"), help="the directory of the parts of Foundation (default: Sources/Foundation)")
+    parser.add_argument("--modules", default=SOURCES, help="the directory that holds CoreGraphics, ImageIO and CoreFoundation (default: Sources/)")
     parser.add_argument("--value-types", help="the output directory of an earlier run, whose value types are taken instead of built")
     args = parser.parse_args()
     if args.threads and len(sys.argv) != 2:
@@ -1071,7 +1078,7 @@ def main():
             print(allowed_threads())
             return 0
         swiftc = os.path.abspath(args.swiftc) if args.swiftc else kept_swiftc()
-        build(os.path.abspath(args.out), swiftc, args.timeout, os.path.join(PINNED, "ThirdParty") if args.third_party is None else args.third_party, args.official_swiftc, args.foundation, args.value_types)
+        build(os.path.abspath(args.out), swiftc, args.timeout, os.path.join(PINNED, "ThirdParty") if args.third_party is None else args.third_party, args.official_swiftc, args.foundation, args.value_types, args.modules)
     except NoToolchain as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return NO_TOOLCHAIN

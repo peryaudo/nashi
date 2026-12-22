@@ -7,11 +7,13 @@
 // that the package holds; they share its one build of the modules (FrameworkBuild.swift).
 //
 // The tests of that build itself give build-frameworks a small stand-in for the two source trees
-// of the value types, with --third-party, and for the parts of Foundation, with --foundation, so
-// that each of its runs takes seconds and no source of Sources/Foundation asks the stand-in for a
-// declaration; everything else of those runs is the real build, with Nashi's compilers and the ICU
-// of the toolchain. The sources of Foundation are built against the real modules: by the one build
-// of the target, and by a run that takes those modules as it made them (--value-types).
+// of the value types, with --third-party, for the parts of Foundation, with --foundation, and for
+// the sources of CoreGraphics, ImageIO and CoreFoundation, with --modules, so that each of its
+// runs takes seconds and no source above the value types asks the stand-in for a declaration;
+// everything else of those runs is the real build, with Nashi's compilers and the ICU of the
+// toolchain. The sources of Foundation and of those modules are built against the real modules:
+// by the one build of the target, and, for Foundation, by a run that takes those modules as it
+// made them (--value-types).
 
 import Foundation
 import XCTest
@@ -223,7 +225,7 @@ final class ValueTypesTests: XCTestCase {
         XCTAssertEqual(try clientAnswer(of: out, printing: "further(), shimmed(), current()", in: top), "Nashi true true\n")
     }
 
-    /// A directory named for --foundation or --value-types must be one, not a file or a link to
+    /// A directory named for --foundation, --modules or --value-types must be one, not a file or a link to
     /// one; that of --value-types must hold the value types an earlier run made; and --value-types
     /// builds none, so --third-party and --official-swiftc do not go with it. Nothing is built.
     func testTheDirectoriesOfFoundationAndOfTheValueTypesAreChecked() throws {
@@ -241,6 +243,9 @@ final class ValueTypesTests: XCTestCase {
             (["--foundation", file.path], 1, "--foundation \(file.path) is not a directory"),
             (["--foundation", top.appendingPathComponent("absent").path], 1, "--foundation \(top.appendingPathComponent("absent").path) is not a directory"),
             (["--foundation", linked.path], 1, "--foundation \(linked.path) is not a directory"),
+            (["--modules", file.path], 1, "--modules \(file.path) is not a directory"),
+            (["--modules", top.appendingPathComponent("absent").path], 1, "--modules \(top.appendingPathComponent("absent").path) is not a directory"),
+            (["--modules", linked.path], 1, "--modules \(linked.path) is not a directory"),
             (["--value-types", file.path], 1, "--value-types \(file.path) is not a directory"),
             (["--value-types", linked.path], 1, "--value-types \(linked.path) is not a directory"),
             (["--value-types", unbuilt.path], 1, "--value-types \(unbuilt.path) holds no build of the value types"),
@@ -428,73 +433,16 @@ private func clientAnswer(of out: URL, printing expression: String, in top: URL)
     return ran.output
 }
 
-/// A small stand-in for ThirdParty/ and for Sources/Foundation: the directories and the module
+/// A small stand-in for ThirdParty/, for Sources/Foundation and for the sources of CoreGraphics,
+/// ImageIO and CoreFoundation: the directories and the module
 /// names build-frameworks expects, with sources of a few lines that name nothing of each other but
 /// what they declare themselves, and an output directory of its own.
 private final class StandIn {
     static let imports = "import _FoundationCShims\nimport _FoundationCollections\n"
-    // CoreGraphics and ImageIO also consume Data and URL from FoundationEssentials.
-    // Provide the shapes they build against without bringing the full dependency into this fixture.
-    static let other = """
-        public func other() -> Int { essential() }
-
-        public struct Data: RandomAccessCollection, MutableCollection, RangeReplaceableCollection {
-            private var bytes: [UInt8]
-            public init() { bytes = [] }
-            public init(count: Int) { bytes = Array(repeating: 0, count: count) }
-            public init(_ buffer: UnsafeRawBufferPointer) { bytes = Array(buffer) }
-            public init(bytes: UnsafeRawPointer, count: Int) {
-                self.init(UnsafeRawBufferPointer(start: bytes, count: count))
-            }
-            public var startIndex: Int { bytes.startIndex }
-            public var endIndex: Int { bytes.endIndex }
-            public var count: Int {
-                get { bytes.count }
-                set {
-                    if newValue < bytes.count { bytes.removeLast(bytes.count - newValue) }
-                    else { bytes.append(contentsOf: repeatElement(0, count: newValue - bytes.count)) }
-                }
-            }
-            public subscript(index: Int) -> UInt8 {
-                get { bytes[index] }
-                set { bytes[index] = newValue }
-            }
-            public func withUnsafeBytes<R>(_ body: (UnsafeRawBufferPointer) throws -> R) rethrows -> R {
-                try bytes.withUnsafeBytes(body)
-            }
-            public mutating func withUnsafeMutableBytes<R>(_ body: (UnsafeMutableRawBufferPointer) throws -> R) rethrows -> R {
-                try bytes.withUnsafeMutableBytes(body)
-            }
-            public mutating func append(_ byte: UInt8) { bytes.append(byte) }
-            public mutating func append(_ pointer: UnsafePointer<UInt8>, count: Int) {
-                bytes.append(contentsOf: UnsafeBufferPointer(start: pointer, count: count))
-            }
-            public mutating func append(_ data: Data) {
-                bytes.append(contentsOf: data)
-            }
-            public mutating func replaceSubrange<C: Collection>(_ subrange: Range<Int>, with newElements: C) where C.Element == UInt8 {
-                bytes.replaceSubrange(subrange, with: newElements)
-            }
-            public mutating func resetBytes(in range: Range<Int>) {
-                if range.upperBound > count { count = range.upperBound }
-                for index in range { bytes[index] = 0 }
-            }
-            public func subdata(in range: Range<Int>) -> Data {
-                var result = Data()
-                result.bytes = Array(bytes[range])
-                return result
-            }
-        }
-
-        public struct URL {
-            public let path: String
-            public let isFileURL: Bool
-        }
-
-        """
     let top: URL
     var thirdParty: URL { top.appendingPathComponent("third-party") }
     var foundation: URL { top.appendingPathComponent("foundation") }
+    var modules: URL { top.appendingPathComponent("modules") }
     var out: URL { top.appendingPathComponent("out") }
     var essentials: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/FoundationEssentials/Inner/Essential.swift") }
     var derivedInternational: URL { thirdParty.appendingPathComponent("icu/Sources/FoundationInternationalization/Rules.swift") }
@@ -505,14 +453,13 @@ private final class StandIn {
     init(name: String) throws {
         top = try FrameworkBuild.made().directory.appendingPathComponent("stand-in-\(name)")
         let sources = thirdParty.appendingPathComponent("swift-foundation/Sources")
-        let cgFloat = "swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift"
         let files: [(URL, String)] = [
             (thirdParty.appendingPathComponent("swift-collections/Sources/One/Collected.swift"), "public func collected() -> Int { 1 }\n"),
             (sources.appendingPathComponent("_FoundationCShims/shim.c"), "#include \"three.h\"\nint shim_unused(void) { return shim_three(); }\n"),
             (shimHeader, "static inline int shim_three(void) { return 3; }\n"),
             (sources.appendingPathComponent("_FoundationCShims/include/module.modulemap"), "module _FoundationCShims {\n    header \"three.h\"\n    export *\n}\n"),
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
-            (sources.appendingPathComponent("FoundationEssentials/Other.swift"), StandIn.other),
+            (sources.appendingPathComponent("FoundationEssentials/Other.swift"), "public func other() -> Int { essential() }\n"),
             (sources.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\npublic func international() -> Int { essential() * 2 }\n"),
             (derivedInternational, "let derivedRuleCount = 1\n"),
@@ -521,10 +468,6 @@ private final class StandIn {
             (thirdParty.appendingPathComponent("llvm-project/Sources/Foundation/Bounds.swift"), "let derivedBoundCount = 1\n"),
             (thirdParty.appendingPathComponent("swift-corelibs-foundation/Sources/Foundation/Text.swift"), "let derivedTextCount = 1\n"),
             (thirdParty.appendingPathComponent("swift-overlay/Sources/Foundation/Bridged.swift"), "let derivedBridgeCount = 1\n"),
-            // Sources/CoreGraphics is built as it is, and its sources name the CGFloat that the real
-            // ThirdParty/ gives the module.
-            (thirdParty.appendingPathComponent(cgFloat),
-             try String(contentsOf: repository.appendingPathComponent("ThirdParty").appendingPathComponent(cgFloat), encoding: .utf8)),
             // Compiled into FoundationInternationalization, as the ICU calendars of Sources/Foundation
             // are, and imports ICU `internal`, as every source of swift-foundation does. ICU writes all
             // four bytes of the version: the pointer is to the whole tuple, as one to its first element
@@ -541,6 +484,17 @@ private final class StandIn {
             (foundation.appendingPathComponent("Root/include/Foundation/Stand.h"), "int stand_in_unused(void);\n"),
             (foundation.appendingPathComponent("Root/Stand.m"), "#include <Foundation/Stand.h>\nint stand_in_unused(void) { return 0; }\n"),
             (foundation.appendingPathComponent("Root/ValueTypes.swift"), "@_exported import FoundationEssentials\n@_exported import FoundationInternationalization\n"),
+            // The three modules above the value types. The font backend of the build takes CGFloat
+            // and CGPoint from CoreGraphics.
+            (modules.appendingPathComponent("CoreGraphics/include/CoreGraphics.modulemap"), "module CoreGraphics { header \"CoreGraphics/Stand.h\" }\n"),
+            (modules.appendingPathComponent("CoreGraphics/include/CoreGraphics/Stand.h"), "int stand_graphics(void);\n"),
+            (modules.appendingPathComponent("CoreGraphics/Stand.swift"),
+             "public typealias CGFloat = Double\n"
+             + "public struct CGPoint { public var x, y: CGFloat; public init(x: CGFloat, y: CGFloat) { self.x = x; self.y = y }; public static var zero: CGPoint { CGPoint(x: 0, y: 0) } }\n"),
+            (modules.appendingPathComponent("ImageIO/include/ImageIO.modulemap"), "module ImageIO { header \"ImageIO/Stand.h\" }\n"),
+            (modules.appendingPathComponent("ImageIO/include/ImageIO/Stand.h"), "int stand_image(void);\n"),
+            (modules.appendingPathComponent("ImageIO/Stand.swift"), "let standImageCount = 1\n"),
+            (modules.appendingPathComponent("CoreFoundation/Stand.swift"), "let standCoreCount = 1\n"),
         ]
         for (file, text) in files {
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
@@ -550,7 +504,7 @@ private final class StandIn {
 
     func run(_ more: [String] = []) throws -> Ended {
         try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path, "--foundation", foundation.path,
-                     "--timeout", String(hungBuildSeconds)] + more)
+                     "--modules", modules.path, "--timeout", String(hungBuildSeconds)] + more)
     }
 
     /// Runs the build, which must succeed without a word.
