@@ -61,6 +61,7 @@ public func UIGraphicsBeginImageContextWithOptions(_ size: CGSize, _ opaque: Boo
                                   bitmapInfo: alpha.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else {
         nashiUnimplemented("UIGraphicsBeginImageContextWithOptions(_:_:_:) bitmap")
     }
+    context.hasOwnedBaseSpace = true
     context.translateBy(x: 0, y: CGFloat(height))
     context.scaleBy(x: pixelScale, y: -pixelScale)
     nashiPushContext(context, imageScale: pixelScale)

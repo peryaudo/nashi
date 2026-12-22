@@ -313,6 +313,7 @@ open class CALayer: NSObject, NSSecureCoding {
                                       bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
                                       bitmapInfo: (isOpaque ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue)
         else { nashiUnimplemented("CALayer.display()") }
+        context.hasOwnedBaseSpace = true
         // Layer coordinates start at the first row of the image.
         context.translateBy(x: 0, y: height)
         context.scaleBy(x: contentsScale, y: -contentsScale)

@@ -2434,13 +2434,29 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 }
                 precondition(rows[0] == rows[1] && rows[0] == rows[2], "rows \\(rows)")
                 precondition(rows[0].first == 0 && rows[0].contains { $0 > 0 && $0 < 128 }, "blur \\(rows[0])")
-                let renderer = CommandLine.arguments[1] == "renderer"
-                if renderer {
+                final class Shadowing: CALayer {
+                    override func draw(in ctx: CGContext) { ctx.setShadow(offset: .zero, blur: 0) }
+                }
+                switch CommandLine.arguments[1] {
+                case "renderer":
                     _ = UIGraphicsImageRenderer(size: square.size).image { c in
                         c.cgContext.setShadow(offset: .zero, blur: 0)
                     }
-                } else {
+                case "image-context":
+                    UIGraphicsBeginImageContextWithOptions(square.size, false, 2)
+                    // Turning shadows off asks nothing of the base space.
+                    UIGraphicsGetCurrentContext()!.setShadow(offset: .zero, blur: 0, color: nil)
+                    print("off")
+                    fflush(stdout)
+                    UIGraphicsGetCurrentContext()!.setShadow(offset: CGSize(width: 0, height: 4), blur: 0)
+                case "layer":
+                    let layer = Shadowing()
+                    layer.bounds = square
+                    layer.display()
+                default:
                     context().setShadow(offset: .zero, blur: 1000)
+                    print("off")
+                    fflush(stdout)
                     context().setShadow(offset: .zero, blur: 1001)
                 }
             }
@@ -2449,9 +2465,12 @@ final class SwiftUIAppSceneTests: XCTestCase {
         let (compiled, program) = try build.compile(source, name: "shadows", with: flags)
         XCTAssertTrue(compiled.silentSuccess, compiled.everything)
         guard compiled.silentSuccess else { return }
-        for mode in ["large-blur", "renderer"] {
+        for mode in ["large-blur", "renderer", "image-context", "layer"] {
             let result = try execute([program.path, mode])
             XCTAssertTrue(result.signalled, result.everything)
+            if mode == "large-blur" || mode == "image-context" {
+                XCTAssertTrue(result.everything.contains("off"), result.everything)
+            }
             XCTAssertTrue(result.everything.contains("nashi: unimplemented API reached: CGContext.setShadow(offset:blur:color:) (declared at "), result.everything)
         }
     }

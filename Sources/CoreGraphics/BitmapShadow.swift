@@ -24,12 +24,12 @@ extension CGContext {
 
     public func setShadow(offset: CGSize, blur: CGFloat, color: CGColor?) {
         let api = "CGContext.setShadow(offset:blur:color:)"
-        // The base space of a renderer's context is UIKit's, which no golden covers.
-        guard !hasRendererBase else { nashiUnimplemented(api) }
         guard let color, Self.clamp(color.alpha) > 0 else {
             state.shadow = nil
             return
         }
+        // No golden covers the base space of a context of UIKit or of a layer.
+        guard !hasOwnedBaseSpace else { nashiUnimplemented(api) }
         // U27: a non-finite offset keeps the earlier shadow, a non-finite blur removes it.
         guard offset.width.isFinite, offset.height.isFinite else { return }
         guard blur.isFinite else {

@@ -87,7 +87,8 @@ public final class CGContext: Hashable {
     // (UIGraphicsImageRenderer memo U30). It reports no bitmap.
     private(set) var deferred = false
     var painted = false
-    private(set) var hasRendererBase = false
+    // UIKit or a layer made the context and gave it its flip and scale.
+    package var hasOwnedBaseSpace = false
     public var width: Int { deferred ? 0 : pixelWidth }
     public var height: Int { deferred ? 0 : pixelHeight }
     public var bitsPerComponent: Int { deferred ? 0 : storedBitsPerComponent }
@@ -147,7 +148,7 @@ public final class CGContext: Hashable {
         guard let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
                                       bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
                                       bitmapInfo: alpha.rawValue | order) else { return nil }
-        context.hasRendererBase = true
+        context.hasOwnedBaseSpace = true
         context.deferred = range == .deferred
         if range == .extended { context.widen() }
         return context

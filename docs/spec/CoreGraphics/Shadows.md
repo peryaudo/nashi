@@ -400,8 +400,11 @@ the context's blend mode and clip.
 
 ## Ended the process
 
-`setShadow` with a color of positive alpha, in a context made by `UIGraphicsImageRenderer`, ends
-the process whatever the offset and blur; so does `setShadow(offset:blur:color:)` with such a
+`setShadow` with a color of positive alpha ends the process, whatever the offset and blur, in a
+context that UIKit or a layer made: one of `UIGraphicsImageRenderer`, of
+`UIGraphicsBeginImageContextWithOptions`, or the backing store that `CALayer.display()` hands to
+`draw(in:)`. Their base space is flipped and scaled by their owner and no golden covers a shadow
+there. So does `setShadow(offset:blur:color:)` with such a
 color, a finite offset and a finite blur above 1000. These are limits of the implementation, not
 observations of the oracle.
 
@@ -575,7 +578,9 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   the layer's bitmap holds and clips the shadow by the context's clip.
 - The shadow of a tiled image: `u17_opaque` drawn with `byTiling: true` under a clip. The
   implementation casts from the unclipped tiling.
-- Shadows in a context of `UIGraphicsImageRenderer`: U2 and M1 in one at scales 1 and 2.
+- Shadows in a context of `UIGraphicsImageRenderer`, of
+  `UIGraphicsBeginImageContextWithOptions` or of a layer's `draw(in:)`: U2 and M1 in each at
+  scales 1 and 2.
 
 - Shadows of text, gradients, shadings and patterns: Apart with each of them clipped to the object's rectangle, and
   whether the clip then hides the shadow.

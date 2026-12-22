@@ -31,5 +31,7 @@ difference in each record.
 
 The cases are under "Not probed" in the [spec memo](../../spec/CoreGraphics/Shadows.md#not-probed).
 The process ends as unimplemented for `setShadow` with a color in a context made by
-`UIGraphicsImageRenderer`, whose base space is UIKit's, and for a finite blur above 1000. A layer's
+`UIGraphicsImageRenderer` or `UIGraphicsBeginImageContextWithOptions` and in the context that
+`CALayer.display()` gives `draw(in:)`, whose base spaces are their owners', and for a finite blur
+above 1000. A layer's
 own bitmap is that of the context, so what is drawn in a layer outside the bitmap casts no shadow.
