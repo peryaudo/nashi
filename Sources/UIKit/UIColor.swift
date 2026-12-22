@@ -126,6 +126,8 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         super.init()
     }
 
+    internal var isDynamic: Bool { dynamicProvider != nil }
+
     public func resolvedColor(with traitCollection: UITraitCollection) -> UIColor {
         var resolved: UIColor = self
         while let provider = resolved.dynamicProvider {

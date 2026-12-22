@@ -13,6 +13,7 @@ their members, so `membersTranscribed` is true. Read on 2026-12-19, one page at 
 
 Stored, and inherited by the subviews. It reaches a dynamic `backgroundColor`, a `UILabel` the target draws, SwiftUI's `colorScheme` in a hosting view and the dimming behind a sheet
 ([SwiftUI/Sheet](../SwiftUI/Sheet.md#drawing)). Other colors, the tint and `traitCollection` do not follow it, and `backgroundColor` still answers the resolved color.
+A control, a navigation bar, a search bar, a text view or a template image laid out while shown under a dark style traps, since the target draws their light colors only (SwiftUI/List).
 
 ## Entries without specified behavior
 

@@ -2413,7 +2413,12 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(run.returncode, 0, run.stderr)
             for case, member in (("system-size", "Font.system(size:weight:design:)"),
                                  ("system-design", "Font.system(size:weight:design:)"),
-                                 ("secondary-of-color", "ShapeStyle.secondary of a color")):
+                                 ("secondary-of-color", "ShapeStyle.secondary of a color"),
+                                 ("color-name", "ShapeStyle.blue"),
+                                 ("font-weight", "Font.Weight.medium"),
+                                 ("dark-switch", "UIView.overrideUserInterfaceStyle"),
+                                 ("dark-navigation", "UIView.overrideUserInterfaceStyle"),
+                                 ("dark-control", "UIView.overrideUserInterfaceStyle")):
                 trapped = subprocess.run([executable, case], env=environment, capture_output=True, text=True, timeout=30)
                 self.assertLess(trapped.returncode, 0, case)
                 self.assertIn(f"unimplemented API reached: {member} (declared at", trapped.stderr, case)

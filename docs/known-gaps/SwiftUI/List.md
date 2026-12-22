@@ -34,15 +34,17 @@ stays so until these areas are queued.
 
 The behavior is in [the memo](../../spec/SwiftUI/List.md#section-header-text-m14).
 
-- The eight `SwiftUI/SystemFont/list_header_*` probes fail on the target. Widths and glyph boxes differ, since the replacement font's semibold is its bold face (`HILL Upland` is 100 points wide in a
-  header against 97.333). The probes now draw each header's region at the screen's scale; the target has not been judged against the goldens
-  of these sources, so how its extreme points and boxes compare is open.
+- The eight `SwiftUI/SystemFont/list_header_*` probes fail on the target on widths, glyph boxes and glyph extents only; every color sample agrees. The replacement font's semibold is its bold face
+  (`HILL Upland` is 100 points wide in a header against 97.333).
 - The width of a header's text differs by the advance widths of the replacement font, whose semibold is its bold face: `list_section_titles` records 94 points for the `Text` header and the target
   gives 95.333.
 - A plain list's header does not stay at the top while its section scrolls on the target (S7 records that the header leaves the visible set; a pinned header is not probed).
 - A foreground style reaches SwiftUI's text and unpainted shapes only; text fields, controls, bar titles and bar buttons keep their own colors.
-- In the dark style only the content SwiftUI draws follows the window: UIKit views with dynamic colors, the navigation bar and the scrolling large title keep their light colors.
-  `overrideUserInterfaceStyle` traps on a view other than a window.
+- In a window whose style is dark, SwiftUI content and dynamic backgrounds follow it; a control, a navigation bar (so a `NavigationStack`), a search bar, a text view, a template image and a sheet trap,
+  since the target draws their light colors only. The scroll indicator, spinners and the other fixed colors SwiftUI draws keep their light values. `overrideUserInterfaceStyle` traps on a view other
+  than a window.
+- Open, not verified against the oracle (the probe set is closed): the values of `.blue`, `.brown`, `.cyan`, `.gray`, `.green`, `.indigo`, `.mint`, `.orange`, `.pink`, `.purple`, `.teal` and `.yellow`, and
+  the drawing of the `Font.Weight` members `ultraLight`, `thin`, `medium`, `heavy` and `black`. All are declared and trap.
 
 ## Not verified against the oracle
 

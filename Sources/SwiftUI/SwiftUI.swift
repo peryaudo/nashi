@@ -372,6 +372,11 @@ public struct EnvironmentValues: CustomStringConvertible {
         public static var regular: Weight { Weight(value: 0) }
         public static var semibold: Weight { Weight(value: 1) }
         public static var bold: Weight { Weight(value: 2) }
+        public static var ultraLight: Weight { nashiUnimplemented("Font.Weight.ultraLight") }
+        public static var thin: Weight { nashiUnimplemented("Font.Weight.thin") }
+        public static var medium: Weight { nashiUnimplemented("Font.Weight.medium") }
+        public static var heavy: Weight { nashiUnimplemented("Font.Weight.heavy") }
+        public static var black: Weight { nashiUnimplemented("Font.Weight.black") }
     }
     public enum Design: Equatable, Hashable, Sendable {
         case `default`
@@ -935,7 +940,22 @@ extension ShapeStyle where Self == HierarchicalShapeStyle {
 }
 
 extension ShapeStyle where Self == Color {
+    public static var black: Color { Color(.black) }
+    public static var clear: Color { Color.clear }
     public static var red: Color { Color.red }
+    public static var white: Color { Color(.white) }
+    public static var blue: Color { nashiUnimplemented("ShapeStyle.blue") }
+    public static var brown: Color { nashiUnimplemented("ShapeStyle.brown") }
+    public static var cyan: Color { nashiUnimplemented("ShapeStyle.cyan") }
+    public static var gray: Color { nashiUnimplemented("ShapeStyle.gray") }
+    public static var green: Color { nashiUnimplemented("ShapeStyle.green") }
+    public static var indigo: Color { nashiUnimplemented("ShapeStyle.indigo") }
+    public static var mint: Color { nashiUnimplemented("ShapeStyle.mint") }
+    public static var orange: Color { nashiUnimplemented("ShapeStyle.orange") }
+    public static var pink: Color { nashiUnimplemented("ShapeStyle.pink") }
+    public static var purple: Color { nashiUnimplemented("ShapeStyle.purple") }
+    public static var teal: Color { nashiUnimplemented("ShapeStyle.teal") }
+    public static var yellow: Color { nashiUnimplemented("ShapeStyle.yellow") }
 }
 
 /// What a foreground style asks for, before the view it colors is known.

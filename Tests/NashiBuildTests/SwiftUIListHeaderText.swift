@@ -60,6 +60,11 @@ private struct Screen {
         case "system-size": _ = Font.system(size: .nan)
         case "system-design": _ = Font.system(size: 17, design: .serif)
         case "secondary-of-color": _ = screen(VStack { Text("Marsh").foregroundStyle(.secondary) }.foregroundStyle(.red))
+        case "color-name": _ = screen(Text("Marsh").foregroundStyle(.blue))
+        case "font-weight": _ = Font.Weight.medium
+        case "dark-switch": _ = screen(Toggle(isOn: .constant(true)) { Text("Marsh") }, dark: true)
+        case "dark-navigation": _ = screen(NavigationStack { List { Text("Marsh") }.navigationTitle("Quail") }, dark: true)
+        case "dark-control": darkWindow(holding: UISwitch(frame: .zero))
         case nil: checks()
         default: preconditionFailure("unknown case")
         }
@@ -75,6 +80,8 @@ private struct Screen {
         appFont()
         outsideList()
         appForeground()
+        namedColors()
+        dynamicBackground()
     }
 
     private static func screen<V: View>(_ root: V, dark: Bool = false) -> Screen {
@@ -155,6 +162,47 @@ private struct Screen {
         }.font(.title))
         precondition(result.frames["inherited"]!.size == result.frames["title"]!.size, "The app's inherited font wins")
         precondition(result.frames["own"]!.size == result.frames["footnote"]!.size, "The header text's own font wins")
+    }
+
+    private static func darkWindow(holding view: UIView) {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        window.overrideUserInterfaceStyle = .dark
+        window.addSubview(view)
+        window.layoutIfNeeded()
+    }
+
+    /// A dynamic background follows the window's style, set before or after the view joins it.
+    private static func dynamicBackground() {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+        let early = UIView(frame: .zero), late = UIView(frame: .zero)
+        early.backgroundColor = .systemBackground
+        window.addSubview(early)
+        window.addSubview(late)
+        func white(_ view: UIView) -> CGFloat {
+            let color = view.layer.backgroundColor!
+            return color.components![0]
+        }
+        for (style, expected) in [(UIUserInterfaceStyle.dark, CGFloat(0)), (.light, 1), (.dark, 0)] {
+            window.overrideUserInterfaceStyle = style
+            late.backgroundColor = .systemBackground
+            window.layoutIfNeeded()
+            precondition(white(early) == expected && white(late) == expected, "A dynamic background follows the window")
+        }
+        early.backgroundColor = .white
+        window.layoutIfNeeded()
+        precondition(white(early) == 1, "A fixed background stays")
+    }
+
+    private static func namedColors() {
+        let result = screen(VStack {
+            Text("MMMM").foregroundStyle(.black).measured("black")
+            Text("MMMM").foregroundStyle(.white).measured("white")
+        }.background(Color(UIColor.blue)))
+        near(result.ink("black").map { min($0, 255) }, [0, 0, 0], "Black text")
+        let white = result.frames["white"]!
+        precondition(stride(from: white.minX, to: white.maxX, by: 1.0 / 3).contains {
+            result.color($0, white.midY) == [255, 255, 255]
+        }, "White text")
     }
 
     private static func appForeground() {

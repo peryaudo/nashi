@@ -329,13 +329,12 @@ The goldens of the `list_header_*` probes, recorded after the questions above, a
 - Font: a string header and a `Text` header draw the box of a `.headline` row (`list_header_font_inset_grouped`, `list_header_font_plain`: the `Text` header's frame is 152.333 by 20.333, as
   `.headline` and system 17 semibold; body is 145.667 wide). No case is changed. `header_font_environment` shows that the header's environment font stays nil, so this is the default of its text, not an
   environment value.
-- Color (`list_header_color_*`): each golden holds, for each header, the extreme point and the background at the screen's scale. The target draws
-  an unset header and one whose `Text` is set to `.primary` in `secondaryLabel` over the background, and `.secondary` in `tertiaryLabel`; the
-  judge of these probes says whether that agrees with the goldens.
+- Color (`list_header_color_*`): an unset header is (133, 133, 139) on (242, 242, 247) in the inset grouped style, (138, 138, 142) on white in the plain style, and (141, 141, 147) on black in the dark
+  style of both, which is `secondaryLabel` over the background. A `Text` set to `.primary` looks the same, and `.secondary` is `tertiaryLabel` over the background.
 - The app's settings (`list_header_settings_*`): a font or foreground set on the header's `Text` or on the list replaces the default.
 - Plain style: rows and headers begin 16 points from the side, a header has 22 points before it, the first included, and 10 around its text as in the inset grouped style; the background is white.
-  A separator lies at the end of a section's last row, 16 points from both sides (first seen in the header boxes of `list_header_color_plain_dark`, whose
-  regions now start below it).
+  A separator closes a section's last row, 16 points from both sides: the version of `list_header_color_plain_dark` drawn at scale 2 recorded part of it in a
+  header's box; the present probe starts its regions below it.
 
 The target follows these: a header's text is in the headline font and one label level below other content, a font or foreground of the app replaces the default, and `.red` is `systemRed`. The color
 scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`. `foregroundStyle(_:)` also colors a shape that is given no paint.
@@ -343,6 +342,9 @@ scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`. `for
 ### Ended the process
 
 - `Font.system(size:weight:design:)` with a size that is not finite or not above zero, or with a design other than the default.
+- The `ShapeStyle` colors other than `.black`, `.clear`, `.red` and `.white`, whose values no source read here gives, and the `Font.Weight` members `ultraLight`, `thin`, `medium`, `heavy` and `black`.
+- A view that draws light colors of its own in a window whose style is dark: a control, a navigation bar (so a `NavigationStack`), a search bar, a text view, a template image, the white behind a
+  sheet. Other dynamic `backgroundColor`s resolve with the window's style.
 - `foregroundStyle(_:)` with a style other than a `Color`, `.primary` or `.secondary`; `.secondary` over a color set around it; `fill(_:style:)` with a hierarchical style.
 
 Not probed, with what the target does:

@@ -702,6 +702,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
     }
     fileprivate func layoutViewHierarchyIfNeeded() {
+        requireLightStyle()
         ((self as? UIWindow) ?? window)?.hasEstablishedSafeArea = true
         retainSafeAreaInsets()
         let needsLayout = layoutPending
@@ -1064,6 +1065,19 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         resolveDynamicBackground()
         userInterfaceStyleHandler?()
         for child in subviews { child.userInterfaceStyleDidChange() }
+    }
+    // Controls, bars, text views and template images draw their light colors only. A hidden one draws nothing.
+    private func requireLightStyle() {
+        let drawsOnlyLight = self is UIControl || self is UINavigationBar || self is UISearchBar || self is UITextView
+            || (self as? UIImageView)?.image?.renderingMode == .alwaysTemplate
+        guard drawsOnlyLight, effectiveUserInterfaceStyle == .dark else { return }
+        var view = self
+        while !(view is UIWindow) {
+            if view.isHidden { return }
+            guard let parent = view.superview else { break }
+            view = parent
+        }
+        nashiUnimplemented("UIView.overrideUserInterfaceStyle")
     }
     open func resizableSnapshotView(from rect: CGRect, afterScreenUpdates afterUpdates: Bool, withCapInsets capInsets: UIEdgeInsets) -> UIView? { nashiUnimplemented("UIView.resizableSnapshotView(from:afterScreenUpdates:withCapInsets:)") }
     open func snapshotView(afterScreenUpdates afterUpdates: Bool) -> UIView? { nashiUnimplemented("UIView.snapshotView(afterScreenUpdates:)") }
