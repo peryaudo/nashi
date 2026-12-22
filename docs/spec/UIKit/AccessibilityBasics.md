@@ -222,6 +222,7 @@ the five public reads, the root-relative frame and the visibility of each sample
 size too. The launch log repeats a changed sample, so the settled tree can be compared with the last one.
 
 `Tests/app-recordings/UIKit_AccessibilityInSessionTree.json` names it for the flow's app-recording step: one
-`app-scenario` of the first step and one `app-launch`. No recording exists yet, so the fixture establishes no
-behavior so far. It does not cover a segmented control, an inline SwiftUI title, an off or disabled switch, or a
+`app-scenario` of the first step and one `app-launch`. The scenario tree is in
+`Tests/AccessibilitySessionApp/recorded-trees.json`; the launch log is not recorded yet, and this memo draws no rule
+from the tree without it. The fixture does not cover a segmented control, an inline SwiftUI title, an off or disabled switch, or a
 window away from the screen origin.
