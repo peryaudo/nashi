@@ -216,15 +216,19 @@ alone does not give the app's size. What does is unsettled, and the target keeps
 replaces other content. The launch recording has it visible, with alpha 0.01. This contradicts the replacement alone as the cause of the
 image, which is what the target uses ([NavigationStack](NavigationStack.md#resting-material-after-replacing-titled-content)).
 
+Which feature of the app gives the launch sizes is Unspecified: confirm with a probe — one of those below alone, several together, or something
+else. The public `SwiftUI/SystemFont/arriving_search_list_*` probes add to `arriving_search_large_list`: `refreshable`; `toolbar_item`, a toolbar
+item holding a button; `value_links`, navigation link rows with a destination; `after_progress`, a `ProgressView` before the list; `late_rows`,
+two rows that arrive after the empty list and its field; and `all_features`, all of them. Each records, for the image inside the
+`UISearchTextField` and for the other image views, frame, bounds, window frame, hidden state and alpha. Their recordings are pending. The holdout
+combines these features with other inputs.
+
 ## Not probed
 
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
 - A field on an inline-title screen that is presented before a list replaces the content above it. The target keeps the larger image.
-- What gives the launch recording's smaller magnifier and visible upper material image: recordings that add to `arriving_search_large_list`,
-  one at a time, `refreshable`, a toolbar item, rows that are navigation links, an intermediate `ProgressView` before the list, and rows that
-  arrive after the list, and record the image views of the window.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the upper image visibility criterion and the indicator length for arbitrary row heights remain unprobed.
 
 ## Probe coverage
