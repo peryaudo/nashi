@@ -1,0 +1,285 @@
+// SPDX-License-Identifier: Apache-2.0
+import SwiftUI
+import UIKit
+import CoreGraphics
+
+private struct Frames: PreferenceKey {
+    static let defaultValue: [String: CGRect] = [:]
+    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { $1 })
+    }
+}
+
+@MainActor private final class Journal {
+    var frames: [String: CGRect] = [:]
+    var change: (() -> Void)?
+}
+
+private extension View {
+    func tile(_ name: String) -> some View {
+        frame(width: 100, height: 60).background {
+            GeometryReader { proxy in
+                Color.clear.preference(key: Frames.self, value: [name: proxy.frame(in: .global)])
+            }
+        }
+    }
+}
+
+/// Two nested squares wound the same way.
+private struct Nested: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.addRect(rect.insetBy(dx: 10, dy: 5))
+        path.addRect(rect.insetBy(dx: 30, dy: 20))
+        return path
+    }
+}
+
+/// A right angle whose corner is at the upper right of the middle of the frame.
+private struct Corner: Shape {
+    func path(in rect: CGRect) -> Path { Path("20 20 m 60 20 l 60 50 l") ?? Path() }
+}
+
+private struct Line: Shape {
+    var y: CGFloat = 30
+    func path(in rect: CGRect) -> Path { Path("20 \(y) m 80 \(y) l") ?? Path() }
+}
+
+private let red = UIColor(red: 1, green: 0, blue: 0, alpha: 1)
+private let blue = UIColor(red: 0, green: 0, blue: 1, alpha: 1)
+private let dynamic = UIColor { $0.userInterfaceStyle == .dark ? blue : red }
+
+private struct OtherStyle: ShapeStyle {}
+
+private typealias Pixel = [UInt8]
+private let ink: Pixel = [255, 0, 0, 255]
+private let other: Pixel = [0, 0, 255, 255]
+private let clear: Pixel = [0, 0, 0, 0]
+
+@main @MainActor struct ShapeDrawing {
+    static func main() {
+        if let input = CommandLine.arguments.dropFirst().first { return stops(input) }
+        fills()
+        strokes()
+        composition()
+        styles()
+        updates()
+        mirroring()
+    }
+
+    private static func fills() {
+        let tiles = VStack(spacing: 4) {
+            Nested().fill(Color(red), style: FillStyle()).tile("winding")
+            Nested().fill(Color(red), style: FillStyle(eoFill: true)).tile("evenOdd")
+            Rectangle().inset(by: 10).fill(Color(red)).tile("inset")
+            RoundedRectangle(cornerRadius: 25, style: .circular).fill(Color(red)).tile("rounded")
+            RoundedRectangle(cornerRadius: 25, style: .circular).inset(by: 10).fill(Color(red)).tile("roundedInset")
+            Path(CGRect(x: 10, y: 10, width: 20, height: 20)).fill(Color(red)).tile("path")
+            Nested().tile("foreground")
+        }
+        mounted(tiles) { pixel, _ in
+            expect(pixel("winding", 50, 30), ink, "nonzero fill covers the inner square")
+            expect(pixel("winding", 20, 30), ink, "nonzero fill covers the ring")
+            expect(pixel("winding", 5, 30), clear, "fill stays inside the path")
+            expect(pixel("evenOdd", 50, 30), clear, "even-odd fill leaves the inner square")
+            expect(pixel("evenOdd", 20, 30), ink, "even-odd fill covers the ring")
+            expect(pixel("inset", 5, 30), clear, "inset rectangle margin")
+            expect(pixel("inset", 50, 30), ink, "inset rectangle")
+            expect(pixel("rounded", 3, 3), clear, "rounded corner")
+            expect(pixel("rounded", 50, 3), ink, "rounded top edge")
+            expect(pixel("roundedInset", 50, 5), clear, "rounded inset margin")
+            expect(pixel("roundedInset", 13, 13), clear, "rounded inset corner")
+            expect(pixel("roundedInset", 50, 30), ink, "rounded inset middle")
+            expect(pixel("path", 20, 20), ink, "a path's own coordinates")
+            expect(pixel("path", 50, 30), clear, "outside a path")
+            expect(pixel("foreground", 20, 30), [0, 0, 0, 255], "the foreground color fills by default")
+        }
+    }
+
+    private static func strokes() {
+        func line(_ style: StrokeStyle) -> some View { Line().stroke(Color(red), style: style) }
+        func corner(_ join: CGLineJoin, limit: CGFloat = 10) -> some View {
+            Corner().stroke(Color(red), style: StrokeStyle(lineWidth: 24, lineJoin: join, miterLimit: limit))
+        }
+        let tiles = VStack(spacing: 4) {
+            line(StrokeStyle(lineWidth: 12)).tile("butt")
+            line(StrokeStyle(lineWidth: 12, lineCap: .round)).tile("round")
+            line(StrokeStyle(lineWidth: 12, lineCap: .square)).tile("square")
+            line(StrokeStyle(lineWidth: 24, lineCap: .round)).tile("wideRound")
+            line(StrokeStyle(lineWidth: 24, lineCap: .square)).tile("wideSquare")
+            line(StrokeStyle(lineWidth: 12, dash: [10, 8])).tile("dash")
+            line(StrokeStyle(lineWidth: 12, dash: [10, 8], dashPhase: 10)).tile("phase")
+            corner(.miter).tile("miter")
+            corner(.miter, limit: 1).tile("limited")
+            corner(.round).tile("roundJoin")
+            corner(.bevel).tile("bevel")
+            Rectangle().stroke(Color(red), style: StrokeStyle(lineWidth: 8)).tile("outline")
+            line(StrokeStyle(lineWidth: 0)).tile("none")
+        }
+        mounted(tiles) { pixel, _ in
+            expect(pixel("butt", 50, 26), ink, "within half the width")
+            expect(pixel("butt", 50, 21), clear, "beyond half the width")
+            expect(pixel("butt", 17, 30), clear, "butt cap stops at the end")
+            expect(pixel("round", 16, 30), ink, "round cap")
+            expect(pixel("square", 16, 30), ink, "square cap")
+            expect(pixel("wideRound", 9, 19), clear, "round cap corner")
+            expect(pixel("wideSquare", 10, 20), ink, "square cap corner")
+            expect(pixel("dash", 25, 30), ink, "first dash")
+            expect(pixel("dash", 34, 30), clear, "first gap")
+            expect(pixel("phase", 24, 30), clear, "the phase starts in the gap")
+            expect(pixel("phase", 33, 30), ink, "the dash after the phase")
+            expect(pixel("miter", 70, 9), ink, "miter join")
+            expect(pixel("limited", 70, 9), clear, "miter limit bevels")
+            expect(pixel("roundJoin", 67, 12), ink, "round join")
+            expect(pixel("roundJoin", 70, 9), clear, "round join corner")
+            expect(pixel("bevel", 67, 12), clear, "bevel join")
+            expect(pixel("bevel", 62, 18), ink, "bevel join inside")
+            expect(pixel("outline", 1, 30), ink, "stroke inside the frame")
+            expect(pixel("outline", -2, 30), ink, "stroke outside the frame")
+            expect(pixel("outline", 50, 30), clear, "stroke leaves the inside")
+            expect(pixel("none", 50, 30), clear, "a zero width draws nothing")
+        }
+    }
+
+    private static func composition() {
+        let square = Path(CGRect(x: 10, y: 10, width: 40, height: 40))
+        let tiles = VStack(spacing: 4) {
+            ZStack {
+                Color(blue)
+                Nested().fill(Color(red), style: FillStyle(eoFill: true))
+            }.tile("stack")
+            Nested().fill(Color(red), style: FillStyle(eoFill: true)).background { Color(blue) }.tile("background")
+            Color(blue).overlay(Nested().fill(Color(red), style: FillStyle(eoFill: true))).tile("overlay")
+            square.fill(Color(red)).background(alignment: .center) { square.fill(Color(blue)) }.tile("behind")
+            RoundedRectangle(cornerRadius: 8).fill(Color(red)).opacity(0.5).tile("faded")
+            square.fill(Color(red)).frame(width: 60, height: 60).tile("framed")
+        }
+        mounted(tiles) { pixel, _ in
+            for name in ["stack", "background", "overlay"] {
+                expect(pixel(name, 20, 30), ink, name + " shape")
+                expect(pixel(name, 50, 30), other, name + " behind the hole")
+            }
+            expect(pixel("behind", 30, 30), ink, "the content is over its background")
+            let faded = pixel("faded", 50, 30)
+            precondition((126...129).contains(faded[3]) && faded[0] == faded[3] && faded[1] == 0, "opacity \(faded)")
+            expect(pixel("framed", 40, 30), ink, "a frame moves the path's origin")
+            expect(pixel("framed", 25, 30), clear, "left of the framed path")
+        }
+    }
+
+    private static func styles() {
+        let tiles = VStack(spacing: 4) {
+            Nested().fill(Color(dynamic)).tile("light")
+            Nested().fill(Color(dynamic)).environment(\.colorScheme, .dark).tile("dark")
+            Rectangle().fill(Color(dynamic)).environment(\.colorScheme, .dark).tile("darkRectangle")
+            Nested().stroke(Color(dynamic), style: StrokeStyle(lineWidth: 6)).environment(\.colorScheme, .dark).tile("darkStroke")
+            Nested().environment(\.colorScheme, .dark).tile("darkForeground")
+        }
+        mounted(tiles) { pixel, _ in
+            expect(pixel("light", 20, 30), ink, "light color")
+            expect(pixel("dark", 20, 30), other, "dark color")
+            expect(pixel("darkRectangle", 20, 30), other, "dark rectangle")
+            expect(pixel("darkStroke", 10, 30), other, "dark stroke")
+            expect(pixel("darkForeground", 20, 30), [255, 255, 255, 255], "dark foreground")
+        }
+    }
+
+    private struct Stateful: View {
+        let journal: Journal
+        @State var changed = false
+        var body: some View {
+            journal.change = { changed = true }
+            return VStack(spacing: 4) {
+                Line(y: changed ? 45 : 15).stroke(Color(red), style: StrokeStyle(lineWidth: 8)).tile("shape")
+                Nested().fill(Color(changed ? blue : red)).tile("color")
+                Nested().fill(Color(red), style: FillStyle(eoFill: changed)).tile("rule")
+            }
+        }
+    }
+
+    private static func updates() {
+        let journal = Journal()
+        mounted(Stateful(journal: journal), journal: journal) { pixel, settle in
+            expect(pixel("shape", 50, 15), ink, "initial shape")
+            expect(pixel("color", 20, 30), ink, "initial color")
+            expect(pixel("rule", 50, 30), ink, "initial fill rule")
+            journal.change!()
+            settle()
+            expect(pixel("shape", 50, 15), clear, "the old shape is gone")
+            expect(pixel("shape", 50, 45), ink, "changed shape")
+            expect(pixel("color", 20, 30), other, "changed color")
+            expect(pixel("rule", 50, 30), clear, "changed fill rule")
+        }
+    }
+
+    private static func mirroring() {
+        let tile = Path(CGRect(x: 10, y: 10, width: 20, height: 20)).fill(Color(red)).tile("path")
+            .environment(\.layoutDirection, .rightToLeft)
+        mounted(tile) { pixel, _ in
+            expect(pixel("path", 80, 20), ink, "mirrored right to left")
+            expect(pixel("path", 20, 20), clear, "not at the unmirrored place")
+        }
+    }
+
+    /// Mounts a view that the target cannot draw; the process is expected to end.
+    private static func stops(_ input: String) {
+        func stroke(_ width: CGFloat, limit: CGFloat = 10) -> AnyView {
+            AnyView(Line().stroke(Color(red), style: StrokeStyle(lineWidth: width, miterLimit: limit)).tile("t"))
+        }
+        let view: AnyView = switch input {
+        case "negative-width": stroke(-1)
+        case "nan-width": stroke(.nan)
+        case "infinite-width": stroke(.infinity)
+        case "nan-limit": stroke(2, limit: .nan)
+        case "nan-path": AnyView(Path(CGRect(x: 0, y: CGFloat.nan, width: 10, height: 10)).fill(Color(red)).tile("t"))
+        case "other-style": AnyView(Nested().fill(OtherStyle()).tile("t"))
+        case "unresolved-color": AnyView(Nested().fill(Color.red).tile("t"))
+        default: AnyView(EmptyView())
+        }
+        mounted(view) { _, _ in }
+    }
+
+    private static func expect(_ pixel: Pixel, _ expected: Pixel, _ message: String) {
+        precondition(pixel == expected, "\(message): \(pixel)")
+    }
+
+    private static func mounted<V: View>(_ root: V, journal: Journal = Journal(),
+                                         check: (_ pixel: (String, Int, Int) -> Pixel, _ settle: () -> Void) -> Void) {
+        let host = UIHostingController(rootView: root.onPreferenceChange(Frames.self) { journal.frames = $0 })
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil; journal.change = nil }
+        var bytes: [UInt8] = []
+        let width = Int(window.bounds.width), height = Int(window.bounds.height)
+        func render() {
+            window.layoutIfNeeded()
+            RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.05))
+            window.layoutIfNeeded()
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            format.opaque = false
+            format.preferredRange = .standard
+            let image = UIGraphicsImageRenderer(size: host.view.bounds.size, format: format).image { _ in
+                _ = host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
+            }
+            let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+                                    space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            context.setBlendMode(.copy)
+            context.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: width, height: height))
+            bytes = Array(UnsafeBufferPointer(start: context.data!.assumingMemoryBound(to: UInt8.self),
+                                              count: width * height * 4))
+            withExtendedLifetime(context) {}
+        }
+        render()
+        // The hosting view's own background is not part of the drawing.
+        host.view.backgroundColor = .clear
+        render()
+        check({ name, x, y in
+            let frame = journal.frames[name]!
+            let offset = ((Int(frame.minY) + y) * width + Int(frame.minX) + x) * 4
+            return Array(bytes[offset..<offset + 4])
+        }, render)
+    }
+}

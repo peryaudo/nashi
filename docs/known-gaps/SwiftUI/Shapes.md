@@ -11,7 +11,6 @@ https://developer.apple.com/documentation/swiftui/shape.
 - The other shapes: `Circle`, `Ellipse`, `Capsule`, `UnevenRoundedRectangle`, `ConcentricRectangle`, `ContainerRelativeShape`, `ButtonBorderShape`, `AnyShape`, the glass and text input shapes, and the static
   members of `Shape` that make them (`.circle`, `.capsule`, `.rect` and its forms).
 - Trimming: `Path.trimmedPath(from:to:)` and `Shape.trim(from:to:)`.
-- The pixels that a fill or a stroke draws: which are covered, the foreground color as the default, the fill rule, dashes, caps, joins and miters, antialiasing, and the mirroring of a shape from right to left.
 
 ## Not named by the goal
 
@@ -26,6 +25,17 @@ https://developer.apple.com/documentation/swiftui/shape.
 
 The entries of `Path`, `Shape`, `InsettableShape`, `RoundedRectangle` and `Animatable` are under `SwiftUI/<Type>`, which are not target areas, with `membersTranscribed` false. What is missing stays so until these areas are queued.
 
+## Drawing
+
+Which pixels a fill or a stroke covers, the default color and the mirroring from right to left are drawn from the documentation and Core Graphics' observed drawing, not verified against the oracle
+(the memo's section "Not probed: drawing").
+
+- Only `Color` paints. Another `ShapeStyle` stops with a diagnostic, as does `Color.red`.
+- The default foreground is black or white by the color scheme. A tint, as a button gives its label, is not applied.
+- A dynamic color sees the interface style of the environment's color scheme and no other trait of the hierarchy.
+- A fill or stroke that is wider or taller than the window is drawn only where the window shows it at the time of layout.
+- A negative line width stops with a diagnostic.
+
 ## Not verified against the oracle
 
 The region in which a tap counts under `contentShape(_:eoFill:)`. No probe can deliver a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)). The memo's section "Not probed: hit testing" lists the points that
@@ -34,7 +44,7 @@ would tell.
 ## Beyond the bound of the item
 
 - Feedback that does not come to rest: a path or a corner radius that follows its own measured size.
-- Non-finite and degenerate input: coordinates or corner sizes that are NaN or infinite, the null and the infinite rectangle, a transform without an inverse, a negative line width.
+- Non-finite and degenerate input: coordinates or corner sizes that are NaN or infinite, the null and the infinite rectangle, a transform without an inverse.
 
 ## Target hit region choices
 

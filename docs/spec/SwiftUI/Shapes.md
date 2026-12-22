@@ -220,6 +220,29 @@ screen, at:
 
 On the target, a tap inside the view's content shape counts and one outside of it does not (D22). Where the page is silent, as for a shape that reaches beyond the frame, the target makes a choice, which the gaps file names.
 
+## Drawing
+
+No golden of this area records a pixel. The target draws from the documentation and from what Core Graphics' own drawing was observed to do.
+
+- A fill covers the path by the nonzero rule, or the even-odd one (D21), and is antialiased unless the style says otherwise.
+- A stroke covers what Core Graphics strokes for the same path, width, cap, join, miter limit, dash and phase ([Stroke](../CoreGraphics/Stroke.md)). It is centered on the path and may reach beyond the frame; the frame does not change (V1–V9).
+- The path's coordinates start at the view's corner, rounded to the nearest pixel. In a right-to-left environment the path is mirrored within the width of the frame (D16).
+- Without a fill or a stroke a shape is filled with the foreground color (D13): black in the light style, white in the dark one, as the target draws text.
+- A `Color` made of a `UIColor` is resolved by the color scheme of the shape's environment. A change of the shape, the style or the state behind them draws anew.
+
+## Ended the process
+
+The target stops with a diagnostic where it has to draw: a path with a coordinate that is not finite; a line width that is negative or not finite; a miter limit that is not finite; what `CGContext.setLineDash` traps on; a `ShapeStyle` other than `Color`; `Color.red`, which has no resolution yet. A line width of zero and an empty path draw nothing.
+
 ## Not probed: drawing
 
-Which pixels a fill, a stroke, a dash, a cap or a join covers, the default color, antialiasing and mirroring. Samples inside, on and outside of the edge of each would settle it; the item leaves them out.
+Sample points more than a point from every edge would settle each of these, read from a rendering of the hosting view:
+
+- the area of a fill and an even-odd fill of two nested contours wound the same way;
+- inset rectangles and rounded rectangles of both corner styles;
+- a stroke's reach on both sides of the path, the three caps, the three joins, a miter limit of 1, a dash and a dash phase;
+- the default color and a dynamic `UIColor` under both color schemes;
+- a shape over and behind other content, under `opacity` and `frame`, before and after a change of state;
+- a path in a right-to-left environment;
+- the foreground of a shape inside a button or under a tint, which the target draws as elsewhere;
+- a negative line width, and a fill or stroke that reaches far outside of the window.

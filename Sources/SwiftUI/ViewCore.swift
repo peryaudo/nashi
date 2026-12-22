@@ -629,7 +629,7 @@ extension Environment: MountProperty {
     fileprivate var isAppearanceNode = false
     fileprivate var retiresToolbarLast = false
     fileprivate var keepsListConditionalSection = false
-    var shapePathInput: (revision: Int, rect: CGRect)?
+    var shapePathInput: (revision: Int, rect: CGRect, path: Path)?
     var environmentInput: EnvironmentValues?
     var environmentOutput: EnvironmentValues?
     var modifierContent: (any View)?
@@ -1600,7 +1600,7 @@ private struct SafeArea {
             })
         }
         if let shape = view as? any Shape {
-            var layout = shapeLayout(shape, engine: self, node: node, revision: revision)
+            var layout = shapeLayout(shape, engine: self, node: node, environment: environment, revision: revision, paint: foregroundPaint(environment), api: "Shape.body")
             layout.rowIdentity = isBuildingList ? ObjectIdentifier(node) : nil
             return layout
         }
@@ -1705,6 +1705,48 @@ private struct SafeArea {
         destination.layer.addSublayer(group)
         colorLayers.replaceSubrange(start..., with: [group])
         return preferences
+    }
+
+    /// Paints a path whose coordinates start at `origin`, a point of the window.
+    fileprivate func drawShape(_ path: Path, paint: ShapePaint, at origin: CGPoint) {
+        guard let host else { return }
+        // Layout D2: a view's corner is rounded to the nearest pixel.
+        let scale = UIScreen.main.scale
+        let x = (origin.x * scale).rounded() / scale, y = (origin.y * scale).rounded() / scale
+        guard let edges = path.paintedEdges(paint.operation) else { return }
+        // A rectangle's fill is a plain color layer, composited as a color view is.
+        if case .fill(let style) = paint.operation, style.isAntialiased, let color = paint.color,
+           let rect = path.soleRectangle {
+            if !rect.isEmpty { drawColor(color, in: rect.offsetBy(dx: x, dy: y)) }
+            return
+        }
+        var minX = x + edges.minX, minY = y + edges.minY, maxX = x + edges.maxX, maxY = y + edges.maxY
+        // A region larger than the window is rasterized only where the window can show it.
+        let window = host.window?.bounds ?? host.bounds
+        if !(maxX - minX <= window.width && maxY - minY <= window.height) {
+            (minX, minY) = (max(minX, window.minX), max(minY, window.minY))
+            (maxX, maxY) = (min(maxX, window.maxX), min(maxY, window.maxY))
+        }
+        minX = (minX * scale).rounded(.down) / scale
+        minY = (minY * scale).rounded(.down) / scale
+        maxX = (maxX * scale).rounded(.up) / scale
+        maxY = (maxY * scale).rounded(.up) / scale
+        guard minX < maxX, minY < maxY else { return }
+        let region = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+        let layer: CALayer
+        if let color = paint.color {
+            guard let image = path.image(paint.operation, color: color.cgColor,
+                                         region: region.offsetBy(dx: -x, dy: -y), scale: scale) else { return }
+            layer = CALayer()
+            layer.contents = image
+            layer.contentsScale = scale
+        } else {
+            layer = UnresolvedRedLayer()
+        }
+        let destination = drawingView ?? host
+        layer.frame = destination.convert(region, from: host.window)
+        destination.layer.addSublayer(layer)
+        colorLayers.append(layer)
     }
 
     fileprivate func drawImage(_ image: UIImage, in rect: CGRect) {
@@ -3319,26 +3361,45 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
     }
 }
 
-@MainActor private func shapeLayout(_ shape: any Shape, engine: ViewEngine, node: ViewNode, revision: Int, rectangleColor: UIColor? = .black) -> ViewLayout {
+/// How a shape view paints its path. A color without a value is one that has no resolution yet.
+private struct ShapePaint {
+    let operation: ShapeOperation
+    let color: UIColor?
+}
+
+private func interfaceStyle(_ environment: EnvironmentValues) -> UITraitCollection {
+    UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)
+}
+
+/// `paint` is nil for a style that has no drawing.
+@MainActor private func shapeLayout(_ shape: any Shape, engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int, paint: ShapePaint?, api: String) -> ViewLayout {
     ViewLayout(count: 1, draw: { rect, _ in
         let scale = UIScreen.main.scale
         let width = (rect.width * scale).rounded(.toNearestOrEven) / scale
         let height = (rect.height * scale).rounded(.toNearestOrEven) / scale
         let pathRect = CGRect(x: 0, y: 0, width: width, height: height)
         if node.shapePathInput?.revision != revision || node.shapePathInput?.rect != pathRect {
-            node.shapePathInput = (revision, pathRect)
-            _ = shape.path(in: pathRect)
+            node.shapePathInput = (revision, pathRect, shape.path(in: pathRect))
         }
-        if shape is Rectangle, let rectangleColor { engine.drawColor(rectangleColor, in: rect) }
+        guard !HiddenLayout.active else { return [:] }
+        guard let paint else { nashiUnimplemented(api) }
+        var path = node.shapePathInput!.path
+        if environment.layoutDirection == .rightToLeft { path = path.mirrored(width: width) }
+        engine.drawShape(path, paint: paint, at: rect.origin)
         return [:]
     })
+}
+
+/// A shape without a fill or a stroke takes the foreground color (Shapes D13).
+private func foregroundPaint(_ environment: EnvironmentValues) -> ShapePaint {
+    ShapePaint(operation: .fill(FillStyle()), color: UIColor(white: environment.colorScheme == .dark ? 1 : 0, alpha: 1))
 }
 
 internal nonisolated struct DefaultShapeBody<S: Shape>: View, LayoutView {
     let shape: S
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        shapeLayout(shape, engine: engine, node: node, revision: revision)
+        shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: foregroundPaint(environment), api: "Shape.body")
     }
 }
 
@@ -3352,7 +3413,11 @@ internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, Lay
     }
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        shapeLayout(shape, engine: engine, node: node, revision: revision, rectangleColor: fill == nil ? nil : (paint as? Color)?.color?.resolvedColor(with: UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)))
+        let operation = stroke.map { ShapeOperation.stroke($0) } ?? .fill(fill!)
+        let painted = (paint as? Color).map {
+            ShapePaint(operation: operation, color: $0.color?.resolvedColor(with: interfaceStyle(environment)))
+        }
+        return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: painted, api: operation.api)
     }
 }
 

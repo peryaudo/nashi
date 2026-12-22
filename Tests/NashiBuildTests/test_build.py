@@ -2337,6 +2337,32 @@ precondition(germanSize.width > englishSize.width)
             run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
             self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_swiftui_shape_drawing(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-shape-drawing-") as scratch:
+            executable = Path(scratch) / "shape-drawing"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIShapeDrawing.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=30)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            for given, diagnostic in (
+                    ("negative-width", "Shape.stroke(_:style:)"),
+                    ("nan-width", "Shape.stroke(_:style:)"),
+                    ("infinite-width", "Shape.stroke(_:style:)"),
+                    ("nan-limit", "Shape.stroke(_:style:)"),
+                    ("nan-path", "Shape.fill(_:style:)"),
+                    ("other-style", "Shape.fill(_:style:)"),
+                    ("unresolved-color", "Color.red resolution")):
+                with self.subTest(given):
+                    run = subprocess.run([executable, given], capture_output=True, text=True, timeout=30)
+                    self.assertNotEqual(run.returncode, 0)
+                    self.assertIn(f'unimplemented API reached: {diagnostic} (', run.stderr)
+
     def test_swiftui_overlay_control_frames(self):
         with tempfile.TemporaryDirectory(prefix="nashi-overlay-control-frames-") as scratch:
             executable = Path(scratch) / "overlay-control-frames"
