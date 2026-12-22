@@ -5405,4 +5405,50 @@ final class UIKitNavigationTests: XCTestCase {
             program.path])
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
+
+    // The order of a shown window's drawing cycle and the scale a drawing view takes there
+    // (docs/spec/UIKit/DrawRect.md Q14 and Q16).
+    func testShownWindowDrawsMarkedViewsInTheRecordedOrder() throws {
+        let build = try ModuleBuild.made()
+        let source = #"""
+            import UIKit
+            import Foundation
+
+            final class Drawing: UIView {
+                var drew: () -> Void = {}
+                override func draw(_ rect: CGRect) { drew() }
+            }
+            MainActor.assumeIsolated {
+                var order: [Int] = []
+                let views = [CGRect(x: 0, y: 0, width: 60, height: 40), CGRect(x: 0, y: 0, width: 30, height: 30),
+                             CGRect(x: 30, y: 0, width: 30, height: 30), CGRect(x: 0, y: 0, width: 20, height: 20)]
+                    .map { Drawing(frame: $0) }
+                views[0].addSubview(views[1])
+                views[0].addSubview(views[2])
+                views[1].addSubview(views[3])
+                for (index, view) in views.enumerated() { view.drew = { order.append(index) } }
+                views[0].contentScaleFactor = 1
+                let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
+                window.addSubview(views[0])
+                precondition(views[0].contentScaleFactor == 3)
+                _ = RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: 0.05))
+                precondition(order.isEmpty, "a hidden window drew \(order)")
+                window.isHidden = false
+                for _ in 0..<100 where order.count < 4 {
+                    _ = RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+                }
+                precondition(order == [0, 2, 1, 3], "\(order)")
+                views[2].setNeedsDisplay()
+                for _ in 0..<100 where order.count < 5 {
+                    _ = RunLoop.current.run(mode: .default, before: Date(timeIntervalSinceNow: 0.01))
+                }
+                precondition(order == [0, 2, 1, 3, 2], "\(order)")
+            }
+            """#
+        let (compiled, program) = try build.compile(source, name: "drawing-cycle", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
 }

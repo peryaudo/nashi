@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # UIKit/DrawRect
 
-Spec memo for the drawing cycle of a `UIView` subclass that overrides `draw(_:)` (PROMPT.md §7.6
-step 2, a baseline area: nothing under `Sources/`). Statements under "Documented behavior" are
+Spec memo for the drawing cycle of a `UIView` subclass that overrides `draw(_:)`. Statements under "Documented behavior" are
 own-words summaries of the cited pages. The oracle answers below cite the public goldens committed for this baseline.
 
 ## Sources
@@ -427,6 +426,23 @@ result differs between two runs is not a fact to match and moves to "Not probed"
 ## Not probed
 
 The following inputs remain outside the recorded answers.
+
+- A shown window's cycle over hidden or zero-alpha views. The target leaves them marked until they
+  show. Input: the log of a hidden drawing view in a shown window after `CATransaction.flush()`.
+- The order between two shown windows. The target draws back to front. Input: one marked view in each.
+- An unnamed mode assigned while the mode is not `scaleToFill`. The target keeps the mode.
+- The scale a view without `draw(_:)` takes in a window. The target traps on reading it unless it was
+  assigned. Input: `contentScaleFactor` of a plain view in a shown window.
+- A `UILabel` subclass overriding `draw(_:)`. The target traps when it would draw.
+- A background color beside content that does not cover the bounds. The target fills the bounds with
+  the color there. Input: samples after a resize under `center` with a translucent background.
+- What counts as a redraw that draws nothing (Q38). The target counts drawing calls, so a redraw
+  that only clears is not one; with a background color it always makes a new image. Input: a
+  `clear(_:)` alone and an empty redraw with a background, each with the sample render of Q38.
+- An opaque view with a background color drawn twice without rendering. The target fills the new
+  content with the color.
+- A contents scale that is not finite assigned after the view has drawn. The target does not draw
+  and rendering the old contents traps.
 
 - Other screens than the pinned device's. Input that would settle it: Q1 and Q22 in a shown window on a device of
   another scale.

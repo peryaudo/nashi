@@ -867,9 +867,8 @@ library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `Dispatc
   every result of a run is one of tools/build's first step, and
   the third step runs the self-probes only. The areas of `conformance/TARGET_AREAS.txt` are
   `M4/probe-stage-on-target`.
-- ProbeKit's sets beside the core and the run-loop set (`../README.md`, "Source sets") are not
-  built for the target: geometry and objects wait for the types they convert, the UIKit set for
-  UIKit, and the self-probe `run_loop` for `Dispatch`, `Thread` and `NSLock`. `target.py` names
+- ProbeKit's objects set (`../README.md`, "Source sets") is not built for the target: it waits
+  for the types it converts, and the self-probe `run_loop` for `Dispatch`, `Thread` and `NSLock`. `target.py` names
   each in the build log; moving a set into `TARGET_SETS` there is all that building it takes.
 - Screenshots (`r.screenshot`, PROMPT.md §7.8) exist only where UIKit does; the host writes none.
 - The self-check is the only test of `Host/main.swift`; its refusals of a malformed plan other

@@ -64,10 +64,9 @@ SETS = {
     # No file of ProbeKit: what the self-probe run_loop needs beside the run-loop set.
     "main-queue": (),
 }
-TARGET_SETS = ("core", "run-loop", "uikit")
+TARGET_SETS = ("core", "geometry", "run-loop", "uikit")
 # What each set that is left out waits for in Nashi's Foundation and UIKit for the target.
 WAITS = {
-    "geometry": "the types CGFloat, CGPoint, CGSize and CGRect",
     "objects": "the classes NSNull, NSNumber and NSDictionary",
     "main-queue": "the module Dispatch and the classes Thread and NSLock",
 }

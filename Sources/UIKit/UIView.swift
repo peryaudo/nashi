@@ -92,6 +92,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         return superview
     }
     private let backingLayer: CALayer
+    package private(set) var nashiDrawsContent = false
+    // The image of the last drawing, with the background and format it was made for.
+    internal var nashiBacking: (image: CGImage, opaque: Bool, background: CGColor?)?
+    private var ownOpaque = true
+    private var assignedScale = false
     private var ownTint: UIColor?
     private var ownTintAdjustment = UIView.TintAdjustmentMode.automatic
     private var layoutPending = true
@@ -128,6 +133,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         backingLayer.bounds = CGRect(origin: .zero, size: frame.size)
         precondition(frame.size.width.isFinite && frame.size.height.isFinite)
         backingLayer.frame = frame
+        nashiDrawsContent = !(self is UIImageView) && nashiOverridesDraw
         if let window = self as? UIWindow {
             backingLayer.isHidden = true
             UIApplication.shared.registerWindow(window)
@@ -135,6 +141,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         // LayerContents view_defaults: a plain view and its layer start opaque.
         if type(of: self) == UIView.self { backingLayer.isOpaque = true }
+        // DrawRect Q1 and Q7: a drawing view starts opaque, marked, at the screen's scale.
+        if nashiDrawsContent {
+            backingLayer.isOpaque = true
+            backingLayer.contentsScale = UIScreen.main.scale
+            backingLayer.setNeedsDisplay()
+        }
         if self is UIImageView {
             isUserInteractionEnabled = false
             backingLayer.isOpaque = true
@@ -266,7 +278,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open var isHidden: Bool {
         get { layer.isHidden }
-        set { layer.isHidden = newValue }
+        set {
+            layer.isHidden = newValue
+            if !newValue && window != nil && hasPendingDrawing { UIView.scheduleDrawing() }
+        }
     }
     // Internal content can start faded independently of its backing layer.
     internal var initialContentAlpha: CGFloat?
@@ -275,16 +290,25 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set {
             initialContentAlpha = nil
             layer.opacity = Float(newValue)
+            if layer.opacity > 0 && window != nil && hasPendingDrawing { UIView.scheduleDrawing() }
         }
     }
     open var backgroundColor: UIColor? {
         get { layer.backgroundColor.map(UIColor.init(cgColor:)) }
         set {
             dynamicBackground = newValue?.isDynamic == true ? newValue : nil
+            let previous = layer.backgroundColor
             layer.backgroundColor = newValue?.resolvedColor(with: styleTraits).cgColor
             resolvedBackground = layer.backgroundColor
+            redrawForBackground(replacing: previous)
             backgroundColorDidChange()
         }
+    }
+    // DrawRect Q5 and Q14.
+    private func redrawForBackground(replacing previous: CGColor?) {
+        guard nashiDrawsContent && previous != layer.backgroundColor else { return }
+        applyLayerOpacity()
+        layer.setNeedsDisplay()
     }
     private var dynamicBackground: UIColor?
     private var resolvedBackground: CGColor?
@@ -293,8 +317,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         guard let dynamicBackground, layer.backgroundColor == resolvedBackground else { return }
         let color = dynamicBackground.resolvedColor(with: styleTraits).cgColor
         guard color != resolvedBackground else { return }
+        let previous = layer.backgroundColor
         layer.backgroundColor = color
         resolvedBackground = color
+        redrawForBackground(replacing: previous)
         backgroundColorDidChange()
     }
     internal func backgroundColorDidChange() {}
@@ -378,8 +404,17 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             moveFocus(to: newWindow)
             owningController?.moveFocus(to: newWindow)
         }
+        let entersWindow = newWindow != nil && attachedWindow !== newWindow
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
+        if entersWindow && nashiDrawsContent {
+            // DrawRect Q14: the window's screen gives the scale.
+            if layer.contentsScale != UIScreen.main.scale {
+                layer.contentsScale = UIScreen.main.scale
+                layer.setNeedsDisplay()
+            }
+            UIView.scheduleDrawing()
+        }
         establishedScrollInsetGeometry = nil
         for child in layerSubviews { child.updateWindow(newWindow) }
     }
@@ -682,16 +717,28 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.layoutIfNeeded() }
     }
 
-    // UIImageView Q2, Q31 and LayerContents view_defaults. Other view types await
-    // their drawing implementation.
+    // Views whose content this framework gives them have their own drawing state.
+    private var sharesViewDrawingState: Bool {
+        if nashiDrawsContent { return true }
+        return !(self is UILabel || self is UIControl || self is UINavigationBar || self is UIScrollView
+                 || self is UIWindow || self is UISearchBar || self is UIRefreshControl)
+    }
+    private func applyLayerOpacity() {
+        // DrawRect Q5: a translucent background makes a drawing view's layer nonopaque.
+        let background = nashiDrawsContent ? layer.backgroundColor : nil
+        layer.isOpaque = ownOpaque && (background.map { $0.alpha >= 1 } ?? true)
+    }
     open var isOpaque: Bool {
         get {
-            guard self is UIImageView || type(of: self) == UIView.self else { nashiUnimplemented("UIView.isOpaque") }
-            return layer.isOpaque
+            if self is UIImageView { return layer.isOpaque }
+            guard sharesViewDrawingState else { nashiUnimplemented("UIView.isOpaque") }
+            return ownOpaque
         }
         set {
-            guard self is UIImageView || type(of: self) == UIView.self else { nashiUnimplemented("UIView.isOpaque") }
-            layer.isOpaque = newValue
+            if self is UIImageView { layer.isOpaque = newValue; return }
+            guard sharesViewDrawingState else { nashiUnimplemented("UIView.isOpaque") }
+            ownOpaque = newValue
+            applyLayerOpacity()
         }
     }
     open var tintAdjustmentMode: UIView.TintAdjustmentMode {
@@ -708,11 +755,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var clearsContext = true
     open var clearsContextBeforeDrawing: Bool {
         get {
-            guard self is UIImageView else { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
+            guard sharesViewDrawingState else { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
             return clearsContext
         }
         set {
-            guard self is UIImageView else { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
+            guard sharesViewDrawingState else { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
             clearsContext = newValue
         }
     }
@@ -890,13 +937,16 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     // UIImageView Q12 and Q15.
     open var contentMode: UIView.ContentMode {
         get {
-            guard self is UIImageView else { nashiUnimplemented("UIView.contentMode") }
+            guard sharesViewDrawingState else { nashiUnimplemented("UIView.contentMode") }
             if layer.needsDisplayOnBoundsChange { return .redraw }
             return ContentMode(rawValue: Self.imageGravities.firstIndex(of: layer.contentsGravity) ?? 4)!
         }
         set {
-            guard self is UIImageView, Self.imageGravities.indices.contains(newValue.rawValue) else {
-                nashiUnimplemented("UIView.contentMode")
+            guard sharesViewDrawingState else { nashiUnimplemented("UIView.contentMode") }
+            guard Self.imageGravities.indices.contains(newValue.rawValue) else {
+                if self is UIImageView { nashiUnimplemented("UIView.contentMode") }
+                // DrawRect Q3: an unnamed value changes nothing.
+                return
             }
             layer.needsDisplayOnBoundsChange = newValue == .redraw
             if newValue != .redraw { layer.contentsGravity = Self.imageGravities[newValue.rawValue] }
@@ -933,26 +983,40 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.translatesAutoresizingMaskIntoConstraints") }
         set { nashiUnimplemented("UIView.translatesAutoresizingMaskIntoConstraints") }
     }
-    open func draw(_ rect: CGRect) { nashiUnimplemented("UIView.draw(_:)") }
-    // UIImageView Q11 and Q40.
+    // The default draws nothing: https://developer.apple.com/documentation/uikit/uiview/draw(_:)
+    @objc(drawRect:) open func draw(_ rect: CGRect) {}
+    // UIImageView Q11 and Q40, DrawRect Q10.
     open func setNeedsDisplay() {
-        guard self is UIImageView else { nashiUnimplemented("UIView.setNeedsDisplay()") }
+        guard sharesViewDrawingState else { nashiUnimplemented("UIView.setNeedsDisplay()") }
         layer.setNeedsDisplay()
     }
     open func setNeedsDisplay(_ rect: CGRect) {
-        guard self is UIImageView else { nashiUnimplemented("UIView.setNeedsDisplay(_:)") }
+        guard sharesViewDrawingState else { nashiUnimplemented("UIView.setNeedsDisplay(_:)") }
         layer.setNeedsDisplay(rect)
     }
     private var imageViewScale: CGFloat = 1
     open var contentScaleFactor: CGFloat {
         get {
-            guard self is UIImageView else { nashiUnimplemented("UIView.contentScaleFactor") }
-            return imageViewScale
+            if self is UIImageView { return imageViewScale }
+            // The scale a view without drawing takes on in a window is not observed.
+            guard sharesViewDrawingState, nashiDrawsContent || assignedScale || window == nil else {
+                nashiUnimplemented("UIView.contentScaleFactor")
+            }
+            return layer.contentsScale
         }
         set {
-            guard self is UIImageView else { nashiUnimplemented("UIView.contentScaleFactor") }
-            imageViewScale = newValue
-            layer.contentsScale = newValue
+            if self is UIImageView {
+                imageViewScale = newValue
+                layer.contentsScale = newValue
+                return
+            }
+            guard sharesViewDrawingState else { nashiUnimplemented("UIView.contentScaleFactor") }
+            // DrawRect Q6: zero stands for the screen's scale.
+            let scale = newValue == 0 ? UIScreen.main.scale : newValue
+            assignedScale = true
+            guard scale != layer.contentsScale else { return }
+            layer.contentsScale = scale
+            if nashiDrawsContent { layer.setNeedsDisplay() }
         }
     }
     open var canBecomeFocused: Bool { nashiUnimplemented("UIView.canBecomeFocused") }
@@ -1259,6 +1323,35 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 }
 
 @MainActor
+// The drawing cycle of shown windows.
+extension UIView {
+    private static var drawingScheduled = false
+    internal static func scheduleDrawing() {
+        guard !drawingScheduled else { return }
+        drawingScheduled = true
+        RunLoop.main.perform {
+            MainActor.assumeIsolated {
+                drawingScheduled = false
+                UIWindow.displayShownWindows()
+            }
+        }
+    }
+    private var isDisplayable: Bool { !isHidden && alpha > 0 }
+    fileprivate var hasPendingDrawing: Bool {
+        guard isDisplayable else { return false }
+        return nashiDrawsContent && layer.needsDisplay() || subviews.contains { $0.hasPendingDrawing }
+    }
+    // Preorder with the frontmost sibling first (DrawRect Q16).
+    fileprivate func displayPendingDrawing() {
+        guard isDisplayable else { return }
+        if nashiDrawsContent && layer.needsDisplay() {
+            layer.displayIfNeeded()
+            layer.nashiContentsShown = true
+        }
+        for child in subviews.reversed() { child.displayPendingDrawing() }
+    }
+}
+
 @objc(UIWindow)
 open class UIWindow: UIView {
     // FirstAppInventory: window levels are declaration-only until their area implements them.
@@ -1291,6 +1384,12 @@ open class UIWindow: UIView {
     private struct Shown { weak var window: UIWindow? }
     // Back to front: the window shown last is last.
     private static var shownWindows: [Shown] = []
+    fileprivate static func displayShownWindows() {
+        for window in shownWindows.compactMap(\.window) where !window.isHidden && window.hasPendingDrawing {
+            window.layoutIfNeeded()
+            window.displayPendingDrawing()
+        }
+    }
     internal weak var focusedResponder: UIResponder? { didSet { Self.updateKeyboard() } }
     private var controller: UIViewController?
     private var presentedController: UIViewController?
@@ -1499,6 +1598,7 @@ open class UIWindow: UIView {
                 hasEstablishedSafeArea = true
                 refreshRetainedSafeAreaInsets()
                 presentRoot()
+                if hasPendingDrawing { UIView.scheduleDrawing() }
                 if !isHidden, Self.keyWindow == nil, hiddenWhileKey { makeKey() }
             }
         }

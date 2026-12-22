@@ -5,6 +5,14 @@ import Foundation
 import CoreGraphics
 internal import NashiRuntime
 
+// What a view does for the layer that backs it (docs/spec/UIKit/DrawRect.md).
+package protocol NashiLayerViewDrawing: AnyObject {
+    var nashiDrawsContent: Bool { get }
+    /// Draws the view's content into its layer; true when the layer stays marked.
+    func nashiDisplay(_ layer: CALayer) -> Bool
+    func nashiLayerNeedsDisplay()
+}
+
 @objc(CALayer)
 open class CALayer: NSObject, NSSecureCoding {
     public override init() { super.init() }
@@ -16,7 +24,11 @@ open class CALayer: NSObject, NSSecureCoding {
         didSet { precondition(!position.x.isNaN && !position.y.isNaN) }
     }
     open var bounds = CGRect.zero {
-        didSet { bounds = Self.standardize(bounds) }
+        didSet {
+            bounds = Self.standardize(bounds)
+            // DrawRect Q18.
+            if needsDisplayOnBoundsChange && bounds != oldValue { setNeedsDisplay() }
+        }
     }
     open var anchorPoint = CGPoint(x: 0.5, y: 0.5)
     open var anchorPointZ: CGFloat = 0
@@ -284,11 +296,32 @@ open class CALayer: NSObject, NSSecureCoding {
     package var contentsCapCenter: CGRect?
     package var displaysAssignedContents = false
     private var displayPending = false
+    private var displaying = false
+    // A view's drawn contents hold its background color; rendering has used them
+    // once `nashiContentsShown` is set (DrawRect Q35, Q37).
+    package var nashiContentsIncludeBackground = false
+    package var nashiContentsShown = false
     open func display() {
         // UIImageView Q40: display leaves the selected image in contents.
         if displaysAssignedContents {
             displayPending = false
             return
+        }
+        if let view = backingView as? NashiLayerViewDrawing {
+            if view.nashiDrawsContent {
+                guard !displaying else { return }
+                displaying = true
+                // A mark made while drawing is dropped (DrawRect Q15).
+                let marked = view.nashiDisplay(self)
+                displaying = false
+                displayPending = marked
+                return
+            }
+            // A view without drawing leaves contents alone (DrawRect Q12).
+            if type(of: self) == CALayer.self {
+                displayPending = false
+                return
+            }
         }
         // What a plain layer without a delegate keeps in contents is not observed.
         guard type(of: self) != CALayer.self else { nashiUnimplemented("CALayer.display()") }
@@ -406,10 +439,14 @@ open class CALayer: NSObject, NSSecureCoding {
         set { nashiUnimplemented("CALayer.rasterizationScale") }
     }
     open var contentsScale: CGFloat = 1
-    open func setNeedsDisplay() { displayPending = true }
-    open func setNeedsDisplay(_ r: CGRect) { displayPending = true }
+    open func setNeedsDisplay() {
+        displayPending = true
+        (backingView as? NashiLayerViewDrawing)?.nashiLayerNeedsDisplay()
+    }
+    // A view's layer redraws whole whatever the rectangle (DrawRect Q24–Q28).
+    open func setNeedsDisplay(_ r: CGRect) { setNeedsDisplay() }
     open var needsDisplayOnBoundsChange = false
-    open func displayIfNeeded() { if displayPending { display() } }
+    open func displayIfNeeded() { if displayPending && !displaying { display() } }
     open func needsDisplay() -> Bool { displayPending }
     open class func needsDisplay(forKey key: String) -> Bool { nashiUnimplemented("CALayer.needsDisplay(forKey:)") }
     open func removeAllAnimations() { nashiUnimplemented("CALayer.removeAllAnimations()") }
@@ -855,6 +892,13 @@ open class CALayer: NSObject, NSSecureCoding {
         ctx.restoreGState()
     }
 
+    private var contentsHoldBackground: Bool {
+        guard nashiContentsIncludeBackground, let image = contents as? CGImage else { return false }
+        return contentsGravity == .resize
+            || CGSize(width: CGFloat(image.width) / contentsScale,
+                      height: CGFloat(image.height) / contentsScale) == bounds.size
+    }
+
     // SolidColorViews U1–U5: opacity fades the composed subtree.
     private func renderSubtree(in ctx: CGContext, applyBlur: Bool = true) {
         if applyBlur && nashiGaussianBlur > 0 {
@@ -867,6 +911,8 @@ open class CALayer: NSObject, NSSecureCoding {
               CATransform3DIsIdentity(sublayerTransform) else {
             nashiUnimplemented("CALayer.render(in:)")
         }
+        // DrawRect Q8: rendering draws a marked view first.
+        if (backingView as? NashiLayerViewDrawing)?.nashiDrawsContent == true { displayIfNeeded() }
         ctx.saveGState()
         defer { ctx.restoreGState() }
         if nashiBackdropAlpha > 0, let superlayer {
@@ -896,7 +942,7 @@ open class CALayer: NSObject, NSSecureCoding {
         // SolidColorViews U24: even negative finite radii beyond Float's
         // range draw a rectangular background. U21 excludes negative infinity.
         let finiteRenderingRadius = cornerRadius.isFinite
-        if finiteRenderingRadius, let backgroundColor {
+        if finiteRenderingRadius, let backgroundColor, !contentsHoldBackground {
             ctx.setFillColor(backgroundColor)
             ctx.fillLayerBounds(bounds, radius: cornerRadius)
         }
@@ -904,6 +950,7 @@ open class CALayer: NSObject, NSSecureCoding {
             ctx.clipLayerBounds(bounds, radius: cornerRadius)
         }
         renderContents(in: ctx)
+        if contents != nil { nashiContentsShown = true }
         for child in children {
             guard !child.isHidden, child.opacity > 0 else { continue }
             guard child.zPosition == 0, CATransform3DIsAffine(child.transform) else {

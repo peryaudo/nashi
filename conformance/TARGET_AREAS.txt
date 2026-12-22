@@ -192,3 +192,4 @@ CoreGraphics/Shadows
 CoreGraphics/Shading
 CoreGraphics/CGContext
 CoreGraphics/CGImageInventory
+UIKit/DrawRect

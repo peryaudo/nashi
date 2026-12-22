@@ -89,10 +89,17 @@ public final class CGContext: Hashable {
     var painted = false
     // UIKit or a layer made the context and gave it its flip and scale.
     package var hasOwnedBaseSpace = false
-    public var width: Int { deferred ? 0 : pixelWidth }
-    public var height: Int { deferred ? 0 : pixelHeight }
+    // The context a view draws in reports no size (UIKit/DrawRect Q22).
+    private var hidesSize = false
+    fileprivate func beginViewDrawing() {
+        hidesSize = true
+        painted = false
+    }
+    fileprivate var drewSinceViewDrawingBegan: Bool { painted }
+    public var width: Int { deferred || hidesSize ? 0 : pixelWidth }
+    public var height: Int { deferred || hidesSize ? 0 : pixelHeight }
     public var bitsPerComponent: Int { deferred ? 0 : storedBitsPerComponent }
-    public var bitsPerPixel: Int { deferred ? 0 : storedBitsPerPixel }
+    public var bitsPerPixel: Int { deferred || hidesSize ? 0 : storedBitsPerPixel }
     public var bytesPerRow: Int { deferred ? 0 : storedBytesPerRow }
     public var colorSpace: CGColorSpace? { deferred ? nil : storedColorSpace }
     public var bitmapInfo: CGBitmapInfo { deferred ? [] : storedBitmapInfo }
@@ -1568,6 +1575,15 @@ public extension CGContext {
                        provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     }
 }
+
+// Internal Swift ABI entry points for UIKit's view drawing.
+@_silgen_name("_NashiBeginViewDrawing")
+@usableFromInline
+internal func nashiBeginViewDrawing(_ context: CGContext) { context.beginViewDrawing() }
+
+@_silgen_name("_NashiViewDrew")
+@usableFromInline
+internal func nashiViewDrew(_ context: CGContext) -> Bool { context.drewSinceViewDrawingBegan }
 
 // Internal Swift ABI entry point for UIKit's image renderer.
 @_silgen_name("_NashiEnableHierarchyCompositing")

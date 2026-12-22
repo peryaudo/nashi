@@ -40,7 +40,7 @@ carry, so every file belongs to one set:
 | main-queue | no file | `DispatchQueue.main`, `Thread`, `NSLock`: what the self-probe `run_loop` uses |
 | uikit | `UIKitSnapshot.swift` | the classes of UIKit |
 
-The core, run-loop and UIKit sets are built for the target (`TARGET_SETS` of `Linux/target.py`).
+The core, geometry, run-loop and UIKit sets are built for the target (`TARGET_SETS` of `Linux/target.py`).
 Each other set waits for what its row names. The UIKit set supplies structural snapshots on the
 target. Text and accessibility observations await the corresponding UIKit APIs, and target colors
 are read directly through `getRed` while dynamic colors await trait collections. View samples
