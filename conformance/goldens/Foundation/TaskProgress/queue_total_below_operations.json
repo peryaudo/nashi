@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/TaskProgress/queue_total_below_operations",
+  "records": [
+    {
+      "key": "afterThree",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": true,
+        "fraction": 1.5,
+        "indeterminate": false,
+        "total": 2
+      }
+    },
+    {
+      "key": "afterFourth",
+      "kind": "value",
+      "value": {
+        "completed": 4,
+        "finished": true,
+        "fraction": 2.0,
+        "indeterminate": false,
+        "total": 2
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cba72bc07ddf5d8643ae636e15868cc656012afa5ce6e2aa188d13850d6d1cc7"
+}

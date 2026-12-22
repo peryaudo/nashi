@@ -1,0 +1,104 @@
+{
+  "probe": "Foundation/TaskProgress/parent_when_task_ends_early",
+  "records": [
+    {
+      "key": "failureResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureParentAfterChunk",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "failureCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureParentAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "failureChildAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "cancellationResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancellationChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancellationParentAfterChunk",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "cancellationCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancellationParentAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "cancellationChildAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d546546ee050fb4eb6453a9534f466585176b103bac07c39b830aa2b7f9ffc2f"
+}

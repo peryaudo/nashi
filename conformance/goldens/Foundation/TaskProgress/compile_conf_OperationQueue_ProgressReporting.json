@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TaskProgress/compile_conf_OperationQueue_ProgressReporting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a3651fcf00cc5b34a2012c666fc575618e32ec662a763933fc9e8995eba4985"
+}

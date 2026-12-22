@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/TaskProgress/queue_counts_with_total",
+  "records": [
+    {
+      "key": "atSetting",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 4
+      }
+    },
+    {
+      "key": "after1",
+      "kind": "value",
+      "value": {
+        "completed": 1,
+        "finished": false,
+        "fraction": 0.25,
+        "indeterminate": false,
+        "total": 4
+      }
+    },
+    {
+      "key": "after2",
+      "kind": "value",
+      "value": {
+        "completed": 2,
+        "finished": false,
+        "fraction": 0.5,
+        "indeterminate": false,
+        "total": 4
+      }
+    },
+    {
+      "key": "afterBarrier",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": false,
+        "fraction": 0.75,
+        "indeterminate": false,
+        "total": 4
+      }
+    },
+    {
+      "key": "afterFour",
+      "kind": "value",
+      "value": {
+        "completed": 4,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 4
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4e24b795349cefc2b058b77df5997c92bfea153e16875432269ac86b6200872"
+}

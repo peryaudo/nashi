@@ -1,0 +1,89 @@
+{
+  "probe": "Foundation/TaskProgress/abandoned_transfer_midway",
+  "records": [
+    {
+      "key": "parentCreated",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 20
+      }
+    },
+    {
+      "key": "responseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentAfterResponse",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0125,
+        "indeterminate": false,
+        "total": 20
+      }
+    },
+    {
+      "key": "chunk1Arrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentAfterChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.071875,
+        "indeterminate": false,
+        "total": 20
+      }
+    },
+    {
+      "key": "childAfterChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.071875,
+        "indeterminate": false,
+        "total": 20
+      }
+    },
+    {
+      "key": "childAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "052911d62d8ae51accee6b788898290e70a88440d844f267eb6a48a871ca13d8"
+}

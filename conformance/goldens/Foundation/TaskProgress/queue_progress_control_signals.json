@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/TaskProgress/queue_progress_control_signals",
+  "records": [
+    {
+      "key": "pausedWhenQueueSuspended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "queueSuspendedAfterPause",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancelledAfterCancelAll",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "operationCancelledByProgress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "progressCancelled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aca9e5bff606576e7f96fa890df6dc16e84d618460e222bc3e5c4e659c892d0b"
+}

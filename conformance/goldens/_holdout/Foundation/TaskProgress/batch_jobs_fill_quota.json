@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/TaskProgress/batch_jobs_fill_quota",
+  "records": [
+    {
+      "key": "step1",
+      "kind": "value",
+      "value": {
+        "completed": 1,
+        "finished": false,
+        "fraction": 0.125,
+        "indeterminate": false,
+        "total": 8
+      }
+    },
+    {
+      "key": "step2",
+      "kind": "value",
+      "value": {
+        "completed": 2,
+        "finished": false,
+        "fraction": 0.25,
+        "indeterminate": false,
+        "total": 8
+      }
+    },
+    {
+      "key": "step3",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": false,
+        "fraction": 0.375,
+        "indeterminate": false,
+        "total": 8
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dd5dbe5da57c7b142d1da39ee585140b8b8286f6c2f77e4b3d3a15dd928ea66"
+}

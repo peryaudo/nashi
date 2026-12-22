@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TaskProgress/compile_URLSessionTask_progress",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfbdd3541080b63ff5b9d96070164b38248ef54bb7385483e908f778fa6c9183"
+}

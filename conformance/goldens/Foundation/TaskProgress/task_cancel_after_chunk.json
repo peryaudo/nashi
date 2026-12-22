@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/TaskProgress/task_cancel_after_chunk",
+  "records": [
+    {
+      "key": "responseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "chunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelledAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelledAfterCompletion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "deliveredBytes",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -999
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf108d70cc87f22df59e22ca455eaeef0b5ce956a88d92e50a4e5e9b8a80c2ea"
+}

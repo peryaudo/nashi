@@ -1,0 +1,131 @@
+{
+  "probe": "Foundation/TaskProgress/new_task_progress",
+  "records": [
+    {
+      "key": "data",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "dataCancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dataPausable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dataCancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dataPaused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dataKind",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "dataSameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upload",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "uploadCancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "uploadPausable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uploadCancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uploadPaused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uploadKind",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "uploadSameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "download",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "downloadCancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "downloadPausable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downloadCancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downloadPaused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "downloadKind",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "downloadSameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c147c59c4ca11d05dc0f20e07d8b098ff8b0cb7c5a20b4c63d0715ff4d8612fe"
+}

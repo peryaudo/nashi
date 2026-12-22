@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/TaskProgress/queue_operations_before_total",
+  "records": [
+    {
+      "key": "atSetting",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 7
+      }
+    },
+    {
+      "key": "afterRun",
+      "kind": "value",
+      "value": {
+        "completed": 2,
+        "finished": false,
+        "fraction": 0.285714,
+        "indeterminate": false,
+        "total": 7
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fac31338fe47a95a52d6f7c312822c5f88b3d320de2c7efd358219fb6a62160"
+}

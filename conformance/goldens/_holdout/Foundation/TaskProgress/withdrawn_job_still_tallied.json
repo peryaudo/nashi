@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/TaskProgress/withdrawn_job_still_tallied",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "completed": 1,
+        "finished": false,
+        "fraction": 0.111111,
+        "indeterminate": false,
+        "total": 9
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e3ce3d1beece1d2294903b39eb8d31cb0935a1af02a0b1aa4877a0bcd42eda"
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/TaskProgress/new_queue_progress",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": true,
+        "total": 0
+      }
+    },
+    {
+      "key": "cancellable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pausable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "paused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "512f1a5ffa92df3d7ab4d6240f27ec01c1b7a08fe0e34bf6e875424cf41ed5fc"
+}

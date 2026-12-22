@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/TaskProgress/queue_total_set_again",
+  "records": [
+    {
+      "key": "filled",
+      "kind": "value",
+      "value": {
+        "completed": 2,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 2
+      }
+    },
+    {
+      "key": "raised",
+      "kind": "value",
+      "value": {
+        "completed": 2,
+        "finished": false,
+        "fraction": 0.4,
+        "indeterminate": false,
+        "total": 5
+      }
+    },
+    {
+      "key": "raisedThenRun",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": false,
+        "fraction": 0.6,
+        "indeterminate": false,
+        "total": 5
+      }
+    },
+    {
+      "key": "zeroed",
+      "kind": "value",
+      "value": {
+        "completed": 3,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 0
+      }
+    },
+    {
+      "key": "zeroedThenRun",
+      "kind": "value",
+      "value": {
+        "completed": 4,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f51a28d7acb8ac916b68d6512777e525ba6111b9b0ec2360452920baf0f831e5"
+}

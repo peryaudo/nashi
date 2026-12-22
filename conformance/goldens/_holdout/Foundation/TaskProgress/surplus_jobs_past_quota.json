@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/TaskProgress/surplus_jobs_past_quota",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": true,
+        "fraction": 1.666667,
+        "indeterminate": false,
+        "total": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8afa6f7401b2a9afdc7259d0409bb8f365b779c6724173671bccc3ab6166c4d1"
+}

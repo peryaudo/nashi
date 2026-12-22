@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/TaskProgress/parent_adds_completed_task",
+  "records": [
+    {
+      "key": "responseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "chunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.01875,
+        "indeterminate": false,
+        "total": 8
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de0a08fbdba87b0d88575fb26b33be4984e5e9d40ca7a6330c3f1a4b95c03ccc"
+}

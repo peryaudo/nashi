@@ -1,0 +1,144 @@
+{
+  "probe": "Foundation/TaskProgress/protocol_failure",
+  "records": [
+    {
+      "key": "earlyCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "earlyAfterFailure",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "earlyCancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "earlyState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "earlyinsideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "earlydeliveredBytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "earlyerrorDomain",
+      "kind": "value",
+      "value": "NashiTaskProgressProbe"
+    },
+    {
+      "key": "earlyerrorCode",
+      "kind": "value",
+      "value": 41
+    },
+    {
+      "key": "partwayResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "partwayChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "partwayCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "partwayAfterFailure",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "partwayCancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "partwayState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "partwayinsideChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "partwayinsideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "partwayinsideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "partwaydeliveredBytes",
+      "kind": "value",
+      "value": 300
+    },
+    {
+      "key": "partwayerrorDomain",
+      "kind": "value",
+      "value": "NashiTaskProgressProbe"
+    },
+    {
+      "key": "partwayerrorCode",
+      "kind": "value",
+      "value": 41
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5fb8b73122626c80b991b41ec987cf0607deae6bec37b3daa1cbe90b6e94101"
+}

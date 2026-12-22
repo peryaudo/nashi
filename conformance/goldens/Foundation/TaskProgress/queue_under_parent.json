@@ -1,0 +1,85 @@
+{
+  "probe": "Foundation/TaskProgress/queue_under_parent",
+  "records": [
+    {
+      "key": "presetParentAdded",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "presetParentAfterFirst",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.5,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "presetParentAfterSecond",
+      "kind": "value",
+      "value": {
+        "completed": 10,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "lateParentAdded",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "lateParentAfterTotal",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "lateParentAfterFirst",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.5,
+        "indeterminate": false,
+        "total": 10
+      }
+    },
+    {
+      "key": "lateParentAfterSecond",
+      "kind": "value",
+      "value": {
+        "completed": 10,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 10
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79aeea10e9b7990be7ad2169c2e04bb49cd5188f8d43896c523527440d169d30"
+}

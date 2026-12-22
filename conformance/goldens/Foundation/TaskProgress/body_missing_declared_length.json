@@ -1,0 +1,178 @@
+{
+  "probe": "Foundation/TaskProgress/body_missing_declared_length",
+  "records": [
+    {
+      "key": "longerResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "longerChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "longerAfterChunk",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "longerCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "longerAfterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 195,
+        "finished": true,
+        "fraction": 0.43,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "longerinsideChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "longerinsideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 195,
+        "finished": true,
+        "fraction": 0.43,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "longerinsideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "longerdeliveredBytes",
+      "kind": "value",
+      "value": 800
+    },
+    {
+      "key": "longererrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "longererrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "shorterResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shorterChunkArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shorterAfterChunk",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.366667,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "shorterCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shorterAfterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "shorterinsideChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.366667,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "shorterinsideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "shorterinsideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "shorterdeliveredBytes",
+      "kind": "value",
+      "value": 400
+    },
+    {
+      "key": "shortererrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "shortererrorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f08b28892d1e201d20f00840a5592773827311754acd675fe4df89fab25398e5"
+}

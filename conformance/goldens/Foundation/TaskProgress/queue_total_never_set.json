@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/TaskProgress/queue_total_never_set",
+  "records": [
+    {
+      "key": "afterTwo",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": true,
+        "total": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f43b6404af7d5c99744c9f826a16e2e0fe308485dd6038659351835f165740c"
+}

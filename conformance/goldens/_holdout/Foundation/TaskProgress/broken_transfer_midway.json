@@ -1,0 +1,120 @@
+{
+  "probe": "Foundation/TaskProgress/broken_transfer_midway",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "responseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "chunk1Arrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.335,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.335,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "finalState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "insideChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.335,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.335,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "deliveredBytes",
+      "kind": "value",
+      "value": 900
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NashiTaskProgressProbe"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 41
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7260acf5f16f46ea2e7c2d332475659ef6705707cf5945d8f1acadc6151babbe"
+}

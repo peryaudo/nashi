@@ -1,0 +1,24 @@
+{
+  "probe": "Foundation/TaskProgress/queue_start_override",
+  "records": [
+    {
+      "key": "operationFinished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 3
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7970c198a240a7dd5cbc80dc867eb3e238aae1e2d04057fd034dc59c9ad14a2"
+}

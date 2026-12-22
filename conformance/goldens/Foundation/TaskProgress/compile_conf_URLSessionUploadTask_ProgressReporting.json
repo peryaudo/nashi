@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TaskProgress/compile_conf_URLSessionUploadTask_ProgressReporting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37afc3c3dd34151538b93e9b3f156ba2f7eacc12dc2bdf138e7d07c53805bff5"
+}

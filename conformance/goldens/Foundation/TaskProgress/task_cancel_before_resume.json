@@ -1,0 +1,71 @@
+{
+  "probe": "Foundation/TaskProgress/task_cancel_before_resume",
+  "records": [
+    {
+      "key": "cancelledAtOnce",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "atOnce",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelledAfterCompletion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "deliveredBytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": -999
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25a28441f43c1f3ad42d4eb4606fff9a1916f8417b2650ace31181835ba952d1"
+}

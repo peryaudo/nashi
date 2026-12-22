@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TaskProgress/progress_pause_and_resume",
+  "records": [
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stateRunning",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "stateAfterPause",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pausedAfterPause",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stateAfterResume",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pausedAfterResume",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aea262a100e13ef38f1fd841aa0848c4f6810b054e5c65fc3084d134bccc5e0"
+}

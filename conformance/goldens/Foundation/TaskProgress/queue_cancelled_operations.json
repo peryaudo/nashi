@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/TaskProgress/queue_cancelled_operations",
+  "records": [
+    {
+      "key": "afterCancelledUnstarted",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 5
+      }
+    },
+    {
+      "key": "runningCancelled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCancelledRunning",
+      "kind": "value",
+      "value": {
+        "completed": 1,
+        "finished": false,
+        "fraction": 0.2,
+        "indeterminate": false,
+        "total": 5
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "232134d2df29d151dfb78ec579bc4b24ccb3a88ba91be8d5f31805ac5c0d5cfe"
+}

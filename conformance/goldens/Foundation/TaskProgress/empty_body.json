@@ -1,0 +1,146 @@
+{
+  "probe": "Foundation/TaskProgress/empty_body",
+  "records": [
+    {
+      "key": "declaredResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "declaredAfterResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "declaredCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "declaredAfterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "declaredinsideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "declaredinsideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "declareddeliveredBytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "declarederrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "declarederrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "undeclaredResponseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "undeclaredAfterResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "undeclaredCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "undeclaredAfterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "undeclaredinsideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "undeclaredinsideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.05,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "undeclareddeliveredBytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "undeclarederrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "undeclarederrorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "273a05a311637dda239fc0f52107e274a387b96cfc515dc962193f221290a6f6"
+}

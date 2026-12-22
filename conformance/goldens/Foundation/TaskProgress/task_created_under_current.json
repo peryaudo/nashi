@@ -1,0 +1,57 @@
+{
+  "probe": "Foundation/TaskProgress/task_created_under_current",
+  "records": [
+    {
+      "key": "unreadBeforeResign",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 9
+      }
+    },
+    {
+      "key": "unreadAfterResign",
+      "kind": "value",
+      "value": {
+        "completed": 4,
+        "finished": false,
+        "fraction": 0.444444,
+        "indeterminate": false,
+        "total": 9
+      }
+    },
+    {
+      "key": "readInsideTotal",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "readBeforeResign",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 9
+      }
+    },
+    {
+      "key": "readAfterResign",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 9
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c787677053ed62bdc66aa8b26fd4b2c47e08179ff17727d6be15887b53bd4fdc"
+}

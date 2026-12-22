@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/TaskProgress/task_suspend_seen_by_progress",
+  "records": [
+    {
+      "key": "pausedCreated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pausedRunning",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pausedSuspended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stateSuspended",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pausedResumed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "019b9bc04af7dd978928be30fad0fcc0848aed25870c96743e06589b87d2f240"
+}

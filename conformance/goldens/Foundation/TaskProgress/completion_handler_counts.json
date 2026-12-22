@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/TaskProgress/completion_handler_counts",
+  "records": [
+    {
+      "key": "handlerArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "insideHandler",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "afterHandler",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d199fa3d7e9251d2e538e3a1b4c867155d688b736925e0b55a0befccc15b4b40"
+}

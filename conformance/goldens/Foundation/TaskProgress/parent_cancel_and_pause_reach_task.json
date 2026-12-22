@@ -1,0 +1,99 @@
+{
+  "probe": "Foundation/TaskProgress/parent_cancel_and_pause_reach_task",
+  "records": [
+    {
+      "key": "pauseStarted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pauseCompletionArrived",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pauseState",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pauseChildCancelled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pauseChildPaused",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pausedeliveredBytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pauseerrorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pauseerrorCode",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cancelStarted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelCompletionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "cancelChildCancelled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cancelChildPaused",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cancelinsideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "canceldeliveredBytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "cancelerrorDomain",
+      "kind": "value",
+      "value": "NSURLErrorDomain"
+    },
+    {
+      "key": "cancelerrorCode",
+      "kind": "value",
+      "value": -999
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c27c44bf2ec5df0041496b3a7d0e504f793e355211a8870c7249df09781d584"
+}

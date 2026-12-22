@@ -1,0 +1,147 @@
+{
+  "probe": "Foundation/TaskProgress/upload_data_unknown_response",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "responseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterResponse",
+      "kind": "value",
+      "value": {
+        "completed": 95,
+        "finished": false,
+        "fraction": 0.95,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "chunk1Arrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 95,
+        "finished": false,
+        "fraction": 0.9505,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "chunk2Arrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterChunk2",
+      "kind": "value",
+      "value": {
+        "completed": 95,
+        "finished": false,
+        "fraction": 0.951,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "finalState",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "insideChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 95,
+        "finished": false,
+        "fraction": 0.9505,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideChunk2",
+      "kind": "value",
+      "value": {
+        "completed": 95,
+        "finished": false,
+        "fraction": 0.951,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideCompletion",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "insideResponse",
+      "kind": "value",
+      "value": {
+        "completed": 95,
+        "finished": false,
+        "fraction": 0.95,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "deliveredBytes",
+      "kind": "value",
+      "value": 1000
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b81e9d3d97979c3b791a6fae04b958a8b8e7e16cb75df815a04f17df8f276b17"
+}

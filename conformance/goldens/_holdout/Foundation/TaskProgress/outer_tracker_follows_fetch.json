@@ -1,0 +1,116 @@
+{
+  "probe": "Foundation/TaskProgress/outer_tracker_follows_fetch",
+  "records": [
+    {
+      "key": "parentCreated",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 24
+      }
+    },
+    {
+      "key": "responseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentAfterResponse",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.016667,
+        "indeterminate": false,
+        "total": 24
+      }
+    },
+    {
+      "key": "chunk1Arrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentAfterChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.095833,
+        "indeterminate": false,
+        "total": 24
+      }
+    },
+    {
+      "key": "childAfterChunk1",
+      "kind": "value",
+      "value": {
+        "completed": 5,
+        "finished": false,
+        "fraction": 0.2875,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "chunk2Arrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentAfterChunk2",
+      "kind": "value",
+      "value": {
+        "completed": 8,
+        "finished": false,
+        "fraction": 0.333333,
+        "indeterminate": false,
+        "total": 24
+      }
+    },
+    {
+      "key": "childAfterChunk2",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    },
+    {
+      "key": "completionArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 8,
+        "finished": false,
+        "fraction": 0.333333,
+        "indeterminate": false,
+        "total": 24
+      }
+    },
+    {
+      "key": "childAfterEnd",
+      "kind": "value",
+      "value": {
+        "completed": 100,
+        "finished": true,
+        "fraction": 1.0,
+        "indeterminate": false,
+        "total": 100
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c917d1e303928a5cf8b63d6eec22aecb3513eb96fcf9eb62f1d695b98bcf100"
+}

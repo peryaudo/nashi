@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/TaskProgress/outer_tracker_follows_jobs",
+  "records": [
+    {
+      "key": "parentAdded",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.0,
+        "indeterminate": false,
+        "total": 30
+      }
+    },
+    {
+      "key": "parentAfterFirst",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.066667,
+        "indeterminate": false,
+        "total": 30
+      }
+    },
+    {
+      "key": "parentAfterSecond",
+      "kind": "value",
+      "value": {
+        "completed": 0,
+        "finished": false,
+        "fraction": 0.266667,
+        "indeterminate": false,
+        "total": 30
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c866927b00a4eb1ea919d3c6c4612b05aafbd68d30cff06c5990d39296632cb"
+}
