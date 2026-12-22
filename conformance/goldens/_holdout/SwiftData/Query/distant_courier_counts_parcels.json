@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Query/distant_courier_counts_parcels",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["body:false:0", "body:false:3", "body:true:3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f011c454718f04c6fa9851784631b887ebe5068d97bf283074a9c88beea8529"
+}

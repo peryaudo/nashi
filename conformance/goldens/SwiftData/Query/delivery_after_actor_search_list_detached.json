@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Query/delivery_after_actor_search_list_detached",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["body:false:0", "body:false:2", "body:true:2", "listAppear:2", "rowAppear", "rowAppear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "642b15b55e85db985eac3f527298efd2484e5967f5305d5158d64c262d913fcf"
+}

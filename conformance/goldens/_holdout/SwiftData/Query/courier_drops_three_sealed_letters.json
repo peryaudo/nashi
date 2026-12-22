@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Query/courier_drops_three_sealed_letters",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["body:false:0", "body:false:3", "body:true:3", "listAppear:3", "rowAppear", "rowAppear", "rowAppear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b2b324198caef9fa84e37485d78e4175598ee59a5d8e54a957bf941a7017fd2"
+}

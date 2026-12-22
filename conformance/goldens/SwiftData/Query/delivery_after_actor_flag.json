@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/Query/delivery_after_actor_flag",
+  "records": [
+    {
+      "key": "finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["body:false:0", "body:false:2", "body:true:2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fad8723d7cc0e42ba91d1142f39b7736b5d4f7168f75ab254ebed9c13aabfe40"
+}
