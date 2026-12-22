@@ -493,29 +493,27 @@ What a data delegate receives before the load ends:
 - Without a `Content-Type`, 1 byte is held (`suspend_resume_between_chunks` and its
   `_without_length` variant), 511 bytes are held and 512 or 600 arrive
   (`delegate_data_untyped_threshold`, `delegate_data_before_end`).
-- 1 byte typed `image/png` or `image/jpeg` is held (`delegate_data_declared_byte_types`,
-  `delegate_data_type_sweep`).
+- 1 byte typed `image/png`, `image/jpeg`, `image/gif` or `image/bmp` is held
+  (`delegate_data_declared_byte_types`, `delegate_data_type_sweep`,
+  `delegate_data_image_and_nosniff`).
 - Typed `text/plain`, 1 byte is held and 512 bytes arrive (`delegate_data_plain_text_byte`,
-  `delegate_data_plain_text_block`); with `X-Content-Type-Options: nosniff` 1 byte arrives
-  (`delegate_data_type_sweep`).
+  `delegate_data_plain_text_block`).
+- With `X-Content-Type-Options: nosniff` 1 byte arrives, untyped or typed `text/plain` or
+  `image/png` (`delegate_data_type_sweep`, `delegate_data_image_and_nosniff`).
 - 1 byte arrives when typed `application/octet-stream`, `application/json`, `text/html`,
   `text/css`, `text/csv`, `text/xml`, `application/xml`, `application/pdf`,
-  `application/javascript`, `application/zip`, `image/svg+xml`, `audio/mpeg`, `video/mp4`,
-  `multipart/mixed` or `application/x-nashi` (the three probes of declared types).
+  `application/javascript`, `application/zip`, `image/svg+xml`, `image/webp`, `image/heic`,
+  `image/tiff`, `audio/mpeg`, `video/mp4`, `multipart/mixed` or `application/x-nashi` (the probes
+  of declared types).
 
 The simulator contradicts a developer's report on Apple's forums
 (https://developer.apple.com/forums/thread/64875, seen as a search summary) that the first 512
 bytes are held for every type but JSON. Nashi holds the cases held above until 512 bytes or the
 advertised length have arrived, and passes any other declared type on as it arrives.
 
-Awaiting an oracle answer: `delegate_data_image_and_nosniff` sends 1 byte typed `image/gif`,
-`image/webp`, `image/heic`, `image/tiff` and `image/bmp`, and an untyped body and an `image/png`
-body each with `X-Content-Type-Options: nosniff`, with `application/octet-stream` as a control, all
-without `Content-Length`. Nashi passes the five image types at once and holds both `nosniff` cases;
-none of that is confirmed until the answer.
-
-Not probed: 512 bytes of an image type, and a response that is not an `HTTPURLResponse`, which
-Nashi treats as a body without the header.
+Not probed: 512 bytes of an image type without the end, and a response that is not an
+`HTTPURLResponse` (1 byte and 512 bytes, with a `mimeType` of `application/octet-stream` and of
+`text/plain`), which Nashi treats as a body without the header.
 
 ## Not probed
 
