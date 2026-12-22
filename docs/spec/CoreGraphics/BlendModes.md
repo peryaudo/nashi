@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-20): oracle goldens exist for 295 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-21): oracle goldens exist for 307 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -548,6 +548,25 @@ translation 3 to 1; the bands are (128,126,127,255), (198,93,77,255),
 (97,169,137,255). The second sequence retains the pre-begin saved
 state after the end; the first has already consumed it.
 
+### Images, clipped groups and gray bitmaps
+
+**Images.** `image_tiling_multiply`, `image_tiling_plusDarker` and
+`image_tiling_sourceIn` draw a translucent image under each mode and sample a
+column half covered by the rectangle or the clip. The untiled image composites
+there at half coverage, by the fill's rule for the mode. The tiled image under a
+half-pixel clip composites at a quarter: the edge is a quarter of the way from
+the backdrop to the interior, as if the clip's coverage applied twice.
+
+**Clipped groups.** `layer_partial_clip_multiply`, `layer_partial_clip_copy` and
+`layer_partial_clip_colorDodge` agree with applying no further coverage to the
+group at the clip's half-covered columns, the content already carrying it, while
+copy keeps the uncovered half of the backdrop, also for an empty layer.
+
+**Gray bitmaps.** `gray_multiply`, `gray_difference` and `gray_sourceIn` (no
+alpha) and `gray_alpha_multiply`, `gray_alpha_difference` and
+`gray_alpha_sourceIn` (premultiplied last) agree within one byte with the color
+formulas applied to the gray component, a bitmap without alpha being opaque.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -570,28 +589,6 @@ normalized premultiplied RGBA bytes as the other drawing probes.
 `fractional_coverage_six_modes` records the same four pixels for each of its
 six modes at global alpha 0.8, with the operands described above.
 
-## Awaiting goldens
-
-These public probes have no golden yet. What Nashi does for each is an assumption until the
-oracle answers.
-
-- **Images under a blend mode.** `image_tiling_multiply`, `image_tiling_plusDarker` and
-  `image_tiling_sourceIn` draw a translucent one-pixel image over pair V at alpha 0.5, both
-  tiled under a half-pixel clip and untiled into a half-pixel rectangle, and sample both
-  half-covered columns, the interior and the untouched backdrop. Nashi applies the fill's
-  formulas and coverage rule to each image pixel.
-- **A group composite under a partly covering clip.** `layer_partial_clip_multiply`,
-  `layer_partial_clip_copy` and `layer_partial_clip_colorDodge` set a half-pixel rectangular clip
-  and then the mode, and end a painted and an empty translucent-backdrop layer. Nashi applies no
-  further coverage to the group, and the six interpolating modes keep the uncovered part of the
-  destination. An elliptical clip is not probed: its edge coverage belongs to
-  `CoreGraphics/EdgeCoverage`.
-- **Gray bitmaps.** `gray_multiply`, `gray_difference`, `gray_sourceIn` (no alpha) and
-  `gray_alpha_multiply`, `gray_alpha_difference`, `gray_alpha_sourceIn` (premultiplied last)
-  record the stored components after opaque and translucent fills. Modes other than normal and
-  copy (unknown raw values count as normal) end the process as unimplemented in Nashi on a bitmap
-  that is not four bytes per pixel.
-
 ## Holdout coverage
 
 The holdout repeats each mode with alternate color pairs and source/backdrop alphas,
@@ -606,6 +603,16 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
+- **Other modes on gray bitmaps.** Nashi applies the separable and Porter-Duff formulas to the
+  gray component as observed for multiply, difference and sourceIn. The four nonseparable modes
+  on gray, and every mode but normal and copy on an alpha-only bitmap, end the process as
+  unimplemented. The `gray_multiply` operands under the remaining modes, and in an alpha-only
+  context, would settle them.
+- **Coverage of a tiled image under normal.** Nashi applies the clip's coverage twice under
+  every mode, as observed under multiply, plusDarker and sourceIn. The `image_tiling_multiply`
+  drawing under normal and copy would settle it.
+- **Scaled images under quality none.** Nashi takes the source pixel at each mapped pixel
+  center. Fractional factors are listed in [ImageDrawing](ImageDrawing.md#not-probed).
 - **Other context formats.** Whether the modes blend the stored components of the context's own
   color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,
   a CMYK and a Display P3 context, for multiply, difference, hue and luminosity: the two answers

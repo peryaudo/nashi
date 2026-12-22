@@ -315,16 +315,28 @@ public final class CGContext: Hashable {
         return drawingPixelBytes == 2 ? [0, 3] : [0]
     }
 
-    // Modes other than normal and copy are only observed on four-byte bitmaps.
-    private func requireColorBitmap(_ operation: String) {
-        guard storedBitsPerPixel == 32 else { nashiUnimplemented(operation) }
+    // Gray bitmaps composite their one color component like a channel of color;
+    // the nonseparable modes and alpha-only bitmaps are unobserved there.
+    private func requireSupported(_ mode: BlendOperation, _ operation: String) {
+        switch mode {
+        case .normal, .copy: return
+        case .hue, .saturation, .color, .luminosity:
+            guard storedBitsPerPixel == 32 else { nashiUnimplemented(operation) }
+        default:
+            guard storedAlphaInfo != .alphaOnly else { nashiUnimplemented(operation) }
+        }
     }
 
     // The destination pixel at `offset` as premultiplied RGBA, and its store.
     private func composite(at offset: Int, channels: [Int], _ body: (BlendPixel) -> BlendPixel) {
         let bytes = drawingStorage.advanced(by: offset).assumingMemoryBound(to: UInt8.self)
-        var destination = BlendPixel.zero
+        // A bitmap that stores no alpha is opaque.
+        var destination = BlendPixel(0, 0, 0, 1)
         for (index, channel) in channels.enumerated() { destination[channel] = Double(bytes[index]) / 255 }
+        if drawingPixelBytes != 4 {
+            destination.y = destination.x
+            destination.z = destination.x
+        }
         let result = body(destination)
         for (index, channel) in channels.enumerated() {
             bytes[index] = UInt8(clamping: Int((result[channel] * 255).rounded()))
@@ -406,7 +418,7 @@ public final class CGContext: Hashable {
         let mode = clear ? .copy : blendOperation
         let alpha = clear ? 0 : paint.alpha * state.alpha
         if mode != .normal && mode != .copy {
-            requireColorBitmap("CGContext.fill(_:)")
+            requireSupported(mode, "CGContext.fill(_:)")
             func byte(_ value: CGFloat) -> Double { Double((value * alpha * 255).rounded()) / 255 }
             let source = BlendPixel(byte(paint.red), byte(paint.green), byte(paint.blue), byte(1))
             let channels = drawingChannels
@@ -415,7 +427,7 @@ public final class CGContext: Hashable {
                     let index = row * pixelWidth + x
                     let amount = Self.coverageProduct(coverage[index], state.clip?[index] ?? 255)
                     guard amount != 0 else { continue }
-                    composite(at: row * drawingStride + x * 4, channels: channels) {
+                    composite(at: row * drawingStride + x * drawingPixelBytes, channels: channels) {
                         mode.composite(source: source, destination: $0, coverage: Double(amount) / 255, levels: 255)
                     }
                 }
@@ -645,7 +657,7 @@ public final class CGContext: Hashable {
         let pixelBytes = drawingPixelBytes
         let channels = drawingChannels
         let mode = blendOperation
-        if mode != .normal && mode != .copy { requireColorBitmap("CGContext.endTransparencyLayer()") }
+        requireSupported(mode, "CGContext.endTransparencyLayer()")
         for row in 0..<pixelHeight {
             for x in 0..<pixelWidth {
                 var coverage = state.clip?[row * pixelWidth + x] ?? 255
