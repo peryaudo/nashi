@@ -125,12 +125,12 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         case recreated(Definition)          // from the profile of a system space
         case derived(Definition, Variant)   // an unnamed variant of a system space
         case indexed(base: CGColorSpace, table: [UInt8])
-        case profile(Data)                  // from any other ICC profile
+        case profile([UInt8])               // from any other ICC profile
     }
 
     private enum Identity: Hashable {
         case system(String), recreatedLab(String), derived(String, Variant)
-        case indexed(CGColorSpace, [UInt8]), profile(Data)
+        case indexed(CGColorSpace, [UInt8]), profile([UInt8])
     }
 
     // How CGColor treats components outside the unit range.
@@ -168,10 +168,10 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     public convenience init?(iccData data: Any) {
         guard let bytes = data as? Data, let profile = ICCProfile(bytes) else { return nil }
         let known = Definition.all.values.first {
-            !$0.device && $0.standard == nil && ICCProfile.bytes(of: $0) == profile.data
+            !$0.device && $0.standard == nil && ICCProfile.bytes(of: $0) == profile.bytes
         }
         guard let known else {
-            self.init(.profile(profile.data), model: profile.model)
+            self.init(.profile(profile.bytes), model: profile.model)
             return
         }
         if known.recreatedAsCopy {
@@ -209,13 +209,17 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     }
 
     public func copyICCData() -> CFData? {
+        let bytes: [UInt8]
         switch kind {
-        case .system(let definition): return definition.device ? nil : ICCProfile.bytes(of: definition)
-        case .recreated(let definition): return ICCProfile.bytes(of: definition)
+        case .system(let definition):
+            if definition.device { return nil }
+            bytes = ICCProfile.bytes(of: definition)
+        case .recreated(let definition): bytes = ICCProfile.bytes(of: definition)
         case .derived: nashiUnimplemented("CGColorSpace.copyICCData()")
         case .indexed: return nil
-        case .profile(let data): return data
+        case .profile(let profile): bytes = profile
         }
+        return Data(bytes: bytes, count: bytes.count)
     }
 
     public var iccData: CFData? { copyICCData() }
@@ -335,7 +339,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
             return definition.model == .lab ? .recreatedLab(definition.name) : .system(definition.name)
         case .derived(let definition, let variant): return .derived(definition.name, variant)
         case .indexed(let base, let table): return .indexed(base, table)
-        case .profile(let data): return .profile(data)
+        case .profile(let bytes): return .profile(bytes)
         }
     }
 
@@ -390,7 +394,7 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
 // (https://www.color.org/specification/ICC.1-2022-05.pdf). The profiles of the system
 // spaces are Nashi's own and hold a description only.
 private struct ICCProfile {
-    let data: Data
+    let bytes: [UInt8]
     let model: CGColorSpaceModel
 
     private static let signatures: [(CGColorSpaceModel, String)] = [
@@ -410,11 +414,11 @@ private struct ICCProfile {
               (0..<tags).allSatisfy({ number(136 + 12 * $0) + number(140 + 12 * $0) <= size }),
               let model = Self.signatures.first(where: { bytes[16..<20].elementsEqual($0.1.utf8) })?.0
         else { return nil }
-        self.data = Data(bytes[0..<size])
+        self.bytes = Array(bytes[0..<size])
         self.model = model
     }
 
-    static func bytes(of definition: Definition) -> Data {
+    static func bytes(of definition: Definition) -> [UInt8] {
         func number(_ value: Int, _ count: Int = 4) -> [UInt8] {
             (0..<count).reversed().map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) }
         }
@@ -443,7 +447,7 @@ private struct ICCProfile {
         profile += number(0xF6D6) + number(0x10000) + number(0xD32D)  // the D50 illuminant
         profile += [UInt8](repeating: 0, count: 128 - profile.count)
         profile += number(1) + Array("desc".utf8) + number(144) + number(length)
-        return Data(profile + description)
+        return profile + description
     }
 }
 
