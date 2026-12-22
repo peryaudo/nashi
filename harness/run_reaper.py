@@ -29,6 +29,18 @@ def shared_oracle(pid):
             or arguments == [b"bash", b"-c", b'. "$1" && exec "$2"', b"oracle-daemon", env, daemon])
 
 
+def collect_ended(child):
+    """Collect adopted processes that have ended. The command's status stays for its Popen."""
+    while True:
+        try:
+            ended = os.waitid(os.P_ALL, 0, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+        except ChildProcessError:
+            return
+        if ended is None or ended.si_pid == child.pid:
+            return
+        os.waitpid(ended.si_pid, 0)
+
+
 def main(reply_fd, argv):
     enable_subreaper()
     cancelled = False
@@ -46,7 +58,7 @@ def main(reply_fd, argv):
             try:
                 return child.wait(timeout=0.1)
             except subprocess.TimeoutExpired:
-                continue
+                collect_ended(child)
         try:
             os.killpg(child.pid, signal.SIGTERM)
         except ProcessLookupError:

@@ -11663,6 +11663,83 @@ class CodexHookTest(unittest.TestCase):
         self.assertTrue(bad.stderr.startswith("REJECTED by .claude/hooks/pretool.py: implementers must not read "), bad.stderr)
 
 
+class ReaperTest(unittest.TestCase):
+    """harness/run_reaper.py, started as tools/dispatch starts it."""
+
+    # The run's command. It starts detached processes whose parents end at once, so the reaper
+    # adopts them, lets them all end together, and exits 7: "wait" after they have been collected,
+    # "together" at the moment they end.
+    COMMAND = r"""
+import os, signal, sys, time
+from pathlib import Path
+count, mode = int(sys.argv[1]), sys.argv[2]
+signal.alarm(40)  # a hung run ends itself and, by closing the pipe, its processes
+held, release = os.pipe()
+report, names = os.pipe()
+for _ in range(count):
+    middle = os.fork()
+    if middle == 0:
+        os.setsid()
+        if os.fork() == 0:
+            os.close(release)
+            os.write(names, f"{os.getpid()}\n".encode())
+            os.read(held, 1)
+        os._exit(0)
+    os.waitpid(middle, 0)
+with os.fdopen(report) as reply:
+    pids = [int(reply.readline()) for _ in range(count)]
+parents = {int(Path(f"/proc/{pid}/stat").read_text().rsplit(")", 1)[1].split()[1]) for pid in pids}
+print("adopted" if parents == {os.getppid()} else f"parents {parents}", len(set(pids)), flush=True)
+if mode == "together":
+    os._exit(7)  # closing the pipe's last writer ends every one of them
+os.close(release)
+deadline = time.monotonic() + 20
+while (left := sum(os.path.exists(f"/proc/{pid}") for pid in pids)) and time.monotonic() < deadline:
+    time.sleep(0.01)
+print("left", left, flush=True)
+os._exit(7)
+"""
+
+    def reap(self, mode):
+        read_fd, write_fd = os.pipe()
+        try:
+            return subprocess.run(
+                [sys.executable, os.path.join(HARNESS, "run_reaper.py"), str(write_fd),
+                 sys.executable, "-c", self.COMMAND, "400", mode],
+                pass_fds=(write_fd,), capture_output=True, text=True, timeout=60)
+        finally:
+            os.close(read_fd)
+            os.close(write_fd)
+
+    def test_adopted_processes_are_collected_while_the_command_runs(self):
+        ran = self.reap("wait")
+        self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (7, "adopted 400\nleft 0\n", ""))
+
+    def test_the_command_keeps_its_status_when_it_ends_with_its_processes(self):
+        for _ in range(3):
+            ran = self.reap("together")
+            self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (7, "adopted 400\n", ""))
+
+    def test_collection_leaves_an_ended_command_its_status(self):
+        program = """
+import os, subprocess, sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, sys.argv[1])
+from run_reaper import collect_ended
+other = subprocess.Popen(["sh", "-c", "exit 3"])
+os.waitid(os.P_PID, other.pid, os.WEXITED | os.WNOWAIT)
+command = subprocess.Popen(["sh", "-c", "exit 7"])
+os.waitid(os.P_PID, command.pid, os.WEXITED | os.WNOWAIT)
+collect_ended(command)
+try:
+    os.waitpid(other.pid, os.WNOHANG)
+except ChildProcessError:
+    print("collected", command.wait())
+"""
+        ran = subprocess.run([sys.executable, "-c", program, HARNESS], capture_output=True, text=True, timeout=15)
+        self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "collected 7\n", ""))
+
+
 if __name__ == "__main__":
     sys.path.insert(0, os.path.join(HARNESS, "tests"))
     import in_parts

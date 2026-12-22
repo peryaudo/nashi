@@ -104,7 +104,9 @@ Dispatcher-started area and fix runs also record `reaper`, the PID of
 a dedicated Linux child subreaper. The existing `pid` remains the flow
 process ID for checkpoints. The reaper stays alive until the flow and
 all its item-owned descendants have exited and been reaped, including
-processes that changed sessions or process groups. The shared root oracle
+processes that changed sessions or process groups. While the flow runs,
+it also collects each adopted process soon after that process ends, so
+ended processes do not pile up. The shared root oracle
 daemon continues to serve the queue independently of the item
 ([oracle/README.md](../oracle/README.md#one-queue)). Cancellation signals the reaper
 and waits for cleanup before parking the item. Stopping or replacing the
