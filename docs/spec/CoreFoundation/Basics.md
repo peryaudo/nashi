@@ -93,19 +93,17 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
   (`type_id_path_and_mutable_path`).
 - U10. Instances of two `NSObject` subclasses, and of a subclass and `NSObject`, share an identifier
   (`type_id_object_subclasses`).
-
-Open until the oracle answers this probe:
-
-- U11. Whether instances of two Swift classes that do not descend from `NSObject` share an identifier, with
-  each other and with `NSObject` (`type_id_swift_classes`).
+- U11. Instances of Swift classes that do not descend from `NSObject` share an identifier, with each other
+  and with `NSObject` (`type_id_swift_classes`).
 
 ## The target's answers
 
 - The type numbers are Nashi's own. `CFGetTypeID` tells strings, numbers, Booleans, data, arrays,
   dictionaries, URLs and attributed strings apart. Null, calendars, character sets, dates, errors,
-  locales, sets, time zones, timers and streams, Core Foundation types too, each have a number that their subclasses share. Every other `NSObject` has one common number (U10). A path and a mutable path share one (U9).
-  An object of a class that does not descend from `NSObject` has a number of its class, which for an image
-  source is the one `CGImageSourceGetTypeID()` answers (`ImageIO/ImageSource/source_identity`).
+  locales, sets, time zones, timers and streams, Core Foundation types too, each have a number that their subclasses share. A path and a mutable path share one (U9).
+  Each other Swift class of CoreGraphics, CoreText and ImageIO has a number of its own, which for an image
+  source is the one `CGImageSourceGetTypeID()` answers (`ImageIO/ImageSource/source_identity`). Every
+  other object, of a class that descends from `NSObject` or not, has one common number (U10, U11).
 - `CFData` is a value here, so `CFGetTypeID` also takes one directly, as `data as CFData` is written for
   Apple's SDK.
 - A data value of no more bytes than the value's own size may hold them inside itself, where no pointer

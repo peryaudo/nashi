@@ -27,6 +27,9 @@ private var otherBridgedClasses: [AnyClass] {
      NSSet.self, NSTimeZone.self, Timer.self, InputStream.self, OutputStream.self]
 }
 
+/// The modules by name, since CoreText is built above this one.
+private let coreFoundationModules: Set<String> = ["CoreGraphics", "CoreText", "ImageIO"]
+
 public func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID {
     guard let object: AnyObject = cf else { nashiUnimplemented("CFGetTypeID") }
     let type: ObjectType
@@ -41,15 +44,17 @@ public func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID {
     case is NSAttributedString: type = .attributedString
     // A mutable path is of the path's type.
     case is CGPath: return UInt(bitPattern: ObjectIdentifier(CGPath.self))
-    // Objects that are of no Core Foundation type share one number.
     case let other as NSObject:
         if let bridged = otherBridgedClasses.first(where: { other.isKind(of: $0) }) {
             return UInt(bitPattern: ObjectIdentifier(bridged))
         }
         type = .object
-    // The Core Foundation types that are Swift classes, numbered as CGImageSourceGetTypeID() numbers
-    // an image source.
-    default: return UInt(bitPattern: ObjectIdentifier(Swift.type(of: object)))
+    // The Swift classes of these modules are Core Foundation types, numbered as
+    // CGImageSourceGetTypeID() numbers an image source.
+    case _ where coreFoundationModules.contains(String(String(reflecting: Swift.type(of: object)).prefix { $0 != "." })):
+        return UInt(bitPattern: ObjectIdentifier(Swift.type(of: object)))
+    // Objects that are of no Core Foundation type share one number.
+    default: type = .object
     }
     return type.rawValue
 }
