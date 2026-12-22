@@ -481,6 +481,9 @@ Arcs in fuzz cases
   (`relative_box_sheared_three_quarters`, `relative_box_sheared_double_turn`,
   `arc_box_sheared_offset_turn`). The transformed box is recorded only for one full turn that
   starts at angle 0: `addArc` clockwise from 0 to 2π (`s98.json`).
+  Awaiting the oracle: which starting angles of a full turn report it, asked from 0, π/2, π and
+  2π (`arc_box_sheared_zero_turn`, `arc_box_sheared_quarter_start_turn`,
+  `arc_box_sheared_half_start_turn`, `arc_box_sheared_later_start_turn`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
