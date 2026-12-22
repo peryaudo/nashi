@@ -214,7 +214,10 @@ Caps and joins
   9.99 and 10. U13 retains the miter at equality for its explicit limit of
   1.25 and exact apex geometry. The default-ratio-10 probe uses rounded
   coordinates for its apex arms, so its bevel does not establish a general
-  strict comparison rule at equality.
+  strict comparison rule at equality. `u14_explicit_limit_10` sets limit 10
+  on that same rounded geometry, to compare with the default, and
+  `u14_default_limit_9_999` and `u14_default_limit_9_9999` narrow the bracket
+  from below; these three have no golden yet.
 - U15. After limit 10, small, zero and negative limits produce bevels
   at the tested right angle (`u15_limit_small`, `u15_limit_zero`,
   `u15_limit_negative`).
@@ -255,7 +258,10 @@ Degenerate paths
 - U22. For an 8×8 outline and width 24 the rectangle paints the center
   and sample 6 from it. The ellipse leaves those clear but paints
   samples 12 above and below its center. Both empty the path
-  (`u22_stroke_small`, `u22_strokeellipse_small`).
+  (`u22_stroke_small`, `u22_strokeellipse_small`). Two such ellipses in one
+  `strokePath()`, each line crossing the other's hole
+  (`u22_strokeellipse_pair`), and one with a [6,6] dash
+  (`u22_strokeellipse_dashed`) have no golden yet.
 
 Dashes
 - U23. [16] alternates paint and gap like [16,16]. [16,8,8] inverts
@@ -391,7 +397,8 @@ The inputs named below would settle the remaining questions.
   (`u25_zero_first_square`); a segment of no length added to the path paints the rotated one (U18).
 - Along a curve the outline is what the normal sweeps, so that an ellipse narrower than the line
   width leaves its center clear (`u22_strokeellipse_small`); corners between straight segments get
-  the join. Not probed: overlapping strokes of several such curves, and dashed ones.
+  the join. Overlapping strokes of several such curves and dashed ones
+  have probes awaiting goldens (U22).
 - Non-finite widths, miter limits, dash phases and lengths leave the earlier value. Not probed.
 
 ## Probe coverage
@@ -411,4 +418,4 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U43 above:
 | U42 | Four corners of direct rectangles with both stroke overloads, three joins and a low miter limit. |
 | U43 | Explicit-width rectangle path clearing and painting for ordinary, null, negative-size, flat and point rectangles, plus zero and negative explicit widths. |
 
-The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, and nested outlines in the drawing modes with other inputs. Its individual files are under `conformance/holdout/`.
+The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, nested outlines in the drawing modes, a miter near the default limit, and overlapping narrow ellipses with other inputs. Its individual files are under `conformance/holdout/`.
