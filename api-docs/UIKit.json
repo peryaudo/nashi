@@ -37121,6 +37121,57 @@
       "compileProbe": "UIKit/AccessibilityBasics/compile_UIAccessibilityTraits_supportsZoom"
     },
     {
+      "name": "UIView.accessibilityElements",
+      "kind": "property",
+      "declaration": "var accessibilityElements: [Any]? { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelements",
+      "area": "UIKit/AccessibilityBasics",
+      "compileProbe": "SwiftUI/Sheet/accessibility_read_then_sheet",
+      "note": "Documented on NSObject; declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+    },
+    {
+      "name": "UIView.accessibilityElementCount()",
+      "kind": "method",
+      "declaration": "func accessibilityElementCount() -> Int",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelementcount()",
+      "area": "UIKit/AccessibilityBasics",
+      "compileProbe": "SwiftUI/Sheet/accessibility_read_then_sheet",
+      "note": "Documented on NSObject; declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+    },
+    {
+      "name": "UIView.accessibilityElement(at:)",
+      "kind": "method",
+      "declaration": "func accessibilityElement(at index: Int) -> Any?",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "tvOS": null,
+        "visionOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/accessibilityelement(at:)",
+      "area": "UIKit/AccessibilityBasics",
+      "compileProbe": "SwiftUI/Sheet/accessibility_read_then_sheet",
+      "note": "Documented on NSObject; declared on UIView in Nashi, docs/spec/UIKit/AccessibilityBasics.md D1."
+    },
+    {
       "name": "UIView.isAccessibilityElement",
       "kind": "property",
       "declaration": "var isAccessibilityElement: Bool { get set }",

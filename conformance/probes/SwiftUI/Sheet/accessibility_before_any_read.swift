@@ -46,30 +46,28 @@ private struct Owner: View {
     }
 }
 
-// Reads the accessibility members of every view and element under the window.
+// Reads the accessibility members of every view under the window, and of every view an element list names.
 @MainActor
 private func readElements(of window: UIWindow) {
-    var kept: [NSObject] = []
+    var kept: [UIView] = []
     var seen: Set<ObjectIdentifier> = []
-    var pending: [NSObject] = [window]
-    while let object = pending.popLast(), kept.count < 2000 {
-        guard seen.insert(ObjectIdentifier(object)).inserted else { continue }
-        kept.append(object)
-        _ = object.isAccessibilityElement
-        for case let element as NSObject in object.accessibilityElements ?? [] {
-            pending.append(element)
+    var pending: [UIView] = [window]
+    while let view = pending.popLast(), kept.count < 2000 {
+        guard seen.insert(ObjectIdentifier(view)).inserted else { continue }
+        kept.append(view)
+        _ = view.isAccessibilityElement
+        for element in view.accessibilityElements ?? [] {
+            if let listed = element as? UIView { pending.append(listed) }
         }
-        let count = object.accessibilityElementCount()
+        let count = view.accessibilityElementCount()
         if count != NSNotFound, count > 0 {
             for index in 0..<min(count, 200) {
-                if let element = object.accessibilityElement(at: index) as? NSObject {
+                if let element = view.accessibilityElement(at: index) as? UIView {
                     pending.append(element)
                 }
             }
         }
-        if let view = object as? UIView {
-            pending.append(contentsOf: view.subviews as [NSObject])
-        }
+        pending.append(contentsOf: view.subviews)
     }
 }
 
@@ -135,6 +133,13 @@ private func observe(_ r: Recorder, _ steps: [(String, Step)]) {
         capture(phase)
     }
     r.record("writes", journal.writes)
+
+    // Read last, so that it is no read ahead of the values above.
+    let plain = UIView(frame: CGRect(x: 0, y: 0, width: 30, height: 20))
+    r.record("plainElementsIsNil", plain.accessibilityElements == nil)
+    r.record("plainElementsLength", plain.accessibilityElements?.count)
+    r.record("plainElementCount", plain.accessibilityElementCount())
+    r.record("plainFirstElementIsNil", plain.accessibilityElement(at: 0) == nil)
 }
 
 @MainActor

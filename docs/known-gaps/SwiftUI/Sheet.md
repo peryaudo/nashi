@@ -54,9 +54,9 @@ step `search` left out, since the target does not yet take the text there
 
 ## Accessibility probes
 
-`accessibility_before_any_read`, `accessibility_read_then_sheet` and `accessibility_read_then_push` do not build on the target. Their walk of the window reads `isAccessibilityElement`, `accessibilityElements`,
-`accessibilityElementCount()` and `accessibilityElement(at:)` on `NSObject`. The target declares only the first, on `UIView`, `api-docs/UIKit.json` has no entry for the other three, and the container members
-are outside UIKit/AccessibilityBasics. The values their goldens record (false everywhere) are what the target gives, checked by the unit test `test_swiftui_accessibility_environment`.
+`accessibility_before_any_read`, `accessibility_read_then_sheet` and `accessibility_read_then_push` read the four members of a `UIView`. They build on the target once it declares `accessibilityElements`,
+`accessibilityElementCount()` and `accessibilityElement(at:)` as `api-docs/UIKit.json` lists them. The goldens of their earlier form record false everywhere, which the unit test
+`test_swiftui_accessibility_environment` checks on the target. The goldens of the present form await the oracle.
 
 ## Resolved quarantine
 

@@ -95,6 +95,9 @@ Oracle material cited:
   runtime; `UILabel`, the controls and app subclasses (which commonly write `override var accessibilityLabel`) must
   override them. The `api-docs` entries are therefore named `UIView.<property>` and link the `NSObject` page. Reading them
   on an `NSObject` that is not a view does not compile on the target; that is named in the gaps file.
+- `accessibilityElements` (`[Any]?`, read-write; iOS 8.0), `accessibilityElementCount()` (returns `Int`) and `accessibilityElement(at:)` (returns `Any?`) are documented on `NSObject` too
+  (N/accessibilityelements, N/accessibilityelementcount(), N/accessibilityelement(at:), read 2026-12-22). `api-docs` names them on `UIView` in the D1 form. What a new view answers is recorded by the
+  accessibility probes of `SwiftUI/Sheet`; other container behavior stays out of scope.
 - The implementation keeps explicit writes, and reads the values of "Under an accessibility client" or the
   host-window defaults for a property the app has not written.
 

@@ -167,8 +167,9 @@ Until then the target passes on the inherited value.
 ## Accessibility probes
 
 Three public probes record the value read by a view at the hosting root, at the root of a `NavigationStack`, in a pushed view and in a sheet's content. Each records it immediately after each step and after settling,
-with every `body` reading and every `onChange` call. "Reading" below means a walk of the window's views and accessibility elements that reads `isAccessibilityElement`, `accessibilityElements`,
-`accessibilityElementCount()` and `accessibilityElement(at:)`.
+with every `body` reading and every `onChange` call. "Reading" below means a walk of the window's views, and of any view an element list names, that reads `isAccessibilityElement`,
+`accessibilityElements`, `accessibilityElementCount()` and `accessibilityElement(at:)` of each as a `UIView`. After its last step each scenario also records what a new `UIView` with nothing written answers for
+the last three (element 0 for the last).
 
 | Public scenarios | What they separate |
 |---|---|
@@ -179,7 +180,8 @@ with every `body` reading and every `onChange` call. "Reading" below means a wal
 The holdout coverage in SwiftUI/Sheet (under `conformance/holdout/`) repeats reading first, followed by both kinds of presentation in another order.
 
 In all three public goldens the value is false at every reading of every view, before and after a presentation, a push, a dismissal or a reading of the accessibility elements, and no `onChange` call is recorded.
-So in the probe host neither a sheet, a push nor that reading turns the value on.
+So in the probe host neither a sheet, a push nor that reading turns the value on. An earlier form of the walk, which also read the four members of elements that are not views, gave the same values (the
+goldens recorded for that form on 2026-12-22). The answers of the plain view await the oracle.
 
 Limits of the observation, none of which a probe can remove:
 
@@ -187,8 +189,7 @@ Limits of the observation, none of which a probe can remove:
   and `accessibilityElements` of its own plain views.
 - The probes of a launch run in one process, in id order. `accessibility_before_any_read` sorts before every other probe of this area, so it follows no other probe of the area in a run of the area. The first value
   in the other scenarios can depend on the walks that ran before them, if a walk has a lasting effect. No probe can undo such an effect.
-- The probes' reading uses the four members on `NSObject`. The target declares only `isAccessibilityElement`, on `UIView` ([AccessibilityBasics](../UIKit/AccessibilityBasics.md), D1), so these probes do not build on it
-  ([gaps](../../known-gaps/SwiftUI/Sheet.md#accessibility-probes)).
+- The probes' reading does not ask elements that are not views for their own members: the target declares the four on `UIView` only ([AccessibilityBasics](../UIKit/AccessibilityBasics.md), D1).
 
 ## Ended the process
 

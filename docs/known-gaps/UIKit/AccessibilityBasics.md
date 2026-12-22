@@ -108,7 +108,7 @@ rows stay open: they have no public view type to derive their properties from, a
   `…DidChangeNotification` names), and the status queries (`isVoiceOverRunning` and the other settings).
 - Custom actions and rotors (`accessibilityCustomActions`, `UIAccessibilityCustomAction`, the action methods of
   `UIAccessibilityAction` such as increment, decrement, activate, escape, scroll, zoom).
-- Containers: `accessibilityElements`, `accessibilityElementCount()` and its relatives, `accessibilityContainer`,
+- Containers: what `accessibilityElements`, `accessibilityElementCount()` and `accessibilityElement(at:)` answer for anything but a new view, their relatives, `accessibilityContainer`,
   `accessibilityContainerType`, `UIAccessibilityElement`, `accessibilityFrameInContainerSpace`, and the
   `accessibilityElements` member of a tree node, which only the segmented control of a SwiftUI `Picker` has on the target.
 - The other properties of the informal protocol: `accessibilityHint`, `accessibilityIdentifier`, `accessibilityPath`,
