@@ -1223,8 +1223,7 @@ open class UIWindow: UIView {
     }
 
     internal private(set) static weak var keyWindow: UIWindow?
-    // The window hidden while key, until any window is made key.
-    private static weak var hiddenKeyWindow: UIWindow?
+    private var hiddenWhileKey = false
     internal weak var focusedResponder: UIResponder?
     private var controller: UIViewController?
     private var presentedController: UIViewController?
@@ -1424,7 +1423,7 @@ open class UIWindow: UIView {
                         return
                     }
                     Self.keyWindow = nil
-                    Self.hiddenKeyWindow = self
+                    hiddenWhileKey = true
                     resignKey()
                     if Self.keyWindow == nil {
                         windowScene?.restoreKeyWindow()
@@ -1435,7 +1434,7 @@ open class UIWindow: UIView {
                 hasEstablishedSafeArea = true
                 refreshRetainedSafeAreaInsets()
                 presentRoot()
-                if !isHidden, Self.keyWindow == nil, Self.hiddenKeyWindow === self { makeKey() }
+                if !isHidden, Self.keyWindow == nil, hiddenWhileKey { makeKey() }
             }
         }
     }
@@ -1537,7 +1536,7 @@ open class UIWindow: UIView {
         guard canBecomeKey, !isKeyWindow else { return }
         let previous = Self.keyWindow
         Self.keyWindow = self
-        Self.hiddenKeyWindow = nil
+        hiddenWhileKey = false
         windowScene?.rememberKeyWindow(self)
         let priorResigning = Self.resigningWindow
         Self.resigningWindow = previous

@@ -371,6 +371,8 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   willDisappear and leaves the window at once and didDisappear after the run loop; the window has no children and the
   replacement is not loaded until the window is shown. Showing it with `isHidden = false` loads the replacement,
   runs its first appearance and makes the window key again.
+- Q19, showing again a window hidden while key (`key_reshow_after_second_hidden`): it becomes key and gets
+  `becomeKey()` inside `isHidden = false`, also when a second window was made key and hidden in between.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -405,8 +407,8 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A principal class that is also the delegate (D3): a standalone app that names one subclass of `UIApplication` for both.
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
-- A window hidden while key and shown again after another window was made key in between. The target leaves the
-  shown window not key. A probe would record `isKeyWindow` of both windows.
+- A window never made key, shown while no window of the app is key. The target leaves it not key. A probe would need
+  to know that the probe host has no key window then.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
@@ -486,8 +488,7 @@ Q17. The holdout samples this case with another window frame.
 
 `key_reshow_after_second_hidden` hides a key window, makes a second window key and visible, hides that one, and shows
 the first again with `isHidden = false`. It records both windows' `isKeyWindow` after each step and the order of
-`resignKey()` and `becomeKey()`. It has no oracle answer yet; until then the target's key status there is not
-verified. The holdout samples this case with other window frames.
+`resignKey()` and `becomeKey()`, with its answers under Q19. The holdout samples this case with other window frames.
 
 ## Standalone launch
 
