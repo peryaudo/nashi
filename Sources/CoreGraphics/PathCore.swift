@@ -647,37 +647,48 @@ extension PathCore {
             let d2 = values[3] - values[2]
             return (d0 - 2 * d1 + d2, d1 - d0, d0, values[0])
         }
-        let x = coefficients(points.map { $0.x }), y = coefficients(points.map { $0.y })
         let cubic = points.count == 4
-        func roots(_ a: CGFloat, _ b: CGFloat, _ c: CGFloat) -> [CGFloat]? {
+        // nil when the coefficients are not finite.
+        func extremes(_ values: [CGFloat]) -> [CGFloat]? {
+            let (a, b, c, d) = coefficients(values)
             guard a.isFinite, b.isFinite, c.isFinite else { return nil }
-            if a == 0 { return b == 0 ? [] : [-c / (cubic ? 2 * b : b)] }
-            let discriminant = b * b - a * c
-            guard discriminant.isFinite else { return nil }
-            guard discriminant >= 0 else { return [] }
-            let root = CGFloat(sqrt(Double(discriminant)))
-            // Past half the digits lost to cancellation, as when `a` is rounding noise,
-            // add terms of one sign instead. An extremum's error is quadratic in the root's.
-            if abs(a * c) <= b * b * CGFloat(sqrt(Double(CGFloat.ulpOfOne))) {
-                let q = -(b + (b < 0 ? -root : root))
-                return [q / a, c / q]
+            // A leading term this small is rounding noise, which the textbook root formula
+            // and the power form below do not survive.
+            let noise = a != 0 && abs(a) <= abs(b) * CGFloat(sqrt(Double(CGFloat.ulpOfOne)))
+            var roots: [CGFloat] = []
+            if a == 0 {
+                if b != 0 { roots = [-c / (cubic ? 2 * b : b)] }
+            } else {
+                let discriminant = b * b - a * c
+                guard discriminant.isFinite else { return nil }
+                if discriminant >= 0 {
+                    let root = CGFloat(sqrt(Double(discriminant)))
+                    if noise {
+                        let q = -(b + (b < 0 ? -root : root))
+                        roots = [q / a, c / q]
+                    } else {
+                        roots = [(-b - root) / a, (-b + root) / a]
+                    }
+                }
             }
-            return [(-b - root) / a, (-b + root) / a]
+            // An extremum rounded within one machine epsilon of an endpoint is
+            // indistinguishable from the endpoint at the parameter's precision.
+            return roots.filter { $0 > CGFloat.ulpOfOne && $0 < 1 - CGFloat.ulpOfOne }.map { t in
+                if noise {
+                    var level = values
+                    while level.count > 1 { level = zip(level, level.dropFirst()).map { $0 + t * ($1 - $0) } }
+                    return level[0]
+                }
+                if cubic { return d.addingProduct(t, (3 * c).addingProduct(t, (3 * b).addingProduct(t, a))) }
+                return d.addingProduct(t, (2 * c).addingProduct(t, b))
+            }
         }
-        guard let xr = roots(x.a, x.b, x.c), let yr = roots(y.a, y.b, y.c) else {
+        guard let x = extremes(points.map { $0.x }), let y = extremes(points.map { $0.y }) else {
             return Bezier(points: points).extremePoints
         }
-        func evaluate(_ c: (a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat), _ t: CGFloat) -> CGFloat {
-            if cubic {
-                return c.d.addingProduct(t, (3 * c.c).addingProduct(t, (3 * c.b).addingProduct(t, c.a)))
-            }
-            return c.d.addingProduct(t, (2 * c.c).addingProduct(t, c.b))
-        }
-        // An extremum rounded within one machine epsilon of an endpoint is
-        // indistinguishable from the endpoint at the parameter's precision.
-        for t in xr + yr where t > CGFloat.ulpOfOne && t < 1 - CGFloat.ulpOfOne {
-            result.append(CGPoint(x: evaluate(x, t), y: evaluate(y, t)))
-        }
+        // Each extreme value bounds its own axis; the start point stands in for the other.
+        result += x.map { CGPoint(x: $0, y: points[0].y) }
+        result += y.map { CGPoint(x: points[0].x, y: $0) }
         return result
     }
 }
