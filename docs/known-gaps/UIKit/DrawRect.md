@@ -54,3 +54,4 @@ These need a new probe; the target's behavior is in the memo under "Not probed".
 - A background color under content that does not cover the bounds after a resize.
 - A redraw that only clears, and a redraw that draws nothing over a background color.
 - A second drawing of an opaque view with a background color, without rendering between.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:991: `UIView.contentScaleFactor` of a plain view without `draw(_:)` after it was in a window and removed, with no scale assigned: the target gives 1; not observed.
