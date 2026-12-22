@@ -32,3 +32,7 @@ and an oracle request.
   defined only on 0...1 (red sqrt(t), green sqrt(1 - t)) draws; `ShadingTests` holds that choice,
   not an oracle answer. It would be settled by samples before, inside and after the ramp of an axial
   (16, 32)-(48, 32) drawing of that callback, with and without both extensions.
+- A shading drawn while a shadow is set: whether and how a shadow is cast is unrecorded, and the
+  memo lists this case among the target's traps. It would be settled by whole bitmaps of axial and
+  radial shadings, with and without extensions, unclipped and inside a rectangular clip, under
+  `setShadow` with an offset, blur 0 and nonzero, and the default and an explicit color.
