@@ -428,6 +428,12 @@ public final class CGContext: Hashable {
             func byte(_ value: CGFloat) -> Double { Double((value * alpha * 255).rounded()) / 255 }
             let source = BlendPixel(byte(paint.red), byte(paint.green), byte(paint.blue), byte(1))
             let channels = drawingChannels
+            // The wrapped bytes are those of a fill that covers some pixel in part.
+            let wraps = mode.wrapsGrayAlphaFill && drawsGray && alphaInfo == .premultipliedLast &&
+                coverage.indices.contains {
+                    let amount = Self.coverageProduct(coverage[$0], state.clip?[$0] ?? 255)
+                    return amount != 0 && amount != 255
+                }
             for row in 0..<pixelHeight {
                 for x in 0..<pixelWidth {
                     let index = row * pixelWidth + x
@@ -446,7 +452,7 @@ public final class CGContext: Hashable {
                                 source: source, destination: $0, coverage: Double(amount) / 255)
                         }
                         if drawsGray && !mode.isNonseparable {
-                            if mode.wrapsGrayAlphaFill && layers.isEmpty && alphaInfo == .premultipliedLast {
+                            if wraps {
                                 return mode.compositeWrappedGrayFill(source: source, destination: $0, coverage: amount)
                             }
                             return mode.compositeGray(source: source, destination: $0, coverage: amount,

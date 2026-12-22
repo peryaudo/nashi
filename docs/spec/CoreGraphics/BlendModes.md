@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 412 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 420 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -629,18 +629,20 @@ truncated (223, 191, ... 31 for left edges at 1/8 to 7/8).
 - With an alpha byte, hardLight takes its darkening half for `2 S <= Sa + 1`,
   where a sum of 256 records 0.
 
-**Wrapping fills on gray with alpha.** Fills of a premultiplied gray bitmap under
-plusDarker, plusLighter, colorBurn and exclusion (`gray_alpha_full_range_`,
-`gray_every_mode_alpha_`, `gray_edge_eighths_colorBurn`) use, for both source
-bytes, the low byte of `S c` in place of the covered source: a wholly covered
-source is negated modulo 256. Call these `n` and `m`. A zero `m` leaves the
-pixel; over a transparent one `n, m` are stored. Otherwise plusLighter adds and
-limits to 255; plusDarker records alpha `a = min(255, m + Da)` and gray
+**Wrapping fills on gray with alpha.** A fill of a premultiplied gray bitmap under
+plusDarker, plusLighter, colorBurn or exclusion that covers some pixel in part
+(`gray_alpha_full_range_`, `gray_alpha_edge_eighths_`, `gray_every_mode_alpha_`,
+`gray_edge_eighths_colorBurn`) uses, for both source bytes and at its whole pixels
+too, the low byte of `S c` in place of the covered source: a wholly covered source
+is negated modulo 256. Call these `n` and `m`. A zero `m` leaves the pixel; over a
+transparent one `n, m` are stored. Otherwise plusLighter adds and limits to 255;
+plusDarker records alpha `a = min(255, m + Da)` and gray
 `(a - min(255, ((m - n) & 255) + Da - D)) & 255`; exclusion records
 `n + D - 2 n D / 255` and colorBurn the separable formula, both with alpha
-`m + Da - m Da / 255`, rounded to nearest. Layer ends under these modes, and
-image draws, do not wrap. plusDarker, plusLighter and exclusion are observed at
-full and half coverage, colorBurn at every eighth.
+`m + Da - m Da / 255`, rounded to nearest. Inside a layer the same holds
+(`gray_alpha_layer_fill_`), while a layer fill whose pixels are all whole follows
+the ordinary gray arithmetic. Layer ends under these modes, and image draws, do
+not wrap.
 
 **destinationAtop images on gray with alpha.** `gray_image_destinationAtop_`
 probes, direct and in a layer, record for gray and alpha alike
@@ -715,16 +717,6 @@ tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
 
-## Awaiting goldens
-
-These public probes have no golden yet.
-
-- `gray_alpha_layer_fill_plusDarker`, `_plusLighter`, `_colorBurn` and `_exclusion` fill inside a
-  layer ended under normal, on gray with alpha, over ranges of grays and alphas, at a whole and a
-  half-covered pixel.
-- `gray_alpha_edge_eighths_` of the same four modes fills directly with a left edge at 1/8 to 7/8
-  of a pixel, over ranges of grays and alphas.
-
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -766,11 +758,11 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
   RGB images, 16-bit RGB images without a 16-bit byte order, and images of other component depths
   end the process as unimplemented under modes other than normal and copy; the
   `alpha_only_layer_words_` drawing with each would settle them.
-- **Gray wrapping and byte cases without a golden.** Fills under the four wrapping modes inside a
-  layer, on a premultiplied-first gray bitmap, and (all but colorBurn) at coverages other than half;
-  destinationAtop of an image of several pixels. Nashi wraps only direct fills of premultiplied-last
-  bitmaps. The `gray_alpha_full_range_` drawing inside a layer and at eighth-pixel edges would
-  settle them.
+- **Gray wrapping and byte cases without a golden.** A direct fill under the four wrapping modes
+  whose pixels are all whole, which Nashi does not wrap, as in a layer: the
+  `gray_alpha_full_range_` drawing with a rectangle on pixel edges. Also those fills on a
+  premultiplied-first gray bitmap, which Nashi does not wrap, and destinationAtop of an image of
+  several pixels.
 - **Scaled images under quality none.** Nashi draws enlargements on device axes, of whole factors on
   the pixel grid or of a one-pixel image; other mappings end the process as unimplemented.
   See [ImageDrawing](ImageDrawing.md#not-probed).
