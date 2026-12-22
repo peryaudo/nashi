@@ -647,21 +647,31 @@ of a band in a zero-center image are unsupported.
 - Q37: an animated image keeps its frames, reports duration 1/30 per frame for a
   duration of zero, and otherwise reads as its first frame.
 
+### Questions awaiting the oracle
+
+Added 2026-12-22. No golden answers these yet.
+
+- Q41. `dimmed_tint_components`, `dimmed_template_samples`: `tintColor` components and template
+  pixels under `.dimmed` for opaque red, green, blue, white, black and one mixed color. This tests
+  the gray rule of "Tinting on the target".
+- Q42. `animation_highlighted_still_fallback`: `isAnimating` when highlighted with
+  `highlightedImage` set and only `animationImages`.
+- Q43. `animation_change_highlighted_array`, `animation_reassign_same_value`: whether setting
+  `highlightedAnimationImages`, or a property to the value it has, stops a running animation.
+- Q44. `finite_repeat_once`, `finite_repeat_twice`: `isAnimating` before and after the total duration
+  of a finite repeat count, in a shown window and detached. The readings depend on the run loop's
+  elapsed time, with margins of at least 0.1 s from each end of the animation.
+- Q45. `animated_differing_frames_properties`, `animated_differing_frames_layer`: `cgImage`, `size`,
+  `scale`, `renderingMode` and the view's layer contents for frames that differ.
+- Q46. `animated_duration_negative`, `animated_duration_nan`, `animated_duration_infinity`,
+  `animated_empty_frames`, `animated_rendering_mode_copy`: other durations, no frames, and
+  `withRenderingMode(_:)` of an animated image.
+- Q47. `reduction_one_pixel_columns`, `reduction_one_pixel_short_sources`,
+  `reduction_one_pixel_rows`: interpolated reduction to an axis of one destination pixel.
+- Q48. `cap_zero_center_outer_edge`, `cap_zero_center_reduced`: complete rows and columns for a
+  zero-width cap center at an outer source edge, and for zero centers drawn smaller than the source.
+
 ### Not probed
 
-- Dimmed tints other than the one above: opaque primaries, black and white under
-  `.dimmed`, read through `tintColor` and as template samples, would settle the rule.
-- Which array `startAnimating()` uses when highlighted with `highlightedImage` set and
-  only `animationImages` (the target does not start); whether setting
-  `highlightedAnimationImages`, or a property to the value it has, stops an animation.
-  Each takes one `isAnimating` reading.
-- `isAnimating` after a finite repeat count has run out: a probe turning the run loop
-  past `animationRepeatCount` durations.
-- An animated image with frames that differ: its `cgImage`, `scale` and `renderingMode`,
-  and the view's layer contents. The target gives the first frame's. A negative or
-  non-finite duration (the target takes a duration that is not positive as zero), an empty
-  array of frames (the target traps), and copies of an animated image (the target traps).
-- Interpolated reduction to a destination axis smaller than two pixels (which the
-  target rejects).
-- A resizable image in a view smaller than its caps, or caps on an oriented image.
-  The sampled rectangles of Q17 use an upright image and nonoverlapping caps.
+- A resizable image with caps on an oriented image, and overlapping, negative or fractional
+  source-pixel caps. The sampled rectangles of Q17 use an upright image and nonoverlapping caps.

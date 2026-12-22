@@ -11,23 +11,12 @@ The area is on the target. On 2026-12-22 `make build` succeeded with zero errors
 warnings, and `make conform FILTER=UIKit/UIImageView` reported `116/135 PASS (19 FAIL)`.
 The nonpassing probes follow, grouped by cause. Oracle answers are cited from the area memo.
 
-### Probes that import CoreFoundation
+### Probes changed or added since this run
 
-The target has no CoreFoundation module. These probes import it unconditionally, to test
-`layer.contents` with `CFGetTypeID`; the passing layer recorders guard the import with
-`#if canImport(Darwin)` and use `as? CGImage` elsewhere.
-
-- `animated_image_in_window`
-- `animation_model_pixels`
-- `cap_template`
-- `shown_window_template`
-- `tint_samples_alwaysOriginal`
-- `tint_samples_alwaysTemplate`
-- `tint_samples_automatic`
-
-The behavior they record is implemented (memo, "Tinting on the target" and "Animation on
-the target"); the unit test `testImageViewTintsTemplatesAndTracksAnimationState` holds the
-tint values and the animation state.
+The seven probes that imported CoreFoundation unconditionally (`animated_image_in_window`,
+`animation_model_pixels`, `cap_template`, `shown_window_template` and the three `tint_samples_*`)
+now guard the import and use `as? CGImage` elsewhere. They need a fresh oracle answer and target
+run; the counts above predate the change. The probes of memo Q41–Q48 have no golden yet.
 
 ### Not matched
 
@@ -119,4 +108,4 @@ types of the Symbols framework.
 - Caps: a zero-width center at an outer source edge, reduction of a zero-center image,
   overlapping, negative or fractional source-pixel caps, and caps on an oriented image
   trap. No golden records their pixels.
-- The cases under "Not probed" in the memo for tint and animation.
+- The questions of memo Q41–Q48, and the cases under "Not probed" in the memo.

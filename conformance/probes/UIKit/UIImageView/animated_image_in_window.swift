@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import UIKit
+#if canImport(Darwin)
 import CoreFoundation
+#endif
 import CoreGraphics
 import QuartzCore
 import ProbeKit
@@ -38,12 +40,16 @@ func probe_UIKit_UIImageView_animated_image_in_window(_ r: Recorder) {
     }
     func layerRow(_ v: UIImageView, _ image: UIImage?) -> [String: Any] {
         let l = v.layer
+        #if !canImport(Darwin)
+        let cg = l.contents as? CGImage
+        #else
         let cg: CGImage?
-    if let contents = l.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID {
-        cg = (contents as! CGImage)
-    } else {
-        cg = nil
-    }
+        if let contents = l.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID {
+            cg = (contents as! CGImage)
+        } else {
+            cg = nil
+        }
+        #endif
         return ["kind": l.contents == nil ? "nil" : cg != nil ? "CGImage" : l.contents is UIImage ? "UIImage" : "other",
                 "pixels": cg.map { [$0.width, $0.height] } ?? [], "same": cg != nil && cg === image?.cgImage,
                 "gravity": l.contentsGravity.rawValue, "scale": Double(l.contentsScale),
@@ -58,12 +64,17 @@ func probe_UIKit_UIImageView_animated_image_in_window(_ r: Recorder) {
         r.record(key + "_array", v.animationImages?.map { $0 === frame })
         r.record(key + "_duration", v.animationDuration)
         r.record(key + "_layer", layerRow(v, image))
+        #if !canImport(Darwin)
+        let shown = v.layer.contents as? CGImage
+        r.record(key + "_frameIdentity", shown != nil && shown === frame.cgImage)
+        #else
         let cg = v.layer.contents
         if let cg, CFGetTypeID(cg as CFTypeRef) == CGImage.typeID {
             r.record(key + "_frameIdentity", (cg as! CGImage) === frame.cgImage)
         } else {
             r.record(key + "_frameIdentity", false)
         }
+        #endif
     }
     let a = bitmap()
     let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 176, height: 112))
