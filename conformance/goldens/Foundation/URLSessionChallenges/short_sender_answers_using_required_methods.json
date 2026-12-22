@@ -1,0 +1,138 @@
+{
+  "probe": "Foundation/URLSessionChallenges/short_sender_answers_using_required_methods",
+  "records": [
+    {
+      "key": "useGiven.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useGiven.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useGiven.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useGiven.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "useOffered.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "useOffered.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "useOffered.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "useOffered.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "defaultOffered.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "defaultOffered.sender",
+      "kind": "value",
+      "value": ["use user=offered-user isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "defaultOffered.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "defaultOffered.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "defaultOfferedCredential.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "defaultOfferedCredential.sender",
+      "kind": "value",
+      "value": ["use user=offered-user isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "defaultOfferedCredential.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "defaultOfferedCredential.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cancelled.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "cancelled.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cancelled.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "cancelled.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "answeredLate.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "answeredLate.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "answeredLate.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "answeredLate.sender",
+      "kind": "value",
+      "value": ["use user=delegate isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "answeredLate.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "answeredLate.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e32e7785196e9d80c6e0cbdcac1c5030a6c478c1e823e850b80871521ee52739"
+}

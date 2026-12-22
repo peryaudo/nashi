@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLSessionChallenges/compile_URLSessionTaskDelegate_task_didReceive_challenge_async",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c9e235272cc1cb762a86b7b2fbc33dd2e3b4bc2ac0407f373040ed565a6b844"
+}

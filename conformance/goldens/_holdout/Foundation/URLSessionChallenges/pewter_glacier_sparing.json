@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/URLSessionChallenges/pewter_glacier_sparing",
+  "records": [
+    {
+      "key": "digestUse.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "digestUse.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "digestUse.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "digestUse.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "trustDefault.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "trustDefault.sender",
+      "kind": "value",
+      "value": ["use user=spare-pass isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "trustDefault.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "trustDefault.bytes",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "negotiateCancel.delegate",
+      "kind": "value",
+      "value": ["session-delegate sessionMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "negotiateCancel.sender",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "negotiateCancel.completion",
+      "kind": "value",
+      "value": "NSURLErrorDomain -999"
+    },
+    {
+      "key": "negotiateCancel.bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "formWaiting.asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "formWaiting.senderCallsWhileHeld",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "formWaiting.delegate",
+      "kind": "value",
+      "value": ["session-delegate taskMethod onDelegateQueue=false"]
+    },
+    {
+      "key": "formWaiting.sender",
+      "kind": "value",
+      "value": ["use user=courier isDelegateInstance=false isProposedInstance=false sameChallenge=true onClientThread=true"]
+    },
+    {
+      "key": "formWaiting.completion",
+      "kind": "value",
+      "value": "success"
+    },
+    {
+      "key": "formWaiting.bytes",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c63cf7ae23724ae47bd66fe713080559fa80cdadc1b43c8d11d1595b33f70b56"
+}
