@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/equality_miterLimit",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "140347c006b132ade3d798b6546082e76470c6945692d3d54ceda53ac82f424c"
+}

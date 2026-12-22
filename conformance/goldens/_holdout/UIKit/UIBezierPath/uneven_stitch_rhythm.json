@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/uneven_stitch_rhythm",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9cc31bd691051040d93948dee746cc06e79328a7255ebbdbf883649a3dce3d6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/equality_dash_phase",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c14355f04393b07e32456cb89865311839049374798e4f222a8fd3d49d07186"
+}

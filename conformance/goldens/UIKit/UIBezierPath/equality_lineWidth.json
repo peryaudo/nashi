@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/equality_lineWidth",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c44d22c659ff4bbfae58f6dad5e8b5f9875dd2830a4f9d40fd8451e754f29c39"
+}
