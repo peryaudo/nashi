@@ -95,6 +95,12 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
   (`type_id_object_subclasses`).
 - U11. Instances of Swift classes that do not descend from `NSObject` share an identifier, with each other
   and with `NSObject` (`type_id_swift_classes`).
+- U12. One object answers one identifier twice and two strings answer the same one; a string and a number,
+  and a number and data, answer different ones (`type_id_same_kind_objects`).
+- U13. The pointer of a non-empty `Data` is not nil and reads the data's bytes (`byte_pointer_contents`);
+  so does that of a `CGDataProvider`'s data made from 32 bytes, which has the identifier of data
+  (`byte_pointer_of_provider_data`). A `CFData` made from an `NSMutableData` after an append has the
+  appended bytes (`mutable_data_converted_after_append`).
 
 ## The target's answers
 
