@@ -212,14 +212,15 @@ class CheckOwners(unittest.TestCase):
 
     def test_coregraphics_change_checks_foundation_clients(self):
         modules = CHECK["affected_modules"]
-        available = {"Combine", "CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"}
+        available = {"Combine", "CoreFoundation", "CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"}
         for path in ("Sources/CoreGraphics/Geometry.swift",
                      "ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift"):
-            self.assertEqual(modules([path], available), ["CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"])
+            self.assertEqual(modules([path], available), ["CoreFoundation", "CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"])
             self.assertEqual(modules([path], {"Foundation"}), ["Foundation"])
         self.assertEqual(modules(["Sources/QuartzCore/Transform.swift"], available), ["QuartzCore", "UIKit"])
         self.assertEqual(modules(["Sources/Foundation/Date.swift"], available), ["Foundation", "ImageIO", "UIKit"])
         self.assertEqual(modules(["Sources/ImageIO/ImageIO.swift"], available), ["ImageIO", "UIKit"])
+        self.assertEqual(modules(["Sources/CoreFoundation/CoreFoundation.swift"], available), ["CoreFoundation"])
         self.assertEqual(modules(["Sources/Combine/Publisher.swift"], available), ["Combine"])
 
     def test_first_app_module_dependencies_select_clients(self):

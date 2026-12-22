@@ -21,7 +21,7 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/CoreGraphics/    the headers of Sources/CoreGraphics/include/CoreGraphics
     include/module.modulemap the module maps beside the staged headers
     include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Combine, CoreGraphics, Foundation, ImageIO,
-                             and the modules of the value types: _FoundationCollections, FoundationEssentials,
+                             CoreFoundation, and the modules of the value types: _FoundationCollections, FoundationEssentials,
                              FoundationInternationalization
     include/_FoundationCShims/, include/_foundation_unicode/   the C modules those two import
     lib/swift/               the Swift resource directory with this tree's libobjc and objcrt.o
@@ -32,6 +32,7 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
                              beyond the runtime library, libobjc
     lib/libCoreGraphics.so   Sources/CoreGraphics and the derived code of the module
     lib/libImageIO.so        Sources/ImageIO
+    lib/libCoreFoundation.so Sources/CoreFoundation
     lib/libFoundation.so     <foundation>/<part>/*.m, the assembly of the machine, and
                              <foundation>/<part>/*.swift, and the derived code of the module
     lib/lib_FoundationCollections.so, lib/libFoundationEssentials.so,
@@ -1024,6 +1025,9 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     codec_flags += [argument for flag in codec_cflags for argument in ("-Xcc", flag)]
     codec_flags += ["-Xlinker", "--no-as-needed", *codec_libraries, "-Xlinker", "--as-needed"]
     steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, codec_flags), threads, steps[-1:]))
+    core_foundation_directory = os.path.join(SOURCES, "CoreFoundation")
+    core_foundation_sources = [os.path.join(core_foundation_directory, name) for name in tree_files(core_foundation_directory, ".swift")]
+    steps.append(Step(lambda: swift_library("CoreFoundation", "CoreFoundation", core_foundation_sources, []), threads, steps[-1:]))
     codec_test = os.path.join(HERE, "Tests", "Programs", "ImageCodecs", "main.c")
     steps.append(Step(lambda: run([clang, "-target", triple, "-Wall", "-Werror",
                                   "-I", os.path.join(image_directory, "Codecs"), *codec_cflags,

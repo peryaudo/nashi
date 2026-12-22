@@ -2,6 +2,8 @@
 
 public import FoundationEssentials
 
+public typealias CFTypeID = UInt
+public typealias CFIndex = Int
 public typealias CFString = String
 public typealias CFData = Data
 public typealias CFTypeRef = AnyObject

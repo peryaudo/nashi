@@ -357,6 +357,43 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertEqual(identity.errors, "")
     }
 
+    func testImportCoreFoundationShowsTheTypeNamesOnTarget() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import CoreFoundation
+            let _: CFString.Type = CFString.self
+            let _: CFData.Type = CFData.self
+            let _: CFURL.Type = CFURL.self
+            let _: CFDictionary.Type = CFDictionary.self
+            let _: CFTypeID.Type = CFTypeID.self
+            let _: CFIndex.Type = CFIndex.self
+
+            """
+        let compiled = try build.compile(source, name: "import-corefoundation", with: build.below)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        XCTAssertTrue(try execute([compiled.program.path]).silentSuccess)
+    }
+
+    func testCoreFoundationTypeNamesAreUnambiguousBesideTheOtherFrameworks() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let imports = ["CoreFoundation", "CoreGraphics", "CoreText", "ImageIO", "Foundation", "UIKit"]
+        let source = imports.map { "import \($0)\n" }.joined() + """
+            let _: CFTypeID = UInt(0)
+            let _: CFIndex = Int(0)
+
+            """
+        let compiled = try build.compile(source, name: "import-corefoundation-beside", with: flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+    }
+
+    func testImportImageIOAloneStillShowsCFTypeID() throws {
+        let build = try ModuleBuild.made()
+        let compiled = try build.compile("import ImageIO\nlet _: CFTypeID = CGImageSourceGetTypeID()\n",
+                                         name: "imageio-typeid", with: build.below)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+    }
+
     func testUIKitReexportsQuartzCoreAndFoundation() throws {
         let build = try ModuleBuild.made()
         let source = """

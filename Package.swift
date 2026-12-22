@@ -35,8 +35,8 @@ let package = Package(
         .target(name: "Combine", dependencies: ["NashiRuntime"]),
         // ObjectiveC (Sources/ObjCRuntime) and Foundation (Sources/Foundation) need Objective-C interop,
         // which the official toolchain that builds this package does not have: Sources/ObjCRuntime/build-frameworks
-        // builds them, CoreGraphics (which Foundation re-exports), and ImageIO for the Nashi target with
-        // Nashi's compilers. The package holds their tests, which run that
+        // builds them, CoreGraphics (which Foundation re-exports), ImageIO, and CoreFoundation for the Nashi
+        // target with Nashi's compilers. The package holds their tests, which run that
         // build and the programs below each part's Tests/Programs against it. The tests of the bridge lie in their
         // part of Foundation, as a target of their own with a build of their own: a test target that another one
         // depends on is no longer run.

@@ -1,10 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 public import CoreGraphics
+@_exported import typealias CoreGraphics.CFTypeID
 internal import CNashiImageCodecs
 internal import NashiRuntime
 public import FoundationEssentials
-
-public typealias CFTypeID = UInt
 
 public typealias CFArray = [AnyHashable]
 

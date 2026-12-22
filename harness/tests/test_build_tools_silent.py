@@ -29,7 +29,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         (self.tree / "ThirdParty").mkdir()
         inventory = runpy.run_path(str(self.tree / "harness/target_modules.py"))
         self.target_modules = inventory["TARGET_SWIFT_MODULES"] + inventory["TARGET_EXECUTABLES"]
-        for module in ("ImageIO", "QuartzCore", *self.target_modules):
+        for module in ("ImageIO", "CoreFoundation", "QuartzCore", *self.target_modules):
             (self.tree / "Sources" / module).mkdir(parents=True)
         (self.tree / "Sources/NashiHost/Swift").mkdir()
         self.script("fake-swiftc", 'for arg in "$@"; do if [ "${output:-}" = yes ]; then touch "$arg"; exit 0; fi; if [ "$arg" = -o ]; then output=yes; fi; done; exit 1\n')
@@ -180,6 +180,15 @@ class CoreGraphicsDependencyTests(unittest.TestCase):
             self.assertEqual(len(imageio), 1)
             self.assertLess(commands.index(command), commands.index(imageio[0]))
             self.assertIn(str(ROOT / "Sources/ImageIO/ImageIO.swift"), imageio[0])
+            foundation = [invocation for invocation in commands
+                          if ("-module-name", "Foundation") in zip(invocation, invocation[1:])]
+            core_foundation = [invocation for invocation in commands
+                               if ("-module-name", "CoreFoundation") in zip(invocation, invocation[1:])]
+            self.assertEqual(len(foundation), 1)
+            self.assertEqual(len(core_foundation), 1)
+            self.assertLess(commands.index(command), commands.index(core_foundation[0]))
+            self.assertLess(commands.index(foundation[0]), commands.index(core_foundation[0]))
+            self.assertIn(str(ROOT / "Sources/CoreFoundation/CoreFoundation.swift"), core_foundation[0])
             self.assertEqual(command[0], str(compiler))
             pairs = list(zip(command, command[1:]))
             for package, directory in (("freetype2", "FreeType"), ("pixman-1", "Pixman")):

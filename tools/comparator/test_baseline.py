@@ -255,7 +255,7 @@ class Refuses(Baseline):
         self.assertIn(REFUSED, str(raised.exception))
 
     def test_nashi_target_frameworks_refuse_baseline(self):
-        for module in ("CoreGraphics", "ImageIO", "QuartzCore", "UIKit", "CoreText", "SwiftUI", "SwiftData", "UserNotifications", "NashiHost", "nashi"):
+        for module in ("CoreGraphics", "ImageIO", "CoreFoundation", "QuartzCore", "UIKit", "CoreText", "SwiftUI", "SwiftData", "UserNotifications", "NashiHost", "nashi"):
             with self.subTest(module=module):
                 with self.assertRaisesRegex(judge.ConformError, f"{module} is built for the Nashi target"):
                     judge.check_baseline(self.tree.root, f"{module}/A")

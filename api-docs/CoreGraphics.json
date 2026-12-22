@@ -14871,6 +14871,26 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "CoreGraphics/ImageDrawing",
       "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_rawValue"
+    },
+    {
+      "name": "CFTypeID",
+      "kind": "typealias",
+      "declaration": "typealias CFTypeID = UInt",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cftypeid",
+      "area": "CoreGraphics/CGColor",
+      "compileProbe": "ImageIO/ImageSource/compile_typealias_CFTypeID"
+    },
+    {
+      "name": "CFIndex",
+      "kind": "typealias",
+      "declaration": "typealias CFIndex = Int",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfindex",
+      "area": "CoreGraphics/CGColor",
+      "compileProbe": "CoreText/LineMeasure/compile_typealias_CFIndex"
     }
   ]
 }

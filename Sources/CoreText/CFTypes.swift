@@ -2,7 +2,6 @@
 
 import Foundation
 
-public typealias CFIndex = Int
 public typealias CFArray = NSArray
 public typealias CFAttributedString = NSAttributedString
 

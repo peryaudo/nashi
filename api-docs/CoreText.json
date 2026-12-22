@@ -1026,16 +1026,6 @@
       "compileProbe": "CoreText/LineMeasure/compile_CFURL_hashValue"
     },
     {
-      "name": "CFIndex",
-      "kind": "typealias",
-      "declaration": "typealias CFIndex = Int",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/corefoundation/cfindex",
-      "area": "CoreText/LineMeasure",
-      "compileProbe": "CoreText/LineMeasure/compile_typealias_CFIndex"
-    },
-    {
       "name": "CFRange",
       "kind": "struct",
       "declaration": "struct CFRange",

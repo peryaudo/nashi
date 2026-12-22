@@ -2626,16 +2626,6 @@
       "compileProbe": "ImageIO/ImageSource/compile_CFArray_hashValue"
     },
     {
-      "name": "CFTypeID",
-      "kind": "typealias",
-      "declaration": "typealias CFTypeID = UInt",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/corefoundation/cftypeid",
-      "area": "ImageIO/ImageSource",
-      "compileProbe": "ImageIO/ImageSource/compile_typealias_CFTypeID"
-    },
-    {
       "name": "CGImageDestination",
       "kind": "class",
       "declaration": "class CGImageDestination",
