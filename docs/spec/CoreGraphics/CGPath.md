@@ -476,6 +476,9 @@ Arcs in fuzz cases
 - A quarter arc alone under a rotation or a shear reports the box of its transformed control
   points, not a transformed box (`relative_box_rotated_quarter`, `relative_box_sheared_quarter`).
   So does a sheared full circle that follows a move (`arc_box_sheared_after_move`).
+  Awaiting the oracle: which sweeps of a lone arc report the transformed box
+  (`relative_box_sheared_three_quarters`, `relative_box_sheared_double_turn`), and a full turn
+  from π/3, whose computed sweep need not equal 2π exactly (`arc_box_sheared_offset_turn`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
