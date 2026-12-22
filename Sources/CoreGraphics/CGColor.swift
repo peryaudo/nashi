@@ -183,9 +183,9 @@ public final class CGColor: @unchecked Sendable, Hashable {
         matrix.map { $0[0] * rgb[0] + $0[1] * rgb[1] + $0[2] * rgb[2] }
     }
 
-    // Converts straight-alpha encoded components between the bitmap RGB spaces.
-    // Both curves are sRGB's, mirrored for negative extended values.
-    static func convertRGB(_ rgb: [Double], fromP3: Bool, toP3: Bool) -> [Double] {
+    // Converts encoded components between the bitmap RGB spaces. Both curves are
+    // sRGB's, mirrored for negative extended values.
+    package static func nashiConvertRGB(_ rgb: [Double], fromP3: Bool, toP3: Bool) -> [Double] {
         guard fromP3 != toP3 else { return rgb }
         return apply(fromP3 ? p3ToSRGB : sRGBToP3, rgb.map { linear($0, gray: false) }).map(encoded)
     }

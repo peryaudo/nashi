@@ -56,8 +56,45 @@ private func encodedData(_ bytes: UnsafeMutablePointer<UInt8>?, _ size: Int) -> 
     return Data(bytes: bytes, count: size)
 }
 
+// A half-float extended sRGB image becomes 16-bit Display P3 whose color
+// samples stay premultiplied (UIGraphicsImageRenderer memo U33). Components
+// outside that gamut are clipped.
+private func displayP3PNGData(_ image: CGImage) -> Data? {
+    let alphaInfo = image.alphaInfo
+    guard image.colorSpace?.name == CGColorSpace.extendedSRGB, image.decode == nil,
+          image.bitsPerComponent == 16, image.bitsPerPixel == 64,
+          image.bitmapInfo.contains(.floatComponents), image.bitmapInfo.rawValue & 0x7000 == 4096,
+          alphaInfo == .premultipliedLast || alphaInfo == .noneSkipLast,
+          let data = image.dataProvider?.data else { return nil }
+    let channels = alphaInfo == .premultipliedLast ? 4 : 3
+    var pixels: [UInt8] = []
+    pixels.reserveCapacity(image.width * image.height * channels * 2)
+    func append(_ value: Double) {
+        let sample = UInt16((value.isNaN ? 0 : min(1, max(0, value))) * 65535 + 0.5)
+        pixels.append(UInt8(sample >> 8))
+        pixels.append(UInt8(sample & 255))
+    }
+    for y in 0..<image.height {
+        for x in 0..<image.width {
+            let base = y * image.bytesPerRow + x * 8
+            guard base + 8 <= data.count else { return nil }
+            func component(_ index: Int) -> Double {
+                let offset = base + index * 2
+                return Double(Float16(bitPattern: UInt16(data[offset]) | UInt16(data[offset + 1]) << 8))
+            }
+            let color = CGColor.nashiConvertRGB([component(0), component(1), component(2)], fromP3: false, toP3: true)
+            color.forEach(append)
+            if channels == 4 { append(component(3)) }
+        }
+    }
+    var size = 0
+    let bytes = nashi_encode_png(pixels, image.width, image.height, UInt32(channels), 16, 1, &size)
+    return encodedData(bytes, size)
+}
+
 // Nil when the bitmap format has no encoder here.
 package func nashiPNGData(_ image: CGImage) -> Data? {
+    if image.bitmapInfo.contains(.floatComponents) { return displayP3PNGData(image) }
     guard let samples = BitmapSamples(image) else { return nil }
     var pixels = samples.color
     var channels = samples.channels
@@ -74,7 +111,7 @@ package func nashiPNGData(_ image: CGImage) -> Data? {
         channels += 1
     }
     var size = 0
-    let bytes = nashi_encode_png(pixels, image.width, image.height, UInt32(channels), &size)
+    let bytes = nashi_encode_png(pixels, image.width, image.height, UInt32(channels), 8, 0, &size)
     return encodedData(bytes, size)
 }
 

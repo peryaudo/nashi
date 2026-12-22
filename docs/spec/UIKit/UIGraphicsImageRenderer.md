@@ -312,6 +312,10 @@ Choices the target makes where nothing above decides:
 - `pngData` and `jpegData` of a bitmap with nothing drawn keep it gray.
 - `UIColor.set()`, `setFill()` and `setStroke()` with no current context change nothing. Settled by
   calling each with the stack empty and recording that the process goes on.
+- The extended-range PNG holds Display P3 samples, clipped to that gamut, under `cICP` alone, and
+  the color samples stay premultiplied: U33's info and half-alpha samples show both.
+- `jpegData` of a half-float bitmap traps. Settled by the frame, decoded image and samples of an
+  extended-range JPEG.
 - Traps (`nashiUnimplemented`): a range raw value outside -1...2 at rendering, a side over 2^20
   pixels, an image drawn from a half-float or Display P3 source into an automatic bitmap, and
   `allowsImageOutput`, `context(with:)` and `prepare(_:with:)` of the base `UIGraphicsRenderer`.

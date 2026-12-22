@@ -41,15 +41,22 @@ Other areas' members.
 
 Encoders.
 
-- `png_header`: traps in `UIImage.pngData()` for the extended range: there is no 16-bit encoder,
-  and the profile that `iCCP` holds is not recorded. For the 8-bit ranges the oracle also records
-  the chunks `IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` (U33); libpng writes `IHDR,sRGB,IDAT,IEND`.
-  The contents of `eXIf`, `pHYs` and `iDOT` are not recorded.
+- `png_header`: only the chunk lists differ; depth, color type, decoded image, samples and repeat
+  equality agree (U33). For the 8-bit ranges the oracle records
+  `IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` and the target writes `IHDR,sRGB,IDAT,IEND`; for the
+  extended range `IHDR,iCCP,cICP,eXIf,pHYs,iDOT,IDAT,IDAT,IEND` against `IHDR,cICP,IDAT,IEND`.
+  The contents of `iCCP`, `eXIf`, `pHYs` and `iDOT` are not recorded. A reader that ignores `cICP`
+  takes the target's extended-range samples for sRGB.
 - `jpeg_header`: at quality 0 the decoded samples differ; the encoder's quantization at each quality
   is not established. Nontransparent/opaque, first sample: oracle (0.458824, 0.243137, 0.74902),
   target (0.376471, 0.290196, 0.823529). Half-alpha sample: oracle (0.898039, 0.615686, 0.709804)
   nontransparent and (0.388235, 0.105882, 0.2) opaque; target (0.929412, 0.662745, 0.752941) and
   (0.427451, 0.160784, 0.25098).
+
+JPEG of a half-float image. `UIImage.jpegData` and the renderer's `jpegData` trap for the extended
+range, and for automatic range once wide colors are drawn. No golden settles it: `jpeg_header` and
+the quality probes record the standard range only, so neither the color space of the file, its
+profile nor its decoded samples are known.
 
 ## Open, not verified against the oracle (2026-12-22)
 

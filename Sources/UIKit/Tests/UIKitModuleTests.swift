@@ -2064,6 +2064,47 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(result.silentSuccess, result.everything)
     }
 
+    func testExtendedRangePNGKeepsDisplayP3In16Bits() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = """
+            import UIKit
+            @MainActor func verify() {
+                for opaque in [false, true] {
+                    let format = UIGraphicsImageRendererFormat()
+                    format.scale = 1
+                    format.opaque = opaque
+                    format.preferredRange = .extended
+                    let data = UIGraphicsImageRenderer(size: CGSize(width: 8, height: 4), format: format).pngData { c in
+                        let p3 = CGColorSpace(name: CGColorSpace.displayP3)!
+                        c.cgContext.setFillColor(CGColor(colorSpace: p3, components: [1, 0, 0, 1])!)
+                        c.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+                    }
+                    let bytes = [UInt8](data)
+                    precondition(bytes[24] == 16 && bytes[25] == (opaque ? 2 : 6), "depth \\(bytes[24]), type \\(bytes[25])")
+                    let cg = UIImage(data: data)!.cgImage!
+                    precondition(cg.bitsPerComponent == 16 && cg.colorSpace?.name == CGColorSpace.displayP3, "space")
+                    precondition(cg.alphaInfo == (opaque ? .none : .last), "alpha \\(cg.alphaInfo.rawValue)")
+                    let read = CGContext(data: nil, width: 8, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
+                                         space: CGColorSpace(name: CGColorSpace.displayP3)!,
+                                         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    read.draw(cg, in: CGRect(x: 0, y: 0, width: 8, height: 4))
+                    let samples = read.data!.assumingMemoryBound(to: UInt8.self)
+                    let red = (0..<4).map { samples[read.bytesPerRow + 4 + $0] }
+                    let untouched = (0..<4).map { samples[read.bytesPerRow + 24 + $0] }
+                    precondition(red == [255, 0, 0, 255], "red \\(red)")
+                    precondition(untouched == [0, 0, 0, opaque ? 255 : 0], "untouched \\(untouched)")
+                }
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "extended-png", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let result = try execute([program.path])
+        XCTAssertTrue(result.silentSuccess, result.everything)
+    }
+
     func testDrawHierarchyReportsUnsupportedContextAndBounds() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

@@ -17,7 +17,7 @@ typedef struct {
     unsigned char *pixels;
     size_t width, height, stride;
     unsigned depth, channels, gray, bitmap;
-    unsigned cmyk, palette_count, unsupported_profile;
+    unsigned cmyk, palette_count, unsupported_profile, display_p3;
     unsigned char palette[768];
 } NashiSourcePixels;
 
@@ -182,8 +182,23 @@ static inline void nashi_png_row(png_structp png, png_bytep row, png_uint_32 y, 
     }
 }
 
+// Whether a `cICP` chunk before the image data names Display P3.
+static inline int nashi_png_is_display_p3(const unsigned char *bytes, size_t size) {
+    size_t offset = 8;
+    while (size >= 12 && offset <= size - 12) {
+        uint32_t length = nashi_be32(bytes + offset);
+        const unsigned char *type = bytes + offset + 4;
+        if (length > size - offset - 12 || !memcmp(type, "IDAT", 4)) break;
+        if (!memcmp(type, "cICP", 4))
+            return length == 4 && !memcmp(type + 4, "\x0c\x0d\x00\x01", 4);
+        offset += (size_t)length + 12;
+    }
+    return 0;
+}
+
 static inline int nashi_source_png(const unsigned char *bytes, size_t size, NashiSourcePixels *out, int straight_alpha) {
     out->unsupported_profile = nashi_png_has_icc(bytes, size);
+    out->display_p3 = nashi_png_is_display_p3(bytes, size);
     png_structp png = png_create_read_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
     if (!png) return 0;
     png_infop info = png_create_info_struct(png);
@@ -212,6 +227,8 @@ static inline int nashi_source_png(const unsigned char *bytes, size_t size, Nash
         out->pixels = NULL;
         return 0;
     }
+    // A 16-bit Display P3 image keeps straight alpha (UIGraphicsImageRenderer memo U33).
+    if (out->display_p3 && out->depth == 16) straight_alpha = 1;
     // RGB with alpha is premultiplied; gray with alpha retains straight samples (U15, U25).
     if (straight_alpha && (out->bitmap & 31) == 1) {
         out->bitmap = (out->bitmap & ~31u) | 3u;
@@ -605,8 +622,9 @@ static inline void nashi_png_append(png_structp png, png_bytep data, size_t leng
     output->size += length;
 }
 
+// 16-bit samples are big-endian. `display_p3` tags the file with a `cICP` chunk.
 static inline unsigned char *nashi_encode_png(const unsigned char *pixels, size_t width, size_t height,
-                                              unsigned channels, size_t *size) {
+                                              unsigned channels, unsigned depth, int display_p3, size_t *size) {
     if (width > PNG_UINT_31_MAX || height > PNG_UINT_31_MAX) return NULL;
     png_structp png = png_create_write_struct(PNG_LIBPNG_VER_STRING, NULL, NULL, NULL);
     png_infop info = png ? png_create_info_struct(png) : NULL;
@@ -625,12 +643,14 @@ static inline unsigned char *nashi_encode_png(const unsigned char *pixels, size_
     png_set_write_fn(png, output, nashi_png_append, NULL);
     int type = channels == 4 ? PNG_COLOR_TYPE_RGB_ALPHA : channels == 3 ? PNG_COLOR_TYPE_RGB
         : channels == 2 ? PNG_COLOR_TYPE_GRAY_ALPHA : PNG_COLOR_TYPE_GRAY;
-    png_set_IHDR(png, info, (png_uint_32)width, (png_uint_32)height, 8, type, PNG_INTERLACE_NONE,
+    png_set_IHDR(png, info, (png_uint_32)width, (png_uint_32)height, (int)depth, type, PNG_INTERLACE_NONE,
                  PNG_COMPRESSION_TYPE_DEFAULT, PNG_FILTER_TYPE_DEFAULT);
-    if (channels >= 3) png_set_sRGB(png, info, PNG_sRGB_INTENT_PERCEPTUAL);
-    else png_set_gAMA_fixed(png, info, 45455);
+    if (channels < 3) png_set_gAMA_fixed(png, info, 45455);
+    else if (!display_p3) png_set_sRGB(png, info, PNG_sRGB_INTENT_PERCEPTUAL);
     png_write_info(png, info);
-    for (size_t y = 0; y < height; ++y) png_write_row(png, pixels + y * width * channels);
+    // PNG (Third Edition) cICP: P3-D65 primaries, sRGB transfer, RGB, full range.
+    if (display_p3) png_write_chunk(png, (png_const_bytep)"cICP", (png_const_bytep)"\x0c\x0d\x00\x01", 4);
+    for (size_t y = 0; y < height; ++y) png_write_row(png, pixels + y * width * channels * (depth / 8));
     png_write_end(png, info);
     png_destroy_write_struct(&png, &info);
     unsigned char *bytes = output->bytes;

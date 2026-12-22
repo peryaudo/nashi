@@ -270,7 +270,8 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
         }
     } else {
         space = CGColorSpace(name: decoded.gray != 0 ? CGColorSpace.genericGrayGamma2_2 :
-                              decoded.cmyk != 0 ? CGColorSpace.genericCMYK : CGColorSpace.sRGB)
+                              decoded.cmyk != 0 ? CGColorSpace.genericCMYK :
+                              decoded.display_p3 != 0 ? CGColorSpace.displayP3 : CGColorSpace.sRGB)
     }
     guard let provider = CGDataProvider(data: data), let space else { return nil }
     // U24: CMYK JPEG samples have reversed decode intervals with or without an Adobe marker.

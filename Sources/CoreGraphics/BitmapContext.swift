@@ -663,11 +663,12 @@ public final class CGContext: Hashable {
                 rgb = SIMD3(component(start), component(start+1), component(start+2))
             }
             var color = premultiplied ? rgb : rgb * a
-            if converting && a > 0 {
-                let straight = color / a
-                let converted = CGColor.convertRGB([straight.x, straight.y, straight.z], fromP3: fromP3, toP3: toP3)
-                color = SIMD3(min(1, max(0, converted[0])), min(1, max(0, converted[1])),
-                              min(1, max(0, converted[2]))) * a
+            if converting {
+                // The premultiplied values convert, then stay within alpha
+                // (UIGraphicsImageRenderer memo U33).
+                let converted = CGColor.nashiConvertRGB([color.x, color.y, color.z], fromP3: fromP3, toP3: toP3)
+                color = SIMD3(min(a, max(0, converted[0])), min(a, max(0, converted[1])),
+                              min(a, max(0, converted[2])))
             }
             return SIMD4(color.x, color.y, color.z, a)
         }
