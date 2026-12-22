@@ -1,0 +1,141 @@
+{
+  "probe": "SwiftUI/SystemFont/marble_orchard_lantern",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "a1": [31.0, 218.036377, 340.0, 28.0],
+        "a1.label": [31.0, 221.86971, 67.333333, 20.333333],
+        "a2": [31.0, 254.036377, 340.0, 28.0],
+        "a2.label": [31.0, 262.036377, 18.0, 12.0],
+        "b1": [31.0, 312.036377, 340.0, 31.0],
+        "b1.control": [89.333333, 312.036377, 281.666667, 31.0],
+        "b1.label": [31.0, 317.36971, 50.333333, 20.333333],
+        "b2": [31.0, 353.678792, 340.0, 31.0],
+        "b2.control": [79.666667, 353.678792, 291.333333, 31.0],
+        "b2.label": [31.0, 359.012126, 40.666667, 20.333333],
+        "c1": [31.0, 414.678792, 340.0, 31.0],
+        "c1.control": [91.666667, 414.678792, 279.333333, 31.0],
+        "c1.label": [31.0, 420.012126, 52.666667, 20.333333],
+        "c2": [31.0, 456.321208, 340.0, 31.0],
+        "d1": [31.0, 517.321208, 340.0, 31.0],
+        "d2": [31.0, 556.321208, 340.0, 28.0],
+        "d2.label": [31.0, 560.154541, 58.0, 20.333333],
+        "e1": [31.0, 614.321208, 340.0, 31.0],
+        "e1.control": [89.333333, 614.321208, 281.666667, 31.0],
+        "e1.label": [31.0, 619.654541, 50.333333, 20.333333],
+        "e2": [31.0, 655.963623, 340.0, 28.0],
+        "e2.label": [31.0, 659.796956, 67.333333, 20.333333]
+      }
+    },
+    {
+      "key": "controlCount",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "control0.class",
+      "kind": "value",
+      "value": "switch"
+    },
+    {
+      "key": "control0.frame",
+      "kind": "geometry",
+      "value": [310.0, 218.0, 63.0, 28.0]
+    },
+    {
+      "key": "control1.class",
+      "kind": "value",
+      "value": "switch"
+    },
+    {
+      "key": "control1.frame",
+      "kind": "geometry",
+      "value": [310.0, 254.0, 63.0, 28.0]
+    },
+    {
+      "key": "control2.class",
+      "kind": "value",
+      "value": "slider"
+    },
+    {
+      "key": "control2.frame",
+      "kind": "geometry",
+      "value": [89.333333, 312.0, 281.666667, 31.0]
+    },
+    {
+      "key": "control3.class",
+      "kind": "value",
+      "value": "slider"
+    },
+    {
+      "key": "control3.frame",
+      "kind": "geometry",
+      "value": [79.666667, 353.666667, 291.333333, 31.0]
+    },
+    {
+      "key": "control4.class",
+      "kind": "value",
+      "value": "slider"
+    },
+    {
+      "key": "control4.frame",
+      "kind": "geometry",
+      "value": [91.666667, 414.666667, 279.333333, 31.0]
+    },
+    {
+      "key": "control5.class",
+      "kind": "value",
+      "value": "slider"
+    },
+    {
+      "key": "control5.frame",
+      "kind": "geometry",
+      "value": [31.0, 456.333333, 340.0, 31.0]
+    },
+    {
+      "key": "control6.class",
+      "kind": "value",
+      "value": "slider"
+    },
+    {
+      "key": "control6.frame",
+      "kind": "geometry",
+      "value": [31.0, 517.333333, 340.0, 31.0]
+    },
+    {
+      "key": "control7.class",
+      "kind": "value",
+      "value": "switch"
+    },
+    {
+      "key": "control7.frame",
+      "kind": "geometry",
+      "value": [310.0, 556.333333, 63.0, 28.0]
+    },
+    {
+      "key": "control8.class",
+      "kind": "value",
+      "value": "slider"
+    },
+    {
+      "key": "control8.frame",
+      "kind": "geometry",
+      "value": [89.333333, 614.333333, 281.666667, 31.0]
+    },
+    {
+      "key": "control9.class",
+      "kind": "value",
+      "value": "switch"
+    },
+    {
+      "key": "control9.frame",
+      "kind": "geometry",
+      "value": [310.0, 656.0, 63.0, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d900b6b0f1ef1cd6128d8bfa71a8c80114fd0ec1f090fb0befb316418a545e69"
+}

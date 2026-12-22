@@ -1,0 +1,82 @@
+{
+  "probe": "SwiftUI/SystemFont/panel_rows_default_spacing_wide",
+  "records": [
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": {
+        "label1": [29.0, 369.744792, 80.666667, 15.666667],
+        "label2": [29.0, 404.047201, 42.666667, 15.666667],
+        "label3": [29.0, 443.067871, 36.0, 15.666667],
+        "label4": [29.0, 480.588542, 75.0, 15.666667],
+        "label5": [29.0, 516.588542, 94.666667, 15.666667],
+        "picker": [79.666667, 396.380534, 293.333333, 31.0],
+        "row1": [29.0, 363.578125, 344.0, 28.0],
+        "row2": [29.0, 396.380534, 344.0, 31.0],
+        "row3": [29.0, 435.401204, 344.0, 31.0],
+        "row4": [29.0, 474.421875, 344.0, 28.0],
+        "row5": [29.0, 510.421875, 344.0, 28.0],
+        "slider": [73.0, 435.401204, 300.0, 31.0],
+        "stack": [21.0, 363.578125, 360.0, 174.84375]
+      }
+    },
+    {
+      "key": "controlCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "control0.class",
+      "kind": "value",
+      "value": "switch"
+    },
+    {
+      "key": "control0.frame",
+      "kind": "geometry",
+      "value": [312.0, 363.666667, 63.0, 28.0]
+    },
+    {
+      "key": "control1.class",
+      "kind": "value",
+      "value": "segmented"
+    },
+    {
+      "key": "control1.frame",
+      "kind": "geometry",
+      "value": [79.666667, 396.333333, 293.333333, 32.0]
+    },
+    {
+      "key": "control2.class",
+      "kind": "value",
+      "value": "slider"
+    },
+    {
+      "key": "control2.frame",
+      "kind": "geometry",
+      "value": [73.0, 435.333333, 300.0, 31.0]
+    },
+    {
+      "key": "control3.class",
+      "kind": "value",
+      "value": "switch"
+    },
+    {
+      "key": "control3.frame",
+      "kind": "geometry",
+      "value": [312.0, 474.333333, 63.0, 28.0]
+    },
+    {
+      "key": "control4.class",
+      "kind": "value",
+      "value": "switch"
+    },
+    {
+      "key": "control4.frame",
+      "kind": "geometry",
+      "value": [312.0, 510.333333, 63.0, 28.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "283f623e78f6e8c3105676eed0c5c256cd62f984497dee79e028abd8c5b834d9"
+}
