@@ -55,3 +55,5 @@ These need a new probe; the target's behavior is in the memo under "Not probed".
 - A redraw that only clears, and a redraw that draws nothing over a background color.
 - A second drawing of an opaque view with a background color, without rendering between.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:991: `UIView.contentScaleFactor` of a plain view without `draw(_:)` after it was in a window and removed, with no scale assigned: the target gives 1; not observed.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:390: addSubview moving a still-marked drawing view from a hidden or zero-alpha container to a visible one in the same shown window: the target runs no drawing cycle for it; not verified against the oracle.
+- Review finding open, not verified against the oracle: `Sources/QuartzCore/CALayer.swift`:889: layer.contents assigned by app code on a drawing view with a background color, after it has drawn: the target's render(in:) omits the background color under the assigned image; not verified against the oracle.
