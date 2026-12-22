@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "project": "LaunchOrder.xcodeproj",
+  "target": "LaunchOrder",
+  "fixtures": [],
+  "logPrefix": "NASHI_LAUNCH: ",
+  "steps": [
+    {
+      "id": "launch",
+      "action": "launch",
+      "wait": {
+        "snapshot": {
+          "fixtures": [],
+          "changed": false,
+          "match": [
+            {"classes": ["UISearchTextField"], "width": [1, 1000], "height": [1, 1000], "region": [0, 0, 1, 1]}
+          ]
+        }
+      }
+    }
+  ]
+}
