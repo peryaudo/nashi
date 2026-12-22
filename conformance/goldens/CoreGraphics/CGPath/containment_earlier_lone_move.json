@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_earlier_lone_move",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": [0, 0, 1, 1, 1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4ca7548e86e8b1ad24d4da72ba29558e16999575a8d13c8428dea4df3a36d5a"
+}

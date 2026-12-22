@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_earlier_open_chord",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d5fe79f41283d963af4d696c368820ebe3abb3f02a47b09ae6664848eaed587"
+}

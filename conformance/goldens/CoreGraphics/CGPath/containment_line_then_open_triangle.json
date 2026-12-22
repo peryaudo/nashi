@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_line_then_open_triangle",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, false, false, true, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78f9eb058bc746d97d9e6f91d36eff993938eec0b69148d89a6ca6b029172ecf"
+}

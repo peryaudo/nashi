@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_two_open_triangles",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, true, false, false, true, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "479c7de94e9507dd790c6fc42a64290e674b8785ccac6e261889e8ee201517da"
+}

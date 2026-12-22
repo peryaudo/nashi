@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/walnut_ferry_unsealed_wedges",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, false, false, false, true, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60aa162fccf52615a7e2c7677084d0bb461834d50dc3cef6b76d1b12df6deb95"
+}
