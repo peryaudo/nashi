@@ -5,9 +5,9 @@ Spec memo for the image content of a `CALayer` and how `render(in:)` draws it (P
 a baseline area: nothing under `Sources/`). Documentation statements are own-words summaries of the
 cited pages.
 
-State of this memo (2026-12-19): the 169 public probes have oracle goldens. The observations below
-specify render(in:) on those inputs; the placement model follows the sampled results. Linux baseline
-results are recorded in [known gaps](../../known-gaps/QuartzCore/LayerContents.md).
+State of this memo (2026-12-21): the 169 public probes have oracle goldens. The observations below
+specify render(in:) on those inputs; the placement model follows the sampled results. What the target
+still gives differently is recorded in [known gaps](../../known-gaps/QuartzCore/LayerContents.md).
 
 ## Sources
 
@@ -458,6 +458,19 @@ and sample coordinates. The observations apply to the tested renderer and inputs
 - `minificationFilterBias` other than 0 with `trilinear`: the image of U23 with biases -1 and 1.
 - These properties under a transform, and layers with a mask or filters: the layouts above with a
   rotation of 90 degrees, and with each such property set.
+
+- The context `draw(in:)` receives from `display()`: the target gives it layer coordinates with y
+  running toward the last row of the image. A layer that fills one corner and records the pixels of
+  `contents` would settle it.
+- `display()` on a plain `CALayer`, on a subclass that does not override `draw(in:)`, on empty bounds
+  and on bounds of a fraction of a pixel; reading `contents` afterwards would settle each.
+- Neighbors sampled at the edge of a `contentsRect` (the target reads the whole image): a crop of a
+  ramp magnified, with every pixel recorded.
+- Unequal fixed parts of a center rectangle that do not fit (the target shrinks them in proportion):
+  center (0.125, 0.125, 0.25, 0.25) in a layer smaller than the fixed parts.
+- Reduction at interpolation `.none` (the target takes one source pixel), and scaling at `.low` and
+  `.medium`: the images of U22 and U23 under each quality.
+- Flipped geometry under `render(in:)` of a sublayer alone, and in point conversion.
 
 ## Probe coverage
 

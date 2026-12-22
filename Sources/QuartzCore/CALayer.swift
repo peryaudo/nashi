@@ -241,13 +241,20 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         return (outward, inward.reversed())
     }
+    private static func requireUnflipped(_ layers: [CALayer]) {
+        if layers.contains(where: { $0.parent?.isGeometryFlipped == true }) {
+            nashiUnimplemented("CALayer.isGeometryFlipped")
+        }
+    }
     open func convert(_ p: CGPoint, to l: CALayer?) -> CGPoint {
         let (outward, inward) = Self.conversionPaths(self, l)
+        Self.requireUnflipped(outward + inward)
         let rootPoint = outward.reduce(p) { Self.project($0, $1.parentMap) }
         return inward.reduce(rootPoint) { Self.unproject($0, $1.parentMap) }
     }
     open func convert(_ p: CGPoint, from l: CALayer?) -> CGPoint {
         let (outward, inward) = Self.conversionPaths(l, self)
+        Self.requireUnflipped(outward + inward)
         let rootPoint = outward.reduce(p) { Self.project($0, $1.parentMap) }
         return inward.reduce(rootPoint) { Self.unproject($0, $1.parentMap) }
     }
@@ -275,10 +282,40 @@ open class CALayer: NSObject, NSSecureCoding {
     private var displayPending = false
     open func display() {
         // UIImageView Q40: display leaves the selected image in contents.
-        guard displaysAssignedContents else { nashiUnimplemented("CALayer.display()") }
+        if displaysAssignedContents {
+            displayPending = false
+            return
+        }
+        // What a plain layer without a delegate keeps in contents is not observed.
+        guard type(of: self) != CALayer.self else { nashiUnimplemented("CALayer.display()") }
         displayPending = false
+        drawBackingStore()
     }
-    open func draw(in ctx: CGContext) { nashiUnimplemented("CALayer.draw(in:)") }
+    // The default draws nothing: https://developer.apple.com/documentation/quartzcore/calayer/draw(in:)
+    open func draw(in ctx: CGContext) {}
+
+    // LayerContents U33: the drawn pixels become contents; an opaque layer has no alpha.
+    private func drawBackingStore() {
+        if bounds.isEmpty {
+            contents = nil
+            return
+        }
+        let width = bounds.width * contentsScale, height = bounds.height * contentsScale
+        guard contentsScale > 0, width >= 1, height >= 1, width <= 16_384, height <= 16_384,
+              width == width.rounded(), height == height.rounded(),
+              bounds.minX.isFinite, bounds.minY.isFinite,
+              let context = CGContext(data: nil, width: Int(width), height: Int(height), bitsPerComponent: 8,
+                                      bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: (isOpaque ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue)
+        else { nashiUnimplemented("CALayer.display()") }
+        // Layer coordinates start at the first row of the image.
+        context.translateBy(x: 0, y: height)
+        context.scaleBy(x: contentsScale, y: -contentsScale)
+        context.translateBy(x: -bounds.minX, y: -bounds.minY)
+        draw(in: context)
+        guard let image = context.makeImage() else { nashiUnimplemented("CALayer.display()") }
+        contents = image
+    }
     open var mask: CALayer? {
         get { nashiUnimplemented("CALayer.mask") }
         set { nashiUnimplemented("CALayer.mask") }
@@ -331,17 +368,17 @@ open class CALayer: NSObject, NSSecureCoding {
         get { nashiUnimplemented("CALayer.backgroundFilters") }
         set { nashiUnimplemented("CALayer.backgroundFilters") }
     }
-    open var minificationFilterBias: Float {
-        get { nashiUnimplemented("CALayer.minificationFilterBias") }
-        set { nashiUnimplemented("CALayer.minificationFilterBias") }
-    }
+    // LayerContents U22 and U23: render(in:) takes neither filter from the layer.
+    open var magnificationFilter = CALayerContentsFilter.linear
+    open var minificationFilter = CALayerContentsFilter.linear
+    open var minificationFilterBias: Float = 0
     // LayerContents D16 and isOpaque_storage.
     open var isOpaque: Bool = false
-    open func contentsAreFlipped() -> Bool { nashiUnimplemented("CALayer.contentsAreFlipped()") }
-    open var isGeometryFlipped: Bool {
-        get { nashiUnimplemented("CALayer.isGeometryFlipped") }
-        set { nashiUnimplemented("CALayer.isGeometryFlipped") }
+    // LayerContents U7: each flipped layer from this one to the root turns it over.
+    open func contentsAreFlipped() -> Bool {
+        ancestry.filter { $0.isGeometryFlipped }.count.isMultiple(of: 2)
     }
+    open var isGeometryFlipped = false
     open var drawsAsynchronously: Bool {
         get { nashiUnimplemented("CALayer.drawsAsynchronously") }
         set { nashiUnimplemented("CALayer.drawsAsynchronously") }
@@ -428,10 +465,18 @@ open class CALayer: NSObject, NSSecureCoding {
         // negative crop dimensions standardize, and a negative scale uses natural size.
         guard contentsScale.isFinite else { nashiUnimplemented("CALayer.render(in:)") }
         if contentsRect.isEmpty || contentsScale == 0 { return }
-        guard !contentsUsesTemplate, contentsRect.standardized == unit,
-              contentsCenter == (contentsCapCenter ?? unit) else { nashiUnimplemented("CALayer.render(in:)") }
+        let caps = contentsCapInsets
+        // An image view's caps come with their own center; otherwise the layer's
+        // crop and center rectangles choose the parts.
+        let crop = contentsRect.standardized
+        let parts = caps == .zero && (crop != unit || contentsCenter != unit)
+        guard !contentsUsesTemplate, parts || (crop == unit && contentsCenter == (contentsCapCenter ?? unit)),
+              !parts || (contentsOrientation.isIdentity && !contentsSwapsAxes),
+              [crop.minX, crop.minY, crop.width, crop.height].allSatisfy({ $0.isFinite })
+        else { nashiUnimplemented("CALayer.render(in:)") }
         let scale = contentsScale < 0 ? 1 : contentsScale
-        var size = CGSize(width: CGFloat(image.width) / scale, height: CGFloat(image.height) / scale)
+        var size = CGSize(width: crop.width * CGFloat(image.width) / scale,
+                          height: crop.height * CGFloat(image.height) / scale)
         if contentsSwapsAxes { size = CGSize(width: size.height, height: size.width) }
         switch contentsGravity {
         case .resize: size = bounds.size
@@ -447,9 +492,11 @@ open class CALayer: NSObject, NSSecureCoding {
         case .right, .topRight, .bottomRight: x = bounds.maxX - size.width
         default: break
         }
+        // LayerContents U4 and U7: the vertical names follow contentsAreFlipped().
+        let flipped = contentsAreFlipped()
         switch contentsGravity {
-        case .bottom, .bottomLeft, .bottomRight: y = bounds.minY
-        case .top, .topLeft, .topRight: y = bounds.maxY - size.height
+        case .bottom, .bottomLeft, .bottomRight: y = flipped ? bounds.minY : bounds.maxY - size.height
+        case .top, .topLeft, .topRight: y = flipped ? bounds.maxY - size.height : bounds.minY
         default: break
         }
         ctx.saveGState()
@@ -459,8 +506,12 @@ open class CALayer: NSObject, NSSecureCoding {
         ctx.concatenate(contentsOrientation)
         // CGContext images have row zero at maximum y; layer contents have it at minimum y (U4, U6).
         ctx.concatenate(CGAffineTransform(a: 1, b: 0, c: 0, d: -1, tx: 0, ty: 1))
-        let caps = contentsCapInsets
-        if caps == .zero {
+        if parts {
+            // LayerContents D13: only a gravity that resizes divides the image.
+            let resizes = [.resize, .resizeAspect, .resizeAspectFill].contains(contentsGravity)
+            drawContentsParts(image, in: ctx, crop: crop, center: resizes ? contentsCenter : unit,
+                              size: size, scale: scale)
+        } else if caps == .zero {
             ctx.drawLayerImage(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
         } else {
             guard !contentsSwapsAxes, contentsOrientation.isIdentity else {
@@ -573,6 +624,102 @@ open class CALayer: NSObject, NSSecureCoding {
         }
     }
 
+    // One axis of a cropped image divided by its center rectangle, in source
+    // pixels relative to the crop and in destination fractions (U11, U12, U18-U21).
+    private struct ContentsAxis {
+        var source: [CGFloat]
+        var destination: [CGFloat]
+        let origin: CGFloat
+        let limit: Int
+        let deviceExtent: CGFloat
+
+        init(origin: CGFloat, length: CGFloat, center: (CGFloat, CGFloat), divided: Bool,
+             points: CGFloat, scale: CGFloat, limit: Int, deviceExtent: CGFloat) {
+            self.origin = origin
+            self.limit = limit
+            self.deviceExtent = deviceExtent
+            guard divided else {
+                source = [0, length]
+                destination = [0, 1]
+                return
+            }
+            var low = center.0 * length, high = (center.0 + center.1) * length
+            // U21: a zero extent counts as one source pixel around its place.
+            if center.1 == 0 {
+                low -= 0.5
+                high += 0.5
+            }
+            var leading = max(0, low) / scale, trailing = max(0, length - high) / scale
+            // Caps that do not fit shrink in proportion.
+            if leading + trailing > points {
+                let shrink = points / (leading + trailing)
+                leading *= shrink
+                trailing *= shrink
+            }
+            // A center outside the image leaves no cap on that side (U21).
+            source = [min(0, low), low, high, max(length, high)]
+            destination = [0, leading / points, 1 - trailing / points, 1]
+        }
+
+        func sample(_ coordinate: CGFloat, nearest: Bool) -> LayerImageAxisSample? {
+            var index = 0
+            for part in 0..<(destination.count - 1) where destination[part + 1] > destination[part] {
+                index = part
+                if coordinate < destination[part + 1] { break }
+            }
+            let fraction = (coordinate - destination[index]) / (destination[index + 1] - destination[index])
+            let length = source[index + 1] - source[index]
+            let position = origin + source[index] + fraction * length
+            guard position >= 0, position <= CGFloat(limit) else { return nil }
+            let ratio = (destination[index + 1] - destination[index]) * deviceExtent / length
+            if nearest || !(ratio < 1 - 1e-9) {
+                return LayerImageAxisSample(coordinate: position, offset: 0, count: limit,
+                                            deviceScale: max(1, ratio))
+            }
+            // A reduced part is filtered within its own whole pixels.
+            let start = origin + source[index]
+            guard start >= 0, start == start.rounded(), length == length.rounded(),
+                  start + length <= CGFloat(limit) else { nashiUnimplemented("CALayer.render(in:)") }
+            return LayerImageAxisSample(coordinate: fraction * length, offset: Int(start),
+                                        count: Int(length), deviceScale: ratio)
+        }
+    }
+
+    private func drawContentsParts(_ image: CGImage, in ctx: CGContext, crop: CGRect, center: CGRect,
+                                   size: CGSize, scale: CGFloat) {
+        let unit = CGRect(x: 0, y: 0, width: 1, height: 1)
+        let values = [center.origin.x, center.origin.y, center.size.width, center.size.height]
+        guard values.allSatisfy({ $0.isFinite }), center.size.width >= 0, center.size.height >= 0,
+              size.width > 0, size.height > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+        let transform = ctx.ctm
+        let width = CGFloat(image.width), height = CGFloat(image.height)
+        let horizontal = ContentsAxis(origin: crop.minX * width, length: crop.width * width,
+            center: (center.origin.x, center.size.width), divided: center != unit, points: size.width,
+            scale: scale, limit: image.width,
+            deviceExtent: (transform.a * transform.a + transform.b * transform.b).squareRoot())
+        let vertical = ContentsAxis(origin: crop.minY * height, length: crop.height * height,
+            center: (center.origin.y, center.size.height), divided: center != unit, points: size.height,
+            scale: scale, limit: image.height,
+            deviceExtent: (transform.c * transform.c + transform.d * transform.d).squareRoot())
+        let nearest = ctx.interpolationQuality == .none
+        ctx.drawLayerImage(image, in: unit) { u, v in
+            (horizontal.sample(u, nearest: nearest), vertical.sample(v, nearest: nearest), false)
+        }
+    }
+
+    // LayerContents D3 and U26: the border lies inside the bounds, above the sublayers.
+    private func renderBorder(in ctx: CGContext) {
+        guard borderWidth > 0, let borderColor else { return }
+        ctx.saveGState()
+        defer { ctx.restoreGState() }
+        ctx.setFillColor(borderColor)
+        ctx.beginPath()
+        ctx.addRect(bounds)
+        let inner = bounds.insetBy(dx: borderWidth, dy: borderWidth)
+        if !inner.isNull { ctx.addRect(inner) }
+        ctx.fillPath(using: .evenOdd)
+    }
+
     fileprivate var nashiGaussianBlur: CGFloat = 0
     fileprivate var nashiBlurOpaque = false
 
@@ -636,7 +783,9 @@ open class CALayer: NSObject, NSSecureCoding {
             return
         }
         guard !isHidden, opacity > 0 else { return }
-        guard borderWidth <= 0, CATransform3DIsIdentity(sublayerTransform) else {
+        // Only the square-cornered border of finite width is drawn.
+        guard borderWidth <= 0 || (borderWidth.isFinite && cornerRadius <= 0),
+              CATransform3DIsIdentity(sublayerTransform) else {
             nashiUnimplemented("CALayer.render(in:)")
         }
         ctx.saveGState()
@@ -664,12 +813,18 @@ open class CALayer: NSObject, NSSecureCoding {
                 nashiUnimplemented("CALayer.render(in:)")
             }
             ctx.saveGState()
+            // LayerContents U7: flipped geometry mirrors the sublayers within the bounds.
+            if isGeometryFlipped {
+                ctx.translateBy(x: 0, y: bounds.minY + bounds.maxY)
+                ctx.scaleBy(x: 1, y: -1)
+            }
             ctx.translateBy(x: child.position.x, y: child.position.y)
             ctx.concatenate(child.affineTransform())
             ctx.translateBy(x: -child.anchor.x, y: -child.anchor.y)
             child.renderSubtree(in: ctx)
             ctx.restoreGState()
         }
+        renderBorder(in: ctx)
         if translucent { ctx.endTransparencyLayer() }
     }
 }

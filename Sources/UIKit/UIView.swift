@@ -132,6 +132,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             UIApplication.shared.registerWindow(window)
             window.associateWindowScene(UIApplication.shared.windowScene)
         }
+        // LayerContents view_defaults: a plain view and its layer start opaque.
+        if type(of: self) == UIView.self { backingLayer.isOpaque = true }
         if self is UIImageView {
             isUserInteractionEnabled = false
             backingLayer.isOpaque = true
@@ -601,14 +603,15 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.layoutIfNeeded() }
     }
 
-    // UIImageView Q2, Q31. Other view types await their drawing implementation.
+    // UIImageView Q2, Q31 and LayerContents view_defaults. Other view types await
+    // their drawing implementation.
     open var isOpaque: Bool {
         get {
-            guard self is UIImageView else { nashiUnimplemented("UIView.isOpaque") }
+            guard self is UIImageView || type(of: self) == UIView.self else { nashiUnimplemented("UIView.isOpaque") }
             return layer.isOpaque
         }
         set {
-            guard self is UIImageView else { nashiUnimplemented("UIView.isOpaque") }
+            guard self is UIImageView || type(of: self) == UIView.self else { nashiUnimplemented("UIView.isOpaque") }
             layer.isOpaque = newValue
         }
     }

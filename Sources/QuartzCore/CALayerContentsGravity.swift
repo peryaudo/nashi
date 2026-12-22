@@ -19,3 +19,12 @@ public struct CALayerContentsGravity: RawRepresentable, Hashable, Sendable {
     internal static let values: Set<Self> = [.resize, .resizeAspect, .resizeAspectFill, .center,
         .left, .right, .top, .bottom, .topLeft, .topRight, .bottomLeft, .bottomRight]
 }
+
+// LayerContents U1.
+public struct CALayerContentsFilter: RawRepresentable, Hashable, Sendable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let linear = Self(rawValue: "linear")
+    public static let nearest = Self(rawValue: "nearest")
+    public static let trilinear = Self(rawValue: "trilinear")
+}

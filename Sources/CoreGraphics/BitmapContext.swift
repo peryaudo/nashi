@@ -49,7 +49,8 @@ package struct LayerImageAxisSample {
 
 // Each returned axis depends only on its corresponding coordinate. Alignment
 // may depend on both coordinates.
-package typealias LayerImageSourceMap = (CGFloat, CGFloat) -> (LayerImageAxisSample, LayerImageAxisSample, Bool)
+// A missing axis sample lies outside the image and draws nothing.
+package typealias LayerImageSourceMap = (CGFloat, CGFloat) -> (LayerImageAxisSample?, LayerImageAxisSample?, Bool)
 
 public final class CGContext: Hashable {
     private struct ImageAxisFilter {
@@ -84,6 +85,7 @@ public final class CGContext: Hashable {
         var blend = CGBlendMode.normal
         var clip: [UInt8]?
         var clipBounds: CGRect?
+        var quality = CGInterpolationQuality.default
     }
 
     private struct TransparencyLayer {
@@ -109,8 +111,8 @@ public final class CGContext: Hashable {
     public let bitmapInfo: CGBitmapInfo
     public let alphaInfo: CGImageAlphaInfo
     public var interpolationQuality: CGInterpolationQuality {
-        get { nashiUnimplemented("CGContext.interpolationQuality") }
-        set { nashiUnimplemented("CGContext.interpolationQuality") }
+        get { state.quality }
+        set { state.quality = newValue }
     }
 
     public init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
@@ -418,7 +420,11 @@ public final class CGContext: Hashable {
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
         let rect = rect.standardized
         guard !rect.isEmpty else { return }
-        guard drawingPixelBytes == 4, let space = image.colorSpace,
+        // LayerContents U29: a layer draws a mask as white with the inverse coverage.
+        let isMask = image.isMask
+        guard drawingPixelBytes == 4,
+              !isMask || (allowScaling && image.bitsPerComponent == 8 && image.bitsPerPixel == 8),
+              let space = isMask ? CGColorSpaceCreateDeviceGray() : image.colorSpace,
               let bytes = image.dataProvider?.data,
               image.decode == nil, !image.bitmapInfo.contains(.floatComponents),
               [CGColorSpaceModel.rgb, .monochrome, .indexed].contains(space.model),
@@ -448,6 +454,12 @@ public final class CGContext: Hashable {
             origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
         guard allowScaling || unitMapping else {
             nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+        }
+        // LayerContents U22: `.none` takes one source pixel; the other observed
+        // qualities, `.default` and `.high`, filter alike.
+        let nearestOnly = allowScaling && state.quality == .none
+        if allowScaling && !unitMapping && (state.quality == .low || state.quality == .medium) {
+            nashiUnimplemented("CGContext.interpolationQuality")
         }
         let horizontalScale = (a * a + b * b).squareRoot()
         let verticalScale = (c * c + d * d).squareRoot()
@@ -494,6 +506,7 @@ public final class CGContext: Hashable {
                 let low = Int(bytes[offset + (little16 ? 0 : 1)])
                 return Double(high*256+low)/65535
             }
+            if isMask { return SIMD4(repeating: 1 - component(0)) }
             let a = hasAlpha ? component(first ? 0 : components-1) : 1
             let start = first ? 1 : 0
             let rgb: SIMD3<Double>
@@ -690,12 +703,26 @@ public final class CGContext: Hashable {
                     let vertical: LayerImageAxisSample
                     let mappedAligned: Bool
                     if let sourceMap {
-                        (horizontal, vertical, mappedAligned) = sourceMap(u, v)
+                        let mapped = sourceMap(u, v)
+                        guard let first = mapped.0, let second = mapped.1 else {
+                            pixels[column] = 0
+                            maskPixels[column] = 0
+                            continue
+                        }
+                        (horizontal, vertical, mappedAligned) = (first, second, mapped.2)
                     } else {
                         horizontal = LayerImageAxisSample(coordinate: x, offset: 0, count: image.width, deviceScale: horizontalScale)
                         vertical = LayerImageAxisSample(coordinate: y, offset: 0, count: image.height, deviceScale: verticalScale)
                         mappedAligned = false
                     }
+                    if nearestOnly {
+                        // A boundary between two pixels takes the lower one (U21).
+                        func index(_ axis: LayerImageAxisSample, limit: Int) -> Int {
+                            let position = CGFloat(axis.offset) + axis.coordinate
+                            return max(0, min(limit - 1, Int((position - 1e-7).rounded(.up)) - 1))
+                        }
+                        rgba = sample(index(horizontal, limit: image.width), index(vertical, limit: image.height))
+                    } else {
                     let horizontalFilter = prepare(horizontal,
                         reducing: image.shouldInterpolate && horizontal.deviceScale < 1,
                         index: directAxes ? column : row, cache: &horizontalFilters, scratch: &horizontalScratch)
@@ -706,6 +733,7 @@ public final class CGContext: Hashable {
                         rgba = weightedSample(horizontalFilter, verticalFilter, aligned: mappedAligned)
                     } else {
                         rgba = filteredSample(horizontalFilter, verticalFilter)
+                    }
                     }
                 } else {
                     rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
