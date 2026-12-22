@@ -584,13 +584,16 @@ Each point names inputs that would settle it.
 - **Sizes that differ** (U29): the target composes on the finer count of each
   axis. A column is the one under the pixel's center; row `y` of `N` takes row
   `min(n - 1, floor((2 y n + N) / (2 N)))` of a side with `n` rows; and when
-  exactly one side has a single row, only row 0 shows. Heights 1 and 2, 2 and 5,
-  and 4 and 8, each in both directions, would settle the general rule.
+  exactly one side has a single row, only row 0 shows. This is not established.
+  (Image, mask) heights (1,2), (2,1), (2,5), (5,2), (4,8), (8,4) and (1,8), every
+  row of the finer grid sampled with distinct source colors and mask values per
+  row, would settle the general rule.
 - **16-bit gray keys** (U41): the target compares `ceil(sample / 257)`, which
-  agrees with the three recordings. Samples 256, 257, 258 and 16449 with ranges
-  `[1, 1]` and `[64, 64]` would tell it from other reductions to 8 bits.
+  agrees with the three recordings. Samples 0, 1, 255, 256, 257, 258, 16449 and
+  65535 with ranges `[0, 0]`, `[1, 1]`, `[63, 63]`, `[64, 64]` and `[255, 255]`
+  would tell it from other reductions to 8 bits.
 - **Negative fractional key bounds** (U42): the target truncates toward zero.
-  `[-10, -0.5]` with a sample 0 would settle it.
+  8-bit gray samples 0 and 1 with `[-10, -0.5]` and `[-0.5, 0]` would settle it.
 - **Decode on a 2- or 4-bit image mask** used as a clip: the target applies D3 and
   the decode to every sample, not the recorded middle values of U3. All samples
   under `[1, 0]` would settle it.
@@ -599,6 +602,10 @@ Each point names inputs that would settle it.
 - **Masked float sources** (U31): color is limited to the coverage instead of
   multiplied by it. A float source with color below 0.5 under a mask of 128 is
   such a sample (the recorded red 0.2 is unchanged); other float layouts are not observed.
+  Colors below, at and above the coverage at mask 0, 64, 128 and 255, for `noneSkipLast`
+  and `premultipliedLast`, would settle it.
+- **Cropping a masked image** whose mask has another size (U34): a crop of a 4 by 3
+  image with an 8 by 6 mask and with a 2 by 2 mask would settle it.
 
 ## Probe coverage
 
