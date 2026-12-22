@@ -1,0 +1,31 @@
+{
+  "probe": "CoreGraphics/BitmapContext/context_clockwise_turn_after_move",
+  "records": [
+    {
+      "key": "hasPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.0, 20.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": 1
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44b2db8a25877a2123d8c2898ea10f3cc78d03ffd1ee14985cd0629ceb0f24b6"
+}
