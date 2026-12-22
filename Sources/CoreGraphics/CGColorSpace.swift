@@ -242,9 +242,18 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     private func transfer(_ member: String) -> Transfer? {
         switch kind {
         case .system(let definition), .recreated(let definition): return definition.transfer
-        case .derived, .indexed: return nil
+        case .derived: return nil
+        case .indexed(let base, _):
+            base.requireStandardBase(member)
+            return nil
         case .profile: nashiUnimplemented(member)
         }
+    }
+
+    // An indexed space's HDR and range answers are observed only over a base with neither
+    // a transfer function nor extended range (memo, X6).
+    private func requireStandardBase(_ member: String) {
+        if transfer(member) != nil || usesExtendedRange { nashiUnimplemented(member) }
     }
 
     public func isHDR() -> Bool { transfer("CGColorSpace.isHDR()") != nil }
@@ -256,8 +265,11 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
     fileprivate var usesExtendedRange: Bool {
         switch kind {
         case .system(let definition): return definition.extended
-        case .recreated, .indexed: return false
+        case .recreated: return false
         case .derived(_, let variant): return variant != .linearized
+        case .indexed(let base, _):
+            base.requireStandardBase("CGColorSpaceUsesExtendedRange")
+            return false
         case .profile: nashiUnimplemented("CGColorSpaceUsesExtendedRange")
         }
     }
@@ -266,7 +278,8 @@ public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceIn
         switch kind {
         case .profile: return .unknown
         case .system(let definition) where definition.transfer != nil: return .unknown
-        case .system, .recreated, .derived, .indexed: return usesExtendedRange ? .unbounded : .unit
+        case .indexed: return .unit
+        case .system, .recreated, .derived: return usesExtendedRange ? .unbounded : .unit
         }
     }
 

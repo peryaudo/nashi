@@ -446,8 +446,10 @@ Choices of the implementation where nothing above decides:
 - The variants of an unnamed variant, of a space recreated from a linear or Lab profile, and the
   profile of an unnamed variant are unimplemented.
 - `CGColor` components in a Lab space, and outside 0 to 1 in an HDR space, are unimplemented.
-- Every indexed space gives false for the gamut, HDR, extended and transfer members, as X6 shows
-  for sRGB and Display P3. Recording them over an extended and an HDR base would settle the rest.
+- Every indexed space gives false for gamut and output support, as X6 shows for sRGB and Display
+  P3. Its HDR, extended-range and transfer members give false over a base with neither a transfer
+  function nor extended range, and are unimplemented over any other. Recording them over an
+  extended and an HDR base would settle those.
 - Conversion of an indexed color takes the first entry for index 0 and the last for any other, as
   X8 shows for tables of 3 and 5 entries. A table of 256 entries and a gray and a CMYK base would
   settle it.
