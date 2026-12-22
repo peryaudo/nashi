@@ -1615,7 +1615,7 @@ private struct SafeArea {
                     let layer: CALayer
                     if let resolved = color.color {
                         layer = CALayer()
-                        layer.backgroundColor = resolved.resolvedColor(with: UITraitCollection(userInterfaceStyle: environment.colorScheme == .dark ? .dark : .light)).cgColor
+                        layer.backgroundColor = environment.resolved(resolved).cgColor
                     } else {
                         layer = UnresolvedRedLayer()
                     }
@@ -2657,7 +2657,16 @@ internal nonisolated struct AppearanceEffectView<Content: View>: View, LayoutVie
     case section(header: ViewLayout, rows: [ListEntry])
 }
 
-private enum GroupedListKey: EnvironmentKey {
+private enum ListAppearance {
+    case insetGrouped, grouped, plain
+}
+
+private enum ListAppearanceKey: EnvironmentKey {
+    static let defaultValue = ListAppearance.insetGrouped
+}
+
+/// Set for the header of a section in a list, whose text has its own default font and color.
+internal enum ListHeaderKey: EnvironmentKey {
     static let defaultValue = false
 }
 
@@ -2668,8 +2677,14 @@ internal nonisolated struct ListStyleView<Content: View, Style: ListStyle>: View
 
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         var environment = environment
-        guard style is GroupedListStyle else { nashiUnimplemented("View.listStyle(_:)") }
-        environment[GroupedListKey.self] = true
+        let appearance: ListAppearance
+        switch style {
+        case is InsetGroupedListStyle: appearance = .insetGrouped
+        case is GroupedListStyle: appearance = .grouped
+        case is PlainListStyle: appearance = .plain
+        default: nashiUnimplemented("View.listStyle(_:)")
+        }
+        environment[ListAppearanceKey.self] = appearance
         return engine.build(content, node: node.child(0), environment: environment, revision: revision)
     }
 }
@@ -2687,18 +2702,20 @@ extension Section: LayoutView where Parent: View, Content: View, Footer: View {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let headerNode = node.child(0)
         let header: ViewLayout
+        var headerEnvironment = environment
+        if engine.isBuildingList || engine.isDiscoveringListRows { headerEnvironment[ListHeaderKey.self] = true }
         if engine.isDiscoveringListRows {
             let value: any View = (self.header as? any ListHeaderTuple)?.firstHeader ?? self.header
             if value is EmptyView {
                 header = ViewLayout()
             } else {
                 let deferred = ListDeferredRow(node: headerNode) {
-                    engine.build(value, node: headerNode, environment: environment, revision: revision)
+                    engine.build(value, node: headerNode, environment: headerEnvironment, revision: revision)
                 }
                 header = ViewLayout(count: 1, rowIdentity: ObjectIdentifier(headerNode), deferredRow: deferred)
             }
         } else {
-            header = engine.build(self.header, node: headerNode, environment: environment, revision: revision)
+            header = engine.build(self.header, node: headerNode, environment: headerEnvironment, revision: revision)
         }
         let contentNode = node.child(1)
         if engine.isBuildingList {
@@ -2935,7 +2952,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
         engine.isDiscoveringListRows = discovering
         engine.isBuildingList = prior
         engine.appendListUpdates(engine.takeUpdates(from: updatePosition))
-        let grouped = environment[GroupedListKey.self]
+        let appearance = environment[ListAppearanceKey.self]
         return ViewLayout(count: 1, isScrollingList: true, sizing: { offer in
             CGSize(width: idealDimension(offer.width), height: idealDimension(offer.height))
         }, draw: { rect, _ in
@@ -2984,11 +3001,14 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let intrinsic = layout.size(CGSize(width: proposal.width, height: CGFloat.nan))
                 return intrinsic.height > offered.height ? intrinsic : offered
             }
-            let margin: CGFloat = grouped ? 0 : 16
+            let margin: CGFloat = appearance == .insetGrouped ? 16 : 0
             let leading = margin + 16
+            let grouped = appearance == .grouped
+            let plain = appearance == .plain
             let width = max(0, viewport.width - 2 * leading)
-            let fill = UIColor(red: 242/255, green: 242/255, blue: 247/255, alpha: 1)
-            let separatorColor = UIColor(red: 60/255, green: 60/255, blue: 67/255, alpha: 0.12)
+            let fill = environment.resolved(plain ? .systemBackground : .systemGroupedBackground)
+            let rowColor = environment.resolved(plain ? .systemBackground : .secondarySystemGroupedBackground)
+            let separatorColor = environment.resolved(.separator)
             var sections: [(header: ViewLayout?, rows: [ViewLayout])] = []
             var pending: [ViewLayout] = []
             func flush() {
@@ -3063,7 +3083,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
             var headerGrowth: CGFloat = 0
             for (index, section) in sections.enumerated() {
                 var sectionHeaderGrowth: CGFloat = 0
-                if index > 0 && section.header != nil { y += 17.5 }
+                if section.header != nil { y += plain ? 22 : index > 0 ? 17.5 : 0 }
                 starts.append(alignPixel(y))
                 if var header = section.header {
                     let proposal = CGSize(width: width, height: 8)
@@ -3102,7 +3122,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                         headers.append(ListCell(layout: header, frame: frame, content: CGRect(x: leading, y: alignedY + (height - size.height)/2, width: size.width, height: size.height)))
                         y += height
                     }
-                } else if index != 0 || engine.navigationRegion?.hasLargeTitle != true { y += 35 }
+                } else if !plain && (index != 0 || engine.navigationRegion?.hasLargeTitle != true) { y += 35 }
                 if grouped && !section.rows.isEmpty { lines.append(CGRect(x: 0, y: alignPixel(y), width: viewport.width, height: 1)) }
                 for (rowIndex, entry) in section.rows.enumerated() {
                     let proposal = CGSize(width: width, height: 22)
@@ -3178,7 +3198,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 scroll.contentOffset = CGPoint(x: 0, y: -top)
                 scroll.hasLaidOut = true
             }
-            scroll.backgroundColor = sections.isEmpty ? .white : fill
+            scroll.backgroundColor = sections.isEmpty ? environment.resolved(.systemBackground) : fill
             for child in scroll.subviews { child.removeFromSuperview() }
             @MainActor func decoration(_ frame: CGRect, on parent: UIView, color: UIColor? = nil) -> UIView {
                 let view = ListDecoration(frame: frame)
@@ -3201,7 +3221,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let container = decoration(cell.frame, on: scroll)
                 // A removed row keeps its cell, hidden (search_transition_binding_update).
                 container.isHidden = cell.retired
-                if !grouped && !header && cell.frame.intersects(visible) {
+                if appearance == .insetGrouped && !header && cell.frame.intersects(visible) {
                     // A card cuts what its rows draw, at its sides and its rounded ends (List memo).
                     // A row out of sight draws no content and needs no clip.
                     nashiSetLayerClipPath(container.layer, SectionCardCorner.outline(container.bounds, corners: cell.corners))
@@ -3209,7 +3229,7 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 if !header {
                     let backing = decoration(container.bounds, on: container)
                     let white = UIView(frame: backing.bounds)
-                    white.backgroundColor = .white
+                    white.backgroundColor = rowColor
                     backing.addSubview(white)
                 }
                 let body = decoration(container.bounds, on: container)
@@ -3435,7 +3455,7 @@ internal nonisolated struct PaintedShape<S: Shape, Paint: ShapeStyle>: View, Lay
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
         let operation = stroke.map { ShapeOperation.stroke($0) } ?? .fill(fill!)
         let painted = (paint as? Color).map {
-            ShapePaint(operation: operation, color: $0.color?.resolvedColor(with: interfaceStyle(environment)))
+            ShapePaint(operation: operation, color: $0.color.map(environment.resolved))
         }
         return shapeLayout(shape, engine: engine, node: node, environment: environment, revision: revision, paint: painted, api: operation.api)
     }

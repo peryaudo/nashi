@@ -321,3 +321,26 @@ lightest in the dark style) and a background point beside it.
 
 The holdout set samples the hand-set fonts and the app's own settings with other strings, fonts and colors. It has no
 sample of the unset color.
+
+### Oracle answers
+
+The goldens of the `list_header_*` probes, recorded after the questions above, answer them for both styles.
+
+- Font: a string header and a `Text` header draw the box of a `.headline` row (`list_header_font_inset_grouped`, `list_header_font_plain`: the `Text` header's frame is 152.333 by 20.333, as
+  `.headline` and system 17 semibold; body is 145.667 wide). No case is changed. `header_font_environment` shows that the header's environment font stays nil, so this is the default of its text, not an
+  environment value.
+- Color (`list_header_color_*`): an unset header is (133, 133, 139) on (242, 242, 247) in the inset grouped style, (138, 138, 142) on white in the plain style, and (141, 141, 147) on black in the dark
+  style of both, which is `secondaryLabel` over the background. A `Text` set to `.primary` looks the same, and `.secondary` is `tertiaryLabel` over the background.
+- The app's settings (`list_header_settings_*`): a font or foreground set on the header's `Text` or on the list replaces the default.
+- Plain style: rows and headers begin 16 points from the side, a header has 22 points before it, the first included, and 10 around its text as in the inset grouped style; the background is white.
+
+The target gives the header text the headline font and `secondaryLabel` where the app set no font. The `.primary`, `.secondary` and foreground cases wait for `foregroundStyle`, which has no `api-docs`
+entry yet ([gaps](../../known-gaps/SwiftUI/List.md#section-header-text-and-styles-m14)). The color scheme of a window's content follows `UIWindow.overrideUserInterfaceStyle`.
+
+Not probed, with what the target does:
+
+- A section without a header in the plain style: no space before it. A list with such sections in the plain style would settle it.
+- The separators at a section's edges in the plain style: none. A snapshot of a plain list would settle it.
+- The row background in the dark style: `systemBackground` in the plain style, `secondarySystemGroupedBackground` otherwise. A sample point of a dark row would settle it.
+- A header of a section nested in a section, which is an ordinary row: it keeps the header's font and color. A recording of its text would settle it.
+

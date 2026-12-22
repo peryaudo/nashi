@@ -12,7 +12,7 @@ https://developer.apple.com/documentation/swiftui, whose topic lists name the re
   `onDelete`, `onMove`, `onInsert` and the other members of `DynamicViewContent`; `ForEach` does not conform to that protocol on the target.
 - Swipe actions: `swipeActions(edge:allowsFullSwipe:content:)`.
 - Refreshing: `View.refreshable(action:)` (declared) as a gesture, `EnvironmentValues.refresh`, `RefreshAction`.
-- Other styles: `.plain`, `.inset`, `.insetGrouped`, `.sidebar`, `.automatic` with `DefaultListStyle`, and those of other platforms, with their types. The default style is reached by setting no style.
+- Other styles: `.inset`, `.sidebar`, `.automatic` with `DefaultListStyle`, and those of other platforms, with their types. The default style, which is also `.insetGrouped`, is reached by setting no style.
   `ListStyle` has no public requirement, so an app's own type can conform to it on the target.
 
 ## Not named by the goal
@@ -29,6 +29,18 @@ https://developer.apple.com/documentation/swiftui, whose topic lists name the re
 
 The entries of `List`, `Section` and `ListStyle` are under `SwiftUI/ListType`, `SwiftUI/Section` and `SwiftUI/ListStyle`, which are not target areas, with `membersTranscribed` false. What is missing
 stays so until these areas are queued.
+
+## Section header text and styles (M14)
+
+The behavior is in [the memo](../../spec/SwiftUI/List.md#section-header-text-m14).
+
+- All eight `SwiftUI/SystemFont/list_header_*` probes do not build on the target: the two `_font_` probes use `Font.system(size:weight:)`, and the four `_color_` and two `_settings_` probes use
+  `foregroundStyle(_:)` with `.primary`, `.secondary` and `.red`. None of these has an `api-docs` entry, so they are not declared. `Color.red` as a `Color` view is also unresolved there.
+- The width of a header's text differs by the advance widths of the replacement font, whose semibold is its bold face: `list_section_titles` records 94 points for the `Text` header and the target
+  gives 95.333.
+- A plain list's header does not stay at the top while its section scrolls on the target (S7 records that the header leaves the visible set; a pinned header is not probed).
+- In the dark style only the content SwiftUI draws follows the window: UIKit views with dynamic colors, the navigation bar and the scrolling large title keep their light colors.
+  `overrideUserInterfaceStyle` traps on a view other than a window.
 
 ## Not verified against the oracle
 

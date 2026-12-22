@@ -6,7 +6,7 @@ System-font probes accompany [SwiftUI/Text](Text.md). The refreshed probe set es
 - `bold_styles`: each of the refreshed oracle and target `Font` and `Text` equality comparisons distinguishes the emphasis and explicit weight values. The bold caption2 sample still measures 41.666667 points on the oracle and 39.333333 on the target. The two system weights use the same configured bold face, and its glyph widths differ from the oracle font. The exact rendered weight cannot be independently identified by the public APIs in scope.
 - `unknown_face_comparison`: the oracle records widths 41, 68 and 108.666667 at 12, 20 and 32 points, with width comparisons to different system weights varying by size. The target uses the configured system fallback, whose regular-through-medium weights share a face. For example, the oracle records false for the comparison with medium at 12 and regular at 20, while the target records true. The comparisons do not uniquely identify the oracle fallback face, and its precise metrics remain open.
 
-- `list_section_titles`: the oracle records an explicit Text header width of 94 points, while the target records 91.333333. The remaining frame coordinates, row body counts and scroll geometry agree. The width depends on the configured system font metrics, which still differ from the oracle.
+- `list_section_titles`: the oracle records an explicit Text header width of 94 points, while the target, which draws the header in its headline font, records 95.333333. The remaining frame coordinates, row body counts and scroll geometry agree. The width depends on the configured system font metrics, which still differ from the oracle.
 
 The preceding SearchableField run also includes nineteen resting search, toolbar and refresh snapshots. `resting_searchable_untitled` passes and eighteen titled snapshots retain the large and inline navigation title width discrepancies. Their names, expected and actual measurements are recorded in [SearchableField.md](SearchableField.md#revised-probe-results). The judge reports 17/38 passing overall.
 
@@ -246,3 +246,9 @@ width rule for all inputs. See [NavigationStack](../../spec/SwiftUI/NavigationSt
 - `lone_narrow_button_points` fails at `at340` and `at389`, two points just outside the shape: the oracle records (235, 235, 240) and
   (236, 236, 241), the material's shadow over the grouped background, and the target gives the background (242, 242, 247). The shadow is not
   drawn (PROMPT.md §8, L5). Its six points inside the shape agree.
+
+## Section header probes (M14)
+
+The eight `list_header_*` probes do not build on the target: `list_header_font_inset_grouped` and `list_header_font_plain` wait for `Font.system(size:weight:)`; `list_header_color_inset_grouped_dark`,
+`list_header_color_inset_grouped_light`, `list_header_color_plain_dark`, `list_header_color_plain_light`, `list_header_settings_inset_grouped` and `list_header_settings_plain` wait for
+`foregroundStyle(_:)`. See [List](List.md#section-header-text-and-styles-m14).

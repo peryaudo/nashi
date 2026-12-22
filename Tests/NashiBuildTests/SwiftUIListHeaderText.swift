@@ -1,0 +1,156 @@
+// SPDX-License-Identifier: Apache-2.0
+import SwiftUI
+import UIKit
+import CoreGraphics
+
+private struct Frames: PreferenceKey {
+    static let defaultValue: [String: CGRect] = [:]
+    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) {
+        value.merge(nextValue(), uniquingKeysWith: { _, new in new })
+    }
+}
+
+@MainActor private final class Measurements {
+    var frames: [String: CGRect] = [:]
+}
+
+private extension View {
+    func measured(_ key: String) -> some View {
+        background {
+            GeometryReader { proxy in
+                Color.clear.preference(key: Frames.self, value: [key: proxy.frame(in: .global)])
+            }
+        }
+    }
+}
+
+private struct Screen {
+    let frames: [String: CGRect]
+    let pixels: [UInt8]
+    let width: Int
+
+    /// The color at a point, read from the pixels drawn at scale 3.
+    func color(_ x: CGFloat, _ y: CGFloat) -> [Int] { pixel(Int(x * 3), Int(y * 3)) }
+
+    private func pixel(_ x: Int, _ y: Int) -> [Int] {
+        (0..<3).map { Int(pixels[(y * width + x) * 4 + $0]) }
+    }
+
+    /// The pixel of a measured box that differs most from the screen's left edge beside it.
+    func ink(_ key: String) -> [Int] {
+        let frame = frames[key]!
+        let background = color(2, frame.midY)
+        var result = background
+        func distance(_ color: [Int]) -> Int { zip(color, background).map { abs($0 - $1) }.reduce(0, +) }
+        for y in Int(frame.minY * 3)..<Int(frame.maxY * 3) {
+            for x in Int(frame.minX * 3)..<Int(frame.maxX * 3) where distance(pixel(x, y)) > distance(result) {
+                result = pixel(x, y)
+            }
+        }
+        return result
+    }
+
+    func background(beside key: String) -> [Int] { color(2, frames[key]!.midY) }
+}
+
+@main @MainActor struct ListHeaderText {
+    static func main() {
+        for dark in [false, true] {
+            defaults(.insetGrouped, dark: dark, background: dark ? [0, 0, 0] : [242, 242, 247],
+                     header: dark ? [141, 141, 147] : [133, 133, 139], row: dark ? [28, 28, 30] : [255, 255, 255])
+            defaults(.plain, dark: dark, background: dark ? [0, 0, 0] : [255, 255, 255],
+                     header: dark ? [141, 141, 147] : [138, 138, 142], row: dark ? [0, 0, 0] : [255, 255, 255])
+        }
+        appFont()
+        outsideList()
+    }
+
+    private static func screen<V: View>(_ root: V, dark: Bool = false) -> Screen {
+        let read = Measurements()
+        let host = UIHostingController(rootView: root.onPreferenceChange(Frames.self) { read.frames = $0 })
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 640))
+        window.overrideUserInterfaceStyle = dark ? .dark : .light
+        window.rootViewController = host
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil }
+        window.layoutIfNeeded()
+        let size = host.view.bounds.size
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 3
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            _ = host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
+        }
+        let width = Int(size.width) * 3, height = Int(size.height) * 3
+        var bytes = [UInt8](repeating: 0, count: width * height * 4)
+        bytes.withUnsafeMutableBytes { buffer in
+            let context = CGContext(data: buffer.baseAddress, width: width, height: height, bitsPerComponent: 8,
+                                    bytesPerRow: width * 4, space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            context.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: width, height: height))
+        }
+        return Screen(frames: read.frames, pixels: bytes, width: width)
+    }
+
+    private static func near(_ left: [Int], _ right: [Int], _ message: String) {
+        precondition(zip(left, right).allSatisfy { abs($0 - $1) <= 1 }, "\(message): \(left) is not \(right)")
+    }
+
+    private static func defaults<S: ListStyle>(_ style: S, dark: Bool, background: [Int], header: [Int], row: [Int]) {
+        let title = "Marsh Quail"
+        let result = screen(List {
+            Section(title) {
+                Text(verbatim: title).font(.headline).measured("headline")
+                Text(verbatim: title).font(.body).measured("body")
+            }
+            Section {
+                Color(UIColor.blue).frame(width: 10, height: 10)
+            } header: {
+                Text(verbatim: title).measured("header")
+            }
+        }.listStyle(style), dark: dark)
+        let size = result.frames["header"]!.size
+        precondition(size == result.frames["headline"]!.size, "A header's text has the headline font")
+        precondition(size.width != result.frames["body"]!.width, "The comparison tells the two fonts apart")
+        near(result.ink("header"), header, "A header's text color")
+        near(result.background(beside: "header"), background, "The list's background")
+        let body = result.frames["body"]!
+        near(result.color(body.maxX + 40, body.midY), row, "A row's background")
+        near(result.ink("body"), dark ? [255, 255, 255] : [0, 0, 0], "A row's text keeps the label color")
+    }
+
+    private static func appFont() {
+        let title = "Marsh Quail"
+        let result = screen(List {
+            Section {
+                Text(verbatim: title).font(.title).measured("title")
+            } header: {
+                Text(verbatim: title).measured("inherited")
+            }
+            Section {
+                Color(UIColor.blue).frame(width: 10, height: 10)
+            } header: {
+                Text(verbatim: title).font(.footnote).measured("own")
+            }
+            Section {
+                Text(verbatim: title).font(.footnote).measured("footnote")
+            }
+        }.font(.title))
+        precondition(result.frames["inherited"]!.size == result.frames["title"]!.size, "The app's inherited font wins")
+        precondition(result.frames["own"]!.size == result.frames["footnote"]!.size, "The header text's own font wins")
+    }
+
+    private static func outsideList() {
+        let title = "Marsh Quail"
+        let result = screen(VStack {
+            Section {
+                Text(verbatim: title).font(.body).measured("body")
+            } header: {
+                Text(verbatim: title).measured("header")
+            }
+        })
+        precondition(result.frames["header"]!.size == result.frames["body"]!.size, "No header font outside a list")
+        near(result.background(beside: "header"), [255, 255, 255], "The hosting view's light background")
+        near(screen(Text(verbatim: title).measured("text"), dark: true).background(beside: "text"), [0, 0, 0],
+             "The hosting view follows the window's dark style")
+    }
+}

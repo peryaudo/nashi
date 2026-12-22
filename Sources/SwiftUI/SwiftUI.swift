@@ -456,6 +456,14 @@ public struct GroupedListStyle: ListStyle {
     public init() {}
 }
 
+public struct InsetGroupedListStyle: ListStyle {
+    public init() {}
+}
+
+public struct PlainListStyle: ListStyle {
+    public init() {}
+}
+
 @frozen public struct HorizontalAlignment: BitwiseCopyable, Equatable, Sendable {
     @usableFromInline internal let fraction: CGFloat
     public static let leading = HorizontalAlignment(fraction: 0.0)
@@ -514,6 +522,14 @@ public protocol ListStyle {}
 
 extension ListStyle where Self == GroupedListStyle {
     public static var grouped: GroupedListStyle { GroupedListStyle() }
+}
+
+extension ListStyle where Self == InsetGroupedListStyle {
+    public static var insetGrouped: InsetGroupedListStyle { InsetGroupedListStyle() }
+}
+
+extension ListStyle where Self == PlainListStyle {
+    public static var plain: PlainListStyle { PlainListStyle() }
 }
 
 @frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringInterpolation {

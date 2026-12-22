@@ -55,6 +55,13 @@ extension Font {
     }
 }
 
+extension EnvironmentValues {
+    /// A dynamic color as it looks in this environment's color scheme.
+    internal func resolved(_ color: UIColor) -> UIColor {
+        color.resolvedColor(with: UITraitCollection(userInterfaceStyle: colorScheme == .dark ? .dark : .light))
+    }
+}
+
 extension Text {
     internal func resolvedContent(in environment: EnvironmentValues) -> String {
         guard let localized else { return content }
@@ -67,7 +74,7 @@ extension Text {
     }
 
     internal func resolvedFont(in environment: EnvironmentValues) -> (font: UIFont, face: FontFace) {
-        var font = (selectedFont ?? environment.font) ?? .body
+        var font = (selectedFont ?? environment.font) ?? (environment[ListHeaderKey.self] ? .headline : .body)
         if emphasis { font = font.bold() }
         if let weight { font = font.weight(weight) }
         return font.resolved(environment.sizeCategory)
@@ -190,7 +197,7 @@ extension Text {
         let layout = layout(text, font: font, face: face, proposal: rect.size,
                             alignment: environment.multilineTextAlignment, direction: environment.layoutDirection)
         context.scaleBy(x: scale, y: scale)
-        context.setFillColor(gray: environment.colorScheme == .dark ? 1 : 0, alpha: 1)
+        context.setFillColor(environment.resolved(environment[ListHeaderKey.self] ? .secondaryLabel : .label).cgColor)
         let fallback = font.fontDescriptor.symbolicTraits.contains(.traitBold) ? SystemFontFaces.bold : SystemFontFaces.regular
         for (line, frame) in layout.lines {
             var x = rect.minX - visible.minX + frame.minX
