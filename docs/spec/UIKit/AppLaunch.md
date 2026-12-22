@@ -536,6 +536,12 @@ first showing or a replacement on a shown window. `root_will_disappear_take_outg
 visible windows replace its root Y by Z while Y's `viewWillDisappear(_:)` makes Y the root of the first. Their answers
 are under Q12 and Q17. The holdout samples these cases with other window frames.
 
+`layout_order_two_key_shows` and `layout_order_key_then_visible` show the later-created of two windows first and the
+earlier one second in the same turn, the second by `makeKeyAndVisible()` or by `isHidden = false`. They record both
+roots' appearance and layout callbacks after the run loop, with no snapshot, to separate showing order from creation
+order and key status. They have no oracle answer yet; until then the target's order there is not verified. The holdout
+samples one of these cases with other window frames.
+
 ## Standalone launch
 
 Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
