@@ -12,13 +12,13 @@
     {
       "key": "ownTextHeaderInk",
       "kind": "geometry",
-      "value": [18.0, 101.0, 184.5, 25.0]
+      "value": [18.0, 101.0, 184.333333, 24.666667]
     },
     {
       "key": "ownTextHeaderColors",
       "kind": "sample",
       "value": [
-        [1.0, 0.137255, 0.152941, 1.0],
+        [1.0, 0.219608, 0.235294, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
@@ -34,26 +34,26 @@
     {
       "key": "listFontStringHeaderInk",
       "kind": "geometry",
-      "value": [18.0, 101.0, 184.5, 25.0]
+      "value": [18.0, 101.0, 184.333333, 24.666667]
     },
     {
       "key": "listFontStringHeaderColors",
       "kind": "sample",
       "value": [
-        [0.490196, 0.490196, 0.505882, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
     {
       "key": "listFontTextHeaderInk",
       "kind": "geometry",
-      "value": [18.0, 240.0, 184.5, 25.0]
+      "value": [18.0, 240.333333, 184.333333, 24.666667]
     },
     {
       "key": "listFontTextHeaderColors",
       "kind": "sample",
       "value": [
-        [0.494118, 0.494118, 0.513725, 1.0],
+        [0.541176, 0.541176, 0.556863, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
@@ -69,31 +69,31 @@
     {
       "key": "listColorStringHeaderInk",
       "kind": "geometry",
-      "value": [17.5, 97.5, 122.0, 16.0]
+      "value": [17.333333, 97.333333, 122.0, 16.333333]
     },
     {
       "key": "listColorStringHeaderColors",
       "kind": "sample",
       "value": [
-        [1.0, 0.14902, 0.164706, 1.0],
+        [1.0, 0.219608, 0.235294, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     },
     {
       "key": "listColorTextHeaderInk",
       "kind": "geometry",
-      "value": [17.5, 211.5, 122.0, 16.5]
+      "value": [17.333333, 211.666667, 122.0, 16.333333]
     },
     {
       "key": "listColorTextHeaderColors",
       "kind": "sample",
       "value": [
-        [1.0, 0.137255, 0.156863, 1.0],
+        [1.0, 0.219608, 0.235294, 1.0],
         [1.0, 1.0, 1.0, 1.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "24a8a50d5fa85392ea653db765753be8523bfbadeff3cef9ece9e6c9dd8f473e"
+  "source_sha256": "2160a5427a9d7bef5dbafb15f7e0e5703b6829f986eabe1bff7708a17e51a557"
 }
