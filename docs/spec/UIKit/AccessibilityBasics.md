@@ -163,32 +163,7 @@ service, or some other state activates the properties. In particular, [tree] est
 fields on that recording, but supplies no ordinary nonempty `UILabel` comparison from which to infer an
 activation rule for labels in general.
 
-Use the four standalone fixture variants specified in
-[SessionRequests](../NashiHost/SessionRequests.md#standalone-accessibility-fixture-for-the-first-screen-finding)
-for inline and expanded navigation titles at zero and nonzero window origins. In addition to their existing
-switch and title samples, include these ordinary views in the fixture's window after `viewDidAppear(_:)`:
-
-- A `UILabel(frame: CGRect(x: 20, y: 210, width: 150, height: 24))` with `text = "Ordinary label"`.
-- A second `UILabel(frame: CGRect(x: 20, y: 240, width: 150, height: 24))` with `text = ""`.
-- A `UIView(frame: CGRect(x: 20, y: 270, width: 150, height: 24))`.
-
-Keep references to those views and add them directly to the window so their geometry does not depend on
-SwiftUI list layout. Leave all five accessibility properties unwritten. Use the fixture's `fields(_:window:)`
-for each of these references, with separate `ordinaryLabel`, `emptyLabel` and `plainView` keys in the JSON
-marker. Keep the marker itself out of this set. Record the five public properties on the ordinary views
-before attachment as well, then retain the first sample after attachment and the later sample accompanying
-the scenario snapshot, with the actual window frame and root-relative frames recorded for the attached views.
-For matching navigation labels, retain the fixture's text, font point size and hidden state to distinguish the
-inline and expanded instances. Compare the direct element flags, labels, values, raw traits and accessibility
-frames with the snapshot entries for those same views. In particular, test whether the nonempty ordinary label
-has `staticText`, whether the title has `header` alone or in combination with `staticText`, whether either
-kind derives a label, and whether the frames track the window offset. An empty-label or plain-view entry
-would also be evidence about the activation rule.
-
-These standalone observations require app-scenario requests by the flow or console. An area request for
-`UIKit/AccessibilityBasics` runs the existing host-window probes and cannot obtain those observations.
-This item's goal explicitly keeps the probes unchanged. Pending the standalone results, the host-window
-answers and the recorded-tree gaps remain the applicable evidence.
+The [own-source standalone fixture](#own-source-standalone-fixture) is the capture input the flow records.
 
 ## Not probed
 
@@ -240,26 +215,13 @@ The protected sources are under `conformance/holdout/`.
 
 ## Own-source standalone fixture
 
-`Tests/AccessibilitySessionApp` contains the standalone observation app and its
-launch-only scenario. The ordinary views and controls are mounted alongside
-UIKit and SwiftUI navigation controllers with separately named inline and
-large titles. The app leaves accessibility properties unwritten and logs the
-five direct public reads, root-relative frame, and visibility for each sample.
-For navigation titles it also records the matching label's font size. The
-scenario selects the same `NASHI_LAUNCH: ` lines as the separate launch log,
-including changed samples as the scenario settles. A stable snapshot can be
-compared to the last sample without assuming that the first active callback
-already has the same accessibility state.
+`Tests/AccessibilitySessionApp` is a standalone app with a launch-only scenario. It mounts a nonempty and an empty
+`UILabel`, a plain view, a switch that is on, a slider and an image view without an image, beside navigation bars
+titled "UIKit inline", "UIKit large" and "SwiftUI large". It leaves the accessibility properties unwritten and logs
+the five public reads, the root-relative frame and the visibility of each sample, and for the title labels the font
+size too. The launch log repeats a changed sample, so the settled tree can be compared with the last one.
 
-The flow owns the two recording requests, one `app-scenario` with
-`--source-directory Tests/AccessibilitySessionApp --steps 1` and one
-`app-launch` with `--app-source Tests/AccessibilitySessionApp/src`. These
-have not been run in this implementation step. Until those results exist, the
-fixture establishes no additional oracle behavior. The target also lacks
-`UISegmentedControl.init(items:)` and `View.navigationBarTitleDisplayMode(_:)`,
-used to construct the segmented control and specify the SwiftUI title modes.
-The fixture’s Xcode project is also accepted by `nashi build`. The actual
-`nashi build Tests/AccessibilitySessionApp/src` exited 3 on the two missing
-members above. Neither is listed in the target API inventories. The CLI
-requires a Swift package manifest for project-path `nashi run`; the worker
-hook refused adding the fixture-specific manifest.
+`Tests/app-recordings/UIKit_AccessibilityInSessionTree.json` names it for the flow's app-recording step: one
+`app-scenario` of the first step and one `app-launch`. No recording exists yet, so the fixture establishes no
+behavior so far. It does not cover a segmented control, an inline SwiftUI title, an off or disabled switch, or a
+window away from the screen origin.

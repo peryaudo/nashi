@@ -1,0 +1,2 @@
+{"version": 1, "source": "Tests/AccessibilitySessionApp",
+ "recordings": [{"kind": "app-scenario", "steps": 1}, {"kind": "app-launch"}]}

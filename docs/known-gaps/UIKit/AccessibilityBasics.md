@@ -20,13 +20,9 @@ preserves explicit writes.
 
 - The first-screen replay after rebasing exits 1 at `tree[0].children[2] UILabel: key "accessibility" is missing`.
   The session serializer reads actual element properties, and the public host-window goldens do not establish
-  when those properties become active in a standalone app. The four standalone fixture variants in
-  [SessionRequests](../../spec/NashiHost/SessionRequests.md#standalone-accessibility-fixture-for-the-first-screen-finding)
-  require app-scenario oracle requests. Record both the direct public element flag, label, value, traits and
-  accessibility frame and the snapshot for expanded/inline titles and enabled/disabled, off/on and custom-label
-  switches at zero and nonzero window origins. Also include ordinary nonempty and empty labels and a plain
-  view, using the comparison specified in the area's [standalone activation observations](../../spec/UIKit/AccessibilityBasics.md#standalone-activation-observations-still-needed).
-  The area-probe flow cannot supply these standalone recordings.
+  when those properties become active in a standalone app. The recordings of the
+  [own-source standalone fixture](../../spec/UIKit/AccessibilityBasics.md#own-source-standalone-fixture) are
+  awaited; until then the target keeps the inactive defaults.
 
 - `UISearchBar.text` reads remain unimplemented. Observe the initial bar and `searchTextField.text` values,
   write text and nil through each in turn, and record both reads after each write. The accessibility probe
@@ -125,15 +121,14 @@ also lack a public view type from which to derive their properties. The frame is
 - SwiftUI's accessibility modifiers (`accessibilityLabel(_:)`, `accessibilityAddTraits(_:)`, `accessibilityHidden(_:)`
   and the rest), and how a SwiftUI view's accessibility appears on its hosting views.
 
-## Own-source standalone fixture
+## Left open by the standalone fixture
 
-`Tests/AccessibilitySessionApp` contains the Xcode project and source for the
-flow's separate scenario and launch-log recordings. The direct reads and settled tree entries are still
-unobserved. Target replay also requires the segmented control initializer and
-SwiftUI title display mode listed in the setup gaps above.
-`nashi build Tests/AccessibilitySessionApp/src` accepted the Xcode project
-and exited 3 on those two missing members. Neither appears in the target
-API inventories. Project-path `nashi run` also requires a Swift package
-manifest, which the worker hook refused to add. The latest
-`make conform FILTER=UIKit/AccessibilityBasics` reports 52 of 59 passing and
-the same seven setup build errors. None of those seven is in the passing list.
+`Tests/AccessibilitySessionApp` has no sample for these nodes of
+`apps/clean-architecture-swiftui/recorded-trees.json`, so its recordings cannot decide them. The table above holds
+the recorded entries.
+
+- The segmented control: the `<private>` nodes under `0/0/0/2/0/4/1` at launch, country, flag, close, search and back,
+  and under `1/1/1/0/0/2/0/4/1` at flag, hold the segment titles "de", "ja" and "en" with traits 1, 9 or 64.
+- The inline SwiftUI titles: `0/0/0/0/0/1/3/0/0/0/0/0/0` at launch holds "Countries", traits 65536;
+  `0/0/0/0/0/1/2/0/0/0/0/0/0` at country, flag, close and `1/1/1/0/0/0/0/1/2/0/0/0/0/0/0` at flag hold "Canada",
+  traits 65536.
