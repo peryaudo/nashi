@@ -1,55 +1,55 @@
 {
- "module": "CoreFoundation",
- "symbols": [
-  {
-   "name": "CFGetTypeID(_:)",
-   "kind": "function",
-   "declaration": "func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID",
-   "availability": {},
-   "deprecated": false,
-   "url": "https://developer.apple.com/documentation/corefoundation/cfgettypeid(_:)",
-   "area": "CoreFoundation/Basics",
-   "compileProbe": "CoreFoundation/Basics/compile_CFGetTypeID"
-  },
-  {
-   "name": "CFBooleanGetTypeID()",
-   "kind": "function",
-   "declaration": "func CFBooleanGetTypeID() -> CFTypeID",
-   "availability": {},
-   "deprecated": false,
-   "url": "https://developer.apple.com/documentation/corefoundation/cfbooleangettypeid()",
-   "area": "CoreFoundation/Basics",
-   "compileProbe": "CoreFoundation/Basics/compile_CFBooleanGetTypeID"
-  },
-  {
-   "name": "CFDataGetTypeID()",
-   "kind": "function",
-   "declaration": "func CFDataGetTypeID() -> CFTypeID",
-   "availability": {},
-   "deprecated": false,
-   "url": "https://developer.apple.com/documentation/corefoundation/cfdatagettypeid()",
-   "area": "CoreFoundation/Basics",
-   "compileProbe": "CoreFoundation/Basics/compile_CFDataGetTypeID"
-  },
-  {
-   "name": "CFDataGetLength(_:)",
-   "kind": "function",
-   "declaration": "func CFDataGetLength(_ theData: CFData!) -> CFIndex",
-   "availability": {},
-   "deprecated": false,
-   "url": "https://developer.apple.com/documentation/corefoundation/cfdatagetlength(_:)",
-   "area": "CoreFoundation/Basics",
-   "compileProbe": "CoreFoundation/Basics/compile_CFDataGetLength"
-  },
-  {
-   "name": "CFDataGetBytePtr(_:)",
-   "kind": "function",
-   "declaration": "func CFDataGetBytePtr(_ theData: CFData!) -> UnsafePointer<UInt8>!",
-   "availability": {},
-   "deprecated": false,
-   "url": "https://developer.apple.com/documentation/corefoundation/cfdatagetbyteptr(_:)",
-   "area": "CoreFoundation/Basics",
-   "compileProbe": "CoreFoundation/Basics/compile_CFDataGetBytePtr"
-  }
- ]
+  "module": "CoreFoundation",
+  "symbols": [
+    {
+      "name": "CFGetTypeID(_:)",
+      "kind": "function",
+      "declaration": "func CFGetTypeID(_ cf: CFTypeRef!) -> CFTypeID",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfgettypeid(_:)",
+      "area": "CoreFoundation/Basics",
+      "compileProbe": "CoreFoundation/Basics/compile_CFGetTypeID"
+    },
+    {
+      "name": "CFBooleanGetTypeID()",
+      "kind": "function",
+      "declaration": "func CFBooleanGetTypeID() -> CFTypeID",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfbooleangettypeid()",
+      "area": "CoreFoundation/Basics",
+      "compileProbe": "CoreFoundation/Basics/compile_CFBooleanGetTypeID"
+    },
+    {
+      "name": "CFDataGetTypeID()",
+      "kind": "function",
+      "declaration": "func CFDataGetTypeID() -> CFTypeID",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfdatagettypeid()",
+      "area": "CoreFoundation/Basics",
+      "compileProbe": "CoreFoundation/Basics/compile_CFDataGetTypeID"
+    },
+    {
+      "name": "CFDataGetLength(_:)",
+      "kind": "function",
+      "declaration": "func CFDataGetLength(_ theData: CFData!) -> CFIndex",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfdatagetlength(_:)",
+      "area": "CoreFoundation/Basics",
+      "compileProbe": "CoreFoundation/Basics/compile_CFDataGetLength"
+    },
+    {
+      "name": "CFDataGetBytePtr(_:)",
+      "kind": "function",
+      "declaration": "func CFDataGetBytePtr(_ theData: CFData!) -> UnsafePointer<UInt8>!",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfdatagetbyteptr(_:)",
+      "area": "CoreFoundation/Basics",
+      "compileProbe": "CoreFoundation/Basics/compile_CFDataGetBytePtr"
+    }
+  ]
 }

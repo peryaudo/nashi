@@ -172,8 +172,8 @@ class CoreGraphicsDependencyTests(unittest.TestCase):
                             build_objc4=lambda *_: None, value_types=lambda *_: [],
                             build_public_suffix_library=lambda *_: None,
                             run=lambda command, timeout: commands.append(command)):
-                build(str(scratch / "out"), str(compiler), 10, str(ROOT / "ThirdParty"),
-                      None, str(foundation), None)
+                build(str(scratch / "out"), str(compiler), 120, str(ROOT / "ThirdParty"),
+                      None, str(foundation), None, str(ROOT / "Sources"))
 
             graphics = [command for command in commands
                         if ("-module-name", "CoreGraphics") in zip(command, command[1:])]
