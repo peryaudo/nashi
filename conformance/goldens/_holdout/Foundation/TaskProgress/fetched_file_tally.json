@@ -13,6 +13,11 @@
       }
     },
     {
+      "key": "responseArrived",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "afterResponse",
       "kind": "value",
       "value": {
@@ -138,5 +143,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b32d39e68ec313df1323aa24632a02603e55dc0f218c1946f6c668ce3d21513d"
+  "source_sha256": "37cc4756e30d2b970a7b3f04a7f280434ae2db341c4a301716fa574a37246076"
 }
