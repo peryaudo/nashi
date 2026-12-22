@@ -677,10 +677,21 @@ of a band in a zero-center image are unsupported.
   The smaller sizes, and `cap_zero_center_reduced`, give complete rows and columns for
   zero centers drawn smaller than the source. No placement rule has been derived from them.
 
+### Questions Q49–Q52
+
+Added 2026-12-22, with no oracle answer yet.
+
+- Q49. `animation_change_ordinary_while_highlighted`: `isAnimating` before and after assigning
+  `animationImages` (another array, [], nil) while a highlighted animation runs.
+- Q50. `finite_repeat_window_entry`, `finite_repeat_window_removal`: a finite animation started
+  detached and shown before the next turn, or started shown and removed, at once or after a turn.
+- Q51. `animated_scale_replaces_still_scale`: `layer.contentsScale` when an animated image replaces a
+  still one and is replaced by one, detached and shown.
+- Q52. `reduction_fractional_width_below_two`, `reduction_fractional_height_below_two`: complete
+  rows or columns for an impulse reduced to between one and two points. The samples are of a
+  container, so partial coverage of the outer pixel is part of the reading.
+
 ### Not probed
 
-- An animated image on a view whose layer had another scale: the target sets 1.
-  Setting `animationImages` while highlighted, a finite animation started detached and then
-  shown, or removed from its window, and reductions to between one and two pixels.
 - A resizable image with caps on an oriented image, and overlapping, negative or fractional
   source-pixel caps. The sampled rectangles of Q17 use an upright image and nonoverlapping caps.
