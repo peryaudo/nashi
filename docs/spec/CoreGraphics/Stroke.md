@@ -404,7 +404,18 @@ Curves tighter than the stroke
   122/255 (`u44_quad_wide_closed`), a partly covered pixel on an outline
   inside the stroke. The same probe records every pixel of x 60...66,
   y 55...61 around it (key `outline`, rows from y 55 upward, x ascending)
-  to state that outline's shape; those answers have no golden yet.
+  and shows a hole in the stroke above the middle of the closing line. Alpha out
+  of 255, for x 60...66, where 128 is the color's own:
+
+  | y | 60 | 61 | 62 | 63 | 64 | 65 | 66 |
+  |---|---|---|---|---|---|---|---|
+  | 61 | 128 | 128 | 128 | 128 | 128 | 128 | 128 |
+  | 60 | 128 | 128 | 128 | 128 | 115 | 128 | 128 |
+  | 59 | 128 | 128 | 128 | 105 | 9 | 105 | 128 |
+  | 58 | 128 | 128 | 122 | 20 | 0 | 20 | 122 |
+  | 57 | 128 | 128 | 46 | 0 | 0 | 0 | 46 |
+  | 56 | 128 | 124 | 81 | 70 | 65 | 70 | 81 |
+  | 55 | 128 | 128 | 128 | 128 | 128 | 128 | 128 |
 
 ## Not probed
 
@@ -423,8 +434,8 @@ The inputs named below would settle the remaining questions.
   (`u25_zero_first_square`); a segment of no length added to the path paints the rotated one (U18).
 - Along a curve the outline is what the normal sweeps, with its sign (U22, U44); straight
   segments, their joins and the caps have positive orientation. The inner outline where a
-  curve turns back is the sweep's own; the partly covered pixel of `u44_quad_wide_closed`
-  (U44) is not reproduced.
+  curve turns back is the sweep's own, which paints all of the block in U44; how the simulator
+  comes to leave a hole there is not known from this one curve.
 - Non-finite widths, miter limits, dash phases and lengths, and a dash pattern whose period
   overflows, trap with `nashiUnimplemented`. Not probed.
 
