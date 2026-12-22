@@ -525,6 +525,17 @@ root's `viewWillDisappear(_:)`, and sets the root to nil after the outer assignm
 advances. It records all three controllers' callbacks, with its answer under Q17. The holdout samples this case with
 another window frame.
 
+The following probes have no oracle answer yet; until then the target's behavior in these cases is not verified.
+
+- `root_show_window_sublayer_order`, `root_replace_window_sublayer_order`: a sublayer is added to `window.layer` before
+  a first showing or before a replacement on a shown window. They record the order of `window.layer.sublayers` against
+  the root's outermost containers when the call returns and after the run loop.
+- `root_will_disappear_take_outgoing_visible`: of two visible windows, the second replaces its root Y by Z, and Y's
+  `viewWillDisappear(_:)` makes Y the root of the first in place of X. It records the three controllers' callbacks to
+  tell whether X gets `viewDidDisappear(_:)` and which remaining callbacks Y and Z get.
+
+The holdout samples these cases with other window frames.
+
 ## Standalone launch
 
 Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
