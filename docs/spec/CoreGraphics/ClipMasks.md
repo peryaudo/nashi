@@ -2,9 +2,10 @@
 # CoreGraphics/ClipMasks
 
 Spec memo for masking with images: clipping a bitmap `CGContext` with `clip(to:mask:)`, and drawing the
-images that `CGImage.masking(_:)` and `CGImage.copy(maskingColorComponents:)` return (PROMPT.md §7.6
-step 2, a baseline area: nothing under `Sources/`). Documentation statements are own-words summaries
-of the cited pages.
+images that `CGImage.masking(_:)` and `CGImage.copy(maskingColorComponents:)` return. The target
+implements them in `Sources/CoreGraphics/ImageMasking.swift`; what it does not do, and what still
+differs, is in `docs/known-gaps/CoreGraphics/ClipMasks.md`. Documentation statements are own-words
+summaries of the cited pages.
 
 State of this memo (2026-12-19): Public oracle goldens for the area are recorded.
 The numbered answers below qualify the documented behavior and derived hypotheses.
