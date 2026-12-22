@@ -303,7 +303,8 @@ def scratch_env():
     env = os.environ.copy()
     for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM",
                 "NASHI_ROLE", "NASHI_AGENT_SESSION", "NASHI_DISPATCH_RUN_ID", "NASHI_WORK_STEP_ID",
-                "NASHI_FLOW_REVIEW_LIMIT", "NASHI_FLOW_SPEC_AND_PROBES_LIMIT", "NASHI_FLOW_AGENT_LIMIT"):
+                "NASHI_FLOW_REVIEW_LIMIT", "NASHI_FLOW_SPEC_AND_PROBES_LIMIT", "NASHI_FLOW_AGENT_LIMIT",
+                "CLAUDE_PROJECT_DIR"):
         env.pop(key, None)
     return env
 
@@ -11608,8 +11609,17 @@ class CodexHookTest(unittest.TestCase):
     HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")
     WT = os.path.join(ROOT, ".worktrees", "Foundation_Demo")
 
+    def setUp(self):
+        state = tempfile.TemporaryDirectory()
+        self.addCleanup(state.cleanup)
+        self.state = state.name
+
+    def hook_env(self, **extra):
+        """The hooks here are the checkout's own; what they record goes elsewhere."""
+        return dict(scratch_env(), NASHI_STATE_DIR=self.state, **extra)
+
     def hook(self, event, role="implementer"):
-        env = scratch_env()
+        env = self.hook_env()
         if role is not None:
             env["NASHI_ROLE"] = role
         text = event if isinstance(event, str) else json.dumps(event)
@@ -11626,9 +11636,9 @@ class CodexHookTest(unittest.TestCase):
         owned = "conformance/probes/Demo/Zed/assigned.swift"
         neighbor = "conformance/probes/Demo/Zed/neighbor.swift"
         snapshot = os.path.join(ROOT, "harness", "state", "snapshot-test")
-        env = dict(scratch_env(), NASHI_ROLE="implementer", CLAUDE_PROJECT_DIR=ROOT,
-                   NASHI_ITEM=ITEM, NASHI_REBASE_PATHS=json.dumps([owned]),
-                   NASHI_REBASE_INPUTS=json.dumps([snapshot]))
+        env = self.hook_env(NASHI_ROLE="implementer", CLAUDE_PROJECT_DIR=ROOT,
+                            NASHI_ITEM=ITEM, NASHI_REBASE_PATHS=json.dumps([owned]),
+                            NASHI_REBASE_INPUTS=json.dumps([snapshot]))
         for hook in ("pretool.py", "codex.py"):
             def check(event, expected):
                 with self.subTest(hook=hook, event=event):

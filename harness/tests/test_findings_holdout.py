@@ -110,7 +110,9 @@ class ReviewSteps(Steps):
         event = dict(tool_name="Write", tool_input=dict(file_path=target, content=text), cwd=scenario["root"],
                      hook_event_name="PreToolUse", agent_id="r1", agent_type=role)
         hook = subprocess.run(["python3", HOOK], input=json.dumps(event), text=True, capture_output=True,
-                              env=dict(os.environ, CLAUDE_PROJECT_DIR=scenario["root"]), timeout=HANG_LIMIT)
+                              env=dict(os.environ, CLAUDE_PROJECT_DIR=scenario["root"],
+                                       NASHI_STATE_DIR=os.path.join(scenario["root"], "harness", "state")),
+                              timeout=HANG_LIMIT)
         if hook.returncode:
             raise AssertionError("the hook refused the reviewer's Write of the findings file: " + hook.stderr)
         try:
@@ -1446,7 +1448,9 @@ class TheReviewerWritesTheFindingsByItsWriteToolTest(unittest.TestCase):
         event = {"tool_name": tool, "tool_input": tool_input, "cwd": self.root, "hook_event_name": "PreToolUse",
                  "agent_id": "r1", "agent_type": "nashi-reviewer"}
         return subprocess.run([sys.executable, HOOK], input=json.dumps(event), capture_output=True, text=True,
-                              env=dict(os.environ, CLAUDE_PROJECT_DIR=self.root), timeout=HANG_LIMIT)
+                              env=dict(os.environ, CLAUDE_PROJECT_DIR=self.root,
+                                       NASHI_STATE_DIR=os.path.join(self.root, "harness", "state")),
+                              timeout=HANG_LIMIT)
 
     def test_the_reviewer_may_use_the_write_tool(self):
         with open(REVIEWER) as f:

@@ -259,9 +259,11 @@ class Guard(unittest.TestCase):
                                  ("Bash", {"command": "echo {} > " + path})):
             event = dict(tool_name=tool, tool_input=tool_input, cwd=str(worktree), hook_event_name="PreToolUse",
                          agent_type="nashi-implementer")
-            done = subprocess.run([sys.executable, str(ROOT / ".claude/hooks/pretool.py")], input=json.dumps(event),
-                                  capture_output=True, text=True, timeout=HANG_LIMIT,
-                                  env=dict(os.environ, CLAUDE_PROJECT_DIR=str(ROOT), NASHI_ROLE="implementer"))
+            with tempfile.TemporaryDirectory() as state:
+                done = subprocess.run([sys.executable, str(ROOT / ".claude/hooks/pretool.py")], input=json.dumps(event),
+                                      capture_output=True, text=True, timeout=HANG_LIMIT,
+                                      env=dict(os.environ, CLAUDE_PROJECT_DIR=str(ROOT), NASHI_ROLE="implementer",
+                                               NASHI_STATE_DIR=state))
             self.assertEqual(done.returncode, 2, done.stderr)
             self.assertIn("only the flow writes", done.stderr)
 
