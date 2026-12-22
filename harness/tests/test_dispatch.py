@@ -4124,6 +4124,222 @@ echo '{"item":[],"main":[],"varying":[]}'
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
 
 
+    def narrow_fixture(self):
+        """A probe run that prints what `tools/conform --changed` prints and logs the probes it ran."""
+        holdout = "/".join(["conformance", "holdout", "Foundation"])
+        probes = ["conformance/probes/Foundation/Demo/q.swift", "conformance/probes/Foundation/Other/o.swift",
+                  holdout + "/Sealed/zz_sealed.swift", holdout + "/Demo/zz_beside.swift"]
+        for probe in probes:
+            write(self.path / probe, "// probe\n")
+        program = self.command.split()[0]
+        write(self.path / program, r"""#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import json, os, subprocess, sys
+from pathlib import Path
+args = sys.argv[1:]
+if args in (["--goldens"], ["--target-areas"]):
+    sys.exit(0)
+prefixes = Path(args[1]).read_text().split() if args[0] == "--smoke" else args[1].split(",")
+branch = subprocess.check_output(["git", "rev-parse", "--abbrev-ref", "HEAD"], text=True).strip()
+side = "main" if branch == "HEAD" else "item"
+ran = {}
+for kind in ("probes", "holdout"):
+    top = Path("conformance", kind)
+    for path in top.rglob("*.swift"):
+        probe = path.relative_to(top).with_suffix("").as_posix()
+        if any(probe.startswith(prefix + "/") for prefix in prefixes):
+            ran[probe] = kind
+with open(os.environ["RAN"], "a") as log:
+    log.write(json.dumps([side, args[0], sorted(ran)]) + "\n")
+failing = os.environ[side.upper() + "_FAILURES"].split()
+needs = dict(pair.split(":") for pair in os.environ.get("NEEDS", "").split())
+failed = [p for p in sorted(ran) if p in failing and (p not in needs or needs[p] in ran)]
+for probe in failed:
+    if ran[probe] == "probes":
+        print(f"RATCHET {probe} is listed in PASSING.txt and is now FAIL")
+    else:
+        print(f"RATCHET a holdout probe of {probe.rsplit('/', 1)[0]} that passed no longer passes")
+for prefix in prefixes:
+    bad = any(p.startswith(prefix + "/") for p in failed)
+    print(f"conform: {prefix}: 1 public and 1 holdout probes run; {'FAILED' if bad else 'no listed probe regressed'}")
+sys.exit(1 if failed else 0)
+""", 0o755)
+        git(self.root, "add", "--", program, *probes)
+        git(self.root, "commit", "-qm", "replay probe runs by area")
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        (self.wt / ".build").mkdir(exist_ok=True)
+        self.ran = self.path / ".git/ran"
+        self.landings = 0
+
+    def narrow_report(self, lines, status=1, lint=False):
+        records = [(self.command, "\n".join(lines))]
+        if lint:
+            records.append((self.lint, "missing notice"))
+        report = self.wt / ".build/check.out"
+        write(report, CheckSignatureTest.check(records).replace(
+            f"(status 1): {self.command}", f"(status {status}): {self.command}"))
+        self.landings += 1
+        os.utime(report, ns=(self.landings, self.landings))
+
+    def narrow_origin(self, item="", main="", needs=""):
+        self.ran.write_text("")
+        env = dict(scratch_env(), REPLAYS=str(self.log), RAN=str(self.ran), BUILD_STATUS="0",
+                   ITEM_FAILURES=item, MAIN_FAILURES=main, NEEDS=needs)
+        ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                             text=True, env=env, timeout=30)
+        self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+        for name in ("zz_sealed", "zz_beside"):
+            self.assertNotIn(name, ran.stdout)
+            for saved in (self.path / "harness/state").rglob("*"):
+                if saved.is_file():
+                    self.assertNotIn(name, saved.read_text())
+        answer = json.loads(ran.stdout)
+        for key in ("observations", "unobserved"):
+            answer.pop(key, None)
+        return answer, [json.loads(line) for line in self.ran.read_text().splitlines()]
+
+    demo = ["Foundation/Demo/p", "Foundation/Demo/q", "Foundation/Demo/zz_beside"]
+    sealed = ["Foundation/Sealed/zz_sealed"]
+    whole = demo + ["Foundation/Other/o"] + sealed
+
+    @staticmethod
+    def ratchet(probe):
+        return f"RATCHET {probe} is listed in PASSING.txt and is now FAIL"
+
+    @staticmethod
+    def held_ratchet(area):
+        return f"RATCHET a holdout probe of {area} that passed no longer passes"
+
+    def both(self, mode, probes):
+        return [["item", mode, probes], ["main", mode, probes]]
+
+    def test_narrow_replay_runs_only_the_areas_of_public_holdout_and_both_failures(self):
+        self.narrow_fixture()
+        probe, sealed = "Foundation/Demo/p", "Foundation/Sealed/zz_sealed"
+        self.narrow_report([self.ratchet(probe), "conform: Foundation: 1 public and 1 holdout probes run; FAILED"])
+        self.assertEqual(self.narrow_origin(item=probe), (
+            {"item": [[self.command, probe]], "main": [], "varying": []}, self.both("--smoke", self.demo)))
+        self.narrow_report([self.held_ratchet("Foundation/Sealed")])
+        self.assertEqual(self.narrow_origin(item=sealed, main=sealed), (
+            {"item": [], "main": [[self.command, "Foundation/Sealed"]], "varying": []},
+            self.both("--smoke", self.sealed)))
+        self.narrow_report([self.ratchet("Foundation/Other/o"), self.held_ratchet("Foundation/Sealed")], lint=True)
+        answer, ran = self.narrow_origin(item=sealed)
+        # The other failed command is replayed as it stands: it fails on both trees.
+        self.assertEqual(answer, {"item": [[self.command, "Foundation/Sealed"]],
+                                  "main": [[self.lint, "missing notice"]],
+                                  "varying": [[self.command, "Foundation/Other/o"]]})
+        self.assertEqual(ran, self.both("--smoke", ["Foundation/Other/o"] + self.sealed))
+
+    def test_narrow_replay_reads_a_redacted_holdout_failure(self):
+        self.narrow_fixture()
+        probe = "Foundation/Sealed/zz_sealed"
+        digest = "sha256:" + hashlib.sha256(probe.encode()).hexdigest()
+        self.narrow_report([f"FAIL: Foundation/Sealed/{digest}",
+                            "conform: Foundation/Sealed: redacted; FAILED"])
+        self.assertEqual(self.narrow_origin(), (
+            {"item": [], "main": [], "varying": [[self.command, digest]]}, self.both("--smoke", self.sealed)))
+
+    def test_area_new_on_the_item_has_nothing_to_run_on_main(self):
+        self.narrow_fixture()
+        probe = "conformance/probes/Foundation/New/n.swift"
+        write(self.wt / probe, "// probe\n")
+        git(self.wt, "add", "--", probe)
+        git(self.wt, "commit", "-qm", "add an area")
+        self.narrow_report([self.ratchet("Foundation/New/n")])
+        self.assertEqual(self.narrow_origin(item="Foundation/New/n"), (
+            {"item": [[self.command, "Foundation/New/n"]], "main": [], "varying": []},
+            [["item", "--smoke", ["Foundation/New/n"]]]))
+
+    def test_a_failure_without_an_area_replays_the_whole_command(self):
+        self.narrow_fixture()
+        probe = "Foundation/Demo/p"
+        named = self.ratchet(probe)
+        cases = {
+            "build": (["conform: the probes could not be built"], 3),
+            "ended run": ([named, "conform: the probes could not be built"], 3),
+            "regression": ([named, "FAIL regression Foundation/case.one"], 1),
+            "pass rates": ([named, "OVERFIT Foundation/Demo: the public and holdout pass rates differ"], 1),
+            "no probes": ([named, "conform: no probes match the filter Foundation"], 1),
+            "crash": ([named, "Traceback (most recent call last):"], 1),
+            "cut": (["make check: ... earlier output omitted ...", named], 1),
+            "summary alone": (["conform: Foundation/Other: 1 public and 1 holdout probes run; FAILED", named], 1),
+            "unknown line": (["FAIL " + probe], 1),
+            "absent area": ([self.ratchet("Foundation/Gone/g")], 1),
+        }
+        for name, (lines, status) in cases.items():
+            with self.subTest(name):
+                self.narrow_report(lines, status)
+                answer, ran = self.narrow_origin(item=probe)
+                self.assertNotIn("unavailable", answer)
+                self.assertEqual(ran, self.both("--changed", self.whole))
+
+    def test_a_unit_a_narrow_replay_called_varying_replays_the_whole_command_when_it_fails_again(self):
+        self.narrow_fixture()
+        probe, other = "Foundation/Demo/p", "Foundation/Other/o"
+        needs = f"{probe}:{other}"
+        varying = {"item": [], "main": [], "varying": [[self.command, probe]]}
+        self.narrow_report([self.ratchet(probe)])
+        # The failure needs another area in the same process.
+        self.assertEqual(self.narrow_origin(item=probe, needs=needs), (varying, self.both("--smoke", self.demo)))
+        # The same report read again asks about the same landing.
+        self.assertEqual(self.narrow_origin(item=probe, needs=needs), (varying, self.both("--smoke", self.demo)))
+        self.narrow_report([self.ratchet(probe)])
+        self.assertEqual(self.narrow_origin(item=probe, needs=needs), (
+            {"item": [[self.command, probe]], "main": [], "varying": []}, self.both("--changed", self.whole)))
+        # The whole replay called nothing varying, so the next landing is narrow again.
+        self.narrow_report([self.ratchet(probe)])
+        self.assertEqual(self.narrow_origin(item=probe)[1], self.both("--smoke", self.demo))
+        self.narrow_report([self.ratchet("Foundation/Demo/q")])
+        self.narrow_origin()
+        self.narrow_report([self.ratchet(probe)])
+        self.assertEqual(self.narrow_origin()[1], self.both("--smoke", self.demo))
+
+    def test_an_unreadable_replay_record_replays_the_whole_command_and_says_so(self):
+        self.narrow_fixture()
+        record = self.path / "harness/state/failure-origin" / (self.wt.name + ".json")
+        record.parent.mkdir(parents=True)
+        for kind in ("directory", "fifo", "symlink", "invalid"):
+            with self.subTest(kind):
+                if kind == "directory":
+                    record.mkdir()
+                elif kind == "fifo":
+                    os.mkfifo(record)
+                elif kind == "symlink":
+                    record.symlink_to(self.path / "nowhere")
+                else:
+                    record.write_text('{"version": 1}')
+                self.narrow_report([self.ratchet("Foundation/Demo/p")])
+                answer, ran = self.narrow_origin()
+                self.assertRegex(answer["record_error"], "^replay record: ")
+                self.assertEqual(ran, self.both("--changed", self.whole))
+                if record.is_dir():
+                    record.rmdir()
+                else:
+                    record.unlink(missing_ok=True)
+
+    def test_recheck_runs_the_areas_of_public_units_and_the_whole_command_for_an_area(self):
+        self.narrow_fixture()
+        probe = "Foundation/Demo/p"
+        run_dir = self.path / ".git/recheck"
+        run_dir.mkdir()
+        for unit, failing, mode, probes, resolved in (
+                (probe, "", "--smoke", self.demo, True),
+                (probe, probe, "--smoke", self.demo, False),
+                ("Foundation/Sealed", "", "--changed", self.whole, True)):
+            with self.subTest(unit=unit, failing=failing):
+                self.ran.write_text("")
+                env = dict(scratch_env(), REPLAYS=str(self.log), RAN=str(self.ran), BUILD_STATUS="0",
+                           ITEM_FAILURES="", MAIN_FAILURES=failing, NASHI_RUN_DIR=str(run_dir))
+                ran = subprocess.run(["harness/failure-origin", "--recheck", git(self.root, "rev-parse", "main").strip()],
+                                     cwd=self.root, input=json.dumps([[self.command, unit]]), capture_output=True,
+                                     text=True, env=env, timeout=30)
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "", ""))
+                self.assertEqual(json.loads((run_dir / "result.json").read_text()), {"resolved": resolved})
+                self.assertEqual([json.loads(line) for line in self.ran.read_text().splitlines()],
+                                 [["main", mode, probes]])
+
+
 class FixConflictTest(Scratch):
     """Exercise the item result contract (harness/item-result.md, version 1)."""
     kind = "fix"

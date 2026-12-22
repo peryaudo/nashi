@@ -10,13 +10,18 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from check_worker import Unavailable, worker
-from flaky_observations import append as record, landing_rows
+from check_details import AREA, CUT, HOLDOUT_RATCHET, REDACTED_PROBE, details
+from check_worker import CHANGED_PROBES, Unavailable, unique_fields, worker
+from flaky_observations import append as record, landing_rows, regular as regular_stream
 from flaky_tests import ITEM_ID
 from holdout_names import HoldoutNames, fail
 from origin_worktrees import cleanup, main_tree as owned_main_tree
 
 ROOT = Path(__file__).resolve().parent.parent
+MEMORY = Path("harness/state/failure-origin")
+PUBLIC_RATCHET = re.compile(rf"RATCHET (({AREA})/[A-Za-z0-9_]+) is listed in PASSING\.txt and is now ")
+# Lines of `tools/conform --changed` whose failure belongs to no single area.
+NO_AREA = (CUT, "OVERFIT ", "FAIL regression ", "Traceback ", "conform: no probes match the filter ")
 
 
 def git(*args):
@@ -44,6 +49,68 @@ def main_tree(revision):
     return owned_main_tree(ROOT, revision)
 
 
+def narrow_areas(command, lines, report):
+    """The areas that hold every failure of a `tools/conform --changed`, or None."""
+    end = f"make check: FAILED (status 1): {command}"
+    if not CHANGED_PROBES.fullmatch(command) or end not in report:
+        return None
+    # `lines` leave out the mark of truncated output, so read the command's block itself.
+    if any(line.startswith(NO_AREA) for line in report[report.index("$ " + command):report.index(end)]):
+        return None
+    named = {}
+    for line in lines:
+        if match := PUBLIC_RATCHET.match(line):
+            named[match[1]] = match[2]
+        elif (match := HOLDOUT_RATCHET.fullmatch(line)):
+            named[match[1]] = match[1]
+        elif (match := REDACTED_PROBE.match(line)) and re.fullmatch(AREA, match[1]):
+            named[match[2]] = match[1]
+    names = details(command, lines, False)
+    if not names or not names <= named.keys():
+        return None
+    return sorted({named[name] for name in names})
+
+
+def recall(slug, landing):
+    """The units narrow replays called varying at the item's previous landing."""
+    path = ROOT / MEMORY / (slug + ".json")
+    if any(parent.is_symlink() for parent in (path.parent, path.parent.parent)):
+        raise ValueError(f"{MEMORY}: expected a directory")
+    try:
+        with regular_stream(path, os.O_RDONLY, "rb") as stream:
+            saved = json.load(stream, object_pairs_hook=unique_fields)
+    except FileNotFoundError:
+        return []
+    if (not isinstance(saved, dict) or set(saved) != {"version", "landing", "varying", "previous"}
+            or saved["version"] != 1 or type(saved["landing"]) is not int
+            or any(not isinstance(saved[key], list) or not all(isinstance(name, str) for name in saved[key])
+                   for key in ("varying", "previous"))):
+        raise ValueError(f"{MEMORY}/{slug}.json: invalid record")
+    # A second reading of the same report asks about the landing before it.
+    return saved["previous" if saved["landing"] == landing else "varying"]
+
+
+def remember(slug, landing, varying, previous):
+    path = ROOT / MEMORY / (slug + ".json")
+    for directory in (path.parent.parent, path.parent):
+        directory.mkdir(exist_ok=True)
+        if directory.is_symlink():
+            raise ValueError(f"{MEMORY}: expected a directory")
+    pending = path.with_name(f".{slug}.{os.getpid()}.tmp")
+    with pending.open("x", encoding="utf-8") as stream:
+        json.dump(dict(version=1, landing=landing, varying=varying, previous=previous), stream)
+    pending.replace(path)
+
+
+def recheck_request(tree, command, lines, units):
+    """Narrow a main hold only where every unit is a public probe of the tree."""
+    probes = [unit[1] for unit in units if len(unit) == 2 and re.fullmatch(rf"{AREA}/[A-Za-z0-9_]+", unit[1])
+              and (tree / "conformance/probes" / (unit[1] + ".swift")).is_file()]
+    if not CHANGED_PROBES.fullmatch(command) or len(probes) != len(units):
+        return lines
+    return {"areas": sorted({probe.rsplit("/", 1)[0] for probe in probes})}
+
+
 def recheck(revision, units):
     """Replay only the commands needed by a main hold."""
     commands = {}
@@ -64,7 +131,9 @@ def recheck(revision, units):
         raise ValueError("duplicate main recheck unit")
     signature = load_signature()
     with main_tree(revision) as tree:
-        status, results = worker(tree, "main", commands)
+        requests = {command: recheck_request(tree, command, lines, [u for u in units if u[0] == command])
+                    for command, lines in commands.items()}
+        status, results = worker(tree, "main", requests)
         if status != "results":
             raise Unavailable(replay_reason(status, results, "main"))
         failures = {command: output.split("\n") for command, code, output in results if code}
@@ -88,12 +157,32 @@ def classify(item):
     report = Path(os.environ.pop("NASHI_CHECK_OUTPUT", ".build/check.out"))
     landing_time = report.stat().st_mtime_ns
     branch_tip = git("rev-parse", "HEAD").decode().strip()
-    commands, lint = signature["failures"](signature["read_output"](report))
+    text = signature["read_output"](report)
+    commands, lint = signature["failures"](text)
     if lint:
         fail("expected a failed landing")
     held = HoldoutNames(wt)
 
     original = signature["failure_units"](commands, False, held)
+    previous, memory_error = [], None
+    try:
+        previous = recall(slug, landing_time)
+    except (OSError, ValueError, RecursionError) as error:
+        # Without the record any unit may have been called varying: replay whole commands.
+        previous, memory_error = None, str(error)
+    requests, narrowed = dict(commands), set()
+    for command, lines in commands.items():
+        areas = narrow_areas(command, lines, text)
+        if (areas is None or previous is None
+                or not all((wt / "conformance/probes" / area).is_dir()
+                           or (wt / "conformance/holdout" / area).is_dir() for area in areas)):
+            continue
+        # A failure that needs the probes of another area shows only in the whole command.
+        if any(len(unit) == 2 and unit[1] in previous
+               for unit in signature["failure_units"]({command: lines}, False, held)):
+            continue
+        requests[command] = {"areas": areas}
+        narrowed.add(held.safe(command))
 
     def units(results):
         failed = {command: text.split("\n") for command, code, text in results if code}
@@ -104,14 +193,14 @@ def classify(item):
         return observed | {unit[:1] for unit in observed}
 
     try:
-        status, item_results = worker(wt, "item", commands)
+        status, item_results = worker(wt, "item", requests)
         if status == "unknown-command":
             fail("unknown check command")
         if status != "results":
             raise Unavailable(replay_reason(status, item_results, "item"))
         with main_tree("refs/heads/main") as main:
             main_tip = git("-C", str(main), "rev-parse", "HEAD").decode().strip()
-            status, main_results = worker(main, "main", commands)
+            status, main_results = worker(main, "main", requests)
             if status != "results":
                 raise Unavailable(replay_reason(status, main_results, "main"))
         branch, baseline = units(item_results), units(main_results)
@@ -137,6 +226,15 @@ def classify(item):
         if "observations" not in answer:
             answer["unobserved"] = [dict(unit=unit, reason="could not prepare observation rows")
                                     for unit in varying]
+    try:
+        remember(slug, landing_time, sorted(unit[1] for unit in varying if len(unit) == 2 and unit[0] in narrowed),
+                 previous or [])
+    except (OSError, ValueError) as error:
+        memory_error = str(error)
+    if memory_error:
+        if held.named(memory_error):
+            memory_error = "diagnostic redacted"
+        answer["record_error"] = "; ".join(filter(None, (answer.get("record_error"), "replay record: " + memory_error)))
     return answer
 
 

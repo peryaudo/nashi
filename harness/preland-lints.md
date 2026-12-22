@@ -98,7 +98,11 @@ The worker and its subprocesses do not inherit `PYTHONPATH` or `PYTHONHOME`.
 The worker takes one mode argument. For `preland-quick` it reads JSON
 `null` on stdin. In-flight root drivers may still request `preland` with
 the same input for the original three commands. For `item` and `main` replay
-it reads a JSON object mapping each command in report order to its diagnostic lines. The worker validates replay
+it reads a JSON object mapping each command in report order to its diagnostic lines. For a
+`tools/conform --changed` the value may instead be `{"areas": ["<Module>/<Area>", ...]}`, a nonempty
+array of distinct areas. The worker then runs the probes of those areas alone
+([narrow replay](failure-origin.md#narrow-replay-of-a-probe-run)) and returns the row under the
+requested command. The worker validates replay
 commands before executing any of them. It writes one UTF-8 JSON object on
 one stdout line and exits 0 with empty stderr for each defined answer.
 Replay uses the target checkout's [flaky test list](check-signature.md#flaky-test-list).

@@ -15,7 +15,8 @@ of sensitive fields. Each array is sorted and may be empty.
 ```
 
 The command checks the item branch and recognizes the commands of
-`tools/check` before running them. Each failed command runs once in the
+`tools/check` before running them. Each failed command runs once (a probe run
+[by its areas](#narrow-replay-of-a-probe-run)) in the
 item worktree without a rebase or repair, and once in a new detached
 worktree of `refs/heads/main`. Each replay loads and runs that checkout’s
 `tools/check` in a separate process using the
@@ -37,6 +38,43 @@ starting, so cleanup preserves such directories until the owner exits.
 Abandoned directories are removed before removing their Git registrations,
 including locked registrations and partially deleted checkouts. The
 dispatcher also cleans abandoned checkouts when cancelling an item.
+
+## Narrow replay of a probe run
+
+A failed `tools/conform --changed` is replayed by running only the areas its
+failures name, with the public and holdout probes of each, once on each
+tree. The replay worker writes the areas to a temporary list in the
+checkout's `.build/` and runs `tools/conform --smoke <list>`. The result
+stands for the original command, so the units, their redaction and the
+ledger rows are those of the original signature. An area with no probes
+in a tree has nothing to run there. A failure names an area through a
+public or redacted probe, or through the holdout ratchet line of the area.
+
+The whole command is replayed when:
+
+- its exit status was not 1: a build failed or the run ended;
+- its output holds a regression case, the difference of the two sets' pass
+  rates, a filter that matched no probe, a traceback or truncated output;
+- a line identifies a unit in any other way, or no line names one;
+- a named area has no probe directory in the item worktree;
+- a unit that a narrow replay called varying at the item's previous landing
+  fails again, since a failure that needs the probes of another area in the
+  same process shows only there.
+
+Other failed commands run as reported.
+
+The last rule reads `harness/state/failure-origin/<slug>.json` in the root
+checkout, format version 1: an object with integer `version` 1, integer
+`landing` (the report's modification time in Unix nanoseconds) and string
+arrays `varying` and `previous`. `varying` names the units, by their second
+signature field, that narrow replays of that landing called varying.
+`previous` is the list read for it, which a second reading of the same
+report uses again. A replay that is unavailable leaves the file unchanged.
+A file that cannot be read or is not of this format makes every command
+run whole, is replaced, and is reported in `record_error` with the prefix
+`replay record: `, as is a failure to write it.
+
+## Classification
 
 - `varying` means the unit disappeared on the unchanged item, regardless
   of the replay on main.
@@ -65,7 +103,10 @@ rules. `harness/tests/test_dispatch.py` exercises both sides.
 The dispatcher starts `harness/failure-origin --recheck <commit>` with a
 full main commit ID and a nonempty JSON array of distinct check signature
 units on standard input. It uses the same main checkout worker and
-builds the pinned tree before replaying the commands. A failed command
+builds the pinned tree before replaying the commands. A `tools/conform --changed` whose units are all
+public probes of the pinned tree is replayed by their areas. Any other unit
+of it, such as an area or a redacted name, does not say what failed, so
+the whole command runs. A failed command
 without details provides no evidence that any of its named units passed.
 The runner writes `{"resolved":true}` to its run directory's `result.json`
 if every unit clears the check and `{"resolved":false}` if a unit remains

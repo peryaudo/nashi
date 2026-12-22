@@ -10,6 +10,7 @@ import runpy
 import shlex
 import subprocess
 import sys
+import tempfile
 import traceback
 
 VERSION = 1
@@ -18,6 +19,8 @@ MODULE = r"[A-Za-z][A-Za-z0-9_]*"
 SMOKE = r" --smoke conformance/SMOKE\.txt"
 PROBES = rf"tools/conform(?:{SMOKE}| --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?)"
 FUZZ = rf"tools/conform --fuzz {MODULE} --check"
+CHANGED_PROBES = re.compile(rf"tools/conform --changed {MODULE}(?:,{MODULE})*(?:{SMOKE})?(?: --area {MODULE}/{MODULE})?")
+AREA = re.compile(rf"{MODULE}/{MODULE}")
 
 
 class Unavailable(Exception):
@@ -83,11 +86,31 @@ def validate(commands, check):
         if key in check:
             fixed.add(check[key])
     for command, lines in commands.items():
+        if isinstance(lines, dict) and not CHANGED_PROBES.fullmatch(command):
+            raise UnknownCommand("unknown check command")
         if command in fixed or re.fullmatch(PROBES, command) or re.fullmatch(FUZZ, command) or script_lint(command, lines):
             continue
         if not any(command.startswith(prefix) and re.fullmatch(SCRIPT, command[len(prefix):])
                    for prefix in (check["PYTHON_CHECK"], check["BASH_CHECK"])):
             raise UnknownCommand("unknown check command")
+
+
+def replay_areas(command, areas, tree, env, check):
+    """Stand in for a `tools/conform --changed`: the public and holdout probes of these areas alone."""
+    # An area new on the item has no probes to fail on main.
+    areas = [area for area in areas if any((tree / "conformance" / name / area).is_dir()
+                                          for name in ("probes", "holdout"))]
+    if not areas:
+        return command, 0, ""
+    build = tree / ".build"
+    build.mkdir(exist_ok=True)
+    if build.is_symlink():
+        raise Unavailable("invalid build directory")
+    with tempfile.NamedTemporaryFile("w", dir=build, prefix="replay-areas-", suffix=".txt") as listed:
+        listed.write("".join(area + "\n" for area in areas))
+        listed.flush()
+        _, code, output = check["step"](f"tools/conform --smoke .build/{Path(listed.name).name}", tree, env)
+    return command, code, output
 
 
 def replay(commands, check, main=False):
@@ -121,7 +144,10 @@ def replay(commands, check, main=False):
                         continue
             results.append((command, 0, ""))
             continue
-        result = check["step"](command, tree, env)
+        if isinstance(lines, dict):
+            result = replay_areas(command, lines["areas"], tree, env, check)
+        else:
+            result = check["step"](command, tree, env)
         code = result[1]
         # Build and shell syntax failures have their own exit statuses.
         if code not in (0, 1) and not (command == build and code == 3 or
@@ -131,6 +157,15 @@ def replay(commands, check, main=False):
             result = (command, 0, "")
         results.append(result)
     return results
+
+
+def replay_request(value):
+    """The diagnostic lines of a command, or the areas that stand in for its probe run."""
+    if isinstance(value, list):
+        return all(isinstance(line, str) for line in value)
+    return (isinstance(value, dict) and set(value) == {"areas"} and isinstance(value["areas"], list)
+            and bool(value["areas"]) and all(isinstance(area, str) and AREA.fullmatch(area) for area in value["areas"])
+            and len(set(value["areas"])) == len(value["areas"]))
 
 
 def unique_fields(pairs):
@@ -214,8 +249,7 @@ def run(mode, commands):
             raise ValueError("invalid pre-landing lint request")
         return {"status": "results", "results": preland(check, quick=mode == "preland-quick")}
     if (not isinstance(commands, dict) or not commands
-            or any(not name or not isinstance(lines, list) or any(not isinstance(line, str) for line in lines)
-                   for name, lines in commands.items())):
+            or any(not name or not replay_request(value) for name, value in commands.items())):
         raise ValueError("invalid replay request")
     validate(commands, check)
     return {"status": "results", "results": replay(commands, check, main=mode == "main")}
