@@ -615,6 +615,17 @@ destination byte 191 under a layer of alpha 153 gives 255, not 229. The
 `alpha_only_layer_end_nested_` probes show that ending a layer into another
 layer follows the same rule.
 
+## Awaiting goldens
+
+These public probes have no golden yet. Each name ends in `separable`, `nonseparable` or
+`compositing`, on an alpha-only context over destination alphas 0.25, 0.5 and 0.75.
+
+- `alpha_only_layer_image_` draws a translucent image, tiled under a band clip and untiled, in
+  the layer of the `alpha_only_layer_inside_` drawing. Nashi ends the process as unimplemented
+  here.
+- `alpha_only_layer_end_clip_` ends the `alpha_only_layer_end_` drawing under a half-pixel clip
+  and samples both half-covered columns. Nashi's behavior here is unobserved.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -651,10 +662,6 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Images and clips with layers on alpha-only bitmaps.** Drawing an image in a layer there
-  under modes other than normal and copy ends the process as unimplemented; an image in the
-  `alpha_only_layer_inside_` drawing would settle it. Ending a layer under a partly covering
-  clip is also unobserved.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
