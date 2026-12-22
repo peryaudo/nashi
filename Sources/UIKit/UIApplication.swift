@@ -270,6 +270,8 @@ open class UIApplication: UIResponder {
         scene.activationState = .foregroundInactive
         scene.delegate?.sceneWillEnterForeground?(scene)
         NotificationCenter.default.post(name: UIScene.willEnterForegroundNotification, object: scene)
+        // A SwiftUI app's views are there, with their subscriptions, before its scene becomes active.
+        if window != nil { sceneWindow?.layoutIfNeeded() }
         setSceneActive(true)
     }
 

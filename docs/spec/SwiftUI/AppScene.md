@@ -101,6 +101,9 @@ Where the pages do not order two entries, the choice is under "Choices of the ta
 7. `sceneWillEnterForeground(_:)`
 8. `sceneDidBecomeActive(_:)`
 
+The root view appears, with its `onReceive` subscriptions, before step 8: it receives `UIScene.didActivateNotification`
+([LaunchOrderApp's log](SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)).
+
 The app's `body` is evaluated after step 1 and before the window has content. The window is made for the scene of step 6.
 
 ## Oracle records that exist already

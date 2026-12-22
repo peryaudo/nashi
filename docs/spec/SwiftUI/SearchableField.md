@@ -213,8 +213,9 @@ A toolbar button that appears once the field is on screen also shrinks the image
 
 The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image. The app shows its toolbar button from a
 permission state that arrives on its own, so the recording agrees with a button that appears after the field. On the target that state has
-arrived before the list does, so the app's field keeps the larger image there. The order of the two on iOS is not recorded. With the button first, the rule below also
-gives the larger image for rows that arrive with the list, so these probes do not explain the recording.
+arrived before the list does, so the app's field keeps the larger image there. With the button first, the rule below also
+gives the larger image for rows that arrive with the list. The order in an app of the same structure is recorded under
+"The launch of a list that is loaded, written and then queried".
 
 ### A button seen before the list arrives
 
@@ -249,24 +250,46 @@ list. Each line is the time in milliseconds since the app's initializer and a st
 sampled each 1/60 second when it changes and 100 ms after each step. The request file
 [SwiftUI_LaunchOrderRecording.json](../../../Tests/app-recordings/SwiftUI_LaunchOrderRecording.json) asks for both recordings of the app.
 
-The target's log of one launch (times vary from run to run; the ten later requests each took about 0.1 ms or less):
+**What makes the magnifier small.** In the oracle's standalone launch (`app-launch`,
+[recorded-launch.json](../../../Tests/LaunchOrderApp/recorded-launch.json)) the field is presented with its rows already in the list and the larger
+image, 20.666667 x 19.333333. The settings answer arrives, the toolbar button appears under the presented field, and the image becomes 20.333333 x
+18.666667, which it keeps. This is the rule above for a button that appears once the field is on screen.
 
-| ms | Step | Image 100 ms later |
-|---|---|---|
-| 13.2 | the scene became active | no search field |
-| 13.6 | settings requested | no search field |
-| 120.8 | settings arrived, status 0 (not determined) | 20.333333 x 18.666667 |
-| 129.2 | the button appeared | 20.333333 x 18.666667 |
-| 144.7 | the write ended | 20.333333 x 18.666667 |
-| 145.4 | first body with the list, 0 rows | 20.333333 x 18.666667 |
-| 177.4 | the rows changed to 6 | 20.333333 x 18.666667 |
+The oracle's two logs and the target's, in milliseconds since the app's initializer. "Scenario" is the same app launched by the UI test runner
+(`app-scenario`, [recorded-trees.json](../../../Tests/LaunchOrderApp/recorded-trees.json)).
 
-The poll first found the image at 239.5 ms, already 20.333333 x 18.666667. The view's own `onReceive` of `UIScene.didActivateNotification` logged nothing.
+| Step | Oracle, standalone | Oracle, scenario | Target |
+|---|---|---|---|
+| the scene became active | 209.5 | 664.7 | 23.7 |
+| the view received the activation notification | 209.7 | 664.8 | 24.0 |
+| settings requested | 212.1 | 666.9 | 24.4 |
+| settings arrived, status 0 (not determined) | 214.1 | 672.0 | 40.5 |
+| the button appeared | 241.7 | 709.6 | 45.6 |
+| the rows changed to 6 | 130.9 | 743.1 | 48.8 |
+| the write ended | 131.4 | 744.7 | 76.1 |
+| first body with the list, 6 rows | 133.0 | 747.3 | 78.1 |
+| image first read in the field | 212.3, larger | 879.6, larger | 98.7, larger |
+| image read smaller | 253.3 | 1866.9 | never |
 
-The oracle's log of this source is not recorded yet, so which step differs first is open.
+Ten later requests of the settings took 0.8 to 2.2 ms each on the oracle and at most 4 ms on the target.
+
+**Two rules of order** hold in both oracle logs, and the target follows them for any view:
+
+- What a `@ModelActor` saves reaches a `@Query` in a view, and its `onChange`, before the awaited call returns: "rows changed" precedes "write
+  ended", and the list's first body has 6 rows. Before this, the target's list came first, empty, and its rows 30 ms later.
+- A SwiftUI app's root view has appeared and subscribed before the scene becomes active: it receives `UIScene.didActivateNotification`. Before this,
+  the target posted the notification before the view existed.
+
+**The first step at which the logs still differ** is the activation: in the standalone launch it comes after the load has ended and the list has been
+evaluated (209.5 against 133.0), on the target before the load (23.7 against 78.1). This is not a rule of order, since under the test runner the
+oracle too activates first; the target's order is that of the scenario log. So in the target's launch the button is there before the list, and the
+field keeps the larger image, as under "A button seen before the list arrives". Nothing is delayed to change that.
 
 ## Not probed
 
+- Why the image of the scenario launch becomes smaller about one second after the field is first read, with the button there before the list and no
+  step of the app in between. A standalone launch with the settings answered before the load ends, read for two seconds, would tell whether the test
+  runner causes it.
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.

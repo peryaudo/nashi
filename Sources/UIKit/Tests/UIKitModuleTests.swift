@@ -3189,7 +3189,10 @@ final class SwiftUIAppSceneTests: XCTestCase {
                 var body: some Scene {
                     WindowGroup {
                         let kind = CommandLine.arguments[1]
-                        let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
+                        // A turn later than the content's first appearance and what that queues.
+                        let _ = RunLoop.main.perform {
+                            RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
+                        }
                         Ledger(kind: kind, loaded: kind == "initial", rows: kind == "late" ? 0 : 2)
                     }
                 }

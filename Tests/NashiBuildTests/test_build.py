@@ -2404,6 +2404,24 @@ precondition(germanSize.width > englishSize.width)
             self.assertEqual(lines[2:], ["reading root change true", "reading pushed appear true",
                                          "reading sheet appear true"], log)
 
+    def test_swiftui_launch_order(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-launch-order-") as scratch:
+            executable = Path(scratch) / "launch-order"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUILaunchOrder.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            environment = dict(os.environ,
+                               NASHI_SYSTEM_FONT_REGULAR=str(REPOSITORY / "conformance/fonts/LiberationSans-Regular.ttf"),
+                               NASHI_SYSTEM_FONT_BOLD=str(REPOSITORY / "conformance/fonts/LiberationSans-Bold.ttf"))
+            run = subprocess.run([executable], env=environment, capture_output=True, text=True, timeout=10)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertEqual(run.stdout.splitlines(), ["launch order checked"])
+
     def test_swiftui_shape_body_references(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-body-") as scratch:
             source = Path(scratch) / "ShapeBody.swift"

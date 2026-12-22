@@ -153,7 +153,9 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
 A view starts a task that awaits a `@ModelActor` inserting two models and saving, then sets a `@State` flag. The body sees the two results
 before the flag: the logged pairs of flag and result count are false 0, false 2, true 2 (`delivery_after_actor_flag`, `_flag_detached`), with
 the actor made on or off the main actor. A searchable `List` mounted by the flag first appears with two rows, followed by each row's appearance
-(`delivery_after_actor_search_list`, `_search_list_detached`).
+(`delivery_after_actor_search_list`, `_search_list_detached`). A query's view hands the rows on in `onChange` before the awaited writer returns, too
+([LaunchOrderApp's log](../SwiftUI/SearchableField.md#the-launch-of-a-list-that-is-loaded-written-and-then-queried)). The target delivers a save made off
+the main thread by a block of the main queue, which runs before the awaiting task resumes.
 
 ## Probe coverage
 

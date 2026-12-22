@@ -663,6 +663,20 @@ extension Environment: MountProperty {
             RunLoop.main.perform { [weak self] in self?.invalidateObservedProperty() }
         }
     }
+    // A change made off the main thread reaches the view before the task awaiting its maker resumes:
+    // the main queue runs this block, and the update with it, ahead of that task.
+    nonisolated func deliverExternalChange() {
+        if Thread.isMainThread {
+            invalidate()
+        } else {
+            DispatchQueue.main.async { [weak self] in
+                MainActor.assumeIsolated {
+                    self?.invalidate()
+                    self?.engine?.host?.window?.layoutIfNeeded()
+                }
+            }
+        }
+    }
     nonisolated func invalidate() {
         if Thread.isMainThread {
             MainActor.assumeIsolated {
@@ -1723,7 +1737,7 @@ private struct SafeArea {
             if var property = value as? any ExternalMountProperty {
                 var storage = node.externalProperties[fieldPath]
                 property.mount(environment: environment, storage: &storage, initialRender: !hasRendered, invalidate: { [weak node] in
-                    node?.invalidate()
+                    node?.deliverExternalChange()
                 }, refresh: { node.needsInstallationRefresh = true; node.dirty = true })
                 node.externalProperties[fieldPath] = storage
                 return property as! any DynamicProperty
