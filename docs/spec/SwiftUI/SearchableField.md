@@ -220,6 +220,12 @@ A toolbar item with content shows the upper image, frame (-120, -166, 642, 332) 
 `first_screen_links_*` with a toolbar button. Without one the image is hidden with a zero frame, also after the list replaced other content
 (`arriving_search_large_list`, `list_late_rows`). The target follows this, which also gives the launch recording's image.
 
+Whether a field whose list arrives with rows keeps the larger image in the app's combination is Unspecified: confirm with a probe.
+`arriving_search_list_all_features_rows_present` is `list_all_features` with its two rows present when the list arrives;
+`list_late_toolbar_button` shows a toolbar button after the list with rows and its field are on screen; `list_all_features_late_button` does both
+on the combined list. The latter two also record the images before the button appears (`arrived`). Their recordings are pending. The holdout samples
+these with other inputs.
+
 ## Not probed
 
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
