@@ -632,6 +632,35 @@ stands for its input only.
   flattened chords between the sampled parameter values of U58–U59.
 - Use from several threads.
 
+### Asked for by the target build
+
+Seven recordings asked for on 2026-12-21. None is added: the item that builds the area on the target
+(`fix CoreGraphics/PathDerivedOnTarget`) adds and changes no probe. What the goldens hold now and
+what a later probe item would record:
+
+- Containment on several open subpaths (`pattern_closed`, `pattern_corner`): the behavior is that of
+  `CGPath.contains(_:using:)`, owned by `CoreGraphics/CGPath`, whose `containment_open_triangle` has
+  one open subpath. Not recorded: two or three open subpaths whose closing chords change the answer,
+  under both rules, with the open one first, in the middle and last. Until then "open subpaths count
+  as closed" is not established for several subpaths.
+- Stroked curves: element lists with bits of one quadratic, a cubic, a cubic with an inflection and
+  the cusp cubic, at two or three widths. U10 has counts, boxes and containment only.
+- Dashed curves: `pattern_cubic` and `pattern_circle` hold whole element lists, without bits, of one
+  cubic with [40, 20] and of a circle with [100, 100]. Not recorded: one long cubic and one quadratic
+  with several short dashes, to determine the measure of arc length.
+- Components: whole element lists of circles (`components_circles` has counts and boxes), of a convex
+  polygon other than a rectangle and of a concave one, of three disjoint contours in several input
+  orders and places, of an outline with two holes, and of a contour touching another's side at one
+  point.
+- Zero dashes: `pattern_lengths_zero_dash` records all five dashes of [0, 20], four of them away from
+  the subpath's start, each of recorded length .000015. Not recorded: a nonzero phase that lands on a
+  zero dash.
+- `copy(using:)` with a transform holding an infinite component: whether the result is nil.
+  `transform_infinite` has an infinite path under the identity.
+- `flattened(threshold:)` with a positive threshold calling for more than 2^17 chords on one curve,
+  such as 1e-9 on a quarter circle of radius 100: the number of lines. A probe of it has to bound its
+  cost, since `flatten_threshold_zero` already gives 524288 lines on the whole circle.
+
 ## Holdout coverage
 
 Alternate inputs sample transformed copies, the stroke caps and joins, degenerate
