@@ -279,6 +279,23 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 - S24. NaN and infinity in `contentOffset`, `contentSize` and `contentInset`, one property and one value for each probe.
 
+Indicator length of content that fits
+
+The recorded trees `apps/clean-architecture-swiftui/recorded-trees.json` give hidden vertical indicators of a SwiftUI
+list whose content fits: 7 points high in step `country`, 543 2/3 in `flag` and `close` after a sheet covers the list,
+229 in `search` and 139 in `back` with a search presented. All five end at the lower end of the track. The trees do not
+record the list's content size or insets, so they fix no rule. No golden of this area has content that fits together
+with track padding, and none records an indicator of a list.
+
+- S29. A scroll view whose content fits, at rest, for several content heights: in a full-screen window where the safe
+  area pads the track, and detached with `contentInset` only. The answers to tell apart: the length is content plus
+  adjusted insets less 6, or that less the track padding as well, or content less 6.
+- S30. The same frame after `contentSize` or `contentInset` changes following the first layout, read at once and after
+  another layout: updated at once, at layout, or kept.
+- S31. The indicator of a SwiftUI `List` whose rows fit: at rest after first appearance, after its rows or bottom
+  inset change, and after a layout while a sheet covers it and after dismissal. When the 7-point thumb of the first
+  appearance takes the content's length is the question.
+
 ## Notes for the probes
 
 - Probes set the content size, offset and insets explicitly and read the model values, never `presentation()`. Nothing of the
