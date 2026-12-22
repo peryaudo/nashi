@@ -2,7 +2,9 @@
   "version": 1,
   "project": "LaunchOrder.xcodeproj",
   "target": "LaunchOrder",
-  "fixtures": [],
+  "fixtures": [
+    {"method": "GET", "url": "https://launch-order.invalid/trees", "file": "trees.json", "contentType": "application/json"}
+  ],
   "logPrefix": "NASHI_LAUNCH: ",
   "steps": [
     {
@@ -10,7 +12,7 @@
       "action": "launch",
       "wait": {
         "snapshot": {
-          "fixtures": [],
+          "fixtures": [0],
           "changed": false,
           "match": [
             {"classes": ["UISearchTextField"], "width": [1, 1000], "height": [1, 1000], "region": [0, 0, 1, 1]}

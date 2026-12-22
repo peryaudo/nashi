@@ -65,9 +65,10 @@ enum LaunchLog {
     }
 }
 
-// Answers the app's one request itself. The scheme is not HTTP, so that no other interception applies.
+// Answers the app's one request where the app runs on its own. The scenario runner replaces a session's
+// protocol classes with its own, which serves the same bytes from fixtures/trees.json.
 final class StubProtocol: URLProtocol {
-    override class func canInit(with request: URLRequest) -> Bool { request.url?.scheme == "stub" }
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "launch-order.invalid" }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
@@ -196,10 +197,11 @@ struct TreesScreen: View {
         configuration.protocolClasses = [StubProtocol.self]
         do {
             let session = URLSession(configuration: configuration)
-            let (data, _) = try await session.data(from: URL(string: "stub://trees/all")!)
+            let (data, _) = try await session.data(from: URL(string: "https://launch-order.invalid/trees")!)
             let names = try JSONDecoder().decode([String].self, from: data)
             try await TreeWriter(modelContainer: container).store(names)
         } catch {
+            LaunchLog.line("the load failed: \(error)")
             fatalError("The list could not be loaded: \(error)")
         }
         LaunchLog.step("write ended")
