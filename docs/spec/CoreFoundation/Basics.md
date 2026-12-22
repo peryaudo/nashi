@@ -109,10 +109,11 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
   share an identifier (`type_id_system_kinds`).
 - U17. Which of plain objects, timers, input streams and output streams share an identifier
   (`type_id_timer_and_stream_kinds`).
-- U18. Which of plain objects, data, colors, color spaces, bitmap contexts, images, paths, data providers
-  and gradients share an identifier (`type_id_graphics_kinds`).
+- U18. Which of plain objects, data, colors, color spaces, bitmap contexts, images, paths and data providers
+  share an identifier (`type_id_graphics_kinds`).
 - U19. Which of plain objects, attributed strings, lines, framesetters and image sources share an
   identifier (`type_id_text_and_image_source_kinds`).
+- U20. Whether a gradient shares the identifier of one of the kinds of U18 (`type_id_gradient_kind`).
 
 ## The target's answers
 

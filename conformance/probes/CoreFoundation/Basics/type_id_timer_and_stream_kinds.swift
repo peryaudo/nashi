@@ -9,7 +9,7 @@ func probe_CoreFoundation_Basics_type_id_timer_and_stream_kinds(_ r: Recorder) {
         ("object", NSObject()),
         ("timer", Timer(timeInterval: 100, repeats: false) { _ in }),
         ("input_stream", InputStream(data: Data([1]))),
-        ("output_stream", OutputStream.toMemory()),
+        ("output_stream", OutputStream(toMemory: ())),
     ]
     // For each name, the first name in the list whose identifier it shares.
     let ids = values.map { CFGetTypeID($0.1 as CFTypeRef) }

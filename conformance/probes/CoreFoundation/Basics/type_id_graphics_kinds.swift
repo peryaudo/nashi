@@ -20,7 +20,6 @@ func probe_CoreFoundation_Basics_type_id_graphics_kinds(_ r: Recorder) {
         ("image", context.makeImage()!),
         ("path", CGPath(rect: CGRect(x: 0, y: 0, width: 2, height: 2), transform: nil)),
         ("provider", CGDataProvider(data: Data([1, 2]) as CFData)!),
-        ("gradient", CGGradient(colorsSpace: space, colors: [color, color] as CFArray, locations: nil)!),
     ]
     // For each name, the first name in the list whose identifier it shares.
     let ids = values.map { CFGetTypeID($0.1 as CFTypeRef) }

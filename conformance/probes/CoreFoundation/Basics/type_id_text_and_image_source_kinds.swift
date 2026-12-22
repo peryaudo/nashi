@@ -8,7 +8,8 @@ import ProbeKit
 
 func probe_CoreFoundation_Basics_type_id_text_and_image_source_kinds(_ r: Recorder) {
     let png = Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")!
-    let text = NSAttributedString(string: "a")
+    let font = CTFontCreateWithName("Helvetica" as CFString, 12, nil)
+    let text = NSAttributedString(string: "a", attributes: [NSAttributedString.Key(kCTFontAttributeName as String): font])
     let values: [(String, Any)] = [
         ("object", NSObject()),
         ("attributed", text),
