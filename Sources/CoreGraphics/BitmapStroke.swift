@@ -15,6 +15,9 @@ extension CGContext {
                              api: "CGContext.setStrokeColor(red:green:blue:alpha:)")
     }
 
+    // Read by UIKit, whose renderer contexts stroke inside a rectangle.
+    package var nashiLineWidth: CGFloat { state.lineWidth }
+
     // U2: a negative width is ignored.
     public func setLineWidth(_ width: CGFloat) {
         guard width.isFinite else { nashiUnimplemented("CGContext.setLineWidth(_:)") }

@@ -475,6 +475,8 @@ final line to the same point on the top side.
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - `NaN` and infinite coordinates, radii, angles, widths and transforms; very large angles.
+- A non-finite `lineWidth`, `miterLimit`, dash length or phase ends `stroke()` on the target as the
+  `CGContext` setter does; a dash pattern that setter refuses leaves the context's dash.
 - `setLineDash` with a negative length, all lengths 0, a negative count, or a nil pattern with a count above 0.
 - `init(coder:)`: a path with curves, a dash and every attribute changed, archived with
   `NSKeyedArchiver` and read back, and data of another class. `supportsSecureCoding`.

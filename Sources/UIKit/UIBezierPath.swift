@@ -175,12 +175,27 @@ open class UIBezierPath: NSObject, NSCopying, NSSecureCoding {
         }
     }
 
-    open func stroke() {
-        draw { _ in nashiUnimplemented("UIBezierPath.stroke()") }
+    // The path's line attributes take the place of the context's, but a path
+    // without a dash keeps the context's (memo Q43, Q44).
+    private func stroke(in context: CGContext) {
+        if lineWidth < 0 { return }
+        context.setLineWidth(lineWidth)
+        context.setLineCap(lineCapStyle)
+        context.setLineJoin(lineJoinStyle)
+        context.setMiterLimit(miterLimit)
+        if !dash.isEmpty { context.setLineDash(phase: dashPhase, lengths: dash) }
+        context.addPath(path)
+        context.strokePath()
     }
 
+    open func stroke() { draw { stroke(in: $0) } }
+
     open func stroke(with blendMode: CGBlendMode, alpha: CGFloat) {
-        draw { _ in nashiUnimplemented("UIBezierPath.stroke(with:alpha:)") }
+        draw { context in
+            context.setBlendMode(blendMode)
+            context.setAlpha(alpha)
+            stroke(in: context)
+        }
     }
 
     open func addClip() {

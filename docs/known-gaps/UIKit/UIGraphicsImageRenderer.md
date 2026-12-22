@@ -10,29 +10,16 @@
 
 Probe IDs are relative to `UIKit/UIGraphicsImageRenderer/`.
 
-Strokes. `UIGraphicsRendererContext.stroke(_:)` and `stroke(_:blendMode:)` are
-`nashiUnimplemented`, and `CGContext` declares no `stroke`, `setLineJoin` or `setLineDash`.
-The oracle records the strokes' samples (memo U23–U26 and U50); the target gives none.
-All of these probes, and `stack_stroke_colors`, wait for the backlog line
-`CoreGraphics/StrokeOnTarget`. The renderer context's two stroke methods draw with it and are
-written when it has landed.
-
-- Trap at `c.stroke(rect)`: `entry_colors_false`, `entry_colors_true`, `pending_path`,
-  `stroke_global_alpha`, `stroke_implicit_copy`, `stroke_implicit_normal`, `stroke_placement`,
-  `stroke_rect_empty`, `stroke_rect_infinite`, `stroke_rect_negative`, `stroke_rect_null`,
-  `stroke_smaller_than_width`.
-- Build error at `cgContext.stroke(rect)`: `legacy_default_colors`, `stroke_line_settings`.
-- Build error at `setLineJoin`: `stroke_combined_settings`, `stroke_dash_phase`,
-  `stroke_join_settings`. At `setLineDash`: `stroke_dash_settings`.
+`make conform FILTER=UIKit/UIGraphicsImageRenderer` printed `189/196 PASS (7 FAIL)`.
 
 Blend modes. Build error at `CGBlendMode.multiply`, which the backlog line
 `CoreGraphics/BlendModesOnTarget` adds:
 `fill_explicit_mode`, `fill_explicit_state`, `stroke_explicit_mode`, `stroke_explicit_state`.
+Until then `fill(_:blendMode:)` and `stroke(_:blendMode:)` take `normal` and `copy` only, as
+`CGContext.setBlendMode(_:)` does.
 
 Other areas' members.
 
-- `stack_stroke_colors`: build error at `CGContext.stroke(_:)`
-  (`CoreGraphics/StrokeOnTarget`, above).
 - `trait_formats`: build error at `UIDisplayGamut`, `UITraitCollection(traitsFrom:)`,
   `init(displayScale:)` and `init(displayGamut:)`, which `UIKit/UITraitCollection` does not declare.
   The oracle records scale 1, 2, 3 retained and unset 3; range automatic, standard, extended for

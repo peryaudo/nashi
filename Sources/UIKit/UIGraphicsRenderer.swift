@@ -100,8 +100,17 @@ open class UIGraphicsRendererContext: NSObject {
         cgContext.fill(rect)
         cgContext.restoreGState()
     }
-    open func stroke(_ rect: CGRect) { nashiUnimplemented("UIGraphicsRendererContext.stroke(_:)") }
-    open func stroke(_ rect: CGRect, blendMode: CGBlendMode) { nashiUnimplemented("UIGraphicsRendererContext.stroke(_:blendMode:)") }
+    open func stroke(_ rect: CGRect) { stroke(rect, blendMode: .copy) }
+    // The line lies inside the rectangle, so one narrower than the line
+    // paints nothing; neither does an infinite one (memo U24–U26).
+    open func stroke(_ rect: CGRect, blendMode: CGBlendMode) {
+        let context = cgContext
+        context.saveGState()
+        context.setBlendMode(blendMode)
+        let inset = context.nashiLineWidth / 2
+        context.stroke(rect.isInfinite ? .null : rect.insetBy(dx: inset, dy: inset))
+        context.restoreGState()
+    }
     // Unlike the Core Graphics clip, a negative extent leaves the clip alone (U27).
     open func clip(to rect: CGRect) {
         if rect.size.width < 0 || rect.size.height < 0 { return }

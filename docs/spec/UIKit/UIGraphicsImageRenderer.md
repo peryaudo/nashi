@@ -302,7 +302,9 @@ Choices the target makes where nothing above decides:
 
 - `clip(to:)` with a negative height leaves the clip, as with the recorded negative width
   (`clip_rect_negative`).
-- An automatic-range bitmap turns half-float when a fill color has a component more than 1/1024
+- `stroke(_:)` of a rectangle with a NaN or infinite coordinate that is neither null nor infinite
+  ends the process as `CGContext.stroke(_:)` does. Settled by such rectangles.
+- An automatic-range bitmap turns half-float when a fill or stroke color has a component more than 1/1024
   outside 0...1; a clear alone counts as drawing. Settled by samples of fills with components just
   outside the range, and of a closure that only clears.
 - `UIGraphicsImageRenderer` pops one stack entry after its closure. Settled by popping inside a
