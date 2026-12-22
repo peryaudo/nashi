@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/CGPath/nearly_parabolic_extent_faint_lead",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4000000000000000", "4000000000000000"]
+          ],
+          "points": [
+            [2.0, 2.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4074e00000000000", "4074e00000000000"],
+            ["4074faaaaaab4289", "4074faaaaaaa12cb"],
+            ["401c000000000000", "401c000000000000"]
+          ],
+          "points": [
+            [334.0, 334.0],
+            [335.666667, 335.666667],
+            [7.0, 7.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [7.0, 7.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [2.0, 2.0, 333.666667, 333.666667]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["4000000000000000", "4000000000000000", "4074daaaaaab4289", "4074daaaaaaa12cb"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [2.0, 2.0, 250.256307, 250.256307]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["4000000000000000", "4000000000000000", "406f4833aa3ce52c", "406f4833aa3c0038"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75064371362973449f407f216f9d790012b8876a0ebf4cd3f9b4174bc980be9d"
+}
