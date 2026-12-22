@@ -441,9 +441,44 @@ dictionaries, layouts and sample values.
   empty options, correct/wrong/unknown/empty/numeric hints and an
   unknown option key.
 
+### GIF and WebP frames
+
+- U46. The `frame_composition_{gif,webp}_*`, `frame_order_{gif,webp}_*` and
+  `later_frame_{gif,webp}` records are whole canvases, 8-bit sRGB RGBA, and do
+  not depend on the order of the requests. Background disposal clears the
+  frame's rectangle to transparent zero and previous disposal restores it. An
+  over blend in WebP truncates the straight result: `frame_composition_webp_over`
+  records (39,200,95) where the APNG probe records (40,200,95).
+- U47. In the recorded GIFs the first frame, fully opaque, is `noneSkipLast`
+  and every later frame has straight alpha (`last`), also when all its samples
+  are opaque (`later_frame_gif`, `frame_composition_gif_*`,
+  `frame_order_gif_*`).
+- U48. A WebP image is `noneSkipLast` when the file declares no alpha
+  (`decode_webp`, `later_frame_webp`, `frame_composition_webp_0`) and `last`
+  when it does, the opaque first frame included (`decode_webp_translucent`,
+  `frame_order_webp_source`).
+- U49. `gif_header`, `gif_middle`, `webp_header`, `webp_middle` and
+  `webp_short`, which lacks one byte, have count 0, both statuses 0 and no
+  image. `gif_short`, without its trailer, and `gif_extra` and `webp_extra`,
+  with bytes after the end, have one image.
+
 ## Not probed
 
 - Memory use, decoding time, and when decoding happens: no public value shows it.
+- A GIF whose first frame has transparent pixels or does not cover the screen
+  (the target gives straight alpha), one whose first frame names a transparent
+  color it does not use (opaque), and a later frame without a transparent color
+  (straight alpha). Such files, with layout and samples of every frame, would
+  settle them.
+- An animated WebP that declares no alpha and leaves part of the canvas clear:
+  the target gives straight alpha there. The color samples under a zero alpha
+  in a WebP: the target keeps what libwebp decodes.
+- A GIF with a color index outside its table, a frame or screen of zero size, or
+  no color table: the target gives no image for that frame and the later ones.
+- A GIF or animated WebP cut after some whole frames: the target counts the
+  GIF's whole frames and no WebP frame. A file of two or three frames cut at
+  each length would settle both.
+- A GIF screen too large for memory.
 - Images of thousands of pixels, and whether a decoder limits the size.
 - Five-byte unrecognized data in a nonincremental source. The target uses
   statusUnknownType at five bytes, following the boundary in the fresh
@@ -765,3 +800,9 @@ tracked in `docs/known-gaps/ImageIO/ImageSource.md`, together with the
 CoreFoundation-importing probes and the remaining GIF, WebP, thumbnail,
 property and incremental operations. The area is registered in
 `conformance/TARGET_AREAS.txt`.
+
+GIF records are read with giflib and composed in `GIFAnimation.swift`; WebP
+canvases come from libwebp's animation decoder in `WebPAnimation.swift`
+(U46–U49). Both keep the last composed canvas and start over for an earlier
+index. A recognized GIF or WebP with no image answers its source status at
+index zero, and neither format is subsampled (U29).

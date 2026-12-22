@@ -118,6 +118,24 @@ public final class CGImageSource: Hashable {
     fileprivate let incremental: Bool
     fileprivate var final: Bool
     fileprivate var cached: [Int: [Int: CGImage]] = [:]
+    private var animationStorage: ImageSourceAnimation?
+    // The GIF or WebP reader of the current data.
+    fileprivate var animation: ImageSourceAnimation? {
+        if animationStorage == nil {
+            switch type {
+            case "com.compuserve.gif": animationStorage = GIFAnimation(data)
+            case "org.webmproject.webp": animationStorage = WebPAnimation(data)
+            default: break
+            }
+        }
+        return animationStorage
+    }
+    fileprivate func replace(_ data: CFData, final: Bool) {
+        self.data = data
+        self.final = final
+        cached.removeAll()
+        animationStorage = nil
+    }
     fileprivate init(_ data: CFData, incremental: Bool) {
         self.data = data
         self.incremental = incremental
@@ -145,9 +163,7 @@ public func CGImageSourceCreateIncremental(_ options: CFDictionary?) -> CGImageS
 }
 public func CGImageSourceUpdateData(_ source: CGImageSource, _ data: CFData, _ final: Bool) {
     guard source.incremental && !source.final else { return }
-    source.data = data
-    source.final = final
-    source.cached.removeAll()
+    source.replace(data, final: final)
 }
 public func CGImageSourceGetType(_ source: CGImageSource) -> CFString? { source.type }
 public func CGImageSourceGetTypeID() -> CFTypeID { UInt(bitPattern: ObjectIdentifier(CGImageSource.self)) }
@@ -164,8 +180,7 @@ public func CGImageSourceGetCount(_ source: CGImageSource) -> Int {
     switch source.type {
     case "public.png": return PNGAnimation(source.data)?.frames.count ?? 1
     case "public.jpeg": return 1
-    case "com.compuserve.gif", "org.webmproject.webp":
-        nashiUnimplemented("CGImageSourceGetCount")
+    case "com.compuserve.gif", "org.webmproject.webp": return source.animation?.count ?? 0
     default: return 0
     }
 }
@@ -177,8 +192,11 @@ public func CGImageSourceGetStatusAtIndex(_ source: CGImageSource, _ index: Int)
     guard let type = source.type else {
         return source.data.count < 5 ? .statusUnexpectedEOF : .statusUnknownType
     }
-    // U7 and U39: the initially recognized JPEG prefix has no image yet.
-    if type == "public.mpo-image" && index == 0 { return CGImageSourceGetStatus(source) }
+    // U7 and U39: a recognized JPEG prefix, GIF or WebP with no image yet
+    // still answers for index zero.
+    if index == 0 && (type == "public.mpo-image" || source.animation?.count == 0) {
+        return CGImageSourceGetStatus(source)
+    }
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return .statusInvalidData }
     return CGImageSourceGetStatus(source)
 }
@@ -228,10 +246,13 @@ public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: In
     let shouldCache = options?[kCGImageSourceShouldCache] as? Bool ?? true
     let requested = options?[kCGImageSourceSubsampleFactor] as? Int ?? 1
     let factor = requested < 2 ? 1 : 1 << (Int.bitWidth - 1 - requested.leadingZeroBitCount)
-    let supportedFactor = source.type == "public.jpeg" ? min(8, factor) : factor
+    // U29: GIF and WebP are not subsampled.
+    let supportedFactor = source.animation != nil ? 1 : source.type == "public.jpeg" ? min(8, factor) : factor
     if shouldCache, let cached = source.cached[index]?[supportedFactor] { return cached }
     let image: CGImage?
     if source.type == "public.png", let animation = PNGAnimation(source.data) {
+        image = animation.image(at: index)
+    } else if let animation = source.animation {
         image = animation.image(at: index)
     } else {
         image = decodeSourceImage(source.data, type: source.type, factor: supportedFactor)
@@ -246,8 +267,6 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
         switch type {
         case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0)
         case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, UInt32(factor), allowTruncatedJPEG ? 1 : 0)
-        case "com.compuserve.gif", "org.webmproject.webp":
-            nashiUnimplemented("CGImageSourceCreateImageAtIndex")
         default: return Int32(0)
         }
     }
@@ -283,6 +302,28 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
                 provider: provider, decode: decode.isEmpty ? nil : values.baseAddress,
                 shouldInterpolate: true, intent: .defaultIntent)
     }
+}
+
+protocol ImageSourceAnimation: AnyObject {
+    var count: Int { get }
+    func image(at index: Int) -> CGImage?
+}
+
+// A transparent RGBA canvas, or nil if it has no pixels or no memory.
+func emptySourceCanvas(width: Int, height: Int) -> CFData? {
+    let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
+    let (size, sizeOverflow) = pixels.multipliedReportingOverflow(by: 4)
+    guard width > 0, height > 0, !overflow, !sizeOverflow, let memory = calloc(size, 1) else { return nil }
+    return CFData(bytesNoCopy: memory, count: size, deallocator: .free)
+}
+
+// U46–U47: a composed canvas keeps straight alpha unless it is opaque.
+func sourceCanvasImage(_ canvas: CFData, width: Int, height: Int, opaque: Bool) -> CGImage? {
+    guard let provider = CGDataProvider(data: canvas), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }
+    let alpha: CGImageAlphaInfo = opaque ? .noneSkipLast : .last
+    return CGImage(width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
+                   bytesPerRow: width * 4, space: space, bitmapInfo: CGBitmapInfo(rawValue: alpha.rawValue),
+                   provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
 }
 
 // Shared metadata lookup for UIKit's PNG and JPEG initialization (UIImage memo U7).

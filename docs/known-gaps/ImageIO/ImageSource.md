@@ -1,6 +1,33 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # ImageIO/ImageSource
 
+## GIF and WebP sources
+
+GIF and WebP sources open, count and decode (memo U46–U49). The public
+GIF and WebP probes that neither read properties nor import
+`CoreFoundation` pass, but for two of incremental loading:
+
+| Probe | Oracle records | Target gives |
+| --- | --- | --- |
+| `incremental_gif_shorter` | type com.compuserve.gif, count 1, status -1, index status -1 | type nil, count 0, status -4 |
+| `incremental_webp_shorter` | type org.webmproject.webp, count 1, status -1, index status -1 | type nil, count 0, status -4 |
+
+An update that is shorter than the last one and not final replaces the
+data on the target; the oracle still answers from the longer data.
+`incremental_png_shorter` differs in the same way.
+
+The GIF and WebP probes that import `CoreFoundation` fail to build: the
+module of the target lacks `CFDataGetLength`, `CFDataGetBytePtr`,
+`CFGetTypeID` and `CFBooleanGetTypeID`. This replaces, for every probe
+listed below as needing `CoreFoundation`, the earlier diagnostic that the
+module is missing. The `incremental_{gif,webp}_{fresh,growing}` and
+`incremental_gif_two_frame_*` probes trap in
+`CGImageSourceCopyPropertiesAtIndex`. Property dictionaries and
+thumbnails of GIF and WebP remain unimplemented.
+
+The memo's "Not probed" list names the GIF and WebP inputs for which no
+golden decides the target's answer.
+
 ## Decode-on-target landing scope
 
 `ImageIO/ImageSource` is in `conformance/TARGET_AREAS.txt`. The ordinary
@@ -56,10 +83,7 @@ JPEG. The target build and separate runs of `decode_png`, `decode_jpeg`,
 For `decode_jpeg_cmyk`, the oracle records a 48 × 32 GenericCMYK image
 with 8-bit components and a 192-byte stride. The first drawn sRGB sample
 is (0.733333, 0.27451, 0.282353, 1). The target passes the separate
-provider probe but traps when drawing the image. For `source_gif` and
-`source_webp`, the oracle records one complete image, primary index zero
-and a nonnil decoded image. The target recognizes the type and traps at
-the count operation. `class_reflection` records `__C.CGImageSourceRef`
+provider probe but traps when drawing the image. `class_reflection` records `__C.CGImageSourceRef`
 and `__C.CFArrayRef`, which differ from the target's reflected names.
 ImageIO represents the supported type identifiers with a Swift `CFArray`
 alias of `[AnyHashable]`, allowing the module to build alongside the Foundation
@@ -332,17 +356,6 @@ without the CoreFoundation imports. They did not receive individual verdicts
 in the area run; the names identify the remaining implementation scope.
 
 
-
-- GIF and WebP count and image operations
-
-  `hint_gif_0`, `hint_gif_1`, `hint_gif_2`, `hint_gif_3`,
-  `hint_gif_4`, `hint_gif_5`, `hint_webp_0`, `hint_webp_1`,
-  `hint_webp_2`, `hint_webp_3`, `hint_webp_4`, `hint_webp_5`,
-  `outside_gif_image_1`, `outside_gif_image_9223372036854775807`, `outside_gif_properties_1`, `outside_gif_properties_9223372036854775807`,
-  `outside_gif_status_1`, `outside_gif_status_9223372036854775807`, `outside_gif_thumbnail_1`, `outside_gif_thumbnail_9223372036854775807`,
-  `outside_webp_image_1`, `outside_webp_image_9223372036854775807`, `outside_webp_properties_1`, `outside_webp_properties_9223372036854775807`,
-  `outside_webp_status_1`, `outside_webp_status_9223372036854775807`, `outside_webp_thumbnail_1`, `outside_webp_thumbnail_9223372036854775807`,
-  `update_nonincremental_gif`, `update_nonincremental_webp`.
 
 - Incremental loading
 

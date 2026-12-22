@@ -182,6 +182,10 @@ final class FrameworkBuildTests: FrameworkTestCase {
         try expectChecks(4, of: executable)
     }
 
+    func testAnimatedImageSourcesComposeFramesInAnyOrder() throws {
+        try expectChecks(27, of: try frameworks().program("AnimatedSources", in: runtimePrograms))
+    }
+
     func testBuildHoldsTheModulesTheirLibrariesAndTheFlags() throws {
         let frameworks = try frameworks()
         let built = frameworks.built

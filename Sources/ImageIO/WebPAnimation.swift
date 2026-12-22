@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+internal import CNashiImageCodecs
+
+// libwebp's animation decoder composes the canvas as ImageSource memo U46
+// and U49 record. It reads the file's bytes for as long as it lives.
+final class WebPAnimation: ImageSourceAnimation {
+    private let bytes: UnsafeMutableBufferPointer<UInt8>
+    let count: Int
+    private let declaresAlpha: Bool
+    private var decoder: OpaquePointer?
+    private var composed = 0
+    private var canvas: CFData?
+
+    init(_ data: CFData) {
+        bytes = .allocate(capacity: data.count)
+        _ = bytes.initialize(from: data)
+        var input = WebPData(bytes: UnsafePointer(bytes.baseAddress), size: bytes.count)
+        // Only a file whose every chunk is present has frames.
+        guard let demuxer = WebPDemux(&input) else {
+            count = 0
+            declaresAlpha = false
+            return
+        }
+        count = Int(WebPDemuxGetI(demuxer, WEBP_FF_FRAME_COUNT))
+        declaresAlpha = WebPDemuxGetI(demuxer, WEBP_FF_FORMAT_FLAGS) & UInt32(ALPHA_FLAG.rawValue) != 0
+        WebPDemuxDelete(demuxer)
+    }
+
+    deinit {
+        if let decoder { WebPAnimDecoderDelete(decoder) }
+        bytes.deallocate()
+    }
+
+    func image(at index: Int) -> CGImage? {
+        guard index >= 0 && index < count else { return nil }
+        if decoder == nil {
+            var options = WebPAnimDecoderOptions()
+            guard WebPAnimDecoderOptionsInit(&options) != 0 else { return nil }
+            options.color_mode = MODE_RGBA
+            var input = WebPData(bytes: UnsafePointer(bytes.baseAddress), size: bytes.count)
+            decoder = WebPAnimDecoderNew(&input, &options)
+            composed = 0
+        } else if index < composed - 1 {
+            WebPAnimDecoderReset(decoder)
+            composed = 0
+        }
+        var information = WebPAnimInfo()
+        guard let decoder, WebPAnimDecoderGetInfo(decoder, &information) != 0 else { return nil }
+        let width = Int(information.canvas_width), height = Int(information.canvas_height)
+        while composed <= index {
+            var buffer: UnsafeMutablePointer<UInt8>?
+            var timestamp: Int32 = 0
+            guard WebPAnimDecoderGetNext(decoder, &buffer, &timestamp) != 0, let buffer else {
+                WebPAnimDecoderDelete(decoder)
+                self.decoder = nil
+                return nil
+            }
+            composed += 1
+            if composed > index { canvas = CFData(bytes: buffer, count: width * height * 4) }
+        }
+        guard let canvas else { return nil }
+        let opaque = !declaresAlpha && stride(from: 3, to: canvas.count, by: 4).allSatisfy { canvas[$0] == 255 }
+        return sourceCanvasImage(canvas, width: width, height: height, opaque: opaque)
+    }
+}
