@@ -113,4 +113,7 @@ These trap or are undefined by the goldens; none has a public probe.
 - A part of a resizable image reduced to less than two destination pixels, in an image that may be
   interpolated, traps in `CGContext.draw(_:in:byTiling:)`.
 
+- Open, not established by the goldens: how a resizable image is cut where image and context
+  scale differ, when turned, or when the destination is smaller than its caps. The memo's "Not
+  probed" names the inputs.
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIImage.swift`:186: Open, not verified against the oracle: UIImage(data:) and UIImage(data:scale:) with GIF or WebP data, still or animated: size, images, duration, the pixels of cgImage, and imageOrientation for a WebP with an Exif orientation. The target returns the first composed frame as a still image with orientation up.
