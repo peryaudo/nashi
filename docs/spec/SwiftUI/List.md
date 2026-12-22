@@ -300,3 +300,24 @@ moves the first seven control points, each in proportion to the shortfall. The p
 (`SectionCardCorner` in `Sources/SwiftUI/ViewCore.swift`), and with them every recorded line of the six heights is reproduced at three pixels
 a point. No page or public source gives the curve, so it is a model of these recordings, not Apple's definition. The grouped style stays
 square, and the backing the target keeps for a removed row paints nothing.
+
+## Section header text (M14)
+
+`PlainListStyle` (`.plain`) and `InsetGroupedListStyle` (`.insetGrouped`) are list styles that conform to `ListStyle`
+(https://developer.apple.com/documentation/swiftui/plainliststyle, https://developer.apple.com/documentation/swiftui/insetgroupedliststyle,
+https://developer.apple.com/documentation/swiftui/liststyle/plain, https://developer.apple.com/documentation/swiftui/liststyle/insetgrouped;
+read 2026-12-22). The pages read give no font or color for a section header, so both are for the oracle. This item declares the two styles;
+the earlier statements that leave them out describe the items before it.
+
+Eight probes under `SwiftUI/SystemFont`, `list_header_*`, ask it. A title-string header can carry no measurement of its own, so each header is
+read from pixels drawn at scale 3: the box of what differs from the background between two measured rows, the darkest point in it (the
+lightest in the dark style) and a background point beside it.
+
+- Font, one probe per style, light: the box of a string header and of a `Text` header, the `Text` header's frame, and the boxes and frames of
+  the same string as rows in the body, headline, subheadline and footnote styles and in system 17 and 13 points, regular and semibold.
+- Color, per style and appearance: string header, `Text` header, and `Text` headers set to `.primary` and `.secondary`.
+- App settings, per style, light: a `Text` header with its own title font and red foreground; then the title font, and separately the red
+  foreground, set on the list, for a string and a `Text` header.
+
+The holdout set samples the hand-set fonts and the app's own settings with other strings, fonts and colors. It has no
+sample of the unset color.

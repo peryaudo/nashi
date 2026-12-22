@@ -15293,6 +15293,142 @@
       "url": "https://developer.apple.com/documentation/swiftui/view/tint(_:)",
       "area": "SwiftUI/View",
       "compileProbe": "SwiftUI/Shapes/pixels_tinted_foreground"
+    },
+    {
+      "name": "InsetGroupedListStyle",
+      "kind": "struct",
+      "declaration": "struct InsetGroupedListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insetgroupedliststyle",
+      "area": "SwiftUI/List",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_inset_grouped",
+      "membersTranscribed": true
+    },
+    {
+      "name": "InsetGroupedListStyle:ListStyle",
+      "kind": "conformance",
+      "declaration": "extension InsetGroupedListStyle : ListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insetgroupedliststyle",
+      "area": "SwiftUI/List",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_inset_grouped"
+    },
+    {
+      "name": "InsetGroupedListStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/insetgroupedliststyle/init()",
+      "area": "SwiftUI/List",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_inset_grouped"
+    },
+    {
+      "name": "PlainListStyle",
+      "kind": "struct",
+      "declaration": "struct PlainListStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plainliststyle",
+      "area": "SwiftUI/List",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain",
+      "membersTranscribed": true
+    },
+    {
+      "name": "PlainListStyle:ListStyle",
+      "kind": "conformance",
+      "declaration": "extension PlainListStyle : ListStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plainliststyle",
+      "area": "SwiftUI/List",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+    },
+    {
+      "name": "PlainListStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/plainliststyle/init()",
+      "area": "SwiftUI/List",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
+    },
+    {
+      "name": "ListStyle.insetGrouped",
+      "kind": "property",
+      "declaration": "@export(implementation) static var insetGrouped: InsetGroupedListStyle { get }",
+      "where": "Self == InsetGroupedListStyle",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/liststyle/insetgrouped",
+      "area": "SwiftUI/ListStyle",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_inset_grouped"
+    },
+    {
+      "name": "ListStyle.plain",
+      "kind": "property",
+      "declaration": "@export(implementation) static var plain: PlainListStyle { get }",
+      "where": "Self == PlainListStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/liststyle/plain",
+      "area": "SwiftUI/ListStyle",
+      "compileProbe": "SwiftUI/SystemFont/list_header_font_plain"
     }
   ]
 }
