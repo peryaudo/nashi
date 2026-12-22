@@ -60,9 +60,6 @@ extension CGContext {
         nashiUnimplemented("CGContext.pathContains(_:mode:)")
     }
 
-    public func beginTransparencyLayer(in rect: CGRect, auxiliaryInfo: CFDictionary?) {
-        nashiUnimplemented("CGContext.beginTransparencyLayer(in:auxiliaryInfo:)")
-    }
     public func clip(to rect: CGRect, mask: CGImage) { nashiUnimplemented("CGContext.clip(to:mask:)") }
 
     public func setFillColor(_ components: UnsafePointer<CGFloat>) { nashiUnimplemented("CGContext.setFillColor(_:)") }
