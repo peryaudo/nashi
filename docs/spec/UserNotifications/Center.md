@@ -140,8 +140,8 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 
 ### Probe coverage
 
-The public probes and goldens cover Q1–Q9. Q7 has goldens for both request forms, and its new timing probe awaits
-an oracle run. Both settings forms record the properties individually; a separate probe compares settings object identity,
+The public probes and goldens cover Q1–Q9. Q7 has goldens for both request forms and for its timing probe.
+Both settings forms record the properties individually; a separate probe compares settings object identity,
 equality and hashes. The holdout covers shared-object identity, delegate replacement and clearing, callback order,
 settings equality, numeric raw-value initialization and option combinations.
 
@@ -176,6 +176,10 @@ that are never called and with annotated types, as in the inventory.
 
 ## Not probed
 
+- Whether `getNotificationSettings(completionHandler:)` and an empty `requestAuthorization(options:completionHandler:)`
+  return without waiting for their handler. A handler that waits, for a bounded time, for a gate the caller opens only
+  after the call has returned, and records whether it found the gate open, would settle it for each. The target runs
+  both handlers on a queue of its own, so neither call waits (D4).
 - The concrete runtime class of the returned settings objects (the probes compare settings values, identity, and equality).
 
 - The two async delegate compile probes record compilation only. Selector strings and whether a delegate
