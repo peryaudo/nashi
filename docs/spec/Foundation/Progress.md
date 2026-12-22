@@ -1137,3 +1137,16 @@ its existing arithmetic pending an established rule.
 The fix item's `make conform FILTER=Foundation/Progress` reported
 336/360 public probes passing (24 failures) and 10/10 regression cases
 passing. The unresolved results remain listed in `docs/known-gaps.md`.
+
+## A child past its total that changes again
+
+Awaiting an oracle answer. A parent of 20 with 3 units of its own takes a child of 4 for 8 units;
+the child's count is set to 10, past its total. `over_total_child_raised_total` then raises the
+child's total to 20 and finishes it again; `over_total_child_rewound` then rewinds its count to 1
+and sets it to 4. Both read the parent's completed count and fraction at each step. They tell apart
+a share remembered as the portion (fraction at most 1 of it) from one remembered past the portion,
+which would take back more than the parent was credited. No earlier probe of plain `Progress`
+objects changes a child after it passed its total; the only observation of an uncapped share so far
+is read through a task's progress (`Foundation/TaskProgress/body_missing_declared_length`), whose
+internal structure is an assumption. Until the answer, an uncapped share for every tree is
+unconfirmed.
