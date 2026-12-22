@@ -489,6 +489,10 @@ Arcs in fuzz cases
   `arc_box_sheared_half_start_turn`, `arc_box_sheared_later_start_turn`).
   `addRelativeArc` with a delta of 2π or -2π from angle 0 reports the box of its points too
   (`relative_box_sheared_forward_turn`, `relative_box_sheared_backward_turn`).
+  Awaiting the oracle: which earlier content makes `addArc` clockwise from 0 to 2π add no
+  circle, asked after a move, a line and a closed rectangle (`clockwise_turn_after_move`,
+  `clockwise_turn_after_line`, `clockwise_turn_after_rectangle`), and whether a context does the
+  same (`BitmapContext/context_clockwise_turn_after_move`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
