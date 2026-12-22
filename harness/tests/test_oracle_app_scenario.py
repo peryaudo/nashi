@@ -186,6 +186,44 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(self.compare_replay(expected, actual),
                                  (1, f"launch: FAIL: tree[0].children[0] UILabel.{diagnostic}\n"))
 
+    def views(self, *names):
+        children = [snapshot_node(name, []) for name in names]
+        for child in children:
+            child["frame"] = [0, 0, 10, 10]
+        return snapshot_node("UIWindow", children)
+
+    def test_every_difference_of_a_step_is_printed_on_its_own_line(self):
+        expected = self.views("UIView")
+        actual = copy.deepcopy(expected)
+        actual["children"][0]["frame"] = [5, 6, 17, 10]
+        self.assertEqual(self.compare_replay(expected, actual), (1, "".join(
+            f"launch: FAIL: tree[0].children[0].frame[{index}]: expected {old}, got {new}\n"
+            for index, old, new in ((0, 0, 5), (1, 0, 6), (2, 10, 17)))))
+
+    def test_differing_class_sequences_do_not_hide_the_common_front(self):
+        for names, got in (
+                (("UIView",), '["UIView"]'),
+                (("UIView", "UIImageView", "UIView"), '["UIView", "UIImageView", "UIView"]'),
+                (("UIView", "UIImageView"), '["UIView", "UIImageView"]')):
+            with self.subTest(names=names):
+                expected = self.views("UIView", "UILabel")
+                actual = self.views(*names)
+                actual["children"][0]["frame"][2] = 17
+                for child in actual["children"][1:]:
+                    child["frame"][2] = 99
+                self.assertEqual(self.compare_replay(expected, actual), (1,
+                    f'launch: FAIL: tree[0].children: expected nodes ["UIView", "UILabel"], got {got}\n'
+                    "launch: FAIL: tree[0].children[0].frame[2]: expected 10, got 17\n"))
+
+    def test_the_probe_judge_compares_no_child_of_unequal_lists(self):
+        compare = runpy.run_path(str(ROOT / "tools/app-scenario"))["compare"]
+        expected = self.views("UIView", "UILabel")
+        actual = self.views("UIView")
+        actual["children"][0]["frame"][2] = 17
+        differences = []
+        compare.compare_snapshot(expected, actual, "tree", differences, compare.absolute(compare.Decimal(0)))
+        self.assertEqual(differences, ['tree[0].children: expected nodes ["UIView", "UILabel"], got ["UIView"]'])
+
     def test_label_nonfinite_frame_components_match_only_the_same_string(self):
         for special in ("NaN", "+Infinity", "-Infinity"):
             expected = self.label_tree()

@@ -544,8 +544,12 @@ public view classes and accessibility labels, with geometry as a fallback.
 Snapshot waits use the same four stable captures and structure conditions;
 fixture request completion is not yet observable through the Linux CLI.
 Each captured tree is compared by the shared snapshot comparator in
-`tools/comparator/compare.py` at the default three-times screen scale. The
-first difference is printed for each failing step. For a `logPrefix` scenario,
+`tools/comparator/compare.py` at the default three-times screen scale. Every
+difference the comparator collected (it stops collecting at `MAX_DIFFS`) is
+printed for a failing step, one `<step>: FAIL: <difference>` line each. A step
+with no difference whose wait did not settle prints that instead. When the class
+sequences of two child lists differ, that is one difference, and the leading
+children whose classes agree are still compared. For a `logPrefix` scenario,
 the replay reads the session output log after each settled capture and compares
 the complete selected lines exactly against that step's recorded `logs` array.
 Failures to build, launch,

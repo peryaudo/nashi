@@ -208,12 +208,18 @@ def node_fields(node, hoisted, all_frames=False):
     return fields
 
 
-def compare_nodes(golden, actual, path, out, key_rule, app_labels=False):
+def compare_nodes(golden, actual, path, out, key_rule, app_labels=False, common_front=False):
+    """`common_front`: when the class sequences differ, still compare the leading children whose
+    classes agree. Otherwise only lists of unequal length stop, with no child compared."""
     if len(out) >= MAX_DIFFS:
         return
-    if len(golden) != len(actual):
-        out.append("%s: expected nodes %s, got %s" % (path, show([n["class"] for n, _ in golden]), show([n["class"] for n, _ in actual])))
-        return
+    classes = [[n["class"] for n, _ in nodes] for nodes in (golden, actual)]
+    if len(golden) != len(actual) or (common_front and classes[0] != classes[1]):
+        out.append("%s: expected nodes %s, got %s" % (path, show(classes[0]), show(classes[1])))
+        if not common_front:
+            return
+        front = next((i for i, (g, a) in enumerate(zip(*classes)) if g != a), min(map(len, classes)))
+        golden, actual = golden[:front], actual[:front]
     for index, ((g, g_hoisted), (a, a_hoisted)) in enumerate(zip(golden, actual)):
         here = "%s[%d]" % (path, index)
         hoisted = g_hoisted or a_hoisted
@@ -229,14 +235,14 @@ def compare_nodes(golden, actual, path, out, key_rule, app_labels=False):
         walk(node_fields(g, hoisted, label), node_fields(a, hoisted, label), here, out,
              GENERIC, key_rule, path_rules)
         compare_nodes(effective(g.get("children", []), "golden"), effective(a.get("children", []), "result"),
-                      here + ".children", out, key_rule, app_labels)
+                      here + ".children", out, key_rule, app_labels, common_front)
 
 
-def compare_snapshot(golden, actual, path, out, pixel, *, app_labels=False):
+def compare_snapshot(golden, actual, path, out, pixel, *, app_labels=False, common_front=False):
     roots = []
     for value, side in ((golden, "golden"), (actual, "result")):
         roots.append(effective(value if type(value) is list else [value], side))
-    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel), app_labels)
+    compare_nodes(roots[0], roots[1], path, out, snapshot_key_rule(pixel), app_labels, common_front)
 
 
 def text_lines(value, side):

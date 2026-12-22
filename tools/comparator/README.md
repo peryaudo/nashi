@@ -240,6 +240,10 @@ component, 2 points). Integer and decimal spellings of these coordinates are tre
 as numbers. The text string and point size must match exactly. The usual rules apply
 to the remaining fields and to all other nodes; probe snapshots retain their usual rules.
 
+App scenario replay also continues past child lists whose class sequences differ: it reports
+the two sequences and compares the leading children whose classes agree. Probe snapshots
+compare equal-length lists pair by pair and compare no child of unequal-length lists.
+
 ## Results
 
 Decided in this order: `QUARANTINED` (listed in either quarantine list); `NO_GOLDEN` (no golden, or one

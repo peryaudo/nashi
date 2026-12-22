@@ -210,13 +210,14 @@ def replay_steps(command, steps, recordings, read_logs=None):
             raise ValueError(f"{step['id']}: {error}") from error
         previous = structure(tree)
         differences = []
-        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel, app_labels=True)
+        compare.compare_snapshot(recorded["tree"], tree, "tree", differences, pixel, app_labels=True, common_front=True)
         if read_logs is not None:
             actual_logs = read_logs()
             if actual_logs != recorded["logs"]:
                 differences.append(f"logs: expected {recorded['logs']!r}, got {actual_logs!r}")
         if differences or not ready:
-            print(f"{step['id']}: FAIL: " + (differences[0] if differences else "wait did not settle"))
+            for difference in differences or ["wait did not settle"]:
+                print(f"{step['id']}: FAIL: {difference}")
             passed = False
         else:
             print(f"{step['id']}: PASS")
