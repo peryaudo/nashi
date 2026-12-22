@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_box_sheared_quarter",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [50.0, 0.0, 77.614237, 100.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [50.0, 0.0, 61.82789, 100.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1078b2128728eb6a3bb50a925b9580672f5caa078f5ece690a7e25dab1a09a4a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_earlier_quadratic_levels",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bea146eb5e3f8b20a85c25c6f03e6aca4d6cb86e29a6cc73c0eed1f94697c28"
+}

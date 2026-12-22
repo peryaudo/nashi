@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_box_rotated_quarter",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-50.0, 50.0, 136.60254, 64.216778]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-50.0, 50.0, 136.60254, 50.016698]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a733d4625f7eab4bb65b565ee8f706dd35f8c18021bcb34bcb8d75977cf7486"
+}

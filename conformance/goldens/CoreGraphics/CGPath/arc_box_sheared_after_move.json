@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_box_sheared_after_move",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-127.614237, -100.0, 255.228475, 200.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-111.82789, -100.0, 223.65578, 200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a590326d13726e05a7d7b6e6534fb3ace2321c9b925ece239d2cf4afb6d94d3d"
+}

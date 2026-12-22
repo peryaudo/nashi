@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/cobalt_heron_drifting_bow",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "398a4a5ca7f7eba8c087a6401a57faf0b1cdc804afda398aab775ef7f9098558"
+}
