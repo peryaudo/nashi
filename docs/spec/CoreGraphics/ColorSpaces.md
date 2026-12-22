@@ -37,13 +37,14 @@ Fetched 2026-12-19 from developer.apple.com, at most one page per second, as the
 
 ## Scope
 
-The 53 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/ColorSpaces"`:
+The 54 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/ColorSpaces"`:
 
 - the 33 name constants of [S] that `CoreGraphics/CGColor` does not have;
 - `init(iccData:)`, `init(iccProfileData:)`, `copyICCData()`, `iccData`;
 - `init(indexedBaseSpace:last:colorTable:)`, `baseColorSpace`, `colorTable`;
 - `supportsOutput`, `isWideGamutRGB`, `isHDR()`;
-- the functions of [test] and [var], and `CGColorSpaceCreateDeviceCMYK()`.
+- the functions of [test] and [var], and `CGColorSpaceCreateDeviceCMYK()`;
+- `CFTypeRef`, which the signature of `init(iccData:)` names.
 
 `init(name:)`, `name`, `model`, `numberOfComponents`, `==`, the hash members, the four constants
 `sRGB`, `extendedSRGB`, `genericGrayGamma2_2` and `extendedGray`, and the device RGB and gray spaces
@@ -65,8 +66,8 @@ How the entries were transcribed:
   `itur_2020_PQ` and `itur_2020_HLG` (14.0), `iccData` and `init(iccProfileData:)` (11.0).
 - The newest entries on iOS are `coreMedia709` and `CGColorSpaceCopyBaseColorSpace(_:)`, 18.0. The pinned
   oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`), so it has every entry.
-- `CFData` and `CFTypeRef` in the signatures belong to CoreFoundation and get no entry here.
-  `CFData` is bridged with `NSData`, and `CFTypeRef` is an alias of `AnyObject` [CF], so a probe writes
+- `CFData` and `CFTypeRef` in the signatures belong to CoreFoundation. `CFData` has its entry in
+  `CoreGraphics/CGImage`. `CFData` is bridged with `NSData`, and `CFTypeRef` is an alias of `AnyObject` [CF], so a probe writes
   `data as CFData` and `space.copyICCData() as Data?`.
 - [gen] are Objective-C pages without a Swift declaration, so they have no entry. [OV] notes that
   the generic RGB name is unavailable in Swift. Their spaces are reached with the literal names

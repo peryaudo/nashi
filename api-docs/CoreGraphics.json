@@ -13162,6 +13162,16 @@
       "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_rawValue"
     },
     {
+      "name": "CFTypeRef",
+      "kind": "typealias",
+      "declaration": "typealias CFTypeRef = AnyObject",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cftyperef",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_init_iccData"
+    },
+    {
       "name": "CGColorSpace.init(iccData:)",
       "kind": "init",
       "declaration": "init?(iccData data: CFTypeRef)",
