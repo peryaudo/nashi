@@ -14,6 +14,7 @@ class Steps:
         self.events = []
         self.sessions = set()
         self.implementers = 0
+        self.rounds = {}
 
     def run(self, args):
         self.sessions.clear()
@@ -23,6 +24,15 @@ class Steps:
 
     def phase(self, title, *, directory=None):
         pass
+
+    def review_rounds(self, item):
+        return self.rounds.get(item, 0)
+
+    def count_review(self, item):
+        self.rounds[item] = self.review_rounds(item) + 1
+
+    def reset_review_rounds(self, item):
+        self.rounds.pop(item, None)
 
     def review_state(self, directory):
         return self.branch_tip(directory), "tree", "changes"

@@ -24,6 +24,21 @@ definition (`.claude/agents/nashi-reviewer.md`), not of the hook. The file
 is one JSON array, UTF-8, of exactly the finding objects of the reviewer's answer, in the same
 order, with the same keys and values.
 
+A finding may hold `gaps`, a string `docs/known-gaps/<Module>/<Area>.md`: the reviewer's mark, in a
+closed probe set (PROMPT.md §7.6, "Bound of the review"), of a finding that would need a new probe or
+an oracle request the flow cannot make. The flows treat such a finding as not must-fix.
+
+## The gaps record
+
+When the set is closed and a finding holds `gaps`, the flow runs
+`../../harness/findings-holdout <digest> --record-gaps <milestone>` in the item worktree. It checks the file and digest
+as below, and appends one line for each such finding to the named gaps file: `- Review finding open,
+not verified against the oracle: ` followed by the finding's file, line and problem, on one line. A
+finding that names a holdout probe is recorded only as such a finding, without its file or text. A
+line already there is not added again. A new file starts with the SPDX comment and `# <Module>/<Area>`.
+It commits those files, prints `{"digest": "<16 hex>", "paths": [...]}` and exits 0, or exits 2 with
+a diagnostic.
+
 ## The command
 
 `../../harness/findings-holdout <digest>`, run by the flow in the item worktree, where

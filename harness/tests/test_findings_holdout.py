@@ -1486,5 +1486,186 @@ class TheReviewerWritesTheFindingsByItsWriteToolTest(unittest.TestCase):
                 self.assertIn("its Write tool writes only", ran.stderr)
 
 
+GAPS = "docs/known-gaps/Foundation/NSSet.md"
+NEW_PROBE = {"file": "Sources/Foundation/NSSet.swift", "line": 7, "problem": "an empty set\nhas no probe",
+             "mustFix": False, "where": "probe", "gaps": GAPS}
+REPAIR = {"file": "conformance/probes/Foundation/NSSet/public_one.swift", "line": 1,
+          "problem": "the probe leaves a default set", "mustFix": True, "where": "probe"}
+RECORDED = ("- Review finding open, not verified against the oracle: `Sources/Foundation/NSSet.swift`:7: "
+            "an empty set has no probe")
+
+
+class GapsSteps(ReviewSteps):
+    def command(self, directory, command):
+        if "--record-gaps" not in command:
+            return super().command(directory, command)
+        ran = subprocess.run(["bash", "-c", command], cwd=os.path.join(self.scenario["root"], directory),
+                             capture_output=True, text=True, timeout=60)
+        return dict(exit=ran.returncode, json=ran.stdout.strip(), tail=ran.stderr)
+
+
+class BoundOfTheReviewTest(Scratch):
+    """PROMPT.md §7.6, "Bound of the review", as the flows and harness/findings-holdout keep it."""
+
+    def setUp(self):
+        super().setUp()
+        git(self.wt, "config", "user.name", "t")
+        git(self.wt, "config", "user.email", "t@example.invalid")
+
+    def drive(self, args, findings, *, rounds=0, kept=False, repeat=False):
+        steps = GapsSteps(os.path.join(WORKFLOWS, "fix.py"),
+                          dict(root=self.root, findings=findings, unwritten=False, repeat=repeat))
+        steps.rounds[args["id"]] = rounds
+        steps.kept_branch = lambda slug: kept
+        steps.behind_main = lambda directory: False
+        return steps.run(args)
+
+    def gaps(self):
+        with open(os.path.join(self.wt, GAPS)) as f:
+            return f.read()
+
+    def assert_recorded(self):
+        self.assertIn("\n" + RECORDED + "\n", self.gaps())
+        self.assertEqual(git(self.wt, "status", "--porcelain", "--", "docs"), "")
+        self.assertEqual(git(self.wt, "log", "-1", "--format=%s%n", "--name-only").split(),
+                         "[M4][docs] Record open review findings".split() + [GAPS])
+
+    def test_a_fix_item_adds_no_probe_and_records_the_finding(self):
+        for must_fix in (False, True):
+            with self.subTest(mustFix=must_fix):
+                out = self.drive(FIX_ARGS, [dict(NEW_PROBE, mustFix=must_fix)])
+                self.assertEqual(out["result"]["status"], "landed")
+                self.assertEqual(prompts(out, "nashi-probe-author"), [])
+                self.assertEqual(len(prompts(out, "nashi-implementer")), 1)
+                self.assert_recorded()
+                self.assertEqual(self.gaps().count(RECORDED), 1)
+
+    def test_a_repair_of_a_branch_probe_still_reaches_the_probe_author(self):
+        out = self.drive(FIX_ARGS, [REPAIR, NEW_PROBE])
+        self.assertEqual(out["result"]["status"], "landed")
+        author, = prompts(out, "nashi-probe-author")
+        self.assertEqual(json.loads(author.split("\n")[1]), [REPAIR])
+        self.assertIn("The probe set of this item is closed", author)
+        self.assertIn("(repair or say why not)", author)
+        self.assertNotIn(NEW_PROBE["problem"], author)
+        self.assert_recorded()
+
+    def test_the_set_of_an_area_item_closes_with_the_second_round(self):
+        finding = dict(NEW_PROBE, mustFix=True)
+        out = self.drive(AREA_ARGS, [finding])
+        author, = prompts(out, "nashi-probe-author")
+        self.assertIn("(repair, add, or say why not)", author)
+        self.assertNotIn("is closed", author)
+        self.assertFalse(os.path.exists(os.path.join(self.wt, GAPS)))
+        first, second = prompts(out, "nashi-reviewer")
+        self.assertIn("Kind of the item: area. Review round: 1. Its probe set is open", first)
+        self.assertIn("Kind of the item: area. Review round: 2. Its probe set is closed", second)
+
+        out = self.drive(AREA_ARGS, [finding], rounds=1, kept=True)
+        self.assertEqual(out["result"]["status"], "landed")
+        self.assertEqual(prompts(out, "nashi-probe-author"), [])
+        reviewer, = prompts(out, "nashi-reviewer")
+        self.assertIn("Review round: 2. Its probe set is closed", reviewer)
+        self.assert_recorded()
+
+    def test_a_branch_without_kept_work_starts_at_the_first_round(self):
+        out = self.drive(AREA_ARGS, [], rounds=3, kept=False)
+        reviewer, = prompts(out, "nashi-reviewer")
+        self.assertIn("Review round: 1. Its probe set is open", reviewer)
+
+    def test_a_branch_behind_and_in_conflict_with_main_passes_review(self):
+        source = "Sources/Foundation/NSSet.swift"
+        path = os.path.join(self.wt, source)
+        write(path, "// the branch's line\n")
+        self.commit(source)
+        git(self.wt, "checkout", "-q", "main")
+        write(path, "// main's later line\n")
+        self.commit(source)
+        git(self.wt, "checkout", "-q", "item/Foundation_NSSet")
+        conflict = subprocess.run(["git", "-C", self.wt, "merge-tree", "--write-tree", "main", "HEAD"],
+                                  capture_output=True, text=True)
+        self.assertEqual(conflict.returncode, 1, conflict.stderr)
+        # The diff the reviewer's definition names holds the branch's change and none of main's.
+        with open(REVIEWER) as f:
+            definition = f.read()
+        self.assertIn("git diff main...item/<slug>", definition)
+        self.assertIn("That `main` has moved on, that the branch conflicts with it, or that it would not "
+                      "compile once rebased is no finding", definition)
+        diff = git(self.wt, "diff", "main...item/Foundation_NSSet", "--", source)
+        self.assertIn("+// the branch's line", diff)
+        self.assertNotIn("main's later line", diff)
+
+        out = self.drive(FIX_ARGS, [], kept=True)
+        self.assertEqual(out["result"]["status"], "landed")
+        self.assertEqual(len(prompts(out, "nashi-reviewer")), 1)
+        self.assertEqual(len(prompts(out, "nashi-implementer")), 1)
+
+    def record(self, findings, digest=None):
+        write(os.path.join(self.wt, FINDINGS_FILE), json.dumps(findings))
+        return subprocess.run([os.path.join(self.root, "harness", "findings-holdout"), digest or digest_of(findings), "--record-gaps", "4"],
+                              cwd=self.wt, capture_output=True, text=True, timeout=60)
+
+    def test_the_record_appends_once_and_withholds_a_holdout_finding(self):
+        earlier = "<!-- SPDX-License-Identifier: Apache-2.0 -->\n# Foundation/NSSet\n\n- An earlier gap.\n"
+        write(os.path.join(self.wt, GAPS), earlier)
+        self.commit(GAPS)
+        held = dict(NEW_PROBE, problem="fails %s" % SECRET)
+        for _ in range(2):
+            ran = self.record([NEW_PROBE, held, REPAIR])
+            self.assertEqual(ran.returncode, 0, ran.stderr)
+            self.assertEqual(json.loads(ran.stdout)["paths"], [GAPS])
+        self.assertEqual(self.gaps(), earlier + RECORDED + "\n- A review finding that names a holdout probe "
+                         "is open, not verified against the oracle.\n")
+        self.assertNotIn(SECRET, ran.stdout + ran.stderr)
+        self.assertEqual(len(git(self.wt, "log", "--format=%s", "--", GAPS).split("\n")), 3)
+
+    def test_the_record_refuses_what_it_cannot_write_safely(self):
+        outside = os.path.join(self.root, "outside.md")
+        write(outside, "kept\n")
+
+        def link():
+            os.makedirs(os.path.dirname(os.path.join(self.wt, GAPS)))
+            os.symlink(outside, os.path.join(self.wt, GAPS))
+
+        cases = {
+            "path": (lambda: None, "docs/known-gaps/../../outside.md", "is not docs/known-gaps/"),
+            "symlink": (link, GAPS, "is not a regular file"),
+            "case": (lambda: write(os.path.join(self.wt, "docs/known-gaps/foundation/x.md"), "x\n"), GAPS,
+                     "only by case"),
+        }
+        for name, (arrange, path, message) in cases.items():
+            with self.subTest(name):
+                shutil.rmtree(os.path.join(self.wt, "docs"), ignore_errors=True)
+                arrange()
+                ran = self.record([dict(NEW_PROBE, gaps=path)])
+                self.assertEqual(ran.returncode, 2, ran.stderr)
+                self.assertIn(message, ran.stderr)
+                with open(outside) as f:
+                    self.assertEqual(f.read(), "kept\n")
+        shutil.rmtree(os.path.join(self.wt, "docs"), ignore_errors=True)
+        ran = self.record([NEW_PROBE], digest="0" * 16)
+        self.assertEqual(ran.returncode, 2, ran.stderr)
+        self.assertFalse(os.path.exists(os.path.join(self.wt, GAPS)))
+
+    def test_the_driver_counts_review_rounds_across_runs(self):
+        run_flow = runpy.run_path(os.path.join(HARNESS, "run-flow"))
+        with patch.dict(os.environ, NASHI_STATE_DIR=os.path.join(self.root, "state")):
+            def driver():
+                made = run_flow["Driver"]("fix", "Foundation/NSSet")
+                made.resume = made.load_helper("phase_resume")
+                return made
+
+            self.assertEqual(driver().review_rounds("Foundation/NSSet"), 0)
+            driver().count_review("Foundation/NSSet")
+            driver().count_review("Foundation/NSSet")
+            self.assertEqual(driver().review_rounds("Foundation/NSSet"), 2)
+            record = os.path.join(self.root, "state", "reviews", "Foundation_NSSet.json")
+            write(record, "{}")
+            with self.assertRaisesRegex(Exception, "review round record"):
+                driver().review_rounds("Foundation/NSSet")
+            driver().reset_review_rounds("Foundation/NSSet")
+            self.assertEqual(driver().review_rounds("Foundation/NSSet"), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

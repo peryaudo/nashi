@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""harness/findings-holdout <digest>: which review findings name a holdout probe (§7.4).
+"""harness/findings-holdout <digest> [--record-gaps <milestone>]: which review findings name a holdout probe (§7.4).
 
 The step of harness/flows/fix.py before it hands review findings to the implementer;
 the flow's driver may read the holdout, the implementer may not. The findings are those the reviewer wrote
@@ -19,6 +19,13 @@ not UTF-8, not JSON, with a key twice in one object, or not an array of objects,
 digest is not <digest>, a missing holdout or public probe directory, or an entry of either
 with the .swift suffix that is not a regular file (a symlink, directory, FIFO) or whose name is
 hidden.
+
+With --record-gaps, the step of a review of an item whose probe set is closed (PROMPT.md §7.6,
+"Bound of the review"): after the same checks, it appends each finding with a `gaps` key to that
+file as open, commits the gaps files and prints {"digest": <digest>, "paths": [<gaps files>]}, as
+harness/review-findings.md states. It also exits 2 on a `gaps` value that is not
+docs/known-gaps/<Module>/<Area>.md, on a gaps file or directory that is not a regular file or
+directory or differs from an entry only by case, outside an item branch, and on a git failure.
 """
 import errno
 import json
@@ -27,13 +34,16 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 
 sys.dont_write_bytecode = True
-from flow_common import canonical, digest, parse_json
+from flow_common import AREA, canonical, digest, parse_json
 from holdout_names import HOLDOUT, HoldoutNames, fail
 
 FINDINGS = os.path.join(HOLDOUT, ".review-findings.json")
 MAX_BYTES = 8 * 1024 * 1024
+GAPS_FILE = re.compile(r"docs/known-gaps/(" + AREA + r")\.md")
+OPEN = "open, not verified against the oracle"
 
 
 def read_findings(top):
@@ -79,9 +89,98 @@ def strings(value):
         yield json.dumps(value)
 
 
+def git(top, *args, exits=(0,)):
+    ran = subprocess.run(["git", "-C", top, *args], capture_output=True, text=True)
+    if ran.returncode not in exits:
+        fail("git %s failed (exit %d): %s" % (args[0], ran.returncode, ran.stderr.strip()))
+    return ran
+
+
+def entry(finding, held):
+    if held:
+        return "- A review finding that names a holdout probe is %s." % OPEN
+    where = "`%s`" % finding["file"] + (":%d" % finding["line"] if "line" in finding else "")
+    return " ".join(("- Review finding %s: %s: %s" % (OPEN, where, finding["problem"])).split())
+
+
+def checked(top, path):
+    """The text of the gaps file, or None when there is none yet. Makes its directories."""
+    parts = path.split("/")
+    directory = top
+    for index, part in enumerate(parts):
+        names = os.listdir(directory)
+        if any(name != part and name.casefold() == part.casefold() for name in names):
+            fail("%s differs from an existing entry only by case" % path)
+        current = os.path.join(directory, part)
+        last = index == len(parts) - 1
+        if part not in names:
+            if last:
+                return None
+            os.mkdir(current)
+        mode = os.lstat(current).st_mode
+        if not (stat.S_ISREG(mode) if last else stat.S_ISDIR(mode)):
+            fail("%s is not a regular file below directories" % path)
+        directory = current
+    with open(directory, encoding="utf-8", newline="") as source:
+        return source.read()
+
+
+def append(top, path, lines):
+    text = checked(top, path)
+    if text is None:
+        text = "<!-- SPDX-License-Identifier: Apache-2.0 -->\n# %s\n" % GAPS_FILE.fullmatch(path)[1]
+    present = text.split("\n")
+    new = [line for line in dict.fromkeys(lines) if line not in present]
+    if not new:
+        return
+    text = text.rstrip("\n")
+    last = text.rsplit("\n", 1)[-1]
+    text += ("\n" if last.startswith(("- ", "  ")) else "\n\n") + "\n".join(new) + "\n"
+    target = os.path.join(top, path)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", dir=os.path.dirname(target),
+                                     delete=False) as out:
+        out.write(text)
+    os.chmod(out.name, 0o644)
+    os.replace(out.name, target)
+
+
+def record_gaps(top, names, findings, milestone):
+    """Append each finding with a `gaps` key to that file, commit them and return the files."""
+    branch = git(top, "symbolic-ref", "--short", "HEAD").stdout.strip()
+    if not branch.startswith("item/"):
+        fail("%s is on %s, not an item branch" % (top, branch))
+    try:
+        files = {}
+        for finding in findings:
+            if "gaps" not in finding:
+                continue
+            path = finding["gaps"]
+            if not isinstance(path, str) or not GAPS_FILE.fullmatch(path) or names.named(path):
+                fail("a gaps value is not docs/known-gaps/<Module>/<Area>.md")
+            if (not isinstance(finding.get("file"), str) or not isinstance(finding.get("problem"), str)
+                    or type(finding.get("line", 0)) is not int):
+                fail("a finding with a gaps value has no file and problem text")
+            held = any(names.named(text) for text in strings(finding))
+            files.setdefault(path, []).append(entry(finding, held))
+        for path, lines in files.items():
+            append(top, path, lines)
+    except (OSError, UnicodeError) as error:
+        fail("cannot write the gaps files: %s" % type(error).__name__)
+    paths = sorted(files)
+    if paths:
+        git(top, "add", "--", *paths)
+        if git(top, "diff", "--cached", "--quiet", "--", *paths, exits=(0, 1)).returncode:
+            git(top, "commit", "-q", "-m", "[M%s][docs] Record open review findings" % milestone, "-m",
+                "The probe set of the item is closed, so these findings stay open in the gaps files.",
+                "--", *paths)
+    return paths
+
+
 def main(argv):
-    if len(argv) != 1 or not re.fullmatch(r"[0-9a-f]{16}", argv[0]):
-        fail("usage: harness/findings-holdout <16 lowercase hex digits: the digest of the findings of %s>" % FINDINGS)
+    if (len(argv) not in (1, 3) or not re.fullmatch(r"[0-9a-f]{16}", argv[0])
+            or len(argv) == 3 and (argv[1] != "--record-gaps" or not re.fullmatch(r"[0-9]+", argv[2]))):
+        fail("usage: harness/findings-holdout <16 lowercase hex digits: the digest of the findings of %s> "
+             "[--record-gaps <milestone number>]" % FINDINGS)
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
     if top.returncode != 0:
         fail("not in a worktree: %s" % top.stderr.strip())
@@ -92,6 +191,9 @@ def main(argv):
         read = digest(canonical(findings))
         if read != argv[0]:
             fail("the digest of the findings read is not the one given: the file is not the caller's findings")
+        if len(argv) == 3:
+            print(json.dumps({"digest": read, "paths": record_gaps(top, names, findings, argv[2])}))
+            return
         holdout = [i for i, finding in enumerate(findings) if any(names.named(text) for text in strings(finding))]
     except RecursionError:
         fail("the findings nest too deeply to be read")

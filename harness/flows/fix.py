@@ -36,6 +36,7 @@ REVIEW = {
     'type': 'object',
     'properties': { 'findings': { 'type': 'array', 'items': { 'type': 'object', 'properties': {
         'file': { 'type': 'string' }, 'line': { 'type': 'integer' }, 'problem': { 'type': 'string' }, 'mustFix': { 'type': 'boolean' }, 'where': { 'type': 'string', 'enum': FINDING_LOCATIONS },
+        'gaps': { 'type': 'string', 'description': 'the gaps file of a finding the closed probe set bars' },
     }, 'required': ['file', 'problem', 'mustFix', 'where'] } } },
     'required': ['findings'],
 }
@@ -44,6 +45,11 @@ REVIEW = {
 AREA_OF_FILE = re.compile(
     r"(?:^|/)(?:conformance/(?:probes|holdout|goldens(?:/_holdout)?|regressions)/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)/"
     r"|docs/spec/([A-Za-z0-9_][^/\s]*/[A-Za-z0-9_][^/\s]*)\.md\Z)")
+GAPS_FILE = re.compile(r"docs/known-gaps/" + AREA + r"\.md")
+CLOSED_SET = ("\nThe probe set of this item is closed (PROMPT.md §7.6, Bound of the review): add no probe and ask for "
+              "none unless the item goal names or counts it. Repair the probes the branch holds. Write what would need "
+              "a new probe or an oracle request into docs/known-gaps/<Module>/<Area>.md as open, not verified against "
+              "the oracle.")
 FUZZ_LIMIT = 10
 # Seed range and planner result limits are in fuzz/minimize/README.md and harness/item-result.md.
 FUZZ_MODULE = r"[A-Za-z][A-Za-z0-9_]*"
@@ -86,6 +92,8 @@ def review_error(answer):
             return f"invalid or missing findings[{index}].where"
         if "line" in finding and type(finding["line"]) is not int:
             return f"findings[{index}].line must be an integer"
+        if "gaps" in finding and not (isinstance(finding["gaps"], str) and GAPS_FILE.fullmatch(finding["gaps"])):
+            return f"findings[{index}].gaps must be docs/known-gaps/<Module>/<Area>.md"
 
 
 class History:
@@ -414,9 +422,13 @@ class Item(ItemStart):
         self.next_probe_number += len(findings)
         current = {number: finding if isinstance(finding, str) else compact(finding)
                    for number, finding in enumerate(findings, first)}
-        prompt = ("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
+        closed = not landing and self.probes_closed()
+        verbs = "repair or say why not" if closed else "repair, add, or say why not"
+        prompt = (f"Answer these findings in the probes or the spec memo of the item ({verbs}), and commit. "
                                "Return every Module/Area needing an oracle request in areas.\n"
                                + compact(findings) + f"\nCurrent finding numbers in order: {compact(list(current))}." + warning)
+        if closed:
+            prompt += CLOSED_SET
         withheld = {number: finding.identity for number, finding in current.items()
                     if isinstance(finding, WithheldFinding)}
         if withheld:
@@ -708,10 +720,23 @@ class Item(ItemStart):
                                 "which this item changing Sources/ may not answer (ADR-0055 (b) 2); queue a baseline item of each area")
         return remaining
 
+    def probes_closed(self):
+        """PROMPT.md §7.6, "Bound of the review"."""
+        return self.kind in ("fix", "app") or self.review_round >= 2
+
+    def record_gaps(self, findings):
+        expected = digest(canonical(findings))
+        prefix = "the record of the review findings in the gaps files gave no valid answer: "
+        answer = self.review_check(f"../../harness/findings-holdout {expected} --record-gaps {self.milestone}", prefix)
+        if answer.get("digest") != expected or not isinstance(answer.get("paths"), list):
+            self.defect(prefix + "exit 0 with an answer whose digest or paths are not those of the findings given")
+
     def review(self):
         self.enter("Review")
         state = self.steps.review_state(self.wt)
         self.reviews += 1
+        self.review_round = self.steps.review_rounds(self.item) + 1
+        closed = self.probes_closed()
         file = f"{self.wt}/conformance/holdout/.review-findings.json"
         task = (f"Review the item's diff. Before you answer, write the findings of your answer to {file}, "
                 "below the repository root, with the Write tool, as harness/review-findings.md states.")
@@ -723,6 +748,8 @@ class Item(ItemStart):
             rules += ("\nDefer an open point whose only remaining requirement is verification by the landing judges. "
                       "The judges run after review. Report any concrete gap the available evidence shows in the branch "
                       "as a must-fix Goal unmet: finding.")
+        rules += (f"\nKind of the item: {self.kind}. Review round: {self.review_round}. "
+                  f"Its probe set is {'closed' if closed else 'open'} (PROMPT.md §7.6, Bound of the review).")
         rules += f"\nGoal of the item: {self.goal}\nITEM: {self.item}"
         # The reviewer reads the whole diff, so the oldest exchanges can go when the task would be too long.
         history = ["\n".join(exchange) for exchange in self.review_history]
@@ -738,9 +765,17 @@ class Item(ItemStart):
         findings = review["findings"]
         self.review_pending = False
         self.review_holdouts = ()
-        must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix")]
+        self.steps.count_review(self.item)
+        # In a closed set a finding that names a gaps file is recorded there and goes to no owner.
+        barred = {i for i, f in enumerate(findings) if closed and "gaps" in f}
+        must = [(i, f) for i, f in enumerate(findings) if f.get("mustFix") and i not in barred]
         held = self.naming_holdout(findings) if findings else ()
+        if barred:
+            self.record_gaps(findings)
         self.record_review(state, findings, held, must)
+        if barred:
+            # The unchanged-tree check compares what the owners changed, not this record.
+            self.reviewed_state = self.steps.review_state(self.wt)
         if not must:
             self.previous_goal_findings = set()
             self.last_review = compact([])
@@ -1140,6 +1175,7 @@ class Item(ItemStart):
 
     def cycle(self):
         self.reviews = 0
+        self.review_round = self.steps.review_rounds(self.item)
         self.previous_goal_findings = set()
         self.lints = History()
         self.answered_checks = set()

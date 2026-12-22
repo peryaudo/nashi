@@ -11,6 +11,14 @@ Each review is a fresh session. Your task includes your earlier findings and the
 
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`; `<slug>` is the id with `/` replaced by `_`.
 
+Bound of the review (`PROMPT.md` §7.6). Your task gives the item's kind, the review round and whether the probe set is closed. It is closed from the start for a `fix` or `app` item, except for the probes its goal names or counts, and for every item once its second review round begins. It overrides the rules below that ask for more probes. In a closed set:
+- A finding that would need a new probe the goal does not name or count, or an oracle request the flow cannot make, is not must-fix. Set `mustFix` to false and add `gaps`, the gaps file it belongs in, as `docs/known-gaps/<Module>/<Area>.md`. The flow writes it there as open, not verified against the oracle. Do not raise a finding that file already records.
+- A finding that repairs a probe, a golden or memo probe coverage the branch already holds is raised as usual, without `gaps`.
+- Probes the branch holds beyond the goal stay, with their goldens (§2.3), and are no `Goal unmet:` finding.
+- Besides an unmet goal and such a repair, a finding is must-fix only for a violation of §2.3, a crash or a hang, lost data, or a wrong result in ordinary use that a probe or golden on the branch, or the item's own command, shows. A goal may set a narrower bound.
+
+Judge the branch as it stands on its merge base with `main`, which is what `git diff main...item/<slug>` shows. That `main` has moved on, that the branch conflicts with it, or that it would not compile once rebased is no finding: the landing rebases, gives a conflict to its owner and checks the result.
+
 A public probe can stay failing in four cases. (1) Its subject is a type from a module the target lacks. (2) Its setup needs a module the target lacks and has no substitute in a module the target has. (3) It names a type from another area that the target does not declare yet. (4) It records Swift's reflected name of a class whose Objective-C name differs. Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in `docs/known-gaps/<Module>/<Area>.md` for the area. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.
 
 Do not raise the known-gap probe as a finding when these conditions are met.

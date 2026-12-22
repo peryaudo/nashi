@@ -163,6 +163,30 @@ class Driver:
         ref = f"refs/heads/item/{slug}"
         return ref in self.start_git(".", "for-each-ref", "--format=%(refname)", ref).stdout.splitlines()
 
+    def review_rounds_path(self, item):
+        return self.state_dir / "reviews" / (item.replace("/", "_") + ".json")
+
+    def review_rounds(self, item):
+        """Completed review rounds of the item over all its runs (harness/item-result.md)."""
+        path = self.review_rounds_path(item)
+        try:
+            record = self.resume.decode(self.resume.read_text(path))
+            if (record.keys() == {"version", "item", "rounds"} and record["version"] == 1 and record["item"] == item
+                    and type(record["rounds"]) is int and record["rounds"] > 0):
+                return record["rounds"]
+        except FileNotFoundError:
+            return 0
+        except (OSError, ValueError, AttributeError, RecursionError):
+            pass
+        raise HarnessDefect(f"unreadable or inconsistent review round record: {path}")
+
+    def count_review(self, item):
+        self.resume.write(self.review_rounds_path(item),
+                          dict(version=1, item=item, rounds=self.review_rounds(item) + 1))
+
+    def reset_review_rounds(self, item):
+        self.review_rounds_path(item).unlink(missing_ok=True)
+
     def behind_main(self, directory):
         return self.start_git(directory, "merge-base", "--is-ancestor", "main", f"refs/heads/item/{self.slug}",
                               exits=(0, 1)).returncode == 1

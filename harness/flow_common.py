@@ -681,6 +681,8 @@ class ItemStart:
 
     def start_worktree(self):
         self.kept = self.steps.kept_branch(self.slug)
+        if not self.kept:
+            self.steps.reset_review_rounds(self.item)
         self.enter("Start")
         # Check stdout separately before the driver combines it with diagnostics.
         command = (f'worktree=$(harness/item start {self.item}) || '

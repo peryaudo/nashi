@@ -138,6 +138,19 @@ The reason includes the latest review findings and owners' answers when
 available, with holdout names withheld. An invalid setting blocks startup
 with a diagnostic.
 
+## Review rounds and the bound of the review
+
+The reviewer's task gives the item's kind, the review round and whether the probe set is closed
+(PROMPT.md §7.6). It is closed for a `fix` or `app` item, and for any item once its second review
+round begins. The round counts the item's completed reviews over all its runs, plus one. The driver
+keeps the count in `harness/state/reviews/<slug>.json`, an object with `version` (integer 1), `item`
+and `rounds` (a positive integer), and removes it when the item starts without a kept branch. A
+missing file means no completed review; any other unreadable content stops the run.
+
+In a closed set a finding that holds `gaps` goes to no owner and is recorded in that file
+([review findings](review-findings.md)). The probe author's tasks for review and implementer
+findings say that the set is closed.
+
 ## Rebase kept branches before the first build
 
 After `harness/item start` and before the first build, both flows rebase a
