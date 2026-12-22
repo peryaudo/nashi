@@ -768,134 +768,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 ## CoreGraphics/CGColor
 
-Members with a documentation page that the area of solid colors does not declare (`docs/spec/CoreGraphics/CGColor.md`, "Scope"); none has an `api-docs` entry:
-
-- 2026-12-18 `CGColor`: `init(genericCMYKCyan:magenta:yellow:black:alpha:)`, `init(headroom:colorSpace:red:green:blue:alpha:)`, `contentHeadroom`, `conversionTRCSize`, `conversionBlackPointCompensation`, `typeID`.
-- 2026-12-18 `CGColorSpace`, as of 2026-12-19: the members without an entry are listed in `docs/known-gaps/CoreGraphics/ColorSpaces.md`. `init(patternBaseSpace:)` has an entry in `CoreGraphics/Patterns` (`docs/spec/CoreGraphics/Patterns.md`). The other name constants, the ICC and indexed initializers, `baseColorSpace`, `colorTable`, `copyICCData()`, `iccData`, `supportsOutput`, `isWideGamutRGB`, `isHDR()` and `CGColorSpaceCreateDeviceCMYK()` have entries in the area `CoreGraphics/ColorSpaces` (`docs/spec/CoreGraphics/ColorSpaces.md`); the target does not declare them.
-- 2026-12-18 The `Encodable` and `Decodable` conformances the pages of both classes list, and `CVAttachmentValueRepresentable` of `CGColorSpace` (CoreVideo).
-- 2026-12-18 `CGColor.black`, `white` and `clear` are macOS-only in Swift: the oracle compiler finds no such members on iOS. Their `api-docs` entries stay without an iOS version and the target declares none; probes of the same values use the component initializers.
-- 2026-12-18 `CFDictionary` is a name without members or conformances; the functions of `CFString` and `CFDictionary` belong to a module `CoreFoundation`, which the target lacks.
-
-The color enumerations use C declarations and Swift extensions
-(`CoreGraphics/CGColorCTypes`). Named spaces use one immutable object per supported
-name, returned by the Swift convenience initializer through a private protocol
-initializer that assigns `self`, as in Foundation's `SharedInstanceInitializable`.
-The reference classes remain Swift classes. The compiler imports an `objc_bridge(id)`
-pointer typedef with the expected reflected metatype name, but rejects initializers
-in extensions of CF classes. Constrained public `Hashable` extension initializers
-worked in the compiler and public judge; the pre-landing API inventory check rejects
-all six as public `Hashable.init` members absent from `api-docs/CoreGraphics.json`.
-An internal protocol cannot expose the public initializer. A C factory taking a
-C string imports an `UnsafePointer<CChar>` parameter, and a factory taking a
-forward-declared NSString only imports as a Swift String initializer when Foundation
-is imported. The CoreGraphics API must work independently of the Foundation overlay.
-The import therefore awaits a lower-layer CFString representation and bridge or
-support for the constrained initializer declaration in the API inventory check.
-The public target judge reports 240/335 PASS (95 FAIL), including all ten named-space
-identity probes and both enum reflection probes. `tools/lint-integrity` exits successfully.
-
-| Probe | The oracle records | The target gives and why |
-|---|---|---|
-| `reflect_CGColor` | `__C.CGColorRef` | `CoreGraphics.CGColor`; its component initializer needs the CGColorSpace reference type, whose string initializer cannot yet be imported with its public signature. The constrained initializer fails the API inventory check. |
-| `reflect_CGColorSpace` | `__C.CGColorSpaceRef` | `CoreGraphics.CGColorSpace`; the current CFString alias cannot be a C factory parameter, and the public constrained initializer fails the API inventory check. |
-| `reflect_CFString` | `__C.CFStringRef` | `Swift.String`; the alias preserves the existing casts until the CFString reference and NSString bridge exist below Foundation. |
-| `reflect_CGColor_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.CGColor` in both records. It awaits the CoreFoundation object representation. |
-| `reflect_CGColorSpace_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.CGColorSpace` in both records. It awaits the CoreFoundation object representation. |
-
-A compiler experiment with an NSObject subclass and an explicit Objective-C name
-reflected its Swift class name, even through `Any`, although `NSStringFromClass`
-returned its Objective-C name. The instance probes stay failing under the
-reflected-name exception.
-
-Probes of `converted(to:intent:options:)` whose components the target does not reproduce exactly.
-They stay unchanged and failing, and the area adds no further probe for conversion; the color
-spaces of M6 take them up (ADR-0251, amendment of 2026-12-19). The public judge after the
-mixed-matrix and linear-decoding correction reported 228/327 PASS (99 FAIL). After the
-enum import the judge reported 230/327 PASS (97 FAIL). After the class import and
-shared-name initializer the judge reported 236/327 PASS (91 FAIL). With the six
-additional identity and instance-reflection probes it reported 240/333 PASS (93 FAIL).
-With the two device factory identity probes the class-import implementation reported
-242/335 PASS (93 FAIL). Restoring the Swift reference classes for the API inventory
-check gives 240/335 PASS (95 FAIL): the five reflection probes above and the 90
-conversion probes, which are of these kinds:
-
-| Kind | The oracle records | The target gives | Arithmetic tried |
-|---|---|---|---|
-| Transfer curves and matrices, finite samples | `Float` components that carry the error of Apple's own arithmetic; for example gray 1 converted to extended sRGB is 1.0000001192092896 | the same numbers within the tolerance for numbers, other last bits, which the probes record as text and the comparison takes exactly | curves in `Double` and in `Float`, with offset and scale divided, multiplied or fused; a correctly rounded power; a power through a rounded logarithm and exponential, to base 2 and e; fused accumulation of the matrix terms |
-| Very large and infinite components into an encoded space | finite magnitudes, for example about 6.400808e15 for infinite RGB into extended gray | finite magnitudes that differ, 6.400823e15 for that input | decoded channels, or the gray power before its scale, saturated at the largest finite `Float`; luminance weights applied after the saturation |
-| Very large components into a linear space | the plateau, NaN and infinity classes of the memo's U38; 1.3937816212990853e19 for 1e8 | the same classes; four magnitudes one `Float` step lower | a `Float` logarithm and exponential; a correctly rounded exponential |
-
-`docs/spec/CoreGraphics/CGColor.md`, "Last bits" and the answers to U30 to U38, has the details. The probes:
-
-- `conversion_ramp_device_gray_to_extended_gray`, `conversion_ramp_device_gray_to_extended_srgb`,
-  `conversion_ramp_device_rgb_to_extended_gray`, `conversion_ramp_device_rgb_to_extended_srgb`,
-  `conversion_ramp_extended_gray_to_extended_srgb`, `conversion_ramp_extended_gray_to_gamma_gray`,
-  `conversion_ramp_extended_gray_to_srgb`, `conversion_ramp_extended_srgb_to_extended_gray`,
-  `conversion_ramp_extended_srgb_to_gamma_gray`, `conversion_ramp_extended_srgb_to_srgb`,
-  `conversion_ramp_extended_srgb_to_srgb_blue`, `conversion_ramp_extended_srgb_to_srgb_green`,
-  `conversion_ramp_extended_srgb_to_srgb_neutral`, `conversion_ramp_gamma_gray_to_extended_gray`,
-  `conversion_ramp_gamma_gray_to_extended_srgb`, `conversion_ramp_gamma_gray_to_srgb`,
-  `conversion_ramp_srgb_to_extended_gray`, `conversion_ramp_srgb_to_extended_srgb`,
-  `conversion_ramp_srgb_to_extended_srgb_blue`, `conversion_ramp_srgb_to_extended_srgb_green`,
-  `conversion_ramp_srgb_to_extended_srgb_neutral`, `conversion_ramp_srgb_to_gamma_gray`,
-  `generic_rgb_blue_ramp`, `generic_rgb_green_ramp`, `generic_rgb_mixed_conversion`,
-  `generic_rgb_neutral_ramp`, `generic_rgb_red_ramp`,
-  `gray_luminance_mixed_extended_srgb_to_extended_gray`, `gray_luminance_mixed_extended_srgb_to_gamma_gray`,
-  `gray_luminance_mixed_srgb_to_extended_gray`, `gray_luminance_mixed_srgb_to_gamma_gray`,
-  `gray_luminance_near_neutral_extended_srgb_to_extended_gray`, `gray_luminance_near_neutral_extended_srgb_to_gamma_gray`,
-  `gray_luminance_near_neutral_srgb_to_extended_gray`, `gray_luminance_near_neutral_srgb_to_gamma_gray`,
-  `gray_luminance_negative_to_extended_gray`, `gray_luminance_negative_to_gamma_gray`.
-  They compare Float component bits recorded as strings. The arithmetic in the memo
-  reproduces numerical values within the specified tolerance for the finite ramp samples.
-- `convert_device_gray_to_extended_srgb`, `convert_device_rgb_to_device_gray`,
-  `convert_device_rgb_to_extended_gray`, `convert_device_rgb_to_extended_srgb`,
-  `convert_device_rgb_to_gamma_gray`, `convert_extended_gray_to_extended_srgb`,
-  `convert_extended_roundtrip`, `convert_extended_srgb_to_device_gray`,
-  `convert_extended_srgb_to_device_rgb`, `convert_extended_srgb_to_extended_gray`,
-  `convert_extended_srgb_to_gamma_gray`, `convert_extended_srgb_to_srgb`,
-  `convert_gamma_gray_to_extended_srgb`, `convert_generic_gray_to_generic_rgb`,
-  `convert_generic_rgb_to_generic_gray`,
-  `convert_initializer_generic_rgb`, `convert_intents_extended_srgb`,
-  `convert_rounding_gamma_gray`, `convert_rounding_srgb`, `convert_srgb_to_device_gray`,
-  `convert_srgb_to_extended_gray`, `convert_srgb_to_extended_srgb`,
-  `convert_srgb_to_gamma_gray`. Exact component bits differ. The generic RGB conversion now
-  gives numerical components [0.227213, 0.480085, 0.664917, 0.7], as the oracle records.
-- `extended_rgb_to_linear_gray`, `gamma_gray_to_linear_rgb`, `generic_gray_to_linear`,
-  `generic_rgb_to_linear_blue`, `generic_rgb_to_linear_green`, `generic_rgb_to_linear_mixed`,
-  `generic_rgb_to_linear_neutral`, `generic_rgb_to_linear_red`, `linear_gray_decode`,
-  `linear_gray_encode`, `linear_gray_staged_conversion`, `linear_rgb_decode_extended`,
-  `linear_rgb_encode`, `linear_rgb_staged_conversion`, `linear_srgb_decode` differ in component
-  bits. The two candidate space lookups work, and `linear_gray_to_rgb` and `linear_rgb_luminance`
-  pass with the measured coefficients and Float accumulation.
-- `convert_large_extended_gray_to_extended_srgb`, `convert_large_extended_srgb_to_extended_gray`
-  and `convert_nonfinite_extended_srgb_to_extended_gray` still disagree on finite magnitudes.
-  The gray power saturation before scaling now passes `convert_nonfinite_extended_gray_to_extended_srgb`.
-  The saturation and encoding arithmetic remain unresolved.
-
-- `linear_gray_to_generic_gray`, `linear_gray_to_generic_rgb`,
-  `linear_rgb_to_generic_gray_blue`, `linear_rgb_to_generic_gray_green`,
-  `linear_rgb_to_generic_gray_neutral`, `linear_rgb_to_generic_gray_red`,
-  `linear_rgb_to_generic_rgb_blue`, `linear_rgb_to_generic_rgb_green`,
-  `linear_rgb_to_generic_rgb_neutral`, `linear_rgb_to_generic_rgb_red` still differ in
-  exact component bits. The target now uses measured positive inverse matrix coefficients
-  and a Float logarithm and exponential for the inverse generic power. For the 55 gray-to-gray
-  inputs, 45 agree exactly and the other ten differ by one Float step. The negative inverse matrix terms are now constrained by the mixed inputs, which pass.
-
-- `linear_decode_extended_gray_saturation` and `linear_decode_extended_srgb_saturation`
-  agree on all classifications, including the six NaNs at the overflow boundary and the
-  signed finite saturation of larger values and infinities. Eight finite components in
-  each probe (four magnitudes and their negatives) remain one Float step below the oracle.
-
-- The U39 direct generic RGB-to-linear-gray matrix correction passes all three
-  low mixed probes. The earlier full public judge reported 231/333 PASS.
-  The three primary ramps remain failing on exact nonlinear transfer rounding.
-  Individual reruns confirm these representative mismatches:
-
-  | Probe | Record and component index | Oracle bits | Target bits |
-  |---|---|---|---|
-  | `generic_rgb_to_linear_gray_primary_red` | `2.outputBits` [0] | `3f5af4dae0000000` | `3f5af4db00000000` |
-  | `generic_rgb_to_linear_gray_primary_green` | `2.outputBits` [0] | `3f72c40660000000` | `3f72c40680000000` |
-  | `generic_rgb_to_linear_gray_primary_blue` | `2.outputBits` [0] | `3f42d27f60000000` | `3f42d27f80000000` |
+See `docs/known-gaps/CoreGraphics/CGColor.md`.
 
 ## CoreGraphics/Geometry
 
@@ -1005,7 +878,7 @@ arithmetic or for the identity of instances. Keys are those of the golden of the
 
 "Conversion arithmetic" is the rounding of Apple's transfer curves and matrices in `Float`
 (`docs/spec/CoreGraphics/CGColor.md`, "Last bits"); the probes of `CoreGraphics/CGColor` that wait for
-it are named in that section above. The probes record these bits as text, which is compared exactly.
+it are named in `docs/known-gaps/CoreGraphics/CGColor.md`. The probes record these bits as text, which is compared exactly.
 
 The latest target judge of 207 public probes reported 195 PASS, with the same twelve failures.
 Representative exact mismatches from its diagnostics are below. Each conversion

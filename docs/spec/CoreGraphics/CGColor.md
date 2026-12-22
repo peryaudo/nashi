@@ -61,7 +61,7 @@ How the entries were transcribed:
   accepts every number (U5), which a Swift enumeration cannot do, so the target declares them as
   structures until `CoreGraphics/CGColorCTypes` imports them from C. The entries keep the page's form.
 
-Not in this area, each recorded in `docs/known-gaps.md`: the CMYK initializer and device space,
+Not in this area, each recorded in `docs/known-gaps/CoreGraphics/CGColor.md`: the CMYK initializer and device space,
 patterns, headroom, the two conversion option keys, type identifiers, calibrated, Lab, indexed, ICC
 and property-list spaces, `isWideGamutRGB`, `supportsOutput`, `isHDR()`, every named space but the
 four of [Names], and the `Codable` conformances that [C] and [S] list.
@@ -77,7 +77,7 @@ spaces of M6 (ADR-0251, amendment of 2026-12-19). For this area:
   the result, the object, alpha, and components within the tolerance for numbers. Its last bits,
   and the saturation of very large and non-finite components, are not required.
 - The probes that fail for either reason stay unchanged and failing, each named in
-  `docs/known-gaps.md`. No further probe is added for conversion, and no further arithmetic is
+  `docs/known-gaps/CoreGraphics/CGColor.md`. No further probe is added for conversion, and no further arithmetic is
   to be tried here.
 
 ## Documented behavior
@@ -792,3 +792,14 @@ encoding elsewhere in this area, with the forward gamma.
 The target judge reports 231/333 public probes passing, including all three
 U39 low mixed probes. The three U39 primary probes still fail their exact
 nonlinear bits. The prior aggregate passing count is preserved.
+
+## The item `CoreGraphics/ColorConversions`
+
+The public judge reports 243/341 PASS. Every conversion probe that fails records component bits:
+the numbers agree within the tolerance, except in `convert_large_extended_gray_to_extended_srgb`,
+`convert_large_extended_srgb_to_extended_gray` and `convert_nonfinite_extended_srgb_to_extended_gray`,
+where they differ by up to 3e-6 relative. For the first of these, over its magnitudes up to 1.1e16,
+powers through a `Float` logarithm and exponential (base 2 and e), `powf` and a correctly rounded
+power, on a divided, multiplied or fused offset and scale, leave at least one value 2.6e-6 off.
+Later statements here that name `docs/known-gaps.md` for this area mean
+`docs/known-gaps/CoreGraphics/CGColor.md`.
