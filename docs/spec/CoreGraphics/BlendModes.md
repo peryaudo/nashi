@@ -645,6 +645,16 @@ All agree within one byte with:
   quarter as for other tiled draws, the plus modes give `min(1, D + A / 4)` and
   the others interpolate from `D` to that value.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `alpha_only_layer_words_separable`, `alpha_only_layer_words_nonseparable` and
+  `alpha_only_layer_words_compositing` repeat the `alpha_only_layer_orders_` drawing with 32-bit
+  little-endian premultiplied-last and straight-alpha RGB images and with 16-bit-per-component
+  RGB images in both byte orders, the bytes of each pixel all different. Nashi ends the process as
+  unimplemented for them. They show which byte each layout contributes.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -681,12 +691,12 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Other images in a layer on alpha-only bitmaps.** Indexed and straight-alpha gray images,
-  little-endian premultiplied-last and straight-alpha RGB images, little-endian gray images and
-  images of other than 8 bits per component end the process as unimplemented under modes other
-  than normal and copy; the `alpha_only_layer_orders_` drawing with each would settle them. A
-  partly covered draw is observed for premultiplied-last RGB images only; for the others Nashi
-  uses the untiled and tiled rules above with the `v` of their layout.
+- **Other images in a layer on alpha-only bitmaps.** Indexed images, straight-alpha gray and
+  little-endian gray images, and images of 5 or 32 bits per component end the process as
+  unimplemented under modes other than normal and copy; the `alpha_only_layer_orders_` drawing
+  with each would settle them. A partly covered draw is observed for premultiplied-last RGB
+  images only; for the others Nashi uses the untiled and tiled rules above with the `v` of their
+  layout.
 - **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
   formulas to the gray component as observed for multiply, difference and sourceIn. The
   `gray_multiply` operands under the remaining modes would settle them.
