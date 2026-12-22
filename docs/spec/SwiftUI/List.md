@@ -310,7 +310,7 @@ read 2026-12-22). The pages read give no font or color for a section header, so 
 the earlier statements that leave them out describe the items before it.
 
 Eight probes under `SwiftUI/SystemFont`, `list_header_*`, ask it. A title-string header can carry no measurement of its own, so each header is
-read from pixels drawn at scale 3: the box of what differs from the background between two measured rows, the darkest point in it (the
+read from pixels drawn at scale 2, in a window only as tall as the rows need: the box of what differs from the background between two measured rows, the darkest point in it (the
 lightest in the dark style) and a background point beside it.
 
 - Font, one probe per style, light: the box of a string header and of a `Text` header, the `Text` header's frame, and the boxes and frames of

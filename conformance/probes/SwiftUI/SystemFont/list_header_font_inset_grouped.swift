@@ -32,16 +32,16 @@ private struct Pixels {
 
     func rgba(_ x: Int, _ y: Int) -> [Double] {
         let offset = (y * width + x) * 4
-        return (0..<4).map { Double(bytes[offset + $0]) / 255 }
-    }
-
-    func luminance(_ x: Int, _ y: Int) -> Double {
-        let color = rgba(x, y)
-        return 0.299 * color[0] + 0.587 * color[1] + 0.114 * color[2]
+        return [Double(bytes[offset]) / 255, Double(bytes[offset + 1]) / 255,
+                Double(bytes[offset + 2]) / 255, Double(bytes[offset + 3]) / 255]
     }
 }
 
-private let scale = 3
+private func luminance(_ bytes: UnsafeBufferPointer<UInt8>, _ offset: Int) -> Double {
+    (0.299 * Double(bytes[offset]) + 0.587 * Double(bytes[offset + 1]) + 0.114 * Double(bytes[offset + 2])) / 255
+}
+
+private let scale = 2
 
 @MainActor
 private func render(_ view: UIView) -> Pixels? {
@@ -78,22 +78,41 @@ private func inspect(_ r: Recorder, _ key: String, _ pixels: Pixels, left: Doubl
     let y0 = max(0, Int(top * Double(scale)))
     let y1 = min(pixels.height, Int(bottom * Double(scale)))
     guard x0 < x1, y0 < y1 else { r.record(key + "Ink", "no region"); return }
-    let background = pixels.luminance(2 * scale, (y0 + y1) / 2)
     var minX = x1, maxX = x0, minY = y1, maxY = y0
     var extreme: (value: Double, x: Int, y: Int)?
-    for y in y0..<y1 {
-        let inked = (x0..<x1).filter { abs(pixels.luminance($0, y) - background) > 0.15 }
-        // A line across most of the screen is a separator, not text.
-        if inked.isEmpty || inked.count > 300 * scale { continue }
-        for x in inked {
-            minX = min(minX, x)
-            maxX = max(maxX, x + 1)
-            minY = min(minY, y)
-            maxY = max(maxY, y + 1)
-            let value = pixels.luminance(x, y)
-            if extreme == nil || (dark ? value > extreme!.value : value < extreme!.value) {
-                extreme = (value, x, y)
+    pixels.bytes.withUnsafeBufferPointer { bytes in
+        let background = luminance(bytes, ((y0 + y1) / 2 * pixels.width + 2 * scale) * 4)
+        var y = y0
+        while y < y1 {
+            var count = 0, first = x1, last = x0
+            var best = 0.0, bestX = 0
+            var offset = (y * pixels.width + x0) * 4
+            var x = x0
+            while x < x1 {
+                let value = luminance(bytes, offset)
+                if abs(value - background) > 0.15 {
+                    if count == 0 || (dark ? value > best : value < best) {
+                        best = value
+                        bestX = x
+                    }
+                    count += 1
+                    first = min(first, x)
+                    last = x + 1
+                }
+                x += 1
+                offset += 4
             }
+            // A line across most of the screen is a separator, not text.
+            if count > 0 && count <= 300 * scale {
+                minX = min(minX, first)
+                maxX = max(maxX, last)
+                minY = min(minY, y)
+                maxY = max(maxY, y + 1)
+                if extreme == nil || (dark ? best > extreme!.value : best < extreme!.value) {
+                    extreme = (best, bestX, y)
+                }
+            }
+            y += 1
         }
     }
     guard let extreme else { r.record(key + "Ink", "none"); return }
@@ -105,13 +124,13 @@ private func inspect(_ r: Recorder, _ key: String, _ pixels: Pixels, left: Doubl
 }
 
 @MainActor
-private func observe<V: View>(_ r: Recorder, _ prefix: String, _ root: V, dark: Bool,
-                              read: (Recorder, String, Pixels, [String: CGRect]) -> Void) {
+private func observe<V: View>(_ r: Recorder, _ prefix: String, _ root: V, dark: Bool, height: CGFloat,
+                              read: (Recorder, String, Pixels, [String: CGRect], Double) -> Void) {
     let journal = Journal()
     let host = UIHostingController(rootView: root
         .environment(\.locale, Locale(identifier: "en_US"))
         .onPreferenceChange(Frames.self) { journal.frames = $0 })
-    let window = UIWindow(frame: UIScreen.main.bounds)
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: UIScreen.main.bounds.width, height: height))
     window.overrideUserInterfaceStyle = dark ? .dark : .light
     defer {
         window.isHidden = true
@@ -125,15 +144,15 @@ private func observe<V: View>(_ r: Recorder, _ prefix: String, _ root: V, dark: 
     let frames = journal.frames.mapValues { [Double($0.minX), Double($0.minY), Double($0.width), Double($0.height)] }
     r.record(prefix + "Frames", frames, as: frames.isEmpty ? .value : .geometry)
     guard let pixels = render(host.view) else { r.record(prefix + "PixelsAvailable", false); return }
-    read(r, prefix, pixels, journal.frames)
+    read(r, prefix, pixels, journal.frames, Double(window.safeAreaInsets.top))
 }
 
 /// Inspects the header region that lies between two measured rows.
 @MainActor
 private func header(_ r: Recorder, _ key: String, _ pixels: Pixels, _ frames: [String: CGRect],
-                    after: String?, before: String, dark: Bool) {
+                    after: String?, before: String, safeTop: Double, dark: Bool) {
     guard let next = frames[before] else { r.record(key + "Ink", "row missing"); return }
-    var top = 0.0
+    var top = safeTop
     if let after {
         guard let previous = frames[after] else { r.record(key + "Ink", "row missing"); return }
         top = Double(previous.maxY) + 2
@@ -163,9 +182,9 @@ func probe_SwiftUI_SystemFont_list_header_font_inset_grouped(_ r: Recorder) {
         }
     }
     .listStyle(.insetGrouped)
-    observe(r, "light", list, dark: false) { r, prefix, pixels, frames in
-        header(r, prefix + "StringHeader", pixels, frames, after: nil, before: "body", dark: false)
-        header(r, prefix + "TextHeader", pixels, frames, after: "semibold13", before: "last", dark: false)
+    observe(r, "light", list, dark: false, height: 680) { r, prefix, pixels, frames, safeTop in
+        header(r, prefix + "StringHeader", pixels, frames, after: nil, before: "body", safeTop: safeTop, dark: false)
+        header(r, prefix + "TextHeader", pixels, frames, after: "semibold13", before: "last", safeTop: safeTop, dark: false)
         for name in ["body", "headline", "subheadline", "footnote", "regular17", "semibold17", "regular13", "semibold13"] {
             guard let frame = frames[name] else { r.record(prefix + name + "Ink", "row missing"); continue }
             inspect(r, prefix + name, pixels, left: Double(frame.minX) - 2, top: Double(frame.minY),
