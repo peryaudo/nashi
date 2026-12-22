@@ -28,7 +28,7 @@ extension CGContext {
             state.shadow = nil
             return
         }
-        // No golden covers the base space of a context of UIKit or of a layer.
+        // A shadow in the base space of a context of UIKit or of a layer is not observed.
         guard !hasOwnedBaseSpace else { nashiUnimplemented(api) }
         // U27: a non-finite offset keeps the earlier shadow, a non-finite blur removes it.
         guard offset.width.isFinite, offset.height.isFinite else { return }
