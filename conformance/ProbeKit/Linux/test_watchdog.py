@@ -84,20 +84,20 @@ class BusyProcesses(unittest.TestCase):
 
     def test_a_busy_process_ends_when_the_test_that_started_it_is_killed(self):
         script = ("import sys, time\nsys.path.insert(0, sys.argv[1])\nimport test_watchdog\n"
-                  "busy = test_watchdog.start_busy()\nprint(busy.pid, flush=True)\ntime.sleep(60)\n")
+                  "busy = test_watchdog.start_busy()\nprint(busy.pid, flush=True)\ntime.sleep(test_watchdog.HANG_LIMIT)\n")
         for spun in (0, 20):  # killed at once, and once the process spins
             with self.subTest(spun=spun):
                 test = subprocess.Popen([sys.executable, "-B", "-c", script, HERE], stdout=subprocess.PIPE)
                 pid = None
                 try:
                     pid = int(test.stdout.readline())
-                    deadline = time.monotonic() + 30
+                    deadline = time.monotonic() + HANG_LIMIT
                     while spun and (self.ticks(pid) or 0) < spun:
                         self.assertLess(time.monotonic(), deadline, "the busy process did not spin")
                         time.sleep(0.01)
                     test.kill()
                     test.wait()
-                    deadline = time.monotonic() + 30
+                    deadline = time.monotonic() + HANG_LIMIT
                     while self.ticks(pid) is not None:
                         self.assertLess(time.monotonic(), deadline, "the busy process outlived the test")
                         time.sleep(0.01)

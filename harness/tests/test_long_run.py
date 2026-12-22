@@ -169,7 +169,7 @@ else:
     release = Path(repo, "release")
     command = f"IFS= read -r release < {shlex.quote(str(release))} && echo finished; exit 7"
     if case == "bounded":
-        command = "sleep 8; echo finished; exit 7"
+        command = "sleep 8; echo finished; exit 7"  # limit: it has to outlast the leftover bound
     elif case == "subdirectory":
         command = "test -f local-input && touch ../build-output || exit 9; " + command
     elif case == "wait":

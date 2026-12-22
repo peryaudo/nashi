@@ -10778,7 +10778,7 @@ def busy():
 
     def test_a_busy_loop_left_behind_is_ended_at_the_bound_and_the_session_continued_once(self):
         self.make_rebase(0, conflict=False)
-        outside = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(120)"])
+        outside = subprocess.Popen([sys.executable, "-c", f"import time; time.sleep({HANG_LIMIT})"])
         self.addCleanup(outside.wait)
         self.addCleanup(outside.kill)
         script = self.BUSY + """
@@ -10832,29 +10832,30 @@ if turn == 0:
     def test_every_process_of_a_left_tree_is_ended_and_named(self):
         self.make_rebase(0, conflict=False)
         with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
-            ran, _, step = self.claude_turns("""
+            ran, _, step = self.claude_turns(f"""
 if turn == 0:
-    subprocess.Popen(["bash", "-c", "sleep 101 & sleep 102; wait"], start_new_session=True)
+    subprocess.Popen(["bash", "-c", "sleep {HANG_LIMIT + 1} & sleep {HANG_LIMIT + 2}; wait"], start_new_session=True)
 """)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         self.assertEqual(sorted(process["command"] for process in step["ended_processes"]),
-                         ["bash -c 'sleep 101 & sleep 102; wait'", "sleep 101", "sleep 102"])
+                         [f"bash -c 'sleep {HANG_LIMIT + 1} & sleep {HANG_LIMIT + 2}; wait'",
+                          f"sleep {HANG_LIMIT + 1}", f"sleep {HANG_LIMIT + 2}"])
 
     def test_a_process_whose_main_thread_has_exited_is_ended_and_named(self):
         self.make_rebase(0, conflict=False)
         with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
-            ran, turns, step = self.claude_turns("""
+            ran, turns, step = self.claude_turns(f"""
 if turn == 0:
     import os, time
     child = subprocess.Popen([sys.executable, "-c",
-        "import ctypes, threading, time; threading.Thread(target=time.sleep, args=(100,)).start(); "
+        "import ctypes, threading, time; threading.Thread(target=time.sleep, args=({HANG_LIMIT},)).start(); "
         "ctypes.CDLL(None).pthread_exit(None)  # leftover-thread"], start_new_session=True)
     Path("pids").write_text(str(child.pid))
-    deadline = time.monotonic() + 20
-    while Path(f"/proc/{child.pid}/stat").read_text().rsplit(")", 1)[1].split()[0] != "Z":
+    deadline = time.monotonic() + {HANG_LIMIT}
+    while Path(f"/proc/{{child.pid}}/stat").read_text().rsplit(")", 1)[1].split()[0] != "Z":
         assert time.monotonic() < deadline and child.poll() is None
         time.sleep(0.01)
-    assert len(os.listdir(f"/proc/{child.pid}/task")) == 2
+    assert len(os.listdir(f"/proc/{{child.pid}}/task")) == 2
 """)
         pid, = self.left_pids()
         self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
@@ -10882,10 +10883,10 @@ if turn == 0:
         for name in ("long-run", "long_run_worker.py"):
             shutil.copy2(Path(HARNESS, name), Path(self.root, "harness", name))
         with patch.dict(os.environ, NASHI_AGENT_LEFTOVER_S="1"):
-            ran, turns, step = self.claude_turns(self.BUSY + """
+            ran, turns, step = self.claude_turns(self.BUSY + f"""
 if turn == 0:
-    subprocess.run(["harness/long-run", "start", "slow", "sleep 8; echo done > finished; exit 7"],
-                   check=True, capture_output=True, timeout=60)
+    subprocess.run(["harness/long-run", "start", "slow", "sleep 8; echo done > finished; exit 7"],  # limit: outlasts the bound
+                   check=True, capture_output=True, timeout={HANG_LIMIT})
     busy()
 """)
         pid, = self.left_pids()
@@ -10923,9 +10924,9 @@ sys.stdin.read()
 if not Path("started").exists():
     Path("started").touch()
     for name in ("zz_leftover", "plain"):
-        subprocess.Popen([sys.executable, "-c", "import time; time.sleep(100)", name], start_new_session=True)
+        subprocess.Popen([sys.executable, "-c", "import time; time.sleep(HANG_LIMIT)", name], start_new_session=True)
 print(json.dumps({"session_id": "s", "result": "done"}))
-""", 0o755)
+""".replace("HANG_LIMIT", str(HANG_LIMIT)), 0o755)
         shutil.copy2(Path(HARNESS, "holdout_names.py"), Path(self.root, "harness/holdout_names.py"))
         ran = self.run_it("reviewer", stdin="Review.", env={
             "PATH": self.root + os.pathsep + os.environ["PATH"], "NASHI_AGENT_LEFTOVER_S": "1"})
