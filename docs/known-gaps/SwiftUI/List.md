@@ -235,11 +235,11 @@ content that change while the screen is covered. The overlay controls are not af
 ## The indicator of rows that fit
 
 Item `UIKit/HiddenIndicatorLength` (memo `docs/spec/UIKit/UIScrollView.md`, S31). The public `SwiftUI/List` judge
-reports 61/67. Beside the four scrolling probes above, two fail:
+reports 61/67 with one quarantined. Beside the four scrolling probes above, one fails and one is not judged:
 
 | Public probe | What differs or is waited for |
 |---|---|
-| `indicator_search` | While the search is presented the oracle's hosting view holds two scroll views, the target's one. The probe also records what the second one is (class, superview, frame, content, visibility); the target makes none until the oracle's answer says what it is. Every other record agreed before those were added. |
+| `indicator_search` | Quarantined, without a golden. Its first recording counted two scroll views while the search is presented, the target has one, and what the second one is stays open, so none is made up. |
 | `indicator_sheet` | The probe names `NavigationBarItem.TitleDisplayMode` through `navigationBarTitleDisplayMode(.large)`, which the target does not declare. |
 
 A sheet opened by a tap in the list gives the covered list's indicator a new frame in the app's recorded trees (step
