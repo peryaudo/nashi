@@ -1708,6 +1708,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 
 ## ADR-0280 — A URLSession starts its protocols on a thread of its own that runs a run loop
 
+- Purpose: give a custom `URLProtocol` a thread that runs its timers and on which its challenge's sender is called, as the simulator does.
 - Situation: a protocol schedules timers on the run loop of `startLoading()` and has its challenge's sender called on that thread (`docs/spec/Foundation/URLSessionChallenges.md`, U3, U13, U18). The session's worker is a dispatch queue, which runs no run loop.
 - Decision: each session starts `startLoading()` and `stopLoading()` on one thread of its own, started with the first load, and its worker waits for each call, which keeps the order the worker had. A challenge's sender is called through that thread's run loop, whichever thread sent the challenge (the memo's U18).
 - Rejected: one thread for all sessions (a protocol that waits in `startLoading()` for a load of another session would never get it); a thread per task (a thread for each load for no observed difference).
