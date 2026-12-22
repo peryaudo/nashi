@@ -29,6 +29,7 @@ private final class Run_late_answer_from_other_queue: @unchecked Sendable {
     var origin: Thread?
     var released = false
     var wantsDidCancel = false
+    var recordsQueue = false
 
     private let lock = NSLock()
     private var delegateEntries: [String] = []
@@ -41,6 +42,12 @@ private final class Run_late_answer_from_other_queue: @unchecked Sendable {
     let asked = DispatchSemaphore(value: 0)
     let cancelSent = DispatchSemaphore(value: 0)
     let done = DispatchSemaphore(value: 0)
+
+    func queueNote(_ session: URLSession) -> String {
+        guard recordsQueue else { return "" }
+        return " onDelegateQueue=" + String(OperationQueue.current === session.delegateQueue)
+            + " onMainThread=" + String(Thread.isMainThread)
+    }
 
     func noteDelegate(_ entry: String) {
         lock.lock()
@@ -233,15 +240,67 @@ private final class Both_late_answer_from_other_queue: NSObject, URLSessionDataD
     func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
                     completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         run.received.append(challenge)
-        run.noteDelegate(who + " sessionMethod onDelegateQueue=" + String(OperationQueue.current === session.delegateQueue))
+        run.noteDelegate(who + " sessionMethod onDelegateQueue=" + String(OperationQueue.current === session.delegateQueue)
+            + (run.recordsQueue ? " onMainThread=" + String(Thread.isMainThread) : ""))
         run.answer(completionHandler)
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge,
                     completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         run.received.append(challenge)
-        run.noteDelegate(who + " taskMethod onDelegateQueue=" + String(OperationQueue.current === session.delegateQueue))
+        run.noteDelegate(who + " taskMethod onDelegateQueue=" + String(OperationQueue.current === session.delegateQueue)
+            + (run.recordsQueue ? " onMainThread=" + String(Thread.isMainThread) : ""))
         run.answer(completionHandler)
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        run.addBytes(data.count)
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+        run.complete(error)
+    }
+}
+
+private final class AsyncSessionOnly_late_answer_from_other_queue: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    let run: Run_late_answer_from_other_queue
+    let who: String
+
+    init(_ run: Run_late_answer_from_other_queue, _ who: String = "session-delegate") {
+        self.run = run
+        self.who = who
+    }
+
+    func urlSession(_ session: URLSession,
+                    didReceive challenge: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
+        run.received.append(challenge)
+        run.noteDelegate(who + " asyncSessionMethod" + run.queueNote(session))
+        return (run.disposition, run.passCredential ? run.given : nil)
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        run.addBytes(data.count)
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+        run.complete(error)
+    }
+}
+
+private final class AsyncTaskOnly_late_answer_from_other_queue: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    let run: Run_late_answer_from_other_queue
+    let who: String
+
+    init(_ run: Run_late_answer_from_other_queue, _ who: String = "session-delegate") {
+        self.run = run
+        self.who = who
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask,
+                    didReceive challenge: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
+        run.received.append(challenge)
+        run.noteDelegate(who + " asyncTaskMethod" + run.queueNote(session))
+        return (run.disposition, run.passCredential ? run.given : nil)
     }
 
     func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
@@ -255,13 +314,13 @@ private final class Both_late_answer_from_other_queue: NSObject, URLSessionDataD
 
 private func load_late_answer_from_other_queue(_ r: Recorder, _ label: String, _ run: Run_late_answer_from_other_queue, delegate: (any URLSessionDelegate)?,
                      taskDelegate: (any URLSessionTaskDelegate)? = nil, handler: Bool = false,
-                     whileAsked: ((URLSessionTask) -> Void)? = nil) {
+                     queue: OperationQueue? = nil, whileAsked: ((URLSessionTask) -> Void)? = nil) {
     run.given = URLCredential(user: run.givenUser, password: "secret", persistence: run.persistence)
     Loader_late_answer_from_other_queue.current = run
     let configuration = URLSessionConfiguration.ephemeral
     configuration.urlCache = nil
     configuration.protocolClasses = [Loader_late_answer_from_other_queue.self]
-    let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: nil)
+    let session = URLSession(configuration: configuration, delegate: delegate, delegateQueue: queue)
     let url = URL(string: "nashi-challenge://fixture.invalid/resource")!
     let task: URLSessionDataTask
     if handler {
@@ -277,7 +336,10 @@ private func load_late_answer_from_other_queue(_ r: Recorder, _ label: String, _
     }
     task.resume()
     whileAsked?(task)
-    if delegate == nil && taskDelegate == nil && !handler {
+    if queue != nil {
+        // The queue may be the main one, so the wait has to keep the run loop going.
+        ProbeRunLoop.run(until: { run.done.wait(timeout: .now()) == .success }, timeout: 0.3)
+    } else if delegate == nil && taskDelegate == nil && !handler {
         if ProbeRunLoop.run(until: { task.state == .completed }, timeout: 0.5) {
             run.complete(task.error)
         }
@@ -320,4 +382,40 @@ func probe_Foundation_URLSessionChallenges_late_answer_from_other_queue(_ r: Rec
             }
         }
     }
+    let ownQueueTask = Run_late_answer_from_other_queue()
+    ownQueueTask.recordsQueue = true
+    let ownQueueTaskQueue = OperationQueue()
+    ownQueueTaskQueue.maxConcurrentOperationCount = 1
+    load_late_answer_from_other_queue(r, "ownQueueTask", ownQueueTask, delegate: Both_late_answer_from_other_queue(ownQueueTask), queue: ownQueueTaskQueue)
+    let ownQueueSession = Run_late_answer_from_other_queue()
+    ownQueueSession.recordsQueue = true
+    ownQueueSession.method = NSURLAuthenticationMethodNTLM
+    let ownQueueSessionQueue = OperationQueue()
+    ownQueueSessionQueue.maxConcurrentOperationCount = 1
+    load_late_answer_from_other_queue(r, "ownQueueSession", ownQueueSession, delegate: Both_late_answer_from_other_queue(ownQueueSession), queue: ownQueueSessionQueue)
+    let mainQueueTask = Run_late_answer_from_other_queue()
+    mainQueueTask.recordsQueue = true
+    load_late_answer_from_other_queue(r, "mainQueueTask", mainQueueTask, delegate: Both_late_answer_from_other_queue(mainQueueTask), queue: OperationQueue.main)
+    let mainQueueSession = Run_late_answer_from_other_queue()
+    mainQueueSession.recordsQueue = true
+    mainQueueSession.method = NSURLAuthenticationMethodNTLM
+    load_late_answer_from_other_queue(r, "mainQueueSession", mainQueueSession, delegate: Both_late_answer_from_other_queue(mainQueueSession), queue: OperationQueue.main)
+    let ownQueueAsyncTask = Run_late_answer_from_other_queue()
+    ownQueueAsyncTask.recordsQueue = true
+    let ownQueueAsyncTaskQueue = OperationQueue()
+    ownQueueAsyncTaskQueue.maxConcurrentOperationCount = 1
+    load_late_answer_from_other_queue(r, "ownQueueAsyncTask", ownQueueAsyncTask, delegate: AsyncTaskOnly_late_answer_from_other_queue(ownQueueAsyncTask), queue: ownQueueAsyncTaskQueue)
+    let ownQueueAsyncSession = Run_late_answer_from_other_queue()
+    ownQueueAsyncSession.recordsQueue = true
+    ownQueueAsyncSession.method = NSURLAuthenticationMethodNTLM
+    let ownQueueAsyncSessionQueue = OperationQueue()
+    ownQueueAsyncSessionQueue.maxConcurrentOperationCount = 1
+    load_late_answer_from_other_queue(r, "ownQueueAsyncSession", ownQueueAsyncSession, delegate: AsyncSessionOnly_late_answer_from_other_queue(ownQueueAsyncSession), queue: ownQueueAsyncSessionQueue)
+    let mainQueueAsyncTask = Run_late_answer_from_other_queue()
+    mainQueueAsyncTask.recordsQueue = true
+    load_late_answer_from_other_queue(r, "mainQueueAsyncTask", mainQueueAsyncTask, delegate: AsyncTaskOnly_late_answer_from_other_queue(mainQueueAsyncTask), queue: OperationQueue.main)
+    let mainQueueAsyncSession = Run_late_answer_from_other_queue()
+    mainQueueAsyncSession.recordsQueue = true
+    mainQueueAsyncSession.method = NSURLAuthenticationMethodNTLM
+    load_late_answer_from_other_queue(r, "mainQueueAsyncSession", mainQueueAsyncSession, delegate: AsyncSessionOnly_late_answer_from_other_queue(mainQueueAsyncSession), queue: OperationQueue.main)
 }

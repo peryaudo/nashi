@@ -29,6 +29,10 @@ private final class Run_use_password_credential: @unchecked Sendable {
     var origin: Thread?
     var released = false
     var wantsDidCancel = false
+    var fromDispatchQueue = false
+    var runsLoopAfterSend = false
+    var loading: Thread?
+    let releaseCaller = DispatchSemaphore(value: 0)
 
     private let lock = NSLock()
     private var delegateEntries: [String] = []
@@ -56,6 +60,9 @@ private final class Run_use_password_credential: @unchecked Sendable {
         }
         entry += " sameChallenge=" + String(challenge === made.last)
         entry += " onClientThread=" + String(Thread.current === origin)
+        if fromDispatchQueue {
+            entry += " onLoadingThread=" + String(Thread.current === loading)
+        }
         lock.lock()
         senderEntries.append(entry)
         lock.unlock()
@@ -168,6 +175,19 @@ private final class Loader_use_password_credential: URLProtocol, @unchecked Send
         let value = URLAuthenticationChallenge(protectionSpace: space, proposedCredential: run.proposed,
             previousFailureCount: run.failures + run.made.count, failureResponse: failure, error: error, sender: sender)
         run.made.append(value)
+        if run.fromDispatchQueue {
+            run.loading = Thread.current
+            DispatchQueue.global().async {
+                run.origin = Thread.current
+                self.client?.urlProtocol(self, didReceive: value)
+                if run.runsLoopAfterSend {
+                    ProbeRunLoop.run(until: { run.senderCount > 0 }, timeout: 0.15)
+                }
+                // The calling thread stays taken, so that no other work can run on it.
+                _ = run.releaseCaller.wait(timeout: .now() + .milliseconds(800))
+            }
+            return
+        }
         client?.urlProtocol(self, didReceive: value)
     }
 
@@ -253,6 +273,24 @@ private final class Both_use_password_credential: NSObject, URLSessionDataDelega
     }
 }
 
+private final class Plain_use_password_credential: NSObject, URLSessionDataDelegate, @unchecked Sendable {
+    let run: Run_use_password_credential
+    let who: String
+
+    init(_ run: Run_use_password_credential, _ who: String = "session-delegate") {
+        self.run = run
+        self.who = who
+    }
+
+    func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, didReceive data: Data) {
+        run.addBytes(data.count)
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
+        run.complete(error)
+    }
+}
+
 private func load_use_password_credential(_ r: Recorder, _ label: String, _ run: Run_use_password_credential, delegate: (any URLSessionDelegate)?,
                      taskDelegate: (any URLSessionTaskDelegate)? = nil, handler: Bool = false,
                      whileAsked: ((URLSessionTask) -> Void)? = nil) {
@@ -299,4 +337,17 @@ func probe_Foundation_URLSessionChallenges_use_password_credential(_ r: Recorder
     let permanent = Run_use_password_credential()
     permanent.persistence = .permanent
     load_use_password_credential(r, "permanent", permanent, delegate: Both_use_password_credential(permanent))
+    let queueIdle = Run_use_password_credential()
+    queueIdle.fromDispatchQueue = true
+    load_use_password_credential(r, "queueIdle", queueIdle, delegate: Both_use_password_credential(queueIdle))
+    queueIdle.releaseCaller.signal()
+    let queueRunsLoop = Run_use_password_credential()
+    queueRunsLoop.fromDispatchQueue = true
+    queueRunsLoop.runsLoopAfterSend = true
+    load_use_password_credential(r, "queueRunsLoop", queueRunsLoop, delegate: Both_use_password_credential(queueRunsLoop))
+    queueRunsLoop.releaseCaller.signal()
+    let queueNoMethod = Run_use_password_credential()
+    queueNoMethod.fromDispatchQueue = true
+    load_use_password_credential(r, "queueNoMethod", queueNoMethod, delegate: Plain_use_password_credential(queueNoMethod))
+    queueNoMethod.releaseCaller.signal()
 }

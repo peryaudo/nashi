@@ -168,6 +168,18 @@ Timing
 - U16. `task.cancel()` with a challenge unanswered completes the task with -999; neither it nor a
   later answer calls the sender. (`task_cancel_while_held`)
 
+## Unspecified: waiting for the oracle
+
+- U17. The queue and thread of a challenge method when the app supplies the delegate queue: its
+  own serial queue or `OperationQueue.main`, for the session method, the task method and both
+  `async` forms. The `onDelegateQueue` and `onMainThread` facts of the cases named
+  `ownQueue...` and `mainQueue...` in `late_answer_from_other_queue`.
+- U18. A protocol that calls `urlProtocol(_:didReceive:)` from a block on a global dispatch
+  queue: whether and on which thread the sender is called while that thread stays taken and runs
+  no run loop, while it runs its run loop, and by the default when the delegate has no challenge
+  method. The cases named `queue...` in `use_password_credential`; `onClientThread` there is
+  the dispatch queue's thread and `onLoadingThread` the thread of `startLoading()`.
+
 ## Probe coverage
 
 Two compile probes call the `async` requirements through the delegate protocols. The public runtime
@@ -207,7 +219,5 @@ sender show that call for both of these answers without a proposed credential, a
 - A delegate with both forms of one method: Nashi calls the completion-handler form.
 - A delegate that uses the given challenge's `sender` (D7): Nashi stops with
   `nashiUnimplemented`.
-- A protocol that sends a challenge from a thread that runs no run loop. Nashi answers on the
-  calling thread's run loop, so such a sender is not called.
 - Calling the completion handler twice (Nashi counts the first call only) or never.
 - Server trust, client certificates and real TLS or HTTP authentication ([gaps](../../known-gaps/Foundation/URLSessionChallenges.md)).
