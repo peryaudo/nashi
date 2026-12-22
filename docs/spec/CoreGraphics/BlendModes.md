@@ -567,6 +567,17 @@ alpha) and `gray_alpha_multiply`, `gray_alpha_difference` and
 `gray_alpha_sourceIn` (premultiplied last) agree within one byte with the color
 formulas applied to the gray component, a bitmap without alpha being opaque.
 
+## Awaiting goldens
+
+These public probes have no golden yet.
+
+- `image_tiling_normal` and `image_tiling_copy` repeat the `image_tiling_multiply` drawing under
+  normal and copy. Nashi applies the clip's coverage twice to a tiled image under every mode,
+  which is so far observed under multiply, plusDarker and sourceIn only.
+- `gray_hue`, `gray_saturation`, `gray_color`, `gray_luminosity` and their `gray_alpha_`
+  counterparts fill the gray probes' operands under the four nonseparable modes. These end the
+  process as unimplemented in Nashi on gray bitmaps.
+
 ## How the probes record
 
 As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast` unless the probe is
@@ -603,14 +614,12 @@ mode each, the tiled image draw, the group under a partly covering clip and a gr
 
 Unspecified: confirm with a probe. Each point names the inputs that would settle it.
 
-- **Other modes on gray bitmaps.** Nashi applies the separable and Porter-Duff formulas to the
-  gray component as observed for multiply, difference and sourceIn. The four nonseparable modes
-  on gray, and every mode but normal and copy on an alpha-only bitmap, end the process as
-  unimplemented. The `gray_multiply` operands under the remaining modes, and in an alpha-only
-  context, would settle them.
-- **Coverage of a tiled image under normal.** Nashi applies the clip's coverage twice under
-  every mode, as observed under multiply, plusDarker and sourceIn. The `image_tiling_multiply`
-  drawing under normal and copy would settle it.
+- **Modes on alpha-only bitmaps.** Every mode but normal and copy ends the process as
+  unimplemented there. The `gray_multiply` operands in an alpha-only context, under each mode,
+  would settle them.
+- **The other separable and Porter-Duff modes on gray bitmaps.** Nashi applies the color
+  formulas to the gray component as observed for multiply, difference and sourceIn. The
+  `gray_multiply` operands under the remaining modes would settle them.
 - **Scaled images under quality none.** Nashi takes the source pixel at each mapped pixel
   center. Fractional factors are listed in [ImageDrawing](ImageDrawing.md#not-probed).
 - **Other context formats.** Whether the modes blend the stored components of the context's own
