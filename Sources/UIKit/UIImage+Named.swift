@@ -65,9 +65,11 @@ enum NamedImages {
               let root = (bundle ?? .main).resourceURL else { return nil }
         let key = Key(root: root.path, name: name, dark: traits?.userInterfaceStyle == .dark)
         if let image = found.withLock({ $0[key] }) { return image }
-        guard let loaded = catalogImage(name, root: root, dark: key.dark) ?? looseImage(name, root: root) else {
-            return nil
-        }
+        // An image set answers to its name with `.png` too, before a file of that name does.
+        let stem = name.hasSuffix(".png") ? String(name.dropLast(4)) : name
+        guard let loaded = catalogImage(name, root: root, dark: key.dark)
+            ?? (stem == name ? nil : catalogImage(stem, root: root, dark: key.dark))
+            ?? looseImage(stem, root: root) else { return nil }
         return found.withLock {
             if let first = $0[key] { return first }
             $0[key] = loaded
@@ -96,8 +98,7 @@ enum NamedImages {
         return UIImage.nashiNamedImage(data: bytes, scale: CGFloat(variant.scale), mode: mode)
     }
 
-    private static func looseImage(_ name: String, root: URL) -> UIImage? {
-        let stem = name.hasSuffix(".png") ? String(name.dropLast(4)) : name
+    private static func looseImage(_ stem: String, root: URL) -> UIImage? {
         let own: CGFloat = stem.hasSuffix("@3x") ? 3 : stem.hasSuffix("@2x") ? 2 : 1
         for (suffix, scale) in [("@3x", 3), ("@2x", 2), ("", own), ("@1x", 1)] {
             if let data = try? Data(contentsOf: root.appendingPathComponent(stem + suffix + ".png")) {

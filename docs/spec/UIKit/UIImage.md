@@ -584,9 +584,9 @@ The flag does not take part in equality.
 
 ## Images of the app's bundle
 
-State (2026-12-22): from the documentation below and the design of the target. The oracle
-recording of `Tests/NamedImagesApp` (`app-launch`) is not yet taken, so none of these rules is
-verified against the simulator. No probe covers them: the probes' host holds no catalog.
+State (2026-12-22): from the documentation below and the oracle's `app-launch` recording of
+`Tests/NamedImagesApp` (`Tests/NamedImagesApp/recorded-launch.json`, "the recording"), which the
+target's launch log matches. No probe covers these members: the probes' host holds no catalog.
 
 Read 2026-12-22, in JSON form, from `https://developer.apple.com/documentation/uikit/uiimage`:
 `/init(named:)`, `/init(named:in:compatiblewith:)`, `/init(named:in:with:)` and
@@ -598,24 +598,35 @@ main screen, `init(named:in:compatibleWith:)` the one best matching the traits (
 screen's), `init(named:in:with:)` the one matching the configuration. The system keeps the images
 it found in a cache, which it may purge of unused ones.
 
-Rules of the target (assumptions that the recording is to confirm):
+Observed, in a light-appearance launch on a screen of scale 3 (the recording's lines are named
+here by their labels):
 
-- A name is looked up among the built image sets first, then among the bundle's PNG files. A
-  name part that is empty, `.` or `..`, or a name holding U+0000, finds nothing.
-- An image set is found by its name; a folder with a namespace prefixes its name and `/`, a
-  folder without one adds nothing. The name is matched with its case.
-- Of an image set, the dark variants are used under a dark trait collection, the variants for
-  light under another, and the variants for any appearance when there is none of those. The
-  appearance is chosen before the scale. Of those, the largest scale is used (the screen's is 3).
-  Traits without a style, and `init(named:)`, are light.
-- The image's scale is the variant's. Its rendering mode is `alwaysTemplate` or
-  `alwaysOriginal` when the set states that rendering intent, otherwise `automatic`.
-- A PNG file is found by its name with or without `.png` (lower case). `name@3x.png`,
-  `name@2x.png`, `name.png` and `name@1x.png` are tried in that order; the scale is that of the
-  suffix, and 1 without one. Its rendering mode is `automatic`.
-- A second lookup of the same name in the same bundle under the same style gives the same
-  object; the target never purges.
-- `init(imageLiteralResourceName:)` gives what `init(named:)` gives.
+- An image set is found by its name (`named Full`), and also by its name with `.png`
+  (`named Full.png`). A folder without a namespace adds nothing to the name (`named Plain`, not
+  `named Folder/Plain`); one with a namespace prefixes it, also through a folder without one
+  inside it (`named Space/Inner`, `named Space/Leaf`).
+- An image set is taken before a PNG file of the same name, also when asked with `.png`
+  (`named Shared`, `named Shared.png`).
+- A PNG file is found by its name with or without `.png` (`named single`, `named single.png`).
+  Its scale is that of its suffix; of several files the 3x one is taken, else the 2x one
+  (`named triple`, `named pair`, `named double`). `named triple@2x` gives the 2x file.
+- Of a set without the screen's scale, the largest is taken (`named OneTwo`, `named One`).
+- The image's scale is the file's. Its rendering mode is `alwaysTemplate` or `alwaysOriginal`
+  for that rendering intent, otherwise `automatic` (`named Template`, `named Original`).
+- Under a dark trait collection the dark variant is taken, even at a smaller scale than the
+  set's other files (`dark Adaptive`, `dark SparseDark`); a set without one gives the any
+  variant (`dark Full`). Under light the light variant is taken before the any one
+  (`light Lit`, `named Lit`).
+- A second lookup gives the same object, as do `init(imageLiteralResourceName:)`,
+  `compatibleWith: nil`, `with: nil` and light traits after `init(named:)`. Under dark traits the
+  object is another one, also where the file is the same (`dark Full is named`).
+
+Rules of the target that the recording does not decide:
+
+- A name part that is empty, `.` or `..`, or a name holding U+0000, finds nothing. Names are
+  matched with their case.
+- A file without a suffix has scale 1; `name@1x.png` is tried after `name.png`.
+- `name` and `name.png` are cached apart, so they give two objects. The target never purges.
 - `init(named:in:with:)` with a configuration, and these initializers on a subclass of
   `UIImage`, stop with `nashiUnimplemented`.
 
@@ -630,7 +641,8 @@ simulator's behavior is not observed.
 
 ## Not probed
 
-- Images of the app's bundle, beyond the recording's inputs: `init(imageLiteralResourceName:)`
+- Images of the app's bundle, beyond the recording's inputs: whether `Full` and `Full.png` give one
+  object; a set asked with `.jpg`; `name@1x.png`; `init(imageLiteralResourceName:)`
   with a missing name (one launch ending there); `init(named:)` in an app launched in dark
   appearance; a bundle other than the main one; a PNG file in a folder of the bundle; files with
   `~iphone` names; a set with only dark variants looked up in light; a set whose largest scale is

@@ -2823,6 +2823,28 @@ import CoreGraphics
             with self.assertRaisesRegex(ValueError, "unsupported color space display-p3"):
                 compile_resources([assets], bundle, {})
 
+    def test_named_images_match_the_recorded_launch(self):
+        app = REPOSITORY / "Tests/NamedImagesApp"
+        recorded = json.loads((app / "recorded-launch.json").read_bytes())["lines"]
+        with tempfile.TemporaryDirectory(prefix="nashi-named-images-") as scratch:
+            source = Path(scratch) / "src"
+            shutil.copytree(app / "src", source, ignore=shutil.ignore_patterns(".build"))
+            started = subprocess.run([REPOSITORY / "nashi", "run", source, "--json"], cwd=scratch,
+                                     capture_output=True, text=True, timeout=180)
+            self.assertEqual(started.returncode, 0, started.stdout + started.stderr)
+            session = Path(scratch) / ".nashi/sessions" / json.loads(started.stdout)["session"]
+            pid = int((session / "pid").read_text())
+            try:
+                deadline = time.monotonic() + 30
+                while b"NASHI_LAUNCH_ACTIVE\n" not in (log := (session / "output.log").read_bytes()):
+                    self.assertLess(time.monotonic(), deadline, log)
+                    time.sleep(0.05)
+            finally:
+                os.kill(pid, signal.SIGKILL)
+            prefix = "NASHI_LAUNCH: "
+            self.assertEqual([line.removeprefix(prefix) for line in log.decode().splitlines()
+                              if line.startswith(prefix)], recorded)
+
     def test_resource_compiler_compiles_image_sets_and_loose_images(self):
         compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
         png = b"\x89PNG\r\n\x1a\n" + b"payload"
