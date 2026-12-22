@@ -190,3 +190,5 @@ CoreGraphics/Gradients
 CoreGraphics/Patterns
 CoreGraphics/Shadows
 CoreGraphics/Shading
+CoreGraphics/CGContext
+CoreGraphics/CGImageInventory

@@ -2,7 +2,7 @@
 # CoreGraphics/CGContext
 
 Spec memo for the inventory of `CGContext`: its declaration and that of every member its
-documentation page lists. It is a baseline area (PROMPT.md §7.6), with nothing under `Sources/`, and
+documentation page lists. It began as a baseline area (PROMPT.md §7.6) and
 records declarations only. What the members do is specified and probed by the areas of the ownership
 table below.
 
@@ -149,6 +149,11 @@ No behavior of any member is probed here. The area that owns it, of those in `BA
 | `clip(to:mask:)` | `CoreGraphics/ClipMasks` |
 | the initializers with a release callback; curves, arcs, `addLines(between:)`, `addRects(_:)`; `path`, `boundingBoxOfPath`, `currentPointOfPath`, `pathContains(_:mode:)`, `replacePathWithStrokedPath()`; the conversions between user and device space and `userSpaceToDeviceSpaceTransform`; the component and CMYK colors; `setFlatness(_:)`, `setRenderingIntent(_:)`, `flush()`, `synchronize()`, `typeID` | none |
 | text and fonts; `CGLayer` drawing; PDF contexts and pages; tone mapping, `AuxiliaryInfo`, `synchronizeAttributes()`, `setEDRTargetHeadroom(_:)` | none |
+
+On the target, a declared member that no area implements ends the process with `nashiUnimplemented`,
+as does the initializer with a `CGBitmapInfo` when `space` is nil (an alpha-only bitmap). With a
+color space it is the `UInt32` initializer. `typeID` is the number `CFGetTypeID` answers for a
+context ([Basics.md](../CoreFoundation/Basics.md)); only equality means anything.
 
 Not settled by any probe of this area:
 

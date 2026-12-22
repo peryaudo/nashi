@@ -2,7 +2,7 @@
 # CoreGraphics/CGImageInventory
 
 Spec memo for the inventory of the types that `CoreGraphics/CGImage` owns: the declarations that area's
-first baseline left out. It is a baseline item (PROMPT.md §7.6) with nothing under `Sources/`, and it
+first baseline left out. It began as a baseline item (PROMPT.md §7.6), and it
 records declarations only. Values and behavior are in [CGImage.md](CGImage.md).
 
 ## Sources
@@ -24,8 +24,10 @@ per second. `CG` is https://developer.apple.com/documentation/coregraphics.
 ## Scope
 
 All entries have `"area": "CoreGraphics/CGImage"`, the area that owns the types (ADR-0186). The 53
-entries this item adds name compile probes of its own, under `CoreGraphics/CGImageInventory/`; the
+entries the baseline added name compile probes of its own, under `CoreGraphics/CGImageInventory/`; the
 entries that were there keep the probes of `CoreGraphics/CGImage` and `CoreGraphics/BitmapContext`.
+The table also counts the entries for `CGImageComponentInfo.allCases` and `debugDescription`, added
+with the declarations.
 
 | Type | Added | Member pages, all with an entry |
 |---|---|---|
@@ -33,7 +35,7 @@ entries that were there keep the probes of `CoreGraphics/CGImage` and `CoreGraph
 | `CGDataProvider` | 1 (`typeID`) | 9 |
 | `CGBitmapInfo` | 24 | 34 |
 | `CGImageByteOrderInfo` | 2 (`order16Host`, `order32Host`) | 9 |
-| `CGImageComponentInfo` | 12, the whole type | 3 |
+| `CGImageComponentInfo` | 14, the whole type | 3 |
 
 These five type entries have `"membersTranscribed": true`. The last three are here because the area
 holds their entries, and an area is not listed on the target while a type in it is incomplete.
@@ -73,7 +75,8 @@ Availability is what each page states; a platform without a version is left out.
   discardable result.
 
 `CGImageComponentInfo` [ci]: an enumeration over `UInt32` with the cases `integer` and `float`, and a
-failable `init(rawValue:)`. `rawValue` has no page under the type; its entry carries `requirementOf`.
+failable `init(rawValue:)`. `rawValue`, `allCases` and `debugDescription` have no page under the type; their entries carry
+`requirementOf`, and the last two name the probes of their conformances.
 
 `CGImageByteOrderInfo.order16Host` and `order32Host` [bo] are static properties, not cases.
 
@@ -120,8 +123,18 @@ No behavior is probed here.
 | Members | Behavior |
 |---|---|
 | `masking(_:)`, `copy(maskingColorComponents:)` | `CoreGraphics/ClipMasks` |
-| the JPEG and PNG initializers; high dynamic range; `typeID` | none |
-| the parts of `CGBitmapInfo` and how they change the raw value; its set operations; the raw values, `allCases` and `debugDescription` of `CGImageComponentInfo`; which case each host-order property is | none |
+| the JPEG and PNG initializers; high dynamic range | none |
+| the parts of `CGBitmapInfo` and how they change the raw value; its set operations; the raw values, `allCases` and `debugDescription` of `CGImageComponentInfo` | none |
 
 No rule generates the raw values and texts of the cases of `CGImageComponentInfo`: whoever probes them
 records both cases whole.
+
+On the target two answers come from elsewhere, though no probe of this area records them:
+
+- `order16Host` and `order32Host` are `order16Little` and `order32Little`: the pages [bo] describe the
+  host's byte order, both of Nashi's architectures are little-endian, and the golden
+  `CoreGraphics/CGImage/bitmap_constants` records the values 4096 and 8192 for the two host constants.
+- `typeID` of `CGImage` and `CGDataProvider` is the number `CFGetTypeID` answers for an instance
+  ([Basics.md](../CoreFoundation/Basics.md)). The number is Nashi's own; only equality means anything.
+
+Every other member in the table ends the process with `nashiUnimplemented`.

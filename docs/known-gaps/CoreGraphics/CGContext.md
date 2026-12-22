@@ -15,3 +15,28 @@
 - 2026-12-19 (spec): no compile probe can be recorded for the six members introduced in iOS 27.0, later
   than the pinned simulator, nor for the six text members deprecated in iOS 7.0, which the Swift
   importer makes unavailable (the memo, "Entries without a compile probe").
+
+## Probes left failing on the target
+
+`make conform FILTER=CoreGraphics/CGContext` passes 68 of 82. Each of the other 14 has a golden that
+records `compiles: true`; the target gives a build error, "cannot find type" for the type named here,
+and the member is not declared. Each waits for that type to be declared by the area that owns it.
+`CGShading` belongs to `CoreGraphics/Shading` and `CGPattern` to `CoreGraphics/Patterns`; the others
+have no API entry yet.
+
+| Probe (`compile_CGContext_…`) | Waits for |
+|---|---|
+| `AuxiliaryInfo_init_maximumBitDepth` | `CGComponent` |
+| `AuxiliaryInfo_maximumBitDepth` | `CGComponent` |
+| `contentToneMappingInfo` | `CGContentToneMappingInfo` |
+| `drawPDFPage` | `CGPDFPage` |
+| `drawShading` | `CGShading` |
+| `draw_image_in_by_options` | `CGToneMapping` |
+| `draw_layer_at` | `CGLayer` |
+| `draw_layer_in` | `CGLayer` |
+| `init_consumer_mediaBox` | `CGDataConsumer` |
+| `setFillPattern_colorComponents` | `CGPattern` |
+| `setStrokePattern_colorComponents` | `CGPattern` |
+| `setFont` | `CGFont` |
+| `setTextDrawingMode` | `CGTextDrawingMode` |
+| `showGlyphs_at` | `CGGlyph` |

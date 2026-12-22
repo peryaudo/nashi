@@ -14979,6 +14979,28 @@
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "CoreGraphics/Patterns",
       "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPattern"
+    },
+    {
+      "name": "CGImageComponentInfo.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: AllCases { get }",
+      "requirementOf": "CaseIterable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImageInventory/compile_CGImageComponentInfo_conforms_CaseIterable"
+    },
+    {
+      "name": "CGImageComponentInfo.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImageInventory/compile_CGImageComponentInfo_conforms_CustomDebugStringConvertible"
     }
   ]
 }
