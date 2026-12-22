@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u12_held_sequence_and_center_lifetime",
+  "records": [
+    {
+      "key": "sequenceKeepsCenter",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "391774bc5bdf0ecdce74aa8be84749d540eb1ed99464f50700d573cfd78af0c6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u13_small_buffers_filled_before_first_next",
+  "records": [
+    {
+      "key": "ended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sizeOne",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "sizeTwo",
+      "kind": "value",
+      "value": [2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0021a3d56701e8c2e4c536066e331d5c304b71086e31b99fbc1e99c15e829b6a"
+}

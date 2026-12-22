@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenterMessages/u10_async_removal_before_observer_starts",
+  "records": [
+    {
+      "key": "callsBeforeYielding",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "removedCalls",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "keptCalls",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b84734c85d53169f7a50eb0a21e9a0bd1cb9a7790694f799c5d8a8301ffde40"
+}
