@@ -3522,10 +3522,10 @@ private struct NavigationScreenIdentity: Hashable {
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchRegion.init(coder:)") }
 
-    func configure(_ search: SearchConfiguration) {
+    func configure(_ search: SearchConfiguration, replacingContent: Bool) {
         capsule.frame = CGRect(x: NavigationSearchView.edgeMargin, y: NavigationSearchView.topMargin,
                                width: max(0, bounds.width - 2 * NavigationSearchView.edgeMargin), height: NavigationSearchView.height)
-        capsule.configure(search)
+        capsule.configure(search, replacingContent: replacingContent)
     }
 }
 
@@ -3570,13 +3570,14 @@ private struct NavigationScreenIdentity: Hashable {
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchView.init(coder:)") }
 
-    func configure(_ search: SearchConfiguration) {
+    func configure(_ search: SearchConfiguration, replacingContent: Bool) {
         let value = search.text.wrappedValue
         if field.session !== search.session {
             clearAccessory?.removeFromSuperview()
             clearAccessory = nil
             previousQuery = nil
-            usesCompactMagnifier = false
+            // A field that arrives with a list replacing presented content is compact at launch.
+            usesCompactMagnifier = replacingContent
         }
         field.session = search.session
         search.session.present(field: field, query: value)
@@ -3585,7 +3586,7 @@ private struct NavigationScreenIdentity: Hashable {
         label.text = value.isEmpty ? search.prompt : value
         nashiSetSearchLabelShowsQuery(label, !value.isEmpty)
         field.frame = bounds.insetBy(dx: 5, dy: 5)
-        // The compact accessories follow the first change of the query.
+        // A field mounted with its screen has compact accessories after the first change of the query.
         if let previousQuery, previousQuery != value { usesCompactMagnifier = true }
         let iconSize = usesCompactMagnifier ? CGSize(width: CGFloat(61) / 3, height: CGFloat(56) / 3)
                                            : CGSize(width: CGFloat(62) / 3, height: CGFloat(58) / 3)
@@ -4121,7 +4122,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     let searchView = mount.searchView
                     if searchView.superview !== navigation.view { navigation.view.addSubview(searchView) }
                     searchView.frame = navigation.view.convert(searchFrame, from: host.window)
-                    searchView.configure(search)
+                    searchView.configure(search, replacingContent: replacesNonScrollingTitle)
                     engine.searchInputRegions.append(searchView)
                 } else { mount.searchView.removeFromSuperview() }
             }

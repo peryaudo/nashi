@@ -197,12 +197,26 @@ Each states the candidates a probe tells apart. Screen 402 by 874 unless the pro
   handler count and the body counts at rest; whether they are those of S1, R1 and T1 combined.
 - F2. The same chain in another order (toolbar first): the same snapshot, or not.
 
+## The magnifier of a field that arrives with its list
+
+The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the field's image with frame (13, 9.333333, 20.333333,
+18.666667) in its superview and bounds of that size. The app's titled screen first shows other content, and the searchable list replaces it.
+The `resting_searchable_*` and `first_screen_links_*` goldens of `SwiftUI/SystemFont` mount the searchable list first and record 20.666667 by
+19.333333. The smaller size is also the one `search_transition_key_clear_prompt` records after a change of the query.
+
+The target gives the field the smaller image when the field arrives in the same update in which a scrolling list replaces non-scrolling
+content of a titled large-title screen. Reading the replacement as the cause is an inference from the one recording.
+
 ## Not probed
 
 - Text typed, set through the binding after mount, or the field focused: `SwiftUI/Searchable` and the gaps file.
 - A pull of the list: no public call delivers a touch in the oracle's host app ([TouchEvents](../UIKit/TouchEvents.md)).
 - Other screen sizes, landscape, and the iPad layouts that [guide] describes.
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the upper image visibility criterion and the indicator length for arbitrary row heights remain unprobed.
+
+- A field that arrives after its screen is presented in any other way: with a list on an inline-title screen, with content that does not scroll,
+  or with a modifier outside the replaced content. The target keeps the larger image. A probe would mount a titled stack, replace its content after
+  appearance in each of these ways, and record the image views of the window.
 
 ## Probe coverage
 

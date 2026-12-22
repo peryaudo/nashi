@@ -213,3 +213,14 @@ difference is resolved.
 
 The overlay controls, effective indices 14–18, now have the recorded x coordinates and widths. Their y coordinates are unchanged from the
 table; see [the FormControls gaps](FormControls.md#open-first-screen-overlay-geometry).
+
+### Navigation bar and search field at launch
+
+A later capture of the `launch` step (M14) agrees with the recording on the three geometries of the table above that belong to the bar and the
+search field. The large title's label has y 3.666667 in its superview and y 119.666667 in the window, the upper material image is visible with
+frame `[-120,-166,642,332]` and alpha 0.01, and the search image has frame `[13,9.333333,20.333333,18.666667]`. The first two already agreed
+before this capture's repair, which changed the search image alone ([the rule](../../spec/SwiftUI/SearchableField.md#the-magnifier-of-a-field-that-arrives-with-its-list)).
+A search field that arrives after presentation in another way keeps the larger image; no recording covers it.
+
+The `accessibility` entries are still missing. The large title's label is 159 points wide against 155.333333 and the inline title's 79.666667
+against 77.666667, which come from the substitute font. The overlay controls are not affected by this repair; their state is given above.

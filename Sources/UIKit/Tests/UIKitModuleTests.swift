@@ -2488,6 +2488,80 @@ final class SwiftUIAppSceneTests: XCTestCase {
         }
     }
 
+    // The recorded app launch: a searchable list that replaces other content of a
+    // screen already presented has the compact magnifier; one mounted first does not.
+    func testSceneSearchListReplacingContentUsesCompactMagnifier() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        let source = #"""
+            import SwiftUI
+            import UIKit
+            import Foundation
+
+            @MainActor func verify(_ kind: String) {
+                let scene = UIApplication.shared.connectedScenes.first as! UIWindowScene
+                let window = scene.keyWindow!
+                for _ in 0..<5 {
+                    RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+                    window.layoutIfNeeded()
+                }
+                func images(_ view: UIView) -> [UIImageView] {
+                    if let image = view as? UIImageView { return image.image == nil ? [] : [image] }
+                    return view.subviews.flatMap(images)
+                }
+                let found = images(window)
+                precondition(found.count == 1, "images \(found.count)")
+                let frame = found[0].frame
+                let compact: [Double] = [13, 28.0 / 3, 61.0 / 3, 56.0 / 3]
+                let regular: [Double] = [13, 9, 62.0 / 3, 58.0 / 3]
+                let expected = kind == "replaced" ? compact : regular
+                let actual = [frame.minX, frame.minY, frame.width, frame.height].map(Double.init)
+                precondition(zip(actual, expected).allSatisfy { abs($0 - $1) < 0.001 }, "magnifier \(actual)")
+                precondition(found[0].bounds.size == frame.size)
+                print("magnifier verified")
+                exit(0)
+            }
+
+            struct Ledger: View {
+                @State var loaded: Bool
+                @State var query = ""
+                var body: some View {
+                    NavigationStack {
+                        if loaded {
+                            List { Color.clear.frame(height: 44) }
+                                .searchable(text: $query)
+                                .navigationTitle("Ledger")
+                        } else {
+                            Color.clear.onAppear { loaded = true }.navigationTitle("Ledger")
+                        }
+                    }
+                }
+            }
+
+            @main @MainActor struct Demo: App {
+                var body: some Scene {
+                    WindowGroup {
+                        let kind = CommandLine.arguments[1]
+                        let _ = RunLoop.main.perform { MainActor.assumeIsolated { verify(kind) } }
+                        Ledger(loaded: kind == "initial")
+                    }
+                }
+            }
+            """#
+        let compiled = try build.compile(source, name: "swiftui-replacing-search", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let fonts = repository.appendingPathComponent("ThirdParty/liberation-fonts")
+        for kind in ["replaced", "initial"] {
+            let ran = try execute(["/usr/bin/env",
+                                   "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                   "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                   compiled.program.path, kind], seconds: 10)
+            XCTAssertEqual(ran.status, 0, "\(kind): \(ran.everything)")
+            XCTAssertFalse(ran.signalled, "\(kind): \(ran.everything)")
+            XCTAssertEqual(ran.output, "magnifier verified\n", kind)
+        }
+    }
+
     func testSceneNavigationLargeTitleRendersInsideLabel() throws {
         let build = try ModuleBuild.made()
         let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
