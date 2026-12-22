@@ -467,8 +467,13 @@ extension CGContext {
         defer { pixman_image_unref(destination) }
         // Pixman composites normal and copy; the other modes take BlendCore,
         // which needs the destination's byte order.
-        let blend: BlendOperation? = state.blend == .normal || state.blend == .copy
-            ? nil : BlendOperation(blendModeRawValue: state.blend.rawValue)
+        var blend: BlendOperation?
+        if state.blend != .normal && state.blend != .copy {
+            guard let operation = BlendOperation(rawValue: state.blend.rawValue) else {
+                nashiUnimplemented("CGContext.setBlendMode(_:)")
+            }
+            blend = operation
+        }
         let order = destinationFirst ? [3, 0, 1, 2] : [0, 1, 2, 3]
         let channels = drawingLittleEndian ? Array(order.reversed()) : order
         let bitmap = drawingStorage.assumingMemoryBound(to: UInt8.self)

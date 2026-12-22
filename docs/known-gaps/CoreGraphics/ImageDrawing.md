@@ -36,4 +36,7 @@ the spec memo.
 - Sample layouts without a probe: 8-bit little-endian 16-bit words, and byte
   orders that do not fit the component size.
 - Paths and transparency layers under blend modes other than `normal` and
-  `copy` (`CoreGraphics/BlendModes`); images draw under all of them.
+  `copy` (`CoreGraphics/BlendModes`); images draw under all named modes.
+- Drawing an image under a blend mode with an unnamed raw value. The
+  `CoreGraphics/BlendModes` goldens `invalid_mode_*` record drawing as normal,
+  but none of this area draws an image under one.
