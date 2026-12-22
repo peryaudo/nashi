@@ -81,6 +81,11 @@ SESSION_FORMAT = 2
 # Swift's hash seed is random in every process unless this is 1, and the toolchain's Foundation
 # answers some lookups by it (ADR-0056): the host runs with it set, like TZ and LANG.
 DETERMINISTIC_HASHING = "SWIFT_DETERMINISTIC_HASHING"
+# The font files the host for the Nashi target registers before its first probe: those of
+# `test_fonts` in oracle/ORACLE_ENV.json. They are found from this file, since a runner may have another root.
+HOST_FONTS = "NASHI_PROBE_HOST_FONTS"
+TEST_FONTS = [os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "fonts", name)
+              for name in ("BIZUDGothic-Regular.ttf", "BIZUDGothic-Bold.ttf")]
 MAX_BUILD_LOG = 64 * 1024 * 1024
 # What one run may spend on finding the probes that do not compile: builds asked for, and seconds
 # from the first of them until another may be asked for (README.md, "What a run does": the
@@ -2109,6 +2114,8 @@ class Runner:
         fonts = os.path.join(self.root, "conformance", "fonts")
         environment["NASHI_SYSTEM_FONT_REGULAR"] = os.path.join(fonts, "LiberationSans-Regular.ttf")
         environment["NASHI_SYSTEM_FONT_BOLD"] = os.path.join(fonts, "LiberationSans-Bold.ttf")
+        # The oracle app has these from its launch (`UIAppFonts` in oracle/OracleHost/run.py).
+        environment[HOST_FONTS] = os.pathsep.join(TEST_FONTS)
         environment.pop("NASHI_SYSTEM_FONT_ITALIC", None)
         environment.pop("NASHI_SYSTEM_FONT_BOLD_ITALIC", None)
         environment.pop(DETERMINISTIC_HASHING, None)

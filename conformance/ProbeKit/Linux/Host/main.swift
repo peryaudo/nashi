@@ -9,6 +9,9 @@
 // has the value types and the C library and not yet the classes: the host writes, locks, waits
 // and reads the time with the C library, and what needs a run loop is ProbeKit's (`ProbeStart`).
 
+#if NASHI_TARGET_PROBE_HOST
+import CoreText
+#endif
 import Foundation
 import ProbeKit
 import ProbeStage
@@ -396,6 +399,18 @@ final class HostRun {
     }
 }
 
+#if NASHI_TARGET_PROBE_HOST
+/// Registers the font files `../runner.py` names, which the oracle app has from its launch, so
+/// that no probe depends on an earlier one of its process having registered them.
+private func registerFonts() throws {
+    for path in (ProcessInfo.processInfo.environment["NASHI_PROBE_HOST_FONTS"] ?? "").split(separator: ":") {
+        guard CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: String(path)) as CFURL, .process, nil) else {
+            throw HostError("the font \(path) cannot be registered")
+        }
+    }
+}
+#endif
+
 @MainActor
 private func hostMain() -> Never {
     // Standard output is a file here, which the C library buffers: what a probe printed would be
@@ -428,6 +443,7 @@ private func hostMain() -> Never {
         let info = try PropertyListSerialization.data(
             fromPropertyList: ["CFBundleIdentifier": "org.nashi.ProbeHost"], format: .xml, options: 0)
         try info.write(to: metadata, options: .atomic)
+        try registerFonts()
         #endif
         run = try HostRun(plan: plan, table: ProbeHostStage.table, output: URL(fileURLWithPath: arguments[2], isDirectory: true))
     } catch {

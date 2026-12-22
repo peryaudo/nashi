@@ -678,6 +678,14 @@ class Launch(RunnerCase):
                 made = self.tree.new_runner()
                 self.assertEqual(made.host_environment("UTC")[runner.DETERMINISTIC_HASHING], "1")
 
+    def test_the_host_is_given_the_test_fonts_the_oracle_app_has_from_its_launch(self):
+        repository = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(runner.__file__)))))
+        with open(os.path.join(repository, "oracle", "ORACLE_ENV.json"), encoding="utf-8") as f:
+            pinned = json.load(f)["test_fonts"]
+        expected = [os.path.join(repository, pinned[face]["file"]) for face in ("regular", "bold")]
+        self.assertTrue(all(map(os.path.isfile, expected)))
+        self.assertEqual(self.tree.new_runner().host_environment("UTC")[runner.HOST_FONTS].split(os.pathsep), expected)
+
     def test_a_host_that_does_not_see_the_pin_fails_the_self_check(self):
         self.tree.probe("Mod/Area/fine")
         self.tree.mode("host", "random-seed")
