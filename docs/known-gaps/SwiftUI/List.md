@@ -41,7 +41,7 @@ stays so until these areas are queued.
   between 74 and 120 high or outside those heights, a list narrower than two corners and the dark appearance are not observed.
 - The area's public probes that still fail are `scroll_generated_headers`, `scroll_round_trips`, `scroll_rows` and `scroll_static_rows`.
 - `card_corner_row_heights` runs close to the probe time limit of 10 seconds, most of it in drawing the window offscreen at three pixels a
-  point: it passed before the branch was moved onto a later main and was stopped by the limit in the runs after it, on a loaded machine.
+  point: it passes at a load of about 33 and was stopped by the limit at a load of about 55 and above.
 
 ## Beyond the bound of the item
 

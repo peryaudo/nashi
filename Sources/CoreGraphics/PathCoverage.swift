@@ -144,7 +144,14 @@ extension PathCore {
             }
         }
         let xs = axis(a.x, c.x, count: width), ys = axis(a.y, c.y, count: height)
-        return ys.reversed().flatMap { y in xs.map { UInt8(Int($0) * Int(y) / 255) } }
+        // Only the pixels the rectangle reaches are computed: a small clip costs little in a large bitmap.
+        var result = [UInt8](repeating: 0, count: width * height)
+        guard let left = xs.firstIndex(where: { $0 != 0 }), let right = xs.lastIndex(where: { $0 != 0 }) else { return result }
+        for (y, rowCoverage) in ys.enumerated() where rowCoverage != 0 {
+            let offset = (height - 1 - y) * width
+            for x in left...right { result[offset + x] = UInt8(Int(xs[x]) * Int(rowCoverage) / 255) }
+        }
+        return result
     }
 
     enum ScanQuantization { case nearest, truncate, fixedPoint }

@@ -46,6 +46,7 @@ private extension View {
         sectionCardPixels()
         sectionCardPixelsAfterRemoval()
         sectionCardPixelsByRowHeight()
+        sectionCardPixelsAfterScrolling()
         toolbarButtonShapePixels()
     }
 
@@ -169,6 +170,33 @@ private extension View {
                     }
                 }
             }
+        }
+    }
+
+    private static func sectionCardPixelsAfterScrolling() {
+        let ground = [242, 242, 247, 255], fill = [32, 104, 196, 255]
+        let list = List {
+            ForEach(0..<30, id: \.self) { _ in
+                Color.clear.frame(height: 40).background {
+                    Color(UIColor(red: 32/255, green: 104/255, blue: 196/255, alpha: 1)).padding(-40)
+                }
+            }
+        }
+        mounted(list) { host, window in
+            // The last row is out of sight at first and is clipped once it is scrolled into view.
+            let scroll = descendants(host.view, of: UIScrollView.self).first!
+            // Rows out of sight have estimated heights, so the end moves as they are measured.
+            for _ in 0..<4 {
+                scroll.setContentOffset(CGPoint(x: 0, y: scroll.contentSize.height - scroll.bounds.height), animated: false)
+                window.layoutIfNeeded()
+            }
+            // The content ends 20 points below the last card.
+            let bottom = scroll.convert(CGPoint(x: 0, y: scroll.contentSize.height - 20), to: window).y
+            precondition(bottom < window.bounds.maxY, "the last row is not in sight: \(bottom)")
+            let corner = drawing(window, at: [CGPoint(x: 21, y: bottom - 6), CGPoint(x: 11, y: bottom - 35)])
+            precondition(corner == [ground, ground], "a scrolled card is not clipped: \(corner)")
+            let inside = drawing(window, at: [CGPoint(x: 26, y: bottom - 11)])
+            precondition(inside == [fill], "a scrolled card: \(inside)")
         }
     }
 

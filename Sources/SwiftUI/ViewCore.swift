@@ -2841,7 +2841,7 @@ private enum SectionCardCorner {
     // The outline of `rect` with the given corners rounded and the others square.
     static func outline(_ rect: CGRect, corners: UIRectCorner) -> CGPath {
         let path = CGMutablePath()
-        let rounded = curve(rect.size)
+        let rounded = corners.isEmpty ? [] : curve(rect.size)
         // In drawing order, with whether the outline reaches the corner along its top or bottom edge.
         let order: [(corner: UIRectCorner, right: Bool, bottom: Bool, alongEdgeFirst: Bool)] = [
             (.topLeft, false, false, false), (.topRight, true, false, true),
@@ -3151,8 +3151,9 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 let container = decoration(cell.frame, on: scroll)
                 // A removed row keeps its cell, hidden (search_transition_binding_update).
                 container.isHidden = cell.retired
-                if !grouped && !header {
+                if !grouped && !header && cell.frame.intersects(visible) {
                     // A card cuts what its rows draw, at its sides and its rounded ends (List memo).
+                    // A row out of sight draws no content and needs no clip.
                     nashiSetLayerClipPath(container.layer, SectionCardCorner.outline(container.bounds, corners: cell.corners))
                 }
                 if !header {

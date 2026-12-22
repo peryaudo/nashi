@@ -862,7 +862,20 @@ public final class CGContext: Hashable {
         var mask = rasterCoverage(finiteShape, rule: rule, pathFill: false, quantization: quantization)
         intersectImageClip(path: mask)
         if let old = state.clip {
-            for i in mask.indices { mask[i] = Self.coverageProduct(mask[i], old[i]) }
+            // The new mask is empty outside its shape, so the product is taken within the shape's bounds.
+            let box = finiteShape.controlBounds
+            if !box.isNull {
+                func pixel(_ value: CGFloat, _ count: Int) -> Int { Int(max(0, min(CGFloat(count), value))) }
+                let columns = pixel(box.minX.rounded(.down) - 1, pixelWidth)..<pixel(box.maxX.rounded(.up) + 1, pixelWidth)
+                // Path coordinates grow upwards, mask rows downwards.
+                let rows = pixel(CGFloat(pixelHeight) - box.maxY.rounded(.up) - 1, pixelHeight)
+                    ..< pixel(CGFloat(pixelHeight) - box.minY.rounded(.down) + 1, pixelHeight)
+                for row in rows {
+                    for i in (row * pixelWidth + columns.lowerBound)..<(row * pixelWidth + columns.upperBound) {
+                        mask[i] = Self.coverageProduct(mask[i], old[i])
+                    }
+                }
+            }
         }
         state.clip = mask
         intersectClipBounds(bounds)
