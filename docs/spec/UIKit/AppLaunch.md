@@ -380,14 +380,6 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A window hidden and shown again after its root completed its first appearance while visible. Record the appearance
   log and hierarchy after each transition.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
-- Changes from inside callbacks that no probe separates. The target takes what its general paths give there,
-  which is not verified. Each needs the ordered callbacks, root identity, visibility, key state, attachment and
-  hierarchy, at return and after the run loop, with the change made once:
-  - replacing, removing and moving the root (to a hidden and to a visible window) from `becomeKey()` and `resignKey()`;
-  - moving the root to such a window from `loadView()`, `viewDidLoad()`, `viewWillLayoutSubviews()` and
-    `viewDidLayoutSubviews()`;
-  - hiding this window, showing or keying the other one and repeating `makeKeyAndVisible()` from those four callbacks;
-  - each root and window change from `viewWillDisappear(_:)` and `viewDidDisappear(_:)`.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
 ## Probe coverage
@@ -437,6 +429,23 @@ replacement, showing and hierarchy, first appearance callbacks, view resizing, f
 controller view, and string keys, with other inputs. Hidden root installation also samples the preloaded controller case.
 Interrupted first appearance, root mutation from a movement callback, and nested key transfer are sampled with other window sizes.
 The new root mutation, transfer, and window mutation cases are also sampled with different window frames.
+
+Probes for the remaining callback changes have no oracle answer yet. Each makes its change once, records the
+ordered controller, key and superview callbacks with root identity, visibility, key state and attachment,
+the child counts and view chains at mutation entry and exit, at return and after the run loop, and takes
+hierarchy snapshots only after the run loop, so that a snapshot does not drive the layout that triggers a change.
+
+- `root_become_key_*`, `root_resign_key_*`: replacing the root, clearing it, and assigning it to a second window
+  that is hidden or visible, from `becomeKey()` and `resignKey()`.
+- `root_{load,did_load,will_layout,did_layout}_transfer_{hidden,visible}`: moving the root from loading and
+  layout callbacks.
+- `{load,did_load,will_layout,did_layout}_{hide_self,show_other,key_other,repeat_show_key}_nested`: window
+  changes from the same callbacks.
+- `root_{will,did}_disappear_*`, reached by replacing the root of a shown window: replacing the new root,
+  clearing it, assigning the new root or the outgoing controller to a hidden or visible second window, hiding
+  this window, and showing or keying the other one.
+
+The holdout samples some of these cases with other window frames.
 
 ## Standalone launch
 

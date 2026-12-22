@@ -61,9 +61,8 @@ request for these points.
 - `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
   reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
 
-No probe of a change made from inside a presentation, key or appearance callback is left failing. The
-changes from callbacks that no probe separates are under "Not probed" in the memo; the target's behavior in
-them is not verified.
+The probes of root and window changes from the key, loading, layout and disappearance callbacks
+("Probe coverage" in the memo) have no oracle answer yet; the target's behavior in those cases is not verified.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.
