@@ -19,6 +19,9 @@ import unittest
 import unittest.mock
 from contextlib import redirect_stderr, redirect_stdout
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -322,7 +325,7 @@ class Command(unittest.TestCase):
         real = self.s.run
         self.s.run = lambda prefix, pinned: seen.append(os.environ.get(runner.SESSION)) or real(prefix, pinned)
         with unittest.mock.patch.dict(os.environ, {runner.SESSION: "0" * 32}):
-            status, out, err = self.main("--runs", "3", "--timeout", "7")
+            status, out, err = self.main("--runs", "3", "--timeout", "7")  # limit: input, stated back to the runner
         self.assertEqual(status, 1, out + err)
         self.assertIn("SEED-SENSITIVE T/B/flips: pinned PASS, PASS; random seeds 2 PASS, 1 FAIL", out)
         self.assertEqual(self.made, [(self.s.root, frozenset(["T/B", "T/C"]), 7.0)])
@@ -372,10 +375,10 @@ class Command(unittest.TestCase):
         self.assertIn("the command itself failed", err)
 
     def test_bad_arguments_exit_2_without_a_traceback(self):
-        for args in (("--runs", "1"), ("--runs", "51"), ("--runs", "x"), ("--timeout", "nan"), ("--timeout", "inf"),
-                     ("--timeout", "0"), ("--timeout", "601"), ("--filter", "T/B"), ("--holdout",)):
+        for args in (("--runs", "1"), ("--runs", "51"), ("--runs", "x"), ("--timeout", "nan"), ("--timeout", "inf"),  # limit: rejected input, nothing runs
+                     ("--timeout", "0"), ("--timeout", "601"), ("--filter", "T/B"), ("--holdout",)):  # limit: rejected input, nothing runs
             with self.subTest(args=args):
-                done = subprocess.run([sys.executable, "-B", SEED_SWEEP] + list(args), capture_output=True, text=True, timeout=60)
+                done = subprocess.run([sys.executable, "-B", SEED_SWEEP] + list(args), capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(done.returncode, 2, done.stderr)
                 self.assertNotIn("Traceback", done.stderr)
 

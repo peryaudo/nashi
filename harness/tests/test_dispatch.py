@@ -34,6 +34,9 @@ from pathlib import Path
 from threading import Event
 from unittest.mock import Mock, call, patch
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
@@ -117,7 +120,7 @@ if refusal := how.get("hookRefusal"):
     event = dict(cwd=wt, session_id="worker-session", tool_name="Bash",
                  tool_input={"command": "git diff"})
     result = subprocess.run([sys.executable, hook], input=json.dumps(event), capture_output=True, text=True,
-                            env=env, timeout=5)
+                            env=env, timeout=HANG_LIMIT)
     assert result.returncode == 2 and "explicit pathspecs" in result.stderr, result
 
 if raw := os.environ.get("NASHI_REBASE_PATHS"):
@@ -276,7 +279,7 @@ elif role == "planner":
     print(json.dumps("added: " + (addition or "nothing")))
 else:
     print(json.dumps("done"))
-'''
+'''.replace("HANG_LIMIT", str(HANG_LIMIT))
 
 
 def current_repair(task):
@@ -347,7 +350,7 @@ class ScratchDirectory(unittest.TestCase):
 
     def cleanup_scratch(self):
         # After stop(), each exit can hand us another generation of children.
-        deadline = time.monotonic() + 5
+        deadline = time.monotonic() + HANG_LIMIT
         signalled = set()
         while children := child_pids() - self.previous_children:
             if time.monotonic() >= deadline:
@@ -375,7 +378,7 @@ class ScratchCleanupTest(unittest.TestCase):
     def test_timeout_names_the_survivor_and_prevents_removal(self):
         with patch(__name__ + ".child_pids", return_value={101, 102}), \
                 patch.object(os, "waitpid", return_value=(0, 0)), patch.object(os, "kill") as kill, \
-                patch.object(time, "monotonic", side_effect=[0, 0, 5]), patch.object(shutil, "rmtree") as remove:
+                patch.object(time, "monotonic", side_effect=[0, 0, HANG_LIMIT]), patch.object(shutil, "rmtree") as remove:
             with self.assertRaises(AssertionError) as failure:
                 self.scratch.cleanup_scratch()
         self.assertEqual(str(failure.exception), "scratch processes still present in /scratch: [102]")
@@ -467,7 +470,7 @@ class Scratch(ScratchDirectory):
 
     def commit_backlog(self):
         return subprocess.run(["harness/commit-main", "BACKLOG.md", "-m", "plan"], cwd=self.root, env=scratch_env(),
-                              check=True, capture_output=True, text=True, timeout=5).stdout.strip()
+                              check=True, capture_output=True, text=True, timeout=HANG_LIMIT).stdout.strip()
 
     def load_script(self, script):
         loader = SourceFileLoader("scratch", os.path.join(self.root, script))
@@ -477,7 +480,7 @@ class Scratch(ScratchDirectory):
             loader.exec_module(module)
         return module
 
-    def flow(self, name, args, *, timeout=120, settings=None):
+    def flow(self, name, args, *, timeout=HANG_LIMIT, settings=None):
         ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), name, json.dumps(args)], cwd=self.root,
                              env=dict(scratch_env(), **(settings or {})), capture_output=True, text=True, timeout=timeout)
         self.assertEqual(ran.returncode, 0, ran.stderr)
@@ -486,7 +489,7 @@ class Scratch(ScratchDirectory):
     # -- the dispatcher, as a process
     def dispatch(self, *argv):
         return subprocess.run([os.path.join(self.root, "tools/dispatch"), *argv], cwd=self.root, env=scratch_env(),
-                              capture_output=True, text=True, timeout=60)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def start(self):
         env = dict(scratch_env(), NASHI_DISPATCH_TICK_S="0.2", NASHI_DISPATCH_RETRY_HOLD_S="0.5")
@@ -496,11 +499,11 @@ class Scratch(ScratchDirectory):
     def stop(self):
         if self.daemon and self.daemon.poll() is None:
             self.daemon.terminate()
-            self.daemon.wait(timeout=30)
+            self.daemon.wait(timeout=HANG_LIMIT)
             # Stopping the loop leaves its planner running. Let it finish writing before cleanup.
             planner = Path(self.root, "harness/state/runs/_planner")
             if planner.exists():
-                deadline = time.monotonic() + 5
+                deadline = time.monotonic() + HANG_LIMIT
                 while not (planner / "exit").exists():
                     if time.monotonic() >= deadline:
                         self.fail("scratch planner did not finish after dispatcher stopped")
@@ -513,7 +516,7 @@ class Scratch(ScratchDirectory):
         except OSError:
             return []
 
-    def wait_for(self, what, seconds=90):
+    def wait_for(self, what, seconds=HANG_LIMIT):
         """The first event what() accepts; fails when none comes in time."""
         end = time.time() + seconds
         while time.time() < end:
@@ -527,7 +530,7 @@ class Scratch(ScratchDirectory):
 class ScratchStateIsolationTest(ScratchDirectory):
     def test_both_suites_ignore_the_checkout_lists_and_ledger(self):
         checkout = Path(self.root)
-        files = [*COPIED, "harness/tests/test_dispatch.py", "harness/tests/test_flaky_loop.py"]
+        files = [*COPIED, "harness/hang_limit.py", "harness/tests/test_dispatch.py", "harness/tests/test_flaky_loop.py"]
         for name in files:
             (checkout / name).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(Path(ROOT, name), checkout / name)
@@ -541,7 +544,7 @@ class ScratchStateIsolationTest(ScratchDirectory):
                 "test_dispatch.FailureOriginTest.test_three_runs_blocked_by_main_park_and_report_without_counting_or_repair",
                 "test_flaky_loop.FlakySyncTest.test_single_observation_does_not_list",
                 "test_flaky_loop.ProbeLoopTest.test_untracked_hidden_fifo_is_outside_the_committed_record",
-            ], cwd=checkout / "harness/tests", env=scratch_env(), capture_output=True, text=True, timeout=90)
+            ], cwd=checkout / "harness/tests", env=scratch_env(), capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             outcomes = [line for line in result.stderr.splitlines() if line.endswith(" ... ok")]
             self.assertEqual(len(outcomes), 3, result.stderr)
@@ -614,7 +617,7 @@ class ClaudemdCheckTest(ScratchDirectory):
     def check(self):
         root = Path(self.root)
         return subprocess.run([sys.executable, root / "tools/claudemd-check"], cwd=root,
-                              capture_output=True, text=True, timeout=5)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def test_implementer_definition_requires_public_probe_goal_instructions(self):
         root = Path(self.root)
@@ -812,7 +815,7 @@ class RunFlowTest(Scratch):
                                      "entry point": "flow = None\n"}[kind])
                 write(run / "result.json", '{"status":"landed"}\n')
                 write(run / "pid", "12345")
-                result = self.flow("area", dict(ARGS, kind="area"), timeout=10)
+                result = self.flow("area", dict(ARGS, kind="area"), timeout=HANG_LIMIT)
                 self.assertEqual(result["status"], "blocked", result)
                 self.assertEqual(result["item"], ITEM)
                 self.assertIn("fix.py", result["reason"])
@@ -831,7 +834,7 @@ class RunFlowTest(Scratch):
     def test_unloadable_shared_module_blocks_before_worktree(self):
         path = Path(self.root, "harness/flow_common.py")
         path.write_text("def =\n")
-        result = self.flow("area", dict(ARGS, kind="area"), timeout=10)
+        result = self.flow("area", dict(ARGS, kind="area"), timeout=HANG_LIMIT)
         self.assertEqual(result["status"], "blocked", result)
         self.assertIn("invalid syntax", result["reason"])
         self.assertIn("flow_common.py", result["reason"])
@@ -847,7 +850,7 @@ class RunFlowTest(Scratch):
                 original = path.read_bytes()
                 try:
                     path.write_text("def =\n")
-                    result = self.flow("fix", ARGS, timeout=10)
+                    result = self.flow("fix", ARGS, timeout=HANG_LIMIT)
                 finally:
                     path.write_bytes(original)
                 self.assertEqual(result["status"], "blocked", result)
@@ -1109,7 +1112,7 @@ class RunFlowTest(Scratch):
                             event = dict(cwd=self.root, agent_type=f"nashi-{role}", tool_name="Bash",
                                          tool_input=dict(command=command))
                             denied = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
-                                                    input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
+                                                    input=json.dumps(event), capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
                             self.assertEqual(denied.returncode, 2, denied.stderr)
                             if "{" in command and role == "implementer":
                                 continue  # the rule of the holdout may be the first to refuse a brace
@@ -1124,7 +1127,7 @@ class RunFlowTest(Scratch):
                         with self.subTest(hook=hook, command=command):
                             event = dict(cwd=self.root, agent_type="nashi-reviewer", tool_name="Bash", tool_input=dict(command=command))
                             allowed = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
-                                                     input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
+                                                     input=json.dumps(event), capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
                             self.assertEqual(allowed.returncode, 0, allowed.stderr)
 
         assert_records_are_private()
@@ -1425,7 +1428,7 @@ print(json.dumps({{"structured_output": answer}}))
         git(root, "add", "--", "harness/agent-run", ".claude/agents", "claude")
         git(root, "commit", "-qm", "install real runner and stand-in session")
         with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"]):
-            result = self.flow("fix", ARGS, timeout=15)
+            result = self.flow("fix", ARGS, timeout=HANG_LIMIT)
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "the implementer changed paths it may not change: " + probe))
         pid = (root / ".git/writer-pid").read_text()
@@ -1590,7 +1593,7 @@ else:
 """, 0o755)
         with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"],
                         NASHI_LIMIT_WAIT_S="0", NASHI_LIMIT_TRIES="1"):
-            result = self.flow("fix", ARGS, timeout=10)
+            result = self.flow("fix", ARGS, timeout=HANG_LIMIT)
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "the implementer gave no answer twice (first: missing or invalid summary, "
                           "second: expected an array of strings in areas)"))
@@ -1648,11 +1651,11 @@ else:
         cap = "COMMAND_CAP = 8 * 3600"
         self.assertEqual(source.count(cap), 1)
         driver.write_text(source.replace(cap, "COMMAND_CAP = 1"))
-        write(Path(self.root, "tools/nightly"), "#!/bin/sh\necho running\nexec sleep 20\n", 0o755)
+        write(Path(self.root, "tools/nightly"), "#!/bin/sh\necho running\nexec sleep 20\n", 0o755)  # limit: the replaced one-second cap expires first
         item = "nightly-2026-12-12"
         run = Path(self.root, "harness/state/runs", item)
         write(run / "result.json", '{"status":"clean"}\n')
-        result = self.flow("nightly", {"date": "2026-12-12"}, timeout=10)
+        result = self.flow("nightly", {"date": "2026-12-12"}, timeout=HANG_LIMIT)
         self.assertEqual(result, {"status": "failed", "item": item, "reason": "running"})
         self.assertEqual(json.loads((run / "result.json").read_text()), result)
         self.assertEqual((run / (item + ".out")).read_text(), "running\n")
@@ -1736,7 +1739,7 @@ if [ -f "$NASHI_RUN_DIR/asked" ]; then echo '{"b" * 64} {ITEM}/p'; else echo '{"
         for argv in (["fix"], ["fix", "not json"], ["other", "{}"], ["fix", json.dumps({"id": "a b"})],
                      ["fix", '{"id":"a","id":"b"}'], ["nightly", '{"date":"2026-12-12","extra":NaN}']):
             ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), *argv], cwd=self.root, env=scratch_env(),
-                                 capture_output=True, text=True, timeout=60)
+                                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(ran.returncode, 2, argv)
 
 
@@ -2754,7 +2757,7 @@ git commit -qm "oracle observed $answer" -- {path}
         prior, main = self.advance()
         subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
         stopped = subprocess.run(["git", "-C", self.wt, "rebase", "--exec", "false", "main"],
-                                 capture_output=True, text=True, timeout=10)
+                                 capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(stopped.returncode, 1, stopped.stderr)
         detached = git(self.wt, "rev-parse", "HEAD").strip()
         subprocess.run(["git", "-C", self.wt, "merge-base", "--is-ancestor", main, detached], check=True)
@@ -2838,7 +2841,7 @@ class PhaseResumeTest(Scratch):
 
     def item(self, verb):
         subprocess.run(["harness/item", verb, ITEM], cwd=self.root, env=scratch_env(),
-                       check=True, capture_output=True, timeout=15)
+                       check=True, capture_output=True, timeout=HANG_LIMIT)
 
     def block_landing(self):
         path = Path(self.root, "harness/preland-lints")
@@ -3133,7 +3136,7 @@ class FlowCommandTest(Scratch):
         self.assertEqual(popen.call_args.args[0], ["bash", "-c", "demo"])
         self.assertIs(popen.call_args.kwargs["start_new_session"], True)
         kill.assert_called_once_with(-child.pid, signal.SIGKILL)
-        self.assertEqual(child.wait.call_args_list, [call(timeout=8 * 3600), call()])
+        self.assertEqual(child.wait.call_args_list, [call(timeout=8 * 3600), call()])  # limit: the call the mock expects
         self.assertEqual(driver.children, {})
         self.assertEqual(result, {"exit": -1, "json": "", "tail": "", "output": ""})
 
@@ -3141,7 +3144,7 @@ class FlowCommandTest(Scratch):
         run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
         write(Path(self.root, "Makefile"), 'build:\n\t@sleep 1.5\n\t@echo done > "$$NASHI_RUN_DIR/built"\ncheck:\n\t@true\n')
         git(self.root, "commit", "-qm", "slow first build", "--", "Makefile")
-        result = self.flow("fix", ARGS, timeout=12)
+        result = self.flow("fix", ARGS, timeout=HANG_LIMIT)
         self.assertEqual((run_dir / "built").read_text(), "done\n")
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
         self.assertEqual(result["status"], "landed", result)
@@ -3171,7 +3174,7 @@ class CheckSignatureTest(unittest.TestCase):
 
     def run_signature(self, path):
         return subprocess.run([os.path.join(HARNESS, "check-signature"), path], cwd=self.root,
-                              text=True, capture_output=True, timeout=5)
+                              text=True, capture_output=True, timeout=HANG_LIMIT)
 
     @staticmethod
     def check(records):
@@ -3544,7 +3547,7 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
                         patch.object(subprocess, "Popen", side_effect=capture_check):
                     d.Loop().tick()
                 check, = checks
-                self.assertEqual(check.wait(timeout=10), 0)
+                self.assertEqual(check.wait(timeout=HANG_LIMIT), 0)
                 done = d.runs()[d.MAIN_RECHECK]
                 self.assertEqual(done["result"], {"resolved": resolved},
                                  Path(done["dir"], "out").read_text())
@@ -3881,7 +3884,7 @@ if {trigger} and not listing.exists():
         env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES="shared",
                    MAIN_FAILURES="shared", PYTHONPATH=str(self.path / "harness"))
         ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
-                             text=True, env=env, timeout=10)
+                             text=True, env=env, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
         self.assertEqual(json.loads(ran.stdout),
                          {"item": [], "main": [[self.command, ITEM + "/shared"]], "varying": []})
@@ -3928,7 +3931,7 @@ if {trigger} and not listing.exists():
         for row in (first, second):
             self.assertEqual((row["item"], row["command"], row["case"]), (ITEM, command, case))
         quarantine = subprocess.run(["tools/check", "--flaky-commands"], cwd=self.root,
-                                    capture_output=True, text=True, check=True, timeout=10)
+                                    capture_output=True, text=True, check=True, timeout=HANG_LIMIT)
         self.assertNotIn(command, json.loads(quarantine.stdout))
 
         loop.tick()
@@ -4023,7 +4026,7 @@ if {trigger} and not listing.exists():
 
         def origin(diagnostic=None):
             ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
-                                 text=True, env=env, timeout=10)
+                                 text=True, env=env, timeout=HANG_LIMIT)
             self.assertEqual(ran.returncode, 0, ran.stderr)
             self.assertEqual(ran.stderr, "")
             answer = json.loads(ran.stdout)
@@ -4061,7 +4064,7 @@ exec "$REAL_GIT" "$@"
 
         def origin(environment):
             ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
-                                 text=True, env=environment, timeout=5)
+                                 text=True, env=environment, timeout=HANG_LIMIT)
             self.assertEqual((ran.returncode, ran.stderr), (0, ""))
             line, = ran.stdout.splitlines()
             return json.loads(line)
@@ -4097,7 +4100,7 @@ exec "$REAL_GIT" "$@"
                 elif kind == "unknown":
                     report.write_text(CheckSignatureTest.check([("tools/conform --changed Foundation; touch bad", "")]))
                 ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
-                                     text=True, env=scratch_env(), timeout=5)
+                                     text=True, env=scratch_env(), timeout=HANG_LIMIT)
                 self.assertEqual((ran.returncode, ran.stdout), (2, ""))
                 self.assertRegex(ran.stderr, r"^failure-origin: [^\n]+\n$")
                 self.assertFalse((self.wt / "bad").exists())
@@ -5964,7 +5967,7 @@ echo '{{"id":"job"}}'
                 original = git(self.root, "rev-parse", "main").strip()
                 calls = len(self.calls())
                 write(root / ".git/land-failures", "[]")
-                result = self.flow("area", dict(ARGS, kind="area"), timeout=30)
+                result = self.flow("area", dict(ARGS, kind="area"), timeout=HANG_LIMIT)
                 self.assertEqual(result["status"], "landed", result)
                 changed = (self.run_dir / "replacement").read_text().strip()
                 self.assertNotEqual(changed, original[:len(changed)])
@@ -6157,7 +6160,7 @@ class LandingTest(Scratch):
 
     def preland(self, code):
         ran = subprocess.run(["harness/preland-lints", ITEM], cwd=self.root, env=scratch_env(),
-                             capture_output=True, text=True, timeout=10)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (code, ""), ran.stdout)
         line, = ran.stdout.splitlines()
         return json.loads(line)
@@ -6167,7 +6170,7 @@ class LandingTest(Scratch):
         tip = git(wt, "rev-parse", "HEAD")
         branch = git(wt, "symbolic-ref", "HEAD")
         ran = subprocess.run([f"harness/{tool}", ITEM], cwd=self.root, env=scratch_env(),
-                             capture_output=True, text=True, timeout=10)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (2 if tool == "preland-lints" else 1, ""), ran.stdout)
         answer = json.loads(ran.stdout)
         self.assertEqual((answer["status"], answer.get("cause")), ("error", cause), answer)
@@ -6240,14 +6243,14 @@ exit 129
         wt = Path(self.root, ".worktrees/Foundation_Demo")
         git(self.root, "commit", "-qm", "advance main", "--", "BACKLOG.md")
         stopped = subprocess.run(["git", "-C", wt, "rebase", "--exec", "false", "main"],
-                                 capture_output=True, text=True, timeout=10)
+                                 capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(stopped.returncode, 1, stopped.stderr)
         state = wt / git(wt, "rev-parse", "--git-path", "rebase-merge").strip()
         before = git(wt, "rev-parse", "HEAD")
         for tool, code in (("preland-lints", 2), ("land", 1)):
             with self.subTest(tool=tool):
                 ran = subprocess.run([f"harness/{tool}", ITEM], cwd=self.root, env=scratch_env(),
-                                     capture_output=True, text=True, timeout=10)
+                                     capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual((ran.returncode, ran.stderr), (code, ""), ran.stdout)
                 answer = json.loads(ran.stdout)
                 self.assertEqual((answer["status"], answer["cause"], answer["reason"]), (
@@ -6380,7 +6383,7 @@ exit 129
         self.assertIn("cannot import name 'UNDEFINED_CHECK_NAME' from 'check_details'", error)
         self.assertNotIn("could not run", "\n".join(lines))
         ran = subprocess.run([str(Path(self.root, "harness/check-signature")), answer["output"]],
-                             cwd=Path(answer["output"]).parent.parent, capture_output=True, text=True, timeout=5)
+                             cwd=Path(answer["output"]).parent.parent, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stderr), (0, ""))
         self.assertIn(["tools/check", error], json.loads(ran.stdout)["units"])
 
@@ -6468,7 +6471,7 @@ exit 129
         def sleep(seconds):
             self.assertGreater(seconds, 0)
             self.elapsed += seconds
-            self.assertLessEqual(self.elapsed, 30)
+            self.assertLessEqual(self.elapsed, 30)  # limit: the simulated clock, no wait
             if during_wait:
                 during_wait()
 
@@ -6673,7 +6676,7 @@ fi
         def pause_after_read():
             snapshot = read()
             snapshot_ready.set()
-            self.assertTrue(resume.wait(5), "plan neither finished nor reached the lock")
+            self.assertTrue(resume.wait(HANG_LIMIT), "plan neither finished nor reached the lock")
             return snapshot
 
         def plan_lock(file, operation):
@@ -6686,14 +6689,14 @@ fi
 
         with ThreadPoolExecutor(max_workers=1) as pool, patch.object(self.loop, "inbox", pause_after_read):
             recording = pool.submit(self.loop.record, self.dispatcher.PLANNER, run)
-            self.assertTrue(snapshot_ready.wait(5), "planner did not read the inbox")
+            self.assertTrue(snapshot_ready.wait(HANG_LIMIT), "planner did not read the inbox")
             try:
                 with patch.object(fcntl, "flock", plan_lock), patch.object(sys, "argv", ["dispatch", "plan", "new"]), \
                         patch.object(self.dispatcher.time, "time", return_value=new_arrival), redirect_stdout(io.StringIO()):
                     self.assertEqual(self.dispatcher.main(), 0)
             finally:
                 resume.set()
-            self.assertTrue(recording.result(timeout=5))
+            self.assertTrue(recording.result(timeout=HANG_LIMIT))
         self.assertEqual(self.loop.inbox(), [
             {"n": 3, "request": "pending", "arrived": pending_arrival},
             {"n": 4, "request": "new", "arrived": new_arrival},
@@ -7610,7 +7613,7 @@ class DispatcherWatchTest(Scratch):
         event = dict(cwd=str(cwd or self.root), session_id="worker-session", agent_type="nashi-" + role,
                      tool_name="Bash", tool_input={"command": command})
         return subprocess.run([sys.executable, Path(self.root, ".claude/hooks", hook)],
-                              input=json.dumps(event), capture_output=True, text=True, env=env, timeout=5)
+                              input=json.dumps(event), capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
 
     def test_rebase_task_read_forms_pass_both_hooks_for_every_owner(self):
         owners = self.load_script("harness/rebase_owners.py")
@@ -8010,7 +8013,7 @@ class CommittedBacklogTest(Scratch):
         backlog.unlink()
         os.mkfifo(backlog)
         status = subprocess.run(["tools/dispatch", "status", "--json"], cwd=self.root, env=scratch_env(),
-                                capture_output=True, text=True, timeout=5)
+                                capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(status.returncode, 0, status.stderr)
         self.assertEqual(json.loads(status.stdout)["runnable"], [ITEM])
 
@@ -8028,7 +8031,7 @@ class CommittedBacklogTest(Scratch):
                     backlog.rmdir()
                     backlog.symlink_to("backlog.md")
                 subprocess.run(["harness/commit-main", "BACKLOG.md", "backlog.md", ".BACKLOG.md", "-m", kind],
-                               cwd=self.root, env=scratch_env(), capture_output=True, check=True, timeout=5)
+                               cwd=self.root, env=scratch_env(), capture_output=True, check=True, timeout=HANG_LIMIT)
                 status = self.dispatch("status", "--json")
                 self.assertEqual((status.returncode, status.stdout, status.stderr),
                                  (1, "", "dispatch: main:BACKLOG.md is missing or not a regular file\n"))
@@ -8828,7 +8831,7 @@ print(json.dumps("done"))
         run = d.runs()[d.PLANNER]
         self.assertEqual(run["meta"]["inbox_upto"], other["n"])
         child, = [child for child in children if child.pid == run["meta"]["pid"]]
-        self.assertEqual(child.wait(timeout=5), 0)
+        self.assertEqual(child.wait(timeout=HANG_LIMIT), 0)
         planner = Path(run["dir"])
         self.assertEqual((planner / "exit").read_text().strip(), "0", (planner / "out").read_text())
         self.assertEqual(json.loads((planner / "received.json").read_text()), [result, other])
@@ -9078,7 +9081,7 @@ class DispatchScopeTest(Scratch):
     def launch(self, search):
         env = dict(scratch_env(), PATH=search, NASHI_DISPATCH_TICK_S="0.2", TEST_SCOPE="console")
         ran = subprocess.run(["tools/dispatch", "start"], cwd=self.root, env=env, input="",
-                             capture_output=True, text=True, timeout=15)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.addCleanup(self.stop_detached)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         pid = self.wait_for(lambda e: e["event"] == "dispatcher-started")["pid"]
@@ -9154,7 +9157,7 @@ os.execv(cmd[0], cmd)
             fcntl.flock(lock, fcntl.LOCK_EX)
             start = time.monotonic()
             ran = subprocess.run(["tools/dispatch", "start"], cwd=self.root, env=env,
-                                 capture_output=True, text=True, timeout=15)
+                                 capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual((ran.returncode, ran.stderr), (0, ""))
             pid = json.loads(Path(self.root, "harness/state/dispatch/pid").read_text())
             self.assertEqual(ran.stdout, f"dispatch: started (pid {pid})\n")
@@ -9173,7 +9176,7 @@ os.execv(cmd[0], cmd)
         start = int(Path(f"/proc/{os.getpid()}/stat").read_text().rsplit(")", 1)[1].split()[19])
         (parent / f".origin-{os.getpid()}-{start + 1}-invalid").touch()
         ran = subprocess.run(["tools/dispatch", "run"], cwd=self.root, env=scratch_env(),
-                             capture_output=True, text=True, timeout=10)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertNotEqual(ran.returncode, 0)
         self.assertIn("invalid origin directory", ran.stderr)
         self.assertFalse(Path(self.root, "harness/state/dispatch/pid").exists())
@@ -9414,7 +9417,7 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         outcome = self.wait_for(lambda e: e["event"] == "dispatcher-stopped" or
                                 (e["event"] == "test-tick" and e["version"] == "new"))
         self.assertEqual(outcome["event"], "dispatcher-stopped")
-        self.assertEqual(self.daemon.wait(timeout=5), 0)
+        self.assertEqual(self.daemon.wait(timeout=HANG_LIMIT), 0)
         self.assertFalse((self.state / "dispatch/pid").exists())
         self.assertEqual([e["event"] for e in self.events() if e["event"].startswith("dispatcher-")],
                          ["dispatcher-started", *replacements, "dispatcher-stopped"])
@@ -9475,10 +9478,10 @@ os.execv = stop_then_fail
 class DispatchTest(Scratch):
     def test_startup_removes_only_dead_origin_checkouts(self):
         parent = Path(self.root, ".worktrees")
-        owner = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        owner = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % HANG_LIMIT])
         dead_start = Path(f"/proc/{owner.pid}/stat").read_text().rsplit(")", 1)[1].split()[19]
         owner.terminate()
-        owner.wait(timeout=5)
+        owner.wait(timeout=HANG_LIMIT)
         start = Path(f"/proc/{os.getpid()}/stat").read_text().rsplit(")", 1)[1].split()[19]
         live = parent / f".origin-{os.getpid()}-{start}-live" / "main"
         for startup in ("failure-origin", "dispatch"):
@@ -9498,7 +9501,7 @@ class DispatchTest(Scratch):
                     git(self.root, "worktree", "add", "--detach", str(live), "main")
                 if startup == "failure-origin":
                     result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                            capture_output=True, text=True, timeout=120)
+                                            capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertIn("usage:", result.stderr)
                 else:
                     self.assertEqual(self.dispatch("pause").returncode, 0)
@@ -9519,7 +9522,7 @@ class DispatchTest(Scratch):
         parent = Path(self.root, ".worktrees")
         live = parent / ".origin-live1234" / "main"
         git(self.root, "worktree", "add", "--detach", str(live), "main")
-        user = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], cwd=live)
+        user = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % HANG_LIMIT], cwd=live)
         for startup in ("failure-origin", "dispatch"):
             with self.subTest(startup=startup):
                 stale = parent / ".origin-stale123" / "main"
@@ -9529,7 +9532,7 @@ class DispatchTest(Scratch):
                 (half / ".git").unlink()
                 if startup == "failure-origin":
                     result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                            capture_output=True, text=True, timeout=120)
+                                            capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertIn("usage:", result.stderr)
                 else:
                     self.assertEqual(self.dispatch("pause").returncode, 0)
@@ -9544,9 +9547,9 @@ class DispatchTest(Scratch):
                 self.assertTrue(live.is_dir())
                 self.assertIn(str(live), listed)
         user.terminate()
-        user.wait(timeout=5)
+        user.wait(timeout=HANG_LIMIT)
         result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                capture_output=True, text=True, timeout=120)
+                                capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertIn("usage:", result.stderr)
         self.assertFalse(live.parent.exists())
         self.assertNotIn(str(live), git(self.root, "worktree", "list", "--porcelain"))
@@ -9566,18 +9569,18 @@ import subprocess, time
 subprocess.run(["git", "worktree", "add", "--detach",
                 str(Path.cwd() / ".worktrees/.origin-live1234/main"), "main"], check=True)
 Path(".git/legacy-ready").touch()
-time.sleep(60)
-""", 0o755)
+time.sleep(HANG_LIMIT)
+""".replace("HANG_LIMIT", str(HANG_LIMIT)), 0o755)
         owner = subprocess.Popen([str(script)], cwd=self.root, stdout=subprocess.DEVNULL,
                                  stderr=subprocess.DEVNULL)
         ready = Path(self.root, ".git/legacy-ready")
-        deadline = time.monotonic() + 5
+        deadline = time.monotonic() + HANG_LIMIT
         while not ready.exists() and time.monotonic() < deadline:
             time.sleep(0.01)
         self.assertTrue(ready.exists())
         script.write_bytes(original)
         result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                capture_output=True, text=True, timeout=120)
+                                capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertIn("usage:", result.stderr)
         listed = git(self.root, "worktree", "list", "--porcelain")
         self.assertFalse(stale.parent.exists())
@@ -9586,7 +9589,7 @@ time.sleep(60)
         self.assertIn(str(live), listed)
         self.assertIsNone(owner.poll())
         owner.terminate()
-        owner.wait(timeout=5)
+        owner.wait(timeout=HANG_LIMIT)
 
     def test_cancel_reports_origin_cleanup_git_failure(self):
         dispatcher = self.load_script("tools/dispatch")
@@ -9617,7 +9620,7 @@ time.sleep(60)
                 else:
                     os.mkfifo(entry)
                 result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                        capture_output=True, text=True, timeout=120)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("cannot clean temporary checkouts", result.stderr)
                 self.assertTrue(os.path.lexists(entry))
@@ -9661,15 +9664,15 @@ while [ ! -e .git/oracle-start-release ]; do sleep 0.02; done
             release.touch()
         dispatcher = self.load_script("tools/dispatch")
         slug = ITEM.replace("/", "_")
-        argv = [str(request), "--kind", "ping", "--timeout", "10"]
+        argv = [str(request), "--kind", "ping", "--timeout", str(HANG_LIMIT)]
         wrapper = Path(self.root, "harness/with-oracle")
         write(wrapper, """#!/usr/bin/env python3
 from pathlib import Path
 import subprocess, sys
-child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(HANG_LIMIT)"], start_new_session=True)
 Path(".git/oracle-item-child").write_text(str(child.pid))
 raise SystemExit(subprocess.run(sys.argv[1:]).returncode)
-""", 0o755)
+""".replace("HANG_LIMIT", str(HANG_LIMIT)), 0o755)
         children = []
         popen = subprocess.Popen
 
@@ -9682,7 +9685,7 @@ raise SystemExit(subprocess.run(sys.argv[1:]).returncode)
             pid = dispatcher.start(slug, {"id": ITEM, "flow": "fix"}, [str(wrapper), *argv])
         reaper, = children
         ready = Path(self.root, ".git/oracle-starting" if starting else ".git/oracle-ready")
-        deadline = time.monotonic() + 5
+        deadline = time.monotonic() + HANG_LIMIT
         while not ready.exists() and time.monotonic() < deadline:
             time.sleep(0.01)
         daemon = int(ready.read_text())
@@ -9696,13 +9699,13 @@ raise SystemExit(subprocess.run(sys.argv[1:]).returncode)
             self.assertTrue(any(event["event"] == "item-cancelled" for event in self.events()))
             release.touch()
         else:
-            deadline = time.monotonic() + 10
+            deadline = time.monotonic() + HANG_LIMIT
             while dispatcher.runs()[slug]["alive"] and time.monotonic() < deadline:
                 time.sleep(0.01)
             self.assertFalse(dispatcher.runs()[slug]["alive"])
             output = Path(run["dir"], "out").read_text()
             self.assertEqual(json.loads(output), {"ok": True, "daemon_pid": daemon})
-        self.assertEqual(reaper.wait(timeout=5), 143 if cancel else 0)
+        self.assertEqual(reaper.wait(timeout=HANG_LIMIT), 143 if cancel else 0)
         for process in (pid, detached):
             with self.assertRaises(ProcessLookupError):
                 os.kill(process, 0)
@@ -9710,13 +9713,13 @@ raise SystemExit(subprocess.run(sys.argv[1:]).returncode)
         if starting:
             start_release.touch()
             ready = Path(self.root, ".git/oracle-ready")
-            deadline = time.monotonic() + 5
+            deadline = time.monotonic() + HANG_LIMIT
             while not ready.exists() and time.monotonic() < deadline:
                 time.sleep(0.01)
             self.assertEqual(int(ready.read_text()), daemon)
         # A second client must get a response from the same daemon, not a replacement.
         second = subprocess.run(argv, cwd=self.root, env=scratch_env(), capture_output=True,
-                                text=True, timeout=15)
+                                text=True, timeout=HANG_LIMIT)
         self.assertEqual((second.returncode, second.stderr), (0, ""))
         self.assertEqual(json.loads(second.stdout), {"ok": True, "daemon_pid": daemon})
         self.assertTrue(dispatcher.alive(daemon))
@@ -9746,7 +9749,7 @@ while True:
         self.start()
         started = self.wait_for(lambda e: e["event"] == "item-started")
         pidfile = Path(self.root, ".git/detached-child")
-        deadline = time.monotonic() + 5
+        deadline = time.monotonic() + HANG_LIMIT
         while not pidfile.exists() and time.monotonic() < deadline:
             time.sleep(0.01)
         pid = int(pidfile.read_text())
@@ -9755,7 +9758,7 @@ while True:
         self.assertEqual(os.getpgid(pid), pid)
         self.start()
         self.assertEqual(self.dispatch("cancel", ITEM).returncode, 0)
-        self.wait_for(lambda e: e["event"] == "item-cancelled", seconds=20)
+        self.wait_for(lambda e: e["event"] == "item-cancelled", seconds=HANG_LIMIT)
         for process in (started["pid"], pid):
             with self.assertRaises(ProcessLookupError):
                 os.kill(process, 0)
@@ -9780,16 +9783,16 @@ if os.fork() == 0:
     os.setsid()
     signal.signal(signal.SIGTERM, signal.SIG_IGN)
 with open(".git/writers", "a") as log:
-    for _ in range(3000):
+    for _ in range(100 * HANG_LIMIT):
         if not os.path.exists(log.name):
             break
         print(os.getpid(), file=log, flush=True)
         time.sleep(0.01)
-""", 0o755)
+""".replace("HANG_LIMIT", str(HANG_LIMIT)), 0o755)
         log = Path(self.root, ".git/writers")
 
         def writers_since(offset):
-            deadline = time.monotonic() + 5
+            deadline = time.monotonic() + HANG_LIMIT
             while time.monotonic() < deadline:
                 if log.exists():
                     writers = set(map(int, log.read_bytes()[offset:].splitlines()))
@@ -10007,7 +10010,7 @@ fi
         first = self.flow("fix", args)
         self.assertEqual(first["status"], "waiting-for-oracle", first)
         subprocess.run(["harness/item", "park", ITEM], cwd=self.root, env=scratch_env(),
-                       check=True, capture_output=True, timeout=15)
+                       check=True, capture_output=True, timeout=HANG_LIMIT)
         self.assertEqual(git(self.root, "rev-parse", "item/Foundation_Demo").strip(), before)
         write(Path(self.root, ".git/fuzz-online"), "online\n")
 
@@ -10053,11 +10056,11 @@ fi
         self.assertEqual(self.wait_for(lambda e: e["event"] == "item-ended")["status"], "landed")
 
     def test_cancel_stops_the_run_parks_the_item_and_holds_it(self):
-        write(os.path.join(self.root, "Makefile"), "build:\n\tsleep 600\ncheck:\n\ttrue\n")
+        write(os.path.join(self.root, "Makefile"), "build:\n\tsleep %d\ncheck:\n\ttrue\n" % HANG_LIMIT)
         git(self.root, "commit", "-q", "-am", "a slow build")
         self.start()
         started = self.wait_for(lambda e: e["event"] == "item-started")
-        end = time.time() + 30
+        end = time.time() + HANG_LIMIT
         while not os.path.isdir(os.path.join(self.root, ".worktrees/Foundation_Demo")) and time.time() < end:
             time.sleep(0.1)
         self.dispatch("cancel", ITEM)
@@ -10072,13 +10075,13 @@ fi
 
     def start_slow_item(self):
         release = Path(self.root, ".git", "release-slow-build")
-        write(Path(self.root, "Makefile"), f'build:\n\ttest -f "{release}" || sleep 600\ncheck:\n\ttrue\n')
+        write(Path(self.root, "Makefile"), f'build:\n\ttest -f "{release}" || sleep {HANG_LIMIT}\ncheck:\n\ttrue\n')
         git(self.root, "commit", "-q", "-am", "a slow build")
         shutil.copy2(Path(ROOT, "harness/git-hooks/commit-msg"), Path(self.root, ".git/hooks/commit-msg"))
         self.start()
         started = self.wait_for(lambda e: e["event"] == "item-started")
         worktree = Path(self.root, ".worktrees/Foundation_Demo")
-        deadline = time.monotonic() + 15
+        deadline = time.monotonic() + HANG_LIMIT
         while not worktree.is_dir() and time.monotonic() < deadline:
             time.sleep(0.05)
         self.assertTrue(worktree.is_dir())
@@ -10091,7 +10094,7 @@ fi
             env.update(NASHI_ROLE="planner", NASHI_AGENT_SESSION="1")
         subprocess.run(["harness/commit-main", "BACKLOG.md", "-m",
                         "[M4][backlog] Amend the queue\n\nUpdate the plan for the demo."],
-                       cwd=self.root, env=env, check=True, capture_output=True, text=True, timeout=5)
+                       cwd=self.root, env=env, check=True, capture_output=True, text=True, timeout=HANG_LIMIT)
         return git(self.root, "rev-parse", "main").strip()
 
     def assert_planner_cancel(self, started, commit, reason):
@@ -10157,7 +10160,7 @@ fi
         started = self.start_slow_item()
         self.change_live_line(LINE.replace("make the demo true", "other goal"), planner=False)
         subprocess.run(["tools/next-work", "--stuck", ITEM, "planner: text alone grants no authority"],
-                       cwd=self.root, env=scratch_env(), check=True, capture_output=True, text=True, timeout=5)
+                       cwd=self.root, env=scratch_env(), check=True, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(self.dispatch("pause").returncode, 0)
         self.stop()
         self.load_script("tools/dispatch").Loop().tick()
@@ -10228,7 +10231,7 @@ class AgentRunTest(ScratchDirectory):
         base = scratch_env()
         base.pop("NASHI_CODEX_SANDBOX", None)
         return subprocess.run([os.path.join(self.root, "harness/agent-run"), *argv], input=stdin, capture_output=True, text=True,
-                              env=dict(base, HOME=home, NASHI_RUN_DIR=self.root, **(env or {})), timeout=60)
+                              env=dict(base, HOME=home, NASHI_RUN_DIR=self.root, **(env or {})), timeout=HANG_LIMIT)
 
     def command(self, *argv, env=None):
         ran = self.run_it(*argv, "--print-command", env=env)
@@ -10446,7 +10449,7 @@ import json, os, subprocess, sys
 from pathlib import Path
 assert os.getpid() == os.getpgrp() == os.getsid(0)
 children = [
-    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"],
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % HANG_LIMIT],
                      start_new_session=detached).pid
     for detached in (False, True)
 ]
@@ -10455,10 +10458,10 @@ if "-o" in sys.argv:
     Path(sys.argv[sys.argv.index("-o") + 1]).write_text("done")
 else:
     print(json.dumps({"result": "done", "session_id": "cap-session"}))
-""", 0o755)
+""".replace("HANG_LIMIT", str(HANG_LIMIT)), 0o755)
                 ran = self.run_it(role, stdin="Work.", env={
                     "PATH": self.root + os.pathsep + os.environ["PATH"],
-                    "NASHI_AGENT_STEP_CAP_S": "5",  # time for the stand-in to start and end on a busy machine
+                    "NASHI_AGENT_STEP_CAP_S": "5",  # limit: provoked, with time for the stand-in to start
                 })
                 self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
                 self.assertIn("a descendant process ran past the 5-second step cap", ran.stderr)
@@ -10554,8 +10557,8 @@ if turn == 0:
         self.assertEqual(continuation["reason"], "running command")
 
     def test_stored_codex_session_fails_at_the_step_cap_without_replay(self):
-        ran, turns, step = self.codex_turns("time.sleep(10)", stored=True,
-                                         NASHI_AGENT_STEP_CAP_S="1")
+        ran, turns, step = self.codex_turns("time.sleep(10)", stored=True,  # limit: outlasts the cap
+                                         NASHI_AGENT_STEP_CAP_S="1")  # limit: the sleeping stand-in runs it out
         self.assertEqual((ran.returncode, ran.stdout), (1, ""))
         self.assertIn("the session ran past the 1-second step cap", ran.stderr)
         self.assertEqual(len(turns), 1)
@@ -10616,13 +10619,13 @@ if turn == 0:
     action = 'test -f "$REBASE_MARKER" || { touch "$REBASE_MARKER" && sleep 3; }'
     child = subprocess.Popen(["git", "-C", wt, "rebase", "--exec", action, "main"],
                              env=dict(os.environ, REBASE_MARKER=str(marker)))
-    deadline = time.monotonic() + 5
+    deadline = time.monotonic() + HANG_LIMIT
     while not marker.exists() and child.poll() is None and time.monotonic() < deadline:
         time.sleep(0.01)
     assert marker.exists() and child.poll() is None
 else:
     subprocess.run(["git", "-C", wt, "merge-base", "--is-ancestor", "main", "HEAD"], check=True)
-""", item="harness/demo")
+""".replace("HANG_LIMIT", str(HANG_LIMIT)), item="harness/demo")
         self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
         self.assertEqual(len(turns), 2)
         self.assertIn("exit 0", turns[1]["prompt"])
@@ -10709,7 +10712,7 @@ else:
                 self.assertEqual(limit.exists(), recorded)
         answers = '#!/bin/sh\nwhile [ "$1" != -o ]; do shift; done\necho done > "$2"\n'
         write(Path(self.root, "codex"), answers, 0o755)
-        later = time.time() + 60
+        later = time.time() + 60  # limit: a file stamp, no wait
         os.utime(limit, (later, later))  # met by another step after this session began
         self.assertEqual(self.run_it("implementer", stdin="Work.", env=env).returncode, 0)
         self.assertTrue(limit.exists())
@@ -11238,7 +11241,7 @@ class LoadTest(unittest.TestCase):
         write(self.root / "harness/oracle-request", "import sys\nprint(1, flush=True)\nsys.stdin.read()\n")
         samples = self.root / "home/.cache/nashi-profiler/utilization.tsv"
         samples.parent.mkdir(parents=True)
-        samples.write_text("%f\t20\n" % (time.time() + 30))
+        samples.write_text("%f\t20\n" % (time.time() + 30))  # limit: a sample's stamp, no wait
         for command in (["init", "-q", "-b", "main"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "a"]):
             subprocess.run(["git", "-C", self.root, *command], check=True)
 
@@ -11283,7 +11286,7 @@ class LoadTest(unittest.TestCase):
             self.assertEqual(self.load(9, 3, *options)[2], False)
 
     def test_busy_cpus_hold_a_first_app_item_back_only_without_a_lower_run_at_work(self):
-        (self.root / "home/.cache/nashi-profiler/utilization.tsv").write_text("%f\t99\n" % (time.time() + 30))
+        (self.root / "home/.cache/nashi-profiler/utilization.tsv").write_text("%f\t99\n" % (time.time() + 30))  # limit: a sample's stamp, no wait
         self.items("A_a", "B_b")
         self.assertEqual(self.load(9, 9)[2], False)
         self.assertEqual(self.load(9, 9, "--beside-first-app")[2], False)
@@ -11307,14 +11310,14 @@ class LoadTest(unittest.TestCase):
 
     def test_load_refuses_an_option_it_does_not_know(self):
         for options in (("--first",), ("--beside-first-app", "A_a")):
-            done = subprocess.run([sys.executable, self.root / "tools/load", *options], capture_output=True, text=True, timeout=30)
+            done = subprocess.run([sys.executable, self.root / "tools/load", *options], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertNotEqual(done.returncode, 0)
             self.assertEqual(done.stdout, "")
             self.assertIn("usage: tools/load", done.stderr)
 
     def test_a_fuzz_request_leaves_its_item_at_work(self):
         self.items("A_a")
-        self.request("A_a", "fuzz/Foundation/batches/a.json", "--timeout", "7200")
+        self.request("A_a", "fuzz/Foundation/batches/a.json", "--timeout", str(8 * HANG_LIMIT))
         self.assertEqual(self.load(1, 9), (1, 0, False))
 
 
@@ -11327,10 +11330,10 @@ slug = json.loads(sys.argv[2])["id"].replace("/", "_")
 with open("priority-" + slug + ".tmp", "w") as f:
     f.write(str(os.nice(0)))
 os.replace("priority-" + slug + ".tmp", "priority-" + slug)
-end = time.monotonic() + 60
+end = time.monotonic() + HANG_LIMIT
 while not os.path.exists("release") and time.monotonic() < end:
     time.sleep(0.05)
-"""
+""".replace("HANG_LIMIT", str(HANG_LIMIT))
 
     def prepare(self, load):
         write(Path(self.root, "harness/run-flow"), self.FLOW, 0o755)
@@ -11345,13 +11348,13 @@ while not os.path.exists("release") and time.monotonic() < end:
     def release(self):
         Path(self.root, "release").touch()
         for started in [event for event in self.events() if event["event"] == "item-started"]:
-            end = time.monotonic() + 30
+            end = time.monotonic() + HANG_LIMIT
             while Path(f"/proc/{started['pid']}").exists() and time.monotonic() < end:
                 time.sleep(0.05)
 
     def priority(self, slug):
         record = Path(self.root, "priority-" + slug)
-        end = time.monotonic() + 60
+        end = time.monotonic() + HANG_LIMIT
         while not record.exists():
             self.assertLess(time.monotonic(), end, "the run of %s did not start" % slug)
             time.sleep(0.05)
@@ -11386,7 +11389,7 @@ class CodexHookTest(unittest.TestCase):
         if role is not None:
             env["NASHI_ROLE"] = role
         text = event if isinstance(event, str) else json.dumps(event)
-        return subprocess.run([sys.executable, self.HOOK], input=text, capture_output=True, text=True, env=env, timeout=60)
+        return subprocess.run([sys.executable, self.HOOK], input=text, capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
 
     def bash(self, command, cwd=ROOT):
         return {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}, "cwd": cwd}
@@ -11407,7 +11410,7 @@ class CodexHookTest(unittest.TestCase):
                 with self.subTest(hook=hook, event=event):
                     ran = subprocess.run([sys.executable, os.path.join(ROOT, ".claude/hooks", hook)],
                                          input=json.dumps(dict(event, agent_type="nashi-implementer")),
-                                         capture_output=True, text=True, env=env, timeout=10)
+                                         capture_output=True, text=True, env=env, timeout=HANG_LIMIT)
                     self.assertEqual(ran.returncode, expected, ran.stderr)
                     if expected:
                         self.assertIn("during a rebase resolution", ran.stderr)

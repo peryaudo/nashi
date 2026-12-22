@@ -19,6 +19,9 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -256,7 +259,7 @@ class AppTreeTests(unittest.TestCase):
             with patch.object(self.daemon, "UNREACHABLE", str(marker)), \
                     patch.object(self.daemon.time, "monotonic", side_effect=[0, 0, 1]), \
                     patch.object(self.daemon.time, "sleep"):
-                wait = self.daemon.oracle_turn_wait(1)
+                wait = self.daemon.oracle_turn_wait(1)  # limit: a patched clock runs it out
                 wait()
                 with self.assertRaisesRegex(self.daemon.Unreachable, "waiting for the oracle turn"):
                     wait()
@@ -293,11 +296,11 @@ with (root / 'harness/state/oracle.lock').open('a+') as lock:
     time.sleep(0.5)
     (root / 'finished').touch()
     (root / 'oracle/queue/pending.json').unlink()
-    time.sleep(30)
-""")
+    time.sleep(HANG_LIMIT)
+""".replace("HANG_LIMIT", str(HANG_LIMIT)))
             process = subprocess.Popen([sys.executable, str(script)])
             try:
-                deadline = time.monotonic() + 5
+                deadline = time.monotonic() + HANG_LIMIT
                 while not (root / "ready").exists() and time.monotonic() < deadline:
                     time.sleep(0.02)
                 self.assertTrue((root / "ready").exists())
@@ -310,14 +313,14 @@ with (root / 'harness/state/oracle.lock').open('a+') as lock:
                 with patch.multiple(self.daemon, STATE=str(state), UNREACHABLE=str(state / "unreachable")), patch.object(self.daemon.time, "sleep", side_effect=bounded_sleep), \
                         (state / "oracle-handoff.lock").open("a+") as turn, (state / "oracle.lock").open("a+") as lock:
                     fcntl.flock(turn, fcntl.LOCK_EX)
-                    self.daemon.acquire_checkout_turn(str(root), lock, self.daemon.oracle_turn_wait(5))
+                    self.daemon.acquire_checkout_turn(str(root), lock, self.daemon.oracle_turn_wait(HANG_LIMIT))
                     self.assertTrue((root / "finished").exists())
                     self.assertFalse((queue / "pending.json").exists())
-                    self.assertEqual(process.wait(timeout=2), -15)
+                    self.assertEqual(process.wait(timeout=HANG_LIMIT), -15)
             finally:
                 if process.poll() is None:
                     process.terminate()
-                    process.wait(timeout=2)
+                    process.wait(timeout=HANG_LIMIT)
 
     def test_live_test_preserves_oracle_unavailable_status(self):
         with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 6, "not available", "")), redirect_stdout(io.StringIO()):
@@ -386,7 +389,7 @@ def live_test():
         source.write_text(app_source())
         try:
             done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-tree", "--app-source", str(source),
-                                   "--checkout-daemon", "--timeout", "21600"], capture_output=True, text=True, timeout=21660)
+                                   "--checkout-daemon", "--timeout", str(24 * HANG_LIMIT)], capture_output=True, text=True, timeout=25 * HANG_LIMIT)
         except subprocess.TimeoutExpired:
             print("oracle app-tree: no result within the verification deadline")
             return 6

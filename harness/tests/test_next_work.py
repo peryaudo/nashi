@@ -11,6 +11,10 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import sys
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TOOL = os.path.join(REPO, "tools", "next-work")
@@ -193,7 +197,7 @@ class NextWorkTest(unittest.TestCase):
                     os.unlink(path)
                     os.mkdir(path)
                 failed = subprocess.run(["tools/next-work", "--done", "A/one"], cwd=self.dir,
-                                        capture_output=True, text=True, timeout=5)
+                                        capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual((failed.returncode, failed.stderr),
                                  (1, "next-work: BACKLOG.md is missing or not a regular file\n"))
         for name in ("backlog.md", ".BACKLOG.md"):

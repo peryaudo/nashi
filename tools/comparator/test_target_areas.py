@@ -32,6 +32,9 @@ import sys
 import unittest
 import unittest.mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -79,7 +82,7 @@ class Listed(Case):
 
     def conform(self, *args, **environment):
         done = subprocess.run([sys.executable, "-B", CONFORM, "--root", self.tree.root] + list(args), env=dict(apart(self.tree.root), **environment),
-                              stdin=subprocess.DEVNULL, text=True, capture_output=True, timeout=120)
+                              stdin=subprocess.DEVNULL, text=True, capture_output=True, timeout=HANG_LIMIT)
         self.assertNotIn("Traceback", done.stderr)
         return done.returncode, done.stdout + done.stderr
 

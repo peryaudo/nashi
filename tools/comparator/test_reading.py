@@ -17,6 +17,9 @@ import time
 import unittest
 import unittest.mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import judge  # noqa: E402
@@ -601,7 +604,7 @@ class Forked(ReadingCase):
     def test_what_it_hands_back_is_what_a_process_started_anew_would(self):
         forks = self.command.Forks()
         arguments = ["--root", self.tree.root, "--holdout", "--no-write", "--json"]
-        options = dict(stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+        options = dict(stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=HANG_LIMIT)
         mine = forks.run(self.verify.COMMAND + arguments, **options)
         theirs = subprocess.run(self.verify.COMMAND + arguments, **options)
         self.assertEqual((mine.returncode, mine.stdout, mine.stderr), (theirs.returncode, theirs.stdout, theirs.stderr))
@@ -684,13 +687,13 @@ class Forked(ReadingCase):
 
     def test_a_command_that_does_not_end_is_killed(self):
         def fault(root, **options):
-            time.sleep(60)
+            time.sleep(HANG_LIMIT)
 
         self.in_the_child(fault)
         started = time.monotonic()
-        with unittest.mock.patch.object(self.verify, "COMMAND_TIMEOUT", 1):
+        with unittest.mock.patch.object(self.verify, "COMMAND_TIMEOUT", 1):  # limit: the command that never ends runs it out
             status, out, errors = self.verify_judges()
-        self.assertLess(time.monotonic() - started, 30)
+        self.assertLess(time.monotonic() - started, 30)  # limit: asserts how soon the judge answers
         self.assertEqual((status, out), (4, ""))
         self.assertIn("could not be carried out: tools/conform did not end within 1 seconds on the results of the break integer_off_by_one", errors)
         self.assertIs(self.verify.subprocess, subprocess)

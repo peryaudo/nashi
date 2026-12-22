@@ -27,6 +27,9 @@ import unittest.mock
 import test_run
 from test_run import HELD, REPO, document
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 
 def load_tests(loader, tests, pattern):
     """test_run.py, which `make lint` names, runs the tests of this module by its name; the
@@ -157,12 +160,12 @@ class DaemonCase(test_run.OracleRunCase):
         process.kill()
         process.wait()
 
-    def ask(self, *arguments, worktree=None, timeout=90):
+    def ask(self, *arguments, worktree=None, timeout=HANG_LIMIT):
         with open(os.path.join(self.state, "machine.json"), "w") as f:
             json.dump(self.machine, f)
         worktree = worktree or self.root
         done = subprocess.run([os.path.join(worktree, "harness", "oracle-request"), "--timeout", str(timeout)] + list(arguments),
-                              cwd=worktree, stdin=subprocess.DEVNULL, capture_output=True, env=self.environment, timeout=timeout + 60)
+                              cwd=worktree, stdin=subprocess.DEVNULL, capture_output=True, env=self.environment, timeout=timeout + HANG_LIMIT)
         self.stderr = done.stderr.decode()
         self.stdout = done.stdout.decode()
         try:
@@ -178,8 +181,8 @@ class DaemonCase(test_run.OracleRunCase):
     def request(self, *arguments, **changed):
         """harness/oracle-request with these variables changed; for requests that print no result."""
         started = time.monotonic()
-        done = subprocess.run([os.path.join(self.root, "harness", "oracle-request"), "--timeout", "60"] + list(arguments), cwd=self.root,
-                              stdin=subprocess.DEVNULL, capture_output=True, env=dict(self.environment, **changed), timeout=120)
+        done = subprocess.run([os.path.join(self.root, "harness", "oracle-request"), "--timeout", str(HANG_LIMIT)] + list(arguments), cwd=self.root,
+                              stdin=subprocess.DEVNULL, capture_output=True, env=dict(self.environment, **changed), timeout=2 * HANG_LIMIT)
         self.elapsed = time.monotonic() - started
         return done
 
@@ -213,7 +216,7 @@ class DaemonCase(test_run.OracleRunCase):
         """How many times a tree was put on the Mac."""
         return len([c for c in self.lines("ssh.jsonl") if "tar -xf - -C tree" in c["command"]])
 
-    def wait_for(self, condition, what, seconds=60):
+    def wait_for(self, condition, what, seconds=HANG_LIMIT):
         deadline = time.monotonic() + seconds
         while not condition():
             if time.monotonic() > deadline:
@@ -1101,7 +1104,7 @@ class Starting(DaemonCase):
                 self.assertIn("oracle-request: RuntimeError: the oracle daemon ended with status 1 and none is running; the job was taken off the queue",
                               done.stderr.decode())
                 self.assertIn(said, done.stderr.decode())
-                self.assertLess(self.elapsed, 30)
+                self.assertLess(self.elapsed, 30)  # limit: asserts how soon the request answers
                 self.assertEqual((self.queued(), self.results(), self.sent()), ([], [], 0))
                 self.assertFalse(os.path.exists(os.path.join(self.main, "harness", "state", "oracle-unreachable-since")))
         self.assertEqual(self.ask(a), 0, self.stderr + self.daemon_log())
@@ -1128,11 +1131,11 @@ class Starting(DaemonCase):
         found = self.environment["PATH"]
         self.environment["PATH"] = self.bin + os.pathsep + rest
         marker = os.path.join(self.main, "harness", "state", "oracle-unreachable-since")
-        self.assertEqual(self.ask("--kind", "ping", timeout=30), 1, self.stderr + self.daemon_log())
+        self.assertEqual(self.ask("--kind", "ping", timeout=HANG_LIMIT), 1, self.stderr + self.daemon_log())
         self.assertEqual(self.result["ok"], False)
         self.assertRegex(self.result["error"], r"^FileNotFoundError: .*ssh")
         self.assertEqual((self.queued(), os.path.exists(marker)), ([], False))
-        self.assertEqual(self.ask(a, timeout=30), 4, self.stderr + self.daemon_log())
+        self.assertEqual(self.ask(a, timeout=HANG_LIMIT), 4, self.stderr + self.daemon_log())
         self.assertRegex(self.result["error"], r"^the run job failed: FileNotFoundError: .*ssh")
         self.assertEqual((self.queued(), os.path.exists(marker)), ([], False))
         with open(os.path.join(self.bin, "ssh"), "w") as f:
@@ -1241,7 +1244,7 @@ class Requests(DaemonCase):
         for value in ("nan", "inf", "0", "-1", "soon"):
             with self.subTest(value=value):
                 done = subprocess.run([os.path.join(self.root, "harness", "oracle-request"), "--timeout", value, a], cwd=self.root,
-                                      stdin=subprocess.DEVNULL, capture_output=True, env=self.environment, timeout=60)
+                                      stdin=subprocess.DEVNULL, capture_output=True, env=self.environment, timeout=HANG_LIMIT)
                 self.assertEqual(done.returncode, 2)
                 self.assertIn(b"not a number of seconds above 0", done.stderr)
         self.assertFalse(os.path.exists(os.path.join(self.main, "oracle", "queue")))
@@ -1251,7 +1254,7 @@ class Requests(DaemonCase):
         os.makedirs(outside)
         shutil.copy(os.path.join(REPO, "harness", "oracle-request"), outside)
         done = subprocess.run([os.path.join(outside, "oracle-request"), "--kind", "ping"], cwd=outside, stdin=subprocess.DEVNULL,
-                              capture_output=True, env=self.environment, timeout=60)
+                              capture_output=True, env=self.environment, timeout=HANG_LIMIT)
         self.assertEqual(done.returncode, 5)
         self.assertIn(b"oracle-request: RuntimeError: git rev-parse", done.stderr)
         self.assertEqual(done.stdout, b"")
@@ -1262,7 +1265,7 @@ class TheMac(DaemonCase):
         a = self.probe("Foundation/Data/count")
         with open(os.path.join(self.state, "ssh.json"), "w") as f:
             json.dump({"unreachable": True}, f)
-        self.assertEqual(self.ask(a, timeout=3), 6, self.stderr + self.daemon_log())
+        self.assertEqual(self.ask(a, timeout=3), 6, self.stderr + self.daemon_log())  # limit: the waiting job runs it out
         self.assertEqual((self.result["ok"], self.result["queued"]), (False, True))
         self.assertEqual(self.queued(), [self.result["id"] + ".json"])
         marker = os.path.join(self.main, "harness", "state", "oracle-unreachable-since")
@@ -1278,11 +1281,11 @@ class TheMac(DaemonCase):
     def test_a_run_that_is_still_going_on_the_mac_makes_the_job_wait(self):
         a = self.probe("Foundation/Data/count")
         os.makedirs(self.mac)
-        earlier = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(300)", "tree/oracle/OracleHost/run.py"])
+        earlier = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % HANG_LIMIT, "tree/oracle/OracleHost/run.py"])
         self.addCleanup(self.end, earlier)
         with open(os.path.join(self.mac, "run.pid"), "w") as f:
             f.write("%d\n" % earlier.pid)
-        self.assertEqual(self.ask(a, timeout=3), 6, self.stderr + self.daemon_log())
+        self.assertEqual(self.ask(a, timeout=3), 6, self.stderr + self.daemon_log())  # limit: the waiting job runs it out
         self.assertEqual(self.sent(), 0)
         self.assertFalse(os.path.exists(os.path.join(self.main, "harness", "state", "oracle-unreachable-since")))
         earlier.kill()
@@ -1293,7 +1296,7 @@ class TheMac(DaemonCase):
     def test_a_process_id_left_behind_that_is_no_run_does_not_hold_the_job(self):
         a = self.probe("Foundation/Data/count")
         os.makedirs(self.mac)
-        other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(300)"])
+        other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%d)" % HANG_LIMIT])
         self.addCleanup(self.end, other)
         for content in ("%d\n" % other.pid, "not a number\n", "1; touch %s\n" % os.path.join(self.tmp, "injected")):
             with self.subTest(content=content):
@@ -1375,7 +1378,7 @@ class TheMac(DaemonCase):
         self.assertEqual(self.result["kind"], "ping")
         with open(os.path.join(self.state, "ssh.json"), "w") as f:
             json.dump({"unreachable": True}, f)
-        self.assertEqual(self.ask("--kind", "ping", timeout=2), 6, self.stderr)
+        self.assertEqual(self.ask("--kind", "ping", timeout=2), 6, self.stderr)  # limit: the request runs it out
         self.assertEqual((self.result["queued"], self.queued()), (False, []))
 
 
@@ -1393,16 +1396,16 @@ class Units(unittest.TestCase):
         with unittest.mock.patch.dict(os.environ, {"ORACLE_HOST": "fake-mac", "ORACLE_REPO_DIR": "/nowhere"}), \
                 unittest.mock.patch.object(self.daemon.subprocess, "run", side_effect=expired):
             with self.assertRaises(self.daemon.Refused) as raised:
-                self.daemon.remote_raw("true", timeout=5, timeout_fails=True)
+                self.daemon.remote_raw("true", timeout=5, timeout_fails=True)  # limit: the stand-in ssh is patched to expire
             self.assertEqual(raised.exception.status, 4)
             self.assertIn("did not finish within 5s", str(raised.exception))
             with self.assertRaises(self.daemon.Unreachable):
-                self.daemon.remote_raw("true", timeout=5)
+                self.daemon.remote_raw("true", timeout=5)  # limit: the stand-in ssh is patched to expire
         # An ssh that cannot be started is a fault of this machine, which waiting does not clear.
         with unittest.mock.patch.dict(os.environ, {"ORACLE_HOST": "fake-mac", "ORACLE_REPO_DIR": "/nowhere"}), \
                 unittest.mock.patch.object(self.daemon.subprocess, "run", side_effect=PermissionError(13, "Permission denied", "ssh")):
             with self.assertRaises(PermissionError):
-                self.daemon.remote_raw("true", timeout=5)
+                self.daemon.remote_raw("true", timeout=5)  # limit: the stand-in ssh never starts
         self.assertFalse(issubclass(PermissionError, self.daemon.Unreachable))
         self.assertFalse(issubclass(self.daemon.Refused, self.daemon.Unreachable))
         self.assertIn("timeout_fails=True", self.source().split("def on_mac")[1].split("REMOTE_RUN")[1].split("\n")[0])

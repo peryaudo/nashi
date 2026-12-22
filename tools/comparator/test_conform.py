@@ -16,6 +16,9 @@ import unittest
 import unittest.mock
 from types import SimpleNamespace
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import judge  # noqa: E402
@@ -827,7 +830,7 @@ class MoveQuarantine(Case):
         self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/%s\n" % SECRET)
         before = self.tree.files()
         for more in (("--holdout",), ("--filter", "M/A"), ("--ratchet",), ("--no-write",), ("--record",), ("--json",), ("--discard", "M/A/p"),
-                     ("--modules", "M"), ("--changed", "M"), ("--regressions",), ("--target-areas",), ("--selftest",), ("--timeout", "5")):
+                     ("--modules", "M"), ("--changed", "M"), ("--regressions",), ("--target-areas",), ("--selftest",), ("--timeout", "5")):  # limit: rejected input, nothing runs
             with self.subTest(more=more):
                 code, out = self.move(*more)
                 self.assertEqual(code, 2, out)
@@ -2008,18 +2011,22 @@ class SelftestAtOnce(unittest.TestCase):
         if width is not None:
             environment["SELFTEST_WIDTH"] = str(width)
         done = subprocess.run([sys.executable, "-B", "-c", SELFTEST_DRIVER, CONFORM] + [os.path.join(self.top, d) for d in directories],
-                              env=environment, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=300)
+                              env=environment, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=HANG_LIMIT)
         return done.returncode, done.stdout, done.stderr
 
     def test_the_modules_run_at_once(self):
         # Each waits for the other to have started: run one after the other, the first never passes.
         wait = "open(os.path.join(os.path.dirname(__file__), os.path.basename(__file__) + '.started'), 'w').close()\n" \
                "        other = os.path.join(os.path.dirname(__file__), '%s.started')\n" \
-               "        deadline = time.time() + 20\n" \
+               "        deadline = time.time() + %d\n" \
                "        while not os.path.exists(other) and time.time() < deadline: time.sleep(0.01)\n" \
                "        self.assertTrue(os.path.exists(other))"
-        self.module("a", "test_one.py", PASSING % (wait % "test_two.py"))
-        self.module("a", "test_two.py", PASSING % (wait % "test_one.py"))
+
+        def two_that_meet(seconds):
+            self.module("a", "test_one.py", PASSING % (wait % ("test_two.py", seconds)))
+            self.module("a", "test_two.py", PASSING % (wait % ("test_one.py", seconds)))
+
+        two_that_meet(HANG_LIMIT)
         status, out, err = self.selftest("a", width=2)
         self.assertEqual(status, 0, err)
         self.assertEqual(out, "out of test_one.py\nout of test_two.py\n")
@@ -2027,6 +2034,7 @@ class SelftestAtOnce(unittest.TestCase):
         for name in os.listdir(os.path.join(self.top, "a")):
             if name.endswith(".started"):
                 os.unlink(os.path.join(self.top, "a", name))
+        two_that_meet(20)  # limit: the serial run waits it out
         self.assertEqual(self.selftest("a", width=1)[0], 1)
 
     def test_output_and_status_are_those_of_the_serial_run(self):

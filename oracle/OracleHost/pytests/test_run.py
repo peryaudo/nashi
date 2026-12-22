@@ -21,6 +21,9 @@ import sys
 import tempfile
 import unittest
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 RUN = os.path.join(REPO, "oracle", "run.sh")
@@ -129,7 +132,7 @@ class OracleRunCase(unittest.TestCase):
         environment["FAKE_ORACLE"] = self.state
         environment.pop("SIMCTL_CHILD_TZ", None)
         done = subprocess.run([RUN, "--root", self.root, "--out", self.out, "--work", work or self.work] + list(arguments),
-                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment, timeout=120)
+                              stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment, timeout=HANG_LIMIT)
         self.stderr = done.stderr.decode()
         try:
             self.report = json.loads(done.stdout.decode())
@@ -608,7 +611,7 @@ class ProbesThatFail(OracleRunCase):
         a = self.probe("Foundation/Data/a_slow")
         b = self.probe("Foundation/Data/b_fine")
         self.machine["probes"] = {a: {"timeout_on": [2]}}
-        self.assertEqual(self.run_oracle("--timeout", "2.5", a, b), 1, self.stderr)
+        self.assertEqual(self.run_oracle("--timeout", "2.5", a, b), 1, self.stderr)  # limit: input, stated back in the plan
         self.assertEqual(self.statuses(), {a: "timeout", b: "golden"})
         self.assertIn("2.5 seconds", self.entry(a)["detail"])
         self.assertEqual(self.written(), [self.golden(b)])
@@ -1462,7 +1465,7 @@ class CommandLine(OracleRunCase):
 
     def start(self, *arguments):
         environment = dict(os.environ, PATH=self.bin + os.pathsep + os.environ["PATH"], FAKE_ORACLE=self.state)
-        done = subprocess.run([RUN] + list(arguments), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment, timeout=120)
+        done = subprocess.run([RUN] + list(arguments), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=environment, timeout=HANG_LIMIT)
         report = json.loads(done.stdout.decode())
         self.assertEqual(report["exit"], done.returncode)
         return done.returncode, report, done.stderr.decode()
@@ -1549,8 +1552,8 @@ class Requests(OracleRunCase):
         requests = [
             [], [a, a], ["Foundation/Data"], ["Foundation/Data/count.swift"], ["../Data/count"], ["Foundation/Data/absent"],
             ["foundation/data/count"], ["1Foundation/Data/count"], ["Foundation/Data/count\n"], ["--no-such-option", a],
-            ["--timeout", "0", a], ["--timeout", "-1", a], ["--timeout", "nan", a], ["--timeout", "inf", a],
-            ["--timeout", "601", a], ["--timeout", "1e999", a], ["--timeout", "soon", a],
+            ["--timeout", "0", a], ["--timeout", "-1", a], ["--timeout", "nan", a], ["--timeout", "inf", a],  # limit: rejected input, nothing runs
+            ["--timeout", "601", a], ["--timeout", "1e999", a], ["--timeout", "soon", a],  # limit: rejected input, nothing runs
             ["--ids-file", os.path.join(self.tmp, "absent.txt")], ["--ids-file", self.tmp],
         ]
         for request in requests:
@@ -1891,7 +1894,7 @@ class LeftOver(OracleRunCase):
             self.machine["xcodebuild"] = "Xcode 26.4\nBuild version 17E100"
             return [a], 3
 
-        stops = {"a bad timeout": lambda: (["--timeout", "0", a], 2), "an option nobody knows": lambda: (["--no-such-option", a], 2),
+        stops = {"a bad timeout": lambda: (["--timeout", "0", a], 2), "an option nobody knows": lambda: (["--no-such-option", a], 2),  # limit: rejected input, nothing runs
                  "no such probe": lambda: (["Foundation/Data/absent"], 2), "another environment": environment_differs}
         for name, make in stops.items():
             with self.subTest(stop=name):

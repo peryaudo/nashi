@@ -12,6 +12,9 @@ import time
 import unittest
 from unittest.mock import patch
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 import test_dispatch as dispatch_tests
 
@@ -48,7 +51,7 @@ class FlakySyncTest(dispatch_tests.Scratch):
 
     def run_sync(self):
         return subprocess.run(["harness/flaky", "sync"], cwd=self.root, env=dispatch_tests.scratch_env(),
-                              text=True, capture_output=True, timeout=10)
+                              text=True, capture_output=True, timeout=HANG_LIMIT)
 
     def sync(self):
         done = self.run_sync()
@@ -475,7 +478,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
 
     def run_scratch(self, *args, cwd=None):
         return subprocess.run(args, cwd=cwd or self.root, env=dispatch_tests.scratch_env(),
-                              check=True, capture_output=True, text=True, timeout=30).stdout
+                              check=True, capture_output=True, text=True, timeout=HANG_LIMIT).stdout
 
     def sync_probes(self):
         self.assertEqual(json.loads(self.run_scratch("harness/flaky", "sync")), [])
@@ -591,7 +594,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
                 done = subprocess.run(["harness/commit-goldens", "4", AREA, head,
                                        str(arg.relative_to(self.path))],
                                       cwd=self.root, env=dispatch_tests.scratch_env(), capture_output=True,
-                                      text=True, timeout=5)
+                                      text=True, timeout=HANG_LIMIT)
                 self.assertEqual((done.returncode, done.stdout), (1, ""))
                 self.assertTrue(done.stderr.startswith("probe-repairs: "), done.stderr)
                 self.assertEqual(self.git("rev-parse", "HEAD"), head)

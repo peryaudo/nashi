@@ -17,6 +17,9 @@ import tempfile
 import unittest
 import unittest.mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -195,14 +198,14 @@ class Step(Scratch):
     def test_what_a_failed_compiler_says_is_passed_on_and_the_tool_ends_with_status_1(self):
         self.write("compiler.mode", "ProbeKit")
         done = subprocess.run([sys.executable, "-B", os.path.join(HERE, "target.py"), "--flags", self.flags_path, "--out", self.out],
-                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(done.returncode, 1)
         self.assertIn("%s:3:1: error: broken for the test\n" % os.path.join(KIT, "Sources", "JSONValue.swift"), done.stdout)
         self.assertEqual(done.stderr, "target.py: error: the build of the module ProbeKit for aarch64-nashi-linux-gnu ended with status 1\n")
 
     def test_the_tool_ends_with_status_0_and_says_what_it_built_and_what_it_left_out(self):
         done = subprocess.run([sys.executable, "-B", os.path.join(HERE, "target.py"), "--flags", self.flags_path, "--out", self.out],
-                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+                              stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         lines = done.stdout.splitlines()
         self.assertEqual([line for line in lines if line.startswith("target.py: the source set run-loop")], [])
@@ -231,7 +234,7 @@ class Step(Scratch):
                 shutil.rmtree(self.out, ignore_errors=True)
                 self.write("flags.json", json.dumps(dict(self.flags, triple=triple)))
                 done = subprocess.run([sys.executable, "-B", os.path.join(HERE, "target.py"), "--flags", self.flags_path, "--out", self.out],
-                                      stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+                                      stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual((done.returncode, done.stderr), (0, ""))
                 made = self.calls()
                 self.assertEqual(len(made), 3)
@@ -240,10 +243,10 @@ class Step(Scratch):
                 self.assertTrue(done.stdout.splitlines()[-1].startswith("target.py: OK %s: " % triple), done.stdout)
 
     def test_a_wrong_command_line_is_status_2(self):
-        for arguments in ([], ["--flags", self.flags_path], ["--flags", self.flags_path, "--out", self.out, "--timeout", "0"],
-                          ["--flags", self.flags_path, "--out", self.out, "--timeout", "86401"], ["--flags", self.flags_path, "--out", self.out, "more"]):
+        for arguments in ([], ["--flags", self.flags_path], ["--flags", self.flags_path, "--out", self.out, "--timeout", "0"],  # limit: rejected input, nothing runs
+                          ["--flags", self.flags_path, "--out", self.out, "--timeout", "86401"], ["--flags", self.flags_path, "--out", self.out, "more"]):  # limit: rejected input, nothing runs
             with self.subTest(arguments=arguments):
-                done = subprocess.run([sys.executable, "-B", os.path.join(HERE, "target.py")] + arguments, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+                done = subprocess.run([sys.executable, "-B", os.path.join(HERE, "target.py")] + arguments, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual((done.returncode, done.stdout), (2, ""))
                 self.assertEqual(self.calls(), [])
 

@@ -16,6 +16,9 @@ import sys
 import tempfile
 import unittest
 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
+
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DRIVER = os.path.join(REPO, "tools", "api-docs-merge")
 ATTRIBUTES = os.path.join(REPO, ".gitattributes")
@@ -62,7 +65,7 @@ class DriverTest(unittest.TestCase):
     def drive(self, base, ours, theirs, shown="api-docs/Foundation.json"):
         """Runs the driver on the three contents; returns (exit status, what <ours> holds afterwards, stderr)."""
         paths = [self.put(name, content) for name, content in (("base", base), ("ours", ours), ("theirs", theirs))]
-        proc = subprocess.run([DRIVER] + paths + ([shown] if shown else []), cwd=self.dir, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([DRIVER] + paths + ([shown] if shown else []), cwd=self.dir, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.stdout, "")
         with open(paths[1], "rb") as f:
             after = f.read()
@@ -323,7 +326,7 @@ class DriverTest(unittest.TestCase):
     def test_the_mode_of_ours_is_kept(self):
         paths = [self.put(name, content) for name, content in (("base", text([A])), ("ours", text([A, B])), ("theirs", text([A, C])))]
         os.chmod(paths[1], 0o640)
-        self.assertEqual(subprocess.run([DRIVER] + paths, capture_output=True, timeout=60).returncode, 0)
+        self.assertEqual(subprocess.run([DRIVER] + paths, capture_output=True, timeout=HANG_LIMIT).returncode, 0)
         self.assertEqual(os.stat(paths[1]).st_mode & 0o777, 0o640)
 
     # No common ancestor
@@ -381,7 +384,7 @@ class DriverTest(unittest.TestCase):
         self.assertMalformed(text([A]), text([A]), bad, "theirs", "cannot be written again")
 
     def run_on(self, paths):
-        return subprocess.run([DRIVER] + paths, cwd=self.dir, capture_output=True, text=True, timeout=60)
+        return subprocess.run([DRIVER] + paths, cwd=self.dir, capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def test_what_is_not_a_regular_file_is_refused_without_being_opened(self):
         good = text([A, B])
@@ -550,7 +553,7 @@ class Fixture(unittest.TestCase):
 
     def rebase(self):
         """Registers the driver and rebases the worktree onto main, as harness/land does."""
-        proc = subprocess.run([DRIVER, "--register"], cwd=self.root, env=self.env, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([DRIVER, "--register"], cwd=self.root, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
         self.git(self.shard, "rebase", "-q", "main")
         self.assertClean(self.shard)
@@ -588,7 +591,7 @@ class RebaseReplayTest(Fixture):
         first, main_entry = self.prepare_replay(entry("shared", area="Foundation/Other"))
         self.git(self.root, "config", "--local", KEY, registered(self.root))
         proc = subprocess.run(["git", "-C", self.shard, "rebase", "main"], env=self.env,
-                              capture_output=True, text=True, timeout=60)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
         self.assertEqual(self.git(self.shard, "rev-parse", "REBASE_HEAD").strip(), first)
         self.assertEqual(self.git(self.shard, "diff", "--name-only", "--diff-filter=U"), DOC + "\n")
@@ -597,7 +600,7 @@ class RebaseReplayTest(Fixture):
 
 class RegisterTest(Fixture):
     def register(self, cwd, tool=DRIVER):
-        return subprocess.run([tool, "--register"], cwd=cwd, env=self.env, capture_output=True, text=True, timeout=60)
+        return subprocess.run([tool, "--register"], cwd=cwd, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def expected(self):
         return registered(self.root)
@@ -656,7 +659,7 @@ class RegisterTest(Fixture):
                 else:
                     self.write(work, name, content)
             line = command.replace("%O", "O").replace("%A", "A").replace("%B", "B").replace("%P", "api-docs/X.json")
-            return subprocess.run(["sh", "-c", line], cwd=work, env=self.env, capture_output=True, text=True, timeout=60)
+            return subprocess.run(["sh", "-c", line], cwd=work, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
 
         changed = entry("b", deprecated=True)
         cases = [
@@ -691,7 +694,7 @@ class RegisterTest(Fixture):
     def test_outside_a_repository_register_fails(self):
         outside = os.path.dirname(self.root)
         proc = subprocess.run([DRIVER, "--register"], cwd=outside, env=dict(self.env, GIT_CEILING_DIRECTORIES=outside),
-                              capture_output=True, text=True, timeout=60)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.returncode, 3, proc.stderr)
         self.assertTrue(proc.stderr.startswith("api-docs-merge: not inside a git repository"), proc.stderr)
 

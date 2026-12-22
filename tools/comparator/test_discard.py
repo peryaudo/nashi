@@ -18,6 +18,9 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
@@ -104,7 +107,7 @@ class Case(unittest.TestCase):
         return code, out
 
     def forget(self, *arguments):
-        done = subprocess.run([sys.executable, "-B", self.daemon] + list(arguments), text=True, capture_output=True, timeout=60)
+        done = subprocess.run([sys.executable, "-B", self.daemon] + list(arguments), text=True, capture_output=True, timeout=HANG_LIMIT)
         self.assertNotIn("Traceback", done.stderr)
         return done.returncode, done.stdout, done.stderr
 
@@ -194,9 +197,9 @@ runpy.run_path(conform, run_name='__main__')
         os.makedirs(self.cache)
         self.tree.write(os.path.join(self.cache, "read-only-sentinel"), "")
         subprocess.run(["git", "init", "-q", "-b", "main", "--separate-git-dir",
-                        os.path.join(self.main, ".git"), item], check=True, timeout=5)
+                        os.path.join(self.main, ".git"), item], check=True, timeout=HANG_LIMIT)
         subprocess.run(["git", "-C", item, "-c", "user.name=test", "-c", "user.email=t@example.invalid",
-                        "commit", "-q", "--allow-empty", "-m", "fixture"], check=True, timeout=5)
+                        "commit", "-q", "--allow-empty", "-m", "fixture"], check=True, timeout=HANG_LIMIT)
         os.makedirs(self.tree.path("tools"))
         shutil.copy(os.path.join(REPO, "tools", "conform"), self.tree.path("tools", "conform"))
         # The daemon imports judge from tools/comparator under the root checkout.
@@ -216,7 +219,7 @@ runpy.run_path(conform, run_name='__main__')
                 os.environ, NASHI_ITEM="harness/discard-test",
                 PYTHONPATH=os.pathsep.join(os.path.join(REPO, path) for path in paths)):
             command = self.session_command()
-            deadline = time.monotonic() + 15
+            deadline = time.monotonic() + HANG_LIMIT
             def answer(done, *args):
                 return (done.returncode, done.stdout, done.stderr), "", {}
 
@@ -569,7 +572,7 @@ class Refusals(Case):
         self.cached("M/A/p")
         before = files(self.main)
         done = subprocess.run([sys.executable, "-B", base.CONFORM, "--discard", "M/A/p", "--oracle-daemon", self.daemon],
-                              stdin=subprocess.DEVNULL, text=True, capture_output=True, timeout=60)
+                              stdin=subprocess.DEVNULL, text=True, capture_output=True, timeout=HANG_LIMIT)
         self.assertEqual(done.returncode, 2, done.stderr)
         self.assertIn("--oracle-daemon belongs to --discard with --root", done.stderr)
         self.assertEqual(done.stdout, "")
@@ -864,7 +867,7 @@ class Again(Case):
             f.write("{")
         self.refused("M/A/p", "ended with status 1 (nothing was forgotten: oracle/cache/results/" + os.path.basename(broken) + ": the cache entry is not JSON", code=5)
         env = dict(os.environ, NASHI_ORACLE_IDLE_SECONDS="0.01")
-        done = subprocess.run([sys.executable, "-B", self.daemon], capture_output=True, text=True, timeout=10, env=env)
+        done = subprocess.run([sys.executable, "-B", self.daemon], capture_output=True, text=True, timeout=HANG_LIMIT, env=env)
         self.assertEqual(done.returncode, 0, done.stderr)
         self.assertIn("set aside oracle/cache/results/" + os.path.basename(broken), done.stderr)
         rejected = os.path.join(self.cache, "rejected")

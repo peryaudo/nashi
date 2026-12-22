@@ -10,6 +10,10 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
 
 ROOT = Path(__file__).resolve().parents[2]
 FRAMEWORKS = "Sources/ObjCRuntime/build-frameworks"
@@ -21,7 +25,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory(prefix="nashi-build-tools-")
         self.addCleanup(scratch.cleanup)
         self.tree = Path(scratch.name)
-        subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=10)
+        subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=HANG_LIMIT)
         for name in ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION"):
             destination = self.tree / name
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -53,7 +57,7 @@ class BuildToolsSilentTests(unittest.TestCase):
 
     def build(self, status, env=None):
         done = subprocess.run(["python3", "tools/build", "--json", "--cpus", "1"],
-                              cwd=self.tree, capture_output=True, text=True, timeout=10, env=env)
+                              cwd=self.tree, capture_output=True, text=True, timeout=HANG_LIMIT, env=env)
         self.assertEqual(done.returncode, status, done.stdout + done.stderr)
         report = json.loads(done.stdout)
         self.assertEqual(report["ok"], status == 0)
@@ -194,9 +198,9 @@ class CoreGraphicsDependencyTests(unittest.TestCase):
             for package, directory in (("freetype2", "FreeType"), ("pixman-1", "Pixman")):
                 with self.subTest(package=package):
                     cflags = shlex.split(subprocess.check_output(
-                        ["pkg-config", "--cflags", package], text=True, timeout=10))
+                        ["pkg-config", "--cflags", package], text=True, timeout=HANG_LIMIT))
                     libraries = shlex.split(subprocess.check_output(
-                        ["pkg-config", "--libs", package], text=True, timeout=10))
+                        ["pkg-config", "--libs", package], text=True, timeout=HANG_LIMIT))
                     self.assertTrue(cflags)
                     self.assertTrue(libraries)
                     self.assertIn(("-I", str(ROOT / "Sources/CoreGraphics" / directory)), pairs)

@@ -8,6 +8,7 @@ output, a second start of a live run is refused, and a run that was killed is re
 Each agent definition that may wait for a long command must name the script.
 """
 import errno
+import functools
 import glob
 import json
 import os
@@ -27,6 +28,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 from flow_steps import Steps
+
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LONG_RUN = os.path.join(HARNESS, "long-run")
@@ -105,7 +109,7 @@ def run(*argv):
     launch = run_with_tree_cleanup if (
         argv[0] == "start" and os.environ["TEST_TOOL_CLEANUP"] == "1"
     ) else subprocess.run
-    done = launch(command, cwd=cwd, capture_output=True, text=True, check=True, timeout=90)
+    done = launch(command, cwd=cwd, capture_output=True, text=True, check=True, timeout=HANG_LIMIT)
     return done.stdout
 
 
@@ -127,7 +131,7 @@ def await_wrapper(name, release=None):
     try:
         if release is not None:
             release.write_text("finish\\n")
-        assert select.select([pidfd], [], [], 120)[0], f"{name} wrapper did not exit"
+        assert select.select([pidfd], [], [], HANG_LIMIT)[0], f"{name} wrapper did not exit"
     finally:
         os.close(pidfd)
     return status(name)
@@ -149,11 +153,11 @@ if case == "command-shapes":
     # Exercise both SDK-path patterns on long text that contains no SDK path.
     line += ("Xcode" * (remaining // 10)).ljust(remaining, "x")
     started = subprocess.run([sys.executable, client, "boundary", line], cwd=repo,
-                             capture_output=True, text=True, timeout=120)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
     assert (started.returncode, started.stdout, started.stderr) == (0, "start=ok\\n", ""), started.stderr
     assert await_wrapper("boundary") == "state=exited\\nexit=29\\nboundary: bash\\n"
     refused = subprocess.run([sys.executable, client, "boundary", line + "x"], cwd=repo,
-                             capture_output=True, text=True, timeout=120)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
     assert (refused.returncode, refused.stdout, refused.stderr) == (
         1, "", f"long-run: broker request failed: start request exceeds the {limit}-byte JSON packet limit\\n")
     answer = "command shapes verified"
@@ -183,7 +187,7 @@ else:
 
 Path(args[args.index("-o") + 1]).write_text(answer)
 print(json.dumps({"type": "thread.started", "thread_id": "test-session"}))
-"""
+""".replace("HANG_LIMIT", str(HANG_LIMIT))
 
 
 WORKER_ON_REAP = r"""
@@ -242,7 +246,7 @@ class LongRunTest(unittest.TestCase):
 
     def run_it(self, *argv, env=None):
         return subprocess.run([LONG_RUN, *argv], cwd=self.repo, capture_output=True, text=True,
-                              timeout=60, env=env)
+                              timeout=HANG_LIMIT, env=env)
 
     def test_command_shapes_without_broker(self):
         env = dict(os.environ)
@@ -253,7 +257,7 @@ class LongRunTest(unittest.TestCase):
                 started = self.run_it("start", name, *argv, env=env)
                 self.assertEqual((started.returncode, started.stdout, started.stderr),
                                  (0, "start=ok\n", ""))
-                waited = self.run_it("wait", name, "5", env=env)
+                waited = self.wait_exited(name, env=env)
                 self.assertEqual((waited.returncode, waited.stdout, waited.stderr),
                                  (0, expected, ""))
 
@@ -263,37 +267,46 @@ class LongRunTest(unittest.TestCase):
         started = self.run_it("start", "a", "bash", "-c",
                               "echo one; echo two >&2; read -r release < release; exit 7")
         self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
-        self.assertEqual(self.run_it("wait", "a", "1").stdout, "state=running\n")
+        self.assertEqual(self.run_it("wait", "a", "1").stdout, "state=running\n")  # limit: runs out while the run goes on
         second = self.run_it("start", "a", "true")
         self.assertEqual((second.returncode, second.stdout), (3, "start=busy\n"))
         release.write_text("finish\n")
-        done = self.run_it("wait", "a", "30")
+        done = self.wait_exited("a")
         self.assertEqual(done.stdout, "state=exited\nexit=7\none\ntwo\n")
         self.assertEqual(self.run_it("show", "a").stdout, "one\ntwo\n")
         self.assertEqual(self.run_it("path", "a").stdout.strip(), self.repo + "/.harness/long-run/a/out")
 
     def test_a_name_is_free_again_after_its_run_and_the_old_result_is_gone(self):
         self.run_it("start", "a", "bash", "-c", "echo old; exit 1")
-        self.assertIn("exit=1", self.run_it("wait", "a", "30").stdout)
+        self.assertIn("exit=1", self.wait_exited("a").stdout)
         self.assertEqual(self.run_it("start", "a", "echo", "new").stdout, "start=ok\n")
-        self.assertEqual(self.run_it("wait", "a", "30").stdout, "state=exited\nexit=0\nnew\n")
+        self.assertEqual(self.wait_exited("a").stdout, "state=exited\nexit=0\nnew\n")
 
     def test_a_killed_run_is_reported_as_killed(self):
-        self.run_it("start", "k", "sleep", "60")
+        self.run_it("start", "k", "sleep", str(HANG_LIMIT))
         with open(os.path.join(self.repo, ".harness/long-run/k/pid")) as f:
             os.kill(int(f.read()), 9)
-        self.assertEqual(self.run_it("wait", "k", "30").stdout, "state=exited\nexit=killed\n")
+        self.assertEqual(self.wait_exited("k").stdout, "state=exited\nexit=killed\n")
 
     def test_an_unrelated_live_pid_does_not_keep_a_run_alive(self):
         started = self.run_it("start", "stale", "true")
         self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
-        done = self.run_it("wait", "stale", "5")
+        done = self.wait_exited("stale")
         self.assertEqual((done.returncode, done.stdout), (0, "state=exited\nexit=0\n"))
         run = Path(self.repo, ".harness", "long-run", "stale")
         (run / "exit").unlink()
         (run / "pid").write_text(f"{os.getpid()}\n")
-        result = self.run_it("wait", "stale", "5")
+        result = self.wait_exited("stale")
         self.assertEqual((result.returncode, result.stdout), (0, "state=exited\nexit=killed\n"))
+
+    def wait_exited(self, name, run=None, **options):
+        """What `long-run wait` says once the run is no longer going on; one wait of it is
+        bounded below HANG_LIMIT, so it is asked again while it says the run goes on."""
+        deadline = time.monotonic() + HANG_LIMIT
+        while True:
+            done = (run or self.run_it)("wait", name, **options)
+            if done.stdout != "state=running\n" or time.monotonic() >= deadline:
+                return done
 
     def write_script(self, relpath, body):
         path = os.path.join(self.repo, relpath)
@@ -305,7 +318,7 @@ class LongRunTest(unittest.TestCase):
     def run_in(self, subdir, *argv):
         cwd = os.path.join(self.repo, subdir)
         os.makedirs(cwd, exist_ok=True)
-        return subprocess.run([LONG_RUN, *argv], cwd=cwd, capture_output=True, text=True, timeout=60)
+        return subprocess.run([LONG_RUN, *argv], cwd=cwd, capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def test_a_command_as_words_and_as_one_string_give_the_same_run(self):
         # The runners have sent the RUN: line both ways; a relative path and arguments must survive either.
@@ -316,13 +329,13 @@ class LongRunTest(unittest.TestCase):
         line = self.run_in(sub, "start", "l", "../../harness/args one 'two three'")
         self.assertEqual(line.stdout, "start=ok\n")
         expected = "state=exited\nexit=5\n<one><two three>\n%s/%s\n" % (self.repo, sub)
-        self.assertEqual(self.run_in(sub, "wait", "w", "30").stdout, expected)
-        self.assertEqual(self.run_in(sub, "wait", "l", "30").stdout, expected)
+        self.assertEqual(self.wait_exited("w", functools.partial(self.run_in, sub)).stdout, expected)
+        self.assertEqual(self.wait_exited("l", functools.partial(self.run_in, sub)).stdout, expected)
 
     def test_one_word_that_names_a_file_with_a_space_runs_that_file(self):
         self.write_script("my tool", "echo ran $#\n")
         self.assertEqual(self.run_it("start", "f", "./my tool").stdout, "start=ok\n")
-        self.assertEqual(self.run_it("wait", "f", "30").stdout, "state=exited\nexit=0\nran 0\n")
+        self.assertEqual(self.wait_exited("f").stdout, "state=exited\nexit=0\nran 0\n")
 
     def test_bad_requests_are_refused(self):
         self.assertEqual(self.run_it("start", "a/b", "true").returncode, 2)
@@ -333,13 +346,13 @@ class LongRunTest(unittest.TestCase):
         self.assertEqual(self.run_it("start", "a").returncode, 2)
 
     def test_worker_limit_kills_a_child_that_created_a_new_session(self):
-        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="2")
+        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="2")  # limit: the step limit the test provokes
         child_script = ('import os; print(os.getpid(), os.getsid(0), os.getsid(os.getppid()), flush=True); '
-                        'os.execlp("sleep", "sleep", "30")')
+                        'os.execlp("sleep", "sleep", "%d")') % HANG_LIMIT
         started = self.run_it("start", "bounded", "bash", "-c",
                               'setsid python3 -c "$1" & wait', "worker", child_script, env=env)
         self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
-        result = self.run_it("wait", "bounded", "5")
+        result = self.wait_exited("bounded")
         header, pid_line = result.stdout.rsplit("\n", 2)[:2]
         self.assertEqual(result.returncode, 0)
         self.assertEqual(header, "state=exited\nexit=124\nlong-run: stopped at the one-hour limit")
@@ -349,11 +362,11 @@ class LongRunTest(unittest.TestCase):
         self.assertFalse(Path(f"/proc/{child}").exists(), "escaped child survived the limit")
 
     def test_broker_run_ignores_worker_limit(self):
-        env = dict(os.environ, NASHI_LONG_RUN_LIMIT_S="1")
+        env = dict(os.environ, NASHI_LONG_RUN_LIMIT_S="1")  # limit: an input the broker's run ignores
         env.pop("NASHI_AGENT_SESSION", None)
         started = self.run_it("start", "unbounded", "sleep 2; echo finished; exit 6", env=env)
         self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
-        result = self.run_it("wait", "unbounded", "5")
+        result = self.wait_exited("unbounded")
         self.assertEqual((result.returncode, result.stdout), (0, "state=exited\nexit=6\nfinished\n"))
 
     def test_many_ended_children_are_collected_without_a_scan_for_each(self):
@@ -370,16 +383,16 @@ worker.kill_children = lambda preserve: scans.append(len(worker.child_pids())) o
 worker.reap_children(children[0])
 print(scans[0], len(worker.child_pids()), children[0].returncode, len(scans) <= 3)
 """
-        ran = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=60,
+        ran = subprocess.run([sys.executable, "-c", script], capture_output=True, text=True, timeout=HANG_LIMIT,
                              env=dict(os.environ, PYTHONPATH=HARNESS))
         self.assertEqual((ran.stdout.split(), ran.stderr), (["300", "0", "0", "True"], ""))
 
     def test_worker_preserves_exit_status_and_reaps_leftover_child(self):
-        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="15")
+        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S=str(HANG_LIMIT))
         started = self.run_it("start", "leftover", "bash", "-c",
-                              'sleep 30 & echo "$!"; exit 7', env=env)
+                              f'sleep {HANG_LIMIT} & echo "$!"; exit 7', env=env)
         self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
-        result = self.run_it("wait", "leftover", "5")
+        result = self.wait_exited("leftover")
         self.assertEqual(result.returncode, 0)
         state, status, pid = result.stdout.splitlines()
         self.assertEqual((state, status), ("state=exited", "exit=7"))
@@ -428,12 +441,12 @@ if libc.prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) != 0:
     raise OSError(ctypes.get_errno(), "PR_SET_CHILD_SUBREAPER")
 
 try:
-    started = subprocess.run(sys.argv[1:], capture_output=True, text=True, timeout=4)
+    started = subprocess.run(sys.argv[1:], capture_output=True, text=True, timeout=HANG_LIMIT)
     print(json.dumps([started.returncode, started.stdout, started.stderr]), flush=True)
     sys.stdin.read()
 finally:
     owned = Path(f"/proc/self/task/{os.getpid()}/children")
-    deadline = time.monotonic() + 4
+    deadline = time.monotonic() + HANG_LIMIT
     while time.monotonic() < deadline:
         for pid in owned.read_text().split():
             try:
@@ -448,7 +461,7 @@ finally:
             time.sleep(0.01)
     else:
         raise RuntimeError("subreaper still has children")
-"""
+""".replace("HANG_LIMIT", str(HANG_LIMIT))
 
 
 class LongRunZombieTest(unittest.TestCase):
@@ -457,14 +470,14 @@ class LongRunZombieTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.repo = Path(tmp.name)
         self.run_dir = self.repo / ".harness/long-run/zombie"
-        subprocess.run(["git", "init", "-q", self.repo], check=True, timeout=4)
+        subprocess.run(["git", "init", "-q", self.repo], check=True, timeout=HANG_LIMIT)
 
     def stop_subreaper(self, process):
         try:
-            _, stderr = process.communicate(timeout=9)
+            _, stderr = process.communicate(timeout=HANG_LIMIT)
         except subprocess.TimeoutExpired:
             process.kill()
-            process.communicate(timeout=4)
+            process.communicate(timeout=HANG_LIMIT)
             raise
         self.assertEqual(process.returncode, 0, stderr)
 
@@ -475,7 +488,7 @@ class LongRunZombieTest(unittest.TestCase):
             stderr=subprocess.PIPE, text=True,
         )
         self.addCleanup(self.stop_subreaper, process)
-        ready, _, _ = select.select([process.stdout], [], [], 5)
+        ready, _, _ = select.select([process.stdout], [], [], HANG_LIMIT)
         self.assertTrue(ready, "long-run start did not respond")
         response = process.stdout.readline()
         self.assertTrue(response, "subreaper exited before reporting the start result")
@@ -501,7 +514,7 @@ class LongRunZombieTest(unittest.TestCase):
         self.fail(f"/proc/{pid}/status has no State field")
 
     def await_zombie(self, pid):
-        deadline = time.monotonic() + 4
+        deadline = time.monotonic() + HANG_LIMIT
         while time.monotonic() < deadline:
             if self.process_state(pid) == "Z":
                 return
@@ -511,7 +524,7 @@ class LongRunZombieTest(unittest.TestCase):
     @contextmanager
     def waiter(self):
         with subprocess.Popen(
-            [LONG_RUN, "wait", "zombie", "8"], cwd=self.repo,
+            [LONG_RUN, "wait", "zombie", "8"], cwd=self.repo,  # limit: the 4 s speed limit is measured against it
             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True,
         ) as process:
             try:
@@ -519,15 +532,15 @@ class LongRunZombieTest(unittest.TestCase):
             finally:
                 try:
                     # Let wait collect its own children even when the timing assertion fails.
-                    process.communicate(timeout=10)
+                    process.communicate(timeout=HANG_LIMIT)
                 except subprocess.TimeoutExpired:
                     os.killpg(process.pid, signal.SIGKILL)
-                    process.communicate(timeout=4)
+                    process.communicate(timeout=4)  # limit: asserts how soon an ended wait returns
                     raise
 
     def assert_wait_result(self, process, expected):
         try:
-            stdout, stderr = process.communicate(timeout=4)
+            stdout, stderr = process.communicate(timeout=4)  # limit: asserts how soon wait returns
         except subprocess.TimeoutExpired:
             self.fail("long-run wait failed to report an ended run within four seconds")
         self.assertEqual((process.returncode, stdout, stderr), (0, expected, ""))
@@ -547,14 +560,14 @@ class LongRunZombieTest(unittest.TestCase):
         pid = self.start_gated("released", 9)
         with self.waiter() as process:
             with self.assertRaises(subprocess.TimeoutExpired):
-                process.communicate(timeout=0.25)
+                process.communicate(timeout=0.25)  # limit: the running command makes it expire
             self.assertNotEqual(self.process_state(pid), "Z")
             self.release()
             self.assert_wait_result(process, "state=exited\nexit=9\nreleased\n")
         self.await_zombie(pid)
 
     def test_wait_reports_a_killed_unreaped_run_without_an_exit_file(self):
-        pid = self.start("sleep", "60")
+        pid = self.start("sleep", str(HANG_LIMIT))
         os.kill(pid, signal.SIGKILL)
         self.await_zombie(pid)
         self.assertFalse((self.run_dir / "exit").exists())
@@ -635,10 +648,12 @@ class AgentLongRunTest(unittest.TestCase):
             os.mkfifo(release)
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
                        NASHI_CODEX_SANDBOX=sandbox, TEST_CASE=case, TEST_LONG_RUN=LONG_RUN,
-                       TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="3600",
+                       TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S=str(4 * HANG_LIMIT),
                        TEST_WORKSPACE=str(workspace), TEST_START_CWD=str(start_cwd),
                        TEST_TOOL_CLEANUP="1" if tool_cleanup else "0",
-                       NASHI_AGENT_STEP_CAP_S="180")
+                       NASHI_AGENT_STEP_CAP_S=str(HANG_LIMIT))
+            if case in ("deadline", "leftovers"):
+                env["NASHI_AGENT_STEP_CAP_S"] = "180"  # limit: the cap the test provokes
             if case in ("early", "deadline"):
                 (root / "sitecustomize.py").write_text(WORKER_ON_REAP)
                 env["PYTHONPATH"] = os.pathsep.join(filter(None, (str(root), env.get("PYTHONPATH"))))
@@ -656,7 +671,7 @@ class AgentLongRunTest(unittest.TestCase):
                 done = subprocess.run([sys.executable, agent_run, os.path.join(HARNESS, "agent-run"), agents,
                                        "implementer"],
                                       input="test a long command", capture_output=True,
-                                      env=env, text=True, timeout=210)
+                                      env=env, text=True, timeout=HANG_LIMIT)
             finally:
                 os.close(gate)
             record = json.loads((root / "steps.jsonl").read_text())
@@ -665,8 +680,8 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual(json.loads(done.stdout), "command shapes verified")
                 self.assertEqual(record.get("continuations", []), [])
                 return
-            settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,
-                                     capture_output=True, text=True, timeout=90)
+            settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,  # limit: asks once without waiting
+                                     capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(settled.returncode, 0, done.stderr + settled.stderr)
             if case == "deadline":
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
@@ -832,7 +847,7 @@ def tool(index, command):
         text=True, capture_output=True)
     if checked.returncode:
         raise RuntimeError(checked.stderr)
-    result = subprocess.run(words, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+    result = subprocess.run(words, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=HANG_LIMIT)
     output = result.stdout
     if case == "framed-output":
         output = ("Chunk ID: abc123\\nWall time: 0.2 seconds\\nProcess exited with code 0\\n"
@@ -844,7 +859,7 @@ def tool(index, command):
 
 start = re.search(r"First run exactly this command:\\n(.+)", task)[1]
 wait = re.search(r"in a later tool call:\\n(.+)", task)[1]
-assert "sleep 20 &&" in start
+assert "sleep 20 &&" in start  # limit: the text asked for, no wait
 if case == "unmatched":
     event("item.completed", item=dict(id="item_0", type="command_execution",
           command="pwd", aggregated_output=str(cwd), exit_code=0))
@@ -866,7 +881,7 @@ if tool(0, start).returncode == 0:
             (run / "exit").unlink()
 event("item.completed", item={"type": "agent_message", "text": "This prose is not evidence of success or failure."})
 event("turn.completed")
-"""
+""".replace("HANG_LIMIT", str(HANG_LIMIT))
 
 
 class CheckFlowSteps(Steps):
@@ -887,7 +902,7 @@ class CheckFlowSteps(Steps):
             self.implementers += 1
             if self.dirty and self.implementers == 2:
                 subprocess.run(["git", "commit", "-qm", "commit fixture edit", "--", "harness/long_run_client.py"],
-                               cwd=self.repo, env=self.env, check=True, timeout=5)
+                               cwd=self.repo, env=self.env, check=True, timeout=HANG_LIMIT)
             return {"summary": "implemented"}
         return super().answer(role, prompt)
 
@@ -896,13 +911,13 @@ class CheckFlowSteps(Steps):
             if directory != ".worktrees/harness_fixture":
                 raise AssertionError(directory)
             done = subprocess.run(shlex.split(command), cwd=self.repo, env=self.env,
-                                  capture_output=True, text=True, timeout=215)
+                                  capture_output=True, text=True, timeout=HANG_LIMIT)
             output = (done.stdout + done.stderr).rstrip()
             return dict(exit=done.returncode, output=output, json=output, tail=output)
         if self.rebase and command.startswith("harness/preland-lints "):
             self.rebase = False
             subprocess.run(["git", "commit", "--allow-empty", "-qm", "new commit from preland"],
-                           cwd=self.repo, env=self.env, check=True, timeout=5)
+                           cwd=self.repo, env=self.env, check=True, timeout=HANG_LIMIT)
         return super().command(directory, command)
 
 
@@ -932,7 +947,7 @@ class CodexSessionCheckTest(unittest.TestCase):
         sleep.chmod(0o755)
         self.env = dict(os.environ, PATH=str(bindir) + os.pathsep + os.environ["PATH"],
                         NASHI_CODEX_SANDBOX="on", NASHI_ITEM="harness/fixture",
-                        NASHI_AGENT_STEP_CAP_S="180", TEST_CHECK_ROOT=str(self.repo),
+                        NASHI_AGENT_STEP_CAP_S=str(HANG_LIMIT), TEST_CHECK_ROOT=str(self.repo),
                         GIT_AUTHOR_NAME="Test", GIT_AUTHOR_EMAIL="test@example.invalid",
                         GIT_COMMITTER_NAME="Test", GIT_COMMITTER_EMAIL="test@example.invalid")
         self.env.pop("NASHI_LONG_RUN_LIMIT_S", None)
@@ -943,13 +958,13 @@ class CodexSessionCheckTest(unittest.TestCase):
         self.git("switch", "-qc", "item/harness_fixture")
 
     def git(self, *args):
-        subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=5)
+        subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=HANG_LIMIT)
 
     def check(self, case, cap="180", checkout=None):
         result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=checkout or self.repo,
                                 env=dict(self.env, TEST_CHECK_CASE=case, NASHI_AGENT_STEP_CAP_S=cap,
                                          TEST_CHECK_ROOT=str(checkout or self.repo)),
-                                capture_output=True, text=True, timeout=215)
+                                capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(result.stderr, "")
         self.assertEqual(len(result.stdout.splitlines()), 1)
         return result.returncode, json.loads(result.stdout)
@@ -994,7 +1009,7 @@ class CodexSessionCheckTest(unittest.TestCase):
                 env = dict(self.env, TEST_CHECK_CASE=case, NASHI_LONG_RUN_LIMIT_S="invalid")
                 done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
                                       env=env,
-                                      capture_output=True, text=True, timeout=215)
+                                      capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(done.returncode, code, done.stdout + done.stderr)
                 if case == "works":
                     self.assertEqual((done.stdout, done.stderr), ("", ""))
@@ -1018,7 +1033,7 @@ class CodexSessionCheckTest(unittest.TestCase):
     def assert_check_blocked(self, case, diagnostic):
         done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
                               env=dict(self.env, TEST_CHECK_CASE=case),
-                              capture_output=True, text=True, timeout=215)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         self.assertEqual(done.stdout, "")
         self.assertIn("warning: Codex long-run check undetermined", done.stderr)
@@ -1029,7 +1044,7 @@ class CodexSessionCheckTest(unittest.TestCase):
 
     def assert_check_fails(self, diagnostic):
         done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
-                              env=self.env, capture_output=True, text=True, timeout=215)
+                              env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
         self.assertIn("Codex long-run check failed", done.stdout)
         self.assertIn(diagnostic, done.stdout)
@@ -1135,7 +1150,7 @@ assert "--json" in args"""))
                 calls.unlink(missing_ok=True)
                 done = subprocess.run(["harness/agent-run", "--check-resume"], cwd=self.repo,
                                       env=dict(self.env, TEST_CHECK_CASE=case),
-                                      capture_output=True, text=True, timeout=15)
+                                      capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(done.stderr, "")
                 self.assertEqual(len(done.stdout.splitlines()), 1)
                 answer = json.loads(done.stdout)
@@ -1150,7 +1165,7 @@ assert "--json" in args"""))
         path.mkdir()
         (path / "git").symlink_to(shutil.which("git"))
         done = subprocess.run([sys.executable, "harness/agent-run", "--check-resume"], cwd=self.repo,
-                              env=dict(self.env, PATH=str(path)), capture_output=True, text=True, timeout=15)
+                              env=dict(self.env, PATH=str(path)), capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((done.returncode, done.stderr), (75, ""))
         self.assertEqual(len(done.stdout.splitlines()), 1)
         self.assertEqual(json.loads(done.stdout), dict(status="undetermined", reason="codex is not installed"))

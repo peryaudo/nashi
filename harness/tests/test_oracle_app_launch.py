@@ -13,6 +13,9 @@ import unittest
 
 import minimal_scenario
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
 import app_launch
@@ -169,7 +172,7 @@ def request_launch(source, golden):
     for attempt in range(1, 4):
         done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-launch",
                                "--app-source", str(source.relative_to(ROOT)), "--checkout-daemon",
-                               "--timeout", "21600"], cwd=ROOT, capture_output=True, text=True, timeout=21660)
+                               "--timeout", str(24 * HANG_LIMIT)], cwd=ROOT, capture_output=True, text=True, timeout=25 * HANG_LIMIT)
         golden.write_text(done.stdout)
         print(done.stdout, end="", flush=True)
         if not done.returncode:
@@ -207,7 +210,7 @@ def live():
             return done.returncode
         report = json.loads(done.stdout)
         target = subprocess.run([str(ROOT / "tools/app-launch-log"), str(source), str(golden),
-                                 "--target-log", str(target_log)], cwd=ROOT, timeout=600)
+                                 "--target-log", str(target_log)], cwd=ROOT, timeout=HANG_LIMIT)
         if target.returncode:
             return target.returncode
         unittest.TestCase().assertEqual(report["lines"], ["main", "will key window false", "active"])

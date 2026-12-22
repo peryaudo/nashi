@@ -13,6 +13,10 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import sys
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DRIVER = os.path.join(REPO, "tools", "lines-merge")
@@ -42,7 +46,7 @@ class DriverTest(unittest.TestCase):
     def drive(self, base, ours, theirs, shown=TARGETS):
         """Runs the driver on the three contents; returns (exit status, what <ours> holds afterwards, stderr)."""
         paths = [self.put(name, content) for name, content in (("base", base), ("ours", ours), ("theirs", theirs))]
-        proc = subprocess.run([DRIVER] + paths + ([shown] if shown else []), cwd=self.dir, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([DRIVER] + paths + ([shown] if shown else []), cwd=self.dir, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.stdout, "")
         with open(paths[1], "rb") as f:
             after = f.read()
@@ -199,16 +203,16 @@ class DriverTest(unittest.TestCase):
         paths = [self.put(name, lines("a")) for name in ("base", "ours", "theirs")]
         os.unlink(paths[2])
         os.mkdir(paths[2])
-        proc = subprocess.run([DRIVER] + paths, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([DRIVER] + paths, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.returncode, 2, proc.stderr)
         self.assertIn("not a regular file", proc.stderr)
         os.rmdir(paths[2])
         os.symlink(paths[0], paths[2])
-        proc = subprocess.run([DRIVER] + paths, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([DRIVER] + paths, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.returncode, 2, proc.stderr)
         self.assertIn("not a regular file", proc.stderr)
         os.unlink(paths[2])
-        proc = subprocess.run([DRIVER] + paths, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([DRIVER] + paths, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(proc.returncode, 3, proc.stderr)
         self.assertIn("cannot be read", proc.stderr)
         with open(paths[1]) as f:
@@ -217,7 +221,7 @@ class DriverTest(unittest.TestCase):
     def test_usage(self):
         for argv in ([], ["a", "b"], ["--x", "b", "c"], ["a", "b", "c", "d", "e"]):
             with self.subTest(argv=argv):
-                proc = subprocess.run([DRIVER] + argv, capture_output=True, text=True, timeout=60)
+                proc = subprocess.run([DRIVER] + argv, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(proc.returncode, 2)
                 self.assertTrue(proc.stderr.startswith("usage: tools/lines-merge "), proc.stderr)
 
@@ -292,7 +296,7 @@ class Fixture(unittest.TestCase):
         self.git(top, "commit", "-q", "-m", "change", "--", *files)
 
     def register(self):
-        proc = subprocess.run([DRIVER, "--register"], cwd=self.item, env=self.env, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([DRIVER, "--register"], cwd=self.item, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((proc.returncode, proc.stdout, proc.stderr), (0, "", ""))
 
 
@@ -319,7 +323,7 @@ class CommandTest(Fixture):
                 else:
                     self.write(work, name, content)
             line = command.replace("%%", "\0").replace("%O", "O").replace("%A", "A").replace("%B", "B").replace("%P", TARGETS).replace("\0", "%")
-            return subprocess.run(["sh", "-c", line], cwd=work, env=self.env, capture_output=True, text=True, timeout=60)
+            return subprocess.run(["sh", "-c", line], cwd=work, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
 
         cases = [
             ("merged", (lines("a"), lines("a", "b"), lines("a", "c")), 0, ""),

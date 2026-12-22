@@ -33,6 +33,9 @@ from unittest.mock import Mock, patch
 
 from flow_steps import Steps
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 WORKFLOWS = os.path.join(ROOT, "harness", "flows")
@@ -74,7 +77,7 @@ class ReviewSteps(Steps):
         else:
             return super().command(directory, command)
         ran = subprocess.run(argv, cwd=os.path.join(scenario["root"], directory),
-                             capture_output=True, text=True, timeout=60)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         lines = (ran.stdout + ran.stderr).strip().split("\n")
         reply = next((line for line in reversed(ran.stdout.strip().split("\n")) if line.startswith("{")), "")
         return dict(exit=ran.returncode, json=reply, tail="\n".join(lines[-20:]))
@@ -107,7 +110,7 @@ class ReviewSteps(Steps):
         event = dict(tool_name="Write", tool_input=dict(file_path=target, content=text), cwd=scenario["root"],
                      hook_event_name="PreToolUse", agent_id="r1", agent_type=role)
         hook = subprocess.run(["python3", HOOK], input=json.dumps(event), text=True, capture_output=True,
-                              env=dict(os.environ, CLAUDE_PROJECT_DIR=scenario["root"]), timeout=60)
+                              env=dict(os.environ, CLAUDE_PROJECT_DIR=scenario["root"]), timeout=HANG_LIMIT)
         if hook.returncode:
             raise AssertionError("the hook refused the reviewer's Write of the findings file: " + hook.stderr)
         try:
@@ -214,7 +217,7 @@ class Scratch(unittest.TestCase):
         if text is not None and top.returncode == 0 and os.path.isdir(os.path.dirname(target)) and not os.path.islink(os.path.dirname(target)):
             with open(target, "wb") as f:
                 f.write(text.encode("utf-8") if isinstance(text, str) else text)
-        return subprocess.run([SCRIPT, *argv], cwd=cwd, capture_output=True, text=True, timeout=60)
+        return subprocess.run([SCRIPT, *argv], cwd=cwd, capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def run_workflow(self, path, args, findings=FINDINGS, written=None, forged=None, unwritten=False, runner=False, write_fails=False, carrier=False):
         """Runs the workflow; the reviewer's stand-in writes the findings file (unless unwritten), and
@@ -1041,7 +1044,7 @@ class ACarrierGivesNoProbeFindingToAProbeAuthorTest(Scratch):
 
 class CarrierAreasScriptTest(Scratch):
     def carrier(self, *argv, cwd=None):
-        return subprocess.run([CARRIER, *argv], cwd=cwd or self.wt, capture_output=True, text=True, timeout=60)
+        return subprocess.run([CARRIER, *argv], cwd=cwd or self.wt, capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def answer(self, ran):
         self.assertEqual(ran.returncode, 0, ran.stderr)
@@ -1363,7 +1366,7 @@ class TheFindingsFileStaysOutOfGitStatusTest(unittest.TestCase):
 
     def start(self, item):
         ran = subprocess.run([os.path.join(self.root, "harness", "item"), "start", item], cwd=self.root,
-                             capture_output=True, text=True, timeout=60)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return ran.stdout.strip()
 
@@ -1409,10 +1412,10 @@ class TheFindingsFileStaysOutOfGitStatusTest(unittest.TestCase):
         self.start(item)
         write(file, '["a point"]\n')
         self.assertEqual(git(self.root, "status", "--porcelain", "--untracked-files=all"), "")
-        subprocess.run([ITEM, "park", item], cwd=self.root, check=True, capture_output=True, timeout=60)
+        subprocess.run([ITEM, "park", item], cwd=self.root, check=True, capture_output=True, timeout=HANG_LIMIT)
         self.start(item)
         self.assertEqual(file.read_text(), '["a point"]\n')
-        subprocess.run([ITEM, "abandon", item], cwd=self.root, check=True, capture_output=True, timeout=60)
+        subprocess.run([ITEM, "abandon", item], cwd=self.root, check=True, capture_output=True, timeout=HANG_LIMIT)
         self.start(item)
         self.assertFalse(file.exists())
 
@@ -1420,7 +1423,7 @@ class TheFindingsFileStaysOutOfGitStatusTest(unittest.TestCase):
         shutil.rmtree(os.path.dirname(self.exclude), ignore_errors=True)
         os.makedirs(self.exclude)
         ran = subprocess.run([os.path.join(self.root, "harness", "item"), "start", "Foundation/NSURL"], cwd=self.root,
-                             capture_output=True, text=True, timeout=60)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertNotEqual(ran.returncode, 0)
         self.assertFalse(os.path.exists(os.path.join(self.root, ".worktrees", "Foundation_NSURL")))
 
@@ -1443,7 +1446,7 @@ class TheReviewerWritesTheFindingsByItsWriteToolTest(unittest.TestCase):
         event = {"tool_name": tool, "tool_input": tool_input, "cwd": self.root, "hook_event_name": "PreToolUse",
                  "agent_id": "r1", "agent_type": "nashi-reviewer"}
         return subprocess.run([sys.executable, HOOK], input=json.dumps(event), capture_output=True, text=True,
-                              env=dict(os.environ, CLAUDE_PROJECT_DIR=self.root), timeout=60)
+                              env=dict(os.environ, CLAUDE_PROJECT_DIR=self.root), timeout=HANG_LIMIT)
 
     def test_the_reviewer_may_use_the_write_tool(self):
         with open(REVIEWER) as f:

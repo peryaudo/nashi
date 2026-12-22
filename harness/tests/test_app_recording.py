@@ -11,6 +11,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 
 from flow_steps import Steps
@@ -90,7 +93,7 @@ class Script(unittest.TestCase):
 
     def record(self, code=0):
         done = subprocess.run([str(self.root / "harness/app-recording"), "14", ITEM], cwd=self.wt, env=self.env,
-                              capture_output=True, text=True, timeout=60)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(done.returncode, code, done.stdout + done.stderr)
         return json.loads(done.stdout) if done.stdout else done.stderr
 
@@ -239,7 +242,7 @@ class Guard(unittest.TestCase):
             event = dict(tool_name=tool, tool_input=tool_input, cwd=str(worktree), hook_event_name="PreToolUse",
                          agent_type="nashi-implementer")
             done = subprocess.run([sys.executable, str(ROOT / ".claude/hooks/pretool.py")], input=json.dumps(event),
-                                  capture_output=True, text=True, timeout=60,
+                                  capture_output=True, text=True, timeout=HANG_LIMIT,
                                   env=dict(os.environ, CLAUDE_PROJECT_DIR=str(ROOT), NASHI_ROLE="implementer"))
             self.assertEqual(done.returncode, 2, done.stderr)
             self.assertIn("only the flow writes", done.stderr)

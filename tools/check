@@ -75,7 +75,7 @@ TOOL_TESTS = ["python3 harness/tests/test_oracle_app_launch.py", "python3 harnes
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
               "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_run_priority.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
               "python3 harness/tests/test_role_handoffs.py", "python3 -B harness/tests/test_app_recording.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
-              "python3 -B harness/tests/test_module_cache.py",
+              "python3 -B harness/tests/test_module_cache.py", "python3 -B harness/tests/test_hang_limits.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_fuzz_flow.py",
               "python3 harness/tests/test_build_tools_silent.py", "python3 -B harness/tests/test_in_parts.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]

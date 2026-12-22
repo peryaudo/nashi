@@ -9,6 +9,10 @@ import subprocess
 import tempfile
 import time
 import unittest
+import sys
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TOOL = os.path.join(REPO, "harness", "adr-number")
@@ -56,7 +60,7 @@ class AdrNumberTest(unittest.TestCase):
         return subprocess.Popen([TOOL], cwd=cwd, env=self.env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
 
     def run_tool(self, cwd, *argv):
-        proc = subprocess.run([TOOL] + list(argv), cwd=cwd, env=self.env, capture_output=True, text=True, timeout=60)
+        proc = subprocess.run([TOOL] + list(argv), cwd=cwd, env=self.env, capture_output=True, text=True, timeout=HANG_LIMIT)
         return proc.returncode, proc.stdout, proc.stderr
 
     def reservations(self):
@@ -134,7 +138,7 @@ class AdrNumberTest(unittest.TestCase):
             self.assertIsNone(self.reservations())
         finally:
             os.close(handle)
-        outputs = [c.communicate(timeout=60) for c in callers]
+        outputs = [c.communicate(timeout=HANG_LIMIT) for c in callers]
         self.assertEqual([c.returncode for c in callers], [0, 0], outputs)
         self.assertEqual(sorted(out for out, _ in outputs), ["ADR-0008\n", "ADR-0009\n"])
         self.assertEqual(sorted(self.reservations()), ["0008", "0009"])
@@ -142,7 +146,7 @@ class AdrNumberTest(unittest.TestCase):
     def test_many_callers_at_once_in_two_worktrees_get_distinct_consecutive_numbers(self):
         tops = [self.root, self.worktree("a")]
         callers = [self.start(tops[i % 2]) for i in range(16)]
-        outputs = [c.communicate(timeout=60) for c in callers]
+        outputs = [c.communicate(timeout=HANG_LIMIT) for c in callers]
         self.assertEqual([c.returncode for c in callers], [0] * 16, outputs)
         self.assertEqual(sorted(out for out, _ in outputs), ["ADR-%04d\n" % n for n in range(8, 24)])
         self.assertEqual(sorted(self.reservations()), ["%04d" % n for n in range(8, 24)])

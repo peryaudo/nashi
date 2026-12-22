@@ -17,6 +17,10 @@ import subprocess
 import tempfile
 import threading
 import unittest
+import sys
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -126,7 +130,7 @@ def run_exists(values, key=KEY):
     environment.update(values)
     environment.update(NO_PROXY)
     done = subprocess.run([R2, "exists", key], env=environment, stdin=subprocess.DEVNULL,
-                          capture_output=True, text=True, timeout=120)
+                          capture_output=True, text=True, timeout=HANG_LIMIT)
     return done.returncode, done.stdout + done.stderr
 
 

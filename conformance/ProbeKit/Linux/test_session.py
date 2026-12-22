@@ -121,7 +121,7 @@ class Sessions(RunnerCase):
     def test_a_source_of_the_package_written_again_with_another_time_is_run_again(self):
         path = self.tree.write("Sources/Api.swift", "// one\n")
         self.first()
-        stamp = time.time_ns() + 5 * 10 ** 9
+        stamp = time.time_ns() + 5 * 10 ** 9  # limit: a file stamp, no wait
         with open(path, "w") as f:
             f.write("// two\n")
         os.utime(path, ns=(stamp, stamp))
@@ -141,9 +141,9 @@ class Sessions(RunnerCase):
         self.assertRunsAgain(kinds=(runner.PUBLIC,))
         self.assertJudgedAgain(kinds=(runner.PUBLIC,))
         self.assertRunsAgain()
-        self.assertRunsAgain(timeout=5)
-        self.assertJudgedAgain(timeout=5)
-        self.assertRunsAgain(timeout=5.5)
+        self.assertRunsAgain(timeout=5)  # limit: input the cached run is keyed on
+        self.assertJudgedAgain(timeout=5)  # limit: input the cached run is keyed on
+        self.assertRunsAgain(timeout=5.5)  # limit: input that differs from the cached one
 
     def test_a_run_is_judged_again_only_for_probes_it_ran(self):
         # Every probe was run: any choice of them is covered.

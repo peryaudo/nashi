@@ -23,6 +23,10 @@ from pathlib import Path
 
 from flow_steps import Steps
 from flow_common import oracle_probe_errors
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -52,7 +56,7 @@ class OracleSteps(Steps):
 
     def git(self, *args):
         return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
-                              cwd=self.root, capture_output=True, text=True, check=True, timeout=60).stdout
+                              cwd=self.root, capture_output=True, text=True, check=True, timeout=HANG_LIMIT).stdout
 
     def commit_repair(self):
         scenario = self.scenario
@@ -101,7 +105,7 @@ class OracleSteps(Steps):
         if scenario.get("dirty") and self.checks > 1:
             append(self.root / scenario["dirty"], "uncommitted")
         output = subprocess.run([os.path.join(HARNESS, "repair-sources")], cwd=self.root, check=True,
-                                capture_output=True, text=True, timeout=60).stdout.rstrip()
+                                capture_output=True, text=True, timeout=HANG_LIMIT).stdout.rstrip()
         if any(name in output for name in (probes if held else ["companion"])):
             raise AssertionError("holdout name disclosed")
         return dict(exit=0, output=output, tail=output)
@@ -808,8 +812,8 @@ class RequestCaseTest(unittest.TestCase):
             twin.touch()
             for args in (["--area", self.area], ["--area", "Alpha/Gamma"], ["Alpha/Gamma/other"]):
                 with self.subTest(held=directory == self.held, args=args):
-                    ran = subprocess.run(["harness/oracle-request", "--timeout", "2", *args], cwd=self.root,
-                                         capture_output=True, text=True, timeout=10)
+                    ran = subprocess.run(["harness/oracle-request", "--timeout", "2", *args], cwd=self.root,  # limit: refused before it waits
+                                         capture_output=True, text=True, timeout=HANG_LIMIT)
                     self.assertFalse((self.root / "started").exists())
                     self.assertEqual(list((self.root / "oracle/queue").iterdir()), [])
                     self.assertEqual((ran.returncode, ran.stderr), (2, ""))
@@ -829,8 +833,8 @@ class RequestCaseTest(unittest.TestCase):
     def test_clashing_declarations_refused_before_queuing_with_a_saved_repair_result(self):
         (self.public / "Lookup.swift").write_text("final class SameHelper {}")
         (self.held / "Another.swift").write_text("struct SameHelper {}")
-        ran = subprocess.run(["harness/oracle-request", "--area", self.area, "--timeout", "2"], cwd=self.root,
-                             capture_output=True, text=True, timeout=10)
+        ran = subprocess.run(["harness/oracle-request", "--area", self.area, "--timeout", "2"], cwd=self.root,  # limit: refused before it waits
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertFalse((self.root / "started").exists())
         self.assertEqual(list((self.root / "oracle/queue").iterdir()), [])
         self.assertEqual((ran.returncode, ran.stderr), (2, ""))
@@ -852,7 +856,7 @@ class RequestCaseTest(unittest.TestCase):
             with self.subTest(body=body):
                 (self.root / "tools/gen-registry").write_text(body)
                 ran = subprocess.run(["harness/oracle-request", "--area", self.area], cwd=self.root,
-                                     capture_output=True, text=True, timeout=10)
+                                     capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual((ran.returncode, ran.stdout), (5, ""))
                 self.assertIn("tools/gen-registry --check gave no valid answer", ran.stderr)
                 self.assertFalse((self.root / "started").exists())
@@ -861,7 +865,7 @@ class RequestCaseTest(unittest.TestCase):
 
     def test_empty_area_still_has_no_result(self):
         ran = subprocess.run(["harness/oracle-request", "--area", "Alpha/Empty"], cwd=self.root,
-                             capture_output=True, text=True, timeout=10)
+                             capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((ran.returncode, ran.stdout), (2, ""))
         self.assertIn("no probe of the area Alpha/Empty", ran.stderr)
         self.assertEqual(list((self.root / "oracle/results").iterdir()), [])
@@ -889,7 +893,7 @@ class RepairSourcesTest(unittest.TestCase):
 
     def sources(self):
         return subprocess.run([os.path.join(HARNESS, "repair-sources")], cwd=self.root,
-                              capture_output=True, text=True, timeout=10)
+                              capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def test_key_uses_head_even_with_a_staged_change_and_ignores_hidden_entries(self):
         (self.public / "sample.swift").write_text("staged")
@@ -984,7 +988,7 @@ class CommitStepInAnOldWorktreeTest(unittest.TestCase):
                 with open(golden, "w") as f:
                     f.write("{}\n")
                 ran = subprocess.run(["bash", "-c", 'cd "$0" && $1', steps[0]["dir"], steps[0]["command"]],
-                                     cwd=self.root, capture_output=True, text=True, timeout=60)
+                                     cwd=self.root, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(ran.returncode, 0, ran.stderr)
                 self.assertEqual(self.git(self.wt, "show", "--name-only", "--format=", "HEAD"),
                                  "conformance/goldens/Foundation/NSSet/%s.json\n" % name)
@@ -1014,7 +1018,7 @@ class CommitGoldensScriptTest(unittest.TestCase):
             f.write(text)
 
     def commit_goldens(self, *argv):
-        return subprocess.run([COMMIT_GOLDENS, *argv], cwd=self.repo, capture_output=True, text=True, timeout=60)
+        return subprocess.run([COMMIT_GOLDENS, *argv], cwd=self.repo, capture_output=True, text=True, timeout=HANG_LIMIT)
 
     def head(self):
         return self.git("rev-parse", "HEAD").strip()
@@ -1108,7 +1112,7 @@ class RequestWaitTest(unittest.TestCase):
         request = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
         loader.exec_module(request)
         for argv, timeout in ((["--area", "Foundation/Demo"], 7200), (["Foundation/Demo/a"], 7200), (["--kind", "ping"], 1800),
-                              (["--kind", "env"], 1800), (["--area", "Foundation/Demo", "--timeout", "2"], 2)):
+                              (["--kind", "env"], 1800), (["--area", "Foundation/Demo", "--timeout", "2"], 2)):  # limit: parsed input, nothing waits
             with self.subTest(argv=argv):
                 args = request.arguments(argv)
                 self.assertEqual((args.timeout, args.unreachable), (timeout, 300))

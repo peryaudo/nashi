@@ -22,6 +22,9 @@ from importlib.machinery import SourceFileLoader
 from pathlib import Path
 from unittest.mock import patch
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ITEM = "Foundation/Demo"
 
@@ -121,15 +124,15 @@ class LiveServer(unittest.TestCase):
 
     def stop(self):
         self.server.terminate()
-        self.assertEqual(self.server.wait(timeout=5), -signal.SIGTERM)
+        self.assertEqual(self.server.wait(timeout=HANG_LIMIT), -signal.SIGTERM)
 
     def log_line(self):
-        ready, _, _ = select.select([self.server.stdout], [], [], 10)
+        ready, _, _ = select.select([self.server.stdout], [], [], HANG_LIMIT)
         self.assertTrue(ready, "profiler did not report the edit")
         return self.server.stdout.readline().decode().rstrip()
 
     def get(self, path):
-        connection = HTTPConnection(self.host, self.port, timeout=3)
+        connection = HTTPConnection(self.host, self.port, timeout=HANG_LIMIT)
         try:
             connection.request("GET", path)
             response = connection.getresponse()
@@ -141,7 +144,7 @@ class LiveServer(unittest.TestCase):
     def run_page(self, page, data, browser):
         script = page.split("<script>", 1)[1].split("</script>", 1)[0]
         return subprocess.run(["gjs", "-c", browser + script, data], text=True,
-                              stdout=subprocess.PIPE, check=True, timeout=5).stdout.splitlines()
+                              stdout=subprocess.PIPE, check=True, timeout=HANG_LIMIT).stdout.splitlines()
 
 
 class Restart(LiveServer):
@@ -276,7 +279,7 @@ with Path(__file__).with_name("calls").open("a") as f:
     def data(self):
         return json.loads(self.get("/api/data"))
 
-    def reply(self, timeout=5, previous=None):
+    def reply(self, timeout=HANG_LIMIT, previous=None):
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             data = self.data()
@@ -348,22 +351,22 @@ const setTimeout=next=>{print(JSON.stringify(section.innerHTML));if(++polls===1)
     def test_slow_command_runs_once_without_blocking_requests_and_times_out(self):
         self.start_with(f"""
 if len(Path(__file__).with_name("calls").read_text().splitlines()) == 1:
-    time.sleep(30)
+    time.sleep(30)  # limit: outlasts the timeout it provokes
 print({json.dumps(self.answer)!r})
 """)
-        deadline = time.monotonic() + 5
+        deadline = time.monotonic() + HANG_LIMIT
         while not self.calls.exists() and time.monotonic() < deadline:
             time.sleep(0.02)
         self.assertTrue(self.calls.exists(), "no sample started before the first request")
         start = time.monotonic()
         for _ in range(8):
             self.assertIsNone(self.data()["dispatch_status"])
-        self.assertLess(time.monotonic() - start, 2)
-        data = self.reply(timeout=15)
+        self.assertLess(time.monotonic() - start, 2)  # limit: asserts that requests answer fast
+        data = self.reply(timeout=HANG_LIMIT)
         failed = data["dispatch_status"]
         self.assertEqual(failed["error"], "dispatch status timed out after 10 s")
         self.assertIn('<span class="red">dispatch status timed out after 10 s</span>', self.render(data))
-        updated = self.reply(timeout=9, previous=failed)["dispatch_status"]
+        updated = self.reply(timeout=HANG_LIMIT, previous=failed)["dispatch_status"]
         self.assertGreaterEqual(updated["at"] - failed["at"], 5)
         self.assertEqual(updated["status"]["dispatcher"], self.answer["dispatcher"])
 

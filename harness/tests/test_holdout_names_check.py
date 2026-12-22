@@ -19,6 +19,9 @@ import tempfile
 import time
 import unittest
 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
+
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 SCRIPT = os.path.join(HARNESS, "holdout-names-check")
@@ -80,7 +83,7 @@ class Case(unittest.TestCase):
         return os.path.lexists(os.path.join(self.wt, path))
 
     def run_check(self, *argv, cwd=None):
-        ran = subprocess.run([SCRIPT, *argv], cwd=cwd or self.wt, capture_output=True, text=True, timeout=60)
+        ran = subprocess.run([SCRIPT, *argv], cwd=cwd or self.wt, capture_output=True, text=True, timeout=HANG_LIMIT)
         for name in NAMES:
             self.assertNotIn(name, (ran.stdout + ran.stderr).lower())
         return ran
@@ -171,7 +174,7 @@ class CollisionTest(Case):
             return subprocess.run(
                 ["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm",
                  "[M4][Foundation] Exercise name checks\n\nCheck a scratch probe.", "--", path],
-                cwd=self.wt, env=env, capture_output=True, text=True, timeout=60)
+                cwd=self.wt, env=env, capture_output=True, text=True, timeout=HANG_LIMIT)
 
         # Editing a public file without committing it cannot hide the collision.
         self.write(memo, "uncommitted edit")
@@ -331,7 +334,7 @@ class TheChangeTest(Case):
         self.commit()
         began = time.monotonic()
         self.assert_fails(200, "src/f7.swift: Foundation/NSSet")
-        self.assertLess(time.monotonic() - began, 5)
+        self.assertLess(time.monotonic() - began, 5)  # limit: asserts how fast it answers
 
 
 class TheDefinitionTest(Case):
@@ -350,7 +353,7 @@ class TheDefinitionTest(Case):
                 self.write("docs/a.md", text + "\n")
                 self.assertEqual(self.run_check().returncode, 1 if expected else 0)
                 self.write(findings.FINDINGS, json.dumps([{"problem": text}]))
-                ran = subprocess.run([script, findings.digest(findings.canonical([{"problem": text}]))], cwd=self.wt, capture_output=True, text=True, timeout=60)
+                ran = subprocess.run([script, findings.digest(findings.canonical([{"problem": text}]))], cwd=self.wt, capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(ran.returncode, 0, ran.stderr)
                 self.assertEqual(json.loads(ran.stdout)["holdout"], [0] if expected else [])
         self.assertIs(findings.HoldoutNames, load(SCRIPT).HoldoutNames)

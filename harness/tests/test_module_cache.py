@@ -9,6 +9,9 @@ import sys
 import tempfile
 import unittest
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "harness"))
 from checkout_env import checkout_env
@@ -16,7 +19,7 @@ from checkout_env import checkout_env
 
 class ModuleCacheTests(unittest.TestCase):
     def run_command(self, args, cwd, env):
-        result = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, timeout=30)
+        result = subprocess.run(args, cwd=cwd, env=env, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(result.returncode, 0, f"{args}\n{result.stdout}{result.stderr}")
         return result.stdout.strip()
 

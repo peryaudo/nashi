@@ -6,6 +6,10 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
 
 CHECK = Path(__file__).resolve().parents[2] / "tools" / "api-docs-check"
 AREA = "Example/Feature"
@@ -56,7 +60,7 @@ class APIDocsCheckTests(unittest.TestCase):
 
     def judge(self, status, *diagnostics, inherited=(), later=(), mode="--check"):
         result = subprocess.run([CHECK, mode], cwd=self.root, capture_output=True,
-                                text=True, timeout=10)
+                                text=True, timeout=HANG_LIMIT)
         self.assertEqual(result.returncode, status, result.stderr)
         self.assertEqual(result.stderr.splitlines(), list(diagnostics))
         self.assertEqual(result.stdout.splitlines(),
@@ -220,7 +224,7 @@ class APIDocsCheckTests(unittest.TestCase):
                 else:
                     os.mkfifo(self.docs)
                 result = subprocess.run([CHECK, "--check"], cwd=self.root, capture_output=True,
-                                        text=True, timeout=10)
+                                        text=True, timeout=HANG_LIMIT)
                 self.assertEqual(result.returncode, 2, result.stderr)
                 self.assertTrue(result.stderr.startswith(
                     "api-docs-check: api-docs/Example.json cannot be read: "), result.stderr)

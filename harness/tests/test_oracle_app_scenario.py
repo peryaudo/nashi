@@ -17,6 +17,9 @@ import tarfile
 import unittest
 from unittest.mock import Mock, patch
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
 import app_scenario
@@ -374,7 +377,7 @@ class ScenarioTests(unittest.TestCase):
             self.assertTrue((app / "src/Sources/MinimalApp/main.swift").is_file())
             self.assertTrue((app / "src/OracleInfo.plist").is_file())
             planned = subprocess.run([str(ROOT / "nashi"), "build", str(project.parent), "--plan", "--json"],
-                                     capture_output=True, text=True, timeout=10)
+                                     capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(planned.returncode, 0, planned.stderr)
             target, = json.loads(planned.stdout)["targets"]
             self.assertEqual(target["sources"], ["Sources/MinimalApp/main.swift"])
@@ -497,7 +500,7 @@ class ScenarioTests(unittest.TestCase):
             app = Path(scratch, "app")
             replay_fixture(app)
             nashi = Path(scratch, "nashi")
-            for life in ("exit 1", "sleep 30"):
+            for life in ("exit 1", f"exec sleep {HANG_LIMIT}"):
                 nashi.write_text(f"""#!/bin/sh
 if [ $1 = tree ]; then exit 1; fi
 if [ $1 = run ]; then
@@ -537,7 +540,7 @@ fi
         self.assertEqual(error.getvalue(), "app-scenario: nashi build failed (exit 37)\n")
         build.assert_called_once_with([str(ROOT / "nashi"), "build", str(source)],
                                       cwd=unittest.mock.ANY, env=None, stdout=subprocess.PIPE,
-                                      text=True, timeout=180)
+                                      text=True, timeout=180)  # limit: the call the mock expects
 
     def test_fixture_replay_uses_ignored_directory(self):
         runner = runpy.run_path(str(ROOT / "tools/app-scenario"))
@@ -696,9 +699,9 @@ fi
             executable = Path(tmp) / "snapshot-selection"
             subprocess.run(["swiftc", str(ROOT / "oracle/OracleHost/Sources/AppScenario/SnapshotSelection.swift"),
                             str(ROOT / "harness/tests/ScenarioSnapshotSelectionTests.swift"),
-                            "-o", str(executable)], check=True, timeout=60)
+                            "-o", str(executable)], check=True, timeout=HANG_LIMIT)
             subprocess.run([str(executable), str(ROOT / "apps/clean-architecture-swiftui/scenario.json")],
-                           check=True, timeout=10)
+                           check=True, timeout=HANG_LIMIT)
 
     def test_invalid_inputs(self):
         base = {"version": 1, "project": "Example.xcodeproj", "target": "Example",
@@ -972,7 +975,7 @@ fi
             installed = subprocess.CompletedProcess([], 0, plistlib.dumps(
                 {"dev.nashi.OracleScenario": {}, app_tree.BUNDLE_ID: {}}), b"")
 
-            def simctl(arguments, what, timeout=600):
+            def simctl(arguments, what, timeout=HANG_LIMIT):
                 if arguments[0] == "uninstall":
                     removed.append(arguments[1:])
                 return "installed apps"
@@ -1013,13 +1016,13 @@ fi
 
 def request_live(app, *, steps=None, fixture=False, source_directory=None):
     args = [str(ROOT / "harness/oracle-request"), "--kind", "app-scenario",
-            "--checkout-daemon", "--timeout", "21600"]
+            "--checkout-daemon", "--timeout", str(24 * HANG_LIMIT)]
     args += ["--source-directory", source_directory] if source_directory else ["--app", app]
     if steps is not None:
         args += ["--steps", str(steps)]
     if fixture:
         args.append("--fixture")
-    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=21660)
+    return subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=25 * HANG_LIMIT)
 
 
 def compare_live_minimal(diagnostic, *, interactions=False):
@@ -1059,7 +1062,7 @@ def compare_live_minimal(diagnostic, *, interactions=False):
         args = (["--source-directory", relative] if interactions else
                 [app.name, "--steps", "0", "--fixture"])
         result = subprocess.run([str(ROOT / "tools/app-scenario"), *args], cwd=ROOT,
-                                capture_output=True, text=True, timeout=300)
+                                capture_output=True, text=True, timeout=HANG_LIMIT)
         print(result.stdout, end="")
         if result.stderr:
             print(result.stderr, end="")

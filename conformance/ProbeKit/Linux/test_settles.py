@@ -23,6 +23,9 @@ import tempfile
 import unittest
 import unittest.mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -263,7 +266,7 @@ class Settles(unittest.TestCase):
         made.replace(table, b"// SPDX-License-Identifier: Apache-2.0\n")
         command = [compiler, "-frontend", "-c", "-diagnostic-style", "llvm", "-primary-file",
                    *files, table, "-o", os.path.join(self.home, "a.o")]
-        build = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        build = subprocess.run(command, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(build.returncode, 1, build.stderr)
         blamed, stray = made.blame({"diagnostics": made.log_diagnostics(build.stderr)}, probes, table, [])
         self.assertEqual(stray, [])
@@ -284,7 +287,7 @@ class Settles(unittest.TestCase):
         # The subsequent build of the merged share's remaining probe succeeds.
         survivor = subprocess.run([compiler, "-frontend", "-c", "-primary-file", files[2], table,
                                    "-o", os.path.join(self.home, "c.o")],
-                                  capture_output=True, text=True, timeout=30)
+                                  capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(survivor.returncode, 0, survivor.stderr)
 
     def test_import_resolution_preserves_real_frontend_verdicts_and_diagnostics(self):
@@ -307,7 +310,7 @@ class Settles(unittest.TestCase):
         made.replace(table, b"// SPDX-License-Identifier: Apache-2.0\n")
         command = [compiler, "-frontend", "-c", "-diagnostic-style", "llvm", "-primary-file",
                    *files, table, "-o", os.path.join(self.home, "a.o")]
-        build = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        build = subprocess.run(command, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(build.returncode, 1, build.stderr)
         diagnostics = made.log_diagnostics(build.stderr)
         log = os.path.join(self.home, "build.log")
@@ -333,13 +336,13 @@ class Settles(unittest.TestCase):
             # Once the missing imports are removed, the other failing probe is found by the build.
             remaining = subprocess.run([compiler, "-frontend", "-c", "-diagnostic-style", "llvm",
                                         "-primary-file", *files[2:], table, "-o", os.path.join(self.home, "c.o")],
-                                       capture_output=True, text=True, timeout=30)
+                                       capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(remaining.returncode, 1, remaining.stderr)
             more, stray = made.blame({"diagnostics": made.log_diagnostics(remaining.stderr)}, probes, table, [])
             self.assertEqual(stray, [])
             blamed.update(more)
             survivor = subprocess.run([compiler, "-frontend", "-c", "-primary-file", files[3], table,
-                                       "-o", os.path.join(self.home, "d.o")], capture_output=True, text=True, timeout=30)
+                                       "-o", os.path.join(self.home, "d.o")], capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertEqual(survivor.returncode, 0, survivor.stderr)
             results.append(blamed)
         expected["Mod/Area/c"] = "conformance/probes/Mod/Area/c.swift:2:12: error: cannot find 'missingC' in scope"
@@ -380,7 +383,7 @@ class Settles(unittest.TestCase):
         # real compiler must take the full path and preserve that diagnostic as well.
         probes[0] = runner.Probe(probes[0].id, False, "a", b"// SPDX-License-Identifier: Apache-2.0\nfunc a() { let x = }\n")
         made.replace(files[0], probes[0].source)
-        build = subprocess.run(command, capture_output=True, text=True, timeout=30)
+        build = subprocess.run(command, capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(build.returncode, 1, build.stderr)
         made.replace(log, (runner.FAILED_FRONTEND + "\n" + shlex.join(command) + "\n" + build.stderr).encode())
         answer = {"log": log, "diagnostics": made.log_diagnostics(build.stderr)}

@@ -147,7 +147,7 @@ class Command(Goldens):
         refused("conformance/holdout is missing")
 
     def test_it_takes_no_option_but_the_tree(self):
-        for extra in (("--filter", "M/A"), ("--holdout",), ("--ratchet",), ("--move-quarantine",), ("--no-write",), ("--json",), ("--timeout", "3")):
+        for extra in (("--filter", "M/A"), ("--holdout",), ("--ratchet",), ("--move-quarantine",), ("--no-write",), ("--json",), ("--timeout", "3")):  # limit: rejected input, nothing runs
             code, out = run(self.tree, "--goldens", *extra)
             self.assertEqual(code, 2, (extra, out))
             self.assertIn("it takes --root, not %s" % extra[0], out)

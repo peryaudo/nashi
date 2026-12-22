@@ -13,13 +13,16 @@ import sys
 import tempfile
 import unittest
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import judge  # noqa: E402
 from test_conform import ALL_MODES, CONFORM, GATE, SECRET, Case, Tree  # noqa: E402
 
 PUBLIC, HOLDOUT = judge.PUBLIC, judge.HOLDOUT
-TIME_LIMIT = 20
+TIME_LIMIT = HANG_LIMIT
 PROBES = {PUBLIC: "conformance/probes", HOLDOUT: "conformance/holdout"}
 
 

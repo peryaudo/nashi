@@ -24,6 +24,9 @@ import tracemalloc
 import unittest
 import unittest.mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -459,7 +462,7 @@ class Documents(RunnerCase):
             self.tree.probe("Mod/Area/" + name, behave, extra="DOES_NOT_COMPILE" if name == "broken" else "")
             self.tree.golden("Mod/Area/" + name)
         self.tree.probe("Mod/Area/new")
-        self.tree.run(timeout=5)
+        self.tree.run(timeout=5)  # limit: the late probe runs it out
         judged = self.tree.judged()
         self.assertEqual(judged["Mod/Area/fine"], ("PASS", []))
         self.assertEqual(judged["Mod/Area/traps"], ("TRAP", ['unimplemented: "UIView.convert(_:to:) (a name) "']))
@@ -560,8 +563,8 @@ class Documents(RunnerCase):
         self.tree.probe("Mod/Area/a_hangs", "hang")
         self.tree.probe("Mod/Area/b_fine")
         made = self.tree.new_runner()
-        made.launch_allowance, made.wall_bound = 0.3, 0.2
-        made.run(timeout=0.2).close()
+        made.launch_allowance, made.wall_bound = 0.3, 0.2  # limit: the host that never ends runs it out
+        made.run(timeout=0.2).close()  # limit: the host that never ends runs it out
         document = self.tree.document("Mod/Area/a_hangs")
         self.assertEqual(document["status"], "timeout")
         self.assertIn("was killed", document["detail"])
@@ -570,14 +573,14 @@ class Documents(RunnerCase):
     def test_no_host_is_killed_before_the_wall_clock_bound_of_a_probe(self):
         self.tree.probe("Mod/Area/a_waits", "waits-long")
         made = self.tree.new_runner()
-        made.launch_allowance, made.wall_bound = 0.3, 30.0
+        made.launch_allowance, made.wall_bound = 0.3, HANG_LIMIT  # limit: the allowance is shorter than the wait it must not cut
         made.run(timeout=0.2).close()
         self.assertNotIn("status", self.tree.document("Mod/Area/a_waits"))
 
     def test_a_timeout_gives_the_counted_and_the_waiting_time(self):
         self.tree.probe("Mod/Area/a_late", "timeout")
         self.tree.probe("Mod/Area/b_bound", "past-the-bound")
-        self.tree.run(timeout=5)
+        self.tree.run(timeout=5)  # limit: input, stated back in the detail
         late = self.tree.document("Mod/Area/a_late")
         self.assertEqual((late["status"], late["detail"]), ("timeout", "the probe ran longer than 5 seconds: "
                          "30.010 seconds counted, 2.500 seconds more waiting for a processor"))
@@ -622,7 +625,7 @@ class Launch(RunnerCase):
         self.tree.write("oracle/ORACLE_ENV.json", json.dumps({"timezone": "Asia/Tokyo"}))
         os.environ["LC_NUMERIC"] = "de_DE"
         self.addCleanup(os.environ.pop, "LC_NUMERIC")
-        self.tree.run(timeout=2.5)
+        self.tree.run(timeout=2.5)  # limit: input, stated back as timeout_ms
         self.assertEqual(self.tree.launches()[-1]["SWIFT_DETERMINISTIC_HASHING"], "1")
         launch = self.tree.launches()[-1]
         self.assertEqual(launch["plan"][0], "plan 2")
@@ -786,10 +789,10 @@ class Build(RunnerCase):
         fixture = self.tree.write("Fixture.swift", "public struct Payload: BitwiseCopyable { public let value: Int; public init() { value = 1 } }\n")
         client = self.tree.write("Client.swift", "import Fixture\npublic func client() { let payload = Payload(); print(payload) }\n")
         built = subprocess.run(base + ["-enable-library-evolution", "-emit-module", "-module-name", "Fixture", fixture,
-                                       "-emit-module-path", self.tree.path("Fixture.swiftmodule")], capture_output=True, text=True, timeout=60)
+                                       "-emit-module-path", self.tree.path("Fixture.swiftmodule")], capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(built.returncode, 0, built.stderr)
         failed = subprocess.run(base + ["-I", self.tree.root, "-emit-object", "-parse-as-library", "-Onone", client,
-                                        "-o", self.tree.path("Client.o")], capture_output=True, text=True, timeout=60, preexec_fn=runner.no_core)
+                                        "-o", self.tree.path("Client.o")], capture_output=True, text=True, timeout=HANG_LIMIT, preexec_fn=runner.no_core)
         self.assertEqual(failed.returncode, -6, failed.stderr)
         assertion = next(line for line in failed.stderr.splitlines() if "Assertion" in line and "failed" in line)
         context = [line for line in failed.stderr.splitlines() if "While " in line]
@@ -2135,7 +2138,7 @@ class Command(unittest.TestCase):
             ([], None, (runner.PUBLIC,), "plain", True, False),
             (["--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True, False),
             (["--filter", "Mod", "--" + HELD], "Mod", both, "plain", True, False),
-            (["--filter", "Mod", "--" + HELD, "--no-write", "--timeout", "2"], "Mod", both, "plain", False, False),
+            (["--filter", "Mod", "--" + HELD, "--no-write", "--timeout", "2"], "Mod", both, "plain", False, False),  # limit: input of the parsed command
             (["--record"], None, (runner.PUBLIC,), "plain", True, True),
             (["--record", "--" + HELD], None, both, "plain", True, True),
             (["--record", "--filter", "Mod/Area/"], "Mod/Area", (runner.PUBLIC,), "plain", True, True),

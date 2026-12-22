@@ -8,6 +8,9 @@ import tempfile
 import textwrap
 import unittest
 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import check_details
@@ -25,7 +28,7 @@ class InPartsTest(unittest.TestCase):
             f.write("import os, sys, unittest\nsys.path.insert(0, %r)\nimport in_parts\nLOG = %r\n" % (HERE, os.path.join(home.name, "log"))
                     + "def ran(name):\n    with open(LOG, 'a') as f:\n        f.write(name + ' %d\\n' % os.getpid())\n"
                     + textwrap.dedent(body) + "\nif __name__ == '__main__':\n    " + end + "\n")
-        done = subprocess.run([sys.executable, "-B", path, *arguments], capture_output=True, text=True, timeout=60)
+        done = subprocess.run([sys.executable, "-B", path, *arguments], capture_output=True, text=True, timeout=HANG_LIMIT)
         log = []
         if os.path.exists(os.path.join(home.name, "log")):
             with open(os.path.join(home.name, "log")) as f:

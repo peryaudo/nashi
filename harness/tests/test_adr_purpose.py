@@ -5,6 +5,10 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
 
 HARNESS = Path(__file__).resolve().parents[1]
 VALID = "## ADR-0001 — Title\n\n- Purpose: Record the reason.\n"
@@ -24,7 +28,7 @@ class AdrPurposeTest(unittest.TestCase):
 
     def run_command(self, *args):
         return subprocess.run(args, cwd=self.root, env=self.env, capture_output=True,
-                              text=True, timeout=10)
+                              text=True, timeout=HANG_LIMIT)
 
     def git(self, *args):
         result = self.run_command("git", *args)

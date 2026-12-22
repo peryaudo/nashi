@@ -17,6 +17,9 @@ import sys
 import unittest
 import unittest.mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -116,7 +119,7 @@ if kind is not None:
 first = not os.path.exists(os.path.join(root, "slot-%s-%d.seen" % (kind, slot)))
 open(os.path.join(root, "slot-%s-%d.seen" % (kind, slot)), "w").close()
 fcntl.flock(lock, fcntl.LOCK_UN)
-meeting = time.monotonic() + 30
+meeting = time.monotonic() + HANG_LIMIT
 while waits and not os.path.exists(os.path.join(root, "meet.met")) and time.monotonic() < meeting:
     time.sleep(0.05)
 if waits and not os.path.exists(os.path.join(root, "meet.met")):
@@ -140,7 +143,7 @@ if slot_mode == "ended %d" % slot and first:
     finish()
     print(json.dumps({"id": "x", "slot": slot, "build": kind, "cpus": 4, "build_ok": False, "tests_ok": None, "ok": False, "diagnostics": [], "log": log, "tail": ""}))
     sys.exit(3)
-'''
+'''.replace("HANG_LIMIT", str(HANG_LIMIT))
 
 GATEWAY = swapped(stand.GATEWAY, ("root = os.getcwd()\n", "root = os.getcwd()\n" + PREAMBLE),
                   ('stage = os.path.join(root, "conformance", "ProbeKit", "Linux", "Stage")', "stage = os.path.join(root, *STAGE_PARTS)"),

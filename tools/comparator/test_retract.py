@@ -15,6 +15,9 @@ import tempfile
 import unittest
 import unittest.mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -307,7 +310,7 @@ class Command(unittest.TestCase):
                      ("--retract-chance-passes", "--holdout", "--adr", "56", "--record"),
                      ("--retract-chance-passes", "--holdout", "--adr", "x")):
             with self.subTest(args=args):
-                done = subprocess.run([sys.executable, "-B", CONFORM] + list(args), capture_output=True, text=True, timeout=60)
+                done = subprocess.run([sys.executable, "-B", CONFORM] + list(args), capture_output=True, text=True, timeout=HANG_LIMIT)
                 self.assertEqual(done.returncode, 2, done.stderr)
                 self.assertNotIn("Traceback", done.stderr)
 

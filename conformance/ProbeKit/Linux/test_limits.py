@@ -20,6 +20,9 @@ import time
 import unittest
 from unittest import mock
 
+sys.path.append(os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "..", "..", "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
@@ -342,7 +345,7 @@ class Ended(LimitsCase):
         # Each line with which the real one refuses or cannot run a command is such a line.
         for arguments, environment in ((["nashi-no-such-command"], {}), (["true"], {"NASHI_MEM_MAX": "lots"}), (["true"], {"NASHI_TASKS_MAX": "0"}), ([], {})):
             env = {name: value for name, value in os.environ.items() if not name.startswith("NASHI_")}
-            done = subprocess.run([LIMITED] + arguments, cwd=self.tree.root, env=dict(env, **environment), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+            done = subprocess.run([LIMITED] + arguments, cwd=self.tree.root, env=dict(env, **environment), stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=HANG_LIMIT)
             self.assertNotEqual(done.returncode, 0)
             lines = [line for line in done.stderr.splitlines() if line != runner.LIMITER_FALLBACK]
             self.assertEqual(len(lines), 1, done.stderr)
@@ -849,7 +852,7 @@ class Limited(unittest.TestCase):
     def call(self, arguments, **environment):
         env = {name: value for name, value in os.environ.items() if not name.startswith("NASHI_")}
         env.update(environment)
-        done = subprocess.run([LIMITED] + arguments, cwd=self.directory, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=120)
+        done = subprocess.run([LIMITED] + arguments, cwd=self.directory, env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=HANG_LIMIT)
         return done.returncode, done.stdout, done.stderr
 
     def test_it_says_what_it_gives(self):
@@ -882,7 +885,7 @@ class Limited(unittest.TestCase):
         status, out, err = self.call(["nashi-no-such-command"])
         self.assertEqual(status, 127)
         self.assertIn("harness/limited: nashi-no-such-command: command not found\n", err)
-        done = subprocess.run([LIMITED, "cat"], cwd=self.directory, input="passed on\n", capture_output=True, text=True, timeout=120)
+        done = subprocess.run([LIMITED, "cat"], cwd=self.directory, input="passed on\n", capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual((done.returncode, done.stdout), (0, "passed on\n"))
 
     def scoped(self):
@@ -944,15 +947,15 @@ class Limited(unittest.TestCase):
                   "os.fstat(int(sys.argv[1]))\n"
                   "print(os.getpid(), os.getsid(0), os.getpgrp(), flush=True)\n"
                   "os.close(int(sys.argv[1]))\n"
-                  "time.sleep(3)\n")
-        process = subprocess.Popen([LIMITED, sys.executable, "-c", script, str(passed)], cwd=self.directory, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                  "sys.stdin.read()\n")
+        process = subprocess.Popen([LIMITED, sys.executable, "-c", script, str(passed)], cwd=self.directory, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, start_new_session=True, pass_fds=(passed,))
         self.addCleanup(process.kill)
         os.close(passed)
         # The command alone holds the file: when it closes it, nothing of harness/limited keeps it open.
-        self.assertEqual(self.read_within(held, 30), b"")
+        self.assertEqual(self.read_within(held, HANG_LIMIT), b"")
         self.assertIsNone(process.poll(), "the file was closed only when the command had ended")
-        out, err = process.communicate(timeout=60)
+        out, err = process.communicate(timeout=HANG_LIMIT)
         self.assertEqual((process.returncode, out, err), (0, "%d %d %d\n" % (process.pid, process.pid, process.pid), ""))
 
     def test_a_command_that_waits_for_its_children_is_not_kept_waiting(self):
@@ -960,7 +963,7 @@ class Limited(unittest.TestCase):
         started = time.monotonic()
         status, out, err = self.call(["sh", "-c", "sleep 0.1 & wait; echo waited"])
         self.assertEqual((status, out, err), (0, "waited\n", ""))
-        self.assertLess(time.monotonic() - started, 30)
+        self.assertLess(time.monotonic() - started, 30)  # limit: asserts how soon the command answers
 
     def test_a_signal_sent_to_harness_limited_reaches_the_command(self):
         self.scoped()
@@ -970,7 +973,7 @@ class Limited(unittest.TestCase):
         self.addCleanup(process.kill)
         self.assertTrue(self.wait_for(lambda: os.path.exists(ready)))
         process.send_signal(signal.SIGTERM)
-        self.assertEqual(process.wait(30), 5)
+        self.assertEqual(process.wait(HANG_LIMIT), 5)
 
     @staticmethod
     def read_within(descriptor, seconds):
@@ -980,7 +983,7 @@ class Limited(unittest.TestCase):
         data = b""
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
-            if select.select([descriptor], [], [], 0.1)[0]:
+            if select.select([descriptor], [], [], 0.1)[0]:  # limit: one round of the polling loop
                 piece = os.read(descriptor, 4096)
                 if not piece:
                     return data
@@ -988,7 +991,7 @@ class Limited(unittest.TestCase):
         return None
 
     @staticmethod
-    def wait_for(condition, seconds=30.0):
+    def wait_for(condition, seconds=HANG_LIMIT):
         deadline = time.monotonic() + seconds
         while time.monotonic() < deadline:
             value = condition()

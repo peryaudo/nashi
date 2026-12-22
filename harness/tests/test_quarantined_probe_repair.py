@@ -22,6 +22,9 @@ import unittest
 
 from flow_steps import Steps
 
+sys.path.append(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+from hang_limit import HANG_LIMIT
+
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 WORKFLOWS = os.path.join(ROOT, "harness", "flows")
@@ -96,7 +99,7 @@ class QuarantinedProbeRepairTest(unittest.TestCase):
             self.assertEqual(len([h for h in headings if h.startswith("## %s " % adr)]), 1, adr)
 
     def test_the_discard_command_exists(self):
-        ran = subprocess.run([os.path.join(ROOT, "tools", "conform"), "--help"], capture_output=True, text=True, timeout=60)
+        ran = subprocess.run([os.path.join(ROOT, "tools", "conform"), "--help"], capture_output=True, text=True, timeout=HANG_LIMIT)
         self.assertEqual(ran.returncode, 0, ran.stderr[-2000:])
         self.assertRegex(ran.stdout, r"(^|\s)--discard PROBE\b")
 

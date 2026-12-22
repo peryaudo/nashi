@@ -19,6 +19,9 @@ import unittest
 from unittest.mock import patch
 import warnings
 
+sys.path.append(str(Path(__file__).resolve().parents[2] / "harness"))
+from hang_limit import HANG_LIMIT
+
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 SPIN_S = 4.0
@@ -30,7 +33,7 @@ os.sched_setaffinity(0, {{processor}})
 with open("/proc/self/cgroup") as f:
     group = f.read()
 open(os.path.join(directory, name + ".ready"), "w").close()
-end = time.monotonic() + 120
+end = time.monotonic() + {HANG_LIMIT}
 while not os.path.exists(os.path.join(directory, "go")):
     if time.monotonic() > end:
         sys.exit("no go")
@@ -47,7 +50,7 @@ os.replace(os.path.join(directory, name + ".tmp"), os.path.join(directory, name)
 def has_scopes():
     try:
         return subprocess.run(["systemd-run", "--user", "--scope", "-q", "true"], stdin=subprocess.DEVNULL,
-                              capture_output=True, timeout=60).returncode == 0
+                              capture_output=True, timeout=HANG_LIMIT).returncode == 0
     except (OSError, subprocess.TimeoutExpired):
         return False
 
@@ -59,7 +62,7 @@ def load(name, path):
     return module
 
 
-def wait_for(path, seconds=120):
+def wait_for(path, seconds=HANG_LIMIT):
     end = time.monotonic() + seconds
     while not path.exists():
         if time.monotonic() > end:
@@ -113,7 +116,7 @@ class RunPriorityTest(unittest.TestCase):
         for name in ("first", "other"):
             run = Path(self.dispatch.RUNS, name, "meta.json")
             pid = self.dispatch.read_json(str(run), {}).get("reaper")
-            end = time.monotonic() + 60
+            end = time.monotonic() + HANG_LIMIT
             while pid and self.dispatch.alive(pid) and time.monotonic() < end:
                 try:
                     os.waitpid(pid, os.WNOHANG)
@@ -134,25 +137,25 @@ class RunPriorityTest(unittest.TestCase):
                                       start_new_session=True)
         daemon = None
         try:
-            end = time.monotonic() + 60
+            end = time.monotonic() + HANG_LIMIT
             while not (owner.exists() and owner.read_text().strip()):
                 self.assertIsNone(client.poll(), (self.root / "daemon.log").read_text())
                 self.assertLess(time.monotonic(), end, "no daemon took the lock")
                 time.sleep(0.05)
             daemon = int(owner.read_text())
             normal = subprocess.run(["systemd-run", "--user", "--quiet", "--collect", "--wait", "--pipe", "nice"],
-                                    capture_output=True, text=True, check=True, timeout=60).stdout
+                                    capture_output=True, text=True, check=True, timeout=HANG_LIMIT).stdout
             self.assertNotEqual(daemon, client.pid)
             self.assertEqual(os.getpriority(os.PRIO_PROCESS, daemon), int(normal))
             # The end of the run kills the client; the service goes on.
             client.kill()
-            client.wait(timeout=30)
+            client.wait(timeout=HANG_LIMIT)
             time.sleep(1)
             self.assertTrue(Path(f"/proc/{daemon}").exists())
         finally:
             if client.poll() is None:
                 client.kill()
-                client.wait(timeout=30)
+                client.wait(timeout=HANG_LIMIT)
             if daemon is not None:
                 try:
                     os.kill(daemon, signal.SIGTERM)
