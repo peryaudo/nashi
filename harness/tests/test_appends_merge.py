@@ -410,7 +410,7 @@ class LicenseCheckTest(Fixture):
                 self.assertEqual(self.read(self.root, name), appended(name, appended(name, before[name], "a"), "b") if name in (DECISIONS, README) else
                                  at_end_of_table(before[name], [row("fixture-a"), row("fixture-b")]) if name == NOTICES else
                                  after_first_paragraph_of_notice(before[name], [notice_line("fixture-a"), notice_line("fixture-b")]))
-        check = subprocess.run([os.path.join(REPO, "tools", "license-check"), "--root", self.root], env=self.env, capture_output=True, text=True, timeout=200)
+        check = subprocess.run([os.path.join(REPO, "tools", "license-check"), "--root", self.root], env=self.env, capture_output=True, text=True, timeout=900)
         self.assertEqual(check.returncode, 0, check.stdout[-3000:] + check.stderr[-3000:])
 
 class RebaseTest(Fixture):

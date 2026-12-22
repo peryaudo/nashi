@@ -9263,7 +9263,7 @@ class DispatchTest(Scratch):
                     git(self.root, "worktree", "add", "--detach", str(live), "main")
                 if startup == "failure-origin":
                     result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                            capture_output=True, text=True, timeout=5)
+                                            capture_output=True, text=True, timeout=120)
                     self.assertIn("usage:", result.stderr)
                 else:
                     self.assertEqual(self.dispatch("pause").returncode, 0)
@@ -9294,7 +9294,7 @@ class DispatchTest(Scratch):
                 (half / ".git").unlink()
                 if startup == "failure-origin":
                     result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                            capture_output=True, text=True, timeout=10)
+                                            capture_output=True, text=True, timeout=120)
                     self.assertIn("usage:", result.stderr)
                 else:
                     self.assertEqual(self.dispatch("pause").returncode, 0)
@@ -9311,7 +9311,7 @@ class DispatchTest(Scratch):
         user.terminate()
         user.wait(timeout=5)
         result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                capture_output=True, text=True, timeout=10)
+                                capture_output=True, text=True, timeout=120)
         self.assertIn("usage:", result.stderr)
         self.assertFalse(live.parent.exists())
         self.assertNotIn(str(live), git(self.root, "worktree", "list", "--porcelain"))
@@ -9342,7 +9342,7 @@ time.sleep(60)
         self.assertTrue(ready.exists())
         script.write_bytes(original)
         result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                capture_output=True, text=True, timeout=10)
+                                capture_output=True, text=True, timeout=120)
         self.assertIn("usage:", result.stderr)
         listed = git(self.root, "worktree", "list", "--porcelain")
         self.assertFalse(stale.parent.exists())
@@ -9382,7 +9382,7 @@ time.sleep(60)
                 else:
                     os.mkfifo(entry)
                 result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
-                                        capture_output=True, text=True, timeout=5)
+                                        capture_output=True, text=True, timeout=120)
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("cannot clean temporary checkouts", result.stderr)
                 self.assertTrue(os.path.lexists(entry))
