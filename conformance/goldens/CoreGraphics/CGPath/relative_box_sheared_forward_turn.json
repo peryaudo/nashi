@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_box_sheared_forward_turn",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-127.614237, -100.0, 255.228475, 200.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-111.82789, -100.0, 223.65578, 200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bacd79fc580c0721eac8211c9fd045c15ffda8a1bd82ed68818359077db0c87"
+}

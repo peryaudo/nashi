@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/copper_heron_circling_lantern",
+  "records": [
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-56.568542, -40.0, 113.137085, 80.0]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-50.002943, -40.0, 100.005885, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51f1aa6b6eab8d8f9ef41fcd9da97f59f5beb128392bbd4d21ffa022a5e6f000"
+}
