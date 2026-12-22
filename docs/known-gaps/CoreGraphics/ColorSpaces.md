@@ -18,7 +18,7 @@ curve or table tags, so another color library cannot convert colors with them.
 The oracle records converted components; the target ends with `nashiUnimplemented`.
 
 - `CGColor.converted(to:intent:options:)` from Display P3, BT.2020, BT.709, HDR and other wide
-  spaces, generic CMYK, generic XYZ and generic linear RGB: `icc_color_roundtrip_1`,
+  spaces, generic CMYK and generic XYZ: `icc_color_roundtrip_1`,
   `icc_color_roundtrip_2`, `icc_color_roundtrip_3`, `icc_color_roundtrip_4`,
   `icc_color_roundtrip_5`, `icc_color_roundtrip_cmyk`, `icc_color_roundtrip_xyz`.
   Display P3 has since gained a conversion among RGB and gray spaces
