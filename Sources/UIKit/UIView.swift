@@ -1224,6 +1224,9 @@ open class UIWindow: UIView {
 
     internal private(set) static weak var keyWindow: UIWindow?
     private var hiddenWhileKey = false
+    private struct Shown { weak var window: UIWindow? }
+    // Back to front: the window shown last is last.
+    private static var shownWindows: [Shown] = []
     internal weak var focusedResponder: UIResponder?
     private var controller: UIViewController?
     private var presentedController: UIViewController?
@@ -1427,6 +1430,8 @@ open class UIWindow: UIView {
                 }
             } else {
                 windowScene?.rememberShownWindow(self)
+                Self.shownWindows.removeAll { $0.window == nil || $0.window === self }
+                Self.shownWindows.append(Shown(window: self))
                 hasEstablishedSafeArea = true
                 refreshRetainedSafeAreaInsets()
                 presentRoot()
@@ -1613,6 +1618,7 @@ open class UIWindow: UIView {
         RunLoop.main.perform { [weak self, weak controller] in
             MainActor.assumeIsolated {
                 guard let self, let controller else { return }
+                Self.layOutPendingAppearances()
                 self.layoutIfNeeded()
                 RunLoop.main.perform { [weak self, weak controller] in
                     MainActor.assumeIsolated {
@@ -1629,6 +1635,13 @@ open class UIWindow: UIView {
             insertSubview(container, belowSubview: added)
         } else {
             addSubview(container)
+        }
+    }
+    // Windows whose roots are appearing lay out front to back.
+    private static func layOutPendingAppearances() {
+        for window in shownWindows.reversed().compactMap(\.window)
+        where window.appearancePending && window.appearanceReady && !window.appearanceLaidOut {
+            window.layoutIfNeeded()
         }
     }
     private func reattachCurrentRoot() {
