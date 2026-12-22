@@ -903,16 +903,32 @@ final class UIKitImportTests: XCTestCase {
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             defer { try? FileManager.default.removeItem(at: directory) }
             let png = UIImage(cgImage: source).pngData()!
-            for (name, scale) in [("a.png", 1.0), ("a@2x.png", 2), ("a@3x.png", 3), ("b@2x", 2), ("a@2x.more.png", 1)] {
-                let path = directory.appendingPathComponent(name).path
-                try png.write(to: URL(fileURLWithPath: path))
-                let image = UIImage(contentsOfFile: path)!
-                expect(image.scale == scale && image.imageOrientation == .up)
-                expect(image.size == CGSize(width: 2 / scale, height: 1 / scale))
-                expect(samples(image) == [255, 0, 0, 255, 0, 0, 255, 255])
+            func path(_ name: String) -> String { directory.appendingPathComponent(name).path }
+            func write(_ name: String) throws { try png.write(to: URL(fileURLWithPath: path(name))) }
+            func loads(_ name: String, scale: CGFloat, _ line: UInt = #line) {
+                let image = UIImage(contentsOfFile: path(name))
+                expect(image?.scale == scale && image?.imageOrientation == .up, line)
+                expect(image?.size == CGSize(width: 2 / scale, height: 1 / scale), line)
+                expect(samples(image!) == [255, 0, 0, 255, 0, 0, 255, 255], line)
             }
-            expect(UIImage(contentsOfFile: directory.appendingPathComponent("a").path) == nil)
-            expect(UIImage(contentsOfFile: directory.appendingPathComponent("none.png").path) == nil)
+            try write("a.png")
+            loads("a.png", scale: 1); loads("a", scale: 1)
+            try write("a@2x.png")
+            loads("a.png", scale: 2); loads("a", scale: 2); loads("a@2x", scale: 2)
+            try write("a@3x.png")
+            loads("a.png", scale: 3); loads("a@2x.png", scale: 2)
+            for (name, scale) in [("b@1x", 1.0), ("c@4x", 4), ("d@2X", 2)] {
+                try write(name + ".png")
+                loads(name + ".png", scale: scale); loads(name, scale: scale)
+            }
+            try write("e@2x.png")
+            expect(UIImage(contentsOfFile: path("e@3x.png")) == nil)
+            try write("f@2x.jpg")
+            expect(UIImage(contentsOfFile: path("f")) == nil)
+            loads("f.jpg", scale: 2)
+            try write("g@2x")
+            loads("g@2x", scale: 2)
+            expect(UIImage(contentsOfFile: path("none.png")) == nil)
             expect(UIImage(contentsOfFile: directory.path) == nil && UIImage(contentsOfFile: "") == nil)
             let damaged = directory.appendingPathComponent("damaged.png")
             try Data("not an image".utf8).write(to: damaged)
@@ -920,14 +936,14 @@ final class UIKitImportTests: XCTestCase {
 
             let turned = UIImage(cgImage: source, scale: 2, orientation: .right)
             let same = turned.preparingThumbnail(of: turned.size)!
-            expect(same.size == turned.size && same.scale == 2 && same.imageOrientation == .up)
-            expect(same.cgImage!.width == 1 && same.cgImage!.height == 2)
+            expect(same.size == turned.size && same.scale == 2 && same.imageOrientation == .right)
+            expect(same.cgImage!.width == 2 && same.cgImage!.height == 1)
             expect(samples(same) == [255, 0, 0, 255, 0, 0, 255, 255])
             let larger = turned.preparingThumbnail(of: CGSize(width: 3, height: 5))!
-            expect(larger.size == CGSize(width: 3, height: 5) && larger.cgImage!.width == 6)
-            let smaller = UIImage(cgImage: source).preparingThumbnail(of: CGSize(width: 1, height: 1))!
+            expect(larger.cgImage!.width == 10 && larger.cgImage!.height == 5)
+            let smaller = UIImage(cgImage: source).preparingThumbnail(of: CGSize(width: 0, height: 0.5))!
             expect(smaller.cgImage!.width == 1 && smaller.cgImage!.height == 1)
-            for size in [CGSize.zero, CGSize(width: -1, height: 1), CGSize(width: 1, height: 0),
+            for size in [CGSize.zero, CGSize(width: -1, height: 1), CGSize(width: 1, height: -1),
                          CGSize(width: CGFloat.nan, height: 1), CGSize(width: 1, height: CGFloat.infinity)] {
                 expect(turned.preparingThumbnail(of: size) == nil)
             }

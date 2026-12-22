@@ -54,11 +54,11 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     public init?(systemName name: String, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(systemName:compatibleWith:)") }
     public init?(systemName name: String, withConfiguration configuration: Configuration?) { nashiUnimplemented("UIImage.init(systemName:withConfiguration:)") }
     public convenience init?(systemName name: String, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(systemName:variableValue:configuration:)") }
-    // UIImage.md, "Files": the path is read as given, and its name gives the scale.
+    // UIImage.md, "Files".
     public init?(contentsOfFile path: String) {
-        guard let data = NSData(contentsOfFile: path), let decoded = UIImage.decode(data as Data) else { return nil }
+        guard let file = UIImage.readFile(at: path), let decoded = UIImage.decode(file.data) else { return nil }
         backing = decoded.image
-        storedScale = UIImage.scale(ofFileAt: path)
+        storedScale = file.scale
         orientation = decoded.orientation
         mode = .automatic
         alignment = .zero
@@ -98,12 +98,21 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         guard let backing else { return nil }
         // What a thumbnail keeps of an animation has not been observed.
         guard frames == nil else { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
-        let width = (size.width * storedScale).rounded(.up), height = (size.height * storedScale).rounded(.up)
-        guard width.isFinite, height.isFinite, width > 0, height > 0 else { return nil }
+        // UIImage.md, "Thumbnails": the longer side of the request bounds the longer stored side.
+        let longest = (max(size.width, size.height) * storedScale).rounded(.up)
+        guard size.width >= 0, size.height >= 0, size.width.isFinite, size.height.isFinite,
+              longest.isFinite, longest > 0 else { return nil }
         // Core Graphics here draws into no wider bitmap.
-        guard width <= 16_384, height <= 16_384 else { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
-        guard let bitmap = nashiBitmap(of: backing, width: Int(width), height: Int(height), opaque: isOpaqueBacking) else { return nil }
-        let image = UIImage(backing: bitmap, scale: storedScale, orientation: .up, mode: mode,
+        guard longest <= 16_384 else { nashiUnimplemented("UIImage.preparingThumbnail(of:)") }
+        let side = Int(longest), long = max(backing.width, backing.height)
+        let width = max(1, side * backing.width / long), height = max(1, side * backing.height / long)
+        let alpha: CGImageAlphaInfo = isOpaqueBacking ? .noneSkipLast : .premultipliedLast
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: space, bitmapInfo: alpha.rawValue) else { return nil }
+        context.draw(backing, in: CGRect(x: 0, y: 0, width: width, height: height))
+        guard let bitmap = context.makeImage() else { return nil }
+        let image = UIImage(backing: bitmap, scale: storedScale, orientation: orientation, mode: mode,
                             alignment: .zero, caps: .zero, resizingMode: .tile)
         image.nashiTint = nashiTint
         image.flips = flips
@@ -220,9 +229,31 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         super.init()
     }
 
-    private static func scale(ofFileAt path: String) -> CGFloat {
-        let name = ((path as NSString).lastPathComponent as NSString).deletingPathExtension
-        return name.hasSuffix("@2x") ? 2 : name.hasSuffix("@3x") ? 3 : 1
+    // The scale a file's name states, from its "@<n>x" suffix in either case.
+    private static func statedScale(_ stem: String) -> CGFloat? {
+        let name = stem.lowercased()
+        return (1...4).first { name.hasSuffix("@\($0)x") }.map { CGFloat($0) }
+    }
+
+    // A name that states no scale stands for its variants too, the screen's
+    // scale of 3 first. A path without an extension stands for a PNG file.
+    private static func readFile(at path: String) -> (data: Data, scale: CGFloat)? {
+        guard !path.isEmpty, !path.hasSuffix("/") else { return nil }
+        let name = path as NSString
+        let given = name.pathExtension
+        let stem = given.isEmpty ? path : name.deletingPathExtension
+        let suffix = given.isEmpty ? "png" : given
+        var candidates: [(path: String, scale: CGFloat)]
+        if let scale = statedScale(stem) {
+            candidates = [("\(stem).\(suffix)", scale)]
+        } else {
+            candidates = [("\(stem)@3x.\(suffix)", 3), ("\(stem)@2x.\(suffix)", 2), ("\(stem).\(suffix)", 1)]
+        }
+        if given.isEmpty { candidates.append((path, statedScale(path) ?? 1)) }
+        for candidate in candidates {
+            if let data = NSData(contentsOfFile: candidate.path) { return (data as Data, candidate.scale) }
+        }
+        return nil
     }
 
     private static func decode(_ data: Data) -> (image: CGImage, orientation: Orientation)? {

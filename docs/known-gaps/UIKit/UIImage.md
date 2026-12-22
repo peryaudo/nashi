@@ -71,7 +71,7 @@ absence of the JournalingSuggestions module, also observed in oracle request
 
 The target implements the construction, attribute, resizing, tint copy and drawing APIs. Encoding
 is partial. The public probes below are unedited and unskipped. The target judge
-(`make conform FILTER=UIKit/UIImage`) reported `public 240/268 PASS (18 FAIL, 10 TRAP)`. IDs are
+(`make conform FILTER=UIKit/UIImage`) reported `public 264/292 PASS (18 FAIL, 10 TRAP)`. IDs are
 relative to `UIKit/UIImage/`. Besides the nine compile probes above, these remain.
 
 ### One sample of a stretched part is between two source pixels
@@ -121,16 +121,23 @@ a cut file the simulator keeps when drawing, and the decoder belongs to `ImageIO
 
 ### Files, thumbnails and right-to-left copies
 
-No public golden records `init(contentsOfFile:)`, the preparation and thumbnail methods or
-`imageFlippedForRightToLeftLayoutDirection()` yet. The target's choices are in "Target
-implementation slice" of the memo, and are open, not verified against the oracle. Two parts have no
-probe, because the item's goal does not name them (inputs in the memo's "Not probed"):
+What the goldens record of `init(contentsOfFile:)`, the thumbnail methods and the completions is in
+"Target implementation slice" of the memo, with the target's choices for the rest; the inputs that
+would settle them are in "Not probed". Two parts have no probe, because the item's goal does not name
+them:
 
 - `preparingForDisplay()`: object and `cgImage` identity, `renderingMode`, `capInsets`, format and
   samples for PNG and JPEG images, and the answer for `UIImage()`. Open, not verified against the
   oracle.
 - `imageFlippedForRightToLeftLayoutDirection()`: identity, the flag and its copies, equality,
   `cgImage`, orientation and drawing. Open, not verified against the oracle.
+
+Open, not verified against the oracle, since the item's probes are all used:
+
+- Files: the order in which variants are searched when the screen's scale is not among them, and
+  suffixes other than `@2x` and `@3x` as variants of a plain name.
+- Thumbnails: a negative height, sides whose ratio leaves less than one pixel, sources that are
+  opaque, translucent, gray, tinted or mirrored, and what becomes of cap and alignment insets.
 
 Besides those:
 

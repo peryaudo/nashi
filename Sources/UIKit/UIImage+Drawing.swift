@@ -57,20 +57,6 @@ extension UIImage {
         context.restoreGState()
     }
 
-    // The stored image drawn upright into a bitmap of `width` by `height` pixels.
-    func nashiBitmap(of image: CGImage, width: Int, height: Int, opaque: Bool) -> CGImage? {
-        let alpha: CGImageAlphaInfo = opaque ? .noneSkipFirst : .premultipliedFirst
-        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
-              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0,
-                                      space: space, bitmapInfo: alpha.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
-        else { return nil }
-        context.translateBy(x: 0, y: CGFloat(height))
-        context.scaleBy(x: 1, y: -1)
-        let stored = nashiOrient(context, into: CGSize(width: width, height: height))
-        context.draw(image, in: CGRect(origin: .zero, size: stored))
-        return context.makeImage()
-    }
-
     // The orientation's map from the stored axes to the displayed ones (D9).
     private var nashiOrientationAxes: (a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat) {
         switch imageOrientation {

@@ -554,20 +554,32 @@ image (U36). In a destination too small for both caps the leading cap keeps its 
 trailing one takes what is left (U38). An inset that is negative or NaN counts as 0, and one
 beyond the image as what remains of the side.
 
-Files, preparation, thumbnails and right-to-left copies. No golden records these members yet;
-where D30–D33 leave a choice, the target takes the one below ("Probe coverage" and "Not probed"
-name the inputs).
-`init(contentsOfFile:)` reads exactly the given path, adding no extension and looking for no
-`@2x` or `@3x` sibling; a file name that ends in `@2x` or `@3x` before its extension gives scale 2
-or 3, any other scale 1; orientation and failures are those of `init(data:)`. The image keeps what
-it decoded and does not read the file again. `preparingForDisplay()` gives a new image with the
-source's backing and attributes, nil for an image without a `CGImage`. A thumbnail is a new 8-bit
-sRGB bitmap of the requested size times the source's scale, each rounded up, with the source drawn
-upright into it, so its orientation is up, whether the size is larger, smaller or equal; it keeps
-scale, rendering mode, tint and the right-to-left flag, and no cap or alignment insets. A size that
-gives no positive finite pixel count on an axis answers nil; more than 16384 pixels on an axis
-traps. Completion handlers are called on a global dispatch queue, never synchronously. The
-right-to-left copy keeps the backing and every attribute, and later copies keep its flag (D11).
+Files. `file_png_*`, `file_jpeg_*`: a path whose name states no scale also finds the `@2x` and
+`@3x` files beside it, and with all three present gives the `@3x` one on the oracle's screen of scale
+3; the chosen file's suffix is the scale. A path without an extension finds PNG files and not JPEG
+files. A path that states a scale reads only that file. `file_other_suffixes`: `@1x`, `@4x` and `@2X`
+give scales 1, 4 and 2. `file_absent`: a missing file, a directory and the empty path give nil.
+`file_damaged_png`, `file_damaged_jpeg`: damaged headers give nil, and so does the cut JPEG, while
+the cut PNG gives its 40×24 image. `file_jpeg_exif_orientation`: the Exif orientation is applied.
+The target looks for `@3x`, `@2x` and then the plain name, and reads a file with no extension by its
+exact path when no PNG file is found. The image keeps what it decoded.
+
+Thumbnails. `thumbnail_*`, `prepare_thumbnail_thread`, `by_preparing_thumbnail`: the stored image is
+scaled so that its longer side has the longer side of the requested size times the scale, rounded
+up, and the other side follows the source's aspect ratio, rounded down; larger requests enlarge it.
+Scale and orientation stay. The bitmap is 8-bit sRGB with `premultipliedLast`. `.zero` and a
+negative width give nil; a zero width with a positive height does not. The target also answers nil
+for a negative height and non-finite sides, uses `noneSkipLast` for an opaque source, gives the
+shorter side at least one pixel, keeps rendering mode, tint and the right-to-left flag, drops cap and
+alignment insets, and traps above 16384 pixels on the longer side.
+
+Completions. `prepare_for_display_thread`, `prepare_thumbnail_thread`: the handler runs off the main
+thread and can run after the call returns. The target calls it on a global dispatch queue.
+`by_preparing_for_display`, `by_preparing_thumbnail`: the `async` forms give the image.
+
+Preparation and right-to-left copies, open where D31 and D33 leave a choice. `preparingForDisplay()`
+gives a new image with the source's backing and attributes, nil for an image without a `CGImage`.
+The right-to-left copy keeps the backing and every attribute, and later copies keep its flag (D11).
 The flag does not take part in equality.
 
 ## Ended the process
@@ -605,14 +617,17 @@ No public golden for this area records a process ending.
   - Placement of the caps in an undersized destination: the exact change between leading and
     trailing caps, whether the trailing cap is clipped or scaled (U38), and unequal, scaled or
     rotated caps. It would take caps with stripes of distinct colors in the 96×80 destination.
-- Files, further inputs (D30): an image loaded from a file and read again after the file changes,
-  and names with a suffix other than `@1x`, `@2x`, `@3x`, `@4x` and `@2X`.
+- Files, further inputs (D30): an image loaded from a file and read again after the file changes;
+  `n.png` with only `n.png` and `n@2x.png` on a screen of another scale, or with `n@1x.png` or `n@4x.png`
+  beside it, which settles the search order and the suffixes searched; a suffix `@5x`; a file
+  without an extension; a damaged variant beside a good plain file.
 - Preparation (D31), no probe: object identity, `cgImage` identity, `renderingMode`, the
   `capInsets` of a resizable source, `cgImage` format and samples of the prepared image of a
   turned, scaled PNG and JPEG image, and nil or not for `UIImage()`. It would take those two images
   and an empty one. `by_preparing_for_display` records only nil or not, size, scale and orientation.
-- Thumbnails (D32), further inputs: a zero height alone, a negative height in a public probe, a
-  wide-color, translucent or animated source, and more than 16384 pixels on an axis.
+- Thumbnails (D32), further inputs: a negative height in a public probe, a source taller than wide,
+  a mirrored orientation, sides whose ratio leaves less than one pixel, an opaque, translucent,
+  gray, wide-color, tinted or animated source, cap insets, and more than 16384 pixels.
 - Right-to-left (D33), no probe: object identity with the source and on a second application, the
   flag, also after `withRenderingMode(_:)` and `withHorizontallyFlippedOrientation()`,
   `isEqual(_:)` of the copy and its source, `cgImage` identity, orientation and samples of
@@ -660,7 +675,7 @@ blend modes, rendering mode and tint, resizable images, PNG and JPEG
 encoding, equality, alignment insets and horizontal flipping. These behaviors
 are represented in the public set as well.
 
-Files, thumbnails and completions (no goldens yet). The `file_*` probes write PNG and JPEG files
+Files, thumbnails and completions. The `file_*` probes write PNG and JPEG files
 `n.png`, `n@2x.png`, `n@3x.png` (and `.jpg`) of 10×8, 24×16 and 36×24 pixels, alone and all three
 together, and load each of the three names with and without the extension. Others load names with
 `@1x`, `@4x` and `@2X`, a missing file, a directory, the empty path, a cut and a header-damaged
