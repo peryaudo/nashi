@@ -297,6 +297,15 @@ scenario reads it at 1866.9 ms, the target never. Both have the button before th
 system answering sooner, and the rule of "A button seen before the list arrives" accounts for the first reading only. The recordings do not say what
 makes the image smaller then, or whether it is a rule the target must follow. The target has no such change and keeps the larger image.
 
+## A change under a presented field
+
+Four public probes in `SwiftUI/SystemFont` mount the setup of "A button seen before the list arrives" (large title, the button on screen
+before a searchable list of two rows replaces a progress view), read the search field's image after the screen has settled, make one change,
+and read it again after settling and once more after a further 0.2 seconds. `arriving_search_seen_button_then_unread_environment` changes a
+custom environment value written above the screen that no view in it reads, `..._then_toolbar_environment` one that the button's label reads,
+`..._then_toolbar_state` a state of the screen that the toolbar builder reads, and `..._then_content_state` a state that only the list's rows
+read. They have no goldens yet, so this memo states no result.
+
 ## Not probed
 
 - Why the image of the scenario launch becomes smaller about one second after the field is first read, with the button there before the list and no
@@ -318,6 +327,9 @@ makes the image smaller then, or whether it is a rule the target must follow. Th
 - The navigation list's top and bottom material region dimensions and opacity as the list becomes scrolled or the hosting window is resized. The at-rest snapshots establish the pinned screen's regions only. In particular the indicator length for arbitrary row heights remain unprobed.
 
 ## Probe coverage
+
+The four `arriving_search_seen_button_then_*` probes of "A change under a presented field" were added for the MagnifierUnderClient item,
+within the count its goal gives. Their holdout sample covers only a change of an environment value that the button's label reads.
 
 The public `SwiftUI/SystemFont/arriving_search_*` and `SwiftData/Query/delivery_after_actor_*` probes, with their holdout samples and goldens, were
 added in answer to findings of the LaunchBarGeometry item and are a closed set for it. The four `arriving_search_*_button` probes of
