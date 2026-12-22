@@ -212,3 +212,5 @@ show so far.
   position modulo the factor, edges included, in rows and in columns, at factors
   2 to 16, with widths and heights of mixed parity to separate the pass order.
 - Review finding open, not verified against the oracle: `Sources/ImageIO/GIFAnimation.swift`:150: Open, not verified against the oracle: CGImageSourceCreateImageAtIndex on a GIF whose first or a later frame rectangle extends beyond the logical screen (image size and samples). The target keeps the screen size and clips the frame.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/Properties.swift`:420: UIImage.imageOrientation and CGImageSourceCopyPropertiesAtIndex Orientation for a PNG whose eXIf chunk has a wrong CRC, or that holds two eXIf chunks with different orientations.
+- Review finding open, not verified against the oracle: `Sources/ImageIO/Properties.swift`:189: CGImageSourceCopyPropertiesAtIndex on a PNG with many large compressed text chunks, or with one that inflates to more than 8,000,000 bytes.
