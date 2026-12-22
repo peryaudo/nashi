@@ -630,8 +630,8 @@ Rules of the target that the recording does not decide:
 - `init(named:in:with:)` with a configuration, and these initializers on a subclass of
   `UIImage`, stop with `nashiUnimplemented`.
 
-The initializers are declared in an extension of the underscored protocol
-`_NashiNamedImageLookup`: only there can a Swift initializer answer with an existing instance.
+The initializers delegate to the initializer of an internal protocol: only there can a Swift
+initializer answer with an existing instance.
 
 ## Ended the process
 

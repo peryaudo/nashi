@@ -8,7 +8,7 @@ internal import NashiRuntime
 
 // docs/spec/UIKit/UIImage.md, D1–D10 and U1–U10, U50–U52.
 @objc(UIImage)
-open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProviderWriting, _NashiNamedImageLookup, @unchecked Sendable {
+open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProviderWriting, @unchecked Sendable {
     // Type references from the UIImage inventory; their own member inventories remain open.
     open class Configuration: NSObject {}
     open class SymbolConfiguration: Configuration {}
@@ -44,8 +44,27 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
         public static let stretch = Self(rawValue: 1)!
     }
 
-    // Other documented constructors and operations are outside the bitmap construction slice. The by-name
-    // initializers are in UIImage+Named.swift.
+    // Other documented constructors and operations are outside the bitmap construction slice.
+    // UIImage.md, "Images of the app's bundle".
+    public convenience init?(named name: String) {
+        guard let image = NamedImages.image(name, in: nil, traits: nil) else { return nil }
+        self.init(answering: image)
+    }
+    public convenience init?(named name: String, in bundle: Bundle?, compatibleWith traitCollection: UITraitCollection?) {
+        guard let image = NamedImages.image(name, in: bundle, traits: traitCollection) else { return nil }
+        self.init(answering: image)
+    }
+    public convenience init?(named name: String, in bundle: Bundle?, with configuration: Configuration?) {
+        guard configuration == nil else { nashiUnimplemented("UIImage.init(named:in:with:)") }
+        guard let image = NamedImages.image(name, in: bundle, traits: nil) else { return nil }
+        self.init(answering: image)
+    }
+    public required convenience init(imageLiteralResourceName name: String) {
+        guard let image = NamedImages.image(name, in: nil, traits: nil) else {
+            preconditionFailure("UIImage(imageLiteralResourceName:): the app's bundle has no image \(name)")
+        }
+        self.init(answering: image)
+    }
     public convenience init?(named name: String, in bundle: Bundle? = nil, variableValue: Double, configuration: Configuration? = nil) { nashiUnimplemented("UIImage.init(named:in:variableValue:configuration:)") }
     public init?(systemName name: String) { nashiUnimplemented("UIImage.init(systemName:)") }
     public init?(systemName name: String, compatibleWith traitCollection: UITraitCollection?) { nashiUnimplemented("UIImage.init(systemName:compatibleWith:)") }

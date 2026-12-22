@@ -6,34 +6,18 @@ import Foundation
 internal import Synchronization
 internal import NashiRuntime
 
-/// Only a protocol's initializer can answer with an image that already exists, as a second lookup does.
-public protocol _NashiNamedImageLookup {}
+// Only a protocol's initializer can answer with an instance that already exists, as a second lookup
+// does; the protocol is not bound to a class, so that `self` can be assigned.
+protocol ExistingImageAnswering {}
 
-// Not bound to a class: `self` can be assigned only then.
-extension _NashiNamedImageLookup {
-    public init?(named name: String) {
-        guard let image = NamedImages.image(name, in: nil, traits: nil) else { return nil }
-        self = NamedImages.typed(image)
-    }
-
-    public init?(named name: String, in bundle: Bundle?, compatibleWith traitCollection: UITraitCollection?) {
-        guard let image = NamedImages.image(name, in: bundle, traits: traitCollection) else { return nil }
-        self = NamedImages.typed(image)
-    }
-
-    public init?(named name: String, in bundle: Bundle?, with configuration: UIImage.Configuration?) {
-        guard configuration == nil else { nashiUnimplemented("UIImage.init(named:in:with:)") }
-        guard let image = NamedImages.image(name, in: bundle, traits: nil) else { return nil }
-        self = NamedImages.typed(image)
-    }
-
-    public init(imageLiteralResourceName name: String) {
-        guard let image = NamedImages.image(name, in: nil, traits: nil) else {
-            preconditionFailure("UIImage(imageLiteralResourceName:): the app's bundle has no image \(name)")
-        }
-        self = NamedImages.typed(image)
+extension ExistingImageAnswering {
+    init(answering image: UIImage) {
+        guard let typed = image as? Self else { nashiUnimplemented("UIImage.init(named:) of a subclass") }
+        self = typed
     }
 }
+
+extension UIImage: ExistingImageAnswering {}
 
 enum NamedImages {
     private struct Key: Hashable {
@@ -53,11 +37,6 @@ enum NamedImages {
     }
 
     private static let found = Mutex<[Key: UIImage]>([:])
-
-    static func typed<T>(_ image: UIImage) -> T {
-        guard let typed = image as? T else { nashiUnimplemented("UIImage.init(named:) of a subclass") }
-        return typed
-    }
 
     static func image(_ name: String, in bundle: Bundle?, traits: UITraitCollection?) -> UIImage? {
         let parts = name.split(separator: "/", omittingEmptySubsequences: false)
