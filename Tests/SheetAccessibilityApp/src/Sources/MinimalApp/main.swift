@@ -88,7 +88,10 @@ private struct OverriddenRoot: View {
 
     var body: some View {
         NavigationStack(path: $path) {
-            Choice(title: "Open") { path = [1] }
+            VStack(spacing: 0) {
+                Choice(title: "Open") { path = [1] }
+                Presenting(title: "Root sheet", name: "from override root")
+            }
                 .modifier(Reading(name: "override root"))
                 .navigationTitle("Home")
                 .navigationDestination(for: Int.self) { _ in OverriddenPushed() }
@@ -140,13 +143,29 @@ private struct CopyingSheet: View {
 
 // Copies the value into @State in an onAppear around whatever it modifies.
 private struct Copying: ViewModifier {
+    let name: String
     @Environment(\.accessibilityEnabled) private var enabled
     @State private var copy: Bool?
 
     func body(content: Content) -> some View {
         content
             .onAppear { copy = enabled }
-            .onChange(of: copy) { _, next in log("around stack copy \(String(describing: next))") }
+            .onChange(of: copy) { _, next in log("\(name) copy \(String(describing: next))") }
+    }
+}
+
+private struct Presenting: View {
+    let title: String
+    let name: String
+    @State private var shown = false
+
+    var body: some View {
+        Choice(title: title) { shown = true }
+            .sheet(isPresented: $shown) {
+                Choice(title: "Dismiss") { shown = false }
+                    .modifier(Reading(name: name))
+                    .modifier(Copying(name: name))
+            }
     }
 }
 
@@ -160,7 +179,7 @@ private struct StackSheet: View {
                 .navigationTitle("Stack")
         }
         .modifier(Reading(name: "around stack"))
-        .modifier(Copying())
+        .modifier(Copying(name: "around stack"))
     }
 }
 
@@ -177,11 +196,13 @@ private struct WrittenRoot: View {
                 Choice(title: "Push") { path = [1] }
                 Choice(title: "Plain", action: leave)
                 Choice(title: "Show stack") { stack = true; shown = true }
+                Presenting(title: "Screen sheet", name: "from screen")
             }
             .modifier(Reading(name: "written root"))
             .navigationTitle("Home")
             .navigationDestination(for: Int.self) { _ in
-                Text("Pushed").modifier(Reading(name: "written pushed"))
+                Presenting(title: "Pushed sheet", name: "from pushed")
+                    .modifier(Reading(name: "written pushed"))
             }
         }
         .sheet(isPresented: $shown) {
