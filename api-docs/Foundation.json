@@ -135345,6 +135345,1024 @@
       "url": "https://developer.apple.com/documentation/foundation/nsvalue/cgrectvalue",
       "area": "Foundation/NSNumber",
       "compileProbe": "Foundation/NSNumber/compile_nsvalue_cgRectValue"
+    },
+    {
+      "name": "NotificationCenter.MainActorMessage",
+      "kind": "protocol",
+      "declaration": "protocol MainActorMessage : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/mainactormessage",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MainActorMessage",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NotificationCenter.MainActorMessage:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.MainActorMessage : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/mainactormessage",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MainActorMessage_requirements"
+    },
+    {
+      "name": "NotificationCenter.MainActorMessage.Subject",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Subject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/mainactormessage/subject",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MainActorMessage_Subject"
+    },
+    {
+      "name": "NotificationCenter.MainActorMessage.name",
+      "kind": "property",
+      "declaration": "static var name: Notification.Name { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/mainactormessage/name",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MainActorMessage_name"
+    },
+    {
+      "name": "NotificationCenter.MainActorMessage.makeMessage(_:)",
+      "kind": "method",
+      "declaration": "@MainActor static func makeMessage(_ notification: Notification) -> Self?",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/mainactormessage/makemessage(_:)",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MainActorMessage_makeMessage"
+    },
+    {
+      "name": "NotificationCenter.MainActorMessage.makeNotification(_:)",
+      "kind": "method",
+      "declaration": "@MainActor static func makeNotification(_ message: Self) -> Notification",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/mainactormessage/makenotification(_:)",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MainActorMessage_makeNotification"
+    },
+    {
+      "name": "NotificationCenter.AsyncMessage",
+      "kind": "protocol",
+      "declaration": "protocol AsyncMessage : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/asyncmessage",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_AsyncMessage",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NotificationCenter.AsyncMessage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.AsyncMessage : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/asyncmessage",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_AsyncMessage_requirements"
+    },
+    {
+      "name": "NotificationCenter.AsyncMessage.Subject",
+      "kind": "associatedtype",
+      "declaration": "associatedtype Subject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/asyncmessage/subject",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_AsyncMessage_Subject"
+    },
+    {
+      "name": "NotificationCenter.AsyncMessage.name",
+      "kind": "property",
+      "declaration": "static var name: Notification.Name { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/asyncmessage/name",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_AsyncMessage_name"
+    },
+    {
+      "name": "NotificationCenter.AsyncMessage.makeMessage(_:)",
+      "kind": "method",
+      "declaration": "static func makeMessage(_ notification: Notification) -> Self?",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/asyncmessage/makemessage(_:)",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_AsyncMessage_makeMessage"
+    },
+    {
+      "name": "NotificationCenter.AsyncMessage.makeNotification(_:)",
+      "kind": "method",
+      "declaration": "static func makeNotification(_ message: Self) -> Notification",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/asyncmessage/makenotification(_:)",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_AsyncMessage_makeNotification"
+    },
+    {
+      "name": "NotificationCenter.MessageIdentifier",
+      "kind": "protocol",
+      "declaration": "protocol MessageIdentifier",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messageidentifier",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MessageIdentifier"
+    },
+    {
+      "name": "NotificationCenter.MessageIdentifier.MessageType",
+      "kind": "associatedtype",
+      "declaration": "associatedtype MessageType",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messageidentifier/messagetype",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_MessageIdentifier_MessageType"
+    },
+    {
+      "name": "NotificationCenter.BaseMessageIdentifier",
+      "kind": "struct",
+      "declaration": "struct BaseMessageIdentifier<MessageType>",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/basemessageidentifier",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_BaseMessageIdentifier",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NotificationCenter.BaseMessageIdentifier:NotificationCenter.MessageIdentifier",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.BaseMessageIdentifier : NotificationCenter.MessageIdentifier",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/basemessageidentifier",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_BaseMessageIdentifier_conformances"
+    },
+    {
+      "name": "NotificationCenter.BaseMessageIdentifier:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.BaseMessageIdentifier : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/basemessageidentifier",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_BaseMessageIdentifier_conformances"
+    },
+    {
+      "name": "NotificationCenter.BaseMessageIdentifier:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.BaseMessageIdentifier : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/basemessageidentifier",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_BaseMessageIdentifier_conformances"
+    },
+    {
+      "name": "NotificationCenter.BaseMessageIdentifier.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "where": "MessageType : NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/basemessageidentifier/init()-66tt2",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_BaseMessageIdentifier_init_mainActor"
+    },
+    {
+      "name": "NotificationCenter.BaseMessageIdentifier.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "where": "MessageType : NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/basemessageidentifier/init()-2yi72",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_BaseMessageIdentifier_init_async"
+    },
+    {
+      "name": "NotificationCenter.ObservationToken",
+      "kind": "struct",
+      "declaration": "struct ObservationToken",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/observationtoken",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ObservationToken",
+      "membersTranscribed": true
+    },
+    {
+      "name": "NotificationCenter.ObservationToken:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.ObservationToken : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/observationtoken",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ObservationToken_conformances"
+    },
+    {
+      "name": "NotificationCenter.ObservationToken:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.ObservationToken : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/observationtoken",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ObservationToken_conformances"
+    },
+    {
+      "name": "NotificationCenter.ObservationToken:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.ObservationToken : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/observationtoken",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ObservationToken_conformances"
+    },
+    {
+      "name": "NotificationCenter.ObservationToken:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NotificationCenter.ObservationToken : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/observationtoken",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ObservationToken_conformances"
+    },
+    {
+      "name": "NotificationCenter.addObserver(of:for:using:)",
+      "kind": "method",
+      "declaration": "func addObserver<Identifier, Message>(of subject: Message.Subject, for identifier: Identifier, using observer: @escaping @MainActor (Message) -> Void) -> NotificationCenter.ObservationToken",
+      "where": "Identifier : NotificationCenter.MessageIdentifier, Message : NotificationCenter.MainActorMessage, Message == Identifier.MessageType, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(of:for:using:)-4d19x",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_addObserver_mainActor_subject_identifier"
+    },
+    {
+      "name": "NotificationCenter.addObserver(of:for:using:)",
+      "kind": "method",
+      "declaration": "func addObserver<Identifier, Message>(of subject: Message.Subject.Type, for identifier: Identifier, using observer: @escaping @MainActor (Message) -> Void) -> NotificationCenter.ObservationToken",
+      "where": "Identifier : NotificationCenter.MessageIdentifier, Message : NotificationCenter.MainActorMessage, Message == Identifier.MessageType",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(of:for:using:)-90os",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_addObserver_mainActor_type_identifier"
+    },
+    {
+      "name": "NotificationCenter.addObserver(of:for:using:)",
+      "kind": "method",
+      "declaration": "func addObserver<Message>(of subject: Message.Subject? = nil, for messageType: Message.Type, using observer: @escaping @MainActor (Message) -> Void) -> NotificationCenter.ObservationToken",
+      "where": "Message : NotificationCenter.MainActorMessage, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(of:for:using:)-56bn4",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_addObserver_mainActor_messageType"
+    },
+    {
+      "name": "NotificationCenter.addObserver(of:for:using:)",
+      "kind": "method",
+      "declaration": "func addObserver<Identifier, Message>(of subject: Message.Subject, for identifier: Identifier, using observer: @escaping @Sendable (Message) async -> Void) -> NotificationCenter.ObservationToken",
+      "where": "Identifier : NotificationCenter.MessageIdentifier, Message : NotificationCenter.AsyncMessage, Message == Identifier.MessageType, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(of:for:using:)-twm3",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_addObserver_async_subject_identifier"
+    },
+    {
+      "name": "NotificationCenter.addObserver(of:for:using:)",
+      "kind": "method",
+      "declaration": "func addObserver<Identifier, Message>(of subject: Message.Subject.Type, for identifier: Identifier, using observer: @escaping @Sendable (Message) async -> Void) -> NotificationCenter.ObservationToken",
+      "where": "Identifier : NotificationCenter.MessageIdentifier, Message : NotificationCenter.AsyncMessage, Message == Identifier.MessageType",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(of:for:using:)-t1wr",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_addObserver_async_type_identifier"
+    },
+    {
+      "name": "NotificationCenter.addObserver(of:for:using:)",
+      "kind": "method",
+      "declaration": "func addObserver<Message>(of subject: Message.Subject? = nil, for messageType: Message.Type, using observer: @escaping @Sendable (Message) async -> Void) -> NotificationCenter.ObservationToken",
+      "where": "Message : NotificationCenter.AsyncMessage, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(of:for:using:)-64uw3",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_addObserver_async_messageType"
+    },
+    {
+      "name": "NotificationCenter.post(_:subject:)",
+      "kind": "method",
+      "declaration": "@MainActor func post<Message>(_ message: Message, subject: Message.Subject)",
+      "where": "Message : NotificationCenter.MainActorMessage, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(_:subject:)-87dbk",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_post_mainActor_subject"
+    },
+    {
+      "name": "NotificationCenter.post(_:)",
+      "kind": "method",
+      "declaration": "@MainActor func post<Message>(_ message: Message)",
+      "where": "Message : NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(_:)-19s7b",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_post_mainActor"
+    },
+    {
+      "name": "NotificationCenter.post(_:subject:)",
+      "kind": "method",
+      "declaration": "func post<Message>(_ message: Message, subject: Message.Subject)",
+      "where": "Message : NotificationCenter.AsyncMessage, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(_:subject:)-5271w",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_post_async_subject"
+    },
+    {
+      "name": "NotificationCenter.post(_:)",
+      "kind": "method",
+      "declaration": "func post<Message>(_ message: Message)",
+      "where": "Message : NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/post(_:)-7ia4j",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_post_async"
+    },
+    {
+      "name": "NotificationCenter.messages(of:for:bufferSize:)",
+      "kind": "method",
+      "declaration": "func messages<Identifier, Message>(of subject: Message.Subject, for identifier: Identifier, bufferSize limit: Int = 10) -> some Sendable & AsyncSequence<Message, Never>",
+      "where": "Identifier : NotificationCenter.MessageIdentifier, Message : NotificationCenter.AsyncMessage, Message == Identifier.MessageType, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messages(of:for:buffersize:)-4tof0",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_messages_subject_identifier"
+    },
+    {
+      "name": "NotificationCenter.messages(of:for:bufferSize:)",
+      "kind": "method",
+      "declaration": "func messages<Identifier, Message>(of subject: Message.Subject.Type, for identifier: Identifier, bufferSize limit: Int = 10) -> some Sendable & AsyncSequence<Message, Never>",
+      "where": "Identifier : NotificationCenter.MessageIdentifier, Message : NotificationCenter.AsyncMessage, Message == Identifier.MessageType",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messages(of:for:buffersize:)-1ub69",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_messages_type_identifier"
+    },
+    {
+      "name": "NotificationCenter.messages(of:for:bufferSize:)",
+      "kind": "method",
+      "declaration": "func messages<Message>(of subject: Message.Subject? = nil, for messageType: Message.Type, bufferSize limit: Int = 10) -> some Sendable & AsyncSequence<Message, Never>",
+      "where": "Message : NotificationCenter.AsyncMessage, Message.Subject : AnyObject",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messages(of:for:buffersize:)-623kg",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_messages_messageType"
+    },
+    {
+      "name": "NotificationCenter.removeObserver(_:)",
+      "kind": "method",
+      "declaration": "func removeObserver(_ token: NotificationCenter.ObservationToken)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/removeobserver(_:)-2gmm0",
+      "area": "Foundation/NotificationCenter",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_removeObserver_token"
+    },
+    {
+      "name": "NotificationCenter.MessageIdentifier.ubiquityIdentityDidChange",
+      "kind": "property",
+      "declaration": "static var ubiquityIdentityDidChange: NotificationCenter.BaseMessageIdentifier<FileManager.UbiquityIdentityDidChangeMessage> { get }",
+      "where": "Self == NotificationCenter.BaseMessageIdentifier<FileManager.UbiquityIdentityDidChangeMessage>",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messageidentifier/ubiquityidentitydidchange",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_identifier_ubiquityIdentityDidChange"
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage.Subject",
+      "kind": "typealias",
+      "declaration": "typealias Subject = FileManager",
+      "requirementOf": "NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_UbiquityIdentityDidChangeMessage_Subject",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage.name",
+      "kind": "property",
+      "declaration": "static var name: Notification.Name { get }",
+      "requirementOf": "NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_UbiquityIdentityDidChangeMessage_name",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage.makeMessage(_:)",
+      "kind": "method",
+      "declaration": "@MainActor static func makeMessage(_ notification: Notification) -> UbiquityIdentityDidChangeMessage?",
+      "requirementOf": "NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_UbiquityIdentityDidChangeMessage_makeMessage",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "FileManager.UbiquityIdentityDidChangeMessage.makeNotification(_:)",
+      "kind": "method",
+      "declaration": "@MainActor static func makeNotification(_ message: UbiquityIdentityDidChangeMessage) -> Notification",
+      "requirementOf": "NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/filemanager/ubiquityidentitydidchangemessage",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_UbiquityIdentityDidChangeMessage_makeNotification",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "NotificationCenter.MessageIdentifier.powerStateDidChange",
+      "kind": "property",
+      "declaration": "static var powerStateDidChange: NotificationCenter.BaseMessageIdentifier<ProcessInfo.PowerStateDidChangeMessage> { get }",
+      "where": "Self == NotificationCenter.BaseMessageIdentifier<ProcessInfo.PowerStateDidChangeMessage>",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messageidentifier/powerstatedidchange",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_identifier_powerStateDidChange"
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage.Subject",
+      "kind": "typealias",
+      "declaration": "typealias Subject = ProcessInfo",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_PowerStateDidChangeMessage_Subject",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage.name",
+      "kind": "property",
+      "declaration": "static var name: Notification.Name { get }",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_PowerStateDidChangeMessage_name",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage.makeMessage(_:)",
+      "kind": "method",
+      "declaration": "static func makeMessage(_ notification: Notification) -> PowerStateDidChangeMessage?",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_PowerStateDidChangeMessage_makeMessage",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "ProcessInfo.PowerStateDidChangeMessage.makeNotification(_:)",
+      "kind": "method",
+      "declaration": "static func makeNotification(_ message: PowerStateDidChangeMessage) -> Notification",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/powerstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_PowerStateDidChangeMessage_makeNotification",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "NotificationCenter.MessageIdentifier.thermalStateDidChange",
+      "kind": "property",
+      "declaration": "static var thermalStateDidChange: NotificationCenter.BaseMessageIdentifier<ProcessInfo.ThermalStateDidChangeMessage> { get }",
+      "where": "Self == NotificationCenter.BaseMessageIdentifier<ProcessInfo.ThermalStateDidChangeMessage>",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/notificationcenter/messageidentifier/thermalstatedidchange",
+      "area": "Foundation/NotificationCenterMessages",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_identifier_thermalStateDidChange"
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage.Subject",
+      "kind": "typealias",
+      "declaration": "typealias Subject = ProcessInfo",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ThermalStateDidChangeMessage_Subject",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage.name",
+      "kind": "property",
+      "declaration": "static var name: Notification.Name { get }",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ThermalStateDidChangeMessage_name",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage.makeMessage(_:)",
+      "kind": "method",
+      "declaration": "static func makeMessage(_ notification: Notification) -> ThermalStateDidChangeMessage?",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ThermalStateDidChangeMessage_makeMessage",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "ProcessInfo.ThermalStateDidChangeMessage.makeNotification(_:)",
+      "kind": "method",
+      "declaration": "static func makeNotification(_ message: ThermalStateDidChangeMessage) -> Notification",
+      "requirementOf": "NotificationCenter.AsyncMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangemessage",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/NotificationCenterMessages/compile_ThermalStateDidChangeMessage_makeNotification",
+      "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
     }
   ]
 }
