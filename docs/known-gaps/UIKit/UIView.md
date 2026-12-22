@@ -174,3 +174,4 @@ The affected QuartzCore area was also judged after the conversion change.
 Every remaining failure was already documented in [CALayer](../QuartzCore/CALayer.md).
 
 - Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:973: UIView.overrideUserInterfaceStyle: the getter on a subview of an overridden view, a dynamic backgroundColor after the view moves into or out of an overridden superview, and the value backgroundColor answers under a dark override.
+- Review finding open, not verified against the oracle: `Sources/UIKit/UIView.swift`:518: A layer.backgroundColor written after a dynamic UIView.backgroundColor, in a window whose overrideUserInterfaceStyle was set.

@@ -259,6 +259,7 @@ or pushed screen, rows or a button that disappear and come back, several buttons
 content that change while the screen is covered. The overlay controls are not affected by this repair; their state is given above.
 
 - Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2612: The default font and color of Text in a sheet presented from a view inside a List section header.
+- Review finding open, not verified against the oracle: `Sources/SwiftUI/ViewCore.swift`:2612: The font and color of the label of a Button in a List section header.
 
 ## The indicator of rows that fit
 
