@@ -1,0 +1,83 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_value_kinds",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "object"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "string"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": "number"
+    },
+    {
+      "key": "boolean",
+      "kind": "value",
+      "value": "boolean"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "array"
+    },
+    {
+      "key": "array_other",
+      "kind": "value",
+      "value": "array"
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": "dictionary"
+    },
+    {
+      "key": "dictionary_other",
+      "kind": "value",
+      "value": "dictionary"
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": "set"
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "url"
+    },
+    {
+      "key": "url_other",
+      "kind": "value",
+      "value": "url"
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": "attributed"
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": "null"
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": "date"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c62772d8a9de2495c3e5b9ed074bc755f0a0a2fb28221ac8e9beaba9c9b18ff1"
+}

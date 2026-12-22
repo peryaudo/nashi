@@ -1,0 +1,38 @@
+{
+  "probe": "CoreFoundation/Basics/juniper_beacon_stonemason",
+  "records": [
+    {
+      "key": "picture",
+      "kind": "value",
+      "value": "picture"
+    },
+    {
+      "key": "canvas",
+      "kind": "value",
+      "value": "canvas"
+    },
+    {
+      "key": "shade",
+      "kind": "value",
+      "value": "shade"
+    },
+    {
+      "key": "gamut",
+      "kind": "value",
+      "value": "gamut"
+    },
+    {
+      "key": "other_gamut",
+      "kind": "value",
+      "value": "gamut"
+    },
+    {
+      "key": "outline",
+      "kind": "value",
+      "value": "outline"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab475556ce9078a84055b086dccfe1351c78329a755a10adbe57f0a0c374d123"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_text_and_image_source_kinds",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "object"
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": "attributed"
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": "line"
+    },
+    {
+      "key": "framesetter",
+      "kind": "value",
+      "value": "framesetter"
+    },
+    {
+      "key": "image_source",
+      "kind": "value",
+      "value": "image_source"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdd45d32154d3bd5baa77b908d0e0fee9bb294a63bc6b19ea8947c8207dcd1ba"
+}

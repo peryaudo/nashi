@@ -1,0 +1,68 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_mutable_kinds",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "string"
+    },
+    {
+      "key": "mutable_string",
+      "kind": "value",
+      "value": "string"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "mutable_data",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "array"
+    },
+    {
+      "key": "mutable_array",
+      "kind": "value",
+      "value": "array"
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": "dictionary"
+    },
+    {
+      "key": "mutable_dictionary",
+      "kind": "value",
+      "value": "dictionary"
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": "set"
+    },
+    {
+      "key": "mutable_set",
+      "kind": "value",
+      "value": "set"
+    },
+    {
+      "key": "attributed",
+      "kind": "value",
+      "value": "attributed"
+    },
+    {
+      "key": "mutable_attributed",
+      "kind": "value",
+      "value": "attributed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "075d0ee99162dd6608d0776be5a0703b95cd306b9a66b5ed03c8d219ddf6b1e6"
+}

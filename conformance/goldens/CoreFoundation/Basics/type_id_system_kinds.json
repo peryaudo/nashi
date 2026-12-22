@@ -1,0 +1,43 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_system_kinds",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "object"
+    },
+    {
+      "key": "calendar",
+      "kind": "value",
+      "value": "calendar"
+    },
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "locale"
+    },
+    {
+      "key": "time_zone",
+      "kind": "value",
+      "value": "time_zone"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "error"
+    },
+    {
+      "key": "character_set",
+      "kind": "value",
+      "value": "character_set"
+    },
+    {
+      "key": "mutable_character_set",
+      "kind": "value",
+      "value": "character_set"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "202b5abd7ad1ab39b3f9eb201f233811ad61830c14e6d881e87182ae9f53d48e"
+}

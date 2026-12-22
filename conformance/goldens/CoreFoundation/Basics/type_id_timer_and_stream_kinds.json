@@ -1,0 +1,28 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_timer_and_stream_kinds",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "object"
+    },
+    {
+      "key": "timer",
+      "kind": "value",
+      "value": "timer"
+    },
+    {
+      "key": "input_stream",
+      "kind": "value",
+      "value": "input_stream"
+    },
+    {
+      "key": "output_stream",
+      "kind": "value",
+      "value": "output_stream"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f34776ccf90d81f9ad2cd95ba67696f5b9bf538548d422548dfd62291b966f5"
+}

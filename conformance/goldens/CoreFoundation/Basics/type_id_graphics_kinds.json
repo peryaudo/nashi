@@ -1,0 +1,58 @@
+{
+  "probe": "CoreFoundation/Basics/type_id_graphics_kinds",
+  "records": [
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "object"
+    },
+    {
+      "key": "data",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": "color"
+    },
+    {
+      "key": "color_other",
+      "kind": "value",
+      "value": "color"
+    },
+    {
+      "key": "color_space",
+      "kind": "value",
+      "value": "color_space"
+    },
+    {
+      "key": "context",
+      "kind": "value",
+      "value": "context"
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": "image"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "path"
+    },
+    {
+      "key": "provider",
+      "kind": "value",
+      "value": "provider"
+    },
+    {
+      "key": "gradient",
+      "kind": "value",
+      "value": "gradient"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5901811a329139ca3c0a2065e66dc719d5c243b1ac784f03c7093b4d8d987297"
+}

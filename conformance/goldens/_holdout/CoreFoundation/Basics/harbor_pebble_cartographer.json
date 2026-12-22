@@ -1,0 +1,48 @@
+{
+  "probe": "CoreFoundation/Basics/harbor_pebble_cartographer",
+  "records": [
+    {
+      "key": "list",
+      "kind": "value",
+      "value": "list"
+    },
+    {
+      "key": "table",
+      "kind": "value",
+      "value": "table"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "fixed_list",
+      "kind": "value",
+      "value": "list"
+    },
+    {
+      "key": "fixed_table",
+      "kind": "value",
+      "value": "table"
+    },
+    {
+      "key": "fixed_text",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "group",
+      "kind": "value",
+      "value": "group"
+    },
+    {
+      "key": "address",
+      "kind": "value",
+      "value": "address"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d101332c26d6950b559b4ada57a4fc5e9331c47a3a44a7eb336d9370b818949"
+}
