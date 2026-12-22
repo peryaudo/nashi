@@ -158,7 +158,8 @@ The probe that shows each answer is named; all are public.
 - U11. Copies are equal; two tokens of one center differ; the first tokens of two centers are
   equal, and removal changes no equality (`u11_token_equality`). A block observer made before
   takes a number: the next typed token differs from the first of a new center
-  (`u11_first_token_after_block_observer`).
+  (`u11_first_token_after_block_observer`), and so does a selector-based registration
+  (`u11_first_token_after_selector_observer`).
 - U12. A token does not keep its center, nor a registration its subject; dropping or removing
   the token releases the observer (`u12_*`). A held sequence keeps its center
   (`u12_held_sequence_and_center_lifetime`).
@@ -176,10 +177,6 @@ The probe that shows each answer is named; all are public.
 
 A delivery posted before the removal of its token still runs an observer that had not started
 (`u10_async_removal_before_observer_starts`).
-
-Asked and not answered yet: whether a selector-based registration takes a token number, as a
-block-based one does (`u11_first_token_after_selector_observer`). Nashi counts the block-based
-and the typed ones.
 
 ## Boundaries and interactions of each symbol
 
