@@ -489,10 +489,10 @@ Arcs in fuzz cases
   `arc_box_sheared_half_start_turn`, `arc_box_sheared_later_start_turn`).
   `addRelativeArc` with a delta of 2π or -2π from angle 0 reports the box of its points too
   (`relative_box_sheared_forward_turn`, `relative_box_sheared_backward_turn`).
-  Awaiting the oracle: which earlier content makes `addArc` clockwise from 0 to 2π add no
-  circle, asked after a move, a line and a closed rectangle (`clockwise_turn_after_move`,
-  `clockwise_turn_after_line`, `clockwise_turn_after_rectangle`), and whether a context does the
-  same (`BitmapContext/context_clockwise_turn_after_move`).
+  After a move, a line or a closed rectangle too, only the joining line is added and the current
+  point is the arc's start (`clockwise_turn_after_move`, `clockwise_turn_after_line`,
+  `clockwise_turn_after_rectangle`). `CGContext.addArc` after a move does the same
+  (`BitmapContext/context_clockwise_turn_after_move`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
   lower end is outside, one level with its upper end inside (`containment_earlier_quadratic_levels`).
 
@@ -900,10 +900,6 @@ Equality
   hand: Nashi keeps them distinct, as under the oblique rotation. Comparing them, as
   `equality_sheared_rectangle` does, would settle it.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
-- `addArc` clockwise over one turn onto a path holding only a move, a line or a closed subpath.
-  Nashi adds no curve, as after an arc. Each of the three, with the elements, would settle it.
-- `CGContext.addArc` clockwise over one turn onto a path that has elements: Nashi draws the circle.
-  A filled ring or the context's `path` after `move(to:)` would settle it.
 
 ## Holdout coverage
 

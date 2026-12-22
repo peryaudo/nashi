@@ -932,7 +932,7 @@ public final class CGContext: Hashable {
             if sweep < 0 { sweep += turn }
         } else if clockwise && sweep > 0 {
             if sweep == turn {
-                sweep = -turn
+                sweep = isPathEmpty ? -turn : 0
             } else {
                 sweep = sweep.truncatingRemainder(dividingBy: turn)
                 if sweep > 0 { sweep -= turn }

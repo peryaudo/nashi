@@ -3,7 +3,7 @@
 
 Rectangle drawing, bitmap creation, paths and clipping are judged on the Nashi target.
 The public `make conform FILTER=CoreGraphics/BitmapContext` run reports
-229/248 PASS (19 FAIL).
+230/249 PASS (19 FAIL).
 The previously listed 55 path and clip traps and `clip_mixed_infinite_path` pass.
 `clip_infinite_extent_elements` passes with the C-imported element types, path
 traversal, and distinct handling of explicit and absent path transforms.
