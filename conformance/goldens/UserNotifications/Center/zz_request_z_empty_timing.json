@@ -4,30 +4,15 @@
     {
       "key": "before",
       "kind": "value",
-      "value": 0
+      "value": 2
     },
     {
       "key": "attempted",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "answered",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "beforeReturn",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "mainThread",
       "kind": "value",
       "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "18e34ad2fed07237bc09bc5725264c3441806cb60e84996a13c569b61da5bac9"
+  "source_sha256": "a7f3141fa0984601320af31db516ebdac0fb4bda8555073959117d802cd1d512"
 }

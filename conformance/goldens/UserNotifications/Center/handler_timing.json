@@ -2,9 +2,9 @@
   "probe": "UserNotifications/Center/handler_timing",
   "records": [
     {
-      "key": "beforeReturn",
+      "key": "answered",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "mainThread",
@@ -14,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9af5fe87a4a41442baf34af5dbef499dd67fddd67c161d75f874c5d049eacb63"
+  "source_sha256": "4d2914f264ee47fb8e3e0d4a2b6ed585d37306c0eac9e02555f454581a95a207"
 }
