@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreFoundation/Basics
 
-Three public probes are known to wait. Two need `CFData` to be a reference to the `NSMutableData` it was
+Three public probes fail. Two need `CFData` to be a reference to the `NSMutableData` it was
 made from, and it is the value type `Data` (ADR-0266, ADR-0282). They wait for `CoreFoundation/TypesTrial`,
 which decides the types.
 
@@ -25,7 +25,7 @@ that import `CoreFoundation`, scoped or whole.
 | Area | Import it | Build | Pass | Most of the rest waits for |
 |---|---|---|---|---|
 | `Combine/FoundationIntegration` | 3 | 0 | 0 | `CFStringCreateWithCString` |
-| `CoreFoundation/Basics` | 40 | not measured since the probes changed | | the three probes above |
+| `CoreFoundation/Basics` | 40 | 39 | 37 | the three probes above |
 | `CoreGraphics/BlendModes` | 2 | 1 | 1 | a `CoreGraphics` call signature |
 | `CoreGraphics/CGContext` | 82 | 9 | 9 | `CGContext` members and types |
 | `CoreGraphics/CGImageInventory` | 53 | 18 | 18 | `CGImageComponentInfo` and other `CGImage` members |

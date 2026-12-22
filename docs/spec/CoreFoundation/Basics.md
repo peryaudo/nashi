@@ -101,19 +101,20 @@ Each name is a probe of `conformance/probes/CoreFoundation/Basics/`.
   so does that of a `CGDataProvider`'s data made from 32 bytes, which has the identifier of data
   (`byte_pointer_of_provider_data`). A `CFData` made from an `NSMutableData` after an append has the
   appended bytes (`mutable_data_converted_after_append`).
-- U14. Which of plain objects, strings, numbers, Booleans, data, arrays, dictionaries, sets, URLs,
-  attributed strings, null and dates share an identifier (`type_id_value_kinds`).
-- U15. Whether mutable strings, data, arrays, dictionaries, sets and attributed strings share the identifier
-  of the immutable kind (`type_id_mutable_kinds`).
-- U16. Which of plain objects, calendars, locales, time zones, errors and character sets, mutable or not,
-  share an identifier (`type_id_system_kinds`).
-- U17. Which of plain objects, timers, input streams and output streams share an identifier
+- U14. Plain objects, strings, numbers, Booleans, data, arrays, dictionaries, sets, URLs, attributed
+  strings, null and dates each have an identifier of their own; two arrays, two dictionaries and two URLs
+  share theirs (`type_id_value_kinds`).
+- U15. A mutable string, data, array, dictionary, set and attributed string share the identifier of the
+  immutable kind (`type_id_mutable_kinds`).
+- U16. Plain objects, calendars, locales, time zones, errors and character sets each have an identifier of
+  their own; a mutable character set shares that of the character set (`type_id_system_kinds`).
+- U17. Plain objects, timers, input streams and output streams each have an identifier of their own
   (`type_id_timer_and_stream_kinds`).
-- U18. Which of plain objects, data, colors, color spaces, bitmap contexts, images, paths and data providers
-  share an identifier (`type_id_graphics_kinds`).
-- U19. Which of plain objects, attributed strings, lines, framesetters and image sources share an
-  identifier (`type_id_text_and_image_source_kinds`).
-- U20. Whether a gradient shares the identifier of one of the kinds of U18 (`type_id_gradient_kind`).
+- U18. Plain objects, data, colors, color spaces, bitmap contexts, images, paths and data providers each
+  have an identifier of their own; two colors share theirs (`type_id_graphics_kinds`).
+- U19. Plain objects, attributed strings, lines, framesetters and image sources each have an identifier of
+  their own (`type_id_text_and_image_source_kinds`).
+- U20. A gradient shares the identifier of none of the kinds of U18 (`type_id_gradient_kind`).
 
 ## The target's answers
 
