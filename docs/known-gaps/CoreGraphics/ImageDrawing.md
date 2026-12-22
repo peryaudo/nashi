@@ -43,7 +43,8 @@ the spec memo.
   and `noneSkipLast` bitmaps. The `CoreGraphics/BlendModes` `*_no_alpha`
   goldens fill over an opaque backdrop, so they do not show whether the unused
   byte, 0 in a new bitmap, counts as destination alpha. Open, not verified
-  against the oracle (ADR-0276).
+  against the oracle (ADR-0276); the inputs are under "Not probed" in the spec
+  memo.
 - Drawing an image under a blend mode with an unnamed raw value. The
   `CoreGraphics/BlendModes` goldens `invalid_mode_*` record drawing as normal,
   but none of this area draws an image under one. Open, not verified against the
