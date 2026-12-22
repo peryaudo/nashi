@@ -1,0 +1,118 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_sheared_rectangle",
+  "records": [
+    {
+      "key": "copyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerRectangleElements",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initializerOutput",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "initializerPoints",
+      "kind": "value",
+      "value": [
+        [20.0, 20.0],
+        [50.0, 20.0],
+        [70.0, 60.0],
+        [40.0, 60.0]
+      ]
+    },
+    {
+      "key": "initializerEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initializerHashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableRectangleElements",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableOutput",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "mutablePoints",
+      "kind": "value",
+      "value": [
+        [20.0, 20.0],
+        [50.0, 20.0],
+        [70.0, 60.0],
+        [40.0, 60.0]
+      ]
+    },
+    {
+      "key": "mutableEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableHashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyRectangleElements",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyOutput",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "copyPoints",
+      "kind": "value",
+      "value": [
+        [20.0, 20.0],
+        [50.0, 20.0],
+        [70.0, 60.0],
+        [40.0, 60.0]
+      ]
+    },
+    {
+      "key": "copyEqualHand",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copyHashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "241baf407ab9bd31ed8e27799752d66c8cd607a7090bbc115b5ebd4c5f3a39e7"
+}

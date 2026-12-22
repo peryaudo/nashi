@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_oblique_roundtrip",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rotatedRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restoredRecognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "restoredEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restoredPoints",
+      "kind": "value",
+      "value": [
+        [10.0, 20.0],
+        [40.0, 20.0],
+        [40.0, 60.0],
+        [10.0, 60.0]
+      ]
+    },
+    {
+      "key": "restoredPointsExact",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "301a8baca122ea8a4109b80b04a00795935d512fce81a55d18f111f5510cc9ef"
+}
