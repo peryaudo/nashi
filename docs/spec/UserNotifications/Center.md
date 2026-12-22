@@ -100,8 +100,9 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
   the fresh state and answered within the bounded wait with false and no error. Settings also answered,
   and authorization remained `notDetermined`. Thus the empty request is answered independently of a person's
   authorization decision, unlike the nonempty request in Q6. D6 does not describe this empty-options outcome.
-  `zz_request_z_empty_timing` asks for the completion's arrival and thread, but its golden records neither: it read
-  `before` 2 (authorized), so `attempted` is false and no request was made.
+  `zz_request_z_empty_timing` records only the completion's arrival and thread, which do not use the authorization
+  status, so the probe neither reads nor records it: the oracle's device was once found authorized (status 2),
+  and a golden that records the status holds what the device had stored.
 - Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
   `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
   the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
@@ -121,12 +122,13 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 - The order of the probes is by id. The ids of Q6 and Q7 begin with `zz_request_`, so that the settings of Q4 are read before
   the first request of a run. The second and third run come after the first run's request. When the three agree, the golden also shows
   that an unanswered request leaves nothing behind; when they differ, the probe is quarantined.
-- Each probe of Q4 to Q7 records `authorizationStatus` before it does anything else. The other values are those of a fresh app only
-  where that is `notDetermined`.
+- Each probe of Q4 to Q7 except `zz_request_z_empty_timing` records `authorizationStatus` before it does anything
+  else. The other values are those of a fresh app only where that is `notDetermined`.
 - Q7 was first executed after the Q4 and Q6 goldens existed. The empty-option probes have the last ids of all.
-  Each checks for `notDetermined` before invoking authorization and records whether it attempted the request,
-  to avoid asking from an already answered state. The Q7 outcome goldens establish that an empty request leaves
-  authorization undetermined, so the timing probe can also ask it safely from that state.
+  `zz_request_z_empty_completion` and `_async` check for `notDetermined` before invoking authorization and record
+  whether they attempted the request. `zz_request_z_empty_timing` asks from any state: its empty request names
+  nothing to authorize, and by the Q7 goldens it leaves an undetermined state undetermined. That it leaves a
+  decided state unchanged has not been observed.
 - A prompt may stay on the screen over the host, and may make the application inactive for the probes that follow in the same
   launch. The total bounded run-loop waits in Q6 and Q7 are less than one second. No probe reads
   the application's state or takes a screenshot after a request. Whether a prompt is shown cannot be read through a public

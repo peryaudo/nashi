@@ -24,19 +24,9 @@ private final class Box<Value: Sendable>: @unchecked Sendable {
 
 @MainActor
 func probe_UserNotifications_Center_zz_request_z_empty_timing(_ r: Recorder) {
-    let center = UNUserNotificationCenter.current()
-    let before = Box<Int?>(nil)
-    center.getNotificationSettings { settings in
-        before.update { $0 = settings.authorizationStatus.rawValue }
-    }
-    ProbeRunLoop.run(until: { before.read() != nil }, timeout: 0.2)
-    r.record("before", before.read())
-    let fresh = before.read() == UNAuthorizationStatus.notDetermined.rawValue
-    r.record("attempted", fresh)
-    guard fresh else { return }
-
+    // No authorization status is read or recorded: it belongs to the device, not to this behavior.
     let state = Box((answered: false, mainThread: Optional<Bool>.none))
-    center.requestAuthorization(options: []) { _, _ in
+    UNUserNotificationCenter.current().requestAuthorization(options: []) { _, _ in
         state.update {
             $0.answered = true
             $0.mainThread = Thread.isMainThread
