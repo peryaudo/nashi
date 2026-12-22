@@ -3074,6 +3074,8 @@ internal nonisolated struct ListLayoutView<Content: View>: View, LayoutView {
                 label.font = font
                 label.backgroundColor = .clear
                 label.isUserInteractionEnabled = false
+                // A pushed screen's scrolling title reads as static text as well as a header.
+                if region.isPushed { label.accessibilityTraits = [.header, .staticText] }
                 titleBlock.addSubview(label)
                 scroll.addSubview(titleBlock)
             }
@@ -3532,6 +3534,8 @@ internal enum SearchPresentationRevisionKey: EnvironmentKey {
     private(set) var presentationRevision = 0
     var binding: Binding<String>
     private(set) var active = false
+    // Set while a pushed screen covers the presented search and has taken its focus.
+    var isSuspended = false
 
     init(node: ViewNode, binding: Binding<String>) {
         self.node = node
@@ -3562,6 +3566,7 @@ internal enum SearchPresentationRevisionKey: EnvironmentKey {
     }
 
     func dismiss() {
+        isSuspended = false
         guard active || !binding.wrappedValue.isEmpty else { return }
         if let field, field.session === self, field.isFirstResponder { _ = field.resignFirstResponder() }
         setActive(false)
@@ -3621,6 +3626,7 @@ private struct NavigationRegion {
     let hasLargeTitle: Bool
     let title: String?
     let replacesNonScrollingTitle: Bool
+    let isPushed: Bool
 }
 
 private struct NavigationScreenGeometry {
@@ -3651,7 +3657,7 @@ private struct NavigationScreenIdentity: Hashable {
 
     override func resignFirstResponder() -> Bool {
         let resigned = super.resignFirstResponder()
-        if resigned { session?.setActive(false) }
+        if resigned, session?.isSuspended != true { session?.setActive(false) }
         return resigned
     }
 
@@ -3681,6 +3687,15 @@ private struct NavigationScreenIdentity: Hashable {
     }
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchRegion.init(coder:)") }
+
+    // A push takes the field off screen without ending its presented search.
+    func suspend(covered: [SearchSession]) {
+        capsule.suspend(covered: covered)
+    }
+
+    func resume() {
+        capsule.resume()
+    }
 
     func configure(_ search: SearchConfiguration, turnsCompact: Bool) {
         let presented = search.session.active
@@ -3869,6 +3884,21 @@ private struct NavigationScreenIdentity: Hashable {
     }
 
     required init?(coder: NSCoder) { nashiUnimplemented("NavigationSearchView.init(coder:)") }
+
+    func suspend(covered: [SearchSession]) {
+        guard let session = field.session, field.isFirstResponder,
+              covered.contains(where: { $0 === session }) else { return }
+        session.isSuspended = true
+        _ = field.resignFirstResponder()
+    }
+
+    func resume() {
+        guard window != nil, let session = field.session, session.isSuspended else { return }
+        session.isSuspended = false
+        // The returning field holds its clear button below its other contents, as a new field does.
+        if let clearAccessory { field.insertSubview(clearAccessory, at: 0) }
+        if !field.becomeFirstResponder() { session.setActive(false) }
+    }
 
     func configure(_ search: SearchConfiguration, turnsCompact: Bool) {
         let value = search.text.wrappedValue
@@ -4424,7 +4454,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
             let scrollingTitle = largeTitle && !presentsSearch && layout.isScrollingList ? screen.title : nil
             let priorRegion = mount.screenGeometry[screenKeys.last!]?.safeRegion
             let replacesNonScrollingTitle = scrollingTitle != nil && priorRegion?.hasLargeTitle == true && priorRegion?.title == nil
-            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle)
+            let visibleRegion = NavigationRegion(frame: frame, insets: UIEdgeInsets(top: top + clearance + barFrame.height, left: 0, bottom: bottom + searchInset, right: 0), hasLargeTitle: largeTitle && !presentsSearch, title: scrollingTitle, replacesNonScrollingTitle: replacesNonScrollingTitle, isPushed: hasBack)
             engine.navigationRegion = visibleRegion
             if let host = engine.host, let owner = engine.controller, !HiddenLayout.active {
                 let staysOnScreen = mount.visibleScreen == screenKeys.last
@@ -4477,6 +4507,9 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     bar.frame = navigation.view.convert(barFrame, from: host.window)
                 } else { bar.removeFromSuperview() }
                 engine.drawingView = navigation.topViewController?.view
+                let coveredSearches = screens.dropLast().compactMap { $0.search?.session }
+                    .filter { $0 !== screen.search?.session }
+                mount.searchView.suspend(covered: coveredSearches)
                 if let search = screen.search, !screen.defersSearchRowPresentation {
                     let searchFrame = CGRect(x: frame.minX, y: region.maxY, width: frame.width,
                                              height: max(0, frame.maxY - region.maxY))
@@ -4488,6 +4521,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     let turnsCompact = mount.presentsRootScreen && largeTitle
                         && ((replacesNonScrollingTitle && staysOnScreen) || firstButtonArrives)
                     searchView.configure(search, turnsCompact: turnsCompact)
+                    if search.session.isSuspended { engine.enqueueDelivery { searchView.resume() } }
                     mount.fieldAwaitingItem = itemCount == 0 ? mount.presentation : nil
                     engine.searchInputRegions.append(searchView)
                 } else {

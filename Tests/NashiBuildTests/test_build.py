@@ -938,6 +938,114 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
             finally:
                 os.kill(pid, signal.SIGTERM)
 
+    def test_presented_search_returns_after_a_push(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-search-push-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(r"""// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import Glibc
+import UIKit
+import SwiftUI
+
+struct Root: View {
+    @State var query = ""
+    var body: some View {
+        NavigationStack {
+            List(["Plum", "Quince", "Medlar"].filter { query.isEmpty || $0.contains(query) }, id: \.self) { name in
+                NavigationLink(value: name) { Text(name) }
+            }
+            .navigationDestination(for: String.self) { name in
+                List { Text("stone") }.navigationTitle("Kind " + name)
+            }
+            .navigationTitle("Orchard")
+            .searchable(text: $query)
+        }
+    }
+}
+
+class ReportTarget: UIView {}
+class OrchardDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    @objc func report() {
+        func fields(in view: UIView) -> [UISearchTextField] {
+            (view as? UISearchTextField).map { [$0] } ?? view.subviews.flatMap { fields(in: $0) }
+        }
+        guard let window else { return }
+        var reading = "report:absent\n"
+        if let field = fields(in: window).first {
+            // The clear button is the one plain subview that holds an image view.
+            let clear = field.subviews.firstIndex { !($0 is UILabel) && $0.subviews.count == 1 && $0.subviews[0] is UIImageView }
+            reading = "report:\(field.text ?? "")|\(field.isFirstResponder)|\(clear == 0)\n"
+        }
+        _ = reading.withCString { Glibc.write(1, $0, reading.utf8.count) }
+    }
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        window.rootViewController = UIHostingController(rootView: Root())
+        self.window = window
+        window.makeKeyAndVisible()
+        let target = ReportTarget(frame: CGRect(x: 100, y: 4, width: 40, height: 20))
+        target.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(report)))
+        window.addSubview(target)
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(OrchardDelegate.self))
+""")
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            command("build")
+            session = command("run")["session"]
+            directory = package / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+
+            def nodes(node):
+                yield node
+                for child in node["children"]:
+                    yield from nodes(child)
+
+            def titles(tree):
+                return {node["text"]["string"]: node["accessibility"]["traits"] for node in nodes(tree)
+                        if node["class"] == "UILabel" and node["text"]["pointSize"] == 34}
+
+            def report():
+                command("tree")
+                command("tap", "type=ReportTarget")
+                command("tree")
+                return [line for line in (directory / "output.log").read_text().splitlines()
+                        if line.startswith("report:")][-1]
+
+            try:
+                # A root's scrolling title is a header alone.
+                self.assertEqual(titles(command("tree")), {"Orchard": 65536})
+                command("tap", "type=NavigationSearchFieldContent")
+                command("tree")
+                command("type", "u")
+                self.assertEqual(report(), "report:u|true|false")
+                rows = [node["rootFrame"] for node in nodes(command("tree"))
+                        if node["class"] == "UIView" and node["backgroundColor"] == [1.0, 1.0, 1.0, 1.0]
+                        and round(node["rootFrame"][2]) == 370]
+                # The filtered row keeps its cell, hidden, so the first row is still Plum.
+                self.assertEqual(rows[0][1], 97.0, rows)
+                # A link in a list takes a tap on its label.
+                command("tap", f"{rows[0][0] + 20},{rows[0][1] + rows[0][3] / 2}")
+                # A pushed screen's scrolling title is static text too, and it has no search field.
+                self.assertEqual(titles(command("tree")), {"Kind Plum": 65536 | 64})
+                self.assertEqual(report(), "report:absent")
+                command("tap", "38,84")
+                # The search is presented again, its field focused, the clear button lowest.
+                self.assertEqual(titles(command("tree")), {})
+                self.assertEqual(report(), "report:u|true|true")
+                command("type", "m")
+                self.assertEqual(report(), "report:um|true|true")
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_running_app_tree_matches_oracle(self):
         fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
         comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))

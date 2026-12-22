@@ -11,7 +11,7 @@ The target applies P1–P6 of the memo. `tools/app-scenario clean-architecture-s
 
 - Text widths of the replacement font: the insertion point is at x 118 and the anchor below it at x 119; the recording has 115.333 and 116.333.
 - The vertical scroll indicator of the hidden track: the recording has it 229 points high at y 237, the target 7 points at y 459. Neither the goldens nor the one recorded
-  tree give the rule for its length under a presented search, so the resting rule is kept. A recording of presented search with lists of several lengths would settle it.
+  tree give the rule for its length under a presented search, so the resting rule is kept. After `back` it records 139 points at y 327. A recording of presented search with lists of several lengths would settle it.
 - What the image of the hidden button below the screen (P5) draws is unknown; the target shows no image there.
 - The `accessibility` entries the comparison names for the overlay controls.
 - The overlay controls, which already differ in the step `launch`. The keyboard's safe area moves them ([KeyboardSafeArea](../../spec/SwiftUI/KeyboardSafeArea.md)).
@@ -72,9 +72,7 @@ The selected quarantined observation has been replaced at its existing inputs th
 
 ## The first app's later steps
 
-`tools/app-scenario clean-architecture-swiftui` runs `country` after `search`. On the target the tap on the resting field
-does not focus it, so the list stays unfiltered with its refresh control, and the scenario's coordinate rule for
-`country` then picks that control instead of a row: `country`, `flag` and `close` do not reach their screens in the full
-run, and `back` returns to the unfiltered root and not the recorded searching one. This waits for the `search` step
-(backlog item `SwiftUI/ScenarioSearchStep`). Driving the row directly, the three screens match as listed in
-[Sheet](Sheet.md#the-first-apps-pushed-screens), and `back` gives the target's launch tree again.
+`tools/app-scenario clean-architecture-swiftui` runs every step to its end. `country` matches. For `back`, which returns to the presented search (memo P7), it reports
+the same differences as for `search`: the hidden indicator's length and position, the widths of the replacement font and the keyboard's shift of the content's
+controls. The differences after the sheet are in [Sheet](Sheet.md#the-first-apps-pushed-screens). The comparison of `launch` reports the magnifier image of the field
+([SearchableField](SearchableField.md#the-first-apps-launch-the-magnifier-open)).

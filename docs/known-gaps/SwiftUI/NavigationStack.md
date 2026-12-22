@@ -14,6 +14,13 @@ No probe can deliver a touch in the oracle's host app ([TouchEvents](../../spec/
 - Popping by a tap on the back button, with the write to the bound path.
 - Views pushed by destination over views pushed by value, and their removal when a value is pushed.
 
+## Open: seen with the first app's scenario
+
+- The traits of a pushed screen's large title are known only for a scrolling list (the memo, "Title accessibility fields"); what a pushed screen without one has is not
+  recorded, and the target gives it the header trait alone. An app scenario with such a screen would settle it.
+- A `NavigationLink` in a `List` takes a tap on its label only, not on the rest of its row. No golden records a tap on a row; an app scenario that taps a row beside
+  its label would settle it.
+
 ## Left out by the item's goal
 
 - Split views: `NavigationSplitView` with its style, column, width and visibility modifiers and types; `NavigationLink.isDetailLink(_:)`; links that change the selection of a list in a leading column.

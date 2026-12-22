@@ -172,6 +172,9 @@ No documentation page read above gives this geometry. The target applies it to a
 - P5. A hidden bar with one 45-point button lies below the screen. What it is for is unknown. The button's image view has its frame at (34/3, 35/3), 67/3 by 21, and its
   layer position at (67/6, 21/2), with an identity transform. The target gets both with an anchor point of (-1/134, -1/18); the recording does not hold the anchor point.
 - P6. A row removed by the filter keeps its cell, hidden. This also shows in `SwiftUI/SystemFont/search_transition_binding_update`, without a presented search.
+- P7. Pushing a destination from the presented search takes the field and the keyboard away, and going back presents the search again: the query kept, the field focused,
+  and the clear image before the magnifier among the field's subviews (steps `country` and `back` of the same recording; `docs/first-app-trees.md`). The target keeps
+  the session presented while a pushed screen covers it.
 
 The close button calls the dismissal of D9 (clear the text, resign the field), which [isSearching] describes for the user's cancel.
 
@@ -229,5 +232,7 @@ The six isolated body-count probes were subsequently discarded under ADR-0075 an
   review round holds, named in the gaps file.
 - Presented search on another screen size or orientation, without a `NavigationStack`, or with a list long enough to scroll: the recorded tree of P1–P5 settles one screen.
   A probe would need to focus the field, which the oracle's host app cannot; an app scenario with those inputs would settle them.
+- After P7, a pop by the app's own change of the path, a destination with its own `searchable`, `dismissSearch` or a change of the bound text while the search is
+  covered, and whether the field was focused before the push by anything but the typing. An app scenario with those steps would settle them.
 - Very long text, text with newlines, and non-printing characters; other screen sizes and orientations; iPad and Mac layouts.
 - The intermediate preference values during the list shell and row appearances in the revised `state_on_appear` sequence, as distinct from its recorded event-log snapshots. The probe set is closed.

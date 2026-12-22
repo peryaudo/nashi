@@ -371,3 +371,8 @@ accessibility-element flag, label, value, raw traits and accessibility frame,
 including title labels which are not currently accessibility elements.
 Comparing the two window origins establishes the frame's coordinate space.
 The new observations await the oracle (see [SessionRequests](../NashiHost/SessionRequests.md)).
+
+In the first app's recorded trees (`apps/clean-architecture-swiftui/recorded-trees.json`, taken with accessibility active) the scrolling large title of a pushed
+screen has the header and static text traits (raw value 65600; steps `country`, `flag`, `close`). The root's large title, the large title of a sheet's root and every
+inline title have the header trait alone (65536). The target adds static text to the scrolling title of a pushed list. The `navigation_title_accessibility_*`
+goldens record no traits at all: accessibility is not active in the probe host.

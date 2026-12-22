@@ -41,11 +41,8 @@ At most the probes of the first review round cover these. Such probes may fail o
 
 ## The first app's pushed screens
 
-The steps `country`, `flag`, `close` and `back` of `tools/app-scenario clean-architecture-swiftui`, compared with the
-step `search` left out, since the target does not yet take the text there
-([Searchable](Searchable.md#the-first-apps-later-steps)). Apart from what `launch` already reports, these remain:
+Of `tools/app-scenario clean-architecture-swiftui`, `country` matches, `back` is in [Searchable](Searchable.md#the-first-apps-later-steps), and these remain:
 
-- The title labels' widths of the replacement font (`UILabel` frames), and the `accessibility` entries.
 - `flag`: the last switch of the sheet's environment-override panel is on in the recording, bound to `EnvironmentValues.accessibilityEnabled`. The target now turns that value on in a session
   ([memo](../../spec/SwiftUI/Sheet.md#under-an-accessibility-client)); the app's scenario has not been compared again.
 - `flag` and `close`: the pushed list's hidden scroll indicator records frame y = 265.333333, height 543.666667 once the

@@ -190,7 +190,9 @@ open class UINavigationController: UIViewController {
             }
             if let content {
                 content.frame = view.bounds
-                view.insertSubview(content, belowSubview: bar)
+                // A presented search takes the bar away; the top view still goes under what it shows.
+                if bar.superview === view { view.insertSubview(content, belowSubview: bar) }
+                else { view.insertSubview(content, at: 0) }
             }
             if let previousView = previous?.viewIfLoaded, previousView.superview === view {
                 previousView.removeFromSuperview()
