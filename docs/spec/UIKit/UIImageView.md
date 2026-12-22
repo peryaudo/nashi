@@ -477,7 +477,7 @@ relying solely on the layer renderer.
 
 The public compile and behavior goldens are committed for the simulator, including the
 additional observations in Q8, Q11, Q14, Q33, Q34 and Q37. The target judge reported
-140/154 PASS, with 12 FAIL and 2 TRAP, as detailed in the known-gaps memo.
+144/160 PASS, with 12 FAIL and 4 TRAP, as detailed in the known-gaps memo.
 Both dynamic range property compile probes pass with unimplemented accessors; neither
 records a runtime range value.
 
@@ -644,7 +644,7 @@ of a band in a zero-center image are unsupported.
   The target draws no frames. `drawHierarchy` and the session screenshot trap when a
   visible image view would be showing frames that differ from its layer.
 - A finite repeat count ends the animation after that many durations on the run loop's
-  timers [count] [run], or at the next turn for a view outside a window (Q44).
+  timers [count] [run], or at a turn taken outside a window (Q44, Q50).
 - Q37, Q45–Q46: an animated image keeps its frames, reports duration 1/30 per frame for
   a duration that is not positive, and otherwise reads as its first frame.
 
@@ -677,19 +677,21 @@ of a band in a zero-center image are unsupported.
   The smaller sizes, and `cap_zero_center_reduced`, give complete rows and columns for
   zero centers drawn smaller than the source. No placement rule has been derived from them.
 
-### Questions Q49–Q52
+### Answers to Q49–Q52
 
-Added 2026-12-22, with no oracle answer yet.
-
-- Q49. `animation_change_ordinary_while_highlighted`: `isAnimating` before and after assigning
-  `animationImages` (another array, [], nil) while a highlighted animation runs.
-- Q50. `finite_repeat_window_entry`, `finite_repeat_window_removal`: a finite animation started
-  detached and shown before the next turn, or started shown and removed, at once or after a turn.
-- Q51. `animated_scale_replaces_still_scale`: `layer.contentsScale` when an animated image replaces a
-  still one and is replaced by one, detached and shown.
-- Q52. `reduction_fractional_width_below_two`, `reduction_fractional_height_below_two`: complete
-  rows or columns for an impulse reduced to between one and two points. The samples are of a
-  container, so partial coverage of the outer pixel is part of the reading.
+- Q49, `animation_change_ordinary_while_highlighted`: assigning `animationImages` (another
+  array, [] or nil) stops a running highlighted animation.
+- Q50, `finite_repeat_window_entry`, `finite_repeat_window_removal`: a finite animation
+  started detached and added to a window before the next turn still reads true after
+  0.05 s. One removed from a window reads true at once and false after a turn.
+- Q51, `animated_scale_replaces_still_scale`: assigning an animated image leaves
+  `layer.contentsScale` as it was; a still image sets its own scale.
+- Q52, `reduction_fractional_width_below_two`, `reduction_fractional_height_below_two`: the
+  second pixel is partly covered, with alpha 15/255, 63/255 and 143/255 for extents 1.25,
+  1.5 and 1.75. In the first pixel, source pixels 1–30 at 1.5 and 1.75 follow the
+  reduction model with two destination pixels. The first and last source pixels do not,
+  and the last one differs in sign between the black and gray baselines. No rule has
+  been derived and the target traps.
 
 ### Not probed
 

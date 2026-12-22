@@ -480,6 +480,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     private func didChangeWindow() {
         for child in subviews { child.didChangeWindow() }
+        (self as? UIImageView)?.windowDidChange()
         didMoveToWindow()
     }
     // Window changes notify the outermost controllers in a moved view subtree.

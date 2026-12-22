@@ -8,7 +8,7 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 ## Target run
 
 The area is on the target. On 2026-12-22 `make build` succeeded with zero errors and
-warnings, and `make conform FILTER=UIKit/UIImageView` reported `140/154 PASS (12 FAIL, 2 TRAP)`.
+warnings, and `make conform FILTER=UIKit/UIImageView` reported `144/160 PASS (12 FAIL, 4 TRAP)`.
 The nonpassing probes follow, grouped by cause. Oracle answers are cited from the area memo.
 
 ### Zero-width caps drawn smaller than the source
@@ -17,6 +17,12 @@ The nonpassing probes follow, grouped by cause. Oracle answers are cited from th
   Cause: no rule for placing the two cap intervals in a destination smaller than the source
   has been derived from their rows (memo Q48). The outer-edge probe also needs tile mode,
   which the target draws by stretching.
+
+### Reductions to between one and two pixels
+
+- `reduction_fractional_width_below_two` and `reduction_fractional_height_below_two` trap in
+  `CALayer.render(in:)`. Cause: the rows of the first pixel at its first and last source
+  pixels fit no variant of the reduction model that was tried (memo Q52).
 
 ### Not matched
 
@@ -102,7 +108,7 @@ types of the Symbols framework.
 
 - Reduction filter: coefficient rounding and phase boundaries are inferred from the Q13
   impulse, periodic and mixed scaling goldens. No golden separates further candidates.
-  A reduction to between one and two destination pixels traps; none is recorded.
+  A reduction to between one and two destination pixels traps (Q52).
 - Caps: zero centers drawn smaller than the source, tiled zero centers at an outer source
   edge, overlapping, negative or fractional source-pixel caps, and caps on an oriented
   image trap.

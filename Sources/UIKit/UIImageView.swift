@@ -35,8 +35,8 @@ open class UIImageView: UIView {
         updateTint(shown)
         layer.isOpaque = shown?.cgImage == nil
         if let shown, shown.cgImage != nil {
-            // Q45: the layer of an animated image keeps scale 1.
-            layer.contentsScale = shown.images == nil ? shown.scale : 1
+            // Q45, Q51: an animated image leaves the layer's scale as it was.
+            if shown.images == nil { layer.contentsScale = shown.scale }
             let orientation = shown.imageOrientation
             layer.contentsSwapsAxes = [.left, .right, .leftMirrored, .rightMirrored].contains(orientation)
             // Orientations act on the layer's upright, normalized contents.
@@ -95,6 +95,8 @@ open class UIImageView: UIView {
     open var animationRepeatCount: Int = 0 { didSet { endAnimation() } }
     open private(set) var isAnimating = false
     private var animationEnd: Timer?
+    private var detachedEnd: Timer?
+    private var isFinite = false
 
     // D4–D6: the array that the highlight state shows.
     private var selectedAnimationImages: [UIImage]? {
@@ -107,20 +109,35 @@ open class UIImageView: UIView {
         endAnimation()
         isAnimating = true
         guard animationRepeatCount > 0, !images.isEmpty else { return }
+        isFinite = true
+        if window == nil { endAtNextTurnOutsideWindow() }
         let cycle = animationDuration > 0 ? animationDuration : TimeInterval(images.count) / 30
-        // Q44: outside a window a finite animation is over at the next run loop turn.
-        let total = window == nil ? 0 : cycle * TimeInterval(animationRepeatCount)
+        let total = cycle * TimeInterval(animationRepeatCount)
         guard total.isFinite else { return }
-        let timer = Timer(timeInterval: total, repeats: false) { [weak self] _ in
-            MainActor.assumeIsolated { self?.endAnimation() }
+        animationEnd = schedule(after: total) { $0.endAnimation() }
+    }
+    private func schedule(after interval: TimeInterval, _ action: @escaping @MainActor (UIImageView) -> Void) -> Timer {
+        let timer = Timer(timeInterval: interval, repeats: false) { [weak self] _ in
+            MainActor.assumeIsolated { if let self { action(self) } }
         }
         RunLoop.main.add(timer, forMode: .common)
-        animationEnd = timer
+        return timer
+    }
+    // Q44, Q50: a finite animation is over at a run loop turn outside a window.
+    private func endAtNextTurnOutsideWindow() {
+        detachedEnd?.invalidate()
+        detachedEnd = schedule(after: 0) { if $0.window == nil { $0.endAnimation() } }
+    }
+    internal func windowDidChange() {
+        if isAnimating && isFinite && window == nil { endAtNextTurnOutsideWindow() }
     }
     open func stopAnimating() { endAnimation() }
     private func endAnimation() {
         animationEnd?.invalidate()
         animationEnd = nil
+        detachedEnd?.invalidate()
+        detachedEnd = nil
+        isFinite = false
         isAnimating = false
     }
     /// Whether the screen would show frames that the layer does not hold.
