@@ -136363,6 +136363,42 @@
       "area": "Foundation/ProcessInfo",
       "compileProbe": "Foundation/NotificationCenterMessages/compile_ThermalStateDidChangeMessage_makeNotification",
       "note": "A witness of the conformance; the page is that of the conforming type, which states the subject and the interoperation with its notification."
+    },
+    {
+      "name": "URLSessionDelegate.urlSession(_:didReceive:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiondelegate/urlsession(_:didreceive:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSessionChallenges/compile_URLSessionDelegate_didReceive_challenge_async"
+    },
+    {
+      "name": "URLSessionTaskDelegate.urlSession(_:task:didReceive:)",
+      "kind": "method",
+      "declaration": "optional func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate/urlsession(_:task:didreceive:completionhandler:)",
+      "area": "Foundation/URLSession",
+      "compileProbe": "Foundation/URLSessionChallenges/compile_URLSessionTaskDelegate_task_didReceive_challenge_async"
     }
   ]
 }

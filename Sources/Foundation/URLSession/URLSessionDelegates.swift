@@ -4,7 +4,8 @@
 // https://developer.apple.com/documentation/foundation/urlsessiontaskdelegate,
 // https://developer.apple.com/documentation/foundation/urlsessiondatadelegate,
 // https://developer.apple.com/documentation/foundation/urlsessiondownloaddelegate and the pages of
-// their members. Each requirement is declared in its completion-handler form (memo, Scope).
+// their members. Each requirement is declared in its completion-handler form (memo, Scope); the
+// authentication challenge requirements have the async form too.
 
 import ObjectiveC
 import FoundationEssentials
@@ -12,8 +13,13 @@ import FoundationEssentials
 @objc public protocol URLSessionDelegate: NSObjectProtocol, Sendable {
     @objc optional func urlSession(_ session: URLSession, didBecomeInvalidWithError error: (any Error)?)
 
-    @objc optional func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
-                                   completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)
+    @objc(URLSession:didReceiveChallenge:completionHandler:)
+    optional func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge,
+                             completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)
+
+    // The two async forms keep inferred selectors (docs/spec/Foundation/URLSessionChallenges.md, Declarations).
+    @objc optional func urlSession(_ session: URLSession,
+                                   didReceive challenge: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?)
 
     @objc optional func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession)
 }
@@ -31,8 +37,12 @@ import FoundationEssentials
                                    willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
                                    completionHandler: @escaping @Sendable (URLRequest?) -> Void)
 
-    @objc optional func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge,
-                                   completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)
+    @objc(URLSession:task:didReceiveChallenge:completionHandler:)
+    optional func urlSession(_ session: URLSession, task: URLSessionTask, didReceive challenge: URLAuthenticationChallenge,
+                             completionHandler: @escaping @Sendable (URLSession.AuthChallengeDisposition, URLCredential?) -> Void)
+
+    @objc optional func urlSession(_ session: URLSession, task: URLSessionTask,
+                                   didReceive challenge: URLAuthenticationChallenge) async -> (URLSession.AuthChallengeDisposition, URLCredential?)
 
     @objc optional func urlSession(_ session: URLSession, task: URLSessionTask,
                                    needNewBodyStream completionHandler: @escaping @Sendable (InputStream?) -> Void)

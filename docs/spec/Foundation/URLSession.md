@@ -98,9 +98,8 @@ area `Foundation/URLSession`. The type entries of `URLSession` and `URLSessionTa
   except those named under "Not in this area".
   Only `urlSession(_:downloadTask:didFinishDownloadingTo:)` is required. Every other requirement
   is optional.
-- `URLCredential` is declared as an empty class so that the challenge requirements compile.
-  `URLAuthenticationChallenge` was already declared that way. Their entries stay in
-  `Foundation/TypeIndex`.
+- `URLCredential` and `URLAuthenticationChallenge`, which the challenge requirements name, belong
+  to [Foundation/URLCredential](URLCredential.md).
 - The `URLCache` overloads `storeCachedResponse(_:for:)`, `getCachedResponse(for:completionHandler:)`,
   `cachedResponse(for:)` and `removeCachedResponse(for:)` that take a `URLSessionDataTask`
   (area `Foundation/URLCache`; their compile probes are already in that area).
@@ -109,7 +108,9 @@ area `Foundation/URLSession`. The type entries of `URLSession` and `URLSessionTa
 
 - Each delegate requirement that has an `async` alternative on its page is declared once, in the
   completion-handler form. On the simulator a conforming type may implement either form. Whether
-  Nashi accepts and calls an `async` implementation is a known gap (`docs/known-gaps.md`).
+  Nashi accepts and calls an `async` implementation is a known gap (`docs/known-gaps.md`). The two
+  authentication challenge requirements are the exception: both forms are declared
+  ([URLSessionChallenges.md](URLSessionChallenges.md)).
 - The open enumerations preserve the case values and unnamed integers recorded in U1.
 
 ### Not in this area (recorded in `docs/known-gaps.md`)
@@ -496,15 +497,7 @@ a background transfer on the target reaches `nashiUnimplemented`.
 Nonempty resume data still has no runtime observation. A localized cancellation description depends
 on process language and the probes record only its key.
 
-### Authentication challenge fixture
+### Authentication challenges
 
-The challenge notification and delegate callback have signature probes. A runtime fixture needs
-a constructible `URLAuthenticationChallenge`, a `URLProtectionSpace` initializer, and a
-conformer to `URLAuthenticationChallengeSender`. The current scope declares only the challenge
-type for use in signatures. The TypeIndex lists the supporting types without the member
-signatures. A runtime probe for sending and cancelling a challenge requires spec and declaration
-coverage for those public members so that the same fixture can build on both targets.
-
-- https://developer.apple.com/documentation/foundation/urlauthenticationchallenge
-- https://developer.apple.com/documentation/foundation/urlprotectionspace
-- https://developer.apple.com/documentation/foundation/urlauthenticationchallengesender
+Delivery of a protocol's challenge to the delegates and back to its sender is specified in
+[URLSessionChallenges.md](URLSessionChallenges.md).

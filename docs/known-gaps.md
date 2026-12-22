@@ -426,10 +426,11 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   masks outside the recorded table trap as unimplemented. The memo lists the
   coverage and the observations needed to extend the table.
 
-- 2026-12-14 `Foundation/URLProtocol`: `URLAuthenticationChallenge` is an empty
-  `NSObject` subclass in `Foundation/TypeIndex`. The URLSession loader supports task-based
-  admission and initialization for custom protocols. Authentication challenge callbacks
-  still require challenge handling. See [the URLProtocol memo](spec/Foundation/URLProtocol.md).
+- 2026-12-14 `Foundation/URLProtocol`: the URLSession loader supports task-based
+  admission and initialization for custom protocols. The delivery of a protocol's
+  authentication challenges is specified in
+  [the URLSessionChallenges memo](spec/Foundation/URLSessionChallenges.md); what it leaves out
+  is in [its gaps file](known-gaps/Foundation/URLSessionChallenges.md).
 
 ## Foundation/ProcessInfo
 
@@ -494,10 +495,11 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   `urlSession(_:task:didFinishCollecting:)`; `URLSessionTask.progress` and its `ProgressReporting`
   conformance (see "Foundation/Progress" below); `URLSessionConfiguration.urlCredentialStorage` (no
   `URLCredentialStorage` yet); the TLS-version, multipath and `proxyConfigurations` properties;
-  and the deprecated members. `URLCredential` is an empty class, so its members are not
-  declared either. The delegate requirements are declared only in their completion-handler form.
+  and the deprecated members. The delegate requirements other than the two authentication
+  challenge ones are declared only in their completion-handler form.
   A conforming type may implement only the `async` form. Whether Nashi then calls it is open.
-  Nonempty resume data and authentication challenge delivery have declaration coverage.
+  Nonempty resume data has declaration coverage. Authentication challenges are specified in
+  [the URLSessionChallenges memo](spec/Foundation/URLSessionChallenges.md).
   The offline loader runs custom protocols. Starting a background transfer reaches
   `nashiUnimplemented`. Resource timeouts, connectivity waiting, and delayed starts have
   no runtime coverage in this area.
