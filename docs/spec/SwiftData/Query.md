@@ -150,12 +150,10 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
 
 ## Delivery order around an awaited writer
 
-Which of the query's results and a `@State` flag a body sees first is Unspecified: confirm with a probe — a view starts a task that awaits a
-`@ModelActor` inserting two models and saving, then sets the flag. A body may see the flag with zero results first, or only with two; a
-searchable `List` mounted by the flag may then first appear with zero rows or with two. The public `delivery_after_actor_*` probes log every body
-evaluation's flag and result count in order: `flag` and `flag_detached` in a plain view, `search_list` and `search_list_detached` also log the
-list's and the rows' appearances. The detached forms make the actor off the main actor. These were added after the second review round; their
-recordings are pending. The holdout samples this behavior with other data.
+A view starts a task that awaits a `@ModelActor` inserting two models and saving, then sets a `@State` flag. The body sees the two results
+before the flag: the logged pairs of flag and result count are false 0, false 2, true 2 (`delivery_after_actor_flag`, `_flag_detached`), with
+the actor made on or off the main actor. A searchable `List` mounted by the flag first appears with two rows, followed by each row's appearance
+(`delivery_after_actor_search_list`, `_search_list_detached`).
 
 ## Probe coverage
 

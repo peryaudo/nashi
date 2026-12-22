@@ -40,3 +40,11 @@ The points in the memo under "Not probed" remain open. The original `unordered_r
 The latest area conformance run reported 53 passes, including `remote_delete_membership`, `saved_pending_membership` and `unordered_membership`. No public probes failed or were quarantined in that run.
 
 An earlier run reported an `actor_insert` failure immediately after the awaited writer finished, with one evaluation and `[[]]` on the target instead of the oracle's three evaluations and `[[], ["actor"], ["actor"]]`. It passed in the latest run. The difference in earlier and latest target results leaves delivery timing an open issue.
+
+## Delivery order probes
+
+`delivery_after_actor_flag`, `delivery_after_actor_flag_detached`, `delivery_after_actor_search_list` and
+`delivery_after_actor_search_list_detached` do not build: the target declares neither `View.task` nor `@Query` with a sort argument. The order
+they record on the oracle is not verified on the target by a probe. `actor_insert` failed again in the run that judged them; it is not on the
+passing list.
+

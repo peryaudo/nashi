@@ -207,9 +207,11 @@ non-scrolling view (`large_fixed`) and one mounted first (`mounted_large`, `moun
 content) or rows arrive in its empty list (`list_late_rows`, `list_all_features`). `search_transition_key_clear_prompt` records the same size
 after a change of the query. The target follows both cases, the first on a large-title screen.
 
-The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image, the size of a field whose rows arrived
-late. On the target that app's field and rows arrive in one update, so it keeps the larger image there. The order in which the app's stored
-query results and its loaded state reach the view on iOS is Unspecified: confirm with a probe — the list first appears empty, or with its rows.
+The `launch` step of `apps/clean-architecture-swiftui/recorded-trees.json` records the smaller image, the size a field takes when its rows
+arrive late. That app loads through a model actor and a query, and `SwiftData/Query/delivery_after_actor_search_list` records that such results reach
+the body before the flag that mounts the list, so its list first appears with rows. Late rows therefore do not explain its size, and what does
+is Unspecified: confirm with a probe — a combination of the app's features with rows present when the list arrives, or content that changes
+after that, such as a toolbar button appearing later. The target keeps the larger image there.
 
 ### Upper material image of a short list
 

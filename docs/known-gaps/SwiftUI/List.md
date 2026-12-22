@@ -218,8 +218,8 @@ table; see [the FormControls gaps](FormControls.md#open-first-screen-overlay-geo
 
 A later capture of the `launch` step (M14) agrees with the recording on two of the table's geometries. The large title's label has y 3.666667
 in its superview and y 119.666667 in the window, and the upper material image is visible with frame `[-120,-166,642,332]` and alpha 0.01. The
-search image still differs: its bounds are 20.666667 by 19.333333 against the recorded 20.333333 by 18.666667. The goldens give the smaller size
-to a field whose list rows arrive after it, and on the target this app's field and rows arrive in one update
+search image still differs: its bounds are 20.666667 by 19.333333 against the recorded 20.333333 by 18.666667. Neither the goldens nor the
+recording settles what gives this app the smaller size
 ([observations](../../spec/SwiftUI/SearchableField.md#the-magnifier-of-a-field-that-arrives-late)).
 
 The `accessibility` entries are still missing. The large title's label is 159 points wide against 155.333333 and the inline title's 79.666667
