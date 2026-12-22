@@ -6,7 +6,7 @@ transparency layers. The compositing is implemented in `Sources/CoreGraphics` (`
 `BitmapContext.swift`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-22): oracle goldens exist for 380 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-22): oracle goldens exist for 383 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -649,22 +649,15 @@ All agree within one byte with:
   quarter as for other tiled draws, the plus modes give `min(1, D + A / 4)` and
   the others interpolate from `D` to that value.
 
+A fully transparent 8-bit pixel follows both rules with `v = A = 0`
+(`alpha_only_layer_transparent_`, premultiplied-last and straight-alpha last):
+tiled, destinationOut, xor and sourceAtop give 0 where a single draw keeps `D`.
+
 A 16-bit premultiplied-first image, in either byte order, follows neither rule
 (`alpha_only_layer_words_`): a single draw leaves `D` under every mode, and a
 tiled one gives what a transparent source gives under the alpha-only rule, 0
 for clear, sourceIn, sourceOut, destinationIn and destinationAtop, and `D` for
 the other modes.
-
-## Awaiting goldens
-
-These public probes have no golden yet.
-
-- `alpha_only_layer_transparent_separable`, `alpha_only_layer_transparent_nonseparable` and
-  `alpha_only_layer_transparent_compositing` repeat the `alpha_only_layer_orders_` drawing with a
-  fully transparent pixel, premultiplied (0,0,0,0) and straight-alpha (200,40,60,0), premultiplied
-  and straight both last. Nashi's tiled rule gives 0 under destinationOut and xor whatever the
-  image's alpha, while a tiled 16-bit premultiplied-first image keeps the destination there; these
-  decide what a transparent 8-bit source does.
 
 ## How the probes record
 
