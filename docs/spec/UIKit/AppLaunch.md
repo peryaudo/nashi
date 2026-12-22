@@ -367,6 +367,10 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   willDisappear and the detachment come before the setter returns and didDisappear after the run loop. Hiding the
   window first brings no callback and keeps the view attached; clearing the root then leaves the window without
   children.
+- Q17, replacing an appeared root of a hidden window (`root_outside_replace_hidden`): the old root gets
+  willDisappear and leaves the window at once and didDisappear after the run loop; the window has no children and the
+  replacement is not loaded until the window is shown. Showing it with `isHidden = false` loads the replacement,
+  runs its first appearance and makes the window key again.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -401,11 +405,8 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A principal class that is also the delegate (D3): a standalone app that names one subclass of `UIApplication` for both.
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
-- An appeared root of a hidden window replaced by another one, outside every callback. The target leaves the window
-  without the old containers, as after a clear. A probe would record the callbacks and the hierarchy at return and
-  after the run loop.
-- A window hidden and shown again after its root completed its first appearance while visible. Record the appearance
-  log and hierarchy after each transition.
+- A window hidden while key and shown again after another window was made key in between. The target leaves the
+  shown window not key. A probe would record `isKeyWindow` of both windows.
 - Changing a loaded root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
@@ -480,8 +481,8 @@ window frames.
 
 `root_outside_replace_hidden` assigns another controller, outside every callback, to a window hidden after its root
 completed its appearance. It records both controllers' and views' callbacks, load state, attachment and the window's
-child count when the setter returns, after the run loop, and after the window is shown again. It has no oracle answer
-yet; until then the target's behavior there is not verified. The holdout samples this case with another window frame.
+child count when the setter returns, after the run loop, and after the window is shown again, with its answers under
+Q17. The holdout samples this case with another window frame.
 
 ## Standalone launch
 
