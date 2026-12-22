@@ -480,13 +480,10 @@ Remaining questions beyond the observations above; each point names inputs that 
   drawing. Inputs: an opaque and a translucent image over an opaque and a translucent backdrop,
   sampled inside and outside the rectangle.
 - **Blend modes into skip-alpha bitmaps.** What an image drawn under a mode other than `normal` and
-  `copy` gives in a `noneSkipFirst` or `noneSkipLast` context. Inputs: an opaque and a translucent
-  image under `multiply`, `destinationOver` and `sourceIn` over a new bitmap and over an opaque fill,
-  all four bytes recorded.
-- **Blend modes into skip-alpha bitmaps.** Whether the unused fourth byte of `noneSkipFirst` and
-  `noneSkipLast` counts as destination alpha. Inputs: an opaque and a translucent image under
-  `multiply`, `destinationOver` and `sourceIn`, over a zeroed bitmap and over an opaque fill,
-  recording all four bytes.
+  `copy` gives in a `noneSkipFirst` or `noneSkipLast` context, and so whether the unused fourth byte
+  counts as destination alpha. Inputs: an opaque and a translucent image under `multiply`,
+  `destinationOver` and `sourceIn`, over a zeroed bitmap and over an opaque fill, recording all four
+  bytes.
 - **Edges.** The coverage of an image's outer edge at fractional positions and under rotation, the pixel
   chosen on a boundary between source pixels, seams between tiles, and the effect of
   `setShouldAntialias(_:)`. `G1` enlarged by 8 at x offsets of 1/8, recorded as whole rows.
