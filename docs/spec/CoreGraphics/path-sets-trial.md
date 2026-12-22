@@ -44,7 +44,7 @@ compiled (Skia and Clipper2: implementation files only).
 
 | Candidate | Needs to build | Source | Adapter lines | Library build | Bytes added |
 |---|---|---:|---:|---:|---:|
-| Skia | a C++20 compiler; 60 `.cpp` files compiled directly, without GN, Ninja or a generated config | 30684 | 113 | 9–11 s (12 jobs) | 428448 |
+| Skia | a C++20 compiler; 60 `.cpp` files compiled directly, without GN, Ninja or a generated config | 30684 | 113 | 7–11 s (12 jobs) | 428448 |
 | Clipper2 | a C++17 compiler; `clipper.engine.cpp` and its headers | 3163 | 249 | 3–4 s | 171624 |
 | Own code | nothing beyond the Swift toolchain | 394 | (in it) | 1–2 s | 143008 |
 | BezierKit | the Swift toolchain; on the Nashi target also `import Glibc` for its math calls; its Objective-C and drawing files left out | 6431 | 60 | 16–32 s | 704000 |
@@ -71,7 +71,8 @@ backend. Each probe runs in its own process and `tools/comparator` judges its re
   difference in `winding` and `evenOdd` alone is also counted here (see "Found on the way").
 - **Same region, other elements**: emptiness, box (relative 1e-3) and containment agree with the
   golden; for a golden with elements, its elements and the answer's fill the same sample points
-  (open lines: cover the same points); and for the area operations without elements, the answer also
+  (open lines: cover the same points, and their containment is not compared, since it would be
+  Nashi's own `contains` reading the candidate's elements); and for the area operations without elements, the answer also
   matches the operation applied to the operands' filled regions at those points. Points near edges
   are not sampled, so this class can miss a sliver that the box and the recorded points do not show.
 - **Otherwise**: anything else, including no such operation, a reported failure and a crash.
@@ -98,9 +99,9 @@ Each cell is recorded elements / same region / otherwise.
 | `subtracting` (28) | 21/5/2 | 23/5/0 | 19/9/0 | 6/18/4 | 4/23/1 | 4/16/8 |
 | `symmetricDifference` (24) | 8/9/7 | 16/8/0 | 8/16/0 | 3/19/2 | 3/21/0 | 3/14/7 |
 | `normalized` (25) | 10/12/3 | 12/12/1 | 8/16/1 | 5/15/5 | 7/17/1 | 8/14/3 |
-| `lineIntersection` (21) | 0/0/21 | 16/3/2 | 15/3/3 | 0/0/21 | 0/0/21 | 0/0/21 |
-| `lineSubtracting` (21) | 0/0/21 | 11/5/5 | 12/3/6 | 0/0/21 | 0/0/21 | 0/0/21 |
-| **All (175)** | **66/53/56** | **120/43/12** | **95/67/13** | **27/86/62** | **24/104/47** | **22/78/75** |
+| `lineIntersection` (21) | 0/0/21 | 16/5/0 | 15/4/2 | 0/0/21 | 0/0/21 | 0/0/21 |
+| `lineSubtracting` (21) | 0/0/21 | 11/7/3 | 12/4/5 | 0/0/21 | 0/0/21 | 0/0/21 |
+| **All (175)** | **66/53/56** | **120/47/8** | **95/69/11** | **27/86/62** | **24/104/47** | **22/78/75** |
 | the five area members (133) | 66/53/14 | 93/35/5 | 68/61/4 | 27/86/20 | 24/104/5 | 22/78/33 |
 
 What the "otherwise" answers are:
@@ -115,9 +116,10 @@ What the "otherwise" answers are:
   candidates'.
 - `normalize_curve_quadratic`: the golden's control box is that of a cubic or flatter curve, not of
   the input quadratic; candidates that keep the quadratic differ.
-- Clipper2 and own code, line members: Apple answers an empty path where the other operand is empty
-  or a line without area, drops or keeps zero-length pieces (`clip_lineSubtracting_repeat`), and
-  keeps closed subpaths in one piece in cases where the prototypes cut them.
+- Clipper2 and own code, `lineSubtracting`: Apple answers an empty path where the other operand is
+  empty or a line without area, and keeps a zero-length piece in `clip_lineSubtracting_repeat`.
+- Own code, line members: it takes a line along a side as inside, where Apple takes it as outside
+  (`clip_lineIntersection_side`, `clip_lineSubtracting_side` and their `extended_side` forms).
 - Skia: also symmetric differences that keep two points more than recorded, and slivers lost to
   `float`. linesweeper loses the 1e-9 sliver too.
 - BezierKit and flo_curves: no fill rule, so nested contours come out wrong. flo_curves also misses
@@ -129,7 +131,7 @@ What the "otherwise" answers are:
 Implement the seven members as **Nashi's own `CGFloat` layer over Clipper2**, the second candidate,
 unless the next step's first probes show that Apple's curve answers cannot be reached that way.
 
-- It has the most recorded answers (120 of 175) and the fewest wrong ones (12), with no convention
+- It has the most recorded answers (120 of 175) and the fewest wrong ones (8), with no convention
   fitted beyond the closing line, and it is the only library measured on the two line members.
 - It is the smallest dependency (one file, BSL-1.0, C++17), and its integer core is robust where
   the prototype's floating-point predicates are not proven to be.
@@ -154,8 +156,8 @@ Adoption needs an ADR, `THIRD_PARTY_NOTICES.md` and `NOTICE` entries, and a pinn
   (`clip_lineIntersection_cross`, `clip_lineSubtracting_reverse`), and Nashi's
   `CGPath.contains(_:using:)` answers true. The set operations cannot pass those probes until that is
   fixed, whichever way is chosen.
-- The goldens `set_union_line`, `normalize_extra` and `clip_lineSubtracting_side` show behavior a
-  wrapper has to add over any engine: a line leaves nothing in a union, a point inside a straight side
+- The goldens `set_union_line`, `normalize_extra` and `clip_lineSubtracting_side` show behavior that
+  any implementation needs: a line leaves nothing in a union, a point inside a straight side
   is dropped, and a line along a side is outside for both line members.
 
 ## Reproducing

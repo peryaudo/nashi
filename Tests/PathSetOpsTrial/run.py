@@ -198,15 +198,17 @@ def near(a, b):
     return abs(a - b) <= 1e-3 * max(1.0, abs(a))
 
 
-def same_records(golden, actual):
-    """Whether what the records say of a region agrees: emptiness, box and containment, and for a
-    golden with elements the region those elements fill."""
+def same_records(golden, actual, lines):
+    """Whether what the records say of a region agrees: emptiness, box and containment. An open
+    line's elements have no containment to agree on: what Nashi's own contains reads from them is
+    not the candidate's answer, and same_elements_region compares what they cover."""
     others = {r["key"]: r["value"] for r in actual["records"]}
     for record in golden["records"]:
         value, other = record["value"], others.get(record["key"])
         if not (isinstance(value, dict) and "box" in value):
             continue
-        if other is None or any(value[k] != other[k] for k in ("empty", "null", "winding", "evenOdd") if k in value):
+        keys = ("empty", "null") if lines and "elements" in value else ("empty", "null", "winding", "evenOdd")
+        if other is None or any(value[k] != other[k] for k in keys if k in value):
             return False
         if not value["null"] and not all(isinstance(x, (int, float)) and isinstance(y, (int, float)) and near(x, y)
                                          for x, y in zip(value["box"], other["box"])):
@@ -268,7 +270,7 @@ def judge(executable, name, environment):
     golden, actual = json.loads(text), json.loads(done.stdout)
     calls = [json.loads(line[5:]) for line in done.stderr.splitlines() if line.startswith("CALL ")]
     lines = any(c["op"] >= 5 for c in calls)
-    good = same_records(golden, actual) and same_elements_region(golden, actual, lines)
+    good = same_records(golden, actual, lines) and same_elements_region(golden, actual, lines)
     if good and not lines:
         good = all(region_of_call(c) is not False for c in calls)
     return ("region" if good else "other"), differences[0][:160]
