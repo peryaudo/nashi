@@ -499,6 +499,8 @@ Arcs in fuzz cases
   A clockwise turn from 0 to -2π and a full turn that a line follows report the box of their points
   (`arc_box_sheared_negative_turn`, `arc_box_sheared_turn_line`).
   A copy under a scale (2, 3) keeps the box too, scaled with it (`arc_box_sheared_turn_scaled`).
+  Awaiting the oracle: how the box follows a copy under a rotation by π/6 and under the same
+  shear again (`arc_box_sheared_turn_rotated`, `arc_box_sheared_turn_resheared`).
 - A tangent arc that turns more than a quarter by 1e-12 or 1e-9 is one cubic, and by 1e-7 or 1e-4
   two (`tangent_excess_1e12`, `tangent_excess_1e9`, `tangent_excess_1e7`, `tangent_excess_1e4`).
 - The two ends of an earlier open quadratic follow the upper-end reading: a point level with its
