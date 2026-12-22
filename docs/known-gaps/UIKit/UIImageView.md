@@ -15,8 +15,9 @@ The nonpassing probes follow, grouped by cause. Oracle answers are cited from th
 
 - `cap_zero_center_outer_edge` and `cap_zero_center_reduced` trap in `CALayer.render(in:)`.
   Cause: no rule for placing the two cap intervals in a destination smaller than the source
-  has been derived from their rows (memo Q48). The outer-edge probe also needs tile mode,
-  which the target draws by stretching.
+  has been derived from their rows (memo Q48). In the outer-edge probe these are the
+  stretched rows at 5×4; its tiled rows, at every size, are implemented and held by the unit
+  test `testImageViewTiledZeroCapCenterAtOuterEdge`.
 
 ### Reductions to between one and two pixels
 
@@ -109,9 +110,10 @@ types of the Symbols framework.
 - Reduction filter: coefficient rounding and phase boundaries are inferred from the Q13
   impulse, periodic and mixed scaling goldens. No golden separates further candidates.
   A reduction to between one and two destination pixels traps (Q52).
-- Caps: zero centers drawn smaller than the source, tiled zero centers at an outer source
-  edge, overlapping, negative or fractional source-pixel caps, and caps on an oriented
+- Caps: stretched zero centers drawn smaller than the source, a tiled outer-edge center
+  reduced by the device transform or beside an axis with other caps, overlapping, negative or fractional source-pixel caps, and caps on an oriented
   image trap.
-- Tile mode with a center of nonzero width is drawn by stretching it. The flat cells of
+- Tile mode with a center of nonzero width, other than the uncapped axis beside a zero
+  center at an outer edge, is drawn by stretching it. The flat cells of
   Q17 cannot tell the two apart; Q48 shows that the oracle repeats pixels in tile mode.
 - The cases under "Not probed" in the memo.

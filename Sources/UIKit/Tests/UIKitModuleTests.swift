@@ -768,6 +768,73 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    // UIImageView Q48, `cap_zero_center_outer_edge`: the tiled row at the middle
+    // height, then the column at the middle width.
+    func testImageViewTiledZeroCapCenterAtOuterEdge() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                var bytes: [UInt8] = []
+                for y in 0..<6 {
+                    for x in 0..<8 { bytes += [UInt8(15 + x * 30), UInt8(10 + y * 40), UInt8((x + y) % 2 * 200), 255] }
+                }
+                let image = CGImage(width: 8, height: 6, bitsPerComponent: 8, bitsPerPixel: 32,
+                                    bytesPerRow: 32, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    shouldInterpolate: false, intent: .defaultIntent)!
+                // A pixel of the source, or between two of them.
+                func color(_ x: Int, _ y: Int) -> [Int] { [15 + x * 30, 10 + y * 40, (x + y) % 2 * 200] }
+                func check(_ insets: UIEdgeInsets, _ width: Int, _ height: Int,
+                           row: [[Int]], column: [[Int]], _ line: UInt = #line) {
+                    let view = UIImageView(frame: CGRect(x: 0, y: 0, width: width, height: height))
+                    view.image = UIImage(cgImage: image).resizableImage(withCapInsets: insets, resizingMode: .tile)
+                    let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                        bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    ctx.translateBy(x: 0, y: CGFloat(height))
+                    ctx.scaleBy(x: 1, y: -1)
+                    view.layer.render(in: ctx)
+                    let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                    func read(_ x: Int, _ y: Int) -> [Int] { (0..<3).map { Int(pixels[(y * width + x) * 4 + $0]) } }
+                    let actual = (0..<width).map { read($0, height / 2) } + (0..<height).map { read(width / 2, $0) }
+                    let close = zip(actual, row + column).allSatisfy { pair in
+                        zip(pair.0, pair.1).allSatisfy { abs($0 - $1) <= 2 }
+                    }
+                    precondition(actual.count == row.count + column.count && close, "line \\(line): \\(actual)")
+                }
+                let left = UIEdgeInsets(top: 0, left: 8, bottom: 0, right: 0)
+                let right = UIEdgeInsets(top: 0, left: 0, bottom: 0, right: 8)
+                let top = UIEdgeInsets(top: 6, left: 0, bottom: 0, right: 0)
+                let bottom = UIEdgeInsets(top: 0, left: 0, bottom: 6, right: 0)
+                let firstRow = (0..<8).map { color($0, 0) }
+                check(left, 16, 12, row: firstRow + Array(repeating: color(7, 0), count: 8),
+                      column: (0..<12).map { color(7, $0 % 6) })
+                check(right, 16, 12, row: Array(repeating: color(0, 0), count: 8) + firstRow,
+                      column: (0..<12).map { color(0, $0 % 6) })
+                check(top, 16, 12, row: (0..<16).map { color($0 % 8, 5) },
+                      column: (0..<6).map { color(0, $0) } + Array(repeating: color(0, 5), count: 6))
+                check(bottom, 16, 12, row: (0..<16).map { color($0 % 8, 0) },
+                      column: Array(repeating: color(0, 0), count: 6) + (0..<6).map { color(0, $0) })
+                let cut = (0..<5).map { color($0, 2) }
+                let down = (0..<4).map { color(2, $0) }
+                check(left, 5, 4, row: cut, column: down)
+                check(top, 5, 4, row: cut, column: down)
+                check(right, 5, 4, row: (0..<5).map { [30 + $0 * 30, 90, 100] },
+                      column: (0..<4).map { [90, 10 + $0 * 40, 100] })
+                check(bottom, 5, 4, row: (0..<5).map { [15 + $0 * 30, 110, 100] },
+                      column: (0..<4).map { [75, 30 + $0 * 40, 100] })
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "image-view-tiled-outer-cap", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testImageViewZeroCapCenterStretchesBoundaryPixel() throws {
         let build = try ModuleBuild.made()
         let source = """

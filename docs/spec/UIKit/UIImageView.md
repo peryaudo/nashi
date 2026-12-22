@@ -591,8 +591,8 @@ the full device extent is compared with the device-scaled caps plus the source
 center before subtracting the caps. This avoids classifying a naturally sized
 one- or two-pixel band as a reduction due to arithmetic roundoff. Regression tests
 cover these narrow centers at natural height and scales 1 and 3. Overlapping, negative,
-or fractional source-pixel caps, zero centers at the outer source edge, and reduction
-of a band in a zero-center image are unsupported.
+or fractional source-pixel caps, and reduction of a band in a zero-center image are
+unsupported; Q48 covers zero centers at the outer source edge.
 
 ### Additional Q13 signed impulse observations
 
@@ -672,9 +672,12 @@ of a band in a zero-center image are unsupported.
   of an axis to one destination pixel gives the average of all its source pixels.
 - Q48, `cap_zero_center_outer_edge`, at natural and double size: a zero center at a leading
   edge repeats the edge pixel before the cap. At a trailing edge, stretch mode draws nothing
-  after the cap. Tile mode repeats the source along the axes that have no caps and the edge
-  pixel after the cap. The target draws the stretch cases and traps on tile ones.
-  The smaller sizes, and `cap_zero_center_reduced`, give complete rows and columns for
+  after the cap. Tile mode, at all three sizes, leaves the source unscaled: an axis without
+  caps repeats it, a leading cap starts at the origin, is cut by the far side and is followed
+  by its edge pixel, and a trailing cap ends at the far side, or starts at the origin when
+  the view is too small, after half a pixel of the near edge. The target draws these tiled
+  cases and the stretched ones at natural and double size.
+  The stretched rows at 5×4, and `cap_zero_center_reduced`, give complete rows and columns for
   zero centers drawn smaller than the source. No placement rule has been derived from them.
 
 ### Answers to Q49–Q52

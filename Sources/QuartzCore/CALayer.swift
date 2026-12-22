@@ -544,8 +544,46 @@ open class CALayer: NSObject, NSSecureCoding {
             // LayerContents U21 supplies the zero-center boundary rule.
             guard [leadingX, trailingX, leadingY, trailingY].allSatisfy({
                 $0.isFinite && $0 >= 0 && $0 == $0.rounded()
-            }), leadingX + trailingX <= pixelWidth, leadingY + trailingY <= pixelHeight,
-                  atLeast(size.width * scale, leadingX + trailingX),
+            }), leadingX + trailingX <= pixelWidth, leadingY + trailingY <= pixelHeight else {
+                nashiUnimplemented("CALayer.render(in:)")
+            }
+            let transform = ctx.ctm
+            let deviceWidth = (transform.a * transform.a + transform.b * transform.b).squareRoot()
+            let deviceHeight = (transform.c * transform.c + transform.d * transform.d).squareRoot()
+            // UIImageView Q48: a tiled zero center at an outer edge leaves the
+            // source unscaled at every size. An axis without caps repeats it.
+            func isTiledEdge(_ leading: CGFloat, _ trailing: CGFloat, _ pixels: CGFloat, center: CGFloat) -> Bool {
+                center == 0 && (leading == pixels && trailing == 0 || leading == 0 && trailing == pixels)
+            }
+            let edgeX = isTiledEdge(leadingX, trailingX, pixelWidth, center: contentsCenter.size.width)
+            let edgeY = isTiledEdge(leadingY, trailingY, pixelHeight, center: contentsCenter.size.height)
+            if (edgeX || edgeY) && (edgeX || leadingX == 0 && trailingX == 0) &&
+                (edgeY || leadingY == 0 && trailingY == 0) {
+                let width = size.width * scale, height = size.height * scale
+                // No recording reduces a tiled image on the device.
+                guard atLeast(deviceWidth, width), atLeast(deviceHeight, height) else {
+                    nashiUnimplemented("CALayer.render(in:)")
+                }
+                func tiled(_ coordinate: CGFloat, _ leading: CGFloat, _ trailing: CGFloat,
+                           pixels: CGFloat, extent: CGFloat) -> LayerImageAxisSample {
+                    let position = coordinate * extent
+                    let source: CGFloat
+                    if leading == 0 && trailing == 0 {
+                        source = position.truncatingRemainder(dividingBy: pixels)
+                    } else if trailing == 0 {
+                        source = min(position, pixels - 0.5)
+                    } else {
+                        source = 0.5 + max(0, position - max(0, extent - (pixels - 0.5)))
+                    }
+                    return LayerImageAxisSample(coordinate: source, offset: 0, count: Int(pixels), deviceScale: 1)
+                }
+                ctx.drawLayerImage(image, in: unit) { u, v in
+                    (tiled(u, leadingX, trailingX, pixels: pixelWidth, extent: width),
+                     tiled(v, leadingY, trailingY, pixels: pixelHeight, extent: height), false)
+                }
+                return
+            }
+            guard atLeast(size.width * scale, leadingX + trailingX),
                   atLeast(size.height * scale, leadingY + trailingY) else {
                 nashiUnimplemented("CALayer.render(in:)")
             }
@@ -555,8 +593,8 @@ open class CALayer: NSObject, NSSecureCoding {
             // U21: a zero center selects a whole pixel centered on the boundary.
             // The adjoining cap intervals each contribute half a pixel. A cap
             // interval that would then start outside the image has no extent.
-            // At an outer edge only a stretched center (Q48: negative extent in
-            // contentsCenter) is supported; a tiled one repeats its pixels.
+            // At an outer edge this path takes a stretched center only (Q48:
+            // negative extent in contentsCenter).
             if zeroX {
                 guard leadingX > 0 && trailingX > 0 || contentsCenter.size.width < 0 else {
                     nashiUnimplemented("CALayer.render(in:)")
@@ -581,9 +619,6 @@ open class CALayer: NSObject, NSSecureCoding {
             let endY = contentsCenter.origin.y > 1 ? pixelHeight / scale / size.height : 1
             // All parts share the image's outer coverage. The sampling interval
             // changes at each cap boundary, but coverage is applied only once.
-            let transform = ctx.ctm
-            let deviceWidth = (transform.a * transform.a + transform.b * transform.b).squareRoot()
-            let deviceHeight = (transform.c * transform.c + transform.d * transform.d).squareRoot()
             let zeroCenter = zeroX || zeroY
             if zeroCenter {
                 func preservesSourceIntervals(_ source: [CGFloat], nominalExtent: CGFloat,

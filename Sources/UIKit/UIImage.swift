@@ -228,9 +228,10 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     // docs/spec/UIKit/UIImage.md, U10: ordinary bitmap backing.
     open var isHighDynamicRange: Bool { false }
 
+    // UIImage.md U51: cap insets and resizing mode do not take part.
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIImage else { return false }
-        return self === other || (backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && storedCaps == other.storedCaps && storedResizingMode == other.storedResizingMode && nashiTint == other.nashiTint && frameDuration == other.frameDuration && frames == other.frames)
+        return self === other || (backing === other.backing && storedScale == other.storedScale && orientation == other.orientation && mode == other.mode && alignment == other.alignment && nashiTint == other.nashiTint && frameDuration == other.frameDuration && frames == other.frames)
     }
 
     open override var hash: Int { backing.map { ObjectIdentifier($0).hashValue } ?? 0 }
@@ -277,7 +278,9 @@ open class UIImage: NSObject, NSSecureCoding, NSItemProviderReading, NSItemProvi
     }
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets) -> UIImage { resizableImage(withCapInsets: capInsets, resizingMode: .tile) }
     open func resizableImage(withCapInsets capInsets: UIEdgeInsets, resizingMode: ResizingMode) -> UIImage {
-        derived("UIImage.resizableImage(withCapInsets:resizingMode:)", caps: capInsets, resizingMode: resizingMode)
+        // UIImage.md U33, U53: tiling asked with zero insets keeps the source's mode.
+        derived("UIImage.resizableImage(withCapInsets:resizingMode:)", caps: capInsets,
+                resizingMode: capInsets == .zero && resizingMode == .tile ? storedResizingMode : resizingMode)
     }
     open func withAlignmentRectInsets(_ alignmentInsets: UIEdgeInsets) -> UIImage {
         derived("UIImage.withAlignmentRectInsets(_:)", alignment: alignmentInsets)

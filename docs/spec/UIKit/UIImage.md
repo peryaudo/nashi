@@ -346,8 +346,8 @@ Rendering mode and tint
 
 Resizable images
 - U33. `cap_insets_values`: insets 0,8,-2,30 are read back unchanged.
-  Default mode is tile, explicit stretch is stretch, and resetting to zero
-  with the default overload yields tile.
+  Default mode is tile, explicit stretch is stretch, and resetting a tiled
+  image to zero with the default overload yields tile.
 - U34. `caps_draw`: all nine sampled cells appear in source order for
   both modes at 72×56 with caps 8.
 - U35. `caps_partial_tiles`: tile samples repeat the center cells in order,
@@ -491,7 +491,9 @@ Derived copies
 - U53. `derived_attributes`: all eight rows retain the CGImage identity,
   scale, size and RTL flag. Tint retains the existing mode unless explicit;
   flip changes orientation 3 to 7; alignment zero changes alignment only;
-  resizable zero changes caps and mode to tile.
+  resizable zero changes the caps and keeps the stretch mode of the source,
+  with either overload. The target keeps the source's mode when tiling is asked
+  with zero insets, and takes the requested mode otherwise.
 - U54. `alignment_insets`: all four insets read back -3,0,3 as given;
   size, other attributes and sampled drawing remain the same.
 
