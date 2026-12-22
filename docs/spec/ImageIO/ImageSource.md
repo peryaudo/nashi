@@ -471,6 +471,16 @@ dictionaries, layouts and sample values.
   frame using each disposal operation. The target composites encoded
   frames through the mapped index as with an included default image.
 - Use from several threads.
+- The inverse transform of JPEG with several precisions of fixed point. In `jpeg_gray_ac_half_dc`,
+  `_large`, `_negative` and `_positive`, a sample that differs from the rounded exact transform is
+  above it, with exact fractions from about 0.427 rounding up, but equal fractions do not all round
+  alike. The three transforms of libjpeg-turbo and fixed-point matrix, AAN and Loeffler variants
+  were each compared with these records and `jpeg_gray_ac_unit`; none reproduces all five. Blocks
+  with one coefficient at many magnitudes, and with two coefficients, would constrain it further.
+- APNG composition after earlier requests. In `frame_order_png_over`, frame 2 requested after
+  frames 0 and 1 has one more red level than frame 2 requested first, at a sample its rectangle
+  leaves untouched. Partial frames over several colors and alphas, each index requested from a fresh
+  source and after each shorter sequence of earlier indices, would settle the rule.
 ## Follow-up oracle observations
 
 - U24: `jpeg_ycbcr_rounding` uses a quality-100, 4:4:4 JPEG with

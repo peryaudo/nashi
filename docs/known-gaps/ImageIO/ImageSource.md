@@ -393,3 +393,26 @@ the sizing group with their goldens unchanged.
 - 2026-12-18 (spec) `CFBoolean`, `kCFBooleanTrue` and `CFNumber`
   (https://developer.apple.com/documentation/corefoundation) have no entries. Option values can be
   written as Swift `Bool` and `Int` in a dictionary cast to `CFDictionary`.
+
+## Decode remainder verdicts (2026-12-22)
+
+The target build passed with zero errors and warnings. The public probes
+below were run one at a time and all remain failing.
+
+- Animated PNG: `frame_order_png_over` (FAIL). At (24, 20), outside the
+  last frame's rectangle, the oracle gives red 134 for frame 1 in both
+  access orders and for frame 2 requested first, but 135 for frame 2
+  requested after frames 0 and 1. The target gives 134. One sample does not
+  decide what an earlier request leaves behind.
+- CMYK color conversion: `decode_jpeg_cmyk`, `jpeg_cmyk_conversion_ramps`
+  and `jpeg_cmyk_drawn_ramps` (TRAP). The conversion is that of Apple's
+  GenericCMYK profile, which the repository cannot carry, and no rule or
+  freely licensed profile is known to reproduce it.
+- JPEG inverse-transform rounding and subsampling: `jpeg_gray_ac_half_dc`,
+  `jpeg_gray_ac_large`, `jpeg_gray_ac_negative`, `jpeg_gray_ac_positive`,
+  `subsample_jpeg_alternating_even_rows`,
+  `subsample_jpeg_alternating_odd_rows`,
+  `subsample_jpeg_gradient_even_rows`, `subsample_jpeg_gradient_odd_rows`,
+  `subsample_jpeg_impulse_even_rows`, `subsample_jpeg_impulse_odd_rows`
+  and `subsample_jpeg_odd_4` (FAIL). The arithmetic of the recorded decoder
+  is not identified; see the memo.
