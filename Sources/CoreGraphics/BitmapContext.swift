@@ -173,7 +173,8 @@ public final class CGContext: Hashable {
     }
     public var isPathEmpty: Bool { currentPath.elements.isEmpty }
     public var path: CGPath? {
-        guard !isPathEmpty, validTransform else { return nil }
+        guard !isPathEmpty else { return nil }
+        guard validTransform else { nashiUnimplemented("CGContext.path") }
         let result = CGPath()
         let inverse = ctm.inverted()
         result.core = ctm == .identity ? currentPath : currentPath.applying(inverse)

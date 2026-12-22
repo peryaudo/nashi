@@ -359,9 +359,10 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   boundary and extreme controls did not determine it either. Finite linear-edge
   coverage also differs from the oracle by one byte in some pixels of these
   controls; that difference does not depend on nonfinite input.
-- The path copied by `CGContext.path` at a singular or nonfinite CTM. The current target
-  returns nil when the inverse user-space transform is unavailable. Record path presence
-  and elements after adding a finite rectangle before applying zero scale or a NaN translation.
+- The path copied by `CGContext.path` for a non-empty path at a singular or nonfinite CTM
+  stays open. The target traps with `nashiUnimplemented("CGContext.path")` when the inverse
+  user-space transform is unavailable. Recording path presence and elements after adding a
+  finite rectangle before applying zero scale or a NaN translation would settle it.
 
 ## Probe coverage
 
